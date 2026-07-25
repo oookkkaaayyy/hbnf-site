@@ -8,6 +8,8 @@
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/build.mjs",
     "verify:live": "node scripts/verify-live.mjs",
+    "backup:live": "node scripts/backup-live-state.mjs",
+    "backup:list": "node scripts/restore-live-state.mjs list",
     "check": "npm run validate && npm run build",
     "deploy:preview": "npm run check && wrangler versions upload",
     "deploy:production": "npm run check && wrangler deploy"
