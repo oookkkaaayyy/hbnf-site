@@ -1,0 +1,38 @@
+HB Night Flyers — 2026 Glow Doubles Trophy Race Source Audit
+Build: 7.18.26_3
+
+Authoritative source: HB Glow Doubles UDisc Exports.zip uploaded July 18, 2026.
+Completed 2026 rounds imported: 12
+
+2026-01-01: 2 scored team/solo rows; 2 player entries
+2026-01-06: 4 scored team/solo rows; 7 player entries
+2026-01-13: 4 scored team/solo rows; 8 player entries
+2026-01-20: 6 scored team/solo rows; 11 player entries
+2026-01-27: 4 scored team/solo rows; 7 player entries
+2026-02-03: 9 scored team/solo rows; 18 player entries
+2026-02-10: 4 scored team/solo rows; 8 player entries
+2026-02-24: 4 scored team/solo rows; 8 player entries
+2026-03-03: 5 scored team/solo rows; 9 player entries
+2026-04-18: 7 scored team/solo rows; 14 player entries
+2026-05-23: 6 scored team/solo rows; 11 player entries
+2026-06-20: 7 scored team/solo rows; 13 player entries
+
+Expected leaderboard leaders after the 12 source rounds:
+1. Andrew: -111 vs par; 12 rounds; 582 raw strokes
+2. Matt: -83 vs par; 10 rounds; 498 raw strokes
+3. Quiotee: -83 vs par; 9 rounds; 444 raw strokes
+4. Fox: -73 vs par; 10 rounds; 512 raw strokes
+5. Dylan: -67 vs par; 7 rounds; 340 raw strokes
+6. Carlos: -66 vs par; 6 rounds; 283 raw strokes
+7. Karl: -40 vs par; 7 rounds; 369 raw strokes
+8. Jason: -36 vs par; 4 rounds; 196 raw strokes
+9. Ben: -34 vs par; 3 rounds; 147 raw strokes
+10. Harley: -29 vs par; 3 rounds; 138 raw strokes
+11. Kyle: -28 vs par; 5 rounds; 256 raw strokes
+12. Jayden: -25 vs par; 3 rounds; 145 raw strokes
+13. Zak: -22 vs par; 2 rounds; 93 raw strokes
+14. Rusty: -18 vs par; 2 rounds; 103 raw strokes
+15. Sebastian: -18 vs par; 2 rounds; 95 raw strokes
+
+The three erroneous empty Wednesdays remain excluded: 2026-07-01, 2026-07-08, 2026-07-15.
+The UDisc source dates override browser backups, Supabase trophyHistory, and active-week copies for these 12 dates.
