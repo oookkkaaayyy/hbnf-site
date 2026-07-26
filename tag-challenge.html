@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HB Night Flyers — Tag Challenge</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var fallback = {
+        SUPABASE_URL: "https://phcpbvuqibyarpfrftgx.supabase.co",
+        SUPABASE_ANON_KEY: "sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC"
+      };
+      var configured = window.APP_CONFIG || {};
+      if (!configured.SUPABASE_URL || !configured.SUPABASE_ANON_KEY) window.APP_CONFIG = fallback;
+    })();
+  </script>
+  <script src="tag-challenge-shared.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@600;700;800&display=swap');
+    :root {
+      --bg: #030505;
+      --surface: rgba(18, 27, 24, .88);
+      --surface-2: rgba(9, 14, 12, .94);
+      --line: rgba(168, 214, 140, .16);
+      --line-strong: rgba(168, 219, 115, .42);
+      --text: #f3f7ef;
+      --muted: rgba(220, 230, 214, .64);
+      --green: #7dcd62;
+      --green-soft: #b4eb84;
+      --warn: #ffd27a;
+      --danger: #ff8798;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .045);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% 0, rgba(125, 205, 98, .14), transparent 24rem),
+        linear-gradient(180deg, #030505, #07100d 48%, #020403);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.45;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255, 255, 255, .016) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .014) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, .28), transparent 72%);
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .shell { position: relative; z-index: 1; width: min(1320px, 100%); margin: 0 auto; padding: 14px; }
+    .site-header {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(17, 24, 22, .94), rgba(8, 12, 11, .92));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; text-decoration: none; color: inherit; }
+    .brand img { width: 68px; height: 68px; object-fit: contain; border-radius: 18px; }
+    .brand h1 {
+      margin: 0;
+      font: 800 clamp(1.25rem, 2.7vw, 2rem)/1 Manrope, sans-serif;
+      letter-spacing: -.045em;
+    }
+    .brand p {
+      margin: 7px 0 0;
+      color: var(--green-soft);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .top-links { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .018));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--line-strong); background: rgba(125, 205, 98, .11); }
+    .btn.primary { color: #f8fff4; border-color: rgba(180, 235, 132, .44); background: linear-gradient(180deg, rgba(125, 205, 98, .27), rgba(125, 205, 98, .09)); }
+    .btn.warn { border-color: rgba(255, 210, 122, .38); }
+    .btn.danger { border-color: rgba(255, 135, 152, .4); color: #ffdfe3; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid rgba(125, 205, 98, .25);
+      border-radius: 999px;
+      color: var(--green-soft);
+      background: rgba(125, 205, 98, .07);
+      font-size: .88rem;
+      font-weight: 800;
+    }
+    .nav {
+      position: sticky;
+      top: 112px;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: rgba(9, 14, 12, .86);
+      backdrop-filter: blur(16px);
+    }
+    .nav .btn.active { border-color: var(--line-strong); background: linear-gradient(180deg, rgba(125, 205, 98, .25), rgba(125, 205, 98, .08)); }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero, .panel {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      padding: clamp(15px, 2.2vw, 23px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      box-shadow: var(--shadow);
+    }
+    .hero { padding: clamp(22px, 4vw, 38px); background: linear-gradient(135deg, rgba(20, 31, 26, .94), rgba(6, 10, 8, .94)); }
+    .hero::after { content: ""; position: absolute; width: 360px; height: 360px; right: -120px; top: -180px; border-radius: 999px; background: rgba(125, 205, 98, .12); filter: blur(24px); }
+    .hero > * { position: relative; z-index: 1; }
+    .kicker { color: var(--green-soft); font-size: .74rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    h2, h3 { margin: 0; font-family: Manrope, sans-serif; letter-spacing: -.035em; }
+    .hero h2 { margin-top: 7px; font-size: clamp(2rem, 6vw, 4.6rem); line-height: .95; letter-spacing: -.065em; }
+    .hero p { max-width: 820px; margin: 14px 0 0; color: var(--muted); font-size: 1.02rem; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+    .panel-head p, .helper { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
+    .grid { display: grid; gap: 13px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+    label { display: grid; gap: 6px; color: var(--muted); font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    input, select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: rgba(4, 8, 6, .8);
+      color: var(--text);
+      letter-spacing: normal;
+      text-transform: none;
+    }
+    input:focus, select:focus { border-color: rgba(168, 219, 115, .62); box-shadow: 0 0 0 3px rgba(125, 205, 98, .11); }
+    input[type="file"] { padding: 8px; }
+    .status {
+      min-height: 48px;
+      margin-top: 12px;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .025);
+      white-space: pre-wrap;
+    }
+    .status.good { color: var(--green-soft); border-color: rgba(125, 205, 98, .3); }
+    .status.bad { color: #ffd4da; border-color: rgba(255, 135, 152, .35); }
+    .par-grid { display: grid; grid-template-columns: repeat(9, minmax(62px, 1fr)); gap: 8px; }
+    .par-grid label { text-align: center; }
+    .par-grid input { text-align: center; font: 700 1rem IBM Plex Mono, monospace; }
+    .table-wrap, .responsive-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(3, 6, 5, .56);
+      -webkit-overflow-scrolling: touch;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    th, td { padding: 10px 9px; border-bottom: 1px solid rgba(168, 214, 140, .1); text-align: left; vertical-align: middle; }
+    th { color: var(--muted); background: rgba(255, 255, 255, .025); font-size: .69rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    td { color: rgba(243, 247, 239, .9); }
+    td strong { color: var(--green-soft); }
+    .import-table { min-width: 820px; }
+    .import-table input { min-width: 220px; }
+    .scorecard { min-width: 1660px; table-layout: fixed; }
+    .scorecard th, .scorecard td { padding: 7px 5px; text-align: center; }
+    .scorecard .sticky {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      width: 190px;
+      min-width: 190px;
+      text-align: left;
+      background: #111a16;
+      box-shadow: 12px 0 20px rgba(0, 0, 0, .2);
+    }
+    .scorecard .hole { width: 62px; }
+    .scorecard input { min-height: 38px; padding: 6px; text-align: center; font: 700 .9rem IBM Plex Mono, monospace; }
+    .scorecard .player-name { min-width: 142px; text-align: left; font-family: Inter, sans-serif; }
+    .scorecard .remove-player { min-height: 30px; padding: 4px 8px; margin-top: 6px; font-size: .72rem; }
+    .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .summary > div { min-height: 96px; padding: 14px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255, 255, 255, .025); }
+    .summary span { color: var(--muted); font-size: .68rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .summary strong { display: block; margin-top: 8px; color: var(--green-soft); font: 700 clamp(1.2rem, 3vw, 2rem) IBM Plex Mono, monospace; }
+    .empty { color: var(--muted); font-style: italic; }
+    .tag-challenge-results-table { min-width: 840px; }
+    .tag-challenge-comparison-table { min-width: 880px; }
+    @media (max-width: 900px) {
+      .site-header { position: relative; top: 0; align-items: flex-start; }
+      .brand img { width: 56px; height: 56px; }
+      .top-links { max-width: 50%; }
+      .top-links .btn { font-size: .82rem; }
+      .nav { top: 0; }
+      .grid.two, .grid.three { grid-template-columns: 1fr; }
+      .par-grid { grid-template-columns: repeat(6, minmax(56px, 1fr)); }
+      .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .shell { padding: 8px; }
+      .site-header { padding: 11px; border-radius: 18px; }
+      .brand h1 { font-size: 1.05rem; }
+      .brand p { font-size: .6rem; }
+      .top-links .pill { display: none; }
+      .top-links .btn { min-height: 36px; padding: 7px 9px; }
+      .nav { margin: 10px 0; padding: 6px; border-radius: 15px; }
+      .nav .btn { min-height: 42px; padding: 8px; font-size: .86rem; }
+      .hero, .panel { border-radius: 19px; padding: 14px; }
+      .par-grid { grid-template-columns: repeat(3, minmax(58px, 1fr)); }
+      .summary { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .scorecard .sticky { width: 144px; min-width: 144px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="apple-touch-icon.png" alt="HB Night Flyers logo">
+        <div><h1>HB Night Flyers</h1><p>Tag Challenge</p></div>
+      </a>
+      <div class="top-links">
+        <span id="syncStatus" class="pill">Connecting…</span>
+        <a class="btn" href="skins.html">Skins</a>
+        <a class="btn" href="glow.html">Glow</a>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Tag Challenge pages">
+      <button class="btn active" type="button" data-page="setupPage">Setup</button>
+      <button class="btn" type="button" data-page="scorecardPage">Scorecard</button>
+      <button class="btn" type="button" data-page="standingsPage">Standings</button>
+    </nav>
+
+    <section id="setupPage" class="page active">
+      <div class="hero">
+        <div class="kicker">One-off bag-tag rounds</div>
+        <h2>Tag Challenge</h2>
+        <p>Paste the UDisc event link for the fastest import. The scorecard, course, layout, pars, results, and participating tags can all be reviewed before anything is finalized.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Round</h3><p>Create a new round or return to a saved one.</p></div>
+          <div class="actions">
+            <label>Saved rounds<select id="roundSelect"></select></label>
+            <button id="newRoundBtn" class="btn" type="button">New Round</button>
+          </div>
+        </div>
+        <div class="grid three">
+          <label>Round name<input id="roundTitle" type="text" value="Tag Challenge"></label>
+          <label>Date<input id="roundDate" type="date"></label>
+          <label>Status<input id="roundStatus" type="text" value="Draft" disabled></label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Import from UDisc</h3>
+            <p>Paste the public event or leaderboard URL. This avoids downloading and uploading the export manually.</p>
+          </div>
+        </div>
+        <div class="grid two">
+          <label>UDisc event URL<input id="udiscUrl" type="text" inputmode="url" placeholder="https://udisc.com/events/..."></label>
+          <div class="actions" style="align-self:end">
+            <button id="importUrlBtn" class="btn primary" type="button">Import from UDisc Link</button>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:13px">
+          <label>Fallback export (.xlsx or .csv)<input id="udiscFile" type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+          <div class="actions" style="align-self:end">
+            <button id="importFileBtn" class="btn" type="button">Import Downloaded File</button>
+          </div>
+        </div>
+        <div id="importStatus" class="status">No import loaded.</div>
+        <div id="importReview" style="display:none;margin-top:13px"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Course and pars</h3><p>UDisc link imports fill these automatically. Everything remains editable until finalization.</p></div>
+        </div>
+        <div class="grid two">
+          <label>Course<input id="courseName" type="text" placeholder="Course name"></label>
+          <label>Layout<input id="layoutName" type="text" placeholder="Layout name"></label>
+        </div>
+        <div id="parGrid" class="par-grid" style="margin-top:14px"></div>
+      </div>
+
+      <div class="panel">
+        <div class="actions">
+          <button id="saveDraftBtn" class="btn primary" type="button">Save Draft</button>
+          <button class="btn" type="button" data-go-page="scorecardPage">Review Scorecard →</button>
+        </div>
+        <div id="saveStatus" class="status">Changes are local until you save the draft.</div>
+      </div>
+    </section>
+
+    <section id="scorecardPage" class="page">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Scorecard</h2><p id="scorecardSubtitle">No round selected.</p></div>
+          <div class="actions">
+            <button id="addParticipantBtn" class="btn" type="button">Add Player</button>
+            <button id="saveScorecardBtn" class="btn" type="button">Save Draft</button>
+            <button id="finalizeBtn" class="btn warn" type="button">Finalize + Update Participant Tags</button>
+          </div>
+        </div>
+        <div id="scorecardWrap" class="table-wrap"></div>
+        <p class="helper">On phones, swipe left/right across the scorecard to see every hole and total.</p>
+        <div id="scorecardStatus" class="status">Review every name, par, and score before finalizing.</div>
+      </div>
+    </section>
+
+    <section id="standingsPage" class="page">
+      <div class="hero">
+        <div class="kicker">Participant-only view</div>
+        <h2>Tag Challenge Standings</h2>
+        <p>Only this round’s players are shown, alongside their current tag and all-time Skins and Glow results.</p>
+      </div>
+      <div id="roundSummary" class="summary"></div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Round comparison</h3><p>Head-to-head view for this Tag Challenge’s participants.</p></div></div>
+        <div id="comparison"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Tag Challenge history</h3><p>Finalized rounds and participant-only tag movement.</p></div></div>
+        <div id="challengeHistory"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const TC = window.HBNFTagChallenge;
+      const qs = (selector) => document.querySelector(selector);
+      const qsa = (selector) => Array.from(document.querySelectorAll(selector));
+      const esc = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const today = () => {
+        const date = new Date();
+        date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+        return date.toISOString().slice(0, 10);
+      };
+      const now = () => new Date().toISOString();
+      const config = window.APP_CONFIG || {};
+      const ctx = {
+        client: null,
+        root: {},
+        rowUpdatedAt: "",
+        store: { activeRoundId: "", rounds: {}, aliases: {} },
+        round: null,
+        importRows: [],
+        dirty: false,
+        saving: false,
+      };
+
+      function setStatus(target, message, type) {
+        const element = typeof target === "string" ? qs(target) : target;
+        if (!element) return;
+        element.textContent = message;
+        element.classList.toggle("good", type === "good");
+        element.classList.toggle("bad", type === "bad");
+      }
+
+      function blankRound() {
+        const id = `tag-${today()}-${crypto.randomUUID().slice(0, 8)}`;
+        return TC.normalizeRound({
+          id,
+          title: "Tag Challenge",
+          date: today(),
+          status: "draft",
+          createdAt: now(),
+          updatedAt: now(),
+          holes: Array.from({ length: 18 }, (_, index) => ({ number: index + 1, par: 3 })),
+          participants: [],
+        });
+      }
+
+      function ensureRound() {
+        if (ctx.round) return ctx.round;
+        const preferred = ctx.store.rounds[ctx.store.activeRoundId];
+        const fallback = Object.values(ctx.store.rounds).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+        ctx.round = TC.normalizeRound(preferred || fallback || blankRound());
+        ctx.store.activeRoundId = ctx.round.id;
+        return ctx.round;
+      }
+
+      function setPage(pageId) {
+        qsa(".page").forEach((page) => page.classList.toggle("active", page.id === pageId));
+        qsa(".nav [data-page]").forEach((button) => button.classList.toggle("active", button.dataset.page === pageId));
+        if (pageId === "scorecardPage") renderScorecard();
+        if (pageId === "standingsPage") renderStandings();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function currentTags() {
+        return TC.computeCurrentTags(ctx.root).current;
+      }
+
+      function tagFor(name) {
+        return TC.lookupTag(currentTags(), name);
+      }
+
+      function candidateNames() {
+        const names = new Set();
+        Object.keys(currentTags()).forEach((name) => names.add(TC.cleanName(name)));
+        const stats = TC.allTimeStats(ctx.root);
+        Object.values(stats.skins).forEach((row) => names.add(row.name));
+        Object.values(stats.glow).forEach((row) => names.add(row.name));
+        return Array.from(names).filter(Boolean);
+      }
+
+      function guessPlayerName(raw) {
+        const clean = TC.cleanName(raw);
+        if (!clean) return "";
+        const alias = ctx.store.aliases[TC.nameKey(clean)];
+        if (alias) return alias;
+        const candidates = candidateNames();
+        const exact = candidates.find((name) => TC.nameKey(name) === TC.nameKey(clean));
+        if (exact) return exact;
+        const first = TC.nameKey(clean).split(" ")[0];
+        const firstMatches = candidates.filter((name) => TC.nameKey(name).split(" ")[0] === first);
+        if (firstMatches.length === 1) return firstMatches[0];
+        const tokens = new Set(TC.nameKey(clean).split(" ").filter(Boolean));
+        const tokenMatches = candidates.filter((name) => {
+          const key = TC.nameKey(name);
+          return !key.includes(" ") && tokens.has(key);
+        });
+        return tokenMatches.length === 1 ? tokenMatches[0] : clean;
+      }
+
+      function splitTeamName(value) {
+        return String(value || "")
+          .replace(/\s+&\s+/g, " / ")
+          .replace(/\s+and\s+/gi, " / ")
+          .split(/\s*\/\s*/)
+          .map(TC.cleanName)
+          .filter(Boolean);
+      }
+
+      function normalizeHeader(value) {
+        return String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      }
+
+      function parseCsv(text) {
+        const rows = [];
+        let row = [], cell = "", quoted = false;
+        for (let index = 0; index < String(text || "").length; index += 1) {
+          const character = text[index], next = text[index + 1];
+          if (quoted) {
+            if (character === '"' && next === '"') { cell += '"'; index += 1; }
+            else if (character === '"') quoted = false;
+            else cell += character;
+          } else if (character === '"') quoted = true;
+          else if (character === ",") { row.push(cell); cell = ""; }
+          else if (character === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+          else if (character !== "\r") cell += character;
+        }
+        row.push(cell);
+        rows.push(row);
+        return rows.filter((candidate) => candidate.some((value) => String(value || "").trim()));
+      }
+
+      function objectsFromRows(rows) {
+        const populated = (rows || []).filter((row) => Array.isArray(row) && row.some((value) => String(value ?? "").trim()));
+        if (!populated.length) return [];
+        const headers = populated[0].map(normalizeHeader);
+        return populated.slice(1).map((row) => {
+          const object = {};
+          headers.forEach((header, index) => { if (header) object[header] = row[index]; });
+          return object;
+        });
+      }
+
+      function field(row, names) {
+        for (const name of names) {
+          const key = normalizeHeader(name);
+          if (Object.prototype.hasOwnProperty.call(row, key) && String(row[key] ?? "").trim()) return row[key];
+        }
+        return "";
+      }
+
+      function holeScore(value) {
+        if (value === null || typeof value === "undefined" || String(value).trim() === "") return "";
+        const match = String(value).match(/-?\d+/);
+        return match ? Math.max(0, Number(match[0])) : "";
+      }
+
+      function importRowsFromObjects(rows) {
+        return (rows || []).map((row, index) => {
+          const rawName = TC.cleanName(field(row, ["name", "team", "team_name", "players", "player", "cardmates", "usernames"]));
+          if (!rawName) return null;
+          const scores = Array.from({ length: 18 }, (_, hole) => holeScore(field(row, [`hole_${hole + 1}`, `hole ${hole + 1}`, `h${hole + 1}`])));
+          const total = Number(field(row, ["round_total_score", "event_total_score", "total", "score"])) || scores.reduce((sum, score) => sum + (Number(score) || 0), 0);
+          const relativeRaw = field(row, ["round_relative_score", "event_relative_score", "relative_score", "relative"]);
+          const relative = relativeRaw === "" ? null : Number(relativeRaw);
+          const parts = splitTeamName(rawName);
+          return {
+            id: `import-${index + 1}`,
+            rawName,
+            rawParts: parts,
+            mappedNames: parts.map(guessPlayerName).join(" / "),
+            username: TC.cleanName(field(row, ["username", "usernames", "udisc_username", "udisc_usernames"])),
+            position: String(field(row, ["position", "position_raw", "rank", "place"]) || index + 1),
+            scores,
+            total,
+            relativeToPar: Number.isFinite(relative) ? relative : null,
+            status: TC.cleanName(field(row, ["status"])) || "active",
+          };
+        }).filter(Boolean);
+      }
+
+      function parseWorkbookBuffer(buffer) {
+        if (!window.XLSX) throw new Error("The XLSX parser did not load. Refresh with an internet connection or upload CSV.");
+        const workbook = window.XLSX.read(buffer, { type: "array" });
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        return objectsFromRows(window.XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" }));
+      }
+
+      function renderParGrid() {
+        const round = ensureRound();
+        qs("#parGrid").innerHTML = round.holes.map((hole, index) => `<label>Hole ${index + 1}<input data-par="${index}" type="number" min="2" max="9" step="1" value="${hole.par ?? ""}"></label>`).join("");
+      }
+
+      function renderRoundSelect() {
+        const select = qs("#roundSelect");
+        const rounds = Object.values(ctx.store.rounds).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        const current = ensureRound();
+        const options = rounds.map((round) => `<option value="${esc(round.id)}">${esc(round.date || "Undated")} — ${esc(round.title)}${round.status === "finalized" ? " ✓" : ""}</option>`);
+        if (!ctx.store.rounds[current.id]) options.unshift(`<option value="${esc(current.id)}">${esc(current.date)} — ${esc(current.title)} (unsaved)</option>`);
+        select.innerHTML = options.join("");
+        select.value = current.id;
+      }
+
+      function renderSetup() {
+        const round = ensureRound();
+        renderRoundSelect();
+        qs("#roundTitle").value = round.title;
+        qs("#roundDate").value = round.date;
+        qs("#roundStatus").value = round.status.charAt(0).toUpperCase() + round.status.slice(1);
+        qs("#udiscUrl").value = round.udiscUrl;
+        qs("#courseName").value = round.courseName;
+        qs("#layoutName").value = round.layoutName;
+        renderParGrid();
+        const locked = round.status === "finalized";
+        qsa("#setupPage input, #setupPage select").forEach((input) => {
+          if (input.id === "roundSelect") return;
+          input.disabled = locked;
+        });
+        qs("#saveDraftBtn").disabled = locked;
+        qs("#importUrlBtn").disabled = locked;
+        qs("#importFileBtn").disabled = locked;
+        if (ctx.importRows.length) renderImportReview();
+      }
+
+      function captureRound() {
+        const round = ensureRound();
+        if (round.status === "finalized") return round;
+        round.title = TC.cleanName(qs("#roundTitle").value) || "Tag Challenge";
+        round.date = qs("#roundDate").value || today();
+        round.udiscUrl = qs("#udiscUrl").value.trim();
+        round.courseName = TC.cleanName(qs("#courseName").value);
+        round.layoutName = TC.cleanName(qs("#layoutName").value);
+        qsa("[data-par]").forEach((input) => {
+          const index = Number(input.dataset.par);
+          round.holes[index].par = input.value === "" ? null : Number(input.value);
+        });
+        round.updatedAt = now();
+        return round;
+      }
+
+      function renderImportReview() {
+        const target = qs("#importReview");
+        if (!ctx.importRows.length) { target.style.display = "none"; target.innerHTML = ""; return; }
+        const tags = currentTags();
+        target.style.display = "block";
+        target.innerHTML = `<div class="table-wrap"><table class="import-table"><thead><tr><th>Finish</th><th>UDisc entry</th><th>HBNF player(s)</th><th>Score</th><th>Current participant tags</th></tr></thead><tbody>${ctx.importRows.map((row, index) => {
+          const tagText = splitTeamName(row.mappedNames).map((name) => {
+            const tag = TC.lookupTag(tags, name);
+            return `${esc(name)} ${tag ? `#${tag}` : "(no tag)"}`;
+          }).join("<br>");
+          return `<tr><td>${esc(row.position)}</td><td><strong>${esc(row.rawName)}</strong>${row.username ? `<br><span class="helper">${esc(row.username)}</span>` : ""}</td><td><input data-import-map="${index}" type="text" value="${esc(row.mappedNames)}" placeholder="Player / Player"></td><td><strong>${row.relativeToPar === null ? row.total : TC.relativeLabel(row.relativeToPar)}</strong><br><span class="helper">${row.total} raw</span></td><td data-import-tags="${index}">${tagText || "—"}</td></tr>`;
+        }).join("")}</tbody></table></div><div class="actions" style="margin-top:12px"><button id="applyImportBtn" class="btn primary" type="button">Apply Import to Scorecard</button></div>`;
+        qs("#applyImportBtn").addEventListener("click", applyImportToRound);
+        qsa("[data-import-map]").forEach((input) => input.addEventListener("input", () => {
+          const index = Number(input.dataset.importMap);
+          ctx.importRows[index].mappedNames = input.value;
+          const tagCell = qs(`[data-import-tags="${index}"]`);
+          tagCell.innerHTML = splitTeamName(input.value).map((name) => {
+            const tag = tagFor(name);
+            return `${esc(name)} ${tag ? `#${tag}` : "(no tag)"}`;
+          }).join("<br>") || "—";
+        }));
+      }
+
+      function applyImportToRound() {
+        const round = captureRound();
+        const byName = new Map();
+        ctx.importRows.forEach((row, rowIndex) => {
+          const input = qs(`[data-import-map="${rowIndex}"]`);
+          const names = splitTeamName(input ? input.value : row.mappedNames);
+          names.forEach((name, partIndex) => {
+            const key = TC.nameKey(name);
+            ctx.store.aliases[TC.nameKey(row.rawParts[partIndex] || name)] = name;
+            if (byName.has(key)) return;
+            byName.set(key, TC.normalizeParticipant({
+              id: `tc-player-${crypto.randomUUID().slice(0, 8)}`,
+              name,
+              rawName: row.rawName,
+              username: row.username,
+              scores: row.scores,
+              total: row.total,
+              relativeToPar: row.relativeToPar,
+              position: row.position,
+              status: row.status,
+            }, byName.size));
+          });
+        });
+        round.participants = Array.from(byName.values());
+        round.status = "imported";
+        round.importedAt = now();
+        round.updatedAt = round.importedAt;
+        ctx.dirty = true;
+        ctx.importRows = [];
+        renderSetup();
+        renderScorecard();
+        setStatus("#importStatus", `Applied ${round.participants.length} participant${round.participants.length === 1 ? "" : "s"} to the scorecard. Review names, pars, and scores before finalizing.`, "good");
+        setPage("scorecardPage");
+      }
+
+      async function importFromUrl() {
+        const round = captureRound();
+        if (!round.udiscUrl) { setStatus("#importStatus", "Paste the public UDisc event link first.", "bad"); return; }
+        setStatus("#importStatus", "Fetching the UDisc export and course details…");
+        qs("#importUrlBtn").disabled = true;
+        try {
+          const encoded = encodeURIComponent(round.udiscUrl);
+          const [exportResult, courseResult] = await Promise.allSettled([
+            fetch(`/api/udisc/export?url=${encoded}`),
+            fetch(`/api/udisc/course?url=${encoded}`),
+          ]);
+          if (exportResult.status !== "fulfilled" || !exportResult.value.ok) {
+            let message = "Could not fetch the UDisc export.";
+            if (exportResult.status === "fulfilled") {
+              const detail = await exportResult.value.json().catch(() => ({}));
+              if (detail.error) message = detail.error;
+            }
+            throw new Error(message);
+          }
+          const objects = parseWorkbookBuffer(await exportResult.value.arrayBuffer());
+          ctx.importRows = importRowsFromObjects(objects);
+          if (!ctx.importRows.length) throw new Error("The UDisc export did not contain importable participant rows.");
+          let courseWarning = "";
+          if (courseResult.status === "fulfilled" && courseResult.value.ok) {
+            const metadata = await courseResult.value.json();
+            round.title = metadata.eventName || round.title;
+            round.date = metadata.eventDate || round.date;
+            round.courseName = metadata.courseName || round.courseName;
+            round.layoutName = metadata.layoutName || round.layoutName;
+            (metadata.holes || []).slice(0, 18).forEach((hole, index) => {
+              round.holes[index] = { number: index + 1, par: Number(hole.par) || null, distance: Number(hole.distance) || null, label: "" };
+            });
+          } else {
+            courseWarning = " Scores loaded, but UDisc did not expose course pars; review the par fields manually.";
+          }
+          round.updatedAt = now();
+          ctx.dirty = true;
+          renderSetup();
+          renderImportReview();
+          setStatus("#importStatus", `Loaded ${ctx.importRows.length} UDisc result row${ctx.importRows.length === 1 ? "" : "s"}.${courseWarning}`, courseWarning ? "" : "good");
+        } catch (error) {
+          setStatus("#importStatus", `${error.message || error} You can still use the downloaded XLSX/CSV fallback below.`, "bad");
+        } finally {
+          qs("#importUrlBtn").disabled = ensureRound().status === "finalized";
+        }
+      }
+
+      async function importFromFile() {
+        const file = qs("#udiscFile").files && qs("#udiscFile").files[0];
+        if (!file) { setStatus("#importStatus", "Choose a UDisc XLSX or CSV export first.", "bad"); return; }
+        setStatus("#importStatus", "Reading the UDisc export…");
+        try {
+          let objects;
+          if (file.name.toLowerCase().endsWith(".csv")) objects = objectsFromRows(parseCsv(await file.text()));
+          else objects = parseWorkbookBuffer(await file.arrayBuffer());
+          ctx.importRows = importRowsFromObjects(objects);
+          if (!ctx.importRows.length) throw new Error("No participant rows were found.");
+          captureRound().updatedAt = now();
+          ctx.dirty = true;
+          renderImportReview();
+          setStatus("#importStatus", `Loaded ${ctx.importRows.length} result row${ctx.importRows.length === 1 ? "" : "s"}. If you also paste the UDisc link, course pars can be filled automatically.`, "good");
+        } catch (error) {
+          setStatus("#importStatus", `Import failed: ${error.message || error}`, "bad");
+        }
+      }
+
+      function participantTotal(participant) {
+        const scored = participant.scores.filter((value) => value !== "" && value !== null);
+        return scored.length ? scored.reduce((sum, value) => sum + (Number(value) || 0), 0) : Number(participant.total) || 0;
+      }
+
+      function participantRelative(participant, round) {
+        const scored = participant.scores.map((value, index) => ({ value, index })).filter((entry) => entry.value !== "" && entry.value !== null);
+        if (!scored.length) return participant.relativeToPar;
+        const par = scored.reduce((sum, entry) => sum + (Number(round.holes[entry.index]?.par) || 0), 0);
+        return par ? participantTotal(participant) - par : participant.relativeToPar;
+      }
+
+      function captureScorecard() {
+        const round = ensureRound();
+        if (round.status === "finalized") return round;
+        qsa("[data-player-name]").forEach((input) => {
+          const participant = round.participants.find((row) => row.id === input.dataset.playerName);
+          if (participant) participant.name = TC.cleanName(input.value);
+        });
+        qsa("[data-score-player]").forEach((input) => {
+          const participant = round.participants.find((row) => row.id === input.dataset.scorePlayer);
+          if (!participant) return;
+          const value = input.value === "" ? "" : Math.max(0, Number(input.value) || 0);
+          participant.scores[Number(input.dataset.scoreHole)] = value;
+        });
+        qsa("[data-score-par]").forEach((input) => {
+          round.holes[Number(input.dataset.scorePar)].par = input.value === "" ? null : Number(input.value);
+        });
+        round.participants.forEach((participant) => {
+          participant.total = participantTotal(participant);
+          participant.relativeToPar = participantRelative(participant, round);
+        });
+        round.updatedAt = now();
+        ctx.dirty = true;
+        return round;
+      }
+
+      function renderScorecard() {
+        const round = ensureRound();
+        const locked = round.status === "finalized";
+        qs("#scorecardSubtitle").textContent = `${round.date || "No date"} • ${round.courseName || "Course not set"}${round.layoutName ? ` • ${round.layoutName}` : ""}`;
+        const parRow = round.holes.map((hole, index) => `<th class="hole"><input data-score-par="${index}" aria-label="Hole ${index + 1} par" type="number" min="2" max="9" value="${hole.par ?? ""}" ${locked ? "disabled" : ""}></th>`).join("");
+        const rows = round.participants.map((participant) => {
+          const total = participantTotal(participant);
+          const relative = participantRelative(participant, round);
+          const tag = participant.tagAfter || participant.tagBefore || tagFor(participant.name);
+          return `<tr data-player-row="${esc(participant.id)}"><td class="sticky"><input class="player-name" data-player-name="${esc(participant.id)}" value="${esc(participant.name)}" ${locked ? "disabled" : ""}>${locked ? "" : `<button class="btn danger remove-player" data-remove-player="${esc(participant.id)}" type="button">Remove</button>`}</td><td><strong>${tag ? `#${tag}` : "—"}</strong></td>${participant.scores.map((score, hole) => `<td class="hole"><input data-score-player="${esc(participant.id)}" data-score-hole="${hole}" aria-label="${esc(participant.name)} hole ${hole + 1}" type="number" min="0" max="99" value="${score}" ${locked ? "disabled" : ""}></td>`).join("")}<td data-total-player="${esc(participant.id)}"><strong>${total || "—"}</strong></td><td data-relative-player="${esc(participant.id)}"><strong>${relative === null ? "—" : TC.relativeLabel(relative)}</strong></td></tr>`;
+        }).join("");
+        qs("#scorecardWrap").innerHTML = `<table class="scorecard"><thead><tr><th class="sticky">Player</th><th>Tag</th>${round.holes.map((hole) => `<th class="hole">H${hole.number}${hole.distance ? `<br><span class="helper">${hole.distance}′</span>` : ""}</th>`).join("")}<th>Total</th><th>+/-</th></tr><tr><th class="sticky">Par</th><th>—</th>${parRow}<th>${round.holes.reduce((sum, hole) => sum + (Number(hole.par) || 0), 0)}</th><th>—</th></tr></thead><tbody>${rows || `<tr><td colspan="22" class="empty">Import a UDisc round or add players manually.</td></tr>`}</tbody></table>`;
+        qsa("[data-score-player], [data-score-par], [data-player-name]").forEach((input) => input.addEventListener("input", () => {
+          captureScorecard();
+          round.participants.forEach((participant) => {
+            const totalCell = qs(`[data-total-player="${CSS.escape(participant.id)}"] strong`);
+            const relativeCell = qs(`[data-relative-player="${CSS.escape(participant.id)}"] strong`);
+            if (totalCell) totalCell.textContent = participantTotal(participant) || "—";
+            if (relativeCell) {
+              const relative = participantRelative(participant, round);
+              relativeCell.textContent = relative === null ? "—" : TC.relativeLabel(relative);
+            }
+          });
+          setStatus("#scorecardStatus", "Unsaved scorecard changes.", "");
+        }));
+        qsa("[data-remove-player]").forEach((button) => button.addEventListener("click", () => {
+          round.participants = round.participants.filter((participant) => participant.id !== button.dataset.removePlayer);
+          ctx.dirty = true;
+          renderScorecard();
+        }));
+        qs("#addParticipantBtn").disabled = locked;
+        qs("#saveScorecardBtn").disabled = locked;
+        qs("#finalizeBtn").disabled = locked || !round.participants.length;
+        setStatus("#scorecardStatus", locked ? "Finalized. Participant tags were applied and this round is read-only." : "Review every name, par, and score before finalizing.", locked ? "good" : "");
+      }
+
+      function snapshotBeforeChange(root, label, round) {
+        const previous = TC.clone(root);
+        const history = Array.isArray(previous.__backups) ? previous.__backups.slice() : [];
+        delete previous.__backups;
+        history.unshift({
+          id: `${now()}-tag-challenge-${crypto.randomUUID().slice(0, 8)}`,
+          createdAt: now(),
+          page: "tagChallenges",
+          label,
+          week: round?.date || "",
+          rootState: previous,
+          branchState: TC.clone(root.tagChallenges || {}),
+        });
+        return history.slice(0, 50);
+      }
+
+      async function fetchRootRow() {
+        const result = await ctx.client.from("league_state").select("state_json,updated_at").eq("id", 1).single();
+        if (result.error) throw result.error;
+        return { root: result.data.state_json || {}, updatedAt: result.data.updated_at || "" };
+      }
+
+      async function persistRound(label, finalize) {
+        if (ctx.saving) return;
+        ctx.saving = true;
+        setStatus("#saveStatus", finalize ? "Finalizing the round and applying participant tags…" : "Saving draft…");
+        setStatus("#scorecardStatus", finalize ? "Finalizing…" : "Saving…");
+        try {
+          captureRound();
+          const localRound = captureScorecard();
+          if (!localRound.date) throw new Error("Choose a round date.");
+          if (finalize && !localRound.participants.length) throw new Error("Add at least one participant.");
+          const incomplete = localRound.participants.filter((participant) => {
+            if (String(participant.status || "").toLowerCase() === "dnf") return false;
+            const hasHoleScores = participant.scores.some((value) => value !== "" && value !== null);
+            return !hasHoleScores && participant.relativeToPar === null && !(Number(participant.total) > 0);
+          });
+          if (finalize && incomplete.length) {
+            throw new Error(`Add scores for: ${incomplete.map((participant) => participant.name).join(", ")}.`);
+          }
+          const latest = await fetchRootRow();
+          const latestStore = TC.normalizeStore(latest.root);
+          const remoteRound = latestStore.rounds[localRound.id];
+          if (remoteRound && ctx.round?.loadedRemoteUpdatedAt && remoteRound.updatedAt !== ctx.round.loadedRemoteUpdatedAt) {
+            throw new Error("Someone else changed this round after you opened it. Reload before saving so their work is not overwritten.");
+          }
+          let nextRoot = TC.clone(latest.root);
+          let nextRound = TC.normalizeRound(localRound);
+          const nextStore = TC.normalizeStore(nextRoot);
+          nextRound.updatedAt = now();
+          if (finalize) {
+            const finalized = TC.finalizeRound(nextRoot, nextRound);
+            nextRoot = finalized.rootState;
+            nextRound = finalized.round;
+          } else {
+            nextStore.rounds[nextRound.id] = nextRound;
+            nextStore.activeRoundId = nextRound.id;
+            nextStore.aliases = { ...nextStore.aliases, ...ctx.store.aliases };
+            nextRoot.tagChallenges = nextStore;
+          }
+          nextRoot.__backups = snapshotBeforeChange(latest.root, label, nextRound);
+          const updatedAt = now();
+          const update = await ctx.client
+            .from("league_state")
+            .update({ state_json: nextRoot, updated_at: updatedAt })
+            .eq("id", 1)
+            .eq("updated_at", latest.updatedAt)
+            .select("state_json,updated_at")
+            .maybeSingle();
+          if (update.error) throw update.error;
+          if (!update.data) throw new Error("The live site changed while this save was running. Nothing was overwritten; try Save again.");
+          ctx.root = update.data.state_json || nextRoot;
+          ctx.rowUpdatedAt = update.data.updated_at || updatedAt;
+          ctx.store = TC.normalizeStore(ctx.root);
+          ctx.round = TC.normalizeRound(ctx.store.rounds[nextRound.id]);
+          ctx.round.loadedRemoteUpdatedAt = ctx.round.updatedAt;
+          ctx.dirty = false;
+          renderAll();
+          setStatus("#saveStatus", finalize ? "Round finalized. Only participant tags were redistributed." : "Draft saved to the shared HBNF state.", "good");
+          setStatus("#scorecardStatus", finalize ? "Finalized. Participant tags were applied and this round is read-only." : "Draft saved.", "good");
+        } catch (error) {
+          setStatus("#saveStatus", `Save failed: ${error.message || error}`, "bad");
+          setStatus("#scorecardStatus", `Save failed: ${error.message || error}`, "bad");
+        } finally {
+          ctx.saving = false;
+        }
+      }
+
+      function addParticipant() {
+        const round = captureScorecard();
+        round.participants.push(TC.normalizeParticipant({
+          id: `tc-player-${crypto.randomUUID().slice(0, 8)}`,
+          name: `Player ${round.participants.length + 1}`,
+          scores: Array(18).fill(""),
+        }, round.participants.length));
+        ctx.dirty = true;
+        renderScorecard();
+      }
+
+      async function pullRoot() {
+        setStatus("#syncStatus", "Connecting…");
+        try {
+          const latest = await fetchRootRow();
+          ctx.root = latest.root;
+          ctx.rowUpdatedAt = latest.updatedAt;
+          ctx.store = TC.normalizeStore(ctx.root);
+          ctx.round = null;
+          ensureRound();
+          ctx.round.loadedRemoteUpdatedAt = ctx.store.rounds[ctx.round.id]?.updatedAt || "";
+          setStatus("#syncStatus", "Cloud sync connected", "good");
+          renderAll();
+        } catch (error) {
+          setStatus("#syncStatus", "Sync error", "bad");
+          setStatus("#saveStatus", `Could not load shared state: ${error.message || error}`, "bad");
+          ctx.store = TC.normalizeStore(ctx.root);
+          ensureRound();
+          renderAll();
+        }
+      }
+
+      function renderStandings() {
+        const round = ensureRound();
+        const tagged = round.participants.filter((participant) => participant.tagAfter || participant.tagBefore || tagFor(participant.name)).length;
+        const coursePar = round.holes.reduce((sum, hole) => sum + (Number(hole.par) || 0), 0);
+        qs("#roundSummary").innerHTML = `<div><span>Participants</span><strong>${round.participants.length}</strong></div><div><span>Tags in play</span><strong>${tagged}</strong></div><div><span>Course par</span><strong>${coursePar || "—"}</strong></div><div><span>Status</span><strong style="font-family:Inter,sans-serif;font-size:1.2rem">${esc(round.status)}</strong></div>`;
+        qs("#comparison").innerHTML = TC.comparisonHtml(ctx.root, round);
+        qs("#challengeHistory").innerHTML = TC.historyHtml(ctx.root);
+      }
+
+      function renderAll() {
+        renderSetup();
+        renderScorecard();
+        renderStandings();
+      }
+
+      function newRound() {
+        if (ctx.dirty && !confirm("Start a new round and discard unsaved changes?")) return;
+        ctx.round = blankRound();
+        ctx.store.activeRoundId = ctx.round.id;
+        ctx.importRows = [];
+        ctx.dirty = true;
+        renderAll();
+        setPage("setupPage");
+      }
+
+      function selectRound(id) {
+        if (ctx.dirty && !confirm("Open another round and discard unsaved changes?")) {
+          qs("#roundSelect").value = ensureRound().id;
+          return;
+        }
+        const selected = ctx.store.rounds[id];
+        if (!selected) return;
+        ctx.round = TC.normalizeRound(selected);
+        ctx.round.loadedRemoteUpdatedAt = selected.updatedAt || "";
+        ctx.store.activeRoundId = id;
+        ctx.importRows = [];
+        ctx.dirty = false;
+        renderAll();
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        qsa("[data-page]").forEach((button) => button.addEventListener("click", () => setPage(button.dataset.page)));
+        qsa("[data-go-page]").forEach((button) => button.addEventListener("click", () => setPage(button.dataset.goPage)));
+        qs("#newRoundBtn").addEventListener("click", newRound);
+        qs("#roundSelect").addEventListener("change", (event) => selectRound(event.target.value));
+        qs("#importUrlBtn").addEventListener("click", importFromUrl);
+        qs("#importFileBtn").addEventListener("click", importFromFile);
+        qs("#saveDraftBtn").addEventListener("click", () => persistRound("Before Tag Challenge draft save", false));
+        qs("#saveScorecardBtn").addEventListener("click", () => persistRound("Before Tag Challenge scorecard save", false));
+        qs("#addParticipantBtn").addEventListener("click", addParticipant);
+        qs("#finalizeBtn").addEventListener("click", () => {
+          captureScorecard();
+          const round = ensureRound();
+          const tagsInPlay = round.participants.filter((participant) => tagFor(participant.name)).length;
+          const message = `Finalize ${round.title} with ${round.participants.length} participant${round.participants.length === 1 ? "" : "s"} and ${tagsInPlay} tag${tagsInPlay === 1 ? "" : "s"} in play?\n\nOnly participating tag holders can change tag numbers. Nonparticipants remain untouched.`;
+          if (confirm(message)) persistRound("Before Tag Challenge finalization", true);
+        });
+        qsa("#setupPage input:not([type=file])").forEach((input) => input.addEventListener("input", () => { if (ensureRound().status !== "finalized") ctx.dirty = true; }));
+        if (!window.supabase || !window.supabase.createClient || !config.SUPABASE_URL || !config.SUPABASE_ANON_KEY) {
+          setStatus("#syncStatus", "Local only", "bad");
+          ctx.store = TC.normalizeStore({});
+          ensureRound();
+          renderAll();
+          return;
+        }
+        ctx.client = window.supabase.createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY);
+        await pullRoot();
+        window.addEventListener("focus", () => { if (!ctx.dirty && !ctx.saving) pullRoot(); });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -12,6 +12,8 @@ const publicFiles = [
   "random.html",
   "skills.html",
   "skins.html",
+  "tag-challenge.html",
+  "tag-challenge-shared.js",
   "config.js",
   "apple-touch-icon.png"
 ];

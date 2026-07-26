@@ -10,6 +10,8 @@ const requiredFiles = [
   "random.html",
   "skills.html",
   "skins.html",
+  "tag-challenge.html",
+  "tag-challenge-shared.js",
   "config.js",
   "apple-touch-icon.png"
 ];
@@ -36,6 +38,19 @@ for (const relativePath of requiredFiles) {
     failures.push(`${relativePath} contains a private-key block`);
   }
   if (/sk-[A-Za-z0-9_-]{20,}/.test(text)) failures.push(`${relativePath} contains an API-key-like value`);
+  if (relativePath.endsWith(".html")) {
+    const inlineScripts = Array.from(
+      text.matchAll(/<script(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi),
+      (match) => match[1],
+    );
+    inlineScripts.forEach((script, index) => {
+      try {
+        Function(script);
+      } catch (error) {
+        failures.push(`${relativePath} inline script ${index + 1} has invalid JavaScript: ${error.message}`);
+      }
+    });
+  }
 }
 
 const config = await readFile(path.join(projectRoot, "config.js"), "utf8");
@@ -48,7 +63,7 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log(`Validation passed for ${requiredFiles.length} public assets.`);
+  console.log(`Validation passed for ${requiredFiles.length} public assets, including inline JavaScript syntax.`);
   if (strippedInjectionCount) {
     console.log(
       `${strippedInjectionCount} source file(s) contain Cloudflare challenge markup; the build removes it deterministically.`
