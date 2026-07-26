@@ -16,6 +16,8 @@
     { tag: 14, name: "Fox" },
     { tag: 15, name: "Erik" },
   ];
+  const DEFAULT_HOLE_COUNT = 18;
+  const MAX_HOLE_COUNT = 36;
 
   const clone = (value) => {
     try {
@@ -53,8 +55,18 @@
     return score > 0 ? `+${score}` : String(score);
   };
 
-  function normalizeParticipant(input, index) {
-    const scores = Array.from({ length: 18 }, (_, hole) => {
+  function normalizeHoleCount(value, fallback) {
+    const count = Number(value);
+    if (Number.isInteger(count) && count > 0) return Math.min(count, MAX_HOLE_COUNT);
+    return fallback;
+  }
+
+  function normalizeParticipant(input, index, requestedHoleCount) {
+    const inferredCount = Array.isArray(input?.scores) && input.scores.length
+      ? input.scores.length
+      : DEFAULT_HOLE_COUNT;
+    const holeCount = normalizeHoleCount(requestedHoleCount, normalizeHoleCount(inferredCount, DEFAULT_HOLE_COUNT));
+    const scores = Array.from({ length: holeCount }, (_, hole) => {
       const value = Array.isArray(input?.scores) ? input.scores[hole] : "";
       const parsed = numberOrNull(value);
       return parsed === null ? "" : parsed;
@@ -79,7 +91,11 @@
   }
 
   function normalizeRound(input) {
-    const holes = Array.from({ length: 18 }, (_, index) => {
+    const holeCount = normalizeHoleCount(
+      Array.isArray(input?.holes) ? input.holes.length : 0,
+      DEFAULT_HOLE_COUNT,
+    );
+    const holes = Array.from({ length: holeCount }, (_, index) => {
       const source = Array.isArray(input?.holes) ? input.holes[index] || {} : {};
       return {
         number: index + 1,
@@ -98,7 +114,7 @@
       status: String(input?.status || "draft"),
       holes,
       participants: (Array.isArray(input?.participants) ? input.participants : [])
-        .map(normalizeParticipant)
+        .map((participant, index) => normalizeParticipant(participant, index, holes.length))
         .filter((participant) => participant.name),
       createdAt: String(input?.createdAt || ""),
       updatedAt: String(input?.updatedAt || ""),

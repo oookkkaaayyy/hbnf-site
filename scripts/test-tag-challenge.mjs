@@ -109,4 +109,22 @@ assert.equal(
 const emptyPlayer = TC.normalizeParticipant({ name: "No Score", scores: Array(18).fill("") }, 0);
 assert.equal(TC.roundMetric(emptyPlayer), Number.POSITIVE_INFINITY);
 
+const twentySevenHoleRound = TC.normalizeRound({
+  id: "challenge-27",
+  date: "2026-07-25",
+  holes: Array.from({ length: 27 }, (_, index) => ({
+    number: index + 1,
+    par: index === 26 ? 4 : 3,
+  })),
+  participants: [
+    {
+      name: "Long Course Player",
+      scores: Array.from({ length: 27 }, (_, index) => (index === 26 ? 5 : 3)),
+    },
+  ],
+});
+assert.equal(twentySevenHoleRound.holes.length, 27);
+assert.equal(twentySevenHoleRound.participants[0].scores.length, 27);
+assert.equal(twentySevenHoleRound.participants[0].scores[26], 5);
+
 console.log("Tag Challenge unit tests passed.");
