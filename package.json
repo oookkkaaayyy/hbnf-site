@@ -11,7 +11,8 @@
     "backup:live": "node scripts/backup-live-state.mjs",
     "backup:list": "node scripts/restore-live-state.mjs list",
     "test:tag-challenge": "node scripts/test-tag-challenge.mjs",
-    "check": "npm run validate && npm run test:tag-challenge && npm run build",
+    "test:udisc-worker": "node scripts/test-udisc-worker.mjs",
+    "check": "npm run validate && npm run test:tag-challenge && npm run test:udisc-worker && npm run build",
     "deploy:preview": "npm run check && wrangler versions upload",
     "deploy:production": "npm run check && wrangler deploy"
   },

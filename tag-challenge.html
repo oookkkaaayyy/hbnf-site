@@ -282,7 +282,7 @@
       <div class="hero">
         <div class="kicker">One-off bag-tag rounds</div>
         <h2>Tag Challenge</h2>
-        <p>Paste the UDisc event link for the fastest import. The scorecard, course, layout, pars, results, and participating tags can all be reviewed before anything is finalized.</p>
+        <p>Paste a shared UDisc scorecard or event link for the fastest import. The course, layout, pars, results, and participating tags can all be reviewed before anything is finalized.</p>
       </div>
 
       <div class="panel">
@@ -304,11 +304,11 @@
         <div class="panel-head">
           <div>
             <h3>Import from UDisc</h3>
-            <p>Paste the public event or leaderboard URL. This avoids downloading and uploading the export manually.</p>
+            <p>Paste a public casual-scorecard link from UDisc Share, or an event/leaderboard URL. This avoids downloading and uploading files manually.</p>
           </div>
         </div>
         <div class="grid two">
-          <label>UDisc event URL<input id="udiscUrl" type="text" inputmode="url" placeholder="https://udisc.com/events/..."></label>
+          <label>UDisc scorecard or event URL<input id="udiscUrl" type="text" inputmode="url" placeholder="https://udisc.com/scorecards/..."></label>
           <div class="actions" style="align-self:end">
             <button id="importUrlBtn" class="btn primary" type="button">Import from UDisc Link</button>
           </div>
@@ -325,7 +325,7 @@
 
       <div class="panel">
         <div class="panel-head">
-          <div><h3>Course and pars</h3><p>UDisc link imports fill these automatically. Everything remains editable until finalization.</p></div>
+          <div><h3>Course and pars</h3><p>Shared scorecard and event imports fill these automatically. Everything remains editable until finalization.</p></div>
         </div>
         <div class="grid two">
           <label>Course<input id="courseName" type="text" placeholder="Course name"></label>
@@ -534,11 +534,23 @@
         return match ? Math.max(0, Number(match[0])) : "";
       }
 
+      function importHoleCount(rows) {
+        let maximum = 0;
+        (rows || []).forEach((row) => {
+          Object.keys(row || {}).forEach((key) => {
+            const match = /^(?:hole_?|h)(\d{1,2})$/.exec(normalizeHeader(key));
+            if (match) maximum = Math.max(maximum, Number(match[1]));
+          });
+        });
+        return maximum > 0 ? Math.min(maximum, 36) : 18;
+      }
+
       function importRowsFromObjects(rows) {
+        const holeCount = importHoleCount(rows);
         return (rows || []).map((row, index) => {
           const rawName = TC.cleanName(field(row, ["name", "team", "team_name", "players", "player", "cardmates", "usernames"]));
           if (!rawName) return null;
-          const scores = Array.from({ length: 18 }, (_, hole) => holeScore(field(row, [`hole_${hole + 1}`, `hole ${hole + 1}`, `h${hole + 1}`])));
+          const scores = Array.from({ length: holeCount }, (_, hole) => holeScore(field(row, [`hole_${hole + 1}`, `hole ${hole + 1}`, `h${hole + 1}`])));
           const total = Number(field(row, ["round_total_score", "event_total_score", "total", "score"])) || scores.reduce((sum, score) => sum + (Number(score) || 0), 0);
           const relativeRaw = field(row, ["round_relative_score", "event_relative_score", "relative_score", "relative"]);
           const relative = relativeRaw === "" ? null : Number(relativeRaw);
@@ -556,6 +568,42 @@
             status: TC.cleanName(field(row, ["status"])) || "active",
           };
         }).filter(Boolean);
+      }
+
+      function importRowsFromScorecard(metadata) {
+        return (Array.isArray(metadata?.players) ? metadata.players : []).map((player, index) => {
+          const rawName = TC.cleanName(player?.name);
+          return {
+            id: `import-${index + 1}`,
+            rawName,
+            rawParts: [rawName],
+            mappedNames: guessPlayerName(rawName),
+            username: TC.cleanName(player?.username),
+            position: String(player?.position || index + 1),
+            scores: Array.isArray(player?.scores) ? player.scores.slice(0, 36).map(holeScore) : [],
+            total: Number(player?.total) || 0,
+            relativeToPar:
+              player?.relativeToPar === null || typeof player?.relativeToPar === "undefined"
+                ? null
+                : Number.isFinite(Number(player.relativeToPar))
+                  ? Number(player.relativeToPar)
+                  : null,
+            status: "active",
+          };
+        }).filter((row) => row.rawName);
+      }
+
+      function isCasualScorecardUrl(value) {
+        try {
+          const url = new URL(value);
+          return (
+            url.protocol === "https:" &&
+            ["udisc.com", "www.udisc.com"].includes(url.hostname.toLowerCase()) &&
+            /^\/scorecards\/scorecard_[a-z0-9]{16,80}\/?$/i.test(url.pathname)
+          );
+        } catch {
+          return false;
+        }
       }
 
       function parseWorkbookBuffer(buffer) {
@@ -661,7 +709,7 @@
               relativeToPar: row.relativeToPar,
               position: row.position,
               status: row.status,
-            }, byName.size));
+            }, byName.size, round.holes.length));
           });
         });
         round.participants = Array.from(byName.values());
@@ -678,11 +726,42 @@
 
       async function importFromUrl() {
         const round = captureRound();
-        if (!round.udiscUrl) { setStatus("#importStatus", "Paste the public UDisc event link first.", "bad"); return; }
-        setStatus("#importStatus", "Fetching the UDisc export and course details…");
+        if (!round.udiscUrl) { setStatus("#importStatus", "Paste a public UDisc scorecard or event link first.", "bad"); return; }
+        setStatus("#importStatus", "Fetching the UDisc scorecard and course details…");
         qs("#importUrlBtn").disabled = true;
         try {
           const encoded = encodeURIComponent(round.udiscUrl);
+          if (isCasualScorecardUrl(round.udiscUrl)) {
+            const response = await fetch(`/api/udisc/scorecard?url=${encoded}`);
+            if (!response.ok) {
+              const detail = await response.json().catch(() => ({}));
+              throw new Error(detail.error || "Could not fetch the shared UDisc scorecard.");
+            }
+            const metadata = await response.json();
+            const holes = (Array.isArray(metadata.holes) ? metadata.holes : []).slice(0, 36);
+            if (!holes.length) throw new Error("The shared scorecard did not contain hole pars.");
+            round.date = metadata.date || round.date;
+            round.courseName = metadata.courseName || round.courseName;
+            round.layoutName = metadata.layoutName || round.layoutName;
+            round.holes = holes.map((hole, index) => ({
+              number: index + 1,
+              par: Number(hole.par) || null,
+              distance: Number(hole.distance) || null,
+              label: "",
+            }));
+            ctx.importRows = importRowsFromScorecard(metadata);
+            if (!ctx.importRows.length) throw new Error("The shared scorecard did not contain importable players.");
+            round.updatedAt = now();
+            ctx.dirty = true;
+            renderSetup();
+            renderImportReview();
+            setStatus(
+              "#importStatus",
+              `Loaded ${ctx.importRows.length} player${ctx.importRows.length === 1 ? "" : "s"} and ${round.holes.length} holes from the shared UDisc scorecard.`,
+              "good",
+            );
+            return;
+          }
           const [exportResult, courseResult] = await Promise.allSettled([
             fetch(`/api/udisc/export?url=${encoded}`),
             fetch(`/api/udisc/course?url=${encoded}`),
@@ -705,9 +784,15 @@
             round.date = metadata.eventDate || round.date;
             round.courseName = metadata.courseName || round.courseName;
             round.layoutName = metadata.layoutName || round.layoutName;
-            (metadata.holes || []).slice(0, 18).forEach((hole, index) => {
-              round.holes[index] = { number: index + 1, par: Number(hole.par) || null, distance: Number(hole.distance) || null, label: "" };
-            });
+            const holes = (metadata.holes || []).slice(0, 36);
+            if (holes.length) {
+              round.holes = holes.map((hole, index) => ({
+                number: index + 1,
+                par: Number(hole.par) || null,
+                distance: Number(hole.distance) || null,
+                label: "",
+              }));
+            }
           } else {
             courseWarning = " Scores loaded, but UDisc did not expose course pars; review the par fields manually.";
           }
@@ -733,10 +818,20 @@
           else objects = parseWorkbookBuffer(await file.arrayBuffer());
           ctx.importRows = importRowsFromObjects(objects);
           if (!ctx.importRows.length) throw new Error("No participant rows were found.");
-          captureRound().updatedAt = now();
+          const round = captureRound();
+          const importedHoleCount = Math.max(...ctx.importRows.map((row) => row.scores.length), 0);
+          if (importedHoleCount > 0 && importedHoleCount !== round.holes.length) {
+            round.holes = Array.from({ length: importedHoleCount }, (_, index) => ({
+              number: index + 1,
+              par: round.holes[index]?.par ?? null,
+              distance: round.holes[index]?.distance ?? null,
+              label: round.holes[index]?.label || "",
+            }));
+          }
+          round.updatedAt = now();
           ctx.dirty = true;
           renderImportReview();
-          setStatus("#importStatus", `Loaded ${ctx.importRows.length} result row${ctx.importRows.length === 1 ? "" : "s"}. If you also paste the UDisc link, course pars can be filled automatically.`, "good");
+          setStatus("#importStatus", `Loaded ${ctx.importRows.length} result row${ctx.importRows.length === 1 ? "" : "s"}. A matching UDisc link can fill course pars automatically.`, "good");
         } catch (error) {
           setStatus("#importStatus", `Import failed: ${error.message || error}`, "bad");
         }
@@ -790,7 +885,7 @@
           const tag = participant.tagAfter || participant.tagBefore || tagFor(participant.name);
           return `<tr data-player-row="${esc(participant.id)}"><td class="sticky"><input class="player-name" data-player-name="${esc(participant.id)}" value="${esc(participant.name)}" ${locked ? "disabled" : ""}>${locked ? "" : `<button class="btn danger remove-player" data-remove-player="${esc(participant.id)}" type="button">Remove</button>`}</td><td><strong>${tag ? `#${tag}` : "—"}</strong></td>${participant.scores.map((score, hole) => `<td class="hole"><input data-score-player="${esc(participant.id)}" data-score-hole="${hole}" aria-label="${esc(participant.name)} hole ${hole + 1}" type="number" min="0" max="99" value="${score}" ${locked ? "disabled" : ""}></td>`).join("")}<td data-total-player="${esc(participant.id)}"><strong>${total || "—"}</strong></td><td data-relative-player="${esc(participant.id)}"><strong>${relative === null ? "—" : TC.relativeLabel(relative)}</strong></td></tr>`;
         }).join("");
-        qs("#scorecardWrap").innerHTML = `<table class="scorecard"><thead><tr><th class="sticky">Player</th><th>Tag</th>${round.holes.map((hole) => `<th class="hole">H${hole.number}${hole.distance ? `<br><span class="helper">${hole.distance}′</span>` : ""}</th>`).join("")}<th>Total</th><th>+/-</th></tr><tr><th class="sticky">Par</th><th>—</th>${parRow}<th>${round.holes.reduce((sum, hole) => sum + (Number(hole.par) || 0), 0)}</th><th>—</th></tr></thead><tbody>${rows || `<tr><td colspan="22" class="empty">Import a UDisc round or add players manually.</td></tr>`}</tbody></table>`;
+        qs("#scorecardWrap").innerHTML = `<table class="scorecard"><thead><tr><th class="sticky">Player</th><th>Tag</th>${round.holes.map((hole) => `<th class="hole">H${hole.number}${hole.distance ? `<br><span class="helper">${hole.distance}′</span>` : ""}</th>`).join("")}<th>Total</th><th>+/-</th></tr><tr><th class="sticky">Par</th><th>—</th>${parRow}<th>${round.holes.reduce((sum, hole) => sum + (Number(hole.par) || 0), 0)}</th><th>—</th></tr></thead><tbody>${rows || `<tr><td colspan="${round.holes.length + 4}" class="empty">Import a UDisc round or add players manually.</td></tr>`}</tbody></table>`;
         qsa("[data-score-player], [data-score-par], [data-player-name]").forEach((input) => input.addEventListener("input", () => {
           captureScorecard();
           round.participants.forEach((participant) => {
@@ -908,8 +1003,8 @@
         round.participants.push(TC.normalizeParticipant({
           id: `tc-player-${crypto.randomUUID().slice(0, 8)}`,
           name: `Player ${round.participants.length + 1}`,
-          scores: Array(18).fill(""),
-        }, round.participants.length));
+          scores: Array(round.holes.length).fill(""),
+        }, round.participants.length, round.holes.length));
         ctx.dirty = true;
         renderScorecard();
       }
