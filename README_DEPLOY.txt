@@ -22,3 +22,14 @@ Upload the contents of this folder to the existing Cloudflare Pages project, rep
 
 Important first launch:
 After deployment, first open Glow Doubles on the same browser/device that previously displayed the complete historical Trophy Race. That allows this build to recover any historical score rounds still stored in that browser's backup history and sync them to Supabase. Then refresh other devices.
+
+Data recovery:
+- Public editing is intentional for Skins and Glow.
+- `pnpm run backup:live` creates an independent, change-only local snapshot of the live
+  Supabase league state.
+- Local snapshots exclude the embedded browser backup history to avoid duplicating data.
+- Retention keeps all changed snapshots for 48 hours, one per day for 30 days, and one
+  per month for one year.
+- `pnpm run backup:list` lists recovery points.
+- Restore commands inspect by default and require the explicit
+  `RESTORE_HBNF_LIVE_STATE` confirmation phrase before changing live data.
