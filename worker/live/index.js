@@ -1696,8 +1696,25 @@ async function __hbnfHealth(request) {
   if (!ok || slow) { log.push(entry); log = log.slice(-50); console.warn("hbnf-db " + JSON.stringify(entry)); try { await cache.put(lk, new Response(JSON.stringify(log), { headers: { "content-type": "application/json", "cache-control": "max-age=604800" } })); } catch (e) {} }
   return new Response(JSON.stringify({ ok, status, ms, slow, err, incidents: log }), { status: ok ? 200 : 503, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
+var __hbnfCartWait = async function(request) {
+  let rev = 0;
+  try { rev = Number((await request.json()).rev) || 0; } catch (e) {}
+  const end = Date.now() + 12000;
+  const K = "sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC";
+  const h = { "content-type": "application/json", "cache-control": "no-store" };
+  try {
+    while (true) {
+      const r = await fetch("https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/hbnf_cart_bridge_desired_v1", { method: "POST", headers: { apikey: K, Authorization: "Bearer " + K, "content-type": "application/json" }, body: "{}" });
+      if (!r.ok) throw new Error("read");
+      const d = await r.json();
+      if (Number(d.revision) > rev) return new Response(JSON.stringify({ changed: true, revision: d.revision, state: d.state }), { status: 200, headers: h });
+      if (Date.now() >= end) return new Response(JSON.stringify({ changed: false, revision: d.revision }), { status: 200, headers: h });
+      await new Promise((res) => setTimeout(res, 500));
+    }
+  } catch (e) { return new Response(JSON.stringify({ changed: false, error: true }), { status: 200, headers: h }); }
+};
 index_default.fetch = async function(request, env, ctx) {
-  try { if (request.method === "GET" && new URL(request.url).pathname === "/api/health") return await __hbnfHealth(request); if (request.method === "GET" && new URL(request.url).pathname === "/api/public-league") return await __hbnfLeagueApi(request, ctx); } catch (e) {}
+  try { if (request.method === "POST" && new URL(request.url).pathname === "/api/cart-wait") return await __hbnfCartWait(request); if (request.method === "GET" && new URL(request.url).pathname === "/api/health") return await __hbnfHealth(request); if (request.method === "GET" && new URL(request.url).pathname === "/api/public-league") return await __hbnfLeagueApi(request, ctx); } catch (e) {}
   const resp = await __hbnfIconFetch.call(this, request, env, ctx);
   try {
     if (request.method !== "GET" || !resp.ok) return resp;
