@@ -1483,7 +1483,6 @@ var __hbnfCompat = function(html0) {
   out = out.replace(/<p class="helper">[\s\S]*?<\/p>/g, "").replace(/<div class="helper">[\s\S]*?<\/div>/g, "").replace(/<p class="dash-card-subtitle">[\s\S]*?<\/p>/g, "").replace(/<p class="dash-subtitle">[\s\S]*?<\/p>/g, "").replace(/<p class="muted">[\s\S]*?<\/p>/g, "");
   out = __hbnfDown(out);
   out = __hbnfSkin(out);
-  out = out.split("http://192.168.77.1/mission-control-local/index.html").join("http://cart.hbnightflyers.com/mission-control-local/index.html");
   if (__b64.length) out = out.replace(/__HBNFB64X(\d+)__/g, function(m, i) { return __b64[+i]; });
   return out;
 };
@@ -1721,8 +1720,9 @@ index_default.fetch = async function(request, env, ctx) {
       return new Response(t2.replace(/<link rel="apple-touch-icon"[^>]*>/, '<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="' + uri + '">'), { status: 200, headers: hdrs });
     }
     if (p === "/hbnf-cart.html") {
-      const t = await resp.clone().text();
-      if (t.indexOf('rel="apple-touch-icon"') < 0) return resp;
+      let t = await resp.clone().text();
+      t = t.split("http://192.168.77.1/mission-control-local/index.html").join("http://cart.hbnightflyers.com/mission-control-local/index.html");
+      if (t.indexOf('rel="apple-touch-icon"') < 0) return new Response(t, { status: 200, headers: hdrs });
       const uri = await __hbnfIconUri((x) => fetch("https://localrootsdg.com/brand/hbnf-cart-icon-180.png"), "cart");
       return new Response(t.replace(/<link rel="apple-touch-icon"[^>]*>/, '<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="' + uri + '">'), { status: 200, headers: hdrs });
     }
