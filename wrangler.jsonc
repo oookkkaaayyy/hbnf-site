@@ -2,16 +2,14 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "hbnf",
   "account_id": "e3bc6b78f1104fa0c2a01245084594cf",
-  "main": "./src/worker.ts",
-  "compatibility_date": "2026-07-24",
+  "main": "./worker/live/index.js",
+  "compatibility_date": "2025-03-01",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": [
-      "/api/udisc/*"
-    ]
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
   },
-  "observability": {
-    "enabled": true
-  }
+  "observability": { "enabled": true }
 }
