@@ -1,0 +1,1 @@
+Live Cloudflare Worker hbnf, version v422 (acac8a4e), 2026-11-17, as deployed. Captured from the Cloudflare content API. src/worker.ts in this repo is a stub and is not the deployed code. Rollback target for this version: 6e9acd76 (v414).
