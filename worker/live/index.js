@@ -1483,6 +1483,7 @@ var __hbnfCompat = function(html0) {
   out = out.replace(/<p class="helper">[\s\S]*?<\/p>/g, "").replace(/<div class="helper">[\s\S]*?<\/div>/g, "").replace(/<p class="dash-card-subtitle">[\s\S]*?<\/p>/g, "").replace(/<p class="dash-subtitle">[\s\S]*?<\/p>/g, "").replace(/<p class="muted">[\s\S]*?<\/p>/g, "");
   out = __hbnfDown(out);
   out = __hbnfSkin(out);
+  out = out.replace('<a href="/ace-ledger">Ace ledger</a>', '<a href="/live">Live round</a><a href="/standings">Standings</a><a href="/ace-ledger">Ace ledger</a>');
   if (__b64.length) out = out.replace(/__HBNFB64X(\d+)__/g, function(m, i) { return __b64[+i]; });
   return out;
 };
