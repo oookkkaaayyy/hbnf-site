@@ -1461,7 +1461,9 @@ var __hbnfSkin = function(html) {
   return html.indexOf("</head>") !== -1 ? html.replace("</head>", function() { return extra + "</head>"; }) : html + extra;
 };
 
-var __hbnfCompat = function(html) {
+var __hbnfCompat = function(html0) {
+  var __b64 = [];
+  var html = html0.replace(/data:[A-Za-z\/+.\-]+;base64,[A-Za-z0-9+\/=]{1500,}/g, function(m) { __b64.push(m); return "__HBNFB64X" + (__b64.length - 1) + "__"; });
   var out = html.split("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"").join("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js\"");
   var R = [
     ["ctx.rootState?.glow", "(ctx.rootState&&ctx.rootState.glow)"],
@@ -1480,6 +1482,7 @@ var __hbnfCompat = function(html) {
   out = out.replace(/<p class="helper">[\s\S]*?<\/p>/g, "").replace(/<div class="helper">[\s\S]*?<\/div>/g, "").replace(/<p class="dash-card-subtitle">[\s\S]*?<\/p>/g, "").replace(/<p class="dash-subtitle">[\s\S]*?<\/p>/g, "").replace(/<p class="muted">[\s\S]*?<\/p>/g, "");
   out = __hbnfDown(out);
   out = __hbnfSkin(out);
+  if (__b64.length) out = out.replace(/__HBNFB64X(\d+)__/g, function(m, i) { return __b64[+i]; });
   return out;
 };
 var __hbnfFetch3 = index_default.fetch;
