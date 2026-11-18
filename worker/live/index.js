@@ -1722,9 +1722,13 @@ index_default.fetch = async function(request, env, ctx) {
     if (p === "/hbnf-cart.html") {
       let t = await resp.clone().text();
       t = t.split("http://192.168.77.1/mission-control-local/index.html").join("http://cart.hbnightflyers.com/mission-control-local/index.html");
-      if (t.indexOf('rel="apple-touch-icon"') < 0) return new Response(t, { status: 200, headers: hdrs });
-      const uri = await __hbnfIconUri((x) => fetch("https://localrootsdg.com/brand/hbnf-cart-icon-180.png"), "cart");
-      return new Response(t.replace(/<link rel="apple-touch-icon"[^>]*>/, '<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="' + uri + '">'), { status: 200, headers: hdrs });
+      try {
+        if (t.indexOf('rel="apple-touch-icon"') >= 0) {
+          const uri = await __hbnfIconUri((x) => fetch("https://localrootsdg.com/brand/hbnf-cart-icon-180.png"), "cart");
+          t = t.replace(/<link rel="apple-touch-icon"[^>]*>/, '<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="' + uri + '">');
+        }
+      } catch (e2) {}
+      return new Response(t, { status: 200, headers: hdrs });
     }
   } catch (e) {}
   return resp;
