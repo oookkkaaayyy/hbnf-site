@@ -31,7 +31,7 @@ const inject = (isHome) => EMBED_JS + "<style>" + EMBED_CSS + (isHome ? "\n" + A
 const ACE_FN = `function __aceChip(m){var a=m&&m.ace;if(!a||!a.ledger||!a.ledger.length)return;var s=$("status"),c=$("acechip");if(!c){c=document.createElement("div");c.id="acechip";c.className="acechip";s.appendChild(c)}var rt=a.ledger[a.ledger.length-1].retainer;c.innerHTML='<div>Ace pot<b>'+usd(a.main)+'</b></div><span>Reserve<i>'+usd(a.reserve)+'</i></span><span>Retainer<i>'+usd(rt)+'</i></span>'}
 `;
 const EDITS = [
-  ['<span class="'+cls+'">'+lab+'</span><em>'+par+'</em>', '<em>'+par+'</em><span class="'+cls+'">'+lab+'</span>'],
+  ["<span class=\"'+cls+'\">'+lab+'</span><em>'+par+'</em>", "<em>'+par+'</em><span class=\"'+cls+'\">'+lab+'</span>"],
   ['function renderStatus(m){', ACE_FN + 'function renderStatus(m){try{__aceChip(m)}catch(e){}'],
   ['<button type="button" role="tab" id="t-ace" data-tab="ace" aria-selected="false">Ace Pot</button>', ''],
   ["sh=aceCard(m)+'<div class=\"card\"><h3>Standings</h3>'", "sh='<div class=\"card\"><h3>Standings</h3>'"],
