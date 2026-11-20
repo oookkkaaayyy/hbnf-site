@@ -42,9 +42,10 @@ async function backupWorker(name, workers) {
   return info;
 }
 const workers = await cf(`/accounts/${acct}/workers/workers`);
-const routes = await cf(`/zones/${zone}/workers/routes`);
-const domains = await cf(`/accounts/${acct}/workers/domains`);
-const names = [...new Set([...routes.map((r) => r.script), ...domains.filter((d) => d.zone_id === zone).map((d) => d.service), "hbnf"])].filter(Boolean);
+const soft = async (path) => { try { return await cf(path); } catch (e) { console.log("skipped (no token access):", path); return []; } };
+const routes = await soft(`/zones/${zone}/workers/routes`);
+const domains = await soft(`/accounts/${acct}/workers/domains`);
+const names = [...new Set([...routes.map((r) => r.script), ...domains.filter((d) => d.zone_id === zone).map((d) => d.service), "hbnf", ...workers.map((w) => w.name).filter((n) => n.startsWith("hbnf"))])].filter(Boolean);
 mkdirSync(OUT, { recursive: true });
 const result = [];
 for (const n of names) { try { result.push(await backupWorker(n, workers)); } catch (e) { result.push({ name: n, error: String(e.message || e) }); } }
