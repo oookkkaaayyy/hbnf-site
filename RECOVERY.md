@@ -19,3 +19,7 @@ See edge/DEPLOY.md.
 
 ## Real fix still open
 Rebuild the hbnf worker source from live-snapshot plus Supabase functions into this repo, test it on a separate worker name, then cut over. Until then hbnf is frozen.
+
+## Automatic backup (added 2026-11-20)
+`.github/workflows/live-backup.yml` runs daily (and on manual dispatch) using the repo secret CLOUDFLARE_API_TOKEN. `scripts/snapshot-live.mjs` exports the exact DEPLOYED code, bindings (names, plain values only) and asset config of every worker behind hbnightflyers.com (hbnf, hbnf-edge, cart, firmware workers) plus routes and domains, and force-pushes them to the branch `live-backup` (folder live-backup/, STATE.json). It never touches main, never deploys, and never fails on drift. Use it to rebuild hbnf: copy live-backup/hbnf/<version_id>/index.js into a new worker name, attach assets from live-snapshot/, test, then cut over.
+Cloudflare API used: GET /accounts/{id}/workers/workers/{worker_id}/versions/{version_id}?include=modules (this returns the deployed code; the older content endpoints return only the latest upload).
