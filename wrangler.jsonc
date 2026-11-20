@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "hbnf",
+  "name": "hbnf-repo-staging",
   "account_id": "e3bc6b78f1104fa0c2a01245084594cf",
   "main": "./worker/live/index.js",
   "compatibility_date": "2025-03-01",
