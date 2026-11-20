@@ -1,0 +1,28 @@
+name: Live backup
+# Daily export of the DEPLOYED code and routing of every worker behind hbnightflyers.com.
+# Writes to the force-updated branch `live-backup`. Never touches main, never deploys, never fails on drift (no alert noise).
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/snapshot-live.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e3bc6b78f1104fa0c2a01245084594cf
+      - run: |
+          git config user.name "live-backup"
+          git config user.email "live-backup@users.noreply.github.com"
+          git checkout -B live-backup
+          git add live-backup
+          git commit -m "Live backup $(date -u +%F)" || echo "no changes"
+          git push --force origin live-backup
