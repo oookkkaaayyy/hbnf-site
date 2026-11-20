@@ -1,0 +1,56 @@
+{
+  "version_id": "1fedce2a-84f5-43e4-9b13-a648efb1a51c",
+  "percentage": 100,
+  "number": 438,
+  "created_on": "2026-11-18T22:09:15.465563Z",
+  "main_module": "index.js",
+  "compatibility_date": "2025-03-01",
+  "assets": {
+    "config": {
+      "html_handling": "auto-trailing-slash",
+      "not_found_handling": "none",
+      "run_worker_first": true,
+      "base_path": "/"
+    }
+  },
+  "bindings": [
+    {
+      "name": "ASSETS",
+      "type": "assets"
+    },
+    {
+      "name": "SUPABASE_SERVICE_ROLE_KEY",
+      "type": "secret_text"
+    },
+    {
+      "name": "SUPABASE_URL",
+      "type": "plain_text",
+      "text": "https://phcpbvuqibyarpfrftgx.supabase.co"
+    },
+    {
+      "name": "UDISC_GLOW_ACCESS_APPROVED",
+      "type": "plain_text",
+      "text": "true"
+    },
+    {
+      "name": "UDISC_GLOW_EVENT_DATE",
+      "type": "plain_text",
+      "text": "2026-11-17"
+    },
+    {
+      "name": "UDISC_GLOW_EVENT_ID",
+      "type": "plain_text",
+      "text": "hb-glow-doubles-C1mFl8"
+    },
+    {
+      "name": "UDISC_GLOW_WINDOW_END",
+      "type": "plain_text",
+      "text": "2026-11-18T05:30:00Z"
+    },
+    {
+      "name": "UDISC_GLOW_WINDOW_START",
+      "type": "plain_text",
+      "text": "2026-11-18T00:40:00Z"
+    }
+  ]
+}
