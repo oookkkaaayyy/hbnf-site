@@ -1810,6 +1810,19 @@ index_default.scheduled = async function (c, env, ctx) {
   if (m % 15 === 0) ctx.waitUntil(__discoverBindings(env).catch(function (e) { console.error("binding discovery skipped:", e && e.message); }));
   return __bind193.call(this, c, env, ctx);
 };
+var __embedSnippet = "<script>try{if(self!==top)document.documentElement.classList.add('is-embedded')}catch(e){document.documentElement.classList.add('is-embedded')}</script><style>html.is-embedded .aurora{display:none!important}html.is-embedded .brand-wrap{display:none!important}html.is-embedded .site-header{position:static!important;width:auto!important;margin:8px 12px 0!important;padding:8px 10px!important;border-radius:16px!important;justify-content:flex-end!important}html.is-embedded .site-header .top-tools a[href*=\"localrootsdg.com\"]{display:none!important}html.is-embedded .nav-row{top:0!important}html.is-embedded .main-wrap{padding-top:10px!important}</style>";
+var __embedFetch = index_default.fetch;
+index_default.fetch = async function (request, env, ctx) {
+  var resp = await __embedFetch.call(this, request, env, ctx);
+  try {
+    var ct = resp.headers.get("content-type") || "";
+    if (request.method !== "GET" || !ct.includes("text/html")) return resp;
+    var html = await resp.clone().text();
+    if (html.indexOf("is-embedded") !== -1 || html.indexOf("</head>") === -1) return resp;
+    var h = new Headers(resp.headers); h.delete("content-length"); h.delete("etag");
+    return new Response(html.replace("</head>", function () { return __embedSnippet + "</head>"; }), { status: resp.status, headers: h });
+  } catch (e) { return resp; }
+};
 export {
   index_default as default,
   handleUdiscExport,
