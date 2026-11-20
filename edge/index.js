@@ -10,6 +10,7 @@ const ACE_CSS = `.status{flex-wrap:wrap}
 .acechip b{font-size:22px;font-weight:800;color:#b7c98f;margin-left:6px}
 .acechip span{font-size:13px;opacity:.85}.acechip span i{font-style:normal;font-weight:700;opacity:1;margin-left:4px}
 .side:empty{display:none}.cols>.main:only-child{margin-right:0}
+@media(max-width:600px){.top .wrap{padding-top:4px!important;padding-bottom:4px!important}.brand img,.brand svg{width:34px!important;height:34px!important}.brand b,.brand strong{font-size:16px!important}.mbtn{min-height:34px!important;padding:4px 14px!important}.status{margin:8px 0 8px!important;padding:8px 12px!important;gap:2px 10px!important}.acechip{margin-left:0!important;justify-content:flex-start!important;text-align:left!important}.acechip b{font-size:20px!important}.tabs{margin-bottom:8px!important}.tabs button{min-height:40px!important}.card{padding:12px!important;margin-bottom:8px!important}.hero{padding:10px 12px!important}.hero .big{font-size:22px!important;line-height:1.1!important}.hero .meta{margin:2px 0 6px!important}.row{min-height:40px!important;padding-top:5px!important;padding-bottom:5px!important}.card h3{margin-bottom:6px!important}.tg{width:50%!important}body{padding-bottom:64px!important}}
 @media(min-width:760px){.tg{width:33.3333%}}
 @media(min-width:1100px){.wrap{max-width:1240px}}
 @media(min-width:1180px){.tg{width:25%}}
