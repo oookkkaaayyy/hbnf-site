@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#292119"><title>HBNF | Standings</title>
+<link rel="icon" href="/hbnf-favicon-32.png" type="image/png"><link rel="stylesheet" href="/hbnf-bone-ink-theme.css">
+<style>
+@font-face{font-family:Cabin;src:url('/fonts/cabin-latin-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Cabin;src:url('/fonts/cabin-latin-700.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:dark;--canvas:#292119;--panel:#352b20;--ink:#f4e9d6;--muted:#d9cebb;--accent:#b4c58f;--line:#6d7354}
+*{box-sizing:border-box}body.st{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.45 Cabin,Arial,sans-serif}
+.st .wrap{max-width:1060px;margin:auto;padding:20px 18px 56px}.st h1{font-size:clamp(1.4rem,4vw,2rem);margin:0}
+.st .nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 14px}.st .nav a{min-height:44px;display:inline-flex;align-items:center;padding:9px 13px;border:1px solid var(--line);border-radius:7px;color:var(--ink);text-decoration:none;background:#3a3024;font-weight:700;font-size:.88rem}
+.st .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.st .tabs button{min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:9px;background:#3a3024;color:var(--ink);font:700 .95rem Cabin,Arial,sans-serif;cursor:pointer}
+.st .tabs button[aria-selected=true]{background:#4b5038;border-color:var(--accent)}.st button:focus-visible,.st a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.st [hidden]{display:none!important}.st h2{font-size:1.1rem;margin:0 0 10px}.st .panel{border:1px solid #6d735499;border-radius:10px;background:var(--panel);padding:14px;margin:0 0 14px;overflow-x:auto}
+.st table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:360px}.st th,.st td{text-align:left;padding:10px 8px;border-bottom:1px solid #6d735477}
+.st th{color:var(--accent);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}.st tbody tr:last-child td{border-bottom:0}.st .n{text-align:right}.st .pos{font-weight:700;color:var(--accent)}.st .small{font-size:.8rem;color:var(--muted)}
+.st .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+@media(max-width:600px){.st .wrap{padding:14px 10px 36px}.st table{min-width:0;font-size:.82rem}.st th,.st td{padding:8px 4px}}
+</style><style>html,body{background:#292119;color:#f4e9d6}*{text-shadow:none!important}select,input[type=date],input[type=text],input[type=number],input[type=search],textarea{background-color:#32271d;color:#f4e9d6}input[type=range]{accent-color:#b4c58f}</style></head><body class="st"><main class="wrap"><h1>HB Night Flyers</h1>
+<nav class="nav" aria-label="HBNF sections"><a href="/live">Live Round</a><a href="/glow.html">Glow Doubles</a><a href="/skins.html">Skins</a><a href="/hbnf-cart.html">Cart Control</a></nav>
+<div class="tabs" role="tablist" aria-label="Standings"><button type="button" role="tab" data-t="all" aria-selected="true">Overall</button><button type="button" role="tab" data-t="glow" aria-selected="false">Glow</button><button type="button" role="tab" data-t="skins" aria-selected="false">Skins</button><button type="button" role="tab" data-t="tags" aria-selected="false">Tags</button></div>
+<div id="out"></div><p class="small" id="age"></p></main>
+<script>
+(function(){'use strict';
+var BASE='https://phcpbvuqibyarpfrftgx.supabase.co',KEY='sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC',tab='all',S=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function played(p){return(p.scores||[]).filter(function(s){return s!==''&&s!=null&&!isNaN(Number(s))})}
+function total(p){return played(p).reduce(function(a,s){return a+Number(s)},0)}
+function alias(a){return function(n){n=String(n||'').trim();if(!n)return'';var k=Object.keys(a||{});for(var i=0;i<k.length;i++){if(k[i].toLowerCase()===n.toLowerCase())return String(a[k[i]]).trim()}return n}}
+function members(p){var l=(p.partner1||p.partner2)?[p.partner1,p.partner2]:String(p.name||'').split(/\s*(?:\/|&|\band\b)\s*/i);return l.map(function(s){return String(s||'').trim()}).filter(Boolean)}
+function has(x,k){return Array.isArray(x)?x.indexOf(k)>=0:!!(x&&x[k])}
+function build(st){
+ var g=st.glow||{},sk=st.skins||{},al=alias(g.playerAliases),P={};
+ function pl(n){n=al(n);if(!n)return null;return P[n]||(P[n]={n:n,gw:0,gr:0,gbest:null,gsum:0,gh:0,sk:0,sf:0,sb:0,ace:0,wks:{}})}
+ Object.keys(g.weeks||{}).forEach(function(k){var w=g.weeks[k];if(!w||has(g.deletedWeeks,k))return;if(w.aceWinner){String(w.aceWinner).split(/\s*(?:\/|,)\s*/).forEach(function(nm){var x=pl(nm);if(x)x.ace++})}
+  var ps=(w.players||[]).filter(function(p){return!p.removed&&played(p).length>=18});if(!ps.length)return;
+  var best=Math.min.apply(null,ps.map(total));
+  ps.forEach(function(p){var t=total(p);members(p).forEach(function(m){var x=pl(m);if(!x)return;x.gr++;x.gsum+=t;if(x.gbest===null||t<x.gbest)x.gbest=t;if(w.scoresLocked&&t===best)x.gw++})})});
+ var weeks=0;
+ Object.keys(sk.weeks||{}).forEach(function(k){var w=sk.weeks[k];if(!w||has(sk.deletedWeeks,k)||!w.finalized)return;weeks++;
+  ['front','back'].forEach(function(side){var b=w[side];if(!b)return;(b.cards||[]).forEach(function(c){
+   var lines=String(side==='front'?c.playersText:c.teamsText||'').split('\n').map(function(s){return s.trim()}).filter(Boolean);
+   Object.keys(c.winners||{}).forEach(function(h){if(h==='tb')return;var id=c.winners[h],m=/_(?:p|team)_(\d+)$/.exec(id||'');if(!m)return;var ln=lines[+m[1]];if(!ln)return;
+    ln.split(/\s*(?:\/|&)\s*/).forEach(function(nm){var x=pl(nm);if(x){x.sk++;if(side==='front')x.sf++;else x.sb++}})});
+  });if(b.aceWinner){String(b.aceWinner).split(/\s*(?:\/|,)\s*/).forEach(function(nm){var x=pl(nm);if(x)x.ace++})}})});
+ var tags={};((st.bagTags||{}).players||[]).forEach(function(p){tags[al(p.name)]=p.tag});
+ Object.keys(tags).forEach(function(n){pl(n)});
+ var rows=Object.keys(P).map(function(k){var x=P[k];x.tag=tags[k]==null?null:tags[k];return x});
+ return{rows:rows,weeks:weeks};
+}
+function tbl(cols,rows){return'<table><thead><tr>'+cols.map(function(c){return'<th'+(c[2]?' class="n"':'')+'>'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>'+(rows.map(function(r,i){return'<tr><td class="pos">'+(i+1)+'</td>'+cols.slice(1).map(function(c){return'<td'+(c[2]?' class="n"':'')+'>'+esc(c[1](r))+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="'+cols.length+'">-</td></tr>')+'</tbody></table>'}
+function panel(t,cols,rows){return'<div class="panel"><h2>'+t+'</h2>'+tbl(cols,rows)+'</div>'}
+function by(f,d){return function(a,b){return(d?f(b)-f(a):f(a)-f(b))||a.n.localeCompare(b.n)}}
+function render(){
+ if(!S)return;var R=S.rows.slice(),h='';
+ function top(f,d,filter){return R.filter(filter||function(){return true}).sort(by(f,d))}
+ if(tab==='all'){
+  var o=R.slice().sort(function(a,b){return b.gw-a.gw||b.sk-a.sk||b.ace-a.ace||a.n.localeCompare(b.n)});
+  h=panel('Overall',[['#'],['Player',function(r){return r.n}],['Tag',function(r){return r.tag==null?'-':r.tag},1],['Glow wins',function(r){return r.gw},1],['Skins',function(r){return r.sk},1],['Aces',function(r){return r.ace},1]],o);
+ }else if(tab==='glow'){
+  h='<div class="grid">'+panel('Wins',[['#'],['Player',function(r){return r.n}],['Wins',function(r){return r.gw},1]],top(function(r){return r.gw},1,function(r){return r.gw>0}))
+  +panel('Best round',[['#'],['Player',function(r){return r.n}],['Strokes',function(r){return r.gbest},1]],top(function(r){return r.gbest},0,function(r){return r.gbest!==null}))
+  +panel('Average round',[['#'],['Player',function(r){return r.n}],['Avg',function(r){return(r.gsum/r.gr).toFixed(1)},1],['Rounds',function(r){return r.gr},1]],top(function(r){return r.gsum/r.gr},0,function(r){return r.gr>=3}))
+  +panel('Rounds played',[['#'],['Player',function(r){return r.n}],['Rounds',function(r){return r.gr},1]],top(function(r){return r.gr},1,function(r){return r.gr>0}))+'</div>';
+ }else if(tab==='skins'){
+  h='<div class="grid">'+panel('Skins',[['#'],['Player',function(r){return r.n}],['Skins',function(r){return r.sk},1]],top(function(r){return r.sk},1,function(r){return r.sk>0}))
+  +panel('Front nine',[['#'],['Player',function(r){return r.n}],['Skins',function(r){return r.sf},1]],top(function(r){return r.sf},1,function(r){return r.sf>0}))
+  +panel('Back nine',[['#'],['Player',function(r){return r.n}],['Skins',function(r){return r.sb},1]],top(function(r){return r.sb},1,function(r){return r.sb>0}))
+  +panel('Aces',[['#'],['Player',function(r){return r.n}],['Aces',function(r){return r.ace},1]],top(function(r){return r.ace},1,function(r){return r.ace>0}))+'</div>';
+ }else{
+  h=panel('Bag tags',[['#'],['Player',function(r){return r.n}],['Tag',function(r){return r.tag},1]],top(function(r){return r.tag},0,function(r){return r.tag!=null}));
+ }
+ document.getElementById('out').innerHTML=h;
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(b){b.addEventListener('click',function(){tab=b.getAttribute('data-t');Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(x){x.setAttribute('aria-selected',x===b?'true':'false')});location.hash=tab;render()})});
+var hh=location.hash.slice(1);if(['all','glow','skins','tags'].indexOf(hh)>=0){tab=hh;Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(x){x.setAttribute('aria-selected',x.getAttribute('data-t')===tab?'true':'false')})}
+function load(){fetch(BASE+'/rest/v1/league_state?select=state_json,updated_at&id=eq.1',{headers:{apikey:KEY,Authorization:'Bearer '+KEY},cache:'no-store'})
+ .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(a){S=build(a[0].state_json);render();document.getElementById('age').textContent=''})
+ .catch(function(){document.getElementById('age').textContent='Offline'})}
+load();setInterval(load,60000);
+})();
+</script></body></html>

@@ -1,0 +1,7 @@
+{
+  "name": "hbnf-edge",
+  "main": "index.js",
+  "compatibility_date": "2026-01-01",
+  "account_id": "e3bc6b78f1104fa0c2a01245084594cf",
+  "services": [{ "binding": "HBNF", "service": "hbnf" }]
+}
