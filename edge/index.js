@@ -18,11 +18,11 @@ const ACE_CSS = `.status{flex-wrap:wrap}
 @media(min-width:860px) and (max-height:820px){.hero{padding:10px 14px!important}.hero .meta{margin:2px 0 6px!important}.card h3{margin-bottom:6px!important}}
 @media(min-width:1000px){.main .card:has(.row){column-count:2;column-gap:28px}.main .card:has(.row)>h3,.main .card:has(.row)>.sel{column-span:all}.main .card:has(.row)>.head{display:none}.main .card:has(.row) .row,.main .card:has(.row) .hl{break-inside:avoid}}`;
 const EMBED_CSS = `html.is-embedded .top .brand{display:none!important}
-html.is-embedded .top .wrap{display:flex!important;justify-content:flex-end!important;padding-top:3px!important;padding-bottom:3px!important}
+html.is-embedded .top .wrap{display:flex!important;justify-content:flex-end!important;padding-top:2px!important;padding-bottom:2px!important}
 html.is-embedded .top{position:static!important}
-html.is-embedded .mbtn{min-height:36px!important;padding:6px 16px!important}
+html.is-embedded .mbtn{min-height:30px!important;padding:3px 14px!important;font-size:14px!important}
 html.is-embedded .msheet a[href*="localrootsdg.com"]{display:none!important}
-html.is-embedded .status{margin:10px 0!important;padding:10px 14px!important}
+html.is-embedded .status{margin:6px 0 8px!important;padding:10px 14px!important}
 html.is-embedded .tabs{margin-bottom:10px!important}`;
 const inject = (isHome) => EMBED_JS + "<style>" + EMBED_CSS + (isHome ? "\n" + ACE_CSS : "") + "</style>";
 const ACE_FN = `function __aceChip(m){var a=m&&m.ace;if(!a||!a.ledger||!a.ledger.length)return;var s=$("status"),c=$("acechip");if(!c){c=document.createElement("div");c.id="acechip";c.className="acechip";s.appendChild(c)}var rt=a.ledger[a.ledger.length-1].retainer;c.innerHTML='<div>Ace pot<b>'+usd(a.main)+'</b></div><span>Reserve<i>'+usd(a.reserve)+'</i></span><span>Retainer<i>'+usd(rt)+'</i></span>'}
