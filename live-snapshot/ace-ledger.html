@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ace ledger</title><style>
+:root{color-scheme:dark}body{margin:0;background:#07110a;color:#e9f5ea;font:16px/1.4 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+a.b{color:#9ad7a3;text-decoration:none;font-size:14px}
+h1{font-size:18px;margin:8px 0 16px;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.c{background:#0e1d12;border:1px solid #1f3a26;border-radius:12px;padding:12px}
+.c small{display:block;color:#8fb597;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.c b{display:block;font-size:26px;margin:4px 0 8px}
+.bar{height:4px;background:#1b2f20;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:#58c36e}
+.c em{display:block;font-style:normal;font-size:12px;color:#8fb597;margin-top:4px;min-height:16px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+th{color:#8fb597;font-weight:500;font-size:12px;text-align:right;padding:6px 4px;border-bottom:1px solid #1f3a26}
+td{padding:8px 4px;text-align:right;border-bottom:1px solid #132418}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+.up{color:#58c36e}.dn{color:#f0b86e}
+</style><style>html,body{background:#292119;color:#f4e9d6}*{text-shadow:none!important}select,input[type=date],input[type=text],input[type=number],input[type=search],textarea{background-color:#32271d;color:#f4e9d6}input[type=range]{accent-color:#b4c58f}</style></head><body><main><a class="b" href="/">&larr; Back</a><h1>Ace ledger</h1><div class="g" id="g"></div><table><thead><tr><th>Date</th><th></th><th>Ace pot</th><th>Reserve</th><th>Retainer</th></tr></thead><tbody id="t"></tbody></table></main><script>
+(function(){function m(v){return '$'+Math.round(v).toLocaleString('en-US')}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+fetch('/ace-pot.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+var at=j.mainTarget||Math.ceil((j.glow+200)/100)*100,rt=j.reserveTarget;
+var cs=[['Ace pot',j.glow,at],['Reserve',j.reserve,rt],['Retainer',j.retainer,null]],g=document.getElementById('g');
+cs.forEach(function(c){var d=el('div','c');d.appendChild(el('small','',c[0]));d.appendChild(el('b','',m(c[1])));
+if(c[2]){var b=el('div','bar'),i=el('i');i.style.width=Math.min(100,Math.round(c[1]/c[2]*100))+'%';b.appendChild(i);d.appendChild(b);d.appendChild(el('em','',m(c[2])))}else{d.appendChild(el('em','',''))}
+g.appendChild(d)});
+var t=document.getElementById('t');
+(j.ledger||[]).slice().reverse().forEach(function(e){var tr=el('tr');
+var dt=new Date(e.d+'T12:00:00');tr.appendChild(el('td','',dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})));
+var ev=e.ev==='ACE'?'Ace '+'−'+m(-e.amt):e.ev==='ROUND'?'+'+m(e.amt):'Open';
+tr.appendChild(el('td',e.ev==='ACE'?'dn':e.ev==='ROUND'?'up':'',ev));
+tr.appendChild(el('td','',m(e.ace)));tr.appendChild(el('td','',m(e.reserve)));tr.appendChild(el('td','',m(e.retainer)));t.appendChild(tr)})
+}).catch(function(){document.getElementById('g').textContent='Offline'})})();
+</script></body></html>

@@ -1,0 +1,18 @@
+{
+  "snapshot_utc": "2026-11-20T21:24:52Z",
+  "account": "e3bc6b78f1104fa0c2a01245084594cf",
+  "zone": "f126298df13dcb1d8b58b62b47f52a20",
+  "hbnf_active_version": "1fedce2a-84f5-43e4-9b13-a648efb1a51c (v438, known good; code is NOT in this repo)",
+  "domains": {
+    "hbnightflyers.com": "hbnf-edge"
+  },
+  "routes": {
+    "hbnightflyers.com": "hbnf-edge",
+    "hbnightflyers.com/hbnf-cart*": "hbnf-cart2-private-stage-20261010",
+    "hbnightflyers.com/guest/hbnf-cart/*": "hbnf-cart2-private-stage-20261010",
+    "hbnightflyers.com/firmware/opal-updater/*": "hbnf-opal-ipk-1-2-1",
+    "hbnightflyers.com/firmware/opal-updater/1.2.2/*": "hbnf-opal-ipk-1-2-2",
+    "hbnightflyers.com/firmware/opal-updater/1.2.3/*": "hbnf-opal-ipk-1-2-3",
+    "hbnightflyers.com/firmware/matrix/stable/*": "hbnf-matrix-firmware-stable"
+  }
+}
