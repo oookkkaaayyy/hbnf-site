@@ -8,7 +8,15 @@ const EMBED_JS = `<script>try{if(self!==top)document.documentElement.classList.a
 const ACE_CSS = `.status{flex-wrap:wrap}
 .acechip{margin-left:auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:2px 16px;text-align:right}
 .acechip b{font-size:22px;font-weight:800;color:#b7c98f;margin-left:6px}
-.acechip span{font-size:13px;opacity:.85}.acechip span i{font-style:normal;font-weight:700;opacity:1;margin-left:4px}`;
+.acechip span{font-size:13px;opacity:.85}.acechip span i{font-style:normal;font-weight:700;opacity:1;margin-left:4px}
+.side:empty{display:none}.cols>.main:only-child{margin-right:0}
+@media(min-width:760px){.tg{width:33.3333%}}
+@media(min-width:1100px){.wrap{max-width:1240px}}
+@media(min-width:1180px){.tg{width:25%}}
+.cols:has(.side:empty) .main{margin-right:0}
+@media(min-width:860px){body{min-height:0!important;padding-bottom:72px!important}.row{min-height:42px}.status{margin:10px 0 8px!important;padding:10px 14px!important}.tabs{margin-bottom:10px!important}.tabs button{min-height:40px!important}.card{padding:14px!important;margin-bottom:12px!important}.hero .big{font-size:28px!important;line-height:1.1!important}.top .wrap{padding-top:2px;padding-bottom:2px}.foot{margin:6px 0 0!important}.sel{margin-bottom:6px!important}}
+@media(min-width:860px) and (max-height:820px){.hero{padding:10px 14px!important}.hero .meta{margin:2px 0 6px!important}.card h3{margin-bottom:6px!important}}
+@media(min-width:1000px){.main .card:has(.row){column-count:2;column-gap:28px}.main .card:has(.row)>h3,.main .card:has(.row)>.sel{column-span:all}.main .card:has(.row)>.head{display:none}.main .card:has(.row) .row,.main .card:has(.row) .hl{break-inside:avoid}}`;
 const EMBED_CSS = `html.is-embedded .top .brand{display:none!important}
 html.is-embedded .top .wrap{display:flex!important;justify-content:flex-end!important;padding-top:3px!important;padding-bottom:3px!important}
 html.is-embedded .top{position:static!important}
