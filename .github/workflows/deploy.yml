@@ -1,7 +1,8 @@
 name: Deploy
+# DISABLED on push: this repo is NOT in sync with the live worker (v438+) and its assets.
+# Deploying from here removed assets and regressed code on 2026-11-20 (rolled back).
+# Only run manually after the repo is reconciled with live.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 jobs:
   deploy:
