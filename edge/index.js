@@ -30,7 +30,18 @@ html.is-embedded .tabs{margin-bottom:10px!important}`;
 const inject = (isHome) => EMBED_JS + "<style>" + EMBED_CSS + (isHome ? "\n" + ACE_CSS : "") + "</style>";
 const ACE_FN = `function __aceChip(m){var a=m&&m.ace;if(!a||!a.ledger||!a.ledger.length)return;var s=$("status"),c=$("acechip");if(!c){c=document.createElement("div");c.id="acechip";c.className="acechip";s.appendChild(c)}var rt=a.ledger[a.ledger.length-1].retainer;c.innerHTML='<div>Ace pot<b>'+usd(a.main)+'</b></div><span>Reserve<i>'+usd(a.reserve)+'</i></span><span>Retainer<i>'+usd(rt)+'</i></span>'}
 `;
+const DN_FN = String.raw`var __DNf={},__DNa={},__DNd={};
+function __dnBuild(g,tags){var full={};function add(v){v=String(v==null?"":v).replace(/\s+/g," ").trim();if(!v||/[&\/]/.test(v))return;full[v.toLowerCase()]=v}
+function walk(o,d){if(!o||d>9)return;if(Array.isArray(o)){o.forEach(function(x){walk(x,d+1)});return}if(typeof o!=="object")return;for(var k in o){var v=o[k];if((k==="partner1"||k==="partner2"||k==="name"||k==="player")&&typeof v==="string")add(v);else if(v&&typeof v==="object")walk(v,d+1)}}
+walk(g,0);walk(tags,0);var al=g.playerAliases||{};__DNa={};for(var a in al){__DNa[a.toLowerCase()]=String(al[a]);add(al[a])}
+var grp={};Object.keys(full).forEach(function(k){var t=full[k].split(" ");if(t.length>1){var f=t[0].toLowerCase();(grp[f]=grp[f]||[]).push(k)}});__DNd={};
+Object.keys(grp).forEach(function(f){var ks=grp[f];if(ks.length<2)return;ks.forEach(function(k){var t=full[k].split(" "),last=t[t.length-1].toLowerCase(),L=1;while(L<last.length&&ks.some(function(o){if(o===k)return false;var u=full[o].split(" "),ol=u[u.length-1].toLowerCase();return ol.slice(0,L)===last.slice(0,L)}))L++;var nm=t[0].charAt(0).toUpperCase()+t[0].slice(1);var ls=t[t.length-1];__DNd[k]=nm+" "+ls.charAt(0).toUpperCase()+ls.slice(1,L)+(L<ls.length?".":"")})})}
+function __dn(n){n=String(n==null?"":n).replace(/\s+/g," ").trim();if(!n)return"";var k=n.toLowerCase();if(__DNa[k]){n=__DNa[k].replace(/\s+/g," ").trim();k=n.toLowerCase()}if(__DNd[k])return __DNd[k];var f=n.split(" ")[0];return f.charAt(0).toUpperCase()+f.slice(1)}`;
 const EDITS = [
+  ['function teamName(t){return t.names.join(" &amp; ")}', DN_FN + 'function teamName(t){return t.names.map(__dn).join(" &amp; ")}'],
+  ['function buildModel(g,tags){', 'function buildModel(g,tags){try{__dnBuild(g,tags)}catch(e){}'],
+  ['esc(p.name)', 'esc(__dn(p.name))'], ['esc(p.name)', 'esc(__dn(p.name))'], ['esc(p.name)', 'esc(__dn(p.name))'],
+  ['esc(x.name)', 'esc(__dn(x.name))'], ['esc(r.n)', 'esc(__dn(r.n))'],
   ["<span class=\"'+cls+'\">'+lab+'</span><em>'+par+'</em>", "<em>'+par+'</em><span class=\"'+cls+'\">'+lab+'</span>"],
   ['function renderStatus(m){', ACE_FN + 'function renderStatus(m){try{__aceChip(m)}catch(e){}'],
   ['<button type="button" role="tab" id="t-ace" data-tab="ace" aria-selected="false">Ace Pot</button>', ''],
