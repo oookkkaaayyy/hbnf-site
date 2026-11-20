@@ -1,13 +1,51 @@
 // hbnf-edge: thin front worker for hbnightflyers.com. Source of truth for what is deployed as "hbnf-edge".
-// It calls the untouched live worker "hbnf" through a service binding and injects embedded-mode CSS
-// (hides the HBNF brand block when the page is framed inside localrootsdg.com).
+// Calls the untouched live worker "hbnf" (service binding HBNF) and adjusts the HTML it returns:
+//  1. embedded mode (framed inside localrootsdg.com): hide the HBNF brand block, slim header
+//  2. league page: Ace Pot is no longer a tab; its numbers live in the always-visible status banner
+// Every text replacement is skipped (CSS only) if any marker is missing, so a change to hbnf cannot break the page.
 // Deploy: edge/DEPLOY.md. Never modify or redeploy "hbnf" itself.
-const SNIP = `<script>try{if(self!==top)document.documentElement.classList.add('is-embedded')}catch(e){document.documentElement.classList.add('is-embedded')}<\/script><style>html.is-embedded .top .brand{display:none!important}html.is-embedded .top .wrap{display:flex!important;justify-content:flex-end!important;padding-top:6px!important;padding-bottom:6px!important}html.is-embedded .top{position:static!important}html.is-embedded .msheet a[href*="localrootsdg.com"]{display:none!important}</style>`;
+const EMBED_JS = `<script>try{if(self!==top)document.documentElement.classList.add('is-embedded')}catch(e){document.documentElement.classList.add('is-embedded')}<\/script>`;
+const ACE_CSS = `.status{flex-wrap:wrap}
+.acechip{margin-left:auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:2px 16px;text-align:right}
+.acechip b{font-size:22px;font-weight:800;color:#b7c98f;margin-left:6px}
+.acechip span{font-size:13px;opacity:.85}.acechip span i{font-style:normal;font-weight:700;opacity:1;margin-left:4px}`;
+const EMBED_CSS = `html.is-embedded .top .brand{display:none!important}
+html.is-embedded .top .wrap{display:flex!important;justify-content:flex-end!important;padding-top:3px!important;padding-bottom:3px!important}
+html.is-embedded .top{position:static!important}
+html.is-embedded .mbtn{min-height:36px!important;padding:6px 16px!important}
+html.is-embedded .msheet a[href*="localrootsdg.com"]{display:none!important}
+html.is-embedded .status{margin:10px 0!important;padding:10px 14px!important}
+html.is-embedded .tabs{margin-bottom:10px!important}`;
+const inject = (isHome) => EMBED_JS + "<style>" + EMBED_CSS + (isHome ? "\n" + ACE_CSS : "") + "</style>";
+const ACE_FN = `function __aceChip(m){var a=m&&m.ace;if(!a||!a.ledger||!a.ledger.length)return;var s=$("status"),c=$("acechip");if(!c){c=document.createElement("div");c.id="acechip";c.className="acechip";s.appendChild(c)}var rt=a.ledger[a.ledger.length-1].retainer;c.innerHTML='<div>Ace pot<b>'+usd(a.main)+'</b></div><span>Reserve<i>'+usd(a.reserve)+'</i></span><span>Retainer<i>'+usd(rt)+'</i></span>'}
+`;
+const EDITS = [
+  ['function renderStatus(m){', ACE_FN + 'function renderStatus(m){try{__aceChip(m)}catch(e){}'],
+  ['<button type="button" role="tab" id="t-ace" data-tab="ace" aria-selected="false">Ace Pot</button>', ''],
+  ["sh=aceCard(m)+'<div class=\"card\"><h3>Standings</h3>'", "sh='<div class=\"card\"><h3>Standings</h3>'"],
+];
+function transform(html) {
+  if (html.indexOf("</head>") === -1) return html;
+  let out = html;
+  if (EDITS.every(([from]) => out.indexOf(from) !== -1) && out.indexOf("__aceChip") === -1) {
+    for (const [from, to] of EDITS) out = out.replace(from, () => to);
+  }
+  out = out.replace("</head>", () => inject(true) + "</head>");
+  return out;
+}
 export default {
   async fetch(request, env, ctx) {
     const resp = await env.HBNF.fetch(request);
     const ct = resp.headers.get("content-type") || "";
     if (request.method !== "GET" || !ct.includes("text/html")) return resp;
-    return new HTMLRewriter().on("head", { element(el) { el.append(SNIP, { html: true }); } }).transform(resp);
+    const url = new URL(request.url);
+    if (url.pathname !== "/" && url.pathname !== "/index.html") {
+      const html = await resp.text();
+      const h = new Headers(resp.headers); h.delete("content-length"); h.delete("etag"); h.delete("content-encoding");
+      return new Response(html.indexOf("</head>") === -1 ? html : html.replace("</head>", () => inject(false) + "</head>"), { status: resp.status, headers: h });
+    }
+    const html = await resp.text();
+    const h = new Headers(resp.headers); h.delete("content-length"); h.delete("etag"); h.delete("content-encoding");
+    return new Response(transform(html), { status: resp.status, headers: h });
   }
 };
