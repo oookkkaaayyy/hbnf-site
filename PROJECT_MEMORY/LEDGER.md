@@ -50,3 +50,8 @@ OPEN
 - Sprint plan: ROADMAP.md; launch prompts: LAUNCH_PROMPTS.md.
 ## 7. Continuity system (DONE 2026-11-21)
 - PROJECT_MEMORY canonical; read-first and document-as-you-go mandate installed in: hbnf-site and local-roots AGENTS.md/CLAUDE.md and .claude hooks (Stop hook hbnf-site), PR template and memory-check CI (hbnf-site), auto-log Action, Codex global AGENTS.md, 6 ChatGPT projects, Claude.ai HBNF Website project, Claude memory, Drive START_HERE, COORDINATOR_STATE and MASTER_INDEX banners.
+
+## 2026-11-21 01:30 PT cart underglow and UV (owner-confirmed UV ok)
+- Live Elite 192.168.77.10 outputs now: pin16 512 LEDs matrix; type 80 DDP to aux 192.168.77.11 (512..534, carries UV; REQUIRED, removing it killed UV); direct pin12 WS281x 22 LEDs (534..556, order 2, seg 2 mirrors seg 1). Config backups on Mac work dir: elite_cfg_live_before_ddp_restore_20261121.json, aux_cfg_live_20261121.json.
+- Underglow still dim (owner). Tests: solid white 255 on Elite IO12, IO4, IO2, IO13 and aux IO16, IO27 gave no change; dim glow ignores data. Diagnosis: strip not receiving data; most likely ground or power return at the strip (aux right GND white and VCC red) or wrong terminal. Software side exhausted.
+- Lesson: never set aux lor 2 (blocks DDP and UV). Mac device_bash now reaches 192.168.77.x directly (no browser approvals).
