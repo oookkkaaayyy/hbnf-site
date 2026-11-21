@@ -10,3 +10,5 @@
 2026-11-21 | Enforcement | Added PR check workflow memory-check.yml (fails PRs that change non-docs files without a PROJECT_MEMORY change) to hbnf-site; SessionStart reminder hook added to local-roots.
 
 2026-11-21 | Roadmap | Wrote ROADMAP.md (lanes A-E, time boxes, schedule) and LAUNCH_PROMPTS.md; LEDGER sections 6-7 added (repo hygiene, continuity system).
+
+2026-11-21 | Conductor | Added CONDUCTOR.md (automatic 3-hourly sprint runner protocol), SPRINT_STATUS.md, LOCK.md; scheduled task created to fire runs through Mon 18:00 PT.
