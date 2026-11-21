@@ -29,3 +29,4 @@
 2026-11-21 | Andrew: documentation as you go is nonnegotiable for every client; backfill and full documentation required; authorized full computer/tool control (no spend, no external communication). Implemented: change discipline, Stop hook, PR template, auto-log, Codex global AGENTS.md. LEDGER.md is the single canonical state; STATE pages and MASTER_INDEX are secondary.
 - 2026-11-21: keep Elite DDP output to aux (UV depends on it); underglow gets a parallel direct IO12 output; probe pins were removed.
 - 2026-11-21: underglow = direct Elite IO12 output at 512 with its own maxpwr 1300; keep every LED bus maxpwr non-zero when any bus has a limit.
+- 2026-11-21: Multiplayer games use a dedicated GET /hbnf/g endpoint (not JSON state POSTs) for low latency; slots are claimed per random client id; Opal serves the controller at /mission-control-local/play/index.html with a QR on the lobby.
