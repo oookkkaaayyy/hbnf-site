@@ -1,0 +1,27 @@
+# DECISIONS (append-only, newest last). Format: date | decision | source
+
+## Glow and league
+2026-11-11 | Glow payout: $10 entry, $3 to ace pot, $7 to winning team. UDisc is where scores live; end goal UDisc populates HBNF with no direct score entry | Andrew
+2026-11-12 | Glow rounds Tuesday ~5:30 PM, done by 8:30 PM; site must work on iPhone and iPad Mini 2 | Andrew
+2026-11-15 | Matrix must not depend on a page being open; one-off rounds (Mission Control "tag round?" checkbox, auto-end after 1 hour, kept out of standings) | Andrew
+2026-11-17 | Ace pot method: reserve reaches $200 floor before main grows; targets round $100 multiples; $100 retainer outside pot; next target = pot + $200 (first $600); displayed ace pot equals winner payout; ledger on its own menu screen | Andrew
+2026-11-17 | Top priority: accurate records across site, Matrix and UDisc; tags computed hole by hole during rounds; manual post-round steps unsustainable | Andrew
+2026-11-20 | HBNF shows first names only (last initial on conflicts); Cart Control button removed from HBNF until guest mode exists | Andrew
+## Cart and Matrix
+2026-11-14 | Stop adding Matrix animations; refine the ~30 existing for nuance and sound response | Andrew
+2026-11-15 | Matrix scores par-relative only, HOLE x before leaderboard, no "#" on tags, ACE and WINNERS celebrations very energetic, N never reads as M | Andrew
+2026-11-15 | UV stays on SP803E; single address on hbnightflyers.com; no second app; not buying spare controller, router, Supabase Pro | Andrew
+2026-11-18 | Slow animations fixed not removed; multi-second setting delay unacceptable; guest control on by default without heavy quota | Andrew
+## Local Roots
+2026-11-11 | List as many safe SoCal events as possible; missing known events are failure; blanket approval to expand | Andrew
+2026-11-19 | Business: cover costs, not income; club merch standing shop, no EIN demands on clubs; chapters later; TechDisc net with HB Disc Golf Course shop considered | Andrew
+2026-11-20 | HBNF is in main nav and is the real site framed; brand Cabin, no serif, no blue; holistic overhaul not iterative | Andrew
+## D&U
+2026-11-18 | Dye Studio and stencil are the public face; D&U page leads with big stencil gallery and one make-a-stencil entry; old request form dropped | Andrew
+2026-11-19 | Approved AI stencil route (OpenAI image API, prompt variants, Cricut compiler, watermark, per-visitor limits, hard spend cap); stencil strictly B/W, no text, inside 170 mm safe zone (213 mm disc), no invert, no shape library; adjustments cost no tokens | Andrew
+2026-11-19 | Dye Studio: plastics Star, Champion, Glow only; no sliders, no reordering; layering and blending both accurate and plastic-aware; Rim optional property of disc; no Box; no color codes publicly; never say "dip" | Andrew
+2026-11-19 | Pricing thinking: stencil about $15 base; Dye Studio $15 up to three colors, small upcharge for blends | Andrew
+2026-11-20 | He paints dye with acetone-based solution; owns full ProChem set, iDye Poly, UV Blast Red, Green, Blaze Orange and clear | Andrew
+2026-11-20 | Stencil session must persist until manually closed; nothing auto-generates on photo select; gesture crop, no sliders | Andrew
+2026-11-20 | Sprint directive: use usage reset to FULLY integrate remaining roadmap with fidelity; rebuild rather than polish; priorities by user impact and preventing real failures | Andrew
+2026-11-20 | Continuity directive: build a foolproof system so every chat and client is fully up to speed; mandate review first (this folder) | Andrew

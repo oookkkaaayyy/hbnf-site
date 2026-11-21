@@ -1,0 +1,34 @@
+# OWNER RULES (Andrew). Source: his statements, dated where known.
+
+## Communication
+- Formal, efficient prose. No em dashes ever. Short results-only replies; no essays, no process narration, no recaps.
+- Copy-paste text goes in code blocks. Decision information goes in the chat itself, with a recommendation; never send him to another file to find it.
+- Coordinator/AKS-style sessions: start replies with "Done and ready for grading" or "Not done".
+- Never end by listing what is not done when it can still be done. Do all possible work before replying. No "I'll do X next" endings.
+- Do not push blockers onto him; find a way to enable yourself (browsers, connectors, computer control). Standing permission: terminal and computer control on his Mac for this work.
+- Do not ask him for facts retrievable from Drive, GitHub, Supabase, Cloudflare or this folder. He is a layman for the stack: any manual step needs click-by-click instructions matching his real screen; describe hardware by color and place.
+- Do not decide personal things for him (e.g. telling him to go to bed).
+
+## Standing approvals
+- Blanket approval (2026-11-11): on this work, expand scope and proceed to completion; assume recommendations are approved; provided no added cost and no external communication.
+- Standing permission to build and flash vetted firmware on the cart with a rollback ready (2026-11-17). Standing permission to delete genuinely unneeded files (2026-11-18). Full access granted to Claude and ChatGPT/Codex.
+- Still required: no added monthly cost (no Supabase Pro etc.), no external communication, no buying hardware he has not approved, no data deletion by any automated action unless deletion is the actual intent (updating scores or tags).
+
+## Public surfaces (nonnegotiable)
+- No explanatory sentences, summaries, taglines, how-it-works blurbs, helper captions or instructional filler on any public site, tool, page or brand material. Data and short factual labels only. Violation risks him cancelling.
+- Brand: Cabin font, desert/earth palette, no serif, no blue. D&U logo uses the LR dark ink color.
+- Default layouts fit one screen without scrolling (use width, columns, compact sizing); scroll only when genuinely too small. Works on iPhone, iPad Pro, iPad mini (iOS 12) and desktop.
+- Never overstate what the stencil tool or any feature can do in UI, previews or screenshots; show real output; label mocked content plainly.
+
+## Engineering
+- Claude owns UX/UI and engineering across LR, D&U and HBNF. Prefer a surgical root-cause fix over observe-and-repeat. Rebuild rather than polish a bad foundation.
+- Automation must be lean plain scripts on free services, not AI. At most one notification per real incident.
+- Every prompt for ChatGPT/Codex/Claude must be self-contained, require no manual setup from him, and state whether to use a new Work, Codex or regular Chat conversation. Goal-ledger format: end goal, metric now vs target, this pass, time budget, stop rule (two zero-progress passes), short report.
+- Hardware: ground advice in his exact hardware (Gledopto Elite 4D-EXMU, SP803E, GL.iNet Opal GL-SFT1200); no generic troubleshooting.
+- Matrix text: never scroll, single-LED strokes, par-relative scores only, no "#" before tag numbers, N must never read as M, full names not abbreviations.
+- Prefers genuinely impactful purchases surfaced with the improvement; will not buy a spare controller or different router.
+
+## Paste for ChatGPT (project instructions, one time)
+```
+Before doing anything in this project, read the private GitHub repo oookkkaaayyy/hbnf-site folder PROJECT_MEMORY in this order: START_HERE.md, OWNER_RULES.md, LEDGER.md, DECISIONS.md, INVENTORY.md, BACKLOG.md. Follow the protocol in START_HERE.md exactly. Never call anything missing or not done without searching that folder and the live systems first. Never rebuild anything the LEDGER marks done. Before ending any session, update LEDGER.md, DECISIONS.md and SESSION_LOG.md and commit.
+```
