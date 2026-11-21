@@ -1,10 +1,33 @@
 {
   "hooks": {
     "SessionStart": [
-      {"hooks": [{"type": "command", "command": "echo 'MANDATORY: read PROJECT_MEMORY/START_HERE.md and follow it. Document as you go: update LEDGER, DECISIONS, SESSION_LOG, INVENTORY with every change and commit before ending.'"}]}
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'MANDATORY: read PROJECT_MEMORY/START_HERE.md and follow it. Document as you go: update LEDGER, DECISIONS, SESSION_LOG, INVENTORY with every change and commit before ending.'"
+          }
+        ]
+      }
     ],
     "Stop": [
-      {"hooks": [{"type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/stop-check.sh\""}]}
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/stop-check.sh\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(gh api:*)",
+      "mcp__Supabase__execute_sql",
+      "mcp__Supabase__apply_migration",
+      "mcp__Cloudflare_Developer_Platform__workers_get_worker_code",
+      "mcp__Cloudflare_API__execute"
     ]
   }
 }

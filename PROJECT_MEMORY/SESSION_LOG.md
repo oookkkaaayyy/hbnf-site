@@ -20,3 +20,4 @@
 - 2026-11-21 04:30 PT: g56 kernel verification, Arcade poll tuning, network findings, SPRINT_STATUS updated; see LEDGER.
 - 2026-11-21 13:30 PT: B1 verified live DB tag functions, found purchaser next-tag unwired; see LEDGER.
 - 2026-11-21: Andrew live: standing authorization logged in DECISIONS; PR 34 merged.
+- 2026-11-21: permission rule added to .claude/settings.json per Andrew.
