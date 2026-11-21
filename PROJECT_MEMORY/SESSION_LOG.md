@@ -19,3 +19,4 @@
 - 2026-11-21 03:45 PT: A2 fixed (HTTP command path), g56 slow-kernel optimization flashed; verification of kernel 7 pending Mac reconnect.
 - 2026-11-21 04:30 PT: g56 kernel verification, Arcade poll tuning, network findings, SPRINT_STATUS updated; see LEDGER.
 - 2026-11-21 10:25 PT | lane B | B1: added read-only hbnf_next_tag_number_v1() (max manual tag + 1 = 13); projection v1 reviewed, unchanged | SQL result 13 | drop function public.hbnf_next_tag_number_v1() | verify projection on 2026-11-24 round, define purchase trigger
+- 2026-11-21 13:30 PT: B1 verified live DB tag functions, found purchaser next-tag unwired; see LEDGER.

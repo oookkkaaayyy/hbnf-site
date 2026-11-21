@@ -96,3 +96,6 @@ OPEN
 
 ## 2026-11-21 10:25 PT B1
 - HBNF DB: hbnf_next_tag_number_v1() added (returns 13 now). Provisional tags per hole already exist in hbnf_glow_tag_projection_v1; unverified live until the 2026-11-24 round. Purchase flow not built (no owner rule for what a purchase is).
+## 2026-11-21 13:30 PT B1 check (scheduled run)
+- Live HBNF DB: hbnf_glow_tag_projection_v1 (used by live hbnf worker), hbnf_matrix_tags_v1 (11 entries, hole 0), hbnf_next_tag_number_v1 (=13, max manual tag 12) exist and work. Active week 2026-11-24, projection 0 rows until scores arrive.
+- Gap: no live worker or page code calls hbnf_next_tag_number_v1 (purchaser next tag). Requires live worker edit; not done. B1 PARTIAL.

@@ -34,3 +34,4 @@
 - 2026-11-21: Elite keeps HBNFHotspot as second saved network (fallback for A4); no startup change. Arcade poll 500 ms to protect Elite Wi-Fi.
 
 - 2026-11-21: B1 helper hbnf_next_tag_number_v1() (HBNF DB, anon/authenticated execute revoked) gives the next tag number for a purchaser; projection v1 is the provisional hole-by-hole source (excludes finalized rounds; empty until scores exist).
+2026-11-21 | B1 scope | Purchaser next-tag wiring needs a live hbnf worker edit; deferred to Andrew approval (hbnf-site never deployed) | scheduled run
