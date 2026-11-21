@@ -93,3 +93,7 @@ OPEN
 - Startup (A3): no cfg change made. The HBNFHotspot entry is the Elite's fallback network, so removing it would weaken A4; leaving it.
 - Not built: cloud guest relay and hbnf.org Cart Control; Elite built-in /hbnf page has no All off or UV controls (Mission Control has them).
 - Rollback bins in elite_618wl_prep/src_g27: g55_ux, g54_games, g53_uvtest.
+
+## 2026-11-21 13:30 PT B1 check (scheduled run)
+- Live HBNF DB: hbnf_glow_tag_projection_v1 (used by live hbnf worker), hbnf_matrix_tags_v1 (11 entries, hole 0), hbnf_next_tag_number_v1 (=13, max manual tag 12) exist and work. Active week 2026-11-24, projection 0 rows until scores arrive.
+- Gap: no live worker or page code calls hbnf_next_tag_number_v1 (purchaser next tag). Requires live worker edit; not done. B1 PARTIAL.
