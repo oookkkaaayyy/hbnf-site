@@ -1,0 +1,45 @@
+# LEDGER (rewrite each session; last rewrite 2026-11-20 23:55 PT by Claude)
+Rule: DONE items are never rebuilt. Each carries date and evidence. Items marked CHECK were not verified in this rewrite; verify against live systems before acting.
+
+## 1. HBNF league site, Glow, scoring, tags
+DONE
+- UDisc to site to Matrix live score delivery: verified end to end by Andrew during the 2026-11-17 Glow round (his statement 2026-11-20). Worker hbnf v397 holds the UDisc single-redirect fix; do NOT deploy repo PR 182. Rollback chain v397, 9e9b27a1, 9d549e5c.
+- Conflict-safe score saves (compare-and-swap via RPC hbnf_save_league_state_v1, saveCoordinator in live glow.html); direct grants on league_state revoked (2026-11-12).
+- DB layer: hbnf_ace_pots_v1, hbnf_glow_tag_projection_v1, hbnf_apply_udisc_glow_week, hbnf_glow_stage_next_v1, hbnf_glow_autoclose_v1, one-off round functions and tables; UDisc event bindings through 2027-02-24 (discovered every 15 min by worker). Cron jobs (consistency every 5 min, autoclose, stage-next, matrix-live-cycle, daily backup) 0 failures over 3 days as of 2026-11-20. Daily league backup table hbnf_league_daily_backup.
+- Ace pot method approved 2026-11-17 (see DECISIONS). Display names first name only (2026-11-20). Cart Control button removed from HBNF page until guest mode is built (2026-11-20).
+- Edge worker hbnf-edge phone CSS and compact embed (hbnf-site PRs 15-18).
+OPEN
+- CHECK: tag distribution hole by hole during rounds (provisional); purchaser gets next tag number; live round page plus season and historical tables (#199); trophy race (#200); non-league pages rework; reconcile repo with live worker (never deploy this repo until reconciled; deploy workflow is manual-only).
+- Security audit of HBNF public-callable SECURITY DEFINER functions (advisor, 29 anon-executable); revoke of 4 trigger-only functions was denied by the permission classifier on 2026-11-20 and not applied.
+
+## 2. Cart and Matrix
+DONE
+- Elite (Gledopto 4D-EXMU, 192.168.77.10) firmware g28-g30 (celebration energy, 5x5 N glyph); relay v2 on the Opal; Matrix score display (par-relative, HOLE x header, ACE and WINNERS) verified live on 2026-11-17 round per Andrew.
+- Cloud: cart and aux report online (2026-11-20, desired revision 138, candidate hbnf-cart2-matrix-scores-static-e1-20261113, release hbnf-cart-elite-bridge-v1).
+- LED home-screen icon deployed to Opal 2026-11-16.
+OPEN
+- Underglow: no light since the 2026-11-20 round (worked before). Andrew is fitting ferrules on all wire ends and will report. UV works through SP803E. Data wire is on Elite IO12 (green), white ground to last OUTPUT terminal. Cloud says aux online and on; Elite pin and LED config not remotely verifiable. Permission to edit the live cart function was denied; new functions blocked by project function limit.
+- CHECK: multi-second delay on setting changes from site; guest control on by default without heavy quota use; autonomous WAN and hotspot fallback (#116); score relay outage recovery (#121); one-off rounds checkbox/auto-end/hotspot; home-screen app auto-picking LAN vs cloud; Mission Control underglow from Elite; animation nuance and audio response for the ~30 existing animations (no new animations); curated color profiles; UV per-lamp plan on SP803E.
+
+## 3. Local Roots (LR)
+DONE
+- 242 events published, 138 upcoming (2026-11-20); La Mirada and Morley coverage present; 30 sources (22 enabled); recurring series engine; publication policy tiers.
+- 2026-11-20 UI: unified header with HBNF page framed; fixed-viewport tool shells; weather quiet single line; /submit-event; event cards expandable; iOS 12 rules enforced by tests; PRs through 295 merged.
+- Security 2026-11-20: RLS enabled on lr_backup_20261110_glow; execute revoked on two trigger functions.
+OPEN
+- 991 open event_field_verification review items, 11 source_field_missing, 6 conflicts; 16 published upcoming events without venue or course; 8 sources disabled (CHECK each). PR 191 36-event candidate held pending authorization (CHECK status). CSS !important consolidation, accessibility pass, real-device iOS checks.
+
+## 4. D&U (Stencil and Dye Studio)
+DONE (2026-11-20, PRs 292-295)
+- Gallery reframed (square JPEGs, ?v=3 cache bust), dachshund finished disc shown, items 16-18 fixed.
+- Stencil page: photo step before generation, circular crop, pinch/twist/trackpad gestures, source beside design, "uses 1", "N of 3 designs left today", "Put on a disc"; permanent session persistence in IndexedDB (survives navigation, Dye round trip, reload).
+- Dye Studio iPad blank-page bug fixed (#grt slider). Wordmark uses LR dark ink.
+- Generation function du-stencil-gen v8 live (18 generations, usage logged); du-notify working (cursor current to 2026-11-20 23:15Z submission); admin Submissions, Gallery and Designs panels exist; recipes saved with files on Save.
+OPEN
+- Dye prediction accuracy (nonnegotiable before rollout): layering vs blending, plastic-aware; 1 real calibration sample; 2 open direction-of-shift mismatches (#210); build from public data, not owner samples (#62, #214). Dye depictions that differ from his real dyes (UV Blast green).
+- Stencil quality to gallery standard from his good examples; Cricut compiler checks; 170 mm safe zone; strictly black and white; spend cap and visible admin tally (log has no cost column). Real generation testable only on production (preview CORS).
+- Admin: direct download buttons for all files and recipe view (CHECK what Designs panel has).
+- Not yet verified on a real device: gesture feel, Stencil to Dye push on production.
+
+## 5. Business (private)
+- See DECISIONS 2026-11-19: in-person only, $15 stencil base, dye $15 up to three colors, merch pitch to clubs, chapters, TechDisc net. No coding for these yet.

@@ -1,0 +1,30 @@
+# START HERE (mandatory for every AI session: Claude, ChatGPT, Codex, any client)
+
+This folder is the single source of truth for Andrew's four connected projects: HB Night Flyers (HBNF league site, Glow/Skins scoring, tags), the HBNF Cart (Matrix, underglow, UV, Opal router), Local Roots (LR events calendar) and Dyed & Unattached (D&U: Stencil and Dye Studio). Repo: oookkkaaayyy/hbnf-site (private), folder PROJECT_MEMORY. A mirror pointer lives in Drive (folder 16Q4tghInjYsWIveQruPzR0bTU_6KYZLu, doc "START_HERE").
+
+## MANDATORY PROTOCOL
+
+1. READ FIRST, BEFORE ANY PLAN, BUILD, STATUS CLAIM OR TOOL CALL THAT CHANGES ANYTHING, in this order: START_HERE.md, OWNER_RULES.md, LEDGER.md, DECISIONS.md (newest 40 entries), INVENTORY.md, BACKLOG.md. Say in your first reply that you read them.
+2. NEVER call something missing, unverified, broken or not done until you have (a) searched this folder (grep), (b) searched the chat history and Drive for the topic, and (c) read the live system (Cloudflare, Supabase, device). Repo copies named live, snapshot or stored are NOT live truth.
+3. NEVER rebuild, redo or re-verify anything LEDGER marks DONE. Extend it or move to an item that is not DONE. If you believe a DONE item is wrong, bring the specific contradicting evidence to Andrew first.
+4. When Andrew says something is done, verified, approved or decided, record it in LEDGER or DECISIONS in the same session, with date and his words in brief.
+5. SESSION-END RITUAL (also every ~2 hours in long sessions): rewrite LEDGER.md to current truth (do not append), append to DECISIONS.md and SESSION_LOG.md, commit to main via the repo flow, and say so in the reply. A session is not finished until this is done.
+6. If sources conflict, precedence: Andrew's latest statement in the current chat, then LEDGER.md, then DECISIONS.md, then other docs. Fix the losing document in the same session.
+7. Anything a session creates that a future session may need (source, scripts, binaries, build inputs, exports) must be saved to GitHub or Drive and its path logged in INVENTORY.md. Never leave it only in a chat or sandbox.
+8. Do not copy data that is retrievable from Supabase, GitHub, Cloudflare or Drive onto Andrew's Mac. Mirror nothing needlessly.
+9. Never put secrets, tokens or keys in this folder. Name the secret and where it lives, never its value.
+10. Honest status: never overstate what a tool, test or Andrew can do. If unsure about intended outcome, check DECISIONS before asking Andrew; ask only when DECISIONS is silent.
+
+## FILES
+- OWNER_RULES.md: how Andrew wants work done (style, copy, cost, communication, safety).
+- LEDGER.md: current truth per lane: done (with date and evidence), open, blocked. Rewritten each session.
+- DECISIONS.md: append-only dated decisions and requirements Andrew has stated.
+- INVENTORY.md: where everything lives (repos, workers, databases, functions, cron, hardware, Drive ids, gotchas).
+- BACKLOG.md: ordered remaining work, derived from LEDGER. Reorder, never invent items that LEDGER says are done.
+- SESSION_LOG.md: one short entry per session: what changed, where, what is next.
+- HISTORY.md: pointers to past chats, handoffs, evidence docs.
+
+## PER-CLIENT ENTRY POINTS
+- Claude Code and Codex read AGENTS.md or CLAUDE.md at repo root; both point here.
+- Claude.ai: memory holds the pointer and the read-first mandate; first action every chat is to read this folder.
+- ChatGPT: project instructions contain the pointer text in OWNER_RULES.md section "Paste for ChatGPT".

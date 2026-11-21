@@ -1,0 +1,24 @@
+# INVENTORY (where everything lives). No secrets here, only names and locations.
+
+## Repos (GitHub owner oookkkaaayyy)
+- local-roots (PUBLIC): LR, D&U, weather. App in /app. Prod localrootsdg.com on Cloudflare Pages project local-roots; branch previews https://<branch>.local-roots.pages.dev. Build: cd app && npm run build (runs tests). Dye Studio source app/dye-studio/src/ui.src.js built by node dye-studio/scripts/build.mjs into app/public/dyed-and-unattached/dye-studio/ui.js (commit the generated file). Public CSS app/src/skin.css. iOS 12 rules (no :is(), clamp(), aspect-ratio, flex gap, inset, WebP/AVIF) enforced by test; skin.css must not contain "serif:", Georgia, Palatino.
+- PR flow (main protected; gh pr create fails): branch from fresh origin/main; gh api repos/oookkkaaayyy/local-roots/pulls -f title -f head -f base=main -f body; wait for checks (Cloudflare Pages, Domain tests and web build, Release evidence validator; Pages can fail transiently, retrigger with an empty commit); squash merge via gh api -X PUT .../pulls/N/merge -f merge_method=squash. GraphQL is blocked: use REST. Commits and PR bodies end with the attribution lines from the session.
+- hbnf-site (PRIVATE): HBNF worker source snapshots, edge worker, this PROJECT_MEMORY folder. NEVER deploy it to the live worker (not in sync; deploy workflow is manual-only; see LIVE_SYNC_WARNING.md). worker/live/index.js is a STORED copy, not live truth. Live backup workflow writes branch live-backup daily.
+
+## Cloudflare (account e3bc6b78f1104fa0c2a01245084594cf)
+- Workers: hbnf (origin, official UDisc sync, cron every minute), hbnf-edge (front worker on hbnightflyers.com; EDITS and CSS injections), hbnf-oneoff, hbnf-round (remote one-off round page). Pages: local-roots.
+## Supabase
+- LR/D&U project wtymjxscneufjlkkywyg: tables lr_events, lr_sources (30), lr_review_queue, lr_recurring_series, gallery_items, du_* (recipes, generation, calibration, notify, push). Edge functions: du-stencil-gen (v8), du-notify, du-admin, du-dye-admin, du-health, lr-sync-hbnf, lr-integrity-watch, lr-launch-readiness, lr-submit-event, submit-intake and others. Events need provenance rows before publish.
+- HBNF project phcpbvuqibyarpfrftgx: league_state id 1 (glow, skins, bagTags), tag tables, hbnf_oneoff_*, hbnf_udisc_glow_event_bindings, hbnf_league_daily_backup, cart schemas hbnf_internal and hbnf_cart_shadow. Cron: consistency (5 min), glow autoclose (5 min), stage-next (10 min), matrix-live-cycle (2 min, acts only in event mode with auto_live), daily backup, log cleanup. Edge functions include hbnf-cart-control, hbnf-cart-visual-status, hbnf-matrix-sync3, hbnf-matrix-control. Project is at its edge-function limit; live-function edits need Andrew's approval classification.
+## Hardware and network
+- Opal GL-SFT1200 192.168.77.1 (Wi-Fi HBNF-Cart; uplink prefers home Wi-Fi then HBNFHotspot); Mission Control http://192.168.77.1/mission-control-local/index.html; Elite 4D-EXMU Matrix 192.168.77.10 (WLED 16.0.1, custom firmware g28-g30, rollback g26/g28); SP803E UV and underglow 192.168.77.11. Wiring record in Drive (HBNF_CART_WIRING_RECORD_2026-11-15).
+- Mac (Andrew): ~/local-roots/work (agent inbox/outbox, elite_618wl_prep/src_g27 firmware source and binaries, opal_patch). Mac agent started by double-clicking work/start_mac_agent.command.
+## Drive (folder 16Q4tghInjYsWIveQruPzR0bTU_6KYZLu unless noted)
+- COORDINATOR_STATE 11fjsP0MXXreQsiq5kgaXIX5cKjrbCyl4hlhg-DsnmwM; CLAUDE_HANDOFF_2026-11-15 131IvaDlonJah1oL0uJ26KEByd0gZ5PonR-gR4tZxuh8; HBNF_MASTER_INDEX 1FirOI2h69s23IQTPEYylCn_t8965ywpBVglnPYp9AOk; prompts file 18d5U1vevdkVEZbCGG1gMdV3EyIhOukwd; LR_DU_HBNF_BACKUP_2026-11-20 folder 1mwpVLEwUgku4aUdEMkxAJOQDZj_wmNeo (handoff doc 1PcnA02w0rFTsgAsjbEV_fzLVFi04pO9ERDPVZ_-aIzo); LR Public UI System v3 1v3xku-RxzQdXesvzcnbCjgCdGkGd8LgHbjO2jckG7c4.
+## Gotchas
+- Preview origins hit CORS on the stencil function; only production tests generation.
+- Browser caches gallery images 4 h: use version query.
+- iPad Safari rejects JSON content type cross-origin to devices; Mission Control sends text/plain.
+- After flashing the Elite it may return in its own AP mode; re-enter HBNF-Cart Wi-Fi and static address.
+- Do not fetch UDisc scorecard or CardCast pages; use event export only.
+- Long chained shell commands get interrupted by Andrew; keep calls short.
