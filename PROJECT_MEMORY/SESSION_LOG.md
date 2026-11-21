@@ -25,3 +25,4 @@
 - 2026-11-21 15:00 PT: Elite power-cycle recovery, Arcade blank page fix, season decisions; see LEDGER.
 - 2026-11-21 15:30 PT: D4 stale PR triage done; see LEDGER.
 - 2026-11-21 16:05 PT: trophy rule logged; scheduled task prompt now covers all lanes incl. cart (re-signed by the Mac). Do not toggle "requires a computer" in the task dialog: saving there removes the GitHub repos.
+2026-11-21 16:05 PT | sprint run (Claude cloud): B3 done via local-roots PR 299; A3 to A5 skipped, no cart access this run; lock released | next: B4 repo reconcile, C1
