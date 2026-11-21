@@ -14,3 +14,4 @@
 2026-11-21 | Conductor | Added CONDUCTOR.md (automatic 3-hourly sprint runner protocol), SPRINT_STATUS.md, LOCK.md; scheduled task created to fire runs through Mon 18:00 PT.
 - 2026-11-21 01:00-01:30 PT: underglow diagnosis, DDP restored after UV outage, pin sweep done; see LEDGER.
 - 2026-11-21 02:06 PT: underglow fixed by per-bus power limit; see LEDGER.
+- 2026-11-21 10:30 PT: games g54 compiled, flashed, API-tested; Opal Arcade page deployed; see LEDGER.

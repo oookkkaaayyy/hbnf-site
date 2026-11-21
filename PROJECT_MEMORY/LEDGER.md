@@ -62,3 +62,12 @@ OPEN
 - Earlier entry in this file (hardware diagnosis, pin sweep) is superseded: wiring was never the problem; the wire is on Elite IO12 as recorded.
 - UV loss at 01:11 was caused by my realtime lock (lor 2) on the aux, not by the Elite output config. UV uses separate UDP packets to the aux (port 4048). Never set lor on the aux.
 - Every /json/cfg POST reboots the Elite and drops temporary segments.
+
+## 2026-11-21 10:30 PT: Matrix multiplayer games g54 built, flashed, API-verified (Opal page deployed)
+- Firmware: env hbnf_elite_slim, image matrix_elite_g54_games_slim.bin (1,561,024 bytes, limit 1,572,864), flashed to Elite 192.168.77.10; cfg unchanged (buses 512/1800, 22/1300). Rollback: elite_618wl_prep/src_g27/matrix_elite_g53_uvtest_slim.bin. Pre-flash cfg: elite_cfg_pre_g54_20261121.json.
+- Games: ids 1..9 snake, pong, breakout, tetris, flappy, snake2, tetris2, breakout2, flappy2. States 0 idle, 1 lobby, 2 countdown 3 s, 3 play, 4 over. Two slots, 12 s stale reclaim.
+- Endpoint: GET /hbnf/g?o=open|join|in|stop|again&g=<name>&i=<clientId>&d=u|d|l|r&p=-1|0|1&s=1 returns JSON state, CORS open. Pong needs 2 players unless s=1 (CPU).
+- Tests (simulated clients): lobby, join, countdown, play, input, winner banner (flappy2 w=2), stop, all five two-player modes and solo snake passed through the API. Input round trip about 51 ms per request. Uptime stable, heap 47 KB free. Pixel-level check and real-phone check not done.
+- Opal: /mission-control-local/play/index.html + qr.js deployed; ARCADE link in Mission Control header. Backups: opal_patch/backup_arcade_20261121 and index.html.pre_arcade_20261121 on the Opal. Legacy games.html untouched.
+- Lesson: never name a variable P in the usermod (ANIMartRIX macro P(x)).
+- Sources on the Mac: ~/local-roots/work/matrix_tuning/games (mk_games_h.py, mk_usermod_mp.py, generated files) and src.
