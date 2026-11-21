@@ -10,7 +10,7 @@ Window: Sat 2026-11-21 01:00 PT to Mon 2026-11-23 18:00 PT. Protocol: CONDUCTOR.
 
 ## TASK STATUS (TODO, PARTIAL, DONE, BLOCKED)
 A1 underglow DONE | A2 control latency DONE | A3 guest default and one startup PARTIAL (startup left as is; cloud guest relay not built) | A4 fallback and relay recovery PARTIAL (router fallback configured, not field-tested) | A5 animations, color profiles, UV plan PARTIAL (slow kernels fixed, UV music done, visual look unverified)
-B1 hole-by-hole tags DONE (DB: projection live, hbnf_buy_tag_v1 assigns next tag; no worker edit needed) | B2 hands-off post-round and ace pot parity DONE (autoclose, stage-next, score mismatch and new ace pot parity alert every 5 min) | B3 live round and season pages TODO (season dates approved 2026-11-21; trophy scoring rule pending Andrew) | B4 repo-live reconcile and restore test PARTIAL (restore test passed; repo reconcile not done) | B5 DB function audit DONE (anon-callable SECURITY DEFINER 29 to 12)
+B1 hole-by-hole tags DONE (DB: projection live, hbnf_buy_tag_v1 assigns next tag; no worker edit needed) | B2 hands-off post-round and ace pot parity DONE (autoclose, stage-next, score mismatch and new ace pot parity alert every 5 min) | B3 live round and season pages TODO (season dates and trophy rule approved 2026-11-21; build it) | B4 repo-live reconcile and restore test PARTIAL (restore test passed; repo reconcile not done) | B5 DB function audit DONE (anon-callable SECURITY DEFINER 29 to 12)
 C1 dye accuracy TODO | C2 stencil quality TODO | C3 spend tally and admin downloads TODO | C4 device-check prep TODO
 D1 LR data quality TODO | D2 PR 191 and coverage gaps TODO | D3 accessibility and CSS TODO | D4 stale PR triage DONE (16 closed, 15 kept)
 E1 final audit and fresh-chat tests TODO
