@@ -31,3 +31,4 @@
 - 2026-11-21 16:35 PT: cart lane verification (guest relay live test, relay and palette findings); see LEDGER.
 - 2026-11-21 17:00 PT: B3 season standings function (DB); see LEDGER.
 - 2026-11-21 17:30 PT: guest hub deployed and jsdom-vetted; see LEDGER.
+2026-11-21 15:51 PT | run 4: C2 safe zone PR 300, D3 contrast PR 301 merged; C3 verified; D1 findings; cart reachable, no cart change; lock released | next: D2, C1 evidence, E1

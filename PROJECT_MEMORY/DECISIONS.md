@@ -45,3 +45,4 @@
 2026-11-21 | A3 recorded DONE (guest relay exists), A4 relay recovery covered by live relay, A5 color profiles exist | verified live
 2026-11-21 | B3 DB layer built: season standings and trophy race function; public page pending | executed under Andrew approval
 2026-11-21 | Guest hub deployed: games, guest Matrix control via cloud, HBNF scores tab, QR join; scheduler minimum is hourly | Andrew requested
+2026-11-21 15:51 | Sprint run 4 under standing authorization (2026-11-21): merged local-roots PRs 300 and 301; no spend, no external communication | Andrew (standing)
