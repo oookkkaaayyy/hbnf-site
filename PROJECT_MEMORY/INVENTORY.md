@@ -27,3 +27,5 @@
 - hbnf-site/.claude/settings.json and stop-check.sh (Claude Code hooks); .github/pull_request_template.md; .github/workflows/auto-log.yml (writes AUTO_LOG.md to branch auto-log; trigger by pushing branch run-auto-log or workflow_dispatch).
 - Mac ~/.codex/AGENTS.md (global Codex mandate); backup ~/.codex/AGENTS.md.before-project-memory-20261121.
 - PROJECT_MEMORY/HISTORY_BACKFILL.md.
+
+- Client instruction locations carrying the mandate: ChatGPT project settings (6 projects above), Claude.ai project HBNF Website, Mac ~/.codex/AGENTS.md, repo AGENTS.md/CLAUDE.md in hbnf-site and local-roots, Claude memory preferences.
