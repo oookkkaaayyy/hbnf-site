@@ -41,3 +41,4 @@
 2026-11-21 | Trophy race: season average to par per round, minimum about one third of the season rounds to qualify, plus a separate most-rounds-played recognition (Andrew accepted Claude recommendation). Scheduled sprint task prompt updated by Andrew-approved edit: all lanes incl. cart and Opal, standing authorization, decisions embedded | Andrew
 2026-11-21 16:05 PT | B3 built as a standalone read-only page on localrootsdg.com (not a live hbnf worker edit); finals field omitted until format decided; PRs 199 and 200 closed superseded | standing authorization 2026-11-21
 2026-11-21 16:20 PT | B4 closed as snapshot-only: bundle exported, unbundled source unrecoverable | sprint run
+2026-11-21 16:50 PT | C1 stays partial: no model change without controlled evidence | sprint run

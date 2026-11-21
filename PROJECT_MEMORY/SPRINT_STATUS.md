@@ -5,17 +5,21 @@ Window: Sat 2026-11-21 01:00 PT to Mon 2026-11-23 18:00 PT. Protocol: CONDUCTOR.
 - Nothing blocking. Standing authorization 2026-11-21 (see DECISIONS): live worker edits, DB revokes, merges approved.
 - Real-device checks when requested (stencil gestures, Stencil to Dye push on production).
 
+## NEEDS ANDREW (cart)
+- Start the sprint run from the Claude desktop app with the Mac attached (or turn on Require this computer for the task); otherwise A3 to A5 cannot run.
+
 ## NEEDS ANDREW (B1)
 - Approve editing the live hbnf worker (or tell me to stage the change as a PR for your review) to wire purchaser next-tag (hbnf_next_tag_number_v1 returns 13 now).
 
 ## TASK STATUS (TODO, PARTIAL, DONE, BLOCKED)
 A1 underglow DONE | A2 control latency DONE | A3 guest default and one startup PARTIAL (startup left as is; cloud guest relay not built) | A4 fallback and relay recovery PARTIAL (router fallback configured, not field-tested) | A5 animations, color profiles, UV plan PARTIAL (slow kernels fixed, UV music done, visual look unverified)
 B1 hole-by-hole tags DONE (DB: projection live, hbnf_buy_tag_v1 assigns next tag; no worker edit needed) | B2 hands-off post-round and ace pot parity DONE (autoclose, stage-next, score mismatch and new ace pot parity alert every 5 min) | B3 live round and season pages DONE (local-roots PR 299 merged, live at localrootsdg.com/hbnf-season/; finals format still TBD, not built) | B4 repo-live reconcile and restore test DONE as snapshot (live bundle saved to repo; source-level reconcile impossible) | B5 DB function audit DONE (anon-callable SECURITY DEFINER 29 to 12)
-C1 dye accuracy TODO | C2 stencil quality TODO | C3 spend tally and admin downloads TODO | C4 device-check prep TODO
+C1 dye accuracy PARTIAL (docs PRs 210 214 merged; model change needs evidence) | C2 stencil quality TODO | C3 spend tally and admin downloads TODO | C4 device-check prep TODO
 D1 LR data quality TODO | D2 PR 191 and coverage gaps TODO | D3 accessibility and CSS TODO | D4 stale PR triage DONE (16 closed, 15 kept)
 E1 final audit and fresh-chat tests TODO
 
 ## RUN LOG (newest first)
+- 2026-11-21 16:50 PT C1 PARTIAL: docs PRs 210 and 214 merged. Cart A3 to A5 need a run with the Mac link attached (this cloud run has none). Next C2, C3.
 - 2026-11-21 16:20 PT B4 DONE (snapshot): live hbnf bundle saved to worker/hbnf-live-20261121. Cart A3 to A5 skipped again, no cart access in cloud run. Next C1.
 - 2026-11-21 16:05 PT B3 DONE: /hbnf-season (Live Round, Trophy Race by average to par per round with one third minimum, Awards incl. most rounds, Season Glow wins). PR 299 squash merged, checks green, live page loaded real data in a browser (54 rows, Carlos first at -10.9). PRs 199 and 200 closed as superseded. Cart lane A3 to A5 skipped: no Mac or cart access in this run (cloud only). Lock released.
 - A1 underglow DONE 2026-11-21 (owner-confirmed following music).

@@ -27,3 +27,4 @@
 - 2026-11-21 16:05 PT: trophy rule logged; scheduled task prompt now covers all lanes incl. cart (re-signed by the Mac). Do not toggle "requires a computer" in the task dialog: saving there removes the GitHub repos.
 2026-11-21 16:05 PT | sprint run (Claude cloud): B3 done via local-roots PR 299; A3 to A5 skipped, no cart access this run; lock released | next: B4 repo reconcile, C1
 2026-11-21 16:20 PT | run 2: B4 live worker snapshot saved to repo; A3 to A5 skipped (no cart access) | next: C1
+2026-11-21 16:50 PT | run 3: C1 docs PRs 210 214 merged; C1 PARTIAL; Mac link absent, Andrew told | next: C2, C3
