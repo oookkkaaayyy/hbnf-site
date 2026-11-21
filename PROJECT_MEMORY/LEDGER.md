@@ -121,3 +121,7 @@ OPEN
 
 ## 2026-11-21 16:20 PT B4 repo-live reconcile PARTIAL (snapshot)
 - Exported live hbnf worker bundle (2,488 lines) to worker/hbnf-live-20261121/index.js. It differs from worker/hbnf-v438 and worker/live (v422) only as a newer esbuild bundle; unbundled source is not recoverable from Cloudflare, so a source-level reconcile is not possible. Deploy stays forbidden. Assets not exported. Next: diff meaningful function changes if Andrew wants source reconciliation.
+
+## 2026-11-21 16:50 PT C1 dye accuracy PARTIAL (docs merged)
+- Merged local-roots PRs 210 (direction-of-shift check) and 214 (passive calibration schema docs, 8 text-only cases). Docs only, no predictor change. Open mismatches: Champion blue-on-yellow lacks green shift; Star red-on-blue lacks purple-brown; both single-source so no coefficient change. Model work (layering vs blending, plastic-aware, UV Blast green) needs controlled evidence or owner photos; not done.
+- Cloud run has no Mac or cart link (remote-devices tools absent). Cart lane A3 to A5 needs a run started with the Mac attached.
