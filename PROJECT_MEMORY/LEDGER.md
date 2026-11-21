@@ -1,4 +1,4 @@
-# LEDGER (rewrite each session; last rewrite 2026-11-20 23:55 PT by Claude)
+# LEDGER (rewrite each session; last rewrite 2026-11-21 00:35 PT by Claude)
 Rule: DONE items are never rebuilt. Each carries date and evidence. Items marked CHECK were not verified in this rewrite; verify against live systems before acting.
 
 ## 1. HBNF league site, Glow, scoring, tags
@@ -43,3 +43,10 @@ OPEN
 
 ## 5. Business (private)
 - See DECISIONS 2026-11-19: in-person only, $15 stencil base, dye $15 up to three colors, merch pitch to clubs, chapters, TechDisc net. No coding for these yet.
+
+## 6. Repo hygiene (verified 2026-11-21)
+- local-roots has 10 open issues (#10 #62 #115 #116 #147 #155 #157 #148 #161 #162) and 31 open draft/review PRs (#56 to #214), most Oct 13 to Nov 18 review-only work superseded by merged PRs 205-298. Triage in ROADMAP D4; close with comment, keep branches.
+- hbnf-site has 0 open issues and 0 open PRs.
+- Sprint plan: ROADMAP.md; launch prompts: LAUNCH_PROMPTS.md.
+## 7. Continuity system (DONE 2026-11-21)
+- PROJECT_MEMORY canonical; read-first and document-as-you-go mandate installed in: hbnf-site and local-roots AGENTS.md/CLAUDE.md and .claude hooks (Stop hook hbnf-site), PR template and memory-check CI (hbnf-site), auto-log Action, Codex global AGENTS.md, 6 ChatGPT projects, Claude.ai HBNF Website project, Claude memory, Drive START_HERE, COORDINATOR_STATE and MASTER_INDEX banners.

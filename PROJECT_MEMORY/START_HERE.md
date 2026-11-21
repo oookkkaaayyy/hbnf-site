@@ -4,7 +4,7 @@ This folder is the single source of truth for Andrew's four connected projects: 
 
 ## MANDATORY PROTOCOL
 
-1. READ FIRST, BEFORE ANY PLAN, BUILD, STATUS CLAIM OR TOOL CALL THAT CHANGES ANYTHING, in this order: START_HERE.md, OWNER_RULES.md, LEDGER.md, DECISIONS.md (newest 40 entries), INVENTORY.md, BACKLOG.md. Say in your first reply that you read them.
+1. READ FIRST, BEFORE ANY PLAN, BUILD, STATUS CLAIM OR TOOL CALL THAT CHANGES ANYTHING, in this order: START_HERE.md, OWNER_RULES.md, LEDGER.md, DECISIONS.md (newest 40 entries), INVENTORY.md, BACKLOG.md, ROADMAP.md. Say in your first reply that you read them.
 2. NEVER call something missing, unverified, broken or not done until you have (a) searched this folder (grep), (b) searched the chat history and Drive for the topic, and (c) read the live system (Cloudflare, Supabase, device). Repo copies named live, snapshot or stored are NOT live truth.
 3. NEVER rebuild, redo or re-verify anything LEDGER marks DONE. Extend it or move to an item that is not DONE. If you believe a DONE item is wrong, bring the specific contradicting evidence to Andrew first.
 4. When Andrew says something is done, verified, approved or decided, record it in LEDGER or DECISIONS in the same session, with date and his words in brief.
@@ -28,7 +28,8 @@ This folder is the single source of truth for Andrew's four connected projects: 
 - LEDGER.md: current truth per lane: done (with date and evidence), open, blocked. Rewritten each session.
 - DECISIONS.md: append-only dated decisions and requirements Andrew has stated.
 - INVENTORY.md: where everything lives (repos, workers, databases, functions, cron, hardware, Drive ids, gotchas).
-- BACKLOG.md: ordered remaining work, derived from LEDGER. Reorder, never invent items that LEDGER says are done.
+- ROADMAP.md and LAUNCH_PROMPTS.md: the time-boxed sprint plan and per-lane launch prompts.
+- BACKLOG.md, ROADMAP.md: ordered remaining work, derived from LEDGER. Reorder, never invent items that LEDGER says are done.
 - SESSION_LOG.md: one short entry per session: what changed, where, what is next.
 - HISTORY_BACKFILL.md: dated timeline of merged PRs, migrations and verified milestones, Nov 10-21.
 - AUTO_LOG.md (branch auto-log): machine-generated activity log with stale-ledger banner.
