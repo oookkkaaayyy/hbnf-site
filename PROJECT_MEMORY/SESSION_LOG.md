@@ -23,3 +23,4 @@
 - 2026-11-21: permission rule added to .claude/settings.json per Andrew.
 - 2026-11-21 14:30 PT: B5 revoke, B1 buy-tag function, B2 ace parity alert, B4 restore check; see LEDGER.
 - 2026-11-21 15:00 PT: Elite power-cycle recovery, Arcade blank page fix, season decisions; see LEDGER.
+- 2026-11-21 15:30 PT: D4 stale PR triage done; see LEDGER.

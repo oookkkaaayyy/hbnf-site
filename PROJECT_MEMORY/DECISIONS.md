@@ -37,3 +37,4 @@
 2026-11-21 | Permission rule written to hbnf-site .claude/settings.json (allow gh api, Supabase SQL and migrations, Cloudflare worker read and API); no spend, no external communication still apply | Andrew explicit instruction
 2026-11-21 | B5/B1/B2 executed under Andrew standing authorization; buy-tag via DB function not worker edit | Andrew approved
 2026-11-21 | Season Jan 1 to Dec 31 2026, no prior season; summer sub-season later; finals first Tuesday after new year (else next), format and qualifiers TBD; unlocked rounds 07-18 and 08-22 count; Andrew authorizes all future public PR writes | Andrew
+2026-11-21 | D4 executed: 16 stale local-roots PRs closed with comment, branches kept | Andrew authorized
