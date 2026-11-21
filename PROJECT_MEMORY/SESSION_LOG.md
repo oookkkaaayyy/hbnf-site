@@ -15,3 +15,4 @@
 - 2026-11-21 01:00-01:30 PT: underglow diagnosis, DDP restored after UV outage, pin sweep done; see LEDGER.
 - 2026-11-21 02:06 PT: underglow fixed by per-bus power limit; see LEDGER.
 - 2026-11-21 10:30 PT: games g54 compiled, flashed, API-tested; Opal Arcade page deployed; see LEDGER.
+- 2026-11-21 03:00 PT: g55 UV/All off firmware and Mission Control UX overhaul deployed and tested; see LEDGER.
