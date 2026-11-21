@@ -1,0 +1,40 @@
+name: Auto log
+# Free, no AI. Daily record of merged PRs and commits for both repos into AUTO_LOG.md on the force-updated branch `auto-log`.
+# Adds a STALE banner when LEDGER.md is older than the newest activity. Never touches main, never deletes data.
+on:
+  schedule:
+    - cron: "23 12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [run-auto-log]
+permissions:
+  contents: write
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build AUTO_LOG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          led=$(git log -1 --format=%ct -- PROJECT_MEMORY/LEDGER.md)
+          last=$(git log -1 --format=%ct origin/main)
+          {
+            echo "# AUTO_LOG (generated $(date -u +%F\ %H:%M) UTC, do not edit)"
+            if [ $((last - led)) -gt 86400 ]; then echo; echo "**STALE LEDGER: LEDGER.md is more than 24 h older than the newest commit on main. Update PROJECT_MEMORY before trusting it.**"; fi
+            echo; echo "## hbnf-site commits (main, last 14 days)"
+            git log origin/main --since="14 days ago" --format="- %ad %h %s" --date=short
+            echo; echo "## hbnf-site merged PRs"
+            gh api "repos/${{ github.repository }}/pulls?state=closed&per_page=50&sort=updated&direction=desc" --jq '.[]|select(.merged_at!=null)|"- \(.merged_at[0:16]) #\(.number) \(.title)"' || true
+            echo; echo "## local-roots merged PRs (public repo)"
+            curl -s "https://api.github.com/repos/oookkkaaayyy/local-roots/pulls?state=closed&per_page=50&sort=updated&direction=desc" | python3 -c 'import sys,json;[print("- %s #%s %s"%(p["merged_at"][:16],p["number"],p["title"])) for p in json.load(sys.stdin) if p.get("merged_at")]' || true
+          } > out/AUTO_LOG.md
+      - name: Publish to auto-log branch
+        run: |
+          git config user.name "auto-log"; git config user.email "auto-log@users.noreply.github.com"
+          git checkout --orphan auto-log; git rm -rf . -q; cp out/AUTO_LOG.md AUTO_LOG.md; git add AUTO_LOG.md
+          git commit -qm "auto log"; git push -f origin auto-log

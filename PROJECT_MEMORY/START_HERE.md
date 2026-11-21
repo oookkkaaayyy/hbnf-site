@@ -15,6 +15,14 @@ This folder is the single source of truth for Andrew's four connected projects: 
 9. Never put secrets, tokens or keys in this folder. Name the secret and where it lives, never its value.
 10. Honest status: never overstate what a tool, test or Andrew can do. If unsure about intended outcome, check DECISIONS before asking Andrew; ask only when DECISIONS is silent.
 
+## CHANGE DISCIPLINE (document as you go, enforced)
+- A change is not done until it is logged. Trigger events: PR merge, deploy, migration, firmware flash, config or secret-name change, owner decision, owner statement, discovered fact that contradicts LEDGER.
+- At each trigger, in the same session and before the next task: (1) LEDGER.md to current truth with date and evidence, (2) DECISIONS.md entry (date, what, Andrew's words in brief), (3) SESSION_LOG.md line, (4) INVENTORY.md for new files, ids, paths, functions, secret names, (5) commit to main.
+- Entry format: `YYYY-MM-DD HH:MM PT | lane | what changed | evidence (PR/version/query) | rollback id | next`.
+- Reports to Andrew start with "Done and ready for grading" or "Not done, not ready for grading"; any session with changes and no PROJECT_MEMORY commit is the latter.
+- Enforcement: Claude Code Stop hook (.claude/stop-check.sh) blocks ending when other files changed but PROJECT_MEMORY did not; PR template checklist; daily AUTO_LOG (branch auto-log) flags a STALE LEDGER; Codex global AGENTS.md and ChatGPT/Claude.ai instructions carry the same mandate.
+- ONE ledger: LEDGER.md here is canonical. Drive COORDINATOR_STATE, HBNF_MASTER_INDEX and AKS STATE pages are secondary and defer to it. HISTORY_BACKFILL.md holds the Nov 10-21 timeline.
+
 ## FILES
 - OWNER_RULES.md: how Andrew wants work done (style, copy, cost, communication, safety).
 - LEDGER.md: current truth per lane: done (with date and evidence), open, blocked. Rewritten each session.
@@ -22,6 +30,8 @@ This folder is the single source of truth for Andrew's four connected projects: 
 - INVENTORY.md: where everything lives (repos, workers, databases, functions, cron, hardware, Drive ids, gotchas).
 - BACKLOG.md: ordered remaining work, derived from LEDGER. Reorder, never invent items that LEDGER says are done.
 - SESSION_LOG.md: one short entry per session: what changed, where, what is next.
+- HISTORY_BACKFILL.md: dated timeline of merged PRs, migrations and verified milestones, Nov 10-21.
+- AUTO_LOG.md (branch auto-log): machine-generated activity log with stale-ledger banner.
 - HISTORY.md: pointers to past chats, handoffs, evidence docs.
 
 ## PER-CLIENT ENTRY POINTS

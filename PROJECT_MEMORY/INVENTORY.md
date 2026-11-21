@@ -22,3 +22,8 @@
 - After flashing the Elite it may return in its own AP mode; re-enter HBNF-Cart Wi-Fi and static address.
 - Do not fetch UDisc scorecard or CardCast pages; use event export only.
 - Long chained shell commands get interrupted by Andrew; keep calls short.
+
+## Enforcement artifacts (2026-11-21)
+- hbnf-site/.claude/settings.json and stop-check.sh (Claude Code hooks); .github/pull_request_template.md; .github/workflows/auto-log.yml (writes AUTO_LOG.md to branch auto-log; trigger by pushing branch run-auto-log or workflow_dispatch).
+- Mac ~/.codex/AGENTS.md (global Codex mandate); backup ~/.codex/AGENTS.md.before-project-memory-20261121.
+- PROJECT_MEMORY/HISTORY_BACKFILL.md.
