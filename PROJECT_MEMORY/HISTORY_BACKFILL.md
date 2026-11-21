@@ -139,3 +139,9 @@ LR/D&U (wtymjxscneufjlkkywyg): 20261112003006 recurring series engine; 202611120
 
 ## Where the rest of the history lives
 Drive HBNF_MASTER_INDEX (1FirOI2h69s23IQTPEYylCn_t8965ywpBVglnPYp9AOk) Part 4 change log; CODEX_WORKLOG 1K5MXkSNM-UvJ06PXnBHpQ-U2Ptm41hxt0iJWOsAr4ps; CLAUDE_HANDOFF_2026-11-15 131IvaDlonJah1oL0uJ26KEByd0gZ5PonR-gR4tZxuh8; chat URLs in HISTORY.md. Cloudflare worker version history and Mac firmware (~/local-roots/work/elite_618wl_prep/src_g27) are listed in INVENTORY.md.
+
+## Cloudflare worker deployments (UTC, from API 2026-11-21)
+- hbnf (origin, official UDisc sync): 11-18 10:00 to 10:10 several uploads; 11-18 22:09 version 1fedce2a (v438, current good); 11-20 19:54 and 19:57 wrangler deploys from hbnf-site (a4a15533, bdcc46b1) REGRESSED assets and code; 11-20 20:46 rolled back to 1fedce2a (v438). Never deploy the repo to hbnf.
+- hbnf-edge: 11-20 21:51 to 22:38 about ten upload deployments (Edge embed header, Ace Pot banner, phone layout, scorecard par order); current 0b62675c.
+- hbnf-oneoff: 11-15 20:27 0d8cc4d5, 20:30 2ea4e144 (current).
+- hbnf-round: 11-16 03:57 0d0957b7 (current).
