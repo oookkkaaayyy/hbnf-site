@@ -4,3 +4,5 @@
 2026-11-21 | Continuity pass | Added HISTORY_BACKFILL.md, CHANGE DISCIPLINE in START_HERE, .claude Stop hook + SessionStart hook, PR template, auto-log Action (branch auto-log), Codex global ~/.codex/AGENTS.md mandate (backup AGENTS.md.before-project-memory-20261121). Next: ChatGPT and Claude.ai project instructions, trigger auto-log first run, mirror pointer in local-roots.
 
 2026-11-21 | Client instructions | Mandate (read PROJECT_MEMORY, document as you go) installed in ChatGPT projects HBNF Scoring & UDisc, Delivery Desk, Cart Upgrades, Dyed & Unattached, Local Roots, HB Night Flyers General; Claude.ai project HBNF Website; local-roots HANDOFF.md points here; auto-log workflow ran (branch auto-log). Not changed: unrelated ChatGPT projects (Home, Social Media, Various Amazon, Good Work, Universal Delivery System) and Claude.ai Chores Website.
+
+2026-11-21 | Drive and history | Banner added at top of Drive COORDINATOR_STATE and HBNF_MASTER_INDEX pointing to PROJECT_MEMORY as canonical; Cloudflare worker deployment history added to HISTORY_BACKFILL.
