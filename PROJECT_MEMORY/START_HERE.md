@@ -29,6 +29,7 @@ This folder is the single source of truth for Andrew's four connected projects: 
 - DECISIONS.md: append-only dated decisions and requirements Andrew has stated.
 - INVENTORY.md: where everything lives (repos, workers, databases, functions, cron, hardware, Drive ids, gotchas).
 - ROADMAP.md and LAUNCH_PROMPTS.md: the time-boxed sprint plan and per-lane launch prompts.
+- CONDUCTOR.md, SPRINT_STATUS.md, LOCK.md: automatic sprint runner protocol, status Andrew reads, run lock.
 - BACKLOG.md, ROADMAP.md: ordered remaining work, derived from LEDGER. Reorder, never invent items that LEDGER says are done.
 - SESSION_LOG.md: one short entry per session: what changed, where, what is next.
 - HISTORY_BACKFILL.md: dated timeline of merged PRs, migrations and verified milestones, Nov 10-21.
