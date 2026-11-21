@@ -1,0 +1,17 @@
+name: PROJECT_MEMORY check
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require PROJECT_MEMORY update when other files change
+        run: |
+          files=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          other=$(echo "$files" | grep -v '^PROJECT_MEMORY/' | grep -v '^\.github/' | grep -v '^\.claude/' | grep -v '^$' | head -1)
+          mem=$(echo "$files" | grep '^PROJECT_MEMORY/' | head -1)
+          if [ -n "$other" ] && [ -z "$mem" ]; then echo "Changed files without a PROJECT_MEMORY update (LEDGER, DECISIONS, SESSION_LOG, INVENTORY)."; exit 1; fi
