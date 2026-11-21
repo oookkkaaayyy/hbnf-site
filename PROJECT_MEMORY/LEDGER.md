@@ -113,3 +113,8 @@ OPEN
 
 ## 2026-11-21 15:30 PT D4 stale PR triage
 - Closed 16 superseded local-roots draft PRs with a comment (branches kept): 182 169 158 146 135 131 130 129 126 122 99 88 78 64 61 56. 15 remain open (tied to dye accuracy, trophy race/live round, PR 191, relay recovery, or needing review). Authorized by Andrew (public PR writes).
+
+## 2026-11-21 16:05 PT B3 live round and season pages DONE
+- local-roots PR 299 (squash 2dbf6eb): app/public/hbnf-season/{index.html,season.js,page.js}, tests/hbnf-season.test.mjs, _headers CSP override for /hbnf-season/* (connect-src HBNF Supabase). Live: https://localrootsdg.com/hbnf-season/ (tabs #live #trophy #awards #season). Read-only, publishable key.
+- Rules implemented: season 2026-01-01 to 2026-12-31 (07-18 and 08-22 count); trophy = lowest average to par per round, qualify at rounds >= ceil(season rounds / 3) (18 rounds now, min 6); most rounds separate; unqualified players listed dimmed, unranked. Tested on live data: Carlos -10.9 (7 rounds), Quiotee -9.4, Jason -9.1; most rounds Andrew 17.
+- OPEN: finals format and qualifiers (TBD by Andrew; no finals field shown); name aliasing in data (e.g. Carlos and Carlos Celio, Ben and Ben Benson appear as separate players until playerAliases is extended); page is not linked from the HBNF site yet; B4 repo reconcile still PARTIAL.
