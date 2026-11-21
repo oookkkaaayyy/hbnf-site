@@ -27,3 +27,4 @@
 2026-11-20 | Continuity directive: build a foolproof system so every chat and client is fully up to speed; mandate review first (this folder) | Andrew
 
 2026-11-21 | Andrew: documentation as you go is nonnegotiable for every client; backfill and full documentation required; authorized full computer/tool control (no spend, no external communication). Implemented: change discipline, Stop hook, PR template, auto-log, Codex global AGENTS.md. LEDGER.md is the single canonical state; STATE pages and MASTER_INDEX are secondary.
+- 2026-11-21: keep Elite DDP output to aux (UV depends on it); underglow gets a parallel direct IO12 output; probe pins were removed.

@@ -13,3 +13,4 @@ D1 LR data quality TODO | D2 PR 191 and coverage gaps TODO | D3 accessibility an
 E1 final audit and fresh-chat tests TODO
 
 ## RUN LOG (newest first)
+- A1 underglow: software done; NEEDS ANDREW hardware check of underglow GND and VCC at aux right terminals (see LEDGER 2026-11-21).
