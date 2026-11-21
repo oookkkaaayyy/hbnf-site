@@ -99,3 +99,24 @@ OPEN
 ## 2026-11-21 13:30 PT B1 check (scheduled run)
 - Live HBNF DB: hbnf_glow_tag_projection_v1 (used by live hbnf worker), hbnf_matrix_tags_v1 (11 entries, hole 0), hbnf_next_tag_number_v1 (=13, max manual tag 12) exist and work. Active week 2026-11-24, projection 0 rows until scores arrive.
 - Gap: no live worker or page code calls hbnf_next_tag_number_v1 (purchaser next tag). Requires live worker edit; not done. B1 PARTIAL.
+
+## 2026-11-21 14:30 PT HBNF DB (Andrew authorized all next items)
+- B5 DONE: migration b5_revoke_public_tag_and_internal_functions_20261121 revoked execute from public, anon, authenticated on tag writers (finalize_round_tags*, set_current_tag_holder/_v2, set_current_tag_assignments_v1, verify/confirm/apply round tag handoff) and trigger or cron-only functions (glow_autoclose, stage_next, consistency_check, guards). Verified no client in live workers hbnf, hbnf-edge, hbnf-oneoff, hbnf-round calls them; anon-callable SECURITY DEFINER went 29 to 12 (kept: save_league_state, oneoff_*, cart bridge, projection/feed). Cron 0 failures after. The earlier denied 4-function revoke is covered. Rollback: grant execute back to anon.
+- B1 DONE: hbnf_buy_tag_v1(player) (service role only) gives a tagless purchaser the next tag (max+1) through hbnf_set_current_tag_holder_v2; second call returns already_has_tag. Tested in a rolled-back transaction: assigned 13, no residue. Callers (admin entry) must use service role; no page wired yet.
+- B2 DONE: cron hbnf-ace-parity-check (5 min) runs hbnf_ace_parity_check_v1, logs ace_pot_mismatch to hbnf_consistency_log when hbnf_ace_pots_v1 and hbnf_ace_glow_v1 differ (both 400 now). Existing: autoclose, stage-next, score_mismatch.
+- B4 PARTIAL: latest backup id 11 (2026-11-21 10:05Z) matches live (keys, 18 weeks, tags equal); 11 backups. Non-destructive restore check only. Repo-to-live worker reconcile not done.
+
+## 2026-11-21 15:00 PT Elite recovery, Arcade fix, season decisions
+- Elite dropped off Wi-Fi at about 08:29 PT (last cloud report uptime 258 s) and stayed off until Andrew power cycled it; not in AP mode (Opal scan, 43 networks). Mission Control showed offline because /json/state to 192.168.77.10 timed out. Andrew confirmed fixed after power cycle. Cause of the 08:29 drop unknown (suspect power or crash); watch for repeat.
+- Arcade page: play/index.html drew nothing until the first reply from the Elite, so it was blank when the Elite was unreachable. Now draw() runs at load; #app height gets a 100% fallback for iOS 12 (no dvh). Mission Control Arcade link made absolute (/mission-control-local/play/index.html) so it also works when opened without a trailing slash. Backups on the Opal: play/index.html.pre_blankfix_20261121, index.html.pre_arcadelink_20261121. Not verified on the iPad Mini by eye.
+- Opal SSH works from the Mac shell with ~/local-roots/work/opal_patch/keys/opal_id (RSA, needs HostKeyAlgorithms=+ssh-rsa).
+- Season (Andrew 2026-11-21): season is Jan 1 to Dec 31 (2026 started January); no previous season; summer sub-season (clocks change, Tuesday skins, one Saturday Glow a month) is a future idea only; finals the first Tuesday after the new year if he is in town, else the next Tuesday; qualification and format undecided; 2026-07-18 and 2026-08-22 rounds count in standings though never locked. Trophy race scoring: Andrew leans overall lowest strokes to par with no round limit; asked for a recommendation.
+- Andrew authorized all future public PR writes (comments, closing stale PRs), no cost, no external communication beyond that.
+
+## 2026-11-21 15:30 PT D4 stale PR triage
+- Closed 16 superseded local-roots draft PRs with a comment (branches kept): 182 169 158 146 135 131 130 129 126 122 99 88 78 64 61 56. 15 remain open (tied to dye accuracy, trophy race/live round, PR 191, relay recovery, or needing review). Authorized by Andrew (public PR writes).
+
+## 2026-11-21 16:05 PT B3 live round and season pages DONE
+- local-roots PR 299 (squash 2dbf6eb): app/public/hbnf-season/{index.html,season.js,page.js}, tests/hbnf-season.test.mjs, _headers CSP override for /hbnf-season/* (connect-src HBNF Supabase). Live: https://localrootsdg.com/hbnf-season/ (tabs #live #trophy #awards #season). Read-only, publishable key.
+- Rules implemented: season 2026-01-01 to 2026-12-31 (07-18 and 08-22 count); trophy = lowest average to par per round, qualify at rounds >= ceil(season rounds / 3) (18 rounds now, min 6); most rounds separate; unqualified players listed dimmed, unranked. Tested on live data: Carlos -10.9 (7 rounds), Quiotee -9.4, Jason -9.1; most rounds Andrew 17.
+- OPEN: finals format and qualifiers (TBD by Andrew; no finals field shown); name aliasing in data (e.g. Carlos and Carlos Celio, Ben and Ben Benson appear as separate players until playerAliases is extended); page is not linked from the HBNF site yet; B4 repo reconcile still PARTIAL.

@@ -20,3 +20,10 @@
 - 2026-11-21 04:30 PT: g56 kernel verification, Arcade poll tuning, network findings, SPRINT_STATUS updated; see LEDGER.
 - 2026-11-21 10:25 PT | lane B | B1: added read-only hbnf_next_tag_number_v1() (max manual tag + 1 = 13); projection v1 reviewed, unchanged | SQL result 13 | drop function public.hbnf_next_tag_number_v1() | verify projection on 2026-11-24 round, define purchase trigger
 - 2026-11-21 13:30 PT: B1 verified live DB tag functions, found purchaser next-tag unwired; see LEDGER.
+- 2026-11-21: Andrew live: standing authorization logged in DECISIONS; PR 34 merged.
+- 2026-11-21: permission rule added to .claude/settings.json per Andrew.
+- 2026-11-21 14:30 PT: B5 revoke, B1 buy-tag function, B2 ace parity alert, B4 restore check; see LEDGER.
+- 2026-11-21 15:00 PT: Elite power-cycle recovery, Arcade blank page fix, season decisions; see LEDGER.
+- 2026-11-21 15:30 PT: D4 stale PR triage done; see LEDGER.
+- 2026-11-21 16:05 PT: trophy rule logged; scheduled task prompt now covers all lanes incl. cart (re-signed by the Mac). Do not toggle "requires a computer" in the task dialog: saving there removes the GitHub repos.
+2026-11-21 16:05 PT | sprint run (Claude cloud): B3 done via local-roots PR 299; A3 to A5 skipped, no cart access this run; lock released | next: B4 repo reconcile, C1

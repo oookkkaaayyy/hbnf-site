@@ -35,3 +35,10 @@
 
 - 2026-11-21: B1 helper hbnf_next_tag_number_v1() (HBNF DB, anon/authenticated execute revoked) gives the next tag number for a purchaser; projection v1 is the provisional hole-by-hole source (excludes finalized rounds; empty until scores exist).
 2026-11-21 | B1 scope | Purchaser next-tag wiring needs a live hbnf worker edit; deferred to Andrew approval (hbnf-site never deployed) | scheduled run
+2026-11-21 | Standing authorization: full permission to access and use whatever is needed (merging PRs, live hbnf worker edits, Supabase, Cloudflare, Mac and cart) provided no cost and no external communication; explicitly approved: wire next-tag function, all other LEDGER items (4-function revoke, live cart function edit), and the next list (B1 wiring, B2, B5, B4, lanes C and D, cart items). Independent work to completion | Andrew (live chat 2026-11-21)
+2026-11-21 | Permission rule written to hbnf-site .claude/settings.json (allow gh api, Supabase SQL and migrations, Cloudflare worker read and API); no spend, no external communication still apply | Andrew explicit instruction
+2026-11-21 | B5/B1/B2 executed under Andrew standing authorization; buy-tag via DB function not worker edit | Andrew approved
+2026-11-21 | Season Jan 1 to Dec 31 2026, no prior season; summer sub-season later; finals first Tuesday after new year (else next), format and qualifiers TBD; unlocked rounds 07-18 and 08-22 count; Andrew authorizes all future public PR writes | Andrew
+2026-11-21 | D4 executed: 16 stale local-roots PRs closed with comment, branches kept | Andrew authorized
+2026-11-21 | Trophy race: season average to par per round, minimum about one third of the season rounds to qualify, plus a separate most-rounds-played recognition (Andrew accepted Claude recommendation). Scheduled sprint task prompt updated by Andrew-approved edit: all lanes incl. cart and Opal, standing authorization, decisions embedded | Andrew
+2026-11-21 16:05 PT | B3 built as a standalone read-only page on localrootsdg.com (not a live hbnf worker edit); finals field omitted until format decided; PRs 199 and 200 closed superseded | standing authorization 2026-11-21
