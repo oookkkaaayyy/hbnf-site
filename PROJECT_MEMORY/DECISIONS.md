@@ -35,3 +35,4 @@
 2026-11-21 | B1 scope | Purchaser next-tag wiring needs a live hbnf worker edit; deferred to Andrew approval (hbnf-site never deployed) | scheduled run
 2026-11-21 | Standing authorization: full permission to access and use whatever is needed (merging PRs, live hbnf worker edits, Supabase, Cloudflare, Mac and cart) provided no cost and no external communication; explicitly approved: wire next-tag function, all other LEDGER items (4-function revoke, live cart function edit), and the next list (B1 wiring, B2, B5, B4, lanes C and D, cart items). Independent work to completion | Andrew (live chat 2026-11-21)
 2026-11-21 | Permission rule written to hbnf-site .claude/settings.json (allow gh api, Supabase SQL and migrations, Cloudflare worker read and API); no spend, no external communication still apply | Andrew explicit instruction
+2026-11-21 | B5/B1/B2 executed under Andrew standing authorization; buy-tag via DB function not worker edit | Andrew approved

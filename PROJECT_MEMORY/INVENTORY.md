@@ -32,3 +32,4 @@
 - Cart config backups 2026-11-21 on Mac ~/local-roots/work: elite_cfg_live_before_ddp_restore_20261121.json, aux_cfg_live_20261121.json
 - Matrix games g54: firmware elite_618wl_prep/src_g27/matrix_elite_g54_games_slim.bin; Opal page /mission-control-local/play/; sources ~/local-roots/work/matrix_tuning/games.
 - 2026-11-21 cart firmware: running g56 (matrix_elite_g56_anim_slim.bin), rollbacks g55, g54, g53 in elite_618wl_prep/src_g27. Opal: Mission Control ux55 + lt55 + Arcade play/ deployed; backups in opal_patch/backup_*_20261121.
+- Supabase HBNF: hbnf_buy_tag_v1, hbnf_ace_parity_check_v1 (cron hbnf-ace-parity-check).

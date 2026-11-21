@@ -97,3 +97,9 @@ OPEN
 ## 2026-11-21 13:30 PT B1 check (scheduled run)
 - Live HBNF DB: hbnf_glow_tag_projection_v1 (used by live hbnf worker), hbnf_matrix_tags_v1 (11 entries, hole 0), hbnf_next_tag_number_v1 (=13, max manual tag 12) exist and work. Active week 2026-11-24, projection 0 rows until scores arrive.
 - Gap: no live worker or page code calls hbnf_next_tag_number_v1 (purchaser next tag). Requires live worker edit; not done. B1 PARTIAL.
+
+## 2026-11-21 14:30 PT HBNF DB (Andrew authorized all next items)
+- B5 DONE: migration b5_revoke_public_tag_and_internal_functions_20261121 revoked execute from public, anon, authenticated on tag writers (finalize_round_tags*, set_current_tag_holder/_v2, set_current_tag_assignments_v1, verify/confirm/apply round tag handoff) and trigger or cron-only functions (glow_autoclose, stage_next, consistency_check, guards). Verified no client in live workers hbnf, hbnf-edge, hbnf-oneoff, hbnf-round calls them; anon-callable SECURITY DEFINER went 29 to 12 (kept: save_league_state, oneoff_*, cart bridge, projection/feed). Cron 0 failures after. The earlier denied 4-function revoke is covered. Rollback: grant execute back to anon.
+- B1 DONE: hbnf_buy_tag_v1(player) (service role only) gives a tagless purchaser the next tag (max+1) through hbnf_set_current_tag_holder_v2; second call returns already_has_tag. Tested in a rolled-back transaction: assigned 13, no residue. Callers (admin entry) must use service role; no page wired yet.
+- B2 DONE: cron hbnf-ace-parity-check (5 min) runs hbnf_ace_parity_check_v1, logs ace_pot_mismatch to hbnf_consistency_log when hbnf_ace_pots_v1 and hbnf_ace_glow_v1 differ (both 400 now). Existing: autoclose, stage-next, score_mismatch.
+- B4 PARTIAL: latest backup id 11 (2026-11-21 10:05Z) matches live (keys, 18 weeks, tags equal); 11 backups. Non-destructive restore check only. Repo-to-live worker reconcile not done.
