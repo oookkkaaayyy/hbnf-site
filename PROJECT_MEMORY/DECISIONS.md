@@ -32,3 +32,5 @@
 - 2026-11-21: Multiplayer games use a dedicated GET /hbnf/g endpoint (not JSON state POSTs) for low latency; slots are claimed per random client id; Opal serves the controller at /mission-control-local/play/index.html with a QR on the lobby.
 - 2026-11-21: UV Music mode = base level between beats, peak on beat (lighting-console convention); Off hides sliders and forces dark; master All off is firmware-side so any client can resume. Color applies on selection (no Apply step).
 - 2026-11-21: Elite keeps HBNFHotspot as second saved network (fallback for A4); no startup change. Arcade poll 500 ms to protect Elite Wi-Fi.
+
+- 2026-11-21: B1 helper hbnf_next_tag_number_v1() (HBNF DB, anon/authenticated execute revoked) gives the next tag number for a purchaser; projection v1 is the provisional hole-by-hole source (excludes finalized rounds; empty until scores exist).

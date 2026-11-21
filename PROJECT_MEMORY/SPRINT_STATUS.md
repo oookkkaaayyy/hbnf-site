@@ -7,10 +7,11 @@ Window: Sat 2026-11-21 01:00 PT to Mon 2026-11-23 18:00 PT. Protocol: CONDUCTOR.
 
 ## TASK STATUS (TODO, PARTIAL, DONE, BLOCKED)
 A1 underglow DONE | A2 control latency DONE | A3 guest default and one startup PARTIAL (startup left as is; cloud guest relay not built) | A4 fallback and relay recovery PARTIAL (router fallback configured, not field-tested) | A5 animations, color profiles, UV plan PARTIAL (slow kernels fixed, UV music done, visual look unverified)
-B1 hole-by-hole tags TODO | B2 hands-off post-round and ace pot parity TODO | B3 live round and season pages TODO | B4 repo-live reconcile and restore test TODO | B5 DB function audit TODO
+B1 hole-by-hole tags PARTIAL (projection exists; next-tag function added; not exercised on a live round) | B2 hands-off post-round and ace pot parity TODO | B3 live round and season pages TODO | B4 repo-live reconcile and restore test TODO | B5 DB function audit TODO
 C1 dye accuracy TODO | C2 stencil quality TODO | C3 spend tally and admin downloads TODO | C4 device-check prep TODO
 D1 LR data quality TODO | D2 PR 191 and coverage gaps TODO | D3 accessibility and CSS TODO | D4 stale PR triage TODO
 E1 final audit and fresh-chat tests TODO
 
 ## RUN LOG (newest first)
+- 2026-11-21 10:10-10:25 PT B1 PARTIAL: hbnf_glow_tag_projection_v1 already computes provisional tags per hole (empty until next round 2026-11-24, no scores yet); added hbnf_next_tag_number_v1 (returns 13; execute revoked from anon/authenticated; not wired to any purchase flow, owner rule for purchases unspecified). Needs live round Tue to verify.
 - A1 underglow DONE 2026-11-21 (owner-confirmed following music).
