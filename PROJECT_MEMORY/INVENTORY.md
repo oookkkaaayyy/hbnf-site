@@ -35,3 +35,4 @@
 - Supabase HBNF: hbnf_buy_tag_v1, hbnf_ace_parity_check_v1 (cron hbnf-ace-parity-check).
 - 2026-11-21 HBNF season page: local-roots app/public/hbnf-season/ (index.html, season.js, page.js), tests/hbnf-season.test.mjs, live https://localrootsdg.com/hbnf-season/.
 - 2026-11-21 live hbnf worker snapshot: hbnf-site worker/hbnf-live-20261121/index.js.
+- Supabase HBNF: hbnf_season_standings_v1(year).
