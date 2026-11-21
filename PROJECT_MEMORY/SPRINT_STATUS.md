@@ -28,3 +28,4 @@ E1 final audit and fresh-chat tests TODO
 - 2026-11-21 14:30 PT B1, B2, B5 DONE; B4 PARTIAL. See LEDGER.
 - 2026-11-21 15:30 PT D4 DONE: closed local-roots PRs 182 169 158 146 135 131 130 129 126 122 99 88 78 64 61 56 with comment; branches kept. Kept open: 214 210 201 200 199 198 192 191 170 163 151 149 123 121 117.
 - 2026-11-21 16:35 PT A3 DONE, A4 and A5 checked: see LEDGER.
+- 2026-11-21 17:00 PT B3 PARTIAL: hbnf_season_standings_v1 live and tested. Next: render it on a season page in the live hbnf worker (backup first, never deploy the repo copy).

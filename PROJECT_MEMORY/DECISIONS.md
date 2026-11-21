@@ -43,3 +43,4 @@
 2026-11-21 16:20 PT | B4 closed as snapshot-only: bundle exported, unbundled source unrecoverable | sprint run
 2026-11-21 16:50 PT | C1 stays partial: no model change without controlled evidence | sprint run
 2026-11-21 | A3 recorded DONE (guest relay exists), A4 relay recovery covered by live relay, A5 color profiles exist | verified live
+2026-11-21 | B3 DB layer built: season standings and trophy race function; public page pending | executed under Andrew approval
