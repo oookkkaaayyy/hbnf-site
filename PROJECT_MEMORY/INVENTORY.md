@@ -34,3 +34,4 @@
 - 2026-11-21 cart firmware: running g56 (matrix_elite_g56_anim_slim.bin), rollbacks g55, g54, g53 in elite_618wl_prep/src_g27. Opal: Mission Control ux55 + lt55 + Arcade play/ deployed; backups in opal_patch/backup_*_20261121.
 - Supabase HBNF: hbnf_buy_tag_v1, hbnf_ace_parity_check_v1 (cron hbnf-ace-parity-check).
 - 2026-11-21 HBNF season page: local-roots app/public/hbnf-season/ (index.html, season.js, page.js), tests/hbnf-season.test.mjs, live https://localrootsdg.com/hbnf-season/.
+- 2026-11-21 live hbnf worker snapshot: hbnf-site worker/hbnf-live-20261121/index.js.

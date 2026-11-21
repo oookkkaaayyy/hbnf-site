@@ -1,0 +1,1 @@
+Snapshot of live worker hbnf code exported via Cloudflare content API on 2026-11-21 (bundled esbuild output, version number not exposed by the MCP; later than v438). Stored copy, not live truth. Do not deploy.
