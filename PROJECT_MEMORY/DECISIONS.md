@@ -31,3 +31,4 @@
 - 2026-11-21: underglow = direct Elite IO12 output at 512 with its own maxpwr 1300; keep every LED bus maxpwr non-zero when any bus has a limit.
 - 2026-11-21: Multiplayer games use a dedicated GET /hbnf/g endpoint (not JSON state POSTs) for low latency; slots are claimed per random client id; Opal serves the controller at /mission-control-local/play/index.html with a QR on the lobby.
 - 2026-11-21: UV Music mode = base level between beats, peak on beat (lighting-console convention); Off hides sliders and forces dark; master All off is firmware-side so any client can resume. Color applies on selection (no Apply step).
+- 2026-11-21: Elite keeps HBNFHotspot as second saved network (fallback for A4); no startup change. Arcade poll 500 ms to protect Elite Wi-Fi.

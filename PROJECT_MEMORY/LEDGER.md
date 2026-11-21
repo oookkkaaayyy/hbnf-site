@@ -85,3 +85,11 @@ OPEN
 - A5 partial, slow kernels: five kernels (7 Complex_Kaleido_6, 8 Water, 9 RGB_Blobs4, 11 Spiralus2, 26 SM5) cost 65 to 72 ms per frame and were quarantined out of rotation by the pacing guard. g56 renders them at half resolution in both axes with bilinear fill (Water also drops an unused noise layer). Measured after flash: kernels 8, 9, 11, 26 at 23, 30, 23, 24 ms; kernel 7 not yet measured; quarantined count 0 (all kernels back in rotation). Image matrix_elite_g56_anim_slim.bin 1,565,376 bytes; rollback g55 (matrix_elite_g55_ux_slim.bin). Library original kept at matrix_tuning/anim/ANIMartRIX_orig_g55.h, edit script matrix_tuning/anim/opt.py.
 - A4 check: Opal repeater already auto-switches between saved networks Frontier3920 and HBNFHotspot (scan 60 s, switch 30 s, smart reconnect); not field-tested away from home Wi-Fi.
 - Mac went offline at 03:40 PT during kernel-rotation testing (sleep or network); kernel 7 stability after flash still to confirm.
+
+## 2026-11-21 04:30 PT: g56 verification, Arcade tuning, network findings
+- Kernel check on g56: 27 of 28 kernels measured, all under 50 ms (kernel 7 Complex_Kaleido_6 = 23 ms), none quarantined, Elite uptime monotonic (no reboot). Visual look of the half-resolution kernels not reviewed by eye.
+- Arcade controller page: poll 500 ms, paddle repeat 400 ms (lowered load on the Elite Wi-Fi).
+- Network: Opal to Elite ping showed about 5% loss with spikes under CPU load. Opal repeater uses STA on radio1 and auto-switches Frontier3920 and HBNFHotspot. Elite cfg: ap.behav 0, wifi sleep off, nw.ins = HBNF-Cart static 192.168.77.10 then HBNFHotspot DHCP. Backup elite_cfg_pre_g56_20261121.json.
+- Startup (A3): no cfg change made. The HBNFHotspot entry is the Elite's fallback network, so removing it would weaken A4; leaving it.
+- Not built: cloud guest relay and hbnf.org Cart Control; Elite built-in /hbnf page has no All off or UV controls (Mission Control has them).
+- Rollback bins in elite_618wl_prep/src_g27: g55_ux, g54_games, g53_uvtest.
