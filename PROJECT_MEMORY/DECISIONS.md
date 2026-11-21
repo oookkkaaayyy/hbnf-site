@@ -42,3 +42,4 @@
 2026-11-21 16:05 PT | B3 built as a standalone read-only page on localrootsdg.com (not a live hbnf worker edit); finals field omitted until format decided; PRs 199 and 200 closed superseded | standing authorization 2026-11-21
 2026-11-21 16:20 PT | B4 closed as snapshot-only: bundle exported, unbundled source unrecoverable | sprint run
 2026-11-21 16:50 PT | C1 stays partial: no model change without controlled evidence | sprint run
+2026-11-21 | A3 recorded DONE (guest relay exists), A4 relay recovery covered by live relay, A5 color profiles exist | verified live
