@@ -110,3 +110,6 @@ OPEN
 - Opal SSH works from the Mac shell with ~/local-roots/work/opal_patch/keys/opal_id (RSA, needs HostKeyAlgorithms=+ssh-rsa).
 - Season (Andrew 2026-11-21): season is Jan 1 to Dec 31 (2026 started January); no previous season; summer sub-season (clocks change, Tuesday skins, one Saturday Glow a month) is a future idea only; finals the first Tuesday after the new year if he is in town, else the next Tuesday; qualification and format undecided; 2026-07-18 and 2026-08-22 rounds count in standings though never locked. Trophy race scoring: Andrew leans overall lowest strokes to par with no round limit; asked for a recommendation.
 - Andrew authorized all future public PR writes (comments, closing stale PRs), no cost, no external communication beyond that.
+
+## 2026-11-21 15:30 PT D4 stale PR triage
+- Closed 16 superseded local-roots draft PRs with a comment (branches kept): 182 169 158 146 135 131 130 129 126 122 99 88 78 64 61 56. 15 remain open (tied to dye accuracy, trophy race/live round, PR 191, relay recovery, or needing review). Authorized by Andrew (public PR writes).
