@@ -55,3 +55,10 @@ OPEN
 - Live Elite 192.168.77.10 outputs now: pin16 512 LEDs matrix; type 80 DDP to aux 192.168.77.11 (512..534, carries UV; REQUIRED, removing it killed UV); direct pin12 WS281x 22 LEDs (534..556, order 2, seg 2 mirrors seg 1). Config backups on Mac work dir: elite_cfg_live_before_ddp_restore_20261121.json, aux_cfg_live_20261121.json.
 - Underglow still dim (owner). Tests: solid white 255 on Elite IO12, IO4, IO2, IO13 and aux IO16, IO27 gave no change; dim glow ignores data. Diagnosis: strip not receiving data; most likely ground or power return at the strip (aux right GND white and VCC red) or wrong terminal. Software side exhausted.
 - Lesson: never set aux lor 2 (blocks DDP and UV). Mac device_bash now reaches 192.168.77.x directly (no browser approvals).
+
+## 2026-11-21 02:06 PT cart underglow FIXED (owner-confirmed following music)
+- Root cause: Elite power limiter. Matrix bus had maxpwr 1800 (added 2026-11-18) while the underglow bus had maxpwr 0; the limiter scaled the underglow to a few percent (reported draw rose from about 27 mA to full when the underglow bus got its own limit).
+- Fix: Elite LED outputs are pin16 512 LEDs (maxpwr 1800) and a direct pin12 WS281x output at 512, 22 LEDs, order 2, ledma 55, maxpwr 1300. No DDP output to the aux. The firmware companion segment (512..534) renders the underglow and now drives IO12.
+- Earlier entry in this file (hardware diagnosis, pin sweep) is superseded: wiring was never the problem; the wire is on Elite IO12 as recorded.
+- UV loss at 01:11 was caused by my realtime lock (lor 2) on the aux, not by the Elite output config. UV uses separate UDP packets to the aux (port 4048). Never set lor on the aux.
+- Every /json/cfg POST reboots the Elite and drops temporary segments.
