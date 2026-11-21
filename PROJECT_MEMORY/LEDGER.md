@@ -94,5 +94,6 @@ OPEN
 - Not built: cloud guest relay and hbnf.org Cart Control; Elite built-in /hbnf page has no All off or UV controls (Mission Control has them).
 - Rollback bins in elite_618wl_prep/src_g27: g55_ux, g54_games, g53_uvtest.
 
-## 2026-11-21 09:50 PT B1 check (sprint run, non-Opal slot)
-- Live DB: hbnf_glow_tag_projection_v1(p_date) already computes provisional tags from team par (holes played n), tiebreaker winner, current manual tag; returns nothing once hbnf_round_tag_finalizations has that round (7 finalized rounds). Active week 2026-11-24 has 0 players so a live test was not possible; no DB change made. Open: purchaser-gets-next-tag, not present in the function.
+## 2026-11-21 13:30 PT B1 check (scheduled run)
+- Live HBNF DB: hbnf_glow_tag_projection_v1 (used by live hbnf worker), hbnf_matrix_tags_v1 (11 entries, hole 0), hbnf_next_tag_number_v1 (=13, max manual tag 12) exist and work. Active week 2026-11-24, projection 0 rows until scores arrive.
+- Gap: no live worker or page code calls hbnf_next_tag_number_v1 (purchaser next tag). Requires live worker edit; not done. B1 PARTIAL.
