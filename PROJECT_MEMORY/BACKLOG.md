@@ -8,3 +8,6 @@
 7. LR data quality (991 verification items, 16 events missing venue, disabled sources); PR 191 admission decision.
 8. Foundations: stale issue triage, accessibility, CSS consolidation, public-callable DB function audit, real-device checks.
 9. Business items awaiting Andrew's go: merch shop, chapters, TechDisc net.
+
+
+SPRINT: the time-boxed lane plan for Sat 2026-11-21 01:00 to Mon 2026-11-23 18:00 is ROADMAP.md; it supersedes the order above where they differ.

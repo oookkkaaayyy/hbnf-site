@@ -8,3 +8,5 @@
 2026-11-21 | Drive and history | Banner added at top of Drive COORDINATOR_STATE and HBNF_MASTER_INDEX pointing to PROJECT_MEMORY as canonical; Cloudflare worker deployment history added to HISTORY_BACKFILL.
 
 2026-11-21 | Enforcement | Added PR check workflow memory-check.yml (fails PRs that change non-docs files without a PROJECT_MEMORY change) to hbnf-site; SessionStart reminder hook added to local-roots.
+
+2026-11-21 | Roadmap | Wrote ROADMAP.md (lanes A-E, time boxes, schedule) and LAUNCH_PROMPTS.md; LEDGER sections 6-7 added (repo hygiene, continuity system).
