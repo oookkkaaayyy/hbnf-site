@@ -30,3 +30,4 @@
 2026-11-21 16:50 PT | run 3: C1 docs PRs 210 214 merged; C1 PARTIAL; Mac link absent, Andrew told | next: C2, C3
 - 2026-11-21 16:35 PT: cart lane verification (guest relay live test, relay and palette findings); see LEDGER.
 - 2026-11-21 17:00 PT: B3 season standings function (DB); see LEDGER.
+- 2026-11-21 17:30 PT: guest hub deployed and jsdom-vetted; see LEDGER.
