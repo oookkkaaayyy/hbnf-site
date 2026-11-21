@@ -2,7 +2,7 @@
 Window: Sat 2026-11-21 01:00 PT to Mon 2026-11-23 18:00 PT. Protocol: CONDUCTOR.md.
 
 ## NEEDS ANDREW (ask, and the effect of answering)
-- Nothing blocking. Optional: look at the cart animations and try the Arcade on a phone.
+- Nothing blocking. Standing authorization 2026-11-21 (see DECISIONS): live worker edits, DB revokes, merges approved.
 - Real-device checks when requested (stencil gestures, Stencil to Dye push on production).
 
 ## NEEDS ANDREW (B1)
