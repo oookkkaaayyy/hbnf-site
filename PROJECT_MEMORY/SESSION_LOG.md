@@ -41,3 +41,4 @@
 2026-11-21 PT | LR D1 + weather | 16 course-null events filled from league pages; +5 weather courses | SQL returned 16 rows, CI green | null course_name where internal_notes like '2026-11-21 course from%' | E1 audit, issue triage
 2026-11-21 PT | LR issues | closed #155 #157 #148 with evidence | lr_events query | reopen issues | triage #161 #147 #115 #162
 2026-11-21 PT | LR weather | live smoke test passed | Playwright on production | none | remaining items need owner input (dyed Champion photos, device checks, KEEP/REVERT on course fills)
+2026-11-21 PT | Guest/Arcade UX | redesigned and deployed to Opal | Playwright screenshots + click test, HTTP 200 on both pages | restore .pre_redesign_20261121 | owner real-phone check, 2-guest test

@@ -184,3 +184,9 @@ OPEN
 
 ## 2026-11-21 PT E1 live check
 - Production localrootsdg.com/weather (390px Playwright): Kit Carson and Reidy Creek render; "18+ holes only" checkbox present in Filters. Weather course work verified live.
+
+## 2026-11-21 PT Guest hub and Arcade redesign DEPLOYED (cart Opal)
+- Andrew: KEEP course fills; UDisc/DGS course locations OK (overrides the #10/#162 third-party restriction for course locations only; result values still not copied).
+- Opal /www/mission-control-local/guest/index.html and play/index.html rewritten in Mission Control's design system (dark ink, bar header, pills, seg tabs, cards). Guest: Play, Matrix, Scores, Join tabs; Join = two separated step cards with padded QR frames and Wi-Fi name/password text. Arcade and Guest Play: 3-step guide (Pick a game, Get ready, Play), per-game description and icon, Solo / 2 players labels, lobby with player slots and QR, countdown, labeled control hint above the pad, Play again / All games. Pill row no longer overflows at 390px.
+- Verified in Playwright (390 and 768 wide): renders, Solo tap sends o=open, pad sends o=in, Matrix tap sends status then guest_command, no page errors. Real-device check on iPhone still to do by Andrew.
+- Backups on Opal: guest/index.html.pre_redesign_20261121, play/index.html.pre_redesign_20261121. Rollback: cp the .pre_redesign file back. Source generator in cloud /tmp/gen only (lost with session); the deployed HTML is the source of truth.
