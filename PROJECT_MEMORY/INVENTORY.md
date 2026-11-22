@@ -48,3 +48,10 @@
 - hbnf_session_2026-11-22_bundle.tgz (file id 1GGEp8JkvoSGQbE4vG0HBq4FZOtvr_aWX): mc_v3 (site, tests, firmware g58/g59, sql), profile/, PROJECT_MEMORY snapshot, tools/ (audit + username pipeline), screenshots/. Placeholder RSEC only.
 - Older Doc copy (id 1KzU24kBNyMBO_zfNSnelQy4E5eUY4S7wERCRX_8hnkk) lacks the Secrets section; use the .md.
 - Cloudflare worker backups: hbnf-edge-prev (original), hbnf-edge-prev2 (before desktop CSS polish).
+
+## E1 audit additions (2026-11-22)
+- du-stencil-gen v10 source: local-roots supabase/functions/du-stencil-gen/index.ts (previously live-only). Table du_stencil_gen_log has cost_usd. Admin Spend tab: app/src/components/DuSpendPanel.tsx; tests/du-spend-regressions.test.ts. Visitor spend cap constant MONTH_USD_CAP=10 in the function.
+- HBNF name aliases live in league_state.state_json.glow.playerAliases (DB), not in profile/ files; edit with a single jsonb_set update and verify with hbnf_season_standings_v1.
+- HBNF migration revoke_anon_arcade_internal_helpers (2026-11-22). Anon-callable SECURITY DEFINER list and counts: LEDGER section 0.
+- Axe audit pattern: Playwright (python, chromium) + axe-core 4.10.2 injected, tags wcag2a wcag2aa wcag21a wcag21aa wcag22aa best-practice, run against production routes; not stored in repo.
+- Cloudflare worker inventory (19) and rollback copies hbnf-edge-prev..prev6: LEDGER section 0.

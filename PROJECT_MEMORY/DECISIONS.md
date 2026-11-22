@@ -107,3 +107,9 @@ Owner wants any user to be able to change any player's photo with no verificatio
 
 ## 2026-11-22 stencils
 Trace the original photo edge (no generated arm model) for any stencil from a customer design; crosshair on a separate Pen layer over the whole stencil; disc dyeable diameter 7.75 in.
+
+2026-11-22 | Name aliases: merge only on evidence (shared UDisc @username, never in the same round, same team slot across data sources, or sole bearer of a first name). Merged Carlos Celio, Ben Benson, Chris B, Matt L., Alejandro; NOT merged Brandon/Brandon Smith, Jose/jaikub Salcedo, Doug/JB, others (see LEDGER) | Andrew authorized recommended changes
+2026-11-22 | D&U spend: visitor generation spend capped at $10 per UTC month in addition to count caps; admin sees cost per generation | Andrew authorized (C3); adjust MONTH_USD_CAP in du-stencil-gen
+2026-11-22 | Recommendation (not built, Andrew to confirm): finals = top 8 qualified players by season average to par play one round the first Tuesday after the new year (else next Tuesday), same random doubles format as Glow; qualification keeps the rounds >= ceil(rounds/3) rule | proposed from data and prior statements
+2026-11-22 | Issues #147 and #115 closed with live evidence (RPC CAS and revoked grants); PRs 149 151 192 117 121 closed as superseded (branches kept) | Andrew authorized public PR writes
+2026-11-22 | LEDGER rewritten as a current-state document; the old one is HISTORY_LEDGER_20261122.md | E1

@@ -123,3 +123,5 @@ Deployed profile v2 files to the Opal and verified in Chrome; walked Cart, Arcad
 
 ## 2026-11-22 late (LR queue check)
 Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weather filter and Kit Carson already done. Nothing else independent left except owner/real-device checks and items needing authorized sources.
+
+2026-11-22 23:30 UTC | E1/C3/aliases session | LR PR 312 (spend tally, cost column, USD cap, downloads; du-stencil-gen v10), PR 314 (axe best-practice fixes); HBNF playerAliases extended; revoked 2 anon helper functions; closed issues 147 115, PRs 149 151 192 117 121; LEDGER rewritten, START_HERE resume guide | restore-diff deferred (SQL tool confirmation pause) | next: owner items in BACKLOG
