@@ -254,3 +254,5 @@ Cart main screen = single dashboard (cart controls + live glow scores + UDisc/HB
 - UI fixes: shared sheet.js (X, tap outside, Escape) on every sheet; adaptive fixed-inset layout, viewport-fit=cover removed; live card collapses to a strip when no scores; Guest Cart tab grid bug fixed.
 - Owner dropped different text fonts (cart has no extra font files; fontIndex had no visible effect).
 - Pending: test rows in arcade tables (Jason test-dev-0001, "Zzyx Q") need removal (Supabase delete is gated); real-device iPhone check by owner.
+
+- 2026-11-22 v63: iOS header clearance (+22px top padding under @supports -webkit-touch-callout) to avoid status-bar fade over header text; assets ?v=63.
