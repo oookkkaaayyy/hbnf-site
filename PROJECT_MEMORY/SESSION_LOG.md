@@ -112,3 +112,6 @@ LR project wtymjxscneufjlkkywyg, source hbnf_internal_schedule: latest run 2026-
 2026-11-22 12:45 PT | sprint | run 25: cart unreachable from Mac, no task unblocked | SPRINT_STATUS | none | next run
 2026-11-22 13:00 PT | HBNF site | home tab Season renamed Stats via hbnf-profile.js runtime label swap (live hbnf-edge) | verified Chromium (home: Season 0, Stats 1) | rollback hbnf-edge-prev6 | none
 2026-11-22 13:20 PT | LR | D&U gallery phone layout (disc hero, photo inset, controls below, no scroll) LR PR 311 | Chromium 375x667/390x844/430x932 | revert PR | real iPhone check
+
+## 2026-11-22 (profile v2 + stencil)
+Avatars, jump bar/more pill, share-card centering, Matt/Jerry usernames shipped to production edge and verified. Built a vector stencil for Jason Mintzer's disc swirl (15-arm design) from the photo; owner asked for rounder, more organic arm ends and corners (rework in progress).
