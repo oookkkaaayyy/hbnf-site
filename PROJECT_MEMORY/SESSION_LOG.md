@@ -119,3 +119,4 @@ Avatars, jump bar/more pill, share-card centering, Matt/Jerry usernames shipped 
 
 ## 2026-11-22 (Opal deploy + stencil to Cricut)
 Deployed profile v2 files to the Opal and verified in Chrome; walked Cart, Arcade, Guest, Admin, Stats pages. Removed stale t_stats.py. Stencil: first versions drifted from the photo; final method traces the real edge (median of 15 rotations to remove noise, potrace) and is set up in Cricut Design Space (pen crosshair + cut, two mats, ORACAL 651 material). Machine not run.
+2026-11-22 14:40 PT | sprint run 27 | cart reachable; A4 auto recovery 12:49 PT confirmed in net log; no task unblocked; SPRINT_STATUS only | none | next: E1 Mon
