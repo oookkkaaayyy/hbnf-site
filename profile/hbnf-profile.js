@@ -1,5 +1,6 @@
 /* Loads HBNF player profiles on the public site: tap any player name to open their stats card. Additive only. */
 (function(){
+if(document.documentElement.classList.contains("is-embedded"))return;
 var base=(document.currentScript&&document.currentScript.src||"").replace(/[^\/]*$/,"")||"profile/";
 var M=null,names={},busy=false;
 function load(srcs,cb){var i=0;(function n(){if(i>=srcs.length)return cb();var s=document.createElement("script");s.src=base+srcs[i++]+"?v=1";s.onload=n;s.onerror=function(){};document.head.appendChild(s)})()}
