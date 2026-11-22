@@ -111,10 +111,11 @@ function shareCard(p){
  x.fillStyle="rgba(243,233,220,.55)";x.font="500 34px system-ui,sans-serif";x.fillText("HB Night Flyers · "+(/hbnf|nightflyers/i.test(location.host)?location.host:"hbnightflyers.com")+" · "+d,60,Hh-60);
  return c}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
-function share(p){var c=shareCard(p),fn=p.name.replace(/\W+/g,"-").toLowerCase()+"-hbnf.png";
+function shareLink(p){var h=/hbnf|nightflyers/i.test(location.host)?location.origin:"https://hbnightflyers.com";return h+"/?player="+encodeURIComponent(p.name)}
+function share(p){var lk=shareLink(p),c=shareCard(p),fn=p.name.replace(/\W+/g,"-").toLowerCase()+"-hbnf.png";
  c.toBlob(function(b){if(!b)return;var f=null;try{f=new File([b],fn,{type:"image/png"})}catch(e){}
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:p.name+" · HB Night Flyers",text:p.name+" on HB Night Flyers"}).catch(function(){})}
-  else{var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}},"image/png")}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:p.name+" · HB Night Flyers",text:p.name+" on HB Night Flyers "+lk}).catch(function(){})}
+  else{try{navigator.clipboard.writeText(lk)}catch(e){}var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}},"image/png")}
 
 
 /* inline leaderboard dropdown under a stat tile: tap to open, tap the same tile again to close */
@@ -160,5 +161,5 @@ function picker(model,opt){M=model;for(var k in (opt||{}))OPT[k]=opt[k];css();cl
  function paintL(){var q=(document.getElementById("hbp-q").value||"").toLowerCase();document.getElementById("hbp-l").innerHTML=ps.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)>=0||handle(p).indexOf(q)>=0}).map(function(p){var g=p.glow;return'<button class="hbp-row" data-p="'+esc(p.key)+'"><div><b>'+esc(p.name)+'</b></div><small>'+esc((handle(p)?handle(p)+" · ":"")+(g.totalRounds?g.totalRounds+" rounds · "+g.totalWins+" wins":"No rounds yet"))+'</small><span class="v">›</span></button>'}).join("")}
  paintL();document.getElementById("hbp-q").oninput=paintL}
 
-root.HBProfile={picker:picker,open:open,close:close,share:share,handle:handle,setModel:function(m){M=m},shareCard:shareCard};
+root.HBProfile={shareLink:shareLink,picker:picker,open:open,close:close,share:share,handle:handle,setModel:function(m){M=m},shareCard:shareCard};
 })(window);
