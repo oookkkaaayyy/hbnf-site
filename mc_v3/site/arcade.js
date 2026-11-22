@@ -201,7 +201,7 @@ function boardsFor(k){var M=HBStats.MODES[k],out=[];
 function lbview(){
  hint('');var tabs='';
  GAMES.forEach(function(g){tabs+='<button class="t" data-g="'+g.k+'" aria-pressed="'+(g.k===lbGame)+'">'+g.n+'</button>'});
- h('<div class="lbv"><div class="mh"><button class="btn sm" id="lbk">Back</button><strong class="lbt">Leaderboards</strong><a class="btn sm" href="../stats/">All stats</a></div><div class="lbg" id="lbg">'+tabs+'</div><div class="lbs" id="lbs"></div><div class="lbl" id="lbl"><div class="spin"></div></div></div>');
+ h('<div class="lbv"><div class="mh"><button class="btn sm" id="lbk">Back</button><strong class="lbt">Leaderboards</strong><a class="btn sm" href="../stats/index.html">All stats</a></div><div class="lbg" id="lbg">'+tabs+'</div><div class="lbs" id="lbs"></div><div class="lbl" id="lbl"><div class="spin"></div></div></div>');
  document.getElementById('lbk').onclick=function(){view='games';sig='';draw()};
  [].forEach.call(V.querySelectorAll('#lbg .t'),function(b){b.onclick=function(){lbGame=b.getAttribute('data-g');lbTab=0;paintLB()}});
  function bad(){var e=document.getElementById('lbl');if(e)e.innerHTML='<p class="lead">Leaderboards need internet. Connect the cart to a hotspot and try again.</p>'}
@@ -215,7 +215,7 @@ function paintLB(){
  if(P){var nm=String(P.hbnf_name||P.name).toLowerCase();myKey=Object.keys(LB.profiles).filter(function(x){return x.toLowerCase()===nm||String(LB.profiles[x].name||'').toLowerCase()===nm})[0]||null}
  if(!bd||!bd.rows.length){el.innerHTML='<p class="lead">No scores yet. Be the first.</p>';return}
  var fm=bd.stat.fmt||HBStats.fmt.int;
- el.innerHTML=bd.rows.slice(0,50).map(function(r){return '<a class="lr'+(r.key===myKey?' me':'')+'" href="../stats/#p/'+encodeURIComponent(r.key)+'"><span class="pl">'+r.place+'</span><span class="nm">'+esc(r.name)+'</span><span class="vl">'+esc(fm(r.v))+'</span></a>'}).join('')+'<a class="lk big2" href="../stats/#b/'+b.id+'">Open full board</a>'}
+ el.innerHTML=bd.rows.slice(0,50).map(function(r){return '<a class="lr'+(r.key===myKey?' me':'')+'" href="../stats/index.html#p/'+encodeURIComponent(r.key)+'"><span class="pl">'+r.place+'</span><span class="nm">'+esc(r.name)+'</span><span class="vl">'+esc(fm(r.v))+'</span></a>'}).join('')+'<a class="lk big2" href="../stats/index.html#b/'+b.id+'">Open full board</a>'}
 
 /* ---------- state machine ---------- */
 function draw(){
