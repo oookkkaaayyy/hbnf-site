@@ -97,3 +97,6 @@ Found/fixed admin "key not configured" bug (PR #102), pluralization bug (Opal + 
 2026-11-22 02:40 PT | sprint | run 15 no-op check, Opal reachable | SPRINT_STATUS | none | E1 Mon
 2026-11-22 03:40 PT | sprint | run 16 no-op check, cart and season page healthy | SPRINT_STATUS | none | E1 Mon
 2026-11-22 04:40 PT | sprint | run 17 status check, no changes | Opal up 14h25, Elite 200, LR 200 | none | E1 Mon
+
+## 2026-11-22 13:11 UTC (scheduled check: lr-sync-hbnf v10)
+LR project wtymjxscneufjlkkywyg, source hbnf_internal_schedule: latest run 2026-11-22 13:00:03 UTC fetch ok, parse ok, validation ok, health healthy, scheduler ok, 50 seen / 50 valid / 0 rejected (parser hbnf-direct-v5). Prior two daily runs identical. No new source_field_conflict/source_field_missing items in lr_review_queue after 03:30 UTC. No redeploy needed; owner not notified.
