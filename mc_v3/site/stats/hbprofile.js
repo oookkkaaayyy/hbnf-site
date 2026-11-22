@@ -18,7 +18,8 @@ var CSS='.hbp{position:fixed;inset:0;z-index:99999;background:rgba(8,5,3,.72);di
 '.hbp-tile.open{border-color:var(--hbp-acc,#c9a45c);background:var(--hbp-raised,rgba(255,255,255,.1))}'+
 '.hbp-dd{border-radius:16px;background:var(--hbp-surface,rgba(255,255,255,.06));border:1px solid var(--hbp-acc,#c9a45c);padding:.6em .6em .7em;display:flex;flex-direction:column;gap:.35em}.hbp-dd-h{display:flex;align-items:baseline;gap:.6em;padding:0 .3em}.hbp-dd-h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbp-dd-h small{opacity:.6;white-space:nowrap}'+
 '.hbp-lb{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:2.2em 1fr auto;align-items:center;gap:.5em;padding:.5em .6em;border-radius:10px;width:100%;height:2.5em}.hbp-lb:active{filter:brightness(1.2)}.hbp-lb.me{background:rgba(201,164,92,.18);font-weight:800}.hbp-lb .pl{opacity:.7;font-weight:700}.hbp-lb .v{font-weight:800}.hbp-lb.gap{cursor:default;height:1.2em;opacity:.5;justify-content:center;text-align:center;grid-template-columns:1fr}'+
-'.hbp-dd-f{display:flex;gap:.5em;justify-content:flex-end;padding:.2em .2em 0}';
+'.hbp-dd-f{display:flex;gap:.5em;justify-content:flex-end;padding:.2em .2em 0}'+
+'@media(max-width:799px){.hbp{background:var(--hbp-bg,#150d07)}.hbp-box{height:100%;border-radius:0;border:0;box-shadow:none}.hbp-top{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}}';
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmtDate(d){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d);if(!m)return d;var dt=new Date(+m[1],+m[2]-1,+m[3]);return dt.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
 function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
@@ -55,7 +56,7 @@ function drill(st,p){
 
 /* ---------- views ---------- */
 function frame(title,body,backable,extra){return'<div class="hbp-top">'+(backable?'<button class="hbp-btn" data-act="back" aria-label="Back">‹ Back</button>':'')+'<b>'+esc(title)+'</b>'+(extra||'')+'<button class="hbp-btn" data-act="close" aria-label="Close">✕</button></div><div class="hbp-body" id="hbp-b">'+body+'</div>'}
-function tile(p,id,lab){var st=M.statById[id];if(!st)return"";var v=val(st,p),r=v==null?null:H.rankOf(M,id,p.key);return'<button class="hbp-tile'+(v==null?" na":"")+'" data-stat="'+id+'"><span>'+esc(lab||st.label)+'</span><b>'+(v==null?"—":esc(st.fmt(v)))+'</b><i>'+(r?"#"+r.place+(r.tie?"=":"")+" of "+r.of+" ›":"See rounds ›")+'</i></button>'}
+function tile(p,id,lab){var st=M.statById[id];if(!st)return"";var v=val(st,p),r=v==null?null:H.rankOf(M,id,p.key);return'<button class="hbp-tile'+(v==null?" na":"")+'" data-stat="'+id+'"><span>'+esc(lab||st.label)+'</span><b>'+(v==null?"—":esc(st.fmt(v)))+'</b><i>'+(r?(r.tie?"T":"#")+r.place+" of "+r.of+" ›":"See rounds ›")+'</i></button>'}
 function viewCard(p){
  var g=p.glow,s=p.skins,a=p.arcade,tg=handle(p);
  var h='<div class="hbp-hero"><div class="hbp-av">'+esc(initials(p.name))+'</div><div style="min-width:0"><h2>'+esc(p.name)+'</h2>'+(tg?'<div class="hbp-tag">'+esc(tg)+' on UDisc</div>':'')+'<div class="hbp-chips">'+(p.tag!=null?'<span class="hbp-chip">Bag tag #'+p.tag+'</span>':'')+(g.totalRounds?'<span class="hbp-chip">'+g.totalRounds+(g.totalRounds==1?' Glow round':' Glow rounds')+'</span>':'')+(g.totalWins?'<span class="hbp-chip">'+g.totalWins+(g.totalWins==1?' win':' wins')+'</span>':'')+'</div></div></div>';
@@ -71,7 +72,7 @@ function viewCard(p){
  return frame("Player",h,stack.length>1,'<button class="hbp-btn pri" data-act="share">Share</button>')}
 function rowH(date,sub,v,attr){return'<button class="hbp-row" '+attr+'><div><b>'+esc(fmtDate(date))+'</b></div><small>'+esc(sub)+'</small><span class="v">'+esc(v)+'</span></button>'}
 function viewStat(p,sid){var st=M.statById[sid],d=drill(st,p),v=val(st,p),r=v==null?null:H.rankOf(M,sid,p.key);
- var h='<div class="hbp-hero"><div><div class="hbp-note">'+esc(p.name)+'</div><h2>'+esc(st.label)+'</h2><div style="font-size:2em;font-weight:800">'+(v==null?"—":esc(st.fmt(v)))+'</div>'+(r?'<div class="hbp-tag">#'+r.place+(r.tie?"=":"")+' of '+r.of+(st.dir==="asc"?" · lower is better":"")+'</div>':'')+'</div></div>';
+ var h='<div class="hbp-hero"><div><div class="hbp-note">'+esc(p.name)+'</div><h2>'+esc(st.label)+'</h2><div style="font-size:2em;font-weight:800">'+(v==null?"—":esc(st.fmt(v)))+'</div>'+(r?'<div class="hbp-tag">'+(r.tie?"T":"#")+r.place+' of '+r.of+(st.dir==="asc"?" · lower is better":"")+'</div>':'')+'</div></div>';
  if(st.hint)h+='<div class="hbp-note">'+esc(st.hint)+'</div>';
  if(!d){h+='<div class="hbp-note">Arcade stats come from the arcade scoreboard.</div>'}
  else{h+='<div class="hbp-note">'+esc(d.note)+'</div><div class="hbp-list">'+(d.rows.length?d.rows.map(function(x,i){var idx=x.kind==="g"?p.glow.history.indexOf(x.h):p.skins.history.indexOf(x.h);return rowH(x.date,x.kind==="g"?(x.h.partner?"with "+x.h.partner:"Glow round"):"Skins event",x.out,'data-r="'+x.kind+'|'+idx+'"')}).join(""):'<div class="hbp-note">No rounds contribute yet.</div>')+'</div>'}
@@ -105,7 +106,7 @@ function shareCard(p){
   x.fillStyle="rgba(255,255,255,.07)";rr(x,cx,cy,cw,ch,28);x.fill();x.strokeStyle="rgba(255,255,255,.14)";x.lineWidth=2;x.stroke();
   x.fillStyle="rgba(243,233,220,.7)";x.font="600 32px system-ui,sans-serif";x.fillText(st.label,cx+32,cy+60);
   x.fillStyle="#f3e9dc";x.font="800 92px system-ui,sans-serif";x.fillText(st.fmt(val(st,p)),cx+32,cy+160);
-  if(r){x.fillStyle="#c9a45c";x.font="700 30px system-ui,sans-serif";x.fillText("#"+r.place+(r.tie?"=":"")+" of "+r.of,cx+32,cy+212)}});
+  if(r){x.fillStyle="#c9a45c";x.font="700 30px system-ui,sans-serif";x.fillText((r.tie?"T":"#")+r.place+" of "+r.of,cx+32,cy+212)}});
  if(p.tag!=null){x.fillStyle="#c9a45c";x.font="700 40px system-ui,sans-serif";x.fillText("Bag tag #"+p.tag,60,y0+3*(ch+gy)+30)}
  var d=new Date().toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
  x.fillStyle="rgba(243,233,220,.55)";x.font="500 34px system-ui,sans-serif";x.fillText("HB Night Flyers · "+(/hbnf|nightflyers/i.test(location.host)?location.host:"hbnightflyers.com")+" · "+d,60,Hh-60);
@@ -114,25 +115,26 @@ function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);
 function shareLink(p){var h=/hbnf|nightflyers/i.test(location.host)?location.origin:"https://hbnightflyers.com";return h+"/?player="+encodeURIComponent(p.name)}
 function share(p){var lk=shareLink(p),c=shareCard(p),fn=p.name.replace(/\W+/g,"-").toLowerCase()+"-hbnf.png";
  c.toBlob(function(b){if(!b)return;var f=null;try{f=new File([b],fn,{type:"image/png"})}catch(e){}
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:p.name+" · HB Night Flyers",text:p.name+" on HB Night Flyers "+lk}).catch(function(){})}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:lk}).catch(function(){})}
   else{try{navigator.clipboard.writeText(lk)}catch(e){}var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}},"image/png")}
 
 
 /* inline leaderboard dropdown under a stat tile: tap to open, tap the same tile again to close */
-function closeDD(){var o=document.querySelector(".hbp-dd");if(o)o.remove();[].forEach.call(document.querySelectorAll(".hbp-tile.open"),function(x){x.classList.remove("open")})}
-function toggleDD(el,t){var sid=el.getAttribute("data-stat"),was=el.classList.contains("open");closeDD();if(was)return;
- var st=M.statById[sid],b=H.board(M,sid),body=document.getElementById("hbp-b");if(!st||!b||!body)return;
- var rows=b.rows,me=rows.findIndex(function(r){return r.key===t.key}),rowH=Math.max(34,parseFloat(getComputedStyle(body).fontSize)*2.5+4);
- var avail=body.clientHeight-parseFloat(getComputedStyle(body).fontSize)*9;var n=Math.max(3,Math.min(rows.length,Math.floor(avail/rowH)));
- var show=rows.slice(0,n),extra=null;if(me>=n){show=rows.slice(0,Math.max(2,n-2));extra=rows[me]}
- function row(r,gap){return'<button class="hbp-lb'+(r.key===t.key?" me":"")+'" data-p="'+esc(r.key)+'"><span class="pl">'+r.place+(r.tie?"=":"")+'</span><span>'+esc(r.name)+'</span><span class="v">'+esc(st.fmt(r.v))+'</span></button>'}
+var DD=null;
+function closeDD(){var o=document.querySelector(".hbp-dd");if(o)o.remove();[].forEach.call(document.querySelectorAll(".hbp-tile.open"),function(x){x.classList.remove("open")});DD=null}
+function fillDD(dd,full){if(!dd||!DD)return;var t=DD.t,sid=DD.sid,st=M.statById[sid],b=H.board(M,sid),body=document.getElementById("hbp-b");if(!st||!b||!body)return;
+ var rows=b.rows,me=rows.findIndex(function(r){return r.key===t.key}),fs=parseFloat(getComputedStyle(body).fontSize),rowH=Math.max(34,fs*2.5+4);
+ var avail=body.clientHeight-fs*9,n=Math.max(3,Math.min(rows.length,Math.floor(avail/rowH)));
+ var show=rows,extra=null;if(!full){show=rows.slice(0,n);if(me>=n){show=rows.slice(0,Math.max(2,n-2));extra=rows[me]}}
+ function row(r){return'<button class="hbp-lb'+(r.key===t.key?" me":"")+'" data-p="'+esc(r.key)+'"><span class="pl">'+(r.tie?"T":"")+r.place+'</span><span>'+esc(r.name)+'</span><span class="v">'+esc(st.fmt(r.v))+'</span></button>'}
  var h='<div class="hbp-dd-h"><b>'+esc(st.label)+'</b><small>'+(st.dir==="asc"?"lower is better":"")+'</small></div>'+(show.length?show.map(row).join(""):'<div class="hbp-note" style="padding:.4em">No results yet.</div>');
  if(extra)h+='<div class="hbp-lb gap">...</div>'+row(extra);
- var more=rows.length>show.length+(extra?1:0);
- var d=drill(st,M.profiles[t.key]);
- h+='<div class="hbp-dd-f">'+(d?'<button class="hbp-btn" data-rounds="'+esc(sid)+'">Rounds</button>':'')+(more?'<button class="hbp-btn pri" data-board="'+esc(sid)+'">See more</button>':'')+'</div>';
- var dd=document.createElement("div");dd.className="hbp-dd";dd.innerHTML=h;
- var grid=el.parentNode;grid.parentNode.insertBefore(dd,grid.nextSibling);el.classList.add("open");
+ var more=!full&&rows.length>show.length+(extra?1:0),d=drill(st,M.profiles[t.key]);
+ h+='<div class="hbp-dd-f">'+(d?'<button class="hbp-btn" data-rounds="'+esc(sid)+'">Rounds</button>':'')+(more?'<button class="hbp-btn pri" data-more="1">See more</button>':'')+'</div>';
+ dd.innerHTML=h}
+function toggleDD(el,t){var sid=el.getAttribute("data-stat"),was=el.classList.contains("open");closeDD();if(was)return;
+ var body=document.getElementById("hbp-b");if(!M.statById[sid]||!body)return;DD={sid:sid,t:t};
+ var dd=document.createElement("div");dd.className="hbp-dd";var grid=el.parentNode;grid.parentNode.insertBefore(dd,grid.nextSibling);el.classList.add("open");fillDD(dd,false);
  body.scrollTop=Math.max(0,body.scrollTop+dd.getBoundingClientRect().top-body.getBoundingClientRect().top-8)}
 
 /* ---------- controller ---------- */
@@ -140,11 +142,12 @@ function paint(){if(!ov)return;var t=stack[stack.length-1];if(t.picker){picker(M
  if(!p){box.innerHTML=frame("Player",'<div class="hbp-note">No stats found for this name yet.</div>',stack.length>1);return}
  box.innerHTML=t.stat?viewStat(p,t.stat):t.round?viewRound(p,t.round[0],t.round[1]):viewCard(p);
  var b=document.getElementById("hbp-b");if(b)b.scrollTop=t.y||0}
-function bind(){ov.addEventListener("click",function(e){var el=e.target.closest("[data-act],[data-stat],[data-r],[data-p],[data-board],[data-rounds]");if(e.target===ov){close();return}if(!el)return;
+function bind(){ov.addEventListener("click",function(e){var el=e.target.closest("[data-act],[data-stat],[data-r],[data-p],[data-board],[data-rounds],[data-more]");if(e.target===ov){close();return}if(!el)return;
  var t=stack[stack.length-1],b=document.getElementById("hbp-b");if(b)t.y=b.scrollTop;
  var a=el.getAttribute("data-act");
  if(a==="close")close();else if(a==="back"){stack.pop();paint()}else if(a==="share")share(M.profiles[t.key]);
  else if(el.hasAttribute("data-stat")){toggleDD(el,t)}
+ else if(el.hasAttribute("data-more")){fillDD(document.querySelector(".hbp-dd"),true)}
  else if(el.hasAttribute("data-rounds")){stack.push({key:t.key,stat:el.getAttribute("data-rounds")});paint()}
  else if(el.hasAttribute("data-r")){stack.push({key:t.key,round:el.getAttribute("data-r").split("|").map(function(v,i){return i?+v:v})});paint()}
  else if(el.hasAttribute("data-p")){stack.push({key:el.getAttribute("data-p")});paint()}
