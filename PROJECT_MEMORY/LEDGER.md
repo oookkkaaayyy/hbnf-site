@@ -160,3 +160,7 @@ OPEN
 ## 2026-11-21 16:45 PT run 5: A4 verified, C4 prep
 - A4: Opal 192.168.77.1 up 2h25, uplink wwan via sta1 on Frontier3920, internet ok; hbnf_netwatch.sh running and enabled (switches wireless.sta among saved uplinks Frontier3920 and HBNFHotspot); /root/hbnf_net.log shows recoveries (2026-11-20 online again after 130 and 58 failed checks); relay hbnf_relay.sh running. Elite and aux answer HTTP 200. Not done: live switch to HBNFHotspot (needs phone hotspot on; owner step). No cart config changed.
 - C4: owner device-check checklist in SPRINT_STATUS.
+
+## 2026-11-21 PT Weather 18+ filter DONE (LR)
+- local-roots PR 302 merged: weatherCore.js adds isEligibleWithMinHoles and filterCourses minHoles (default 18); WeatherPage has a default-on "18+ holes only" checkbox (pref min18). Tests 40/40 core, 2/2 UI. CI green. Rollback: revert PR 302.
+- Still open: Kit Carson Park (and other LEAD_ONLY census rows) need verified sources (e.g. PDGA course page) before adding to src/data/weather-courses.json. Nothing guessed.
