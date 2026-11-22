@@ -55,3 +55,5 @@
 
 2026-11-21 PT | D&U three-disc rig: Andrew has completed the frame using only two inverted-T 2×4 supports and ONE 1×4 top rail. No angled supports or rear 1×4 are needed or to be added. He explicitly rejects revisiting this construction decision. Next scope: laser mounting bolt, lamp hooks and remaining nonstructural setup | Andrew, live chat
 2026-11-21 PT | GitHub app repository selection: Andrew enabled ALL repositories and explicitly said this is done and not changing. Connector successfully read the private oookkkaaayyy/hbnf-site PROJECT_MEMORY/START_HERE.md and required sequence | Andrew, live chat + GitHub readback
+
+2026-11-21 PT | D&U three-disc rig: RockSeed LV1 came with NO bracket. Previously proposed 4-inch L-shaped corner brace is a separate unpurchased/unconfirmed hardware component, not included RockSeed equipment. Do not represent as owned. The owner corrected the false assumption | Andrew, live chat
