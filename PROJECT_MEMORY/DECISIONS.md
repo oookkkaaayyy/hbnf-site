@@ -91,3 +91,5 @@ Profiles ship through the hbnf-edge worker (embedded blob + HTML injection) beca
 ## 2026-11-22 live QA method + RSEC
 Verify admin pages live after every Opal deploy (placeholder tests miss global-replace bugs). Pluralization fixed via a runtime patch in the edge worker to avoid pasting the 28k blob by hand. RSEC rotation recommended to owner after exposure in a transcript.
 2026-11-22 06:40 PT | run 19 | no owner decisions; status check only | n/a
+
+2026-11-22 | Profile stat tap shows an inline one-screen leaderboard (See more for full board), second tap closes it | Andrew, live chat
