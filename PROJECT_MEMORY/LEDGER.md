@@ -1,4 +1,4 @@
-# LEDGER (rewrite each session; last rewrite 2026-11-21 00:35 PT by Claude)
+# LEDGER (rewrite each session; header audited 2026-11-21 20:50 PT run 9; sections below are dated, newest facts win)
 Rule: DONE items are never rebuilt. Each carries date and evidence. Items marked CHECK were not verified in this rewrite; verify against live systems before acting.
 
 ## 1. HBNF league site, Glow, scoring, tags
@@ -45,7 +45,7 @@ OPEN
 - See DECISIONS 2026-11-19: in-person only, $15 stencil base, dye $15 up to three colors, merch pitch to clubs, chapters, TechDisc net. No coding for these yet.
 
 ## 6. Repo hygiene (verified 2026-11-21)
-- local-roots has 10 open issues (#10 #62 #115 #116 #147 #155 #157 #148 #161 #162) and 31 open draft/review PRs (#56 to #214), most Oct 13 to Nov 18 review-only work superseded by merged PRs 205-298. Triage in ROADMAP D4; close with comment, keep branches.
+- local-roots (audited live 2026-11-21 20:45 PT): 6 open issues (#10 #62 #115 #116 #147 #162; #155 #157 #148 #161 closed), 10 open PRs (201 198 192 170 163 151 149 123 121 117; 21 stale PRs closed D4, branches kept). Production localrootsdg.com, /hbnf-season/, /dye-studio/ all HTTP 200.
 - hbnf-site has 0 open issues and 0 open PRs.
 - Sprint plan: ROADMAP.md; launch prompts: LAUNCH_PROMPTS.md.
 ## 7. Continuity system (DONE 2026-11-21)
@@ -196,3 +196,9 @@ OPEN
 
 ## 2026-11-21 19:30 PT run 7 D3
 - CSS !important consolidation DONE: LR PR 308 merged; 96 to 4 declarations; verified identical computed styles on 9 routes at 360 to 1280 px (harness not saved to repo). Rollback: revert PR 308. Hover and focus states not covered by the check.
+
+## 2026-11-21 20:50 PT run 9 E1 live audit (read-only)
+- HBNF DB cron: 7 jobs, 0 failures in 24h (consistency 288 runs, autoclose 288, ace-parity 75, matrix-live-cycle 720, backup 1). Backups 11, latest 2026-11-21 10:05Z (next due 10:05Z). Cart device observed fresh (age 10 s).
+- Cart: Opal up 6h25, internet 0% loss, Elite /json/info 200, hbnf_net watchdog running.
+- hbnf-site: PR 33 (B1 sprint run, PROJECT_MEMORY) still open; 0 issues.
+- Pending: lr-sync-hbnf v10 first cron run 2026-11-22 13:00 UTC must be verified in lr_source_runs; A4 hotspot test, A5 eyes-on, C4 device checks, finals format remain owner-gated.

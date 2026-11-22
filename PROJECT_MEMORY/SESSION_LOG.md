@@ -52,3 +52,4 @@
 2026-11-22 PT | LR sync fix DEPLOYED (owner approved) | lr-sync-hbnf v10: league_state Tuesday Glow records now use the owner-confirmed template (name Glow Doubles, doubles, Huntington Beach, HB Central Park, 18 holes, Doubles) instead of nulls/other, ending the source_field_conflict/missing noise. Source otherwise identical to v9 (daily cron 13:00 UTC). Existing 17 open conflict/missing items left open until the next run proves no new ones | get_edge_function v9 source retained in session; redeploy v9 to roll back | next run 2026-11-22 13:00 UTC; follow-up scheduled
 
 - 2026-11-21 19:45 PT run 8: cart checks (A4/A5 still owner-gated), E1 issue triage recorded; log-only PR.
+2026-11-21 20:55 PT | run 9 E1 audit | LEDGER section 6 corrected, audit block added | cron 0 failures, cart 200, LR 200 | revert PR | verify lr-sync v10 run Sun 13:00 UTC
