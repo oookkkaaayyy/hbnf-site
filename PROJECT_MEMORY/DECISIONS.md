@@ -59,3 +59,7 @@
 2026-11-21 PT | D&U three-disc rig: RockSeed LV1 came with NO bracket. Previously proposed 4-inch L-shaped corner brace is a separate unpurchased/unconfirmed hardware component, not included RockSeed equipment. Do not represent as owned. The owner corrected the false assumption | Andrew, live chat
 
 2026-11-21 PT | D&U three-disc rig laser mount: direct 1/4-20 bolt through the existing vertical single 1x4 top rail is preferred; RockSeed LV1 threaded socket is perpendicular to its emitting face, so the laser can aim downward without any L-bracket. Earlier bracket proposal is superseded. Confirm physical alignment, sufficient thread engagement, no bolt bottom-out, and no rotational slip before drilling/operating | Andrew's question and geometric verification in live chat
+
+## 2026-11-21 — g57 design
+- Feedback field state is heap-allocated (DRAM .bss overflowed by 1.5 KB when static). No lens beatPhase accessor exists; Trip uses a free-running 2 Hz phase until P4 shares real beat phase.
+- Replaced weak slots (Zoom2, Complex_Kaleido_6, Rotating_Blob, Yves, Zoom) in dispatch only; old kernel bodies remain in the header.

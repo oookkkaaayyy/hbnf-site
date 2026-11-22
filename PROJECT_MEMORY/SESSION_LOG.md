@@ -63,3 +63,6 @@ Research (Kriegsman, Petrick, WLED notes, audio-reactive/colour sources) -> ANIM
 2026-11-21 PT | D&U rig laser mount clarification | Andrew states RockSeed LV1 included no bracket; advised 4-inch L-shaped corner brace is separate proposed hardware, not supplied with laser. No physical changes. | Andrew live statement | none | finalize mount hardware after actual bracket procurement/availability
 
 2026-11-21 PT | D&U direct laser mount correction | Re-read PROJECT_MEMORY in mandated order; checked RockSeed LV1 1/4-20 mount geometry with public manual; advised direct bolt through the existing vertical single 1x4 and manual laser mode, with bolt-fit and anti-rotation test. L-bracket suggestion withdrawn; no physical work performed | Andrew live chat; RockSeed LV1 manual | none | physical mounting and test by owner; 3 hooks/pad still open
+
+## 2026-11-21 (g57)
+Built and flashed g57 (4 new kernels, Trip feedback, auto-exposure). Soak clean. P2 director next.
