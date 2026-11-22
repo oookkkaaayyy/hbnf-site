@@ -164,3 +164,9 @@ OPEN
 ## 2026-11-21 PT Weather 18+ filter DONE (LR)
 - local-roots PR 302 merged: weatherCore.js adds isEligibleWithMinHoles and filterCourses minHoles (default 18); WeatherPage has a default-on "18+ holes only" checkbox (pref min18). Tests 40/40 core, 2/2 UI. CI green. Rollback: revert PR 302.
 - Still open: Kit Carson Park (and other LEAD_ONLY census rows) need verified sources (e.g. PDGA course page) before adding to src/data/weather-courses.json. Nothing guessed.
+
+## 2026-11-21 PT Weather course list expanded from UDisc (LR) DONE; dye photos logged
+- local-roots PR 304 merged: 30 UDisc-sourced public courses added (65 total; 43 at 18+). Includes Kit Carson Park (18, free, 33.07933,-117.05863), Reidy Creek, Freedom DG, Colton Golf Course, Lake Cahuilla, Palm Royale, SOCAL Team Challenge, Van Buren Golf Center, plus 22 shorter layouts. Source per course = its UDisc page; coordinates from UDisc. Andrew authorized UDisc lookups. Weather API now serves short layouts; "18+ holes only" filter (default on) applies in UI. Rollback: revert PR 304.
+- Left out on purpose: private (CUI, CSU San Marcos, Wrightwood CC), school/college (UCI, UTT), military (China Lake, Desert Winds, Camp Pendleton), unavailable (Val Verde, Hidden Meadows), unclear access (Colina Park Golf Course, Rock & Tree). Revisit if Andrew wants them.
+- Coverage caveat: crawl used UDisc city pages for ~175 SoCal cities; courses in unlisted towns may still be missing. Existing 35 kept with their old coordinates.
+- C1 dye: Andrew's 3 Champion photos (orange, red, glow on white) logged in app/dye-studio/research/owner-champion-photos-20261121.md (PR merged). They are base plastics, not dyes; no engine change (path-exponent test worsened anchors). Rim residuals on dyed Champion (Green rim 6-10, Blaze Orange rim 13-14) remain; needs the same dyes photographed on white.
