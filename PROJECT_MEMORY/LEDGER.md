@@ -216,3 +216,9 @@ OPEN
 - 2026-11-21 PT owner clarification: RockSeed LV1 came with NO mounting bracket. Former design's 4-inch 90-degree corner brace is separately proposed hardware, not confirmed in inventory or purchased. Laser mounting remains OPEN; never assume bracket is on hand.
 
 - 2026-11-21 PT D&U rig laser-mount revision: earlier L-shaped bracket plan SUPERSEDED. Preferred path: RockSeed LV1 directly mounted through single vertical 1x4 top rail using 1/4-20 machine bolt and washer, rotated so laser faces down, in manual mode. Check exact bolt engagement and indexing against physical unit; actual mounting still OPEN. No new brace/second rail authorized.
+
+## 2026-11-21 — g57 candidate FLASHED (animation overhaul P1)
+- DONE: g57 on Elite (hbnf_elite_slim2, 1,535,344 B, 37 KB headroom). Adds 4 original kernels in slots 5 (Aurora_Curtains), 7 (Orbit_Petals), 16 (Ripple_Interference), 23 (Ember_Drift); slot 21 = Trip_Feedback (Milkdrop-style feedback field, uint8 state heap-allocated on first use); auto-exposure stage after lens, before dither; kSceneGain 0.45 for new slots.
+- Verified post-flash: heap ~47.9 KB (up from 42.6), 40-43 fps, stable over 2 min soak. New kernels not yet observed live (director had not picked them); rollback = matrix_elite_g56_anim_slim.bin.
+- Sources: work/matrix_tuning/g57/{usermod_g57.cpp,ANIMartRIX_g57.h,hbnf_feedback.h}.
+- NEXT: P2 music-aware director + LOOK command, P4 underglow/UV sync, P5 more originals.
