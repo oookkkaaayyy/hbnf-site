@@ -38,7 +38,7 @@ function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return
 function route(){var h=(location.hash||"#").slice(1).split("/");return{k:h[0]||"",a:decodeURIComponent(h.slice(1).join("/")||"")}}
 function val(st,p){var v=st.get(p);return v==null||!isFinite(v)?null:v}
 function rank(id,key){var r=H.rankOf(M,id,key);return r}
-function ord(r){return r?("#"+r.place+(r.tie?"=":"")+" of "+r.of):""}
+function ord(r){return r?((r.tie?"T":"#")+r.place+" of "+r.of):""}
 function row(st,p){var v=val(st,p),r=v==null?null:rank(st.id,p.key);
  return '<div class="sr'+(v==null?" na":"")+'"><div class="lb">'+esc(st.label)+(st.hint?'<small>'+esc(st.hint)+'</small>':"")+'</div><div class="v">'+(v==null?"—":esc(st.fmt(v)+(st.unit&&st.fmt===H.fmt.int?"":"")))+'</div><a class="go" href="#b/'+st.id+'" aria-label="'+esc(st.label)+' leaderboard"><em>'+(r?ord(r):"Board")+'</em> Board</a></div>'}
 function grouped(group,p,subs,hideEmpty){var out="";var by={};M.stats.filter(function(s){return s.group===group}).forEach(function(s){(by[s.sub]=by[s.sub]||[]).push(s)});
@@ -70,7 +70,7 @@ function board(id){
  var b=H.board(M,id);if(!b){ttl.textContent="Stats";back.hidden=false;back.textContent="Players";back.href="#";m.innerHTML='<div class="empty">That board does not exist.</div>';return}
  var st=b.stat;ttl.textContent=st.label;back.hidden=false;back.textContent="Back";back.href="javascript:history.length>1?history.back():(location.hash='')";
  var h='<div class="lead">'+esc(st.group+(st.sub?" · "+st.sub:""))+(st.hint?" · "+esc(st.hint):"")+(st.dir==="asc"?" · lower is better":"")+'</div><div class="bd">';
- h+=b.rows.map(function(r){return '<a class="br'+(r.place<=3?" top":"")+'" href="#p/'+encodeURIComponent(r.key)+'"><span class="pl">'+r.place+(r.tie?"=":"")+'</span><span>'+esc(r.name)+'</span><span class="v">'+esc(st.fmt(r.v))+'</span></a>'}).join("")||'<div class="empty">No results yet.</div>';
+ h+=b.rows.map(function(r){return '<a class="br'+(r.place<=3?" top":"")+'" href="#p/'+encodeURIComponent(r.key)+'"><span class="pl">'+(r.tie?"T":"")+r.place+'</span><span>'+esc(r.name)+'</span><span class="v">'+esc(st.fmt(r.v))+'</span></a>'}).join("")||'<div class="empty">No results yet.</div>';
  m.innerHTML=h+'</div>'}
 
 /* ---- profile ---- */
