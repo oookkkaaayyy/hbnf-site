@@ -156,3 +156,7 @@ OPEN
 ## 2026-11-21 PT C1 dye accuracy check and weather course note (LR)
 - C1: tests 45/45 pass. Fitter rerun gives films mean 0.78 dE2000 (max 12.24) and Champion anchors 5.22. catalog.generated.js unchanged. Remaining error is the Champion rim zone (UV Blast Green rim 6.4, Blaze Orange rim 14.0). It is structural, and public data cannot pin it down. Engine NOT changed (model change needs evidence). Next: one real Champion rim photo from Andrew would fix it.
 - Weather side note (Andrew): Kit Carson Park (Escondido, 18 holes) is only a LEAD_ONLY row in docs/weather_course_census_seed_20261017.csv ("verify 18+ playable layout"), so it is missing from the weather list. The cutoff is weatherCore.js line 16 (holes >= 18). Andrew wants an "18+" FILTER plus other refine filters instead of the hard cutoff. Not built yet. Other LEAD_ONLY rows likely missing too.
+
+## 2026-11-21 16:45 PT run 5: A4 verified, C4 prep
+- A4: Opal 192.168.77.1 up 2h25, uplink wwan via sta1 on Frontier3920, internet ok; hbnf_netwatch.sh running and enabled (switches wireless.sta among saved uplinks Frontier3920 and HBNFHotspot); /root/hbnf_net.log shows recoveries (2026-11-20 online again after 130 and 58 failed checks); relay hbnf_relay.sh running. Elite and aux answer HTTP 200. Not done: live switch to HBNFHotspot (needs phone hotspot on; owner step). No cart config changed.
+- C4: owner device-check checklist in SPRINT_STATUS.
