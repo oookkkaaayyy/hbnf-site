@@ -283,3 +283,5 @@ Cart main screen = single dashboard (cart controls + live glow scores + UDisc/HB
 - 2026-11-22 12:45 PT profile polish: ties show as T2 (matches season page), phone profile sheet is full height with safe-area top padding and solid backdrop (no vignette), dropdown See more expands inline (public site has no board page), share sends card plus link only (text is just the URL; a card that is itself the link is not possible via the share sheet, it would need a per-player link-preview image). Season page now labelled Stats (LR PR 310). Rollback hbnf-edge-prev5. Opal /stats copy still old.
 
 - 2026-11-22 13:00 PT: HBNF home tab "Season" now reads "Stats" (hbnf-edge runtime patch of hbnf-profile.js; rollback hbnf-edge-prev6).
+
+- 2026-11-22 13:20 PT D&U gallery phone portrait layout reworked (LR PR 311): finished disc whole and centered, reference photo inset, controls under image, one screen. Not checked on a real iPhone; landscape/desktop unchanged.
