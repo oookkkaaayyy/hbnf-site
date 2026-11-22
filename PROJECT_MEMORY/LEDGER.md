@@ -212,3 +212,5 @@ OPEN
 - Andrew has built the 40-inch rig frame with two inverted-T foot/post supports and a single top 1×4. He confirms it is very sturdy; angled braces and a second/rear 1×4 were not installed and MUST NOT be proposed again. The frame is DONE per owner and not to be rebuilt or altered.
 - OPEN: three lamp hanger locations, removable RockSeed LV1 laser bolt/mount and final heat pad/power setup. Not physically installed or tested in this chat. Previous Drive design 1bcDi3_HyJplWkS1bt5HoPJmSfPEepFwYlY_3Mro8wwE includes station centers 9.5/20/30.5 inches on 40-inch top rail.
 - GitHub access: Andrew enabled all repositories, and the GitHub connector successfully read the private hbnf-site PROJECT_MEMORY docs. No changes to physical hardware through ChatGPT.
+
+- 2026-11-21 PT owner clarification: RockSeed LV1 came with NO mounting bracket. Former design's 4-inch 90-degree corner brace is separately proposed hardware, not confirmed in inventory or purchased. Laser mounting remains OPEN; never assume bracket is on hand.
