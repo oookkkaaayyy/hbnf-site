@@ -9,7 +9,7 @@
 .srch{flex:none;display:flex;gap:.5em}.srch input{flex:1}.srch select{background:var(--raised);border:1px solid var(--line);border-radius:calc(var(--r) - 4px);padding:0 .7em;color:var(--text)}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:.5em}
 .pc{display:flex;align-items:center;gap:.7em;padding:.7em .9em;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);color:var(--text)}
-.pc .av{flex:none;width:2.6em;height:2.6em;border-radius:50%;background:var(--raised);display:grid;place-items:center;font-weight:700;color:var(--acc)}
+.pc .av{flex:none;width:2.6em;height:2.6em;border-radius:50%;background:var(--raised);overflow:hidden;display:block}.pc .av img{width:100%;height:100%;object-fit:cover;display:block}
 .pc .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pc .sb{font-size:.82em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc>div{min-width:0}
 .grp{display:flex;flex-direction:column;gap:.45em}.grp h3{margin:.5em 0 0;font-size:.85em;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:.4em}
@@ -30,7 +30,7 @@
 </style></head><body>
 <div class="app"><header class="bar"><h1 id="ttl">Stats</h1><div class="nav"><a class="pill" id="back" href="#">Players</a><a class="pill" href="../guest/index.html">Guest</a></div></header>
 <main class="main" id="m"><div class="empty">Loading stats…</div></main></div>
-<script src="hbdata.js?v=64"></script><script src="hbstats.js?v=64"></script><script src="hbusers.js?v=64"></script><script src="hbprofile.js?v=64"></script>
+<script src="hbdata.js?v=64"></script><script src="hbstats.js?v=64"></script><script src="hbusers.js?v=70"></script><script src="hbprofile.js?v=70"></script>
 <script>
 (function(){
 var SITE=(location.protocol==="https:"&&/hbnf|nightflyers/i.test(location.host))?"":"https://hbnightflyers.com/",H=window.HBStats,M=null,m=document.getElementById("m"),ttl=document.getElementById("ttl"),back=document.getElementById("back"),tab=sessionStorage.getItem("st_tab")||"ov",hubTab="pl",sort="name",qtxt="";
@@ -57,7 +57,7 @@ function hub(){
   m.innerHTML=h;var f=sorts[sort][1];
   function paint(){var t=qtxt.toLowerCase();var l=ps.filter(function(p){return !t||p.name.toLowerCase().indexOf(t)>=0}).sort(function(a,b){var x=f(a),y=f(b);return x<y?-1:x>y?1:a.name.localeCompare(b.name)});
    document.getElementById("pl").innerHTML=l.map(function(p){var g=p.glow,bits=[];if(g.totalRounds)bits.push(g.totalRounds+(g.totalRounds==1?" round":" rounds"));if(g.totalWins)bits.push(g.totalWins+(g.totalWins==1?" win":" wins"));if(p.skins.events)bits.push(p.skins.skins+(p.skins.skins==1?" skin":" skins"));if(p.arcade&&p.arcade.plays)bits.push(p.arcade.plays+(p.arcade.plays==1?" play":" plays"));
-    return '<a class="pc" href="#p/'+encodeURIComponent(p.key)+'"><div class="av">'+esc(initials(p.name))+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="sb">'+esc(bits.join(" · ")||"No rounds yet")+'</div></div></a>'}).join("")||'<div class="empty">No players match.</div>'}
+    return '<a class="pc" href="#p/'+encodeURIComponent(p.key)+'"><div class="av">'+HBProfile.avatar(p.key)+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="sb">'+esc(bits.join(" · ")||"No rounds yet")+'</div></div></a>'}).join("")||'<div class="empty">No players match.</div>';try{HBProfile.syncAvatars(document.getElementById("pl"))}catch(e){}}
   paint();document.getElementById("q").oninput=function(){qtxt=this.value;paint()};document.getElementById("so").onchange=function(){sort=this.value;hub()}}
  else{
   ["Glow","Skins","Arcade"].forEach(function(g){var by={};M.stats.filter(function(s){return s.group===g}).forEach(function(s){(by[s.sub]=by[s.sub]||[]).push(s)});
