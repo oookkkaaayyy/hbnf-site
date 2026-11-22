@@ -23,6 +23,7 @@ D1 LR data quality PARTIAL (8 disabled sources are policy-gated on organizer fee
 E1 final audit and fresh-chat tests TODO
 
 ## RUN LOG (newest first)
+- 2026-11-21 17:40 PT run 6: Mac and Opal reachable (SSH ok via opal_id, uptime 3h25, wwan up). A4 and A5 remain PARTIAL: hotspot field test and visual animation review are owner-only, not forced. No spend or external contact possible for C2/D1. Lock released.
 - 2026-11-21 16:45 PT run 5: A4 verified live (Opal up, wwan on Frontier3920, hbnf_netwatch running and enabled, saved uplinks Frontier3920 and HBNFHotspot, log shows past outage recoveries); hotspot switch not field-tested (needs hotspot on, owner step, not forced). C4 prep written. A4 PARTIAL, C4 DONE. Lock released.
 - 2026-11-21 15:51 PT run 4: C2 PR 300 (170 mm safe zone) and D3 PR 301 (submit-event contrast) squash merged, checks green; C3 verified done; D1 findings logged. Cart reachable (Opal, Elite, aux up); A4 field test and A5 eyes-on remain owner-only. PARTIAL. Next: D2, C1 evidence, E1.
 - 2026-11-21 16:50 PT C1 PARTIAL: docs PRs 210 and 214 merged. Cart A3 to A5 need a run with the Mac link attached (this cloud run has none). Next C2, C3.
