@@ -52,7 +52,7 @@ def make_handler(cart):
                     if name=="pong" and solo: g['n']=1
                 elif o=="join" and g['s']==1 and cid!=g['p1id']: g.update(p2id=cid,s=2,t0=time.time())
                 elif o=="in": cart.log.append(("IN",dict(q),None)); 
-                elif o=="stop": cart.reset_game()
+                elif o in ("stop","exit"): cart.reset_game()
                 elif o=="again": g.update(s=2,t0=time.time())
                 return self.reply(cart.gstat(cid),extra_acao=cart.dup)
             self.send_response(404); self.end_headers()

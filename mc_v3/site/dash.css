@@ -37,3 +37,13 @@
 @media (orientation:portrait){.dash .color .grid{grid-template-columns:repeat(5,1fr);gap:.35em}.dash .color .t{font-size:.9em;padding:.1em}}
 @media (max-width:520px){.dash .style .grid .t{font-size:.9em;padding:.1em}}
 .dash .hd{gap:.6em}
+/* live card collapses to a strip when there are no scores */
+.live.empty{padding:.55em .8em}.live.empty .lst{display:none}.live.empty .hd{margin:0 0 .5em}
+.dash.nolive{grid-template-rows:auto repeat(4,minmax(0,1fr));grid-template-areas:"live live live" "quick style bri" "quick style rea" "quick color spd" "quick color uv"}
+.dash.nolive .qrow{grid-template-columns:1fr;grid-auto-rows:1fr}
+@media (orientation:portrait){
+ .dash.nolive{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,.95fr) minmax(0,1.2fr) minmax(0,.95fr) minmax(0,.95fr);grid-template-areas:"live live" "style style" "color color" "bri bri" "rea spd" "uv uv" "quick quick"}
+ .dash.nolive .qrow{grid-template-columns:repeat(5,1fr);grid-auto-rows:auto}
+}
+@media (orientation:landscape) and (max-height:520px){.dash.nolive{grid-template-columns:1.1fr 1.3fr 1fr}}
+@media (orientation:landscape){.live.empty{flex-direction:row;align-items:center;gap:1em}.live.empty .hd{flex:1;margin:0}.live.empty .lrow{margin:0;width:min(32em,60%)}}

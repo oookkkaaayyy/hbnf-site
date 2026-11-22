@@ -21,7 +21,7 @@ window.CartControls={mount:function(root,o){o=o||{};var guest=!!o.guest,dash=!!o
  var pc255=function(v){return Math.round(v/2.55)+"%"},pc=function(v){return v+"%"};
  var sb=slider("Brightness","bri",0,255,["matrixBrightness","auxBrightness"],pc255),sr=slider("Reactivity","rea",0,100,["audioResponse"],pc),ss=slider("Speed","spd",0,100,["motion"],pc);
  var uvb=[];if(!guest){var cu=card("UV"),seg=el("div","seg");cu.appendChild(seg);[["off","Off"],["beat","Beat"],["on","On"]].forEach(function(u){var b=el("button","t",u[1]);b.dataset.u=u[0];b.onclick=function(){Cart.run("UV "+u[1],Cart.uv(u[0]==="off"?"off":u[0]==="on"?"solid":"follow"))};seg.appendChild(b);btns.push(b);uvb.push(b)});cu.style.gridArea="uv";cu.classList.add("uvc");if(dash)root.appendChild(cu);else right.appendChild(cu)}
- if(!dash){root.appendChild(left);root.appendChild(right)}
+ if(!dash){root.appendChild(left);root.appendChild(right);[].forEach.call(root.querySelectorAll('.card'),function(c){c.style.gridArea=''})}
  function setSl(s,v){if(!isFinite(v))return;if(touched[s.id]&&Date.now()-touched[s.id]<2500)return;s.i.value=v;paint(s.i);s.out.textContent=s.fmt(v)}
  function render(st,link){var h=st&&st.HBNF;var on=!!(h&&link==="ok");btns.concat(inputs).forEach(function(n){n.disabled=!on});if(!h)return;
   var vi=Cart.VIBES[+h.vibe];btns.forEach(function(b){if(b.dataset.vibe)b.setAttribute("aria-pressed",String(b.dataset.vibe===vi))});

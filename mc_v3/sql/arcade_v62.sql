@@ -1,0 +1,7 @@
+-- Arcade backend (Supabase phcpbvuqibyarpfrftgx). Live objects; function bodies: pg_get_functiondef.
+-- Tables: arcade_players(id uuid pk, name, name_key, hbnf_name, status pending|matched|new, auto bool, created_at, updated_at, merged_into uuid)
+--         arcade_devices(device_id pk, player_id, last_seen)
+--         arcade_scores(id bigserial, player_id, device_id, game, mode solo|cpu|vs, score, opp_score, result, extra, dur, at)
+-- Public RPCs: arcade_register, arcade_me, arcade_submit (caps/rate limit), arcade_agg, arcade_history, arcade_recent, arcade_known_names
+-- Admin RPCs (secret via _oneoff_ok): arcade_admin_list, arcade_admin_set, arcade_admin_merge
+-- 2026-11-22 fix: arcade_register ignores merged_into rows (select ... where name_key=k and merged_into is null).
