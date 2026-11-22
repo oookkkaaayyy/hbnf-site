@@ -56,3 +56,4 @@
 
 ## 2026-11-22 (animation overhaul + controls redesign)
 Research (Kriegsman, Petrick, WLED notes, audio-reactive/colour sources) -> ANIM_RESEARCH.md. Kernel metrics, 4 original kernels, feedback engine, auto-exposure sim (previews in anim_previews/). VISION.md roadmap (P1 build g57 candidate on slim2 next). UX_REDESIGN.md + v2 controls page deployed on Opal. Next: firmware P1 (feedback + new kernels + auto-exposure), LOOK command, music director.
+2026-11-21 21:40 PT | sprint | run 10 check: cart reachable, no task unblocked, no changes | SPRINT_STATUS | n/a | E1 Mon
