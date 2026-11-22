@@ -15,7 +15,7 @@ with sync_playwright() as p:
     # value must not snap back while polling
     time.sleep(2.5); print("after 2.5s poll value:",pg.eval_on_selector("input[type=range]","e=>e.value"))
     # slow cart
-    cart.delay=1.2; pg.tap(".cc .t:text-is('Heavy')"); time.sleep(2.2); print("slow cart: vibe",cart.state["HBNF"]["vibe"],"pill",pg.inner_text("#conn")); cart.delay=0
+    cart.delay=1.2; pg.tap(".dash .t:text-is('Heavy')"); time.sleep(2.2); print("slow cart: vibe",cart.state["HBNF"]["vibe"],"pill",pg.inner_text("#conn")); cart.delay=0
     # cart drops: tap while down -> error toast, no crash
     cart.down=True; time.sleep(7); pg.screenshot(path="/tmp/mc/cart_down2.png"); print("down pill:",pg.inner_text("#conn"),"| enabled controls:",pg.locator(".cc button:not(:disabled)").count())
     cart.down=False; time.sleep(5); print("recovered pill:",pg.inner_text("#conn"),"| enabled:",pg.locator(".cc button:not(:disabled)").count())

@@ -75,3 +75,6 @@ Owner rejected recipe download over hotspot (complexity/error risk). All animati
 ## 2026-11-22 — UI client
 - Dropped WebSocket + strict release gating for HTTP polling + mac check (WLED limits WS clients; strict gating caused the dead-controls failure). Guest controls use the same local path (no internet).
 - Removed classic Moods page; Messages page keeps text, celebrate, scores, tags, one-off round.
+
+## 2026-11-22 Dashboard (owner request)
+One screen for everything. Scores use native rendering of hbnf_oneoff_feed (glow) else hbnf_matrix_feed_v1, polled every 10 s; UDisc button uses active round event_id else new anon RPC hbnf_glow_event_public(). Celebrate/tags/rounds approved by owner for live use.
