@@ -63,3 +63,7 @@
 ## 2026-11-21 — g57 design
 - Feedback field state is heap-allocated (DRAM .bss overflowed by 1.5 KB when static). No lens beatPhase accessor exists; Trip uses a free-running 2 Hz phase until P4 shares real beat phase.
 - Replaced weak slots (Zoom2, Complex_Kaleido_6, Rotating_Blob, Yves, Zoom) in dispatch only; old kernel bodies remain in the header.
+
+## 2026-11-22 — director steering
+- Bias, not filter: affinity weights floor at 70/255 to honour "do not narrow the visual range". Affinities are hand-set from kernel metrics and need P3 tuning against real music.
+- Make /mission-control-local/ root the new Cart page; classic kept at classic.html.

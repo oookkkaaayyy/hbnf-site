@@ -222,3 +222,10 @@ OPEN
 - Verified post-flash: heap ~47.9 KB (up from 42.6), 40-43 fps, stable over 2 min soak. New kernels not yet observed live (director had not picked them); rollback = matrix_elite_g56_anim_slim.bin.
 - Sources: work/matrix_tuning/g57/{usermod_g57.cpp,ANIMartRIX_g57.h,hbnf_feedback.h}.
 - NEXT: P2 music-aware director + LOOK command, P4 underglow/UV sync, P5 more originals.
+
+## 2026-11-22 — g57b FLASHED (P2 music-aware director) + UI default swap
+- DONE: g57b (1,536,144 B). Generator kernel pick now steered by slow-EMA (~8 s) music character (intensity from slow/short energy, detail from spectral brightness/flux) vs per-kernel affinity tables hbnfKI/hbnfKD in hbnf_generative_v4.h; weights floor at 70/255 so no kernel is ever excluded. Patch: work/matrix_tuning/g57/patch_gen.py (applied to build tree; backup hbnf_generative_v4.h.g57pre).
+- Soak (70 samples): 39-43 fps, min heap 41.8 KB, no errors. New kernels 16 (Ripple) and 23 (Ember) observed live at ~42 fps; slots 5, 7, 21 (Aurora, Petals, Trip) not yet observed live.
+- P4 finding: underglow already samples the matrix field colour at the perimeter and UV is already beat-locked with its own tempo lock, so no extra coordination code was added.
+- UI: Opal root index.html is now the new Cart page; the old page is classic.html (backups index.html.pre_swap_20261122, led-manifest.webmanifest.pre_swap). /v2/ still works.
+- NOT DONE: P5 more originals (no free slots without replacing existing kernels; owner wants none removed), P3 real-audio tuning (needs live music), live look of slots 5/7/21. Rollbacks: matrix_elite_g57_candidate.bin, matrix_elite_g56_anim_slim.bin.
