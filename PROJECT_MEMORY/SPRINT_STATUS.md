@@ -2,7 +2,7 @@
 Window: Sat 2026-11-21 01:00 PT to Mon 2026-11-23 18:00 PT. Protocol: CONDUCTOR.md.
 
 ## NEEDS ANDREW (ask, and the effect of answering)
-- Rule check: issue #10/#162 say third-party (PDGA/UDisc/DGS) facts must not be ingested into Local Roots events. On 2026-11-21 I set course_name on 16 events from UDisc/DGS league pages (Max's Snake Oil, La Mirada Weekly, SoCal Mammoths). Reply KEEP or REVERT. REVERT = set course_name null where internal_notes like '2026-11-21 course from%'. Weather course list (UDisc coords) was authorized by you and is separate.
+- Andrew 2026-11-21: KEEP the 16 UDisc/DGS-sourced course fills; course locations from those sources are fine (not proprietary).
 - Nothing blocking. Standing authorization 2026-11-21 (see DECISIONS): live worker edits, DB revokes, merges approved.
 - Real-device checks when requested (stencil gestures, Stencil to Dye push on production).
 
