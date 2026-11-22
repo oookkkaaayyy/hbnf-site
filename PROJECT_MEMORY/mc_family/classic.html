@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#150d07"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="HBNF Cart"><title>Cart</title><link rel="apple-touch-icon" sizes="180x180" href="./led-icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./led-icon-192.png"><link rel="manifest" href="./led-manifest.webmanifest"><link rel="stylesheet" href="./styles.css?v=11"></head>
+<body data-vibe="">
+<div class="app">
+<header class="bar">
+  <h1>Cart</h1>
+  <div class="bar-right"><a class="pill" href="/mission-control-local/v2/index.html" style="text-decoration:none;color:inherit">Controls</a><button id="allOff" aria-pressed="false" disabled>All off</button><a class="pill" href="/mission-control-local/play/index.html" style="text-decoration:none;color:inherit">Arcade</a><a class="pill" href="/mission-control-local/guest/index.html#jn" style="text-decoration:none;color:inherit">Guests</a><span id="connectionBadge" class="pill">Connecting</span><button class="icon-btn" id="openDiag" aria-label="Diagnostics"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button></div>
+</header>
+<main class="grid">
+  <section class="s-moods" data-group="vibe" aria-label="Moods">
+    <h2>Moods</h2>
+    <p class="hint-s">One tap sets vibe, scene, color, brightness and motion together.</p>
+    <div class="moods" role="group" aria-label="Moods">
+      <button class="chip" data-mood="league" disabled>League night</button>
+      <button class="chip" data-mood="glow" disabled>Glow round</button>
+      <button class="chip" data-mood="party" disabled>Party</button>
+      <button class="chip" data-mood="show" disabled>Showtime</button>
+      <button class="chip" data-mood="chill" disabled>Mellow</button>
+    </div>
+  </section>
+
+  <section class="s-cele" data-group="msg" aria-label="Celebrate">
+    <h2>Celebrate</h2>
+    <div class="moods" role="group" aria-label="Celebrate">
+      <button class="chip" data-cele="ACE!|#ffd400" disabled>ACE!</button>
+      <button class="chip" data-cele="BIRDIE!|#4ce19f" disabled>Birdie</button>
+      <button class="chip" data-cele="SKINS!|#ff8a1f" disabled>Skins</button>
+      <button class="chip" data-cele="NICE!|#27b9ff" disabled>Nice</button>
+    </div>
+  </section>
+
+  <section class="s-vibe" data-group="vibe" aria-label="Vibe">
+    <h2>Vibe</h2>
+    <div class="vibes" role="group" aria-label="Vibe">
+      <button class="vibe" data-vibe="chill" disabled>Chill</button>
+      <button class="vibe" data-vibe="groove" disabled>Groove</button>
+      <button class="vibe" data-vibe="heavy" disabled>Heavy</button>
+      <button class="vibe" data-vibe="psychedelic" disabled>Psychedelic</button>
+      <button class="vibe" data-vibe="cosmic" disabled>Cosmic</button>
+      <button class="vibe" data-vibe="auto" disabled>Auto</button>
+    </div>
+    <span id="vibeReadback" hidden></span>
+  </section>
+
+  <section class="s-light" data-group="vibe" aria-label="Brightness">
+    <h2>Brightness</h2>
+    <label class="slider"><span class="slider-head"><span>Matrix</span><output id="matrixValue">0%</output></span><input id="matrixBrightness" type="range" min="0" max="255" value="0" disabled></label>
+    <label class="slider"><span class="slider-head"><span>Underglow</span><output id="auxValue">0%</output></span><input id="auxBrightness" type="range" min="0" max="255" value="0" disabled></label>
+  </section>
+
+  <section class="s-mix" data-group="look" aria-label="Scene">
+    <h2>Scene</h2>
+    <div id="sceneButtons" class="mixes">
+      <button class="chip" data-scene="course-flow" disabled>Balanced</button>
+      <button class="chip" data-scene="field-mix" disabled>Upbeat</button>
+      <button class="chip" data-scene="hbnf-signature" disabled>Signature</button>
+      <button class="chip" data-scene="quiet-cosmos" disabled>Ambient</button>
+    </div>
+  </section>
+
+  <section class="s-color" id="palettePanel" data-group="look" aria-label="Color">
+    <h2>Color</h2>
+    <div class="seg" role="group" aria-label="Color source">
+      <button class="seg-b" data-mode="legacy" disabled>Default</button>
+      <button class="seg-b" data-mode="wled" disabled>Palette</button>
+      <button class="seg-b" data-mode="solid" disabled>Solid</button>
+    </div>
+    <select id="paletteMode" hidden disabled><option value="legacy">Default</option><option value="wled">Palette</option><option value="solid">Solid</option></select>
+    <div id="palettePreview" class="swatch" role="img" aria-label="Preview"></div>
+    <label id="paletteChoiceWrap" class="field" hidden><select id="paletteChoice" disabled></select></label>
+    <label id="solidColorWrap" class="field" hidden><input id="solidColor" type="color" value="#dccfb6" disabled></label>
+    <button id="applyPalette" class="btn primary" hidden disabled>Apply</button>
+    <span id="paletteStatus" hidden></span>
+  </section>
+
+  <section class="s-tune" data-group="look" aria-label="Tuning">
+    <h2>Tuning</h2>
+    <label class="slider"><span class="slider-head"><span>Motion</span><output id="motionValue">50%</output></span><input id="motion" type="range" min="0" max="100" value="50" disabled></label>
+    <label class="slider"><span class="slider-head"><span>Music sensitivity</span><output id="audioResponseValue">50%</output></span><input id="audioResponse" type="range" min="0" max="100" value="50" disabled></label>
+  </section>
+
+  <section class="s-uv" data-group="look" aria-label="UV">
+    <h2>UV</h2>
+    <div class="uvl" data-lamp="rim"><span class="uvn">Rim</span>
+      <div class="seg" role="group" aria-label="Rim mode">
+        <button class="seg-b" data-uvm="rim:off" disabled>Off</button>
+        <button class="seg-b" data-uvm="rim:solid" disabled>On</button>
+        <button class="seg-b" data-uvm="rim:follow" disabled>Music</button>
+      </div>
+      <label class="slider" id="uv_rim_bsw" hidden><span class="slider-head"><span>Between beats</span><output id="uv_rim_bs_o">0%</output></span><input id="uv_rim_bs" type="range" min="0" max="255" value="0" disabled></label>
+      <label class="slider" id="uv_rim_lvw" hidden><span class="slider-head"><span id="uv_rim_lv_n">Brightness</span><output id="uv_rim_lv_o">100%</output></span><input id="uv_rim_lv" type="range" min="0" max="255" value="255" disabled></label>
+    </div>
+    <div class="uvl" data-lamp="bar"><span class="uvn">Bar</span>
+      <div class="seg" role="group" aria-label="Bar mode">
+        <button class="seg-b" data-uvm="bar:off" disabled>Off</button>
+        <button class="seg-b" data-uvm="bar:solid" disabled>On</button>
+        <button class="seg-b" data-uvm="bar:follow" disabled>Music</button>
+      </div>
+      <label class="slider" id="uv_bar_bsw" hidden><span class="slider-head"><span>Between beats</span><output id="uv_bar_bs_o">0%</output></span><input id="uv_bar_bs" type="range" min="0" max="255" value="0" disabled></label>
+      <label class="slider" id="uv_bar_lvw" hidden><span class="slider-head"><span id="uv_bar_lv_n">Brightness</span><output id="uv_bar_lv_o">100%</output></span><input id="uv_bar_lv" type="range" min="0" max="255" value="255" disabled></label>
+    </div>
+    <label class="slider" id="uvSmoothW" hidden><span class="slider-head"><span>Pulse length</span><output id="uvSmoothValue">60%</output></span><input id="uvSmooth" type="range" min="0" max="100" value="60" disabled></label>
+  </section>
+
+  <section class="s-round" data-group="msg" aria-label="One-off round">
+    <h2>One-off round</h2>
+    <input id="roundLink" type="text" inputmode="url" placeholder="UDisc event link" autocomplete="off">
+    <label class="chk"><input id="roundTag" type="checkbox"><span>Tag round</span></label>
+    <div class="duo"><button id="roundStart" class="btn primary">Start round</button><button id="roundEnd" class="btn" hidden>Round concluded</button></div>
+    <p id="roundInfo" class="note" role="status"></p>
+    <p id="roundTags" class="note"></p>
+    <button id="roundApply" class="btn" hidden>Apply tags</button>
+  </section>
+
+  <section class="s-text" data-group="msg" aria-label="Text">
+    <h2>Text</h2>
+    <div class="text-row"><input id="messageText" type="text" maxlength="63" placeholder="Message" enterkeyhint="send" disabled><input id="messageColor" type="color" value="#dccfb6" aria-label="Text color" disabled><button id="sendText" class="btn primary" disabled>Show</button></div>
+  </section>
+
+  <section class="s-scores" data-group="msg" aria-label="Scores">
+    <h2>Scores</h2>
+    <div class="seg" role="group" aria-label="Section" id="scoreSeg">
+      <button class="seg-b" data-score="F9" disabled>Front 9</button>
+      <button class="seg-b" data-score="B9" disabled>Back 9</button>
+      <button class="seg-b" data-score="GLOW" disabled>Glow</button>
+      <button class="seg-b" data-score="SCORES" disabled>Scores</button>
+    </div>
+    <select id="scoreboardLabel" hidden disabled><option value="F9">Front 9</option><option value="B9">Back 9</option><option value="GLOW">Glow</option><option value="SCORES">Scores</option></select>
+    <textarea id="scoreboardEntries" rows="4" maxlength="767" placeholder="AND 3&#10;JAM 2" disabled></textarea>
+    <div class="duo"><button id="showScoreboard" class="btn primary" disabled>Show scores</button><button id="showTags" class="btn" disabled>Tags</button></div>
+    <button id="showAllTags" class="btn" disabled>All tags</button>
+    <span id="scoreboardStatus" hidden></span>
+  </section>
+</main>
+<nav class="tabs" aria-label="Sections">
+  <a href="#vibe" data-tab="vibe" class="on">Vibe</a><a href="#look" data-tab="look">Look</a><a href="#msg" data-tab="msg">Message</a>
+</nav>
+<div id="commandStatus" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="diag" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-label="Status">
+    <div class="diag-head"><h2>Status</h2><div class="diag-actions"><button id="refreshStatus" class="icon-btn" aria-label="Refresh"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button><button id="closeDiag" class="icon-btn" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <dl>
+      <dt>Matrix</dt><dd id="matrixStatus">Connecting</dd>
+      <dt>Underglow</dt><dd id="auxStatus">Checking</dd>
+      <dt>Brightness</dt><dd id="matrixStateStatus">Checking</dd>
+      <dt>Sync</dt><dd id="ddpStatus">Checking</dd>
+      <dt>Version</dt><dd id="releaseStatus">Checking</dd>
+    </dl>
+  </div>
+</div>
+<script type="module" src="./app.js?v=57"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var tabs=document.querySelectorAll('.tabs a');
+  function setTab(t){document.body.setAttribute('data-tab',t);tabs.forEach(function(a){a.classList.toggle('on',a.dataset.tab===t)});try{sessionStorage.setItem('hbnf.tab',t)}catch(e){}}
+  tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setTab(a.dataset.tab);window.scrollTo(0,0)})});
+  var saved='vibe';try{saved=sessionStorage.getItem('hbnf.tab')||'vibe'}catch(e){}
+  setTab(saved);
+  var d=$('diag');$('openDiag').onclick=function(){d.hidden=false};$('closeDiag').onclick=function(){d.hidden=true};
+  d.addEventListener('click',function(e){if(e.target===d)d.hidden=true});
+  document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){var s=$('paletteMode');s.value=b.dataset.mode;s.dispatchEvent(new Event('change'));sync()})});
+  function sync(){var m=$('paletteMode').value;$('palettePanel').dataset.mode=m;document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m))})}
+  $('paletteMode').addEventListener('change',sync);setInterval(sync,500);sync();
+  document.querySelectorAll('[data-score]').forEach(function(b){b.addEventListener('click',function(){$('scoreboardLabel').value=b.dataset.score;sg()})});
+  function sg(){var v=$('scoreboardLabel').value;document.querySelectorAll('[data-score]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.score===v))})}sg();
+  var t=$('commandStatus'),to;
+  new MutationObserver(function(){var s=t.textContent.trim();if(!s)return;t.classList.add('show');t.classList.toggle('bad',/not applied|no change|offline/i.test(s));clearTimeout(to);to=setTimeout(function(){t.classList.remove('show')},2600)}).observe(t,{childList:true,characterData:true,subtree:true});
+  $('messageText').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('sendText').click()}});
+})();
+</script>
+</body></html>
