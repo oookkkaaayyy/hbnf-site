@@ -31,3 +31,8 @@ Sources: kno.wled.ge/interfaces/udp-notifier, kno.wled.ge/interfaces/udp-realtim
 - Hard constraint: g56 image 1,565,376 B vs 1,572,864 B OTA limit = 7,488 B headroom. Any firmware feature needs space freed first (more WLED_DISABLE_* flags) or must be tiny.
 - Build loop exists on the Mac (W=~/g28_build/W, ~/pio_venv, env hbnf_elite_slim, ~12 s incremental) via agent/inbox scripts; agent_alive file last touched 2026-11-16, so confirm the Mac agent is running before relying on it. Source of truth for usermod: matrix_tuning/src/usermod_cur.cpp.
 - Remaining real gaps: eyes-on review of look quality (owner), fps cap 42 vs kernel cost (kernels are 23-50 ms so a higher cap helps few), more flash headroom, per-kernel audio mapping, Mission Control polish.
+
+## 2026-11-22 headroom build + Moods highlight
+- Mac build agent confirmed alive (mac_exec_alive fresh; inbox is agent/mac_inbox, outputs agent/mac_outbox). Tree ~/g28_build/W, pio ~/pio_venv.
+- New env hbnf_elite_slim2 (slim + WLED_DISABLE_MQTT, ESPNOW, ADALIGHT, LOXONE) builds the g56 source at 1,528,800 B = 44,064 B headroom (was 7,488). Candidate saved NOT flashed: elite_618wl_prep/src_g27/matrix_elite_g56_slim2_candidate.bin sha256 376a530a61b79523ac0e0578c2ed78618372a5e29dca86f1d4e65bf70f6d7881. Flash only when a feature needs the space (flash risk: Elite can fall into its own AP; re-enter HBNF-Cart Wi-Fi). Rollback g56 slim.
+- Mission Control: active Mood remembered per phone (localStorage) and highlighted (js v57; backups app.js.pre_moodhl, index.html.pre_moodhl).
