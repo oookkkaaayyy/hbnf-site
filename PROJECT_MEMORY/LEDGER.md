@@ -193,3 +193,6 @@ OPEN
 
 ## 2026-11-21 PT Guest/Arcade live test against real hardware
 - jsdom on the Mac loaded the deployed guest page against the real Elite and the real hbnf-cart-control function: menu 5 games, status Live, Matrix NEXT sent ("Sent: Next scene"), Join 2 QR, Scores iframe, Solo Snake went to countdown then play (s=3), stop cleaned up, no errors. Remaining: real iPhone and two-guest test (owner).
+
+## 2026-11-21 19:30 PT run 7 D3
+- CSS !important consolidation DONE: LR PR 308 merged; 96 to 4 declarations; verified identical computed styles on 9 routes at 360 to 1280 px (harness not saved to repo). Rollback: revert PR 308. Hover and focus states not covered by the check.
