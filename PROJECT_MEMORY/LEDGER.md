@@ -148,3 +148,7 @@ OPEN
 - D1: lr_sources disabled rows (San Diego Aces, Conejo, Dog Haus, Riverside, LADGC CDGS, NADGT, Murrieta MRDGC, Ventura) are deliberately off pending organizer feeds or permission; enabling needs external contact, so untouched. Published upcoming events with null course_name: Max's Snake Oil series (Murrieta), La Mirada Weekly, SoCal Mammoths; venue_name is null on all rows (course_name carries it). No data edited (provenance rule).
 - D3: axe-core WCAG 2 A/AA at 390 px on /, /events, /submit-event, /stencil, /hbnf-season: only violation was 15 labels on /submit-event (2.19:1). local-roots PR 301 (squash d120c20) fixed it; re-audit zero violations. CSS !important count unchanged (skin.css 48).
 - Cart: Mac link up, Opal 192.168.77.1, Elite and aux respond. A4 and A5 remaining items need field test away from home Wi-Fi and Andrew's eyes; nothing changed on the cart.
+
+## 2026-11-21 17:50 PT D2 and D1 check (LR)
+- LR live: 255 events, 243 published, 135 upcoming published; 2 upcoming unpublished (HB Night Flyers Glow 2026-12-29, Friday Doubles 2027-01-01 Pasadena). PR 191 closed with comment because its 36 events are already published.
+- 16 upcoming published events lack venue and course: Max's Snake Oil (Murrieta, 8 dates), La Mirada Weekly (La Mirada, 6 dates), SoCal Mammoths (Riverside, 1 date). Course not verifiable from search results alone (La Mirada has Front, Back and Lake courses), so nothing was filled in.
