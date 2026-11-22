@@ -115,3 +115,5 @@ Trace the original photo edge (no generated arm model) for any stencil from a cu
 2026-11-22 | LEDGER rewritten as a current-state document; the old one is HISTORY_LEDGER_20261122.md | E1
 
 2026-11-22 | LR data quality: Andrew requires LR listings to be exhaustive and complete by default (completeness schema, score, gap view, enrichment, coverage monitor, duplicate detection, alerts, tests; free resources only, no external messages). Decision: evidence closes verification items only via lr_apply_event_facts (fill NULL only, never overwrite, conflicts recorded); a source page that states nothing is recorded as not_announced with the page URL and a 30 to 60 day expiry; UDisc, DGS and PDGA pages are read editorially one page at a time (DGS rate limits parallel fetches) and never bulk crawled by a scheduled job | Andrew, task brief
+
+2026-11-22 15:40 PT | run 28 | restore verification uses a read-only CTE diff of newest hbnf_league_daily_backup vs league_state, never a scratch-schema DROP | sprint conductor
