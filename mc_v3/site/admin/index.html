@@ -23,7 +23,7 @@ function rpc(fn,b){return fetch(U+"/rest/v1/rpc/"+fn,{method:"POST",headers:{api
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(t,bad){var e=document.getElementById("to");e.textContent=t;e.className="toast show"+(bad?" bad":"");clearTimeout(toast.t);toast.t=setTimeout(function(){e.className="toast"},2600)}
 function sugg(p,names){var n=String(p.name).toLowerCase();var ex=names.filter(function(x){return String(x).toLowerCase()===n})[0];if(ex)return ex;var f=n.split(" ")[0],ms=names.filter(function(x){return String(x).toLowerCase().split(" ")[0]===f});return ms.length===1?ms[0]:null}
-function load(){if(!window.RSEC||window.RSEC==="__RSEC__"){m.innerHTML='<div class="empty">Admin key not configured on this page.</div>';return}
+function load(){if(!window.RSEC||window.RSEC==="__RS"+"EC__"){m.innerHTML='<div class="empty">Admin key not configured on this page.</div>';return}
  rpc("arcade_admin_list",{p_secret:window.RSEC}).then(function(r){if(r.error){m.innerHTML='<div class="empty">Not authorized.</div>';return}D=r;paint()}).catch(function(){m.innerHTML='<div class="empty">Needs internet to reach the player database.</div>'})}
 function paint(){
  var names=Array.from(new Set((D.names||[]).filter(Boolean))).sort(function(a,b){return String(a).localeCompare(b)});var ps=D.players;
