@@ -111,3 +111,4 @@ LR project wtymjxscneufjlkkywyg, source hbnf_internal_schedule: latest run 2026-
 2026-11-22 12:45 PT | profile | ties show T2 not 2=; profile sheet full-bleed on phones (no top gap/vignette); See more expands inline; share = card + link only; season page labelled Stats (LR PR 310) | live hbnf-edge verified (Chromium) | rollback hbnf-edge-prev5 | real iPhone check pending; Opal copy pending
 2026-11-22 12:45 PT | sprint | run 25: cart unreachable from Mac, no task unblocked | SPRINT_STATUS | none | next run
 2026-11-22 13:00 PT | HBNF site | home tab Season renamed Stats via hbnf-profile.js runtime label swap (live hbnf-edge) | verified Chromium (home: Season 0, Stats 1) | rollback hbnf-edge-prev6 | none
+2026-11-22 13:20 PT | LR | D&U gallery phone layout (disc hero, photo inset, controls below, no scroll) LR PR 311 | Chromium 375x667/390x844/430x932 | revert PR | real iPhone check
