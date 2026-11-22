@@ -67,3 +67,6 @@
 ## 2026-11-22 — director steering
 - Bias, not filter: affinity weights floor at 70/255 to honour "do not narrow the visual range". Affinities are hand-set from kernel metrics and need P3 tuning against real music.
 - Make /mission-control-local/ root the new Cart page; classic kept at classic.html.
+
+## 2026-11-22 — no online animations
+Owner rejected recipe download over hotspot (complexity/error risk). All animations stay on-device.
