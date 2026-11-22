@@ -47,3 +47,4 @@
 2026-11-21 | Guest hub deployed: games, guest Matrix control via cloud, HBNF scores tab, QR join; scheduler minimum is hourly | Andrew requested
 2026-11-21 15:51 | Sprint run 4 under standing authorization (2026-11-21): merged local-roots PRs 300 and 301; no spend, no external communication | Andrew (standing)
 2026-11-21 | D2: PR 191 closed, events already published; D1 venue fills need first-party evidence, none guessed | verified live
+2026-11-21 16:45 PT | cart A4 | verified fallback watchdog and relay live; no config change; hotspot switch untested (owner) | Opal ssh, net log | none | A5 eyes-on, C1, E1

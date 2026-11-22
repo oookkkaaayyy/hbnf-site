@@ -5,6 +5,10 @@ Window: Sat 2026-11-21 01:00 PT to Mon 2026-11-23 18:00 PT. Protocol: CONDUCTOR.
 - Nothing blocking. Standing authorization 2026-11-21 (see DECISIONS): live worker edits, DB revokes, merges approved.
 - Real-device checks when requested (stencil gestures, Stencil to Dye push on production).
 
+## NEEDS ANDREW (C4 device checks, 5 min each, on your iPhone, production site localrootsdg.com)
+- Stencil gestures: open the Stencil page, choose a photo, pinch to zoom, twist to rotate, drag to move inside the circle. Report: smooth or laggy.
+- Stencil to Dye: tap Put on a disc after a design exists; the Dye Studio should open with that design on the disc and survive a reload. Report: yes or no.
+
 ## NEEDS ANDREW (cart)
 - Start the sprint run from the Claude desktop app with the Mac attached (or turn on Require this computer for the task); otherwise A3 to A5 cannot run.
 
@@ -14,11 +18,12 @@ Window: Sat 2026-11-21 01:00 PT to Mon 2026-11-23 18:00 PT. Protocol: CONDUCTOR.
 ## TASK STATUS (TODO, PARTIAL, DONE, BLOCKED)
 A1 underglow DONE | A2 control latency DONE | A3 guest default DONE (cloud guest_command live, public, rate limited, guestMode true; verified end to end 2026-11-21); one startup left as is; HBNF page Cart Control button still hidden (owner design call) | A4 fallback and relay recovery PARTIAL (router fallback configured, not field-tested; live relay /root/hbnf_relay.sh already re-posts when the Elite drops the lease; PR 121 targets a different relay and is not installed) | A5 animations PARTIAL (slow kernels fixed, UV music done, 8 curated color profiles exist in Mission Control; visual look of half-resolution kernels needs Andrew's eyes)
 B1 hole-by-hole tags DONE (DB: projection live, hbnf_buy_tag_v1 assigns next tag; no worker edit needed) | B2 hands-off post-round and ace pot parity DONE (autoclose, stage-next, score mismatch and new ace pot parity alert every 5 min) | B3 live round and season pages DONE (local-roots PR 299 merged, live at localrootsdg.com/hbnf-season/; finals format still TBD, not built) | B4 repo-live reconcile and restore test DONE as snapshot (live bundle saved to repo; source-level reconcile impossible) | B5 DB function audit DONE (anon-callable SECURITY DEFINER 29 to 12)
-C1 dye accuracy PARTIAL (docs PRs 210 214 merged; model change needs evidence) | C2 stencil quality PARTIAL (170 mm safe zone enforced, PR 300; gallery-standard quality needs real generations on production) | C3 spend tally and admin downloads DONE (verified in code: du-stencil-gen v8 cost per generation, admin tally Today/7 day/month in USD, caps 120/month 20/hour 3 per IP per day; Designs panel download links) | C4 device-check prep TODO
+C1 dye accuracy PARTIAL (docs PRs 210 214 merged; model change needs evidence) | C2 stencil quality PARTIAL (170 mm safe zone enforced, PR 300; gallery-standard quality needs real generations on production) | C3 spend tally and admin downloads DONE (verified in code: du-stencil-gen v8 cost per generation, admin tally Today/7 day/month in USD, caps 120/month 20/hour 3 per IP per day; Designs panel download links) | C4 device-check prep DONE (checklist in NEEDS ANDREW; owner taps remain)
 D1 LR data quality PARTIAL (8 disabled sources are policy-gated on organizer feeds or permission, needs external contact, not done; course-null rows are Max's Snake Oil, La Mirada Weekly, SoCal Mammoths, need first-party evidence) | D2 PR 191 DONE (events already published; PR closed 2026-11-21); coverage issues #155 #157 #148 not reviewed | D3 accessibility and CSS PARTIAL (axe WCAG A/AA on 5 routes at 390 px: zero violations after PR 301 submit-event label contrast fix; CSS !important consolidation and real-device iOS not done) | D4 stale PR triage DONE (16 closed, 15 kept)
 E1 final audit and fresh-chat tests TODO
 
 ## RUN LOG (newest first)
+- 2026-11-21 16:45 PT run 5: A4 verified live (Opal up, wwan on Frontier3920, hbnf_netwatch running and enabled, saved uplinks Frontier3920 and HBNFHotspot, log shows past outage recoveries); hotspot switch not field-tested (needs hotspot on, owner step, not forced). C4 prep written. A4 PARTIAL, C4 DONE. Lock released.
 - 2026-11-21 15:51 PT run 4: C2 PR 300 (170 mm safe zone) and D3 PR 301 (submit-event contrast) squash merged, checks green; C3 verified done; D1 findings logged. Cart reachable (Opal, Elite, aux up); A4 field test and A5 eyes-on remain owner-only. PARTIAL. Next: D2, C1 evidence, E1.
 - 2026-11-21 16:50 PT C1 PARTIAL: docs PRs 210 and 214 merged. Cart A3 to A5 need a run with the Mac link attached (this cloud run has none). Next C2, C3.
 - 2026-11-21 16:20 PT B4 DONE (snapshot): live hbnf bundle saved to worker/hbnf-live-20261121. Cart A3 to A5 skipped again, no cart access in cloud run. Next C1.
