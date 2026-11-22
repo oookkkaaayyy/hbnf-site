@@ -281,3 +281,5 @@ Cart main screen = single dashboard (cart controls + live glow scores + UDisc/HB
 - 2026-11-22 11:30 PT profile share: shared stats card (image) now carries the text "<Name> on HB Night Flyers <link>" and the link hbnightflyers.com/?player=Name opens that player profile (live via hbnf-edge runtime patch; rollback hbnf-edge-prev4). Real iPhone Messages behavior not verified (iOS can drop text when an image is attached). Opal /stats copy still old.
 
 - 2026-11-22 12:45 PT profile polish: ties show as T2 (matches season page), phone profile sheet is full height with safe-area top padding and solid backdrop (no vignette), dropdown See more expands inline (public site has no board page), share sends card plus link only (text is just the URL; a card that is itself the link is not possible via the share sheet, it would need a per-player link-preview image). Season page now labelled Stats (LR PR 310). Rollback hbnf-edge-prev5. Opal /stats copy still old.
+
+- 2026-11-22 13:00 PT: HBNF home tab "Season" now reads "Stats" (hbnf-edge runtime patch of hbnf-profile.js; rollback hbnf-edge-prev6).
