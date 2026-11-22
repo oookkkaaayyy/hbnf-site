@@ -35,8 +35,16 @@ This folder is the single source of truth for Andrew's four connected projects: 
 - HISTORY_BACKFILL.md: dated timeline of merged PRs, migrations and verified milestones, Nov 10-21.
 - AUTO_LOG.md (branch auto-log): machine-generated activity log with stale-ledger banner.
 - HISTORY.md: pointers to past chats, handoffs, evidence docs.
+- HISTORY_LEDGER_20261122.md: the full pre-rewrite LEDGER (cart firmware logs g53-g59, UI deploy notes, per-day lane entries). Read only when LEDGER.md points to it.
 
 ## PER-CLIENT ENTRY POINTS
 - Claude Code and Codex read AGENTS.md or CLAUDE.md at repo root; both point here.
 - Claude.ai: memory holds the pointer and the read-first mandate; first action every chat is to read this folder.
 - ChatGPT: project instructions contain the pointer text in OWNER_RULES.md section "Paste for ChatGPT".
+
+## RESUME IN 5 MINUTES (fresh chat)
+1. Read LEDGER.md section 0 (live snapshot) and your lane section (1 HBNF, 2 Cart, 3 LR, 4 D&U); skim DECISIONS.md newest 40; INVENTORY.md for ids and deploy runbooks; BACKLOG.md for what is next.
+2. Verify the snapshot is still true with one read-only call per system: Cloudflare workers list, Supabase cron (cron.job_run_details), local-roots and hbnf-site open PRs/issues, Opal/Elite reachability via the Mac (device_bash).
+3. Hard bans: no deploy of hbnf-site to worker hbnf; no overwrite of Opal admin/index.html; no live taps on the cart beyond existing e2e tests; local-roots is public (no secrets or business-private details); other agents own the LR event pipeline and the dye predictor.
+4. Supabase SQL tool: a statement that DROPs or otherwise looks destructive pauses for confirmation and times out; avoid scratch-schema drops, use read-only CTEs.
+5. Session end: rewrite LEDGER section 0 and your lane, append DECISIONS and SESSION_LOG, commit through a PR (main protected).
