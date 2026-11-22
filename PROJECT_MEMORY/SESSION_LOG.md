@@ -53,3 +53,6 @@
 
 - 2026-11-21 19:45 PT run 8: cart checks (A4/A5 still owner-gated), E1 issue triage recorded; log-only PR.
 2026-11-21 20:55 PT | run 9 E1 audit | LEDGER section 6 corrected, audit block added | cron 0 failures, cart 200, LR 200 | revert PR | verify lr-sync v10 run Sun 13:00 UTC
+
+## 2026-11-22 (animation overhaul + controls redesign)
+Research (Kriegsman, Petrick, WLED notes, audio-reactive/colour sources) -> ANIM_RESEARCH.md. Kernel metrics, 4 original kernels, feedback engine, auto-exposure sim (previews in anim_previews/). VISION.md roadmap (P1 build g57 candidate on slim2 next). UX_REDESIGN.md + v2 controls page deployed on Opal. Next: firmware P1 (feedback + new kernels + auto-exposure), LOOK command, music director.

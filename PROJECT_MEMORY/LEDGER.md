@@ -202,3 +202,6 @@ OPEN
 - Cart: Opal up 6h25, internet 0% loss, Elite /json/info 200, hbnf_net watchdog running.
 - hbnf-site: PR 33 (B1 sprint run, PROJECT_MEMORY) still open; 0 issues.
 - Pending: lr-sync-hbnf v10 first cron run 2026-11-22 13:00 UTC must be verified in lr_source_runs; A4 hotspot test, A5 eyes-on, C4 device checks, finals format remain owner-gated.
+
+- 2026-11-22: Mission Control v2 (simplified controls: Look tiles, Color gradient chips, Feel Calm<->Wild, one Brightness, UV 3-way) DEPLOYED at /mission-control-local/v2/index.html on the Opal (HTTP 200 verified). Old UI untouched. Source: PROJECT_MEMORY/mc_v2/index.html. Not yet tapped on the live cart (owner rule: no live taps; page load only). Look tiles map to the 4 scenes until g57 adds a LOOK command (see UX_REDESIGN.md).
+- 2026-11-22: Animation overhaul research/prototypes merged: ANIM_RESEARCH.md, VISION.md, UX_REDESIGN.md, tools/kernel_preview (metrics, 4 new kernels, feedback engine, auto-exposure sim). Nothing flashed. g56 remains the live firmware; g55 rollback.
