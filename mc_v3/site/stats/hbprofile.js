@@ -1,0 +1,141 @@
+/* HBProfile: player stats card with drill-down (stat -> rounds -> hole-by-hole), share card. Works on any HBNF page. */
+(function(root){
+var H=root.HBStats,M=null,stack=[],ov=null,OPT={base:"",scorecard:function(d){return"glow.html?week="+d+"#scoringPage"},skinsCard:function(d){return"skins.html?week="+d}};
+var CSS='.hbp{position:fixed;inset:0;z-index:99999;background:rgba(8,5,3,.72);display:flex;align-items:flex-end;justify-content:center;font-family:inherit;-webkit-font-smoothing:antialiased}'+
+'.hbp *{box-sizing:border-box}.hbp-box{width:100%;max-width:760px;height:94%;background:var(--hbp-bg,#150d07);color:var(--hbp-text,#f3e9dc);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.5);border:1px solid var(--hbp-line,rgba(255,255,255,.12))}'+
+'@media(min-width:800px){.hbp{align-items:center}.hbp-box{height:90%;border-radius:22px}}'+
+'.hbp-top{display:flex;align-items:center;gap:.5em;padding:calc(.7em + 4px) .9em .6em;border-bottom:1px solid var(--hbp-line,rgba(255,255,255,.12));flex:none}.hbp-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.05em}'+
+'.hbp-btn{border:1px solid var(--hbp-line,rgba(255,255,255,.18));background:var(--hbp-raised,rgba(255,255,255,.07));color:inherit;border-radius:999px;height:2.4em;min-width:2.4em;padding:0 .9em;font:inherit;font-weight:700;font-size:.9em;cursor:pointer;white-space:nowrap}.hbp-btn.pri{background:var(--hbp-acc,#c9a45c);color:#150d07;border-color:transparent}'+
+'.hbp-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:.9em .9em 2em;display:flex;flex-direction:column;gap:1em}'+
+'.hbp-hero{display:flex;gap:.9em;align-items:center;padding:1em;border-radius:18px;background:linear-gradient(135deg,var(--hbp-acc2,#3b2a17),var(--hbp-raised,#241608));border:1px solid var(--hbp-line,rgba(255,255,255,.12))}'+
+'.hbp-av{flex:none;width:4.2em;height:4.2em;border-radius:50%;background:var(--hbp-acc,#c9a45c);color:#150d07;display:grid;place-items:center;font-weight:800;font-size:1.3em}.hbp-hero h2{margin:0;font-size:1.55em;line-height:1.1;letter-spacing:-.02em}.hbp-tag{opacity:.7;font-size:.9em;margin-top:.15em}.hbp-chips{display:flex;flex-wrap:wrap;gap:.35em;margin-top:.5em}.hbp-chip{font-size:.78em;font-weight:700;padding:.25em .7em;border-radius:999px;background:rgba(255,255,255,.1)}'+
+'.hbp h3{margin:.2em 0 .1em;font-size:.78em;letter-spacing:.09em;text-transform:uppercase;opacity:.65}'+
+'.hbp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.6em,1fr));gap:.5em}.hbp-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:.15em;padding:.75em .8em;border-radius:14px;background:var(--hbp-surface,rgba(255,255,255,.06));border:1px solid var(--hbp-line,rgba(255,255,255,.12));min-width:0}.hbp-tile:active{filter:brightness(1.2)}.hbp-tile span{font-size:.78em;opacity:.7}.hbp-tile b{font-size:1.55em;letter-spacing:-.02em}.hbp-tile i{font-style:normal;font-size:.74em;color:var(--hbp-acc,#c9a45c)}.hbp-tile.na{opacity:.45}'+
+'.hbp-list{display:flex;flex-direction:column;gap:.35em}.hbp-row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.1em .8em;align-items:center;padding:.7em .85em;border-radius:12px;background:var(--hbp-surface,rgba(255,255,255,.06));border:1px solid var(--hbp-line,rgba(255,255,255,.12));width:100%}.hbp-row:active{filter:brightness(1.2)}.hbp-row small{opacity:.65;grid-column:1}.hbp-row .v{grid-row:1/3;grid-column:2;font-weight:800;font-size:1.1em;text-align:right}.hbp-row.plain{cursor:default}'+
+'.hbp-tb{width:100%;border-collapse:collapse;font-size:.95em}.hbp-tb th{font-size:.72em;text-transform:uppercase;letter-spacing:.06em;opacity:.6;text-align:left;padding:.3em .4em}.hbp-tb td{padding:.45em .4em;border-top:1px solid var(--hbp-line,rgba(255,255,255,.1))}.hbp-tb .r{text-align:right}.hbp-tb .g{color:#8fd39a;font-weight:800}.hbp-tb .b{color:#e88a7a}.hbp-tb .e{font-weight:800}'+
+'.hbp-links a.hbp-btn{display:inline-flex;align-items:center}.hbp-links{display:flex;flex-wrap:wrap;gap:.5em}.hbp-links a{color:inherit;text-decoration:none}.hbp-name{color:var(--hbp-acc,#c9a45c);cursor:pointer;font-weight:700;text-decoration:underline dotted}.hbp-note{opacity:.6;font-size:.85em}'+
+'.hbp-n{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}';
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmtDate(d){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d);if(!m)return d;var dt=new Date(+m[1],+m[2]-1,+m[3]);return dt.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
+function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+function handle(p){var u=root.HBUSERS||{};var h=u[String(p.name).toLowerCase()];return h?"@"+h:""}
+function initials(n){return n.split(/\s+/).map(function(x){return x[0]}).join("").slice(0,2).toUpperCase()}
+function val(st,p){var v=st.get(p);return v==null||!isFinite(v)?null:v}
+function nameLink(n){var k=M.profiles[n]?n:null;return k?'<span class="hbp-name" data-p="'+esc(k)+'">'+esc(n)+'</span>':esc(n)}
+function css(){if(document.getElementById("hbp-css"))return;var s=document.createElement("style");s.id="hbp-css";s.textContent=CSS;document.head.appendChild(s)}
+
+/* drill kinds: which rounds contribute to a stat, newest first, with an outcome string */
+function glowRounds(p,filter,out){return (p.glow.history||[]).filter(filter).map(function(x){return{kind:"g",date:x.date,h:x,out:out(x)}})}
+function placeS(x){return(x.win?"1st":ord(x.place))+" of "+x.of}
+function countIn(x,f){if(!x.scores||!x.pars)return null;var n=0;x.scores.forEach(function(v,i){v=Number(v);if(v>0&&f(v-x.pars[i],v,x.pars[i]))n++});return n}
+function drill(st,p){
+ var id=st.id,g=p.glow,s=p.skins,t=st.label,L=null,note="";
+ if(st.group==="Arcade")return null;
+ if(st.group==="Skins"){
+  var hs=(s.history||[]).map(function(x){return{kind:"s",date:x.date,h:x,out:x.skins+" skin"+(x.skins===1?"":"s")+" · "+H.fmt.money(x.payout)}});
+  if(/events|perevent/.test(id))L=hs;else if(/pay|money|win/i.test(id)&&!/rate/.test(id))L=hs.filter(function(r){return r.h.payout>0});
+  else if(/skin|total|big|best|dry/i.test(id))L=hs.filter(function(r){return r.h.skins>0});
+  else L=hs;return{title:t,rows:L,note:"Tuesday Skins events that count toward this stat."}}
+ var all=glowRounds(p,function(){return true},function(x){return placeS(x)+" · "+H.fmt.rel(x.rel)});
+ if(/win/.test(id)&&!/rate/.test(id))L=all.filter(function(r){return r.h.win&&!r.h.legacy});
+ else if(/podium/.test(id))L=all.filter(function(r){return r.h.place<=3});
+ else if(/money|pay|earn/.test(id))L=all.filter(function(r){return r.h.pay>0}).map(function(r){r.out=H.fmt.money(r.h.pay)+" · "+placeS(r.h);return r});
+ else if(/bird/.test(id)){L=glowRounds(p,function(x){return countIn(x,function(d){return d<0})>0},function(x){return countIn(x,function(d){return d<0})+" birdie(s)"})}
+ else if(/eagle/.test(id)){L=glowRounds(p,function(x){return countIn(x,function(d){return d<=-2})>0},function(x){return countIn(x,function(d){return d<=-2})+" eagle(s)"})}
+ else if(/ace/.test(id)){L=glowRounds(p,function(x){return countIn(x,function(d,v){return v===1})>0},function(x){return"Hole-in-one"})}
+ else if(/bogey|double/.test(id)){var dd=/double/.test(id);L=glowRounds(p,function(x){return countIn(x,function(d){return dd?d>=2:d===1})>0},function(x){return countIn(x,function(d){return dd?d>=2:d===1})+" holes"})}
+ else if(/^glow_par/.test(id)||/par_rate|pars/.test(id)){L=glowRounds(p,function(x){return countIn(x,function(d){return d===0})>0},function(x){return countIn(x,function(d){return d===0})+" pars"})}
+ else if(/best|low|score|rel|avg|raw/.test(id)){L=all.slice().sort(function(a,b){return a.h.rel-b.h.rel||(a.h.date<b.h.date?1:-1)});note="Ranked best to worst by score vs par."}
+ else L=all;
+ return{title:t,rows:L,note:note||"Every Glow round that counts toward this stat, newest first."}}
+
+/* ---------- views ---------- */
+function frame(title,body,backable,extra){return'<div class="hbp-top">'+(backable?'<button class="hbp-btn" data-act="back" aria-label="Back">‹ Back</button>':'')+'<b>'+esc(title)+'</b>'+(extra||'')+'<button class="hbp-btn" data-act="close" aria-label="Close">✕</button></div><div class="hbp-body" id="hbp-b">'+body+'</div>'}
+function tile(p,id,lab){var st=M.statById[id];if(!st)return"";var v=val(st,p),r=v==null?null:H.rankOf(M,id,p.key);return'<button class="hbp-tile'+(v==null?" na":"")+'" data-stat="'+id+'"><span>'+esc(lab||st.label)+'</span><b>'+(v==null?"—":esc(st.fmt(v)))+'</b><i>'+(r?"#"+r.place+(r.tie?"=":"")+" of "+r.of+" ›":"See rounds ›")+'</i></button>'}
+function viewCard(p){
+ var g=p.glow,s=p.skins,a=p.arcade,tg=handle(p);
+ var h='<div class="hbp-hero"><div class="hbp-av">'+esc(initials(p.name))+'</div><div style="min-width:0"><h2>'+esc(p.name)+'</h2>'+(tg?'<div class="hbp-tag">'+esc(tg)+' on UDisc</div>':'')+'<div class="hbp-chips">'+(p.tag!=null?'<span class="hbp-chip">Bag tag #'+p.tag+'</span>':'')+(g.totalRounds?'<span class="hbp-chip">'+g.totalRounds+' Glow rounds</span>':'')+(g.totalWins?'<span class="hbp-chip">'+g.totalWins+' wins</span>':'')+'</div></div></div>';
+ h+='<h3>Highlights · tap any stat</h3><div class="hbp-tiles">'+["glow_rounds","glow_wins","glow_money","glow_avgplace","glow_avgrel","skins_total","skins_pay"].map(function(i){return tile(p,i)}).join("")+'</div>';
+ if(g.totalRounds){var gl=M.stats.filter(function(x){return x.group==="Glow"&&["glow_rounds","glow_wins","glow_money","glow_avgplace","glow_avgrel"].indexOf(x.id)<0&&val(x,p)!=null}).slice(0,12);
+  h+='<h3>Glow league</h3><div class="hbp-tiles">'+gl.map(function(x){return tile(p,x.id)}).join("")+'</div>'}
+ if(s.events){var sk=M.stats.filter(function(x){return x.group==="Skins"&&["skins_total","skins_pay"].indexOf(x.id)<0&&val(x,p)!=null}).slice(0,8);h+='<h3>Skins</h3><div class="hbp-tiles">'+sk.map(function(x){return tile(p,x.id)}).join("")+'</div>'}
+ if(a&&(a.plays||a.practice)){h+='<h3>Arcade</h3><div class="hbp-tiles">'+["arc_plays","arc_time","arc_wins","arc_practice"].map(function(i){return M.statById[i]?tile(p,i):""}).join("")+'</div>'}
+ if(g.history&&g.history.length){h+='<h3>Rounds · newest first</h3><div class="hbp-list">'+g.history.map(function(x,i){return rowH(x.date,placeS(x)+(x.partner?" · with "+x.partner:""),H.fmt.rel(x.rel),'data-r="g|'+i+'"')}).join("")+'</div>'}
+ if(s.history&&s.history.length){h+='<h3>Skins events</h3><div class="hbp-list">'+s.history.map(function(x,i){return rowH(x.date,x.skins+" skin"+(x.skins===1?"":"s")+(x.payout?" · "+H.fmt.money(x.payout):""),x.skins,'data-r="s|'+i+'"')}).join("")+'</div>'}
+ if(g.partnerList&&g.partnerList.length){h+='<h3>Partners</h3><table class="hbp-tb"><tr><th>Partner</th><th class="r">Rounds</th><th class="r">Wins</th><th class="r">Vs par</th></tr>'+g.partnerList.map(function(x){return'<tr><td>'+nameLink(x.name)+'</td><td class="r">'+x.rounds+'</td><td class="r">'+x.wins+'</td><td class="r">'+H.fmt.rel(x.rel)+'</td></tr>'}).join("")+'</table>'}
+ if(!g.totalRounds&&!s.events&&!(a&&a.plays))h+='<div class="hbp-note">No rounds recorded yet.</div>';
+ return frame("Player",h,stack.length>1,'<button class="hbp-btn pri" data-act="share">Share</button>')}
+function rowH(date,sub,v,attr){return'<button class="hbp-row" '+attr+'><div><b>'+esc(fmtDate(date))+'</b></div><small>'+esc(sub)+'</small><span class="v">'+esc(v)+'</span></button>'}
+function viewStat(p,sid){var st=M.statById[sid],d=drill(st,p),v=val(st,p),r=v==null?null:H.rankOf(M,sid,p.key);
+ var h='<div class="hbp-hero"><div><div class="hbp-note">'+esc(p.name)+'</div><h2>'+esc(st.label)+'</h2><div style="font-size:2em;font-weight:800">'+(v==null?"—":esc(st.fmt(v)))+'</div>'+(r?'<div class="hbp-tag">#'+r.place+(r.tie?"=":"")+' of '+r.of+(st.dir==="asc"?" · lower is better":"")+'</div>':'')+'</div></div>';
+ if(st.hint)h+='<div class="hbp-note">'+esc(st.hint)+'</div>';
+ if(!d){h+='<div class="hbp-note">Arcade stats come from the arcade scoreboard.</div>'}
+ else{h+='<div class="hbp-note">'+esc(d.note)+'</div><div class="hbp-list">'+(d.rows.length?d.rows.map(function(x,i){var idx=x.kind==="g"?p.glow.history.indexOf(x.h):p.skins.history.indexOf(x.h);return rowH(x.date,x.kind==="g"?(x.h.partner?"with "+x.h.partner:"Glow round"):"Skins event",x.out,'data-r="'+x.kind+'|'+idx+'"')}).join(""):'<div class="hbp-note">No rounds contribute yet.</div>')+'</div>'}
+ h+='<div class="hbp-links"><button class="hbp-btn" data-board="'+sid+'">Leaderboard</button></div>';
+ return frame(st.label,h,true)}
+function par3(par){return par}
+function viewRound(p,kind,idx){
+ if(kind==="s"){var x=p.skins.history[idx];var h='<div class="hbp-hero"><div><div class="hbp-note">'+esc(p.name)+' · Skins</div><h2>'+esc(fmtDate(x.date))+'</h2><div class="hbp-tag">'+x.skins+' skin'+(x.skins===1?"":"s")+' · '+H.fmt.money(x.payout)+(x.ace?' (incl. ace pot '+H.fmt.money(x.ace)+')':'')+'</div></div></div>';
+  h+='<h3>Holes won</h3>'+(x.holes&&x.holes.length?'<table class="hbp-tb"><tr><th>Nine</th><th>Hole</th><th class="r">Skins</th><th class="r">Value</th></tr>'+x.holes.map(function(q){return'<tr><td>'+(q.n==="F"?"Front":"Back")+'</td><td>'+esc(q.hole)+'</td><td class="r">'+q.skins+'</td><td class="r">'+H.fmt.money(q.v)+'</td></tr>'}).join("")+'</table>':'<div class="hbp-note">No holes won this event.</div>');
+  h+='<div class="hbp-links"><a class="hbp-btn" href="'+esc(OPT.base+OPT.skinsCard(x.date))+'">Open skins scorecard</a></div>';return frame("Skins event",h,true)}
+ var x=p.glow.history[idx],rd=M.rounds.find(function(r){return r.date===x.date});
+ var h='<div class="hbp-hero"><div><div class="hbp-note">'+esc(p.name)+' · Glow</div><h2>'+esc(fmtDate(x.date))+'</h2><div class="hbp-tag">'+placeS(x)+' · '+x.total+' ('+H.fmt.rel(x.rel)+')'+(x.partner?' · with '+esc(x.partner):'')+(x.pay?' · won '+H.fmt.money(x.pay):'')+'</div></div></div>';
+ h+='<h3>Hole by hole</h3>';
+ if(x.scores&&x.pars){var tot=0,pt=0;h+='<table class="hbp-tb"><tr><th>Hole</th><th class="r">Par</th><th class="r">Score</th><th class="r">Vs par</th></tr>'+x.scores.map(function(v,i){v=Number(v);if(!v)return'<tr><td>'+(i+1)+'</td><td class="r">'+x.pars[i]+'</td><td class="r">—</td><td class="r"></td></tr>';var d=v-x.pars[i];tot+=v;pt+=x.pars[i];return'<tr><td>'+(i+1)+'</td><td class="r">'+x.pars[i]+'</td><td class="r e '+(d<0?"g":d>0?"b":"")+'">'+v+'</td><td class="r '+(d<0?"g":d>0?"b":"")+'">'+H.fmt.rel(d)+'</td></tr>'}).join("")+'<tr><td><b>Total</b></td><td class="r"><b>'+pt+'</b></td><td class="r"><b>'+tot+'</b></td><td class="r"><b>'+H.fmt.rel(tot-pt)+'</b></td></tr></table><div class="hbp-note">Team scores are shown for team rounds.</div>'}
+ else h+='<div class="hbp-note">Hole-by-hole scores were not recorded for this round (season totals only).</div>';
+ if(rd){h+='<h3>Field results</h3><table class="hbp-tb"><tr><th>#</th><th>Team</th><th class="r">Total</th><th class="r">Vs par</th></tr>'+rd.rows.slice().sort(function(a,b){return a.place-b.place}).map(function(r){var me=r.partners.indexOf(p.key)>=0;return'<tr'+(me?' style="background:rgba(201,164,92,.15)"':'')+'><td>'+r.place+'</td><td>'+r.partners.map(nameLink).join(" / ")+'</td><td class="r">'+r.total+'</td><td class="r">'+H.fmt.rel(r.rel)+'</td></tr>'}).join("")+'</table>'}
+ h+='<div class="hbp-links"><a class="hbp-btn" href="'+esc(OPT.base+OPT.scorecard(x.date))+'">Open scorecard</a>'+(x.eventId?'<a class="hbp-btn" target="_blank" rel="noopener" href="https://udisc.com/events/'+esc(x.eventId)+'">UDisc event</a>':'')+'</div>';
+ return frame("Round",h,true)}
+
+/* ---------- share card ---------- */
+function shareCard(p){
+ var W=1080,Hh=1350,c=document.createElement("canvas");c.width=W;c.height=Hh;var x=c.getContext("2d");
+ var gr=x.createLinearGradient(0,0,W,Hh);gr.addColorStop(0,"#2a1a0c");gr.addColorStop(1,"#0e0804");x.fillStyle=gr;x.fillRect(0,0,W,Hh);
+ x.fillStyle="#c9a45c";x.fillRect(0,0,W,14);
+ x.fillStyle="#c9a45c";x.beginPath();x.arc(150,170,80,0,7);x.fill();x.fillStyle="#150d07";x.font="800 64px system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(initials(p.name),150,174);
+ x.textAlign="left";x.fillStyle="#f3e9dc";x.font="800 76px system-ui,sans-serif";x.textBaseline="alphabetic";var nm=p.name;while(x.measureText(nm).width>800&&nm.length>3)nm=nm.slice(0,-1);x.fillText(nm,260,170);
+ var tg=handle(p);x.fillStyle="rgba(243,233,220,.65)";x.font="500 38px system-ui,sans-serif";x.fillText(tg?tg+" on UDisc":"HB Night Flyers",260,222);
+ var ids=["glow_rounds","glow_wins","glow_money","glow_avgplace","glow_avgrel","skins_total","skins_pay","glow_birdies"].filter(function(i){var st=M.statById[i];return st&&val(st,p)!=null}).slice(0,6);
+ var cw=480,ch=250,gx=40,gy=36,x0=60,y0=340;
+ ids.forEach(function(id,i){var st=M.statById[id],cx=x0+(i%2)*(cw+gx),cy=y0+Math.floor(i/2)*(ch+gy),r=H.rankOf(M,id,p.key);
+  x.fillStyle="rgba(255,255,255,.07)";rr(x,cx,cy,cw,ch,28);x.fill();x.strokeStyle="rgba(255,255,255,.14)";x.lineWidth=2;x.stroke();
+  x.fillStyle="rgba(243,233,220,.7)";x.font="600 32px system-ui,sans-serif";x.fillText(st.label,cx+32,cy+60);
+  x.fillStyle="#f3e9dc";x.font="800 92px system-ui,sans-serif";x.fillText(st.fmt(val(st,p)),cx+32,cy+160);
+  if(r){x.fillStyle="#c9a45c";x.font="700 30px system-ui,sans-serif";x.fillText("#"+r.place+(r.tie?"=":"")+" of "+r.of,cx+32,cy+212)}});
+ if(p.tag!=null){x.fillStyle="#c9a45c";x.font="700 40px system-ui,sans-serif";x.fillText("Bag tag #"+p.tag,60,y0+3*(ch+gy)+30)}
+ var d=new Date().toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
+ x.fillStyle="rgba(243,233,220,.55)";x.font="500 34px system-ui,sans-serif";x.fillText("HB Night Flyers · "+(/hbnf|nightflyers/i.test(location.host)?location.host:"hbnightflyers.com")+" · "+d,60,Hh-60);
+ return c}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function share(p){var c=shareCard(p),fn=p.name.replace(/\W+/g,"-").toLowerCase()+"-hbnf.png";
+ c.toBlob(function(b){if(!b)return;var f=null;try{f=new File([b],fn,{type:"image/png"})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:p.name+" · HB Night Flyers",text:p.name+" on HB Night Flyers"}).catch(function(){})}
+  else{var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}},"image/png")}
+
+/* ---------- controller ---------- */
+function paint(){if(!ov)return;var t=stack[stack.length-1];if(t.picker){picker(M);return}var p=M.profiles[t.key],box=ov.firstChild;
+ if(!p){box.innerHTML=frame("Player",'<div class="hbp-note">No stats found for this name yet.</div>',stack.length>1);return}
+ box.innerHTML=t.stat?viewStat(p,t.stat):t.round?viewRound(p,t.round[0],t.round[1]):viewCard(p);
+ var b=document.getElementById("hbp-b");if(b)b.scrollTop=t.y||0}
+function bind(){ov.addEventListener("click",function(e){var el=e.target.closest("[data-act],[data-stat],[data-r],[data-p],[data-board]");if(e.target===ov){close();return}if(!el)return;
+ var t=stack[stack.length-1],b=document.getElementById("hbp-b");if(b)t.y=b.scrollTop;
+ var a=el.getAttribute("data-act");
+ if(a==="close")close();else if(a==="back"){stack.pop();paint()}else if(a==="share")share(M.profiles[t.key]);
+ else if(el.hasAttribute("data-stat")){stack.push({key:t.key,stat:el.getAttribute("data-stat")});paint()}
+ else if(el.hasAttribute("data-r")){stack.push({key:t.key,round:el.getAttribute("data-r").split("|").map(function(v,i){return i?+v:v})});paint()}
+ else if(el.hasAttribute("data-p")){stack.push({key:el.getAttribute("data-p")});paint()}
+ else if(el.hasAttribute("data-board")){var id=el.getAttribute("data-board");if(OPT.board)OPT.board(id);else location.href=OPT.statsUrl+"#b/"+id}})}
+function closeQ(){if(ov){ov.remove();ov=null;document.documentElement.style.overflow=""}stack=[]}
+function close(){var had=!!ov;closeQ();if(had&&OPT.onClose)OPT.onClose()}
+function show(key){css();if(!ov){ov=document.createElement("div");ov.className="hbp";ov.innerHTML='<div class="hbp-box" role="dialog" aria-modal="true"></div>';document.body.appendChild(ov);bind();document.documentElement.style.overflow="hidden"}stack.push({key:key});paint()}
+function open(model,key,opt){M=model;for(var k in (opt||{}))OPT[k]=opt[k];if(!model.profiles[key]){var lk=Object.keys(model.profiles).find(function(n){return n.toLowerCase()===String(key).toLowerCase()});if(lk)key=lk}show(key)}
+
+function picker(model,opt){M=model;for(var k in (opt||{}))OPT[k]=opt[k];css();closeQ();
+ ov=document.createElement("div");ov.className="hbp";ov.innerHTML='<div class="hbp-box" role="dialog" aria-modal="true"></div>';document.body.appendChild(ov);bind();document.documentElement.style.overflow="hidden";stack=[{picker:1}];
+ var ps=Object.keys(model.profiles).map(function(k){return model.profiles[k]}).filter(function(p){return !p.arcadeOnly}).sort(function(a,b){return a.name.localeCompare(b.name)});
+ var box=ov.firstChild;box.innerHTML=frame("Player profiles",'<input id="hbp-q" type="search" placeholder="Search players" autocomplete="off" style="width:100%;height:2.8em;border-radius:12px;border:1px solid var(--hbp-line,rgba(255,255,255,.18));background:var(--hbp-surface,rgba(255,255,255,.06));color:inherit;padding:0 .9em;font:inherit"><div class="hbp-list" id="hbp-l"></div>',false);
+ function paintL(){var q=(document.getElementById("hbp-q").value||"").toLowerCase();document.getElementById("hbp-l").innerHTML=ps.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)>=0||handle(p).indexOf(q)>=0}).map(function(p){var g=p.glow;return'<button class="hbp-row" data-p="'+esc(p.key)+'"><div><b>'+esc(p.name)+'</b></div><small>'+esc((handle(p)?handle(p)+" · ":"")+(g.totalRounds?g.totalRounds+" rounds · "+g.totalWins+" wins":"No rounds yet"))+'</small><span class="v">›</span></button>'}).join("")}
+ paintL();document.getElementById("hbp-q").oninput=paintL}
+
+root.HBProfile={picker:picker,open:open,close:close,share:share,handle:handle,setModel:function(m){M=m},shareCard:shareCard};
+})(window);
