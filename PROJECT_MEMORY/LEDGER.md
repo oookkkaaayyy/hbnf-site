@@ -152,3 +152,7 @@ OPEN
 ## 2026-11-21 17:50 PT D2 and D1 check (LR)
 - LR live: 255 events, 243 published, 135 upcoming published; 2 upcoming unpublished (HB Night Flyers Glow 2026-12-29, Friday Doubles 2027-01-01 Pasadena). PR 191 closed with comment because its 36 events are already published.
 - 16 upcoming published events lack venue and course: Max's Snake Oil (Murrieta, 8 dates), La Mirada Weekly (La Mirada, 6 dates), SoCal Mammoths (Riverside, 1 date). Course not verifiable from search results alone (La Mirada has Front, Back and Lake courses), so nothing was filled in.
+
+## 2026-11-21 PT C1 dye accuracy check and weather course note (LR)
+- C1: tests 45/45 pass. Fitter rerun gives films mean 0.78 dE2000 (max 12.24) and Champion anchors 5.22. catalog.generated.js unchanged. Remaining error is the Champion rim zone (UV Blast Green rim 6.4, Blaze Orange rim 14.0). It is structural, and public data cannot pin it down. Engine NOT changed (model change needs evidence). Next: one real Champion rim photo from Andrew would fix it.
+- Weather side note (Andrew): Kit Carson Park (Escondido, 18 holes) is only a LEAD_ONLY row in docs/weather_course_census_seed_20261017.csv ("verify 18+ playable layout"), so it is missing from the weather list. The cutoff is weatherCore.js line 16 (holes >= 18). Andrew wants an "18+" FILTER plus other refine filters instead of the hard cutoff. Not built yet. Other LEAD_ONLY rows likely missing too.

@@ -33,3 +33,4 @@
 - 2026-11-21 17:30 PT: guest hub deployed and jsdom-vetted; see LEDGER.
 2026-11-21 15:51 PT | run 4: C2 safe zone PR 300, D3 contrast PR 301 merged; C3 verified; D1 findings; cart reachable, no cart change; lock released | next: D2, C1 evidence, E1
 - 2026-11-21 17:50 PT: D2 PR 191 closed; D1 venue gaps analyzed; see LEDGER.
+2026-11-21 PT | LR dye + weather | C1 re-measured, no engine change; Kit Carson/18+ filter logged | tests 45/45, fitter output | none (docs only) | build weather filter, promote LEAD_ONLY courses
