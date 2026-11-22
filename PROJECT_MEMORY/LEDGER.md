@@ -181,3 +181,6 @@ OPEN
 ## 2026-11-21 PT E1 triage continued
 - #10 stays open (tracker). #162 stays open (large field-completeness scope). #147 stays open (live-worker write-integrity change; needs fail-closed manifest, not done blind). #115 stays open (Oct 20 Skins loss; needs the owner device draft). #116 stays open (cart, partly covered by A1-A5).
 - Flag: the 16 course_name fills came from UDisc/DGS league pages; issues #10/#162 restrict third-party fact ingestion. Raised in SPRINT_STATUS for KEEP/REVERT.
+
+## 2026-11-21 PT E1 live check
+- Production localrootsdg.com/weather (390px Playwright): Kit Carson and Reidy Creek render; "18+ holes only" checkbox present in Filters. Weather course work verified live.
