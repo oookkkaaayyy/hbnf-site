@@ -57,3 +57,5 @@
 2026-11-21 PT | GitHub app repository selection: Andrew enabled ALL repositories and explicitly said this is done and not changing. Connector successfully read the private oookkkaaayyy/hbnf-site PROJECT_MEMORY/START_HERE.md and required sequence | Andrew, live chat + GitHub readback
 
 2026-11-21 PT | D&U three-disc rig: RockSeed LV1 came with NO bracket. Previously proposed 4-inch L-shaped corner brace is a separate unpurchased/unconfirmed hardware component, not included RockSeed equipment. Do not represent as owned. The owner corrected the false assumption | Andrew, live chat
+
+2026-11-21 PT | D&U three-disc rig laser mount: direct 1/4-20 bolt through the existing vertical single 1x4 top rail is preferred; RockSeed LV1 threaded socket is perpendicular to its emitting face, so the laser can aim downward without any L-bracket. Earlier bracket proposal is superseded. Confirm physical alignment, sufficient thread engagement, no bolt bottom-out, and no rotational slip before drilling/operating | Andrew's question and geometric verification in live chat
