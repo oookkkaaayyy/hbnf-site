@@ -11,3 +11,4 @@
 
 
 SPRINT: the time-boxed lane plan for Sat 2026-11-21 01:00 to Mon 2026-11-23 18:00 is ROADMAP.md; it supersedes the order above where they differ.
+- Weather list: replace hard 18+ hole cutoff in app/src/lib/weatherCore.js with an 18+ filter plus other refine filters. Verify/promote LEAD_ONLY census rows (Kit Carson Park first). Requested by Andrew 2026-11-21.
