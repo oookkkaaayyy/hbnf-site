@@ -245,3 +245,12 @@ OPEN
 
 ## 2026-11-22 Mission Control v61 dashboard (DONE, deployed to Opal)
 Cart main screen = single dashboard (cart controls + live glow scores + UDisc/HBNF buttons + Matrix push + Round/Text sheets + Celebrate). Chromium-emulated at iPad mini L/P and iPhone Pro Max P: no overflow/no scroll. Not yet live-tested on real devices or with a real glow round (scores need internet via hotspot; graceful offline state). Source: mc_v3/site. Backup on Opal: bak_pre_v61_20261122.
+
+## 2026-11-22 Mission Control v62: Arcade rebuild + Stats + Player Profiles (DONE, deployed to Opal; firmware g58 flashed)
+- Firmware g58: game composited dimly over the running animation with fades, per-game HUD on the matrix (score/lives/over screen), exit returns to the animation, paddle targets (t=). Live-tested snake/pong/breakout/tetris/flappy + exit on the real cart.
+- Arcade client (arcade.js): swipe-only full-screen touch pad (snake swipe; pong/breakout relative slide; tetris swipe/tap/flick-down; flappy tap), nothing to read during play, hold-1.6s-to-quit corner control, results screen, name gate (Player name or guest), returning-player greeting + Continue, offline queue for scores, per-game leaderboards.
+- Names: Supabase arcade_* tables/RPCs; auto-match to HBNF names; admin page /admin/ (matched/new/pending, link, rename, merge; also suggests links when a New Player later appears in HBNF data). Opal copy holds the real RSEC (placeholder in repo).
+- Stats: stats/ (hbstats.js engine validated 0 mismatches vs site trophy/wins; 71 stats; every stat row has a Board button), player directory for all 77 players, Overview/Glow/Skins/Arcade profile tabs, auto-refresh every 15 s.
+- UI fixes: shared sheet.js (X, tap outside, Escape) on every sheet; adaptive fixed-inset layout, viewport-fit=cover removed; live card collapses to a strip when no scores; Guest Cart tab grid bug fixed.
+- Owner dropped different text fonts (cart has no extra font files; fontIndex had no visible effect).
+- Pending: test rows in arcade tables (Jason test-dev-0001, "Zzyx Q") need removal (Supabase delete is gated); real-device iPhone check by owner.

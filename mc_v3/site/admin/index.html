@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#150d07"><title>Arcade Players</title>
+<link rel="stylesheet" href="../family.css?v=62">
+<style>
+.app{gap:.6em}.main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:.6em;padding-bottom:1em}
+.pl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.8em .9em;display:flex;flex-direction:column;gap:.55em}.pl.pend{border-color:var(--acc)}
+.top{display:flex;justify-content:space-between;gap:.6em;align-items:center}.nm{font-weight:700;font-size:1.1em}.meta{color:var(--muted);font-size:.85em}
+.badge{font-size:.75em;font-weight:700;padding:.15em .7em;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.badge.pending{border-color:var(--acc);color:var(--text);background:var(--acc-bg)}.badge.matched{color:var(--acc);border-color:var(--acc)}
+.row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}.row>*{min-width:0}.row input,.row select{flex:1;min-width:8em;background:var(--raised);border:1px solid var(--line);border-radius:calc(var(--r) - 4px);padding:.6em .8em;color:var(--text);font-size:1em;-webkit-user-select:text;user-select:text}
+.b{height:2.6em;padding:0 1em;border-radius:calc(var(--r) - 4px);border:1px solid var(--line);background:var(--raised);font-weight:700}.b.p{background:var(--acc);border-color:var(--acc);color:#150d07}
+.sug{font-size:.9em;color:var(--text);background:var(--acc-bg);border:1px solid var(--acc);border-radius:calc(var(--r) - 4px);padding:.5em .7em;display:flex;gap:.6em;align-items:center;justify-content:space-between}
+.empty{color:var(--muted);text-align:center;padding:2em}
+details summary{cursor:pointer;color:var(--muted);font-size:.9em;padding:.3em 0}
+</style></head><body>
+<div class="app"><header class="bar"><h1>Arcade players</h1><div class="nav"><a class="pill" href="../index.html">Cart</a><a class="pill" href="../stats/">Stats</a></div></header>
+<p class="lead" id="sum"></p><main class="main" id="m"><div class="empty">Loading…</div></main></div>
+<div class="toast" id="to"></div>
+<script>window.RSEC="__RSEC__";</script>
+<script>
+(function(){
+var U="https://phcpbvuqibyarpfrftgx.supabase.co",K="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",m=document.getElementById("m"),D=null;
+function rpc(fn,b){return fetch(U+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)throw Error("x");return r.json()})}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(t,bad){var e=document.getElementById("to");e.textContent=t;e.className="toast show"+(bad?" bad":"");clearTimeout(toast.t);toast.t=setTimeout(function(){e.className="toast"},2600)}
+function sugg(p,names){var n=String(p.name).toLowerCase();var ex=names.filter(function(x){return String(x).toLowerCase()===n})[0];if(ex)return ex;var f=n.split(" ")[0],ms=names.filter(function(x){return String(x).toLowerCase().split(" ")[0]===f});return ms.length===1?ms[0]:null}
+function load(){if(!window.RSEC||window.RSEC==="__RSEC__"){m.innerHTML='<div class="empty">Admin key not configured on this page.</div>';return}
+ rpc("arcade_admin_list",{p_secret:window.RSEC}).then(function(r){if(r.error){m.innerHTML='<div class="empty">Not authorized.</div>';return}D=r;paint()}).catch(function(){m.innerHTML='<div class="empty">Needs internet to reach the player database.</div>'})}
+function paint(){
+ var names=Array.from(new Set((D.names||[]).filter(Boolean))).sort(function(a,b){return String(a).localeCompare(b)});var ps=D.players;
+ var pend=ps.filter(function(p){return p.status==="pending"}).length;document.getElementById("sum").textContent=ps.length+" arcade players"+(pend?" · "+pend+" waiting for a decision":"");
+ if(!ps.length){m.innerHTML='<div class="empty">No arcade players yet.</div>';return}
+ m.innerHTML=ps.map(function(p,i){var s=sugg(p,names),linkable=p.status!=="matched"&&s&&s!==p.hbnf_name,opts='<option value="">Choose HBNF player</option>'+names.map(function(n){return '<option'+(n===p.hbnf_name?" selected":"")+'>'+esc(n)+'</option>'}).join("");
+  return '<div class="pl'+(p.status==="pending"?" pend":"")+'" data-i="'+i+'"><div class="top"><div><div class="nm">'+esc(p.name)+'</div><div class="meta">'+p.plays+' plays · '+p.devices+' device'+(p.devices==1?"":"s")+(p.last?" · last "+new Date(p.last).toLocaleDateString():"")+(p.hbnf_name&&p.hbnf_name!==p.name?" · HBNF: "+esc(p.hbnf_name):"")+'</div></div><span class="badge '+p.status+'">'+(p.status==="matched"?"Linked":p.status==="new"?"New player":"Needs review")+'</span></div>'
+  +(linkable?'<div class="sug"><span>Looks like HBNF player <b>'+esc(s)+'</b></span><button class="b p" data-a="sug" data-v="'+esc(s)+'">Link</button></div>':"")
+  +'<div class="row"><select data-f="h">'+opts+'</select><button class="b p" data-a="match">Link to HBNF</button></div>'
+  +'<div class="row"><button class="b" data-a="new">Confirm as New Player</button></div>'
+  +'<details><summary>Edit names, merge</summary><div class="row"><input data-f="n" value="'+esc(p.name)+'" maxlength="16" aria-label="Arcade name"><input data-f="hn" value="'+esc(p.hbnf_name||"")+'" maxlength="40" placeholder="HBNF profile name" aria-label="HBNF name"><button class="b" data-a="save">Save names</button></div>'
+  +'<div class="row"><select data-f="mg"><option value="">Merge into…</option>'+ps.filter(function(q){return q.id!==p.id}).map(function(q){return '<option value="'+q.id+'">'+esc(q.name)+'</option>'}).join("")+'</select><button class="b" data-a="merge">Merge</button></div></details></div>'}).join("");
+ [].forEach.call(m.querySelectorAll("[data-a]"),function(b){b.onclick=function(){act(b)}})}
+function act(b){var el=b.closest(".pl"),p=D.players[+el.getAttribute("data-i")],a=b.getAttribute("data-a"),f=function(k){return el.querySelector('[data-f="'+k+'"]')};
+ var call;
+ if(a==="sug")call=rpc("arcade_admin_set",{p_secret:RSEC,p_player:p.id,p_name:p.name,p_hbnf:b.getAttribute("data-v"),p_status:"matched"});
+ else if(a==="match"){var v=f("h").value;if(!v){toast("Choose an HBNF player first",1);return}call=rpc("arcade_admin_set",{p_secret:RSEC,p_player:p.id,p_name:p.name,p_hbnf:v,p_status:"matched"})}
+ else if(a==="new")call=rpc("arcade_admin_set",{p_secret:RSEC,p_player:p.id,p_name:p.name,p_hbnf:p.hbnf_name||p.name,p_status:"new"});
+ else if(a==="save"){var hn=f("hn").value.trim();call=rpc("arcade_admin_set",{p_secret:RSEC,p_player:p.id,p_name:f("n").value,p_hbnf:hn,p_status:hn?(p.status==="matched"?"matched":"new"):"pending"})}
+ else if(a==="merge"){var to=f("mg").value;if(!to){toast("Pick who to merge into",1);return}if(!confirm("Merge "+p.name+" into the selected player? Their scores move over."))return;call=rpc("arcade_admin_merge",{p_secret:RSEC,p_from:p.id,p_to:to})}
+ call.then(function(r){if(r&&r.error){toast("Not saved: "+r.error,1);return}toast("Saved");load()}).catch(function(){toast("Couldn’t reach the database",1)})}
+var RSEC=window.RSEC;load();
+})();
+</script></body></html>

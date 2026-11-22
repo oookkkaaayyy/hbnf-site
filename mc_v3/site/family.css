@@ -7,7 +7,7 @@ body{background:var(--canvas);color:var(--text);font-variant-numeric:tabular-num
 button,a,input,textarea,select{font:inherit;color:inherit}
 button,a{cursor:pointer;touch-action:manipulation;text-decoration:none}
 button:disabled,input:disabled{opacity:.4}
-.app{height:100vh;height:100dvh;display:flex;flex-direction:column;gap:.8em;padding:max(.7em,env(safe-area-inset-top)) max(1em,env(safe-area-inset-right)) max(.7em,env(safe-area-inset-bottom)) max(1em,env(safe-area-inset-left))}
+.app{position:fixed;inset:0;display:flex;flex-direction:column;gap:.8em;padding:max(.7em,env(safe-area-inset-top)) max(1em,env(safe-area-inset-right)) max(.7em,env(safe-area-inset-bottom)) max(1em,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:.8em;flex:none}
 .bar h1{margin:0;font-size:1.6em;font-weight:700;letter-spacing:-.02em}
 .nav{display:flex;gap:.5em;align-items:center}
@@ -45,3 +45,9 @@ textarea{resize:none;font-family:inherit}
 @media (max-width:520px){.bar h1{font-size:1.3em}.pill{height:2.1em;padding:0 .8em;font-size:.9em}.nav{gap:.35em}.app{gap:.6em}.st.pill{font-size:0;padding:0;width:2.2rem;height:2.1rem}.st.pill::before{margin:0;width:.8rem;height:.8rem}}
 @media (max-height:420px){.t{min-height:0}}
 [hidden]{display:none!important}
+
+/* sheets: one behaviour everywhere (see sheet.js) */
+.sheet{cursor:pointer}.sheet .sp{cursor:auto;position:relative}
+.sp .sx{position:absolute;top:.5em;right:.5em;width:2.6em;height:2.6em;border-radius:50%;border:1px solid var(--line);background:var(--raised);display:grid;place-items:center;padding:0;z-index:2}.sp .sx svg{width:1.1em;height:1.1em}
+.sp.hasx{padding-top:3.4em}
+.sp .stt{position:absolute;top:.5em;left:.9em;height:2.6em;display:flex;align-items:center;font-weight:700;font-size:1.05em}

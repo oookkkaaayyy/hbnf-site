@@ -79,3 +79,6 @@ Diagnosed and fixed dead Mission Control (identity check + duplicate CORS header
 
 ## 2026-11-22 (mc v61)
 Built and deployed dashboard; added Supabase function hbnf_glow_event_public; tests t_dash/t_cart2/t_robust pass in Chromium emulation.
+
+## 2026-11-22 (mc v62)
+Built arcade client, stats/profile/admin pages, sheet fixes, layout overhaul; flashed g58; deployed to Opal (backup work/_mc/opal_backup_v61.tgz on Mac).

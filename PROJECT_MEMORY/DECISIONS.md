@@ -78,3 +78,6 @@ Owner rejected recipe download over hotspot (complexity/error risk). All animati
 
 ## 2026-11-22 Dashboard (owner request)
 One screen for everything. Scores use native rendering of hbnf_oneoff_feed (glow) else hbnf_matrix_feed_v1, polled every 10 s; UDisc button uses active round event_id else new anon RPC hbnf_glow_event_public(). Celebrate/tags/rounds approved by owner for live use.
+
+## 2026-11-22 Arcade + stats (owner request)
+Own-best choices: swipe-only controls; name optional (guest ok); scores of named players only; boards: high score + average for solo, wins/win rate/streak for 2P and Pong vs CPU; unmatched names go to admin review; Arcade name may differ from HBNF name. Stats list errs toward more (71 stats). No fonts selector (owner).

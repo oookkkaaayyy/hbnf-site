@@ -29,3 +29,31 @@
 .k{background:var(--raised);border:1px solid var(--line);border-radius:var(--r);font-size:1.4em;font-weight:650;display:flex;align-items:center;justify-content:center;gap:.5em;touch-action:none;-webkit-touch-callout:none}
 .k.h{background:#4a301f;border-color:var(--acc)}.k.hot{background:var(--acc-bg);border-color:var(--acc)}.k.hot.h{background:rgba(142,155,108,.4)}
 .k svg{width:1.6em;height:1.6em;opacity:.8}.k.note{background:transparent;border:1px dashed var(--line);font-size:.65em;color:var(--muted);text-align:center;padding:0 .5em;touch-action:auto}
+/* name chip, gate, results, play surface, leaderboards */
+.mh{display:flex;align-items:center;justify-content:space-between;gap:.6em;flex:none}
+.who{display:flex;align-items:center;gap:.5em;min-width:0}.wn{font-weight:700;font-size:1.1em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wp{font-size:.7em;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:.1em .6em}
+.lk{background:none;border:0;color:var(--acc);font-weight:700;padding:.4em .2em;text-decoration:underline;text-underline-offset:.2em}.big2{align-self:center;padding:.6em 1em}
+.btn.sm{height:2.5em;font-size:.95em;padding:0 1em}
+.small{margin:0;font-size:.85em;color:var(--muted);max-width:26em}
+.h2{margin:0 0 .4em;font-size:1.3em;color:var(--text)}
+.gate{gap:.9em}.gname{font-size:2.4em;font-weight:700;letter-spacing:-.02em;word-break:break-word;max-width:100%}
+.gform{display:flex;gap:.5em;width:100%;max-width:24em}.gform input{flex:1;min-width:0;text-transform:none;font-weight:700;letter-spacing:.02em}.gform .btn{flex:none}
+.gerr{min-height:1.3em;color:var(--clay);font-size:.9em}
+.vs{display:flex;gap:.8em;align-items:center;font-size:1.8em;font-weight:700}.vs i{font-style:normal;font-size:.5em;color:var(--muted);font-weight:600}.vs .d1{color:#78a0aa}.vs .d2{color:#c47c4a}
+.sv{padding:.4em .9em;border-radius:999px;background:var(--acc-bg);border:1px solid var(--acc);font-size:.95em}
+.surf{position:fixed;inset:0;z-index:80;background:#0b0704;touch-action:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center}
+.sg{color:#4a301f;font-weight:700;font-size:1.3em;text-align:center;padding:0 2em;transition:opacity 1.2s;pointer-events:none}.sg.off{opacity:0}
+.qx{position:absolute;top:max(.8em,env(safe-area-inset-top));right:max(.8em,env(safe-area-inset-right));width:4.4em;height:4.4em;border-radius:50%;background:transparent;border:0;padding:0;color:#4a301f;font-size:.8em;touch-action:none;display:grid;place-items:center}
+.qx svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.qx circle{fill:none;stroke-width:2}.qb{stroke:#2a1a10}.qp{stroke:var(--clay);stroke-dasharray:94.25;stroke-dashoffset:94.25}
+.qx span{position:relative;font-size:.6em;font-weight:700;line-height:1.15;text-align:center;width:4.5em}.qx.h{color:var(--text)}
+html.playing,html.playing body{overflow:hidden}
+.lbv{flex:1;min-height:0;display:flex;flex-direction:column;gap:.6em}.lbt{font-size:1.1em}
+.lbg{display:grid;grid-template-columns:repeat(5,1fr);gap:.35em;flex:none}.lbg .t,.lbs .t{min-height:0;height:2.5em;font-size:.9em;padding:0 .2em}
+.lbs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.35em;flex:none}.lbs .t{font-size:.85em;background:transparent}.lbs .t[aria-pressed=true]{background:var(--acc-bg)}
+.lbl{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:.3em;touch-action:pan-y}
+.lr{display:grid;grid-template-columns:2.2em 1fr auto;gap:.6em;align-items:center;padding:.6em .8em;border-radius:calc(var(--r) - 6px);background:var(--surface);border:1px solid var(--line);flex:none;color:var(--text)}
+.lr.me{border-color:var(--acc);background:var(--acc-bg)}.lr .pl{color:var(--muted);font-weight:700}.lr .nm{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lr .vl{font-weight:700}
+.lbl>.lead{margin:auto;text-align:center}
+@media (max-width:420px){.lbg .t{font-size:.78em}}
+.center.gate{justify-content:flex-start;padding-top:10vh}

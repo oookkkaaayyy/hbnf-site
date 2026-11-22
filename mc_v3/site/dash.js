@@ -34,7 +34,8 @@ D.mount=function(root){var U=build(root);D.U=U;
   else if(es.length)o=D.label==="GLOW"?"":"";
   U.out.textContent=o;U.out.classList.toggle("bad",D.online===false||!!(st&&st.last_error&&D.label==="GLOW"));
   if(st&&st.active&&st.last_error&&D.online!==false)U.out.textContent="UDisc problem";
-  if(!es.length){var m=el("div","msg",D.online===false?"Scores need internet.\nConnect the cart to a phone hotspot.":D.online===null?"Loading…":"No live round right now.\nScores appear here when a round starts.");m.style.whiteSpace="pre-line";l.appendChild(m);l.classList.remove("two")}
+  var live=l.parentNode,root=live.parentNode;live.classList.toggle("empty",!es.length);root.classList.toggle("nolive",!es.length);
+  if(!es.length){U.out.textContent=D.online===false?"Offline · scores need internet":D.online===null?"Loading…":"No live round right now";U.out.classList.toggle("bad",D.online===false);l.classList.remove("two")}
   else{var ranked=D.label==="GLOW";l.classList.toggle("two",es.length>5);var prev=null,rk=0;
    es.forEach(function(x,i){var p=parse(x);if(/^HOLE\b/i.test(x)&&i===0&&ranked){return}
     var e=el("div","e");if(ranked){rk++;var same=prev!==null&&prev===p.v;e.appendChild(el("span","r",same?"T":String(rk)));prev=p.v}else e.appendChild(el("span","r",""));
