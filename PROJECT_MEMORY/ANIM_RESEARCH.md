@@ -15,3 +15,11 @@ Sources (read via web-fetch subagent; secondhand summaries, verify before relyin
 
 ## Plan
 a) extend tools/kernel_preview harness with palette, lens, gen, dither stages; b) score all 28 kernels (motion, contrast, dim-pixel behaviour, frame cost); c) add interference highlights + contrast normalize; d) build on hbnf_elite_slim2 (44 KB headroom); e) show previews to Andrew BEFORE any flash; rollback g55.
+
+## Kernel metrics, RAW (no lens/palette/dither), 90 frames @33 ms (2026-11-21, tools/kernel_preview/metrics.py, run with ALL=1)
+Weak/near-empty (coverage<=0.12 or mean luma<=8, little motion): 2 ParamWater, 5 Zoom2 (cov .04, motion .03), 7 CK6, 16 RotBlob (mean 2.6), 19 Lava1, 21 Yves, 23 Zoom (mean 2.0, motion .03), 12 HotBlob (dark .71).
+Over-saturated/clipping: 27 Module_Experiment10 (the DEFAULT kernel): 100% of pixels clipped >=250 raw, mean 152; 24 CK (clip .29), 10 CK5 (.19), 26 SM5, 6 CK4.
+Strong baselines: 1 BigCal, 3 Blobs5, 9 Blobs4, 17 CenterField, 18 DistExp, 20 Cal2.
+Frame cost on host is <0.25 ms for all (Exp10 slowest); on the ESP32 expect ~20x, measure on cart.
+CAVEAT: lens/contrast stages in firmware may already compensate; confirm by adding them to the harness before replacing anything.
+Next: replace/boost 5,16,23,7 (dim static); tame 27's clipping; keep strong ones.
