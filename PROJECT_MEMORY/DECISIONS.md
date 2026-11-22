@@ -95,3 +95,5 @@ Verify admin pages live after every Opal deploy (placeholder tests miss global-r
 2026-11-22 | Profile stat tap shows an inline one-screen leaderboard (See more for full board), second tap closes it | Andrew, live chat
 
 2026-11-22 | The Dye Studio / Dye design page is called "Dye lab" | Andrew, live chat
+
+2026-11-22 | Sharing a player stats card by text message must include a hyperlink to that HBNF player page | Andrew, live chat

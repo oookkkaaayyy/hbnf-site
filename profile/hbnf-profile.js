@@ -21,6 +21,7 @@ function mark(){if(!M||busy)return;busy=true;try{
 var tm=null;function later(){clearTimeout(tm);tm=setTimeout(mark,400)}
 function openFor(k){HBProfile.open(M,k,{base:"",statsUrl:base.replace(/profile\/$/,"")+"mission-control-local/stats/",board:function(){}})}
 function init(){HBStats.load().then(function(m){M=m;Object.keys(m.profiles).forEach(function(k){if(!m.profiles[k].arcadeOnly)names[norm(k)]=k});
+ var pq=new URLSearchParams(location.search).get("player");if(pq&&names[norm(pq)])openFor(names[norm(pq)]);
  mark();new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
  document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("[data-hbp-name]");if(!el)return;e.preventDefault();e.stopPropagation();openFor(el.dataset.hbpName)},true);
  // discoverable entry: header link
