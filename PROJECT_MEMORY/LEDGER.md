@@ -235,3 +235,10 @@ OPEN
 - Soak: heap min 39.7 KB, 34-42 fps; Nebula seen live at 41 fps; Ocean/Lava not yet observed live. Kernels 1 and 25 (old) run ~34 fps.
 - Owner decision: online/downloadable animation recipes REJECTED (too much complexity/error risk). Do not propose again.
 - Rollbacks: matrix_elite_g57b_candidate.bin, g57_candidate.bin, g56.
+
+## 2026-11-22 — Mission Control rebuilt (v60) + firmware g57d
+- Owner report: iPad mini UI unusable (controls dead though "Connected", Guest "not connected", Arcade game starts but no pad).
+- Root causes (reproduced in a mock with Chromium): (1) v3 page, Arcade and Guest never performed the transport identity check -> controlReady() false -> everything disabled/"Not connected"; (2) /hbnf/g sent a second Access-Control-Allow-Origin header (WLED already adds one) -> browsers reject the response -> Arcade/Guest poll fails, so no pad. Guest Matrix tab also used the old Supabase internet path with obsolete vibe names (mellow/energetic/peak), and its fixed status bar overlapped the slider.
+- DONE: firmware g57d (dup header removed, verified ACAO count = 1 on the live cart; 1,535,600 B). Whole UI rebuilt on shared family.css + cart.js (HTTP polling) + controls.js (Cart and Guest Cart tab) + arcade.js (Arcade and Guest Play): Cart, Arcade, Guest (Play/Cart/Scores/Join), Messages (Text/Scores/Round; replaces classic page; Moods removed), root = new Cart page, classic.html and v2/ now redirect. Backups on the Opal: bak_pre_v60_20261122/.
+- Verified: Chromium emulation of iPad mini (1133x744, 1133x680, 744x1133, 744x1010) and iPhone Pro Max (440x956, 440x780, 430x740): no scroll/overflow on any page/tab; every Cart control sends the right patch; touch-drag sliders coalesce; offline/recover states; 2-player Arcade with two devices; Messages overlays. Live cart protocol test (script mc_v3 e2e): all vibe/scene/palette/tune/UV/all-off/overlay commands PASS and state restored. NOT possible here: real Safari/WebKit and the real browser against the cart (Mac Chrome could not reach the router); owner device test needed.
+- Source: hbnf-site/mc_v3 (RSEC placeholder; real copy only on the Opal + Mac _mc/).

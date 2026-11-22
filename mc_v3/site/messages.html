@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#150d07"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Messages</title><link rel="stylesheet" href="./family.css?v=60">
+<style>
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;flex:none}.tabs .t{min-height:0;height:2.7em;font-size:1em}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:.8em}.hide{display:none!important}
+.two{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1em}
+@media (orientation:portrait){.two{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr)}}
+.card{gap:.6em}.row{display:flex;gap:.5em}.row>*{flex:1}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em}.cols .t{min-height:2.6em}
+.col{height:2.6em;border-radius:calc(var(--r) - 6px);border:2px solid transparent;padding:0}.col[aria-pressed=true]{border-color:var(--text)}
+.grow{flex:1;min-height:0;display:flex;flex-direction:column;gap:.6em}
+textarea{flex:1;min-height:5em}
+.info{color:var(--muted);font-size:.95em;margin:0;min-height:1.3em}
+.big{min-height:3em}
+</style></head><body>
+<div class="app"><header class="bar"><h1>Messages</h1><div class="nav"><a class="pill" href="./index.html">Cart</a><span class="pill st" id="conn">Connecting</span></div></header>
+<div class="tabs" role="group" aria-label="Sections"><button class="t" data-t="tx" aria-pressed="true">Text</button><button class="t" data-t="sc" aria-pressed="false">Scores</button><button class="t" data-t="rd" aria-pressed="false">Round</button></div>
+<section id="tx" class="panel"><div class="two">
+<div class="card"><div class="hd">Message</div><input id="msg" type="text" maxlength="63" placeholder="Type a message" enterkeyhint="send" autocomplete="off"><div class="hd" style="margin-top:.3em">Color</div><div class="cols" id="cols"></div><button class="t primary big" id="show">Show</button></div>
+<div class="card"><div class="hd">Celebrate</div><div class="grid g2" id="cele"></div></div></div></section>
+<section id="sc" class="panel hide"><div class="two">
+<div class="card"><div class="hd">Section</div><div class="seg" id="lab" style="flex:none;grid-auto-rows:2.8em"></div><div class="hd" style="margin-top:.3em">Rows</div><textarea id="ent" rows="5" maxlength="767" placeholder="AND 3&#10;JAM 2"></textarea></div>
+<div class="card"><div class="hd">Show on matrix</div><div class="grid g2" style="grid-template-columns:1fr"><button class="t primary" id="showSc">Scores</button><button class="t" id="tags">Tags</button><button class="t" id="allTags">All tags</button></div></div></div></section>
+<section id="rd" class="panel hide"><div class="two">
+<div class="card"><div class="hd">UDisc event</div><input id="link" type="text" inputmode="url" placeholder="Paste the UDisc event link" autocomplete="off"><div class="row"><button class="t" id="tagRound" aria-pressed="false">Tag round</button><button class="t primary" id="start">Start round</button></div><button class="t" id="end" hidden>Round concluded</button></div>
+<div class="card"><div class="hd">Status</div><p class="info" id="rinfo">Checking…</p><p class="info" id="rtags"></p><button class="t" id="apply" hidden>Apply tags</button></div></div></section>
+</div>
+<script src="./cart.js?v=60"></script>
+<script>
+(function(){
+var SBU="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/",SBK="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",RSEC="__RSEC__";
+function $(i){return document.getElementById(i)}
+Cart.bindPill($("conn"));Cart.start(2500);
+var tabs=[].slice.call(document.querySelectorAll(".tabs .t"));
+function show(t){tabs.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===t))});["tx","sc","rd"].forEach(function(p){$(p).classList.toggle("hide",p!==t)});if(t==="rd")roundPaint()}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t);try{history.replaceState(null,"","#"+b.dataset.t)}catch(e){}}});
+var id=function(p){return p+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)};
+/* text */
+var COLORS=["#dccfb6","#ffd400","#4ce19f","#27b9ff","#ff8a1f","#ff5aaa","#b45aff","#ff3b30"],color=COLORS[0];
+COLORS.forEach(function(c,i){var b=document.createElement("button");b.className="col";b.style.background=c;b.setAttribute("aria-label","Color "+(i+1));b.setAttribute("aria-pressed",String(i===0));b.onclick=function(){color=c;[].forEach.call($("cols").children,function(x){x.setAttribute("aria-pressed",String(x===b))})};$("cols").appendChild(b)});
+function sendText(t,c,ttl,label){return Cart.run(label,Cart.overlay({id:id("txt"),kind:"text",ttlMs:ttl,text:t,color:c.toUpperCase()}))}
+$("show").onclick=function(){var v=$("msg").value.trim();if(!v)return Cart.toast("Type a message first",true);sendText(v,color,8000,"Showing").then(function(){$("msg").value=""})};
+$("msg").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("show").click()}});
+[["ACE!","#ffd400","Ace"],["BIRDIE!","#4ce19f","Birdie"],["SKINS!","#ff8a1f","Skins"],["NICE!","#27b9ff","Nice"]].forEach(function(c){var b=document.createElement("button");b.className="t";b.textContent=c[2];b.style.borderColor=c[1]+"88";b.onclick=function(){sendText(c[0],c[1],6000,c[2])};$("cele").appendChild(b)});
+/* scores */
+var LABELS=[["F9","Front 9"],["B9","Back 9"],["GLOW","Glow"],["SCORES","Scores"]],label="F9";
+LABELS.forEach(function(l){var b=document.createElement("button");b.className="t";b.textContent=l[1];b.dataset.l=l[0];b.setAttribute("aria-pressed",String(l[0]===label));b.onclick=function(){label=l[0];[].forEach.call($("lab").children,function(x){x.setAttribute("aria-pressed",String(x===b))})};$("lab").appendChild(b)});
+function board(entries,ttl,lbl,name){return Cart.run(name,Cart.overlay({id:id("sb"),kind:"scoreboard",ttlMs:ttl,label:lbl,entries:entries}))}
+$("showSc").onclick=function(){var raw=$("ent").value.replace(/\r/g,"").trim(),e=raw?raw.split("\n").map(function(x){return x.trim()}).filter(Boolean):[];
+ if(!e.length)return Cart.toast("Enter at least one row",true);if(e.length>12)return Cart.toast("12 rows maximum",true);if(e.some(function(x){return x.length>63}))return Cart.toast("Rows are limited to 63 characters",true);board(e,22000,label,"Showing scores")};
+function tags(all){Cart.toast("Loading tags");fetch(SBU+"hbnf_matrix_tags_v1",{method:"POST",headers:{apikey:SBK,Authorization:"Bearer "+SBK,"Content-Type":"application/json"},body:JSON.stringify({p_all:all}),cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var e=((d&&d.entries)||[]).filter(function(x){return typeof x==="string"&&x.length<=63}).slice(0,12);if(e.length<2)return Cart.toast("No tags to show");board(e,Math.min(30000,e.length*3200+900),"SCORES",all?"Showing all tags":"Showing tags")}).catch(function(){Cart.toast("Tags need internet",true)})}
+$("tags").onclick=function(){tags(false)};$("allTags").onclick=function(){tags(true)};
+/* round */
+function sb(fn,b){return fetch(SBU+fn,{method:"POST",headers:{apikey:SBK,Authorization:"Bearer "+SBK,"Content-Type":"application/json"},body:JSON.stringify(b||{}),cache:"no-store"}).then(function(r){if(!r.ok)throw Error("x");return r.json()})}
+function rid(v){v=String(v||"").trim();var m=v.match(/events\/([A-Za-z0-9_-]+)/);if(m)return m[1];return /^[A-Za-z0-9_-]{4,}$/.test(v)?v:""}
+function ago(t){if(!t)return"no data yet";var s=Math.max(0,Math.round((Date.now()-Date.parse(t))/1000));return s<90?s+" s ago":Math.round(s/60)+" min ago"}
+var active=false,tagOn=false;function setTag(v){tagOn=!!v;$("tagRound").setAttribute("aria-pressed",String(tagOn))}
+function roundPaint(){sb("hbnf_oneoff_status").then(function(s){var info=$("rinfo");
+ if(!s||!s.id){info.textContent="No one-off round.";$("end").hidden=true;$("rtags").textContent="";$("apply").hidden=true;return}
+ active=!!s.active;if(s.active)setTag(s.tag_round);$("end").hidden=!s.active;$("start").textContent=s.active?"Start a new round":"Start round";
+ if(s.active){var t="Active: "+s.teams+" teams, hole "+(s.min_holes+(s.min_holes<18?1:0))+", updated "+ago(s.last_fetch_at)+(s.tag_round?", tag round":"");if(s.complete)t+=". All teams finished. Tap Round concluded to end.";if(s.last_error)t+=". UDisc problem: "+s.last_error;info.textContent=t}else info.textContent="Last round ended.";
+ if(s.tag_round)return sb("hbnf_oneoff_tag_apply",{p_secret:RSEC,p_confirm:false}).then(function(p){var b=$("apply");
+  if(p&&p.status==="preview"){$("rtags").textContent="Tag result so far: "+p.changes.map(function(x){return x.name+" "+x.from+" to "+x.to}).join(", ")+". Not yet applied to official tags.";if(!b.dataset.arm){b.hidden=false;b.textContent="Apply tags"}}
+  else if(p&&p.status==="no_change"){$("rtags").textContent="Tag result: no tag changes.";b.hidden=true}
+  else if(p&&p.error==="already_applied"){$("rtags").textContent="Tags applied to official standings.";b.hidden=true}
+  else{$("rtags").textContent="";b.hidden=true}});
+ $("rtags").textContent="";$("apply").hidden=true}).catch(function(){$("rinfo").textContent="Round status needs internet. Connect the cart to a phone hotspot."})}
+$("tagRound").onclick=function(){var v=!tagOn;setTag(v);if(!active)return;sb("hbnf_oneoff_set_tag",{p_secret:RSEC,p_tag:v}).then(function(r){if(r.error)throw Error(r.error);Cart.toast(v?"Tag round on":"Tag round off");roundPaint()}).catch(function(){setTag(!v);Cart.toast("Tag setting not applied",true)})};
+$("start").onclick=function(){var e=rid($("link").value);if(!e)return Cart.toast("Paste the UDisc event link",true);sb("hbnf_oneoff_start",{p_secret:RSEC,p_event_id:e,p_url:$("link").value.trim(),p_label:"",p_tag:tagOn}).then(function(r){if(r.error)throw Error(r.error);Cart.toast("Round started");$("link").value="";roundPaint()}).catch(function(){Cart.toast("Round not started",true)})};
+$("apply").onclick=function(){var b=$("apply");if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Confirm: write to official tags";setTimeout(function(){delete b.dataset.arm;b.textContent="Apply tags"},8000);return}delete b.dataset.arm;sb("hbnf_oneoff_tag_apply",{p_secret:RSEC,p_confirm:true}).then(function(r){Cart.toast(r.status==="saved"||r.status==="no_change"?"Tags applied":"Tags not applied: "+(r.reason||r.error||r.status),r.status!=="saved"&&r.status!=="no_change");roundPaint()}).catch(function(){Cart.toast("Tags not applied",true)})};
+$("end").onclick=function(){sb("hbnf_oneoff_end",{p_secret:RSEC}).then(function(){Cart.toast("Round ended");roundPaint()}).catch(function(){Cart.toast("Round not ended",true)})};
+setInterval(function(){if(!$("rd").classList.contains("hide"))roundPaint()},15000);
+var hh=(location.hash||"").replace("#","");show(["tx","sc","rd"].indexOf(hh)>=0?hh:"tx");
+// overlays need the cart: gate buttons
+Cart.subscribe(function(s,l){var on=l==="ok";["show","showSc","tags","allTags"].forEach(function(i){$(i).disabled=!on});[].forEach.call($("cele").children,function(b){b.disabled=!on})});
+})();
+</script></body></html>

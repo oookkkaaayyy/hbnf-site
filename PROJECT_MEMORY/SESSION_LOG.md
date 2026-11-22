@@ -73,3 +73,6 @@ Flashed g57b with music-aware kernel steering; soak clean; swapped Mission Contr
 ## 2026-11-22 (g57c)
 Replaced three weak old animations with Deep_Ocean, Plasma_Lava, Nebula_Veil; flashed; soak clean.
 - 2026-11-21 22:40 PT run 11: cart check only (Opal up 8h25, Elite 200); no changes.
+
+## 2026-11-22 (mc v60)
+Diagnosed and fixed dead Mission Control (identity check + duplicate CORS header), flashed g57d, rebuilt all pages, tested in Chromium emulation + live protocol test.
