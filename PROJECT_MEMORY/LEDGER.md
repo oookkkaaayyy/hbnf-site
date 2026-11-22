@@ -1,4 +1,4 @@
-# LEDGER (rewrite each session; header audited 2026-11-21 20:50 PT run 9; sections below are dated, newest facts win)
+# LEDGER (latest owner-confirmed D&U rig note added 2026-11-21 PT; other sections retain their audit dates)
 Rule: DONE items are never rebuilt. Each carries date and evidence. Items marked CHECK were not verified in this rewrite; verify against live systems before acting.
 
 ## 1. HBNF league site, Glow, scoring, tags
@@ -207,3 +207,8 @@ OPEN
 - 2026-11-22: Animation overhaul research/prototypes merged: ANIM_RESEARCH.md, VISION.md, UX_REDESIGN.md, tools/kernel_preview (metrics, 4 new kernels, feedback engine, auto-exposure sim). Nothing flashed. g56 remains the live firmware; g55 rollback.
 
 - 2026-11-22: Cart UI v3 DEPLOYED (/mission-control-local/v2/index.html): one Style grid (Chill/Groove/Heavy/Trippy/Cosmic/Auto = existing vibes) + Color + Brightness/Reactivity(audioResponse)/Speed(motion)/UV; More sheet holds Mix(scenes), split brightness, link to classic page. No scroll verified in simulated iPad mini (both orientations) and iPhone Pro Max (both). Night theme: LR earth/sage tokens (--canvas #150d07, --surface #22160d, --raised #32211a, --line #4a301f, --text #dccfb6, --acc #8e9b6c), Avenir Next, no pure white. Arcade, Guest, classic index + styles.css re-themed to the same tokens (backups *.pre_family_20261122 on Opal); game picker is a no-scroll list. Sources: PROJECT_MEMORY/mc_v2, mc_family. Not tapped on the live cart. Root index.html is still the classic page (swap pending owner OK).
+
+## 2026-11-21 PT D&U three-disc dyeing rig (owner-confirmed frame complete)
+- Andrew has built the 40-inch rig frame with two inverted-T foot/post supports and a single top 1×4. He confirms it is very sturdy; angled braces and a second/rear 1×4 were not installed and MUST NOT be proposed again. The frame is DONE per owner and not to be rebuilt or altered.
+- OPEN: three lamp hanger locations, removable RockSeed LV1 laser bolt/mount and final heat pad/power setup. Not physically installed or tested in this chat. Previous Drive design 1bcDi3_HyJplWkS1bt5HoPJmSfPEepFwYlY_3Mro8wwE includes station centers 9.5/20/30.5 inches on 40-inch top rail.
+- GitHub access: Andrew enabled all repositories, and the GitHub connector successfully read the private hbnf-site PROJECT_MEMORY docs. No changes to physical hardware through ChatGPT.
