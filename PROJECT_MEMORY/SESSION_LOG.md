@@ -66,3 +66,6 @@ Research (Kriegsman, Petrick, WLED notes, audio-reactive/colour sources) -> ANIM
 
 ## 2026-11-21 (g57)
 Built and flashed g57 (4 new kernels, Trip feedback, auto-exposure). Soak clean. P2 director next.
+
+## 2026-11-22 (g57b)
+Flashed g57b with music-aware kernel steering; soak clean; swapped Mission Control default to new UI. P3/P5 outstanding.
