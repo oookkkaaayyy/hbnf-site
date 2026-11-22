@@ -87,3 +87,6 @@ Practice mode stored in arcade_scores as mode='practice' (time only). Profile ca
 
 ## 2026-11-22 site deploy path
 Profiles ship through the hbnf-edge worker (embedded blob + HTML injection) because the repo must never be deployed to the live hbnf worker. Ambiguous first names are not mapped to UDisc usernames (wrong tag is worse than none).
+
+## 2026-11-22 live QA method + RSEC
+Verify admin pages live after every Opal deploy (placeholder tests miss global-replace bugs). Pluralization fixed via a runtime patch in the edge worker to avoid pasting the 28k blob by hand. RSEC rotation recommended to owner after exposure in a transcript.

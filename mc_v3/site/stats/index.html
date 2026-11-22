@@ -56,7 +56,7 @@ function hub(){
   h+='<div class="srch"><input type="text" id="q" placeholder="Search players" value="'+esc(qtxt)+'" autocomplete="off"><select id="so" aria-label="Sort">'+Object.keys(sorts).map(function(k){return '<option value="'+k+'"'+(k===sort?" selected":"")+'>'+sorts[k][0]+'</option>'}).join("")+'</select></div><div class="plist" id="pl"></div>';
   m.innerHTML=h;var f=sorts[sort][1];
   function paint(){var t=qtxt.toLowerCase();var l=ps.filter(function(p){return !t||p.name.toLowerCase().indexOf(t)>=0}).sort(function(a,b){var x=f(a),y=f(b);return x<y?-1:x>y?1:a.name.localeCompare(b.name)});
-   document.getElementById("pl").innerHTML=l.map(function(p){var g=p.glow,bits=[];if(g.totalRounds)bits.push(g.totalRounds+" rounds");if(g.totalWins)bits.push(g.totalWins+" wins");if(p.skins.events)bits.push(p.skins.skins+" skins");if(p.arcade&&p.arcade.plays)bits.push(p.arcade.plays+" plays");
+   document.getElementById("pl").innerHTML=l.map(function(p){var g=p.glow,bits=[];if(g.totalRounds)bits.push(g.totalRounds+(g.totalRounds==1?" round":" rounds"));if(g.totalWins)bits.push(g.totalWins+(g.totalWins==1?" win":" wins"));if(p.skins.events)bits.push(p.skins.skins+(p.skins.skins==1?" skin":" skins"));if(p.arcade&&p.arcade.plays)bits.push(p.arcade.plays+(p.arcade.plays==1?" play":" plays"));
     return '<a class="pc" href="#p/'+encodeURIComponent(p.key)+'"><div class="av">'+esc(initials(p.name))+'</div><div><div class="nm">'+esc(p.name)+'</div><div class="sb">'+esc(bits.join(" · ")||"No rounds yet")+'</div></div></a>'}).join("")||'<div class="empty">No players match.</div>'}
   paint();document.getElementById("q").oninput=function(){qtxt=this.value;paint()};document.getElementById("so").onchange=function(){sort=this.value;hub()}}
  else{
