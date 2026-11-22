@@ -70,3 +70,4 @@
 
 ## 2026-11-22 — no online animations
 Owner rejected recipe download over hotspot (complexity/error risk). All animations stay on-device.
+2026-11-21 22:40 PT | run 11 | no changes; cart reachable, rest owner-gated | Opal ssh | none | v10 cron check, E1 Mon
