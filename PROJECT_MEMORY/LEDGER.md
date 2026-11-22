@@ -177,3 +177,7 @@ OPEN
 
 ## 2026-11-21 PT E1 issue triage (LR)
 - Closed with comment (upcoming coverage verified in production): #155 La Mirada, #157 Brengle/Morley, #148 Oak Grove Oct 31 (past). Still open: #162, #161, #147, #116, #115, #62 (dye, needs dyed Champion photos), #10 (umbrella). Next: check #161 Glow enrichment and #147/#115 against current DB state.
+
+## 2026-11-21 PT E1 triage continued
+- #10 stays open (tracker). #162 stays open (large field-completeness scope). #147 stays open (live-worker write-integrity change; needs fail-closed manifest, not done blind). #115 stays open (Oct 20 Skins loss; needs the owner device draft). #116 stays open (cart, partly covered by A1-A5).
+- Flag: the 16 course_name fills came from UDisc/DGS league pages; issues #10/#162 restrict third-party fact ingestion. Raised in SPRINT_STATUS for KEEP/REVERT.
