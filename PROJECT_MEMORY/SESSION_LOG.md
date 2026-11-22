@@ -103,3 +103,4 @@ LR project wtymjxscneufjlkkywyg, source hbnf_internal_schedule: latest run 2026-
 2026-11-22 05:40 PT | sprint | run 18 no-op check, cart and LR healthy | SPRINT_STATUS | none | E1 Mon
 2026-11-22 06:40 PT | sprint | run 19 no-op check, v10 cron verified, cart healthy | lr_source_runs, Opal ssh | none | E1 Mon
 2026-11-22 07:40 PT | sprint | run 20 status only, cart healthy, no task unblocked | SPRINT_STATUS | none | E1 Mon
+2026-11-22 09:40 PT | run 22 | cart unreachable from Mac (Opal SSH and Elite timeout); status only | n/a
