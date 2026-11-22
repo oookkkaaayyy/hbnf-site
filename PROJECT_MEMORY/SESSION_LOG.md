@@ -38,3 +38,4 @@
 2026-11-21 PT | LR weather | 18+ holes filter shipped (LR PR 302) | CI green, tests pass | revert PR 302 | verify and add Kit Carson and other lead courses
 2026-11-21 17:40 PT | run 6 | cart reachability verified (Opal SSH, wwan up); A4/A5 stay PARTIAL owner-gated; no code changes | SSH uptime check | none | next E1/D3
 2026-11-21 PT | LR weather + dye | UDisc courses added (LR PR 304); Champion photos logged | CI green, 40+2+4 tests | revert PR 304 | add courses from unlisted towns; dyed Champion photos
+2026-11-21 PT | LR D1 + weather | 16 course-null events filled from league pages; +5 weather courses | SQL returned 16 rows, CI green | null course_name where internal_notes like '2026-11-21 course from%' | E1 audit, issue triage
