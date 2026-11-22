@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#150d07"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cart"><title>Cart</title><link rel="apple-touch-icon" sizes="180x180" href="./led-icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./led-icon-192.png"><link rel="manifest" href="./led-manifest.webmanifest"><link rel="stylesheet" href="./family.css?v=60">
+<style>
+#allOff{background:rgba(196,106,67,.18);border-color:var(--clay)}
+.sheet{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:flex-end;background:rgba(10,6,3,.55);z-index:20;padding:max(1em,env(safe-area-inset-top)) max(1em,env(safe-area-inset-right)) max(1em,env(safe-area-inset-bottom)) max(1em,env(safe-area-inset-left))}.sheet.open{display:flex}
+.sp{width:min(27em,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.9em;display:flex;flex-direction:column;gap:.7em;box-shadow:0 12px 40px #000a}
+.sp .seg{grid-auto-rows:2.8em;flex:none}.sp .t{min-height:2.8em;flex:none;font-size:1em}
+</style></head><body>
+<div class="app">
+<header class="bar"><h1>Cart</h1>
+<div class="nav"><a class="pill" href="./play/index.html">Arcade</a><a class="pill" href="./guest/index.html#jn">Guests</a><button class="pill" id="advBtn">More</button><button class="pill" id="allOff" disabled>All off</button><span class="pill st" id="conn">Connecting</span></div></header>
+<main id="cc"></main>
+<div class="sheet" id="sheet"><div class="sp" id="sp"><div class="hd">Mix</div><div class="seg" id="mix"></div><div class="hd">Matrix brightness<output id="mV">—</output></div><input id="mb" type="range" min="0" max="255" value="128"><div class="hd">Underglow brightness<output id="aV">—</output></div><input id="ab" type="range" min="0" max="255" value="128"><a class="t" href="./messages.html">Messages and scores</a></div></div>
+</div>
+<script src="./cart.js?v=60"></script><script src="./controls.js?v=60"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+Cart.bindPill($("conn"));CartControls.mount($("cc"));
+var MIX=[["course-flow","Balanced"],["field-mix","Upbeat"],["hbnf-signature","Signature"],["quiet-cosmos","Drift"]],mixB=[];
+MIX.forEach(function(m){var b=document.createElement("button");b.className="t";b.textContent=m[1];b.dataset.mix=m[0];b.onclick=function(){Cart.run(m[1],Cart.scene(m[0]))};$("mix").appendChild(b);mixB.push(b)});
+function paint(e){e.style.setProperty("--p",((+e.value-+e.min)/(+e.max-+e.min)*100)+"%")}
+var drag={};function bind(id,out,key){var e=$(id);e.addEventListener("input",function(){if(!Cart.ready)return;drag[id]=Date.now();paint(e);$(out).textContent=Math.round(e.value/2.55)+"%";Cart.tune(key,+e.value)})}
+bind("mb","mV","matrixBrightness");bind("ab","aV","auxBrightness");
+$("advBtn").onclick=function(){$("sheet").classList.add("open")};$("sheet").addEventListener("click",function(e){if(e.target===$("sheet"))$("sheet").classList.remove("open")});
+$("allOff").onclick=function(){var on=!(Cart.state&&Cart.state.HBNF&&Cart.state.HBNF.allOff);Cart.run(on?"All off":"Resumed",Cart.allOff(on))};
+Cart.subscribe(function(s,l){var h=s&&s.HBNF,on=!!(h&&l==="ok");$("allOff").disabled=!on;[].forEach.call($("sp").querySelectorAll("button,input"),function(n){n.disabled=!on});if(!h)return;
+ $("allOff").textContent=h.allOff?"Resume":"All off";var sc=Cart.sceneName(h);mixB.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.mix===sc))});
+ [["mb","mV","matrixBrightness"],["ab","aV","auxBrightness"]].forEach(function(a){var e=$(a[0]);if(isFinite(+h[a[2]])&&!(drag[a[0]]&&Date.now()-drag[a[0]]<2500)){e.value=h[a[2]];paint(e);$(a[1]).textContent=Math.round(h[a[2]]/2.55)+"%"}})});
+Cart.start(2000);
+})();
+</script></body></html>
