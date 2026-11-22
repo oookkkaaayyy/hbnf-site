@@ -1,0 +1,5 @@
+# Kernel preview harness (host-side, no cart needed)
+Renders the 28 ANIMartRIX kernels from the Elite firmware on a normal Linux machine and writes LED-style contact sheets (PNG) so animation quality can be reviewed without the cart.
+Build: copy firmware header (Mac: ~/local-roots/work/matrix_tuning/anim/ANIMartRIX_g56.h) to ANIMartRIX.h next to h.cpp; `g++ -O2 -std=c++17 -w -o h h.cpp`; `python3 sheet.py` (needs Pillow). `./h <kernel> <frames>` prints 32x16 RGB bytes.
+LIMITS: shows RAW kernels at default speed, 33 ms/frame, with NO audio, palette, lens, generative director or dithering (those live in usermod_hbnf_foundation_v1 / hbnf_generative_v4.h), so it shows structure and motion, not the final look. Next step to make it faithful: pull the lens/gen/palette code into the harness.
+First review (2026-11-22): raw output is dim/sparse for kernels 2 ParamWater, 5 Zoom2, 7 CK6, 8 Water, 16 RotBlob, 19 Lava1, 21 Yves, 23 Zoom; bright and busy for 3, 9, 25 Blobs, 4 PolarWaves, 24 CK, 26 SM5, 27 Exp10 (hard saturated colors). Not conclusions about the live look, because the firmware lens and contrast stages are not simulated.
