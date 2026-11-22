@@ -42,3 +42,9 @@
 - mc_v3/site/{arcade.js,sheet.js,stats/,admin/}, mc_v3/firmware_g58/, mc_v3/sql/arcade_v62.sql: Mission Control v62 (Opal /www/mission-control-local/).
 - (edge worker hbnf-edge embeds these; backup script hbnf-edge-prev)
 - profile/{hbnf-profile.js,hbprofile.js,hbstats.js,hbdata.js,hbusers.js}: public-site player profile loader (tap names, picker, ?week= deep link). mc_v3/site/stats/hbprofile.js,hbusers.js: same module for Mission Control. mc_v3/firmware_g59/, mc_v3/sql/practice_migration.sql.
+
+## Session handoff 2026-11-22 (Drive folder 16Q4tghInjYsWIveQruPzR0bTU_6KYZLu)
+- SESSION_HANDOFF_2026-11-22_ARCADE_PROFILES_SITE.md (canonical, file id 1jDb44WxnPvqC_Y_f86B9ehE3rXRWS5bf): full map, runbooks (Opal deploy, hbnf-edge deploy/rollback, Supabase via Chrome, repo flow), decisions, known issues, pending.
+- hbnf_session_2026-11-22_bundle.tgz (file id 1GGEp8JkvoSGQbE4vG0HBq4FZOtvr_aWX): mc_v3 (site, tests, firmware g58/g59, sql), profile/, PROJECT_MEMORY snapshot, tools/ (audit + username pipeline), screenshots/. Placeholder RSEC only.
+- Older Doc copy (id 1KzU24kBNyMBO_zfNSnelQy4E5eUY4S7wERCRX_8hnkk) lacks the Secrets section; use the .md.
+- Cloudflare worker backups: hbnf-edge-prev (original), hbnf-edge-prev2 (before desktop CSS polish).

@@ -88,3 +88,6 @@ Practice/play, ready-check/rematch (g59), arcade leaderboard fix, DB cleanup + m
 
 ## 2026-11-22 (mc v66 / site deploy)
 Deployed profile feature to production through hbnf-edge (backup hbnf-edge-prev), verified live incl. ?week= deep links, mined 38 UDisc usernames from Drive exports, shipped hbusers.js to repo + Opal.
+
+## 2026-11-22 (handoff)
+Second review pass (screenshots of arcade/stats/guest/cart flows, live crawl), then wrote the Drive handoff and bundle; indexed in INVENTORY.md.
