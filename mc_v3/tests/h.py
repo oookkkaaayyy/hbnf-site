@@ -15,7 +15,7 @@ def env(site="/tmp/mc/site",dup=False):
 def overflow(pg):
     return pg.evaluate("""()=>{const d=document.documentElement,b=document.body;const out=[];
      const sc=document.scrollingElement; if(sc.scrollHeight>innerHeight+1||sc.scrollWidth>innerWidth+1)out.push('page '+sc.scrollWidth+'x'+sc.scrollHeight+' vs '+innerWidth+'x'+innerHeight);
-     document.querySelectorAll('body *').forEach(e=>{const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||e.closest('.sheet:not(.open)'))return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;
+     document.querySelectorAll('.card').forEach(e=>{if(e.closest('.sheet'))return;if(e.scrollHeight>e.clientHeight+2)out.push('CARD overflow '+e.className+' '+e.scrollHeight+'>'+e.clientHeight)});document.querySelectorAll('body *').forEach(e=>{const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||e.closest('.sheet:not(.open)'))return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;
       if(r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1||r.top<-1)out.push('OFF '+e.tagName+'.'+e.className+' '+Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.right)+','+Math.round(r.bottom));
       if((e.scrollHeight>e.clientHeight+2&&['auto','scroll'].includes(cs.overflowY)))out.push('SCROLLBOX '+e.tagName+'.'+e.className);
       if(e.tagName==='BUTTON'||e.tagName==='A'){if(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)out.push('CLIP '+e.tagName+' '+e.textContent.slice(0,20))}});return out}""")

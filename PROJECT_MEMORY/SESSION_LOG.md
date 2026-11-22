@@ -76,3 +76,6 @@ Replaced three weak old animations with Deep_Ocean, Plasma_Lava, Nebula_Veil; fl
 
 ## 2026-11-22 (mc v60)
 Diagnosed and fixed dead Mission Control (identity check + duplicate CORS header), flashed g57d, rebuilt all pages, tested in Chromium emulation + live protocol test.
+
+## 2026-11-22 (mc v61)
+Built and deployed dashboard; added Supabase function hbnf_glow_event_public; tests t_dash/t_cart2/t_robust pass in Chromium emulation.

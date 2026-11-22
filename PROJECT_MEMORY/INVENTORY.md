@@ -37,3 +37,5 @@
 - 2026-11-21 live hbnf worker snapshot: hbnf-site worker/hbnf-live-20261121/index.js.
 - Supabase HBNF: hbnf_season_standings_v1(year).
 - Opal: /www/mission-control-local/guest/index.html (guest hub), play/ (Arcade).
+
+- mc_v3/site/{index.html,dash.js,dash.css,controls.js,cart.js,family.css,messages.html,arcade.*,play/,guest/}: Mission Control v61 (Opal /www/mission-control-local/); mc_v3/tests/: Playwright tests.
