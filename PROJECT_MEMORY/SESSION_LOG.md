@@ -123,3 +123,4 @@ Deployed profile v2 files to the Opal and verified in Chrome; walked Cart, Arcad
 
 ## 2026-11-22 late (LR queue check)
 Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weather filter and Kit Carson already done. Nothing else independent left except owner/real-device checks and items needing authorized sources.
+2026-11-22 PT | LR dye | PR 313 dataset, eval, engine transmission fix, plastic table, confidence flags | CI green, 51 tests | revert PR 313 | UV Blast Green and rim need photo refinement

@@ -107,3 +107,5 @@ Owner wants any user to be able to change any player's photo with no verificatio
 
 ## 2026-11-22 stencils
 Trace the original photo edge (no generated arm model) for any stencil from a customer design; crosshair on a separate Pen layer over the whole stencil; disc dyeable diameter 7.75 in.
+
+2026-11-22 | Dye accuracy: model changes limited to what public data supports; quantitative gains flat, structural gains logged (LR PR 313) | Andrew task brief, evidence in docs/dye-studio
