@@ -52,3 +52,6 @@
 2026-11-21 20:55 PT | run 9 | no owner decisions; audit only | n/a
 
 - 2026-11-22: Owner delegated full ownership of the cart system (animations, underglow, UV, UI). Keep all 28 kernels; build originals + feedback-warp engine; replace Moods/Vibe/Scene words with Look/Color/Feel/Brightness; music-aware director planned. Limits unchanged: no spending, no outside contact, no hbnf-site live deploy, rollback before any flash.
+
+2026-11-21 PT | D&U three-disc rig: Andrew has completed the frame using only two inverted-T 2×4 supports and ONE 1×4 top rail. No angled supports or rear 1×4 are needed or to be added. He explicitly rejects revisiting this construction decision. Next scope: laser mounting bolt, lamp hooks and remaining nonstructural setup | Andrew, live chat
+2026-11-21 PT | GitHub app repository selection: Andrew enabled ALL repositories and explicitly said this is done and not changing. Connector successfully read the private oookkkaaayyy/hbnf-site PROJECT_MEMORY/START_HERE.md and required sequence | Andrew, live chat + GitHub readback
