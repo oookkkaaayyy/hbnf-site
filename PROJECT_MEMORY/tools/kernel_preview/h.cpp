@@ -29,6 +29,7 @@ int main(int argc,char**argv){
     g_ms=f*33;
     switch(kernel){
       case 0:H.Complex_Kaleido_3();break;case 1:H.Big_Caleido();break;case 2:H.Parametric_Water();break;case 3:H.RGB_Blobs5();break;case 4:H.Polar_Waves();break;case 5:H.Zoom2();break;case 6:H.Complex_Kaleido_4();break;case 7:H.Complex_Kaleido_6();break;case 8:H.Water();break;case 9:H.RGB_Blobs4();break;case 10:H.Complex_Kaleido_5();break;case 11:H.Spiralus2();break;case 12:H.Hot_Blob();break;case 13:H.Caleido3();break;case 14:H.Waves();break;case 15:H.Chasing_Spirals();break;case 16:H.Rotating_Blob();break;case 17:H.Center_Field();break;case 18:H.Distance_Experiment();break;case 19:H.Lava1();break;case 20:H.Caleido2();break;case 21:H.Yves();break;case 22:H.Scaledemo1();break;case 23:H.Zoom();break;case 24:H.Complex_Kaleido();break;case 25:H.RGB_Blobs3();break;case 26:H.SM5();break;default:H.Module_Experiment10();break;}
+    if(getenv("ALL"))fwrite(H.buf,1,sizeof H.buf,stdout);
   }
-  fwrite(H.buf,1,sizeof H.buf,stdout);
+  if(!getenv("ALL"))fwrite(H.buf,1,sizeof H.buf,stdout);
 }
