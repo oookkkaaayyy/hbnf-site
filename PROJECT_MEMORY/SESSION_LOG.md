@@ -40,3 +40,4 @@
 2026-11-21 PT | LR weather + dye | UDisc courses added (LR PR 304); Champion photos logged | CI green, 40+2+4 tests | revert PR 304 | add courses from unlisted towns; dyed Champion photos
 2026-11-21 PT | LR D1 + weather | 16 course-null events filled from league pages; +5 weather courses | SQL returned 16 rows, CI green | null course_name where internal_notes like '2026-11-21 course from%' | E1 audit, issue triage
 2026-11-21 PT | LR issues | closed #155 #157 #148 with evidence | lr_events query | reopen issues | triage #161 #147 #115 #162
+2026-11-21 PT | LR weather | live smoke test passed | Playwright on production | none | remaining items need owner input (dyed Champion photos, device checks, KEEP/REVERT on course fills)
