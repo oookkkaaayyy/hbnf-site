@@ -18,3 +18,9 @@ Findings:
 - Range/many units: each unit is a Wi-Fi client of the cart AP; budget a limit (aim 4-8). ESP-NOW is an alternative for remotes/triggers, not for streaming pixels.
 - Viability: plausible as a kit (controller + strip + cable), but flashing, labelling, support, returns and sourcing are real costs and involve outside suppliers/customers. Next step is a paper BOM + a one-unit prototype on the owner's own parts, only with owner approval to buy.
 Sources: kno.wled.ge/interfaces/udp-notifier, kno.wled.ge/interfaces/udp-realtime, kno.wled.ge/interfaces/espnow, thepihut.com power bank keepalive, github.com/Staubgeborener/ESP32_KeepPowerbankAlive.
+
+## Matrix/underglow "max out" findings (2026-11-21, verified on live Elite)
+- Elite is classic ESP32 (not S3), core 4.4.8, free heap about 42 KB (tight), 32x16 matrix + 22 underglow = 534 LEDs, about 41-43 fps.
+- Onboard PDM digital microphone exists and WLED AudioReactive is running (AGC gain 7.3x, UDP Sound Sync off). So audio response needs NO phone mic; the earlier idea of a phone-mic path is dropped.
+- Levers, in order: (1) render quality in custom kernels (gamma, temporal dithering, 16-bit color math, no banding at low brightness); (2) audio: use FFT bands + beat/onset (not just volume), attack fast/decay slow envelopes; (3) cross-fades between kernels and palettes (blend over 0.5-1.5 s); (4) underglow = averaged matrix edge pixels; (5) frame pacing: hold stable 40+ fps, avoid kernels over 25 ms; (6) event overlays from live scoring; (7) physical: diffuser distance, black front layer for contrast, power headroom (maxpwr 1800/1300 already set).
+- Constraints: heap 42 KB limits new buffers (cross-fade needs a second frame buffer of 512x3 bytes = 1.5 KB, fine); every firmware change needs flash plan + rollback (g56 current, g26/g28 rollback).
