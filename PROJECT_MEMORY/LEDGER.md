@@ -214,3 +214,5 @@ OPEN
 - GitHub access: Andrew enabled all repositories, and the GitHub connector successfully read the private hbnf-site PROJECT_MEMORY docs. No changes to physical hardware through ChatGPT.
 
 - 2026-11-21 PT owner clarification: RockSeed LV1 came with NO mounting bracket. Former design's 4-inch 90-degree corner brace is separately proposed hardware, not confirmed in inventory or purchased. Laser mounting remains OPEN; never assume bracket is on hand.
+
+- 2026-11-21 PT D&U rig laser-mount revision: earlier L-shaped bracket plan SUPERSEDED. Preferred path: RockSeed LV1 directly mounted through single vertical 1x4 top rail using 1/4-20 machine bolt and washer, rotated so laser faces down, in manual mode. Check exact bolt engagement and indexing against physical unit; actual mounting still OPEN. No new brace/second rail authorized.
