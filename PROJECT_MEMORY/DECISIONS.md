@@ -99,3 +99,5 @@ Verify admin pages live after every Opal deploy (placeholder tests miss global-r
 2026-11-22 | Sharing a player stats card by text message must include a hyperlink to that HBNF player page | Andrew, live chat
 
 2026-11-22 | Ties display as T<n>; share card is card plus link only (no name text); HBNF season page is called Stats | Andrew, live chat
+
+2026-11-22 | HBNF site tab called Season must read Stats | Andrew, live chat

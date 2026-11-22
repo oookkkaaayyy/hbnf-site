@@ -27,6 +27,8 @@ function init(){HBStats.load().then(function(m){M=m;Object.keys(m.profiles).forE
  // discoverable entry: header link
  var hd=document.querySelector(".site-header .top-tools,.site-header nav,.site-header");if(hd&&!document.getElementById("hbp-entry")){var a=document.createElement("button");a.id="hbp-entry";a.type="button";a.textContent="Player stats";a.setAttribute("style","border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;border-radius:999px;padding:.55em 1em;font:inherit;font-weight:700;cursor:pointer");a.onclick=function(){HBProfile.picker(M,{base:""})};hd.appendChild(a)}
  }).catch(function(){})}
+/* tab label: Season -> Stats */
+(function(){function ren(){var els=document.querySelectorAll("button,a,[role=tab]");for(var i=0;i<els.length;i++){var el=els[i];if(!el.children.length&&el.textContent.trim()==="Season")el.textContent="Stats"}}function go(){ren();try{new MutationObserver(ren).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}}if(document.body)go();else document.addEventListener("DOMContentLoaded",go)})();
 load(["hbdata.js","hbstats.js","hbusers.js","hbprofile.js"],init);
 /* deep link: ?week=YYYY-MM-DD opens that week's scorecard (glow.html scoringPage, skins.html scorecards) */
 var q=new URLSearchParams(location.search),wk=q.get("week");
