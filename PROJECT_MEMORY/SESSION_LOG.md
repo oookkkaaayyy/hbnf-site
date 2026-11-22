@@ -36,3 +36,4 @@
 2026-11-21 PT | LR dye + weather | C1 re-measured, no engine change; Kit Carson/18+ filter logged | tests 45/45, fitter output | none (docs only) | build weather filter, promote LEAD_ONLY courses
 - 2026-11-21 16:45 PT: run 5: A4 verified live, C4 prep written; no cart change; lock free.
 2026-11-21 PT | LR weather | 18+ holes filter shipped (LR PR 302) | CI green, tests pass | revert PR 302 | verify and add Kit Carson and other lead courses
+2026-11-21 17:40 PT | run 6 | cart reachability verified (Opal SSH, wwan up); A4/A5 stay PARTIAL owner-gated; no code changes | SSH uptime check | none | next E1/D3
