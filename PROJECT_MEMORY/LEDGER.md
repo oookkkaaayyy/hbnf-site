@@ -229,3 +229,9 @@ OPEN
 - P4 finding: underglow already samples the matrix field colour at the perimeter and UV is already beat-locked with its own tempo lock, so no extra coordination code was added.
 - UI: Opal root index.html is now the new Cart page; the old page is classic.html (backups index.html.pre_swap_20261122, led-manifest.webmanifest.pre_swap). /v2/ still works.
 - NOT DONE: P5 more originals (no free slots without replacing existing kernels; owner wants none removed), P3 real-audio tuning (needs live music), live look of slots 5/7/21. Rollbacks: matrix_elite_g57_candidate.bin, matrix_elite_g56_anim_slim.bin.
+
+## 2026-11-22 — g57c FLASHED (3 replacements)
+- DONE: slot 2 Parametric_Water -> Deep_Ocean, slot 12 Hot_Blob -> Nebula_Veil, slot 19 Lava1 -> Plasma_Lava (old bodies kept in header). kSceneGain 0.45 for those slots. Binary 1,535,696 B. Host preview metrics: Ocean mean50, Lava mean62, Nebula mean40 (old: 6, 9, 19).
+- Soak: heap min 39.7 KB, 34-42 fps; Nebula seen live at 41 fps; Ocean/Lava not yet observed live. Kernels 1 and 25 (old) run ~34 fps.
+- Owner decision: online/downloadable animation recipes REJECTED (too much complexity/error risk). Do not propose again.
+- Rollbacks: matrix_elite_g57b_candidate.bin, g57_candidate.bin, g56.

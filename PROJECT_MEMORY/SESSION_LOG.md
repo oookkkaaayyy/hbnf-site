@@ -69,3 +69,6 @@ Built and flashed g57 (4 new kernels, Trip feedback, auto-exposure). Soak clean.
 
 ## 2026-11-22 (g57b)
 Flashed g57b with music-aware kernel steering; soak clean; swapped Mission Control default to new UI. P3/P5 outstanding.
+
+## 2026-11-22 (g57c)
+Replaced three weak old animations with Deep_Ocean, Plasma_Lava, Nebula_Veil; flashed; soak clean.
