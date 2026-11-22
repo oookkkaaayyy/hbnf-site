@@ -84,3 +84,6 @@ Own-best choices: swipe-only controls; name optional (guest ok); scores of named
 
 ## 2026-11-22 profiles + practice
 Practice mode stored in arcade_scores as mode='practice' (time only). Profile card is a shared overlay module reused on Opal stats and the public site so there is one implementation. Site integration is additive (names become tappable; no existing feature replaced). UDisc @username shown as small tag line under HBNF name where known.
+
+## 2026-11-22 site deploy path
+Profiles ship through the hbnf-edge worker (embedded blob + HTML injection) because the repo must never be deployed to the live hbnf worker. Ambiguous first names are not mapped to UDisc usernames (wrong tag is worse than none).

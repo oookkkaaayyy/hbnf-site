@@ -40,4 +40,5 @@
 
 - mc_v3/site/{index.html,dash.js,dash.css,controls.js,cart.js,family.css,messages.html,arcade.*,play/,guest/}: Mission Control v61 (Opal /www/mission-control-local/); mc_v3/tests/: Playwright tests.
 - mc_v3/site/{arcade.js,sheet.js,stats/,admin/}, mc_v3/firmware_g58/, mc_v3/sql/arcade_v62.sql: Mission Control v62 (Opal /www/mission-control-local/).
+- (edge worker hbnf-edge embeds these; backup script hbnf-edge-prev)
 - profile/{hbnf-profile.js,hbprofile.js,hbstats.js,hbdata.js,hbusers.js}: public-site player profile loader (tap names, picker, ?week= deep link). mc_v3/site/stats/hbprofile.js,hbusers.js: same module for Mission Control. mc_v3/firmware_g59/, mc_v3/sql/practice_migration.sql.

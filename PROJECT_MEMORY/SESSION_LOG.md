@@ -85,3 +85,6 @@ Built arcade client, stats/profile/admin pages, sheet fixes, layout overhaul; fl
 
 ## 2026-11-22 (mc v64/v65)
 Practice/play, ready-check/rematch (g59), arcade leaderboard fix, DB cleanup + migration via Chrome, profile module + site integration, deployed Opal, PR to hbnf-site.
+
+## 2026-11-22 (mc v66 / site deploy)
+Deployed profile feature to production through hbnf-edge (backup hbnf-edge-prev), verified live incl. ?week= deep links, mined 38 UDisc usernames from Drive exports, shipped hbusers.js to repo + Opal.
