@@ -57,3 +57,5 @@
 ## 2026-11-22 (animation overhaul + controls redesign)
 Research (Kriegsman, Petrick, WLED notes, audio-reactive/colour sources) -> ANIM_RESEARCH.md. Kernel metrics, 4 original kernels, feedback engine, auto-exposure sim (previews in anim_previews/). VISION.md roadmap (P1 build g57 candidate on slim2 next). UX_REDESIGN.md + v2 controls page deployed on Opal. Next: firmware P1 (feedback + new kernels + auto-exposure), LOOK command, music director.
 2026-11-21 21:40 PT | sprint | run 10 check: cart reachable, no task unblocked, no changes | SPRINT_STATUS | n/a | E1 Mon
+
+2026-11-21 PT | D&U rig handoff | Connected GitHub private hbnf-site successfully; read START_HERE, OWNER_RULES, LEDGER, DECISIONS, INVENTORY, BACKLOG, ROADMAP. Andrew confirms completed 40-inch rig with 2 inverted-T supports and 1 top 1×4; no braces/back rail. Remaining user-facing instructions target laser bolt and 3 lamp hooks only; no owner hardware changes were executed | connector readback; Andrew live statements | none | laser mount and lamp hanger steps; physical temperature/fixture ratings before energizing
