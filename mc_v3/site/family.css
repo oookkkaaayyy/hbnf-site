@@ -43,7 +43,7 @@ textarea{resize:none;font-family:inherit}
 .sw{background-repeat:no-repeat;background-size:100% 100%;border:2px solid transparent;font-size:1em;color:#eadfc9;text-shadow:0 1px 4px #000d}.sw[aria-pressed=true]{border-color:var(--acc)}
 @media (orientation:portrait){.cc{grid-template-columns:1fr;grid-template-rows:2.1fr 2.9fr repeat(var(--n,4),1fr);gap:.6em}.cc .left,.cc .right{display:contents}.card{padding:.6em .8em}.hd{margin-bottom:.3em}.t{font-size:1.05em}}
 @media (max-width:520px){.bar h1{font-size:1.3em}.pill{height:2.1em;padding:0 .8em;font-size:.9em}.nav{gap:.35em}.app{gap:.6em}.st.pill{font-size:0;padding:0;width:2.2rem;height:2.1rem}.st.pill::before{margin:0;width:.8rem;height:.8rem}}
-@media (max-height:420px){.t{min-height:0}}
+@media (max-height:420px){.t{min-height:0}.sw{min-height:1.5em;line-height:1.1;padding-top:.1em;padding-bottom:.1em}.card{padding:.45em .7em}.hd{margin-bottom:.2em}.sl{min-height:2em}}
 [hidden]{display:none!important}
 
 /* sheets: one behaviour everywhere (see sheet.js) */
