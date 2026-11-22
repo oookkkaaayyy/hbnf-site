@@ -81,3 +81,6 @@ One screen for everything. Scores use native rendering of hbnf_oneoff_feed (glow
 
 ## 2026-11-22 Arcade + stats (owner request)
 Own-best choices: swipe-only controls; name optional (guest ok); scores of named players only; boards: high score + average for solo, wins/win rate/streak for 2P and Pong vs CPU; unmatched names go to admin review; Arcade name may differ from HBNF name. Stats list errs toward more (71 stats). No fonts selector (owner).
+
+## 2026-11-22 profiles + practice
+Practice mode stored in arcade_scores as mode='practice' (time only). Profile card is a shared overlay module reused on Opal stats and the public site so there is one implementation. Site integration is additive (names become tappable; no existing feature replaced). UDisc @username shown as small tag line under HBNF name where known.

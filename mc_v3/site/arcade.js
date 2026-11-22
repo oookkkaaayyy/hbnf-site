@@ -12,7 +12,7 @@ flappy:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width=
 var GAMES=[
 {k:'snake',n:'Snake',d:'Eat the dots. Don’t hit a wall or yourself.',a:['Solo',0],b:['2 players','snake2'],how:'Swipe to steer'},
 {k:'pong',n:'Pong',d:'Bounce the ball past your opponent.',a:['Vs CPU',0,1],b:['2 players',0],how:'Slide up and down'},
-{k:'breakout',n:'Breakout',d:'Clear the bricks with the ball.',a:['Solo',0],b:['Duo','breakout2'],how:'Slide left and right'},
+{k:'breakout',n:'Breakout',d:'Clear the bricks with the ball.',a:['Solo',0],b:['2 players','breakout2'],how:'Slide left and right'},
 {k:'tetris',n:'Tetris',d:'Stack the pieces to clear rows.',a:['Solo',0],b:['2 players','tetris2'],how:'Swipe to move, tap to rotate, flick down to drop'},
 {k:'flappy',n:'Flappy',d:'Tap to fly through the gaps.',a:['Solo',0],b:['2 players','flappy2'],how:'Tap anywhere'}];
 var NAMES=['','snake','pong','breakout','tetris','flappy','snake2','tetris2','breakout2','flappy2'];
@@ -21,15 +21,15 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===nu
 function newDev(){return'd'+Math.random().toString(36).slice(2,12)+Date.now().toString(36)}
 var ID=+ls('hbnfg')||0;if(!ID){ID=1+Math.floor(Math.random()*2147483000);ls('hbnfg',ID)}
 var DEV=ls('hbnfd');if(!DEV||DEV.length<8){DEV=newDev();ls('hbnfd',DEV)}
-var S={s:0,g:0,n:1,a:0,b:0,me:-1,p1:0,p2:0,w:0,cd:0,l:0,x:0},V=document.getElementById('v'),ST=document.getElementById('st'),STEPS=document.getElementById('steps'),HINT=document.getElementById('hint'),mode='',fails=0,sig='';
-var P=null,online=null,ready=false,gated=ss('hbnfgate')==='1',playStart=0,playId=0,lastSub=null,res=null,view='games',LB=null,lbGame='snake',lbTab=0;
+var S={s:0,g:0,n:1,a:0,b:0,me:-1,p1:0,p2:0,w:0,cd:0,l:0,x:0,r:0},V=document.getElementById('v'),ST=document.getElementById('st'),STEPS=document.getElementById('steps'),HINT=document.getElementById('hint'),mode='',fails=0,sig='';
+var PM='play',lastTwo=false,afterGate=null,TOP=null,topFor='',P=null,online=null,ready=false,gated=ss('hbnfgate')==='1',playStart=0,playId=0,lastSub=null,res=null,view='games',LB=null,lbGame='snake',lbTab=0;
 if(STEPS)STEPS.hidden=true;
 
 /* ---------- cart link ---------- */
 function q(o,x){return EL+'/hbnf/g?o='+o+'&i='+ID+(x?'&'+x:'')+'&_='+(Date.now()%100000)}
 function send(o,x){try{fetch(q(o,x),{mode:'no-cors',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}}
 function link(on){if(ST){ST.className='pill st '+(on?'good':'bad');ST.textContent=on?'Live':'Offline'}if(!on&&!pend&&S.s===0)hint('Can’t reach the cart. Join the Cart Wi-Fi and keep this page open.');else if(on&&HINT&&HINT.textContent.indexOf('Can’t reach')===0)hint('')}
-function poll(){var c=new AbortController(),t=setTimeout(function(){c.abort()},1500);fetch(q('st'),{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);fails=0;link(1);S=j;draw()}).catch(function(){clearTimeout(t);if(++fails>2)link(0)})}
+function poll(){var c=new AbortController(),t=setTimeout(function(){c.abort()},1500);fetch(q('st'),{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);fails=0;link(1);S=j;draw()}).catch(function(e){clearTimeout(t);if(e&&e.name!=='AbortError'&&e.name!=='TypeError'){try{console.error('arcade',e&&e.message)}catch(_){}return}if(++fails>2)link(0)})}
 function h(t){V.innerHTML=t}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function gname(){return(NAMES[S.g]||'').replace('2','')}
@@ -44,24 +44,24 @@ function qget(){try{return JSON.parse(ls('hbnfq')||'[]')}catch(e){return[]}}
 function qput(a){ls('hbnfq',JSON.stringify(a.slice(-40)))}
 var flushing=false;
 function flush(){if(flushing||!P||P.local)return;var a=qget();if(!a.length)return;flushing=true;
- rpc('arcade_submit',a[0],6000).then(function(r){flushing=false;var b=qget();if(r&&(r.ok||{score:1,dur:1,bad:1,result:1}[r.error])){b.shift();qput(b);if(b.length)setTimeout(flush,4500)}}).catch(function(){flushing=false})}
+ rpc('arcade_submit',a[0],6000).then(function(r){flushing=false;var b=qget();if(r&&(r.ok||{score:1,dur:1,result:1}[r.error]||(r.error==='bad'&&a[0].p_mode!=='practice'))){b.shift();qput(b);if(b.length)setTimeout(flush,4500)}else if(r&&r.error==='rate')setTimeout(flush,4500)}).catch(function(){flushing=false})}
 function whoami(cb){rpc('arcade_me',{p_device:DEV},3000).then(function(r){online=true;if(r&&r.player){P=r.player;ls('hbnfname',P.name)}cb()}).catch(function(){online=false;var n=ls('hbnfname');if(n&&!P)P={name:n,local:true};cb()})}
 function register(name,cb){rpc('arcade_register',{p_device:DEV,p_name:name},5000).then(function(r){online=true;if(r&&r.player){P=r.player;ls('hbnfname',P.name);ls('hbnfpend',null);cb(null)}else cb(r&&r.error||'x')}).catch(function(){online=false;P={name:name,local:true};ls('hbnfname',name);ls('hbnfpend',name);cb(null)})}
 function retryReg(){var n=ls('hbnfpend');if(!n||!P||!P.local)return;rpc('arcade_register',{p_device:DEV,p_name:n},5000).then(function(r){if(r&&r.player){P=r.player;ls('hbnfpend',null);flush()}}).catch(function(){})}
 setInterval(function(){if(P&&P.local)retryReg();else flush()},20000);
 function submit(r){ // one finished round; queued so a dropped connection never loses it
  if(!P||!r)return;
- var it={p_device:DEV,p_game:r.game,p_mode:r.mode,p_score:r.score,p_opp:r.opp,p_result:r.result,p_extra:r.extra||0,p_dur:r.dur};
+ var it={p_device:DEV,p_game:r.game,p_mode:r.pm==='practice'?'practice':r.mode,p_score:r.score,p_opp:r.opp,p_result:r.result,p_extra:r.extra||0,p_dur:r.dur};
  var a=qget();a.push(it);qput(a);if(P.local)return;
  rpc('arcade_submit',it,6000).then(function(j){var b=qget(),i=b.indexOf(b.filter(function(x){return x.p_game===it.p_game&&x.p_score===it.p_score&&x.p_dur===it.p_dur})[0]);
-  if(j&&(j.ok||{score:1,dur:1,bad:1,result:1}[j.error])){if(i>=0)b.splice(i,1);qput(b)}
-  if(j&&j.ok){lastSub=j;if(mode==='o')showSaved(j)}else if(j&&j.error==='rate')setTimeout(flush,4500)}).catch(function(){})}
+  if(j&&(j.ok||{score:1,dur:1,result:1}[j.error]||(j.error==='bad'&&it.p_mode!=='practice'))){if(i>=0)b.splice(i,1);qput(b)}
+  if(j&&j.ok&&!j.practice){lastSub=j;if(mode==='o'){showSaved(j);loadTop(true)}}else if(j&&j.error==='rate')setTimeout(flush,4500)}).catch(function(){})}
 function showSaved(j){var el=document.getElementById('sv');if(!el)return;
  el.innerHTML=j.best?'<b>New personal best</b>'+(j.rank?' · rank '+j.rank:''):(j.rank?'Rank '+j.rank+' on the board':'Saved to your profile');el.hidden=false}
 
 /* ---------- menu ---------- */
 var pend=0,pendT=0;
-function open(k,solo){send('open','g='+k+(solo?'&s=1':''));var nm=k.replace('2','');for(var i=0;i<GAMES.length;i++)if(GAMES[i].k===nm){nm=GAMES[i].n;break}
+function open(k,solo,pm){PM=pm||'play';lastTwo=false;send('open','g='+k+(solo?'&s=1':''));var nm=k.replace('2','');for(var i=0;i<GAMES.length;i++)if(GAMES[i].k===nm){nm=GAMES[i].n;break}
  pend=Date.now();hint('');mode='x';sig='';
  h('<div class="center"><p class="lead">Starting '+nm+'</p><div class="spin"></div></div>');
  clearTimeout(pendT);pendT=setTimeout(function(){if(pend&&S.s===0){pend=0;mode='';sig='';draw();hint('Couldn’t start that game. Tap a game to try again.')}},4000)}
@@ -69,21 +69,24 @@ function chip(){return '<div class="who"><span class="wn">'+(P?esc(P.name):'Gues
 function menu(){
  hint('');
  var s='<div class="mh">'+chip()+'<button class="btn sm" id="lbb">Leaderboards</button></div>';
- if(S.s===1&&S.me<0)s+='<div class="ban"><span><span class="dot d1 f"></span>'+title()+': Player 1 is waiting</span><button class="btn primary" id="jn">Join</button></div>';
+ if(S.s===1&&S.me<0&&!S.b)s+='<div class="ban"><span><span class="dot d1 f"></span>'+title()+': Player 1 is waiting</span><button class="btn primary" id="jn">Join</button></div>';
+ if(S.s===1&&S.me<0&&S.b)s+='<div class="ban"><span>'+title()+': two players are getting ready</span></div>';
  if(S.s>=2&&S.me<0)s+='<div class="ban"><span>'+title()+' in progress</span><span>'+S.p1+(S.n>1?' : '+S.p2:'')+'</span></div>';
  s+='<div class="games">';
- GAMES.forEach(function(g){s+='<div class="card game tap" data-card="'+(g.a[1]||g.k)+'" data-s="'+(g.a[2]?1:0)+'" role="button" tabindex="0"><div class="gh"><div class="gi">'+ICON[g.k]+'</div><div><div class="gt">'+g.n+'</div><div class="gd">'+g.d+'</div></div></div><div class="duo"><button class="btn m" data-m="'+(g.a[1]||g.k)+'" data-s="'+(g.a[2]?1:0)+'">'+g.a[0]+'</button><button class="btn primary m" data-m="'+(g.b[1]||g.k)+'">'+g.b[0]+'</button></div></div>'});
+ GAMES.forEach(function(g){var A=g.a[1]||g.k,sl=g.a[2]?1:0;s+='<div class="card game" role="group" aria-label="'+g.n+'"><div class="gh"><div class="gi">'+ICON[g.k]+'</div><div><div class="gt">'+g.n+'</div><div class="gd">'+g.d+'</div></div></div><div class="trio"><button class="btn m" data-m="'+A+'" data-s="'+sl+'" data-pm="practice">Practice</button><button class="btn primary m" data-m="'+A+'" data-s="'+sl+'" data-pm="play">'+(g.k==='pong'?'Vs CPU':'Play')+'</button><button class="btn m" data-m="'+(g.b[1]||g.k)+'" data-s="0" data-pm="two">2 players</button></div></div>'});
  s+='</div>';h('<div class="pick">'+s+'</div>');
  var j=document.getElementById('jn');if(j)j.onclick=function(){send('join')};
  document.getElementById('lbb').onclick=function(){view='lb';sig='';draw()};
  document.getElementById('wc').onclick=function(){gate(true)};
- [].forEach.call(V.querySelectorAll('.m'),function(b){b.onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();open(b.getAttribute('data-m'),b.getAttribute('data-s')==='1')}});
- [].forEach.call(V.querySelectorAll('.tap'),function(c){c.onclick=function(){open(c.getAttribute('data-card'),c.getAttribute('data-s')==='1')}})}
+ [].forEach.call(V.querySelectorAll('.m'),function(b){b.onclick=function(){var k=b.getAttribute('data-m'),sl=b.getAttribute('data-s')==='1',pm=b.getAttribute('data-pm');
+  if(pm==='play'&&!P){askName(k,sl);return}open(k,sl,pm==='two'?'vs':pm)}})}
+function askName(k,sl){mode='a';sig='ask';h('<div class="center gate"><p class="lead">Play for the leaderboard?</p><p class="small">Scores only count for named players. Add a name, or try the game in practice mode first.</p><button class="btn primary wide" id="an">Add my name</button><button class="btn wide" id="ap">Practice instead</button><button class="lk" id="ab">Back</button></div>');
+ document.getElementById('an').onclick=function(){afterGate=function(){open(k,sl,'play')};gate(true)};document.getElementById('ap').onclick=function(){open(k,sl,'practice')};document.getElementById('ab').onclick=function(){mode='';sig='';draw()}}
 
 /* name gate: greeting for a recognized player, name entry for a new one, or guest */
 function gate(force){
  mode='g';sig='gate';hint('');
- function done(){gated=true;ss('hbnfgate','1');view='games';mode='';sig='';draw()}
+ function done(){gated=true;ss('hbnfgate','1');view='games';mode='';sig='';var f=afterGate;afterGate=null;if(f&&P)f();else draw()}
  if(P&&!force){
   h('<div class="center gate"><p class="lead">Welcome back</p><div class="gname">'+esc(P.name)+'</div><div class="duo wide"><button class="btn primary" id="gc">Continue</button><button class="btn" id="gn">Not me</button></div><p class="small">Your scores save to your profile.</p></div>');
   document.getElementById('gc').onclick=done;
@@ -97,10 +100,15 @@ function gate(force){
 
 function lobby(){
  hint('');
- h('<div class="center"><div><h2 class="h2">'+title()+': waiting for Player 2</h2><p class="lead">Player 2 scans this code with a phone camera, or taps Join on another device.</p></div><div class="slots"><span class="slot d1"><span class="dot d1 f"></span>Player 1 ready</span><span class="slot d2"><span class="dot d2'+(S.b?' f':'')+'"></span>Player 2 '+(S.b?'ready':'waiting')+'</span></div><div class="qrf" id="qr"></div><button class="btn wide" id="x">Cancel</button></div>');
+ h('<div class="center"><div><h2 class="h2">'+title()+': waiting for Player 2</h2><p class="lead">Player 2 scans this code with a phone camera, or opens the Guest page and taps Join. You will both confirm before it starts.</p></div><div class="qrf" id="qr"></div><button class="btn wide" id="x">Cancel</button></div>');
  try{var o=qrcode(0,'M');o.addData(location.href.split('?')[0].split('#')[0]);o.make();document.getElementById('qr').innerHTML=o.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}
  document.getElementById('x').onclick=function(){send('stop')}}
-function cd(){hint('');h('<div class="center"><p class="lead">'+title()+' starts in</p><div class="big">'+Math.max(1,Math.ceil(S.cd/1000))+'</div><p class="small">Eyes on the matrix.</p></div>')}
+function readyView(){ // both players are in: nobody starts until both tap Ready
+ var me=Math.max(0,S.me),r=S.r|0,mine=(r>>me)&1,other=me===0?'Player 2':'Player 1',col=me===0?'d1':'d2';hint('');
+ h('<div class="center"><div><h2 class="h2">'+title()+': get ready</h2><p class="lead">You are <b class="'+col+'">'+(me===0?'Player 1 · blue':'Player 2 · orange')+'</b>. The game starts when both players tap Ready.</p></div><div class="slots"><span class="slot d1"><span class="dot d1'+((r&1)?' f':'')+'"></span>Player 1 '+((r&1)?'ready':'not ready')+'</span><span class="slot d2"><span class="dot d2'+((r&2)?' f':'')+'"></span>Player 2 '+((r&2)?'ready':'not ready')+'</span></div>'+(mine?'<p class="lead">Waiting for '+other+'…</p>':'<button class="btn primary wide big3" id="rd">I’m ready</button>')+'<button class="lk" id="x">Leave game</button></div>');
+ var b=document.getElementById('rd');if(b)b.onclick=function(){send('ready');S.r=(S.r|0)|(1<<me);sig='';draw()};
+ document.getElementById('x').onclick=function(){send('exit')}}
+function cd(){var me=Math.max(0,S.me);hint('');h('<div class="center"><p class="lead">'+title()+' starts in</p><div class="big">'+Math.max(1,Math.ceil(S.cd/1000))+'</div><p class="small">Eyes on the matrix.'+(S.n>1?' You are <b class="'+(me===0?'d1':'d2')+'">Player '+(me+1)+'</b>.':'')+'</p></div>')}
 
 /* ---------- play surface: full-screen touch pad, nothing to read, hold-to-quit ---------- */
 var SURF=null;
@@ -143,26 +151,43 @@ function mkres(quit){
  var base=gname(),n=S.n,me=Math.max(0,S.me),mine=me===1?S.p2:S.p1,opp=me===1?S.p1:S.p2,dur=Math.max(3,Math.round((Date.now()-playStart)/1000)),m='solo',r='solo';
  if(base==='pong'&&n===1){m='cpu';mine=S.p1;opp=S.p2;r=S.w===1?'win':S.w===2?'loss':'draw'}
  else if(n>1){m='vs';r=S.w===0?'draw':(S.w===me+1?'win':'loss')}
- if(quit&&m!=='solo')return null;
- return{game:base,mode:m,score:Math.max(0,mine|0),opp:m==='solo'?null:Math.max(0,opp|0),result:r,extra:S.x|0,dur:dur}}
+ if(quit&&m!=='solo'&&PM!=='practice')return null;
+ return{pm:PM,game:base,mode:m,score:Math.max(0,mine|0),opp:m==='solo'?null:Math.max(0,opp|0),result:r,extra:S.x|0,dur:dur}}
 function quit(){ // finish the round now: a solo score still counts, then the matrix returns to its animation
  var r=(S.s===3&&P&&playStart)?mkres(true):null;
  killSurf();send('exit');if(r)submit(r);
  playStart=0;pend=0;S.s=0;S.me=-1;mode='';sig='';view='games';draw()}
 
 /* ---------- results ---------- */
+var CR=null;
 function over(){
  killSurf();hint('');
- var base=gname(),n=S.n,me=Math.max(0,S.me),cpu=base==='pong'&&n===1,head,sub='';
- if(n>1||cpu){var win=S.w===0?0:(cpu?(S.w===1?1:-1):(S.w===me+1?1:-1));head=win===0?'Draw':win>0?'You win':'You lose';
+ var base=gname(),n=S.n,me=Math.max(0,S.me),cpu=base==='pong'&&n===1,prac=PM==='practice',head,sub='',two=n>1;lastTwo=two;
+ if(two||cpu){var win=S.w===0?0:(cpu?(S.w===1?1:-1):(S.w===me+1?1:-1));head=win===0?'Draw':win>0?'You win':'You lose';
   sub='<div class="vs"><span class="d1">'+(cpu?S.p1:(me===0?S.p1:S.p2))+'</span><i>'+(cpu?'you vs CPU':'final')+'</i><span class="d2">'+(cpu?S.p2:(me===0?S.p2:S.p1))+'</span></div>'}
  else{head='Score '+S.p1;sub='<div class="small">'+({snake:'apples',breakout:'bricks',tetris:'points',flappy:'pipes'}[base]||'points')+'</div>'}
- h('<div class="center"><p class="lead">'+title()+' over</p><div class="res">'+head+'</div>'+sub+'<div class="sv" id="sv" hidden></div><div class="duo wide"><button class="btn primary" id="ag">Play again</button><button class="btn" id="mn">Done</button></div><button class="lk big2" id="lb2">View leaderboards</button>'+(P?'':'<p class="small">Playing as guest. Add a name from the games screen to save scores.</p>')+'</div>');
- function leave(v){send('exit');pend=0;S.s=0;S.me=-1;mode='';sig='';view=v;if(v==='lb')lbGame=base;draw()}
- document.getElementById('ag').onclick=function(){send('again')};
+ var r=S.r|0,mine=(r>>me)&1,theirs=(r>>(1-me))&1,oth=me===0?'Player 2':'Player 1';
+ var again=two?(mine?'<button class="btn primary" id="ag" disabled>Waiting for '+oth+'…</button>':'<button class="btn primary" id="ag">'+(theirs?'Rematch: '+oth+' is ready':'Play again')+'</button>'):'<button class="btn primary" id="ag">Play again</button>';
+ h('<div class="center over"><p class="lead">'+title()+(prac?' · practice':'')+' · game over</p><div class="res">'+head+'</div>'+sub+'<div class="sv" id="sv" hidden></div>'+(prac?'<p class="small">Practice rounds don’t count toward your scores. Your time played is saved.</p>':'<div class="top" id="top"></div>')+(two&&theirs&&!mine?'<p class="small">'+oth+' wants a rematch. Tap to start together.</p>':'')+'<div class="duo wide">'+again+'<button class="btn" id="mn">Change game</button></div><button class="lk big2" id="ex">Exit arcade</button>'+((P||prac)?'':'<p class="small">Playing as guest. Add a name from the games screen to save scores.</p>')+'</div>');
+ function leave(v){send('exit');pend=0;S.s=0;S.me=-1;mode='';sig='';view=v;draw()}
+ document.getElementById('ag').onclick=function(){if(!mine){send('again');S.r=(S.r|0)|(1<<me);if(two){sig='';draw()}}};
  document.getElementById('mn').onclick=function(){leave('games')};
- document.getElementById('lb2').onclick=function(){leave('lb')};
- if(lastSub&&lastSub.ok)showSaved(lastSub)}
+ document.getElementById('ex').onclick=function(){send('exit');if(window.__arcadeExitFn){S.s=0;S.me=-1;mode='';sig='';view='games';window.__arcadeExitFn();draw()}else location.href='../index.html'};
+ if(!prac){if(lastSub&&lastSub.ok)showSaved(lastSub);loadTop(false)}}
+function topRows(a,game,m){var pl={};((a&&a.players)||[]).forEach(function(p){pl[p.id]=p});
+ var rows=((a&&a.agg)||[]).filter(function(x){return x.game===game&&x.mode===m}).map(function(x){var p=pl[x.pid]||{};return{pid:x.pid,name:p.hbnf_name||p.name||'?',v:m==='solo'?+x.best:+x.wins}});
+ rows=rows.filter(function(x){return x.v>0}).sort(function(x,y){return y.v-x.v||x.name.localeCompare(y.name)});return rows}
+function loadTop(force){
+ var el=document.getElementById('top');if(!el||!CR||CR.pm==='practice')return;var key=CR.game+':'+CR.mode;if(!force&&TOP&&topFor===key){paintTop();return}
+ rpc('arcade_agg',{},6000).then(function(a){TOP=a;topFor=key;paintTop();overlayTop()}).catch(function(){})}
+function paintTop(){var el=document.getElementById('top');if(!el||!CR||!TOP)return;var rows=topRows(TOP,CR.game,CR.mode),g=ginfo(CR.game);if(!rows.length){el.innerHTML='';return}
+ var unit=CR.mode==='solo'?'':' wins';
+ el.innerHTML='<div class="tt">Top '+Math.min(5,rows.length)+' · '+(g?g.n:'')+(CR.mode==='cpu'?' vs CPU':CR.mode==='vs'?' 2 players':'')+'</div>'+rows.slice(0,5).map(function(r,i){return '<div class="lr'+(P&&r.pid===P.id?' me':'')+'"><span class="pl">'+(i+1)+'</span><span class="nm">'+esc(r.name)+(P&&r.pid===P.id?' (you)':'')+'</span><span class="vl">'+r.v+unit+'</span></div>'}).join('')}
+var ovFor=0;
+function overlayTop(){ // after the final score has been seen, show the board on the matrix for a few seconds
+ if(!CR||!TOP||S.me!==0||CR.pm==='practice'||ovFor===playId)return;var rows=topRows(TOP,CR.game,CR.mode).slice(0,5);if(rows.length<1)return;ovFor=playId;
+ var ent=rows.map(function(r,i){return(i+1)+' '+String(r.name).toUpperCase().slice(0,10)+' '+r.v});
+ setTimeout(function(){if(S.s!==4)return;try{fetch(EL+'/json/state',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({v:true,HBNF:{overlay:{id:'arc'+Date.now().toString(36),kind:'scoreboard',ttlMs:9000,label:String(CR.game).toUpperCase(),entries:ent}}})}).catch(function(){})}catch(e){}},3200)}
 
 /* ---------- leaderboards ---------- */
 function loadStats(cb){
@@ -195,19 +220,20 @@ function paintLB(){
 /* ---------- state machine ---------- */
 function draw(){
  if(pend){if(S.s===0&&Date.now()-pend<4000)return;pend=0}
- var m=S.s===0||S.me<0?'m':S.s===1?'l':S.s===2?'c':S.s===3?'p':'o';
+ var m=S.s===0||S.me<0?'m':S.s===1?(S.b?'r':'l'):S.s===2?'c':S.s===3?'p':'o';
+ if(m==='m'&&mode==='o'&&lastTwo&&!pend){hint('The other player left the game.')}
  if(m!=='p'&&m!=='o')killSurf();
  if(m==='p'&&!playStart){playStart=Date.now();playId++;lastSub=null}
- if(m==='c'||m==='l')playStart=0;
- if(m==='o'&&playStart){var r=P?mkres(false):null;playStart=0;if(r)submit(r)}
+ if(m==='c'||m==='l'||m==='r')playStart=0;
+ if(m==='o'&&playStart){var r=mkres(false);CR=r;playStart=0;if(P&&PM!=='' )submit(r)}
  if(m==='m'){playStart=0;
   if(!gated){if(!ready){if(mode!=='w'){mode='w';sig='';h('<div class="center"><div class="spin"></div></div>')}return}
    if(mode!=='g')gate(false);return}}
- var k=m+(m==='m'?S.s+':'+S.g+':'+S.me+':'+view+':'+(P?P.name:'-'):m==='l'?S.b:m==='c'?Math.ceil(S.cd/1000):m==='p'?S.g+':'+playId:S.w+':'+S.p1+':'+playId);
+ var k=m+(m==='m'?S.s+':'+S.g+':'+S.me+':'+view+':'+(P?P.name:'-'):m==='l'?S.b:m==='r'?(S.r|0):m==='c'?Math.ceil(S.cd/1000):m==='p'?S.g+':'+playId:S.w+':'+S.p1+':'+playId+':'+(S.r|0));
  var md=m==='m'&&view==='lb'?'lb':m;
  if(sig===k&&mode===md)return;
  sig=k;mode=md;
- if(m==='m')(view==='lb'?lbview:menu)();else({l:lobby,c:cd,p:surface,o:over})[m]()}
+ if(m==='m')(view==='lb'?lbview:menu)();else({l:lobby,r:readyView,c:cd,p:surface,o:over})[m]()}
 window.__arcadeStart=function(){
  setInterval(function(){if(!document.hidden&&window.__arcadeActive!==false)poll()},500);
  whoami(function(){ready=true;if(!gated&&mode!=='g'){mode='';sig=''}draw();flush()});poll();draw()};

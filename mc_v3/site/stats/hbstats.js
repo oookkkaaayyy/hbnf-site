@@ -90,7 +90,7 @@ function glowStats(state,canon,rounds){
     if(row.win&&!r.legacy)g.money+=share;
     var pt=row.partners.filter(function(o){return o!==name});
     pt.forEach(function(o){var q=g.partners[o]||(g.partners[o]={rounds:0,wins:0,rel:0});q.rounds++;q.wins+=row.win?1:0;q.rel+=row.rel});
-    var h={date:r.date,place:row.place,of:r.rows.length,total:row.total,rel:row.rel,win:row.win,partner:pt.join(" / "),src:r.src};g.history.push(h);
+    var h={date:r.date,place:row.place,of:r.rows.length,total:row.total,rel:row.rel,win:row.win,partner:pt.join(" / "),src:r.src,scores:row.scores||null,pars:r.pars||null,eventId:r.eventId||"",pay:(row.win&&!r.legacy)?share:0,legacy:!!r.legacy};g.history.push(h);
     if(row.scores){g.live++;
      var pr=0,run=0,runPar=0,prevBad=false;
      row.scores.forEach(function(v,i){v=String(v||"").trim();if(v==="")return;var s=Number(v);if(!s)return;var par=r.pars[i],d=s-par;
@@ -134,14 +134,14 @@ function skinsStats(state,canon){
   function wkp(n){return wk[n]||(wk[n]={sk:0,pay:0,ace:0,f:0,b:0})}
   var fc=sCards(front,"front"),bc=sCards(back,"back"),fcount=0,bcount=0;
   fc.forEach(function(card){var cc=calcCard(card,"front",1);fcount+=cc.count;cc.rows.forEach(function(r){wkp(canon(r.name))});
-   cc.holes.forEach(function(h){var row=cc.rows.find(function(r){return r.id===h.id});if(!row)return;var n=canon(row.name),g=G(n);if(h.skins>1)g.bigCarry++;if(h.hole==="TB")g.tbWins++;wkp(n).sk+=h.skins;wkp(n).f+=h.skins;wkp(n).pay+=h.value});});
+   cc.holes.forEach(function(h){var row=cc.rows.find(function(r){return r.id===h.id});if(!row)return;var n=canon(row.name),g=G(n);if(h.skins>1)g.bigCarry++;if(h.hole==="TB")g.tbWins++;wkp(n).sk+=h.skins;wkp(n).f+=h.skins;wkp(n).pay+=h.value;(wkp(n).h=wkp(n).h||[]).push({n:"F",hole:h.hole,skins:h.skins,v:h.value})});});
   if(fcount)acePot+=fcount;
   var fa=String(front.aceWinner||"").trim();if(fa&&fcount){var names=fa.split("/").map(canon).filter(Boolean),sh=names.length?acePot/names.length:0;names.forEach(function(n){wkp(n).ace+=sh;wkp(n).pay+=sh;G(n).aceWins++});acePot=0}
   bc.forEach(function(card){var cc=calcCard(card,"back",10);bcount+=cc.count;cc.rows.forEach(function(t){t.players.forEach(function(p){wkp(canon(p))})});
-   cc.holes.forEach(function(h){var team=cc.rows.find(function(t){return t.id===h.id});if(!team)return;var seen={};var pl=team.players.map(canon).filter(function(p){if(seen[p])return false;seen[p]=1;return true});pl.forEach(function(p){var g=G(p);if(h.skins>1)g.bigCarry++;if(h.hole==="TB")g.tbWins++;var q=wkp(p);q.sk+=h.skins;q.b+=h.skins;q.pay+=h.value/(pl.length||1)})})});
+   cc.holes.forEach(function(h){var team=cc.rows.find(function(t){return t.id===h.id});if(!team)return;var seen={};var pl=team.players.map(canon).filter(function(p){if(seen[p])return false;seen[p]=1;return true});pl.forEach(function(p){var g=G(p);if(h.skins>1)g.bigCarry++;if(h.hole==="TB")g.tbWins++;var q=wkp(p);q.sk+=h.skins;q.b+=h.skins;(q.h=q.h||[]).push({n:"B",hole:h.hole,skins:h.skins,v:h.value/(pl.length||1)});q.pay+=h.value/(pl.length||1)})})});
   if(bcount)acePot+=bcount;
   var ba=String(back.aceWinner||"").trim();if(ba&&bcount){var nm=ba.split("/").map(canon).filter(Boolean),sh2=nm.length?acePot/nm.length:0;nm.forEach(function(n){wkp(n).ace+=sh2;wkp(n).pay+=sh2;G(n).aceWins++});acePot=0}
-  Object.keys(wk).forEach(function(n){var g=G(n),q=wk[n];g.events++;g.skins+=q.sk;g.front+=q.f;g.back+=q.b;g.payout+=q.pay;g.acePayout+=q.ace;g.dates.push(k);if(q.sk>0){g.weeksWithSkin++;g.curDry=0}else{g.curDry++;if(g.curDry>g.maxDry)g.maxDry=g.curDry}if(q.sk>g.bestWeek)g.bestWeek=q.sk;g.history.push({date:k,skins:q.sk,front:q.f,back:q.b,payout:round2(q.pay)})});
+  Object.keys(wk).forEach(function(n){var g=G(n),q=wk[n];g.events++;g.skins+=q.sk;g.front+=q.f;g.back+=q.b;g.payout+=q.pay;g.acePayout+=q.ace;g.dates.push(k);if(q.sk>0){g.weeksWithSkin++;g.curDry=0}else{g.curDry++;if(g.curDry>g.maxDry)g.maxDry=g.curDry}if(q.sk>g.bestWeek)g.bestWeek=q.sk;g.history.push({date:k,skins:q.sk,front:q.f,back:q.b,payout:round2(q.pay),ace:round2(q.ace),holes:q.h||[]})});
  });
  return{players:S,acePot:acePot}}
 
@@ -151,6 +151,7 @@ function arcadeStats(arc,canon){
  var out={},byId={};
  (arc&&arc.players||[]).forEach(function(p){var key=p.hbnf_name?canon(p.hbnf_name):("arc:"+p.name);byId[p.id]={key:key,name:p.name,status:p.status,hbnf:p.hbnf_name};});
  (arc&&arc.agg||[]).forEach(function(a){var m=byId[a.pid];if(!m)return;var A=out[m.key]||(out[m.key]={games:{},names:{},plays:0,dur:0,wins:0,losses:0,last:null});A.names[m.name]=1;
+  if(a.mode==='practice'){A.practice=A.practice||{plays:0,dur:0};A.practice.plays+=+a.plays;A.practice.dur+=+a.dur;A.dur+=+a.dur;if(!A.last||a.last_at>A.last)A.last=a.last_at;return}
   var g=A.games[a.game]||(A.games[a.game]={});var cur=g[a.mode];
   if(!cur){g[a.mode]={plays:+a.plays,best:+a.best,sum:+a.sum,wins:+a.wins,losses:+a.losses,draws:+a.draws,pts_against:+a.pts_against,dur:+a.dur,last_at:a.last_at,best_at:a.best_at,streak:+a.streak,streak_now:+a.streak_now,extra_best:a.extra_best,last_score:a.last_score}}
   else{cur.plays+=+a.plays;cur.sum+=+a.sum;cur.wins+=+a.wins;cur.losses+=+a.losses;cur.draws+=+a.draws;cur.pts_against+=+a.pts_against;cur.dur+=+a.dur;if(+a.best>cur.best){cur.best=+a.best;cur.best_at=a.best_at}if(a.last_at>cur.last_at){cur.last_at=a.last_at;cur.last_score=a.last_score}cur.streak=Math.max(cur.streak,+a.streak);if(a.extra_best!=null)cur.extra_best=Math.max(cur.extra_best||0,a.extra_best)}
@@ -279,7 +280,8 @@ function makeStats(model){
      add("arc_"+k+"_"+m+"_streak","Arcade",lab+" best win streak",base(function(x){return x.streak}),{sub:n});
    }});
  });
- add("arc_plays","Arcade","Games played",function(p){return p.arcade?p.arcade.plays:null},{sub:"Overall"});
+ add("arc_plays","Arcade","Games played",function(p){return p.arcade&&p.arcade.plays>0?p.arcade.plays:null},{sub:"Overall",hint:"Ranked rounds"});
+ add("arc_practice","Arcade","Practice time",function(p){return p.arcade&&p.arcade.practice?p.arcade.practice.dur:null},{fmt:dur,sub:"Overall",hint:"Practice rounds are not scored"});
  add("arc_time","Arcade","Time played",function(p){return p.arcade?p.arcade.dur:null},{fmt:dur,sub:"Overall"});
  add("arc_wins","Arcade","Total wins",function(p){return p.arcade&&p.arcade.wins>0?p.arcade.wins:null},{sub:"Overall"});
  var by={};S.forEach(function(s){by[s.id]=s});model.statById=by;return S}

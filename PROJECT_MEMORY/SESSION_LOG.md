@@ -82,3 +82,6 @@ Built and deployed dashboard; added Supabase function hbnf_glow_event_public; te
 
 ## 2026-11-22 (mc v62)
 Built arcade client, stats/profile/admin pages, sheet fixes, layout overhaul; flashed g58; deployed to Opal (backup work/_mc/opal_backup_v61.tgz on Mac).
+
+## 2026-11-22 (mc v64/v65)
+Practice/play, ready-check/rematch (g59), arcade leaderboard fix, DB cleanup + migration via Chrome, profile module + site integration, deployed Opal, PR to hbnf-site.
