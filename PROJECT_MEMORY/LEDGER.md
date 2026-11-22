@@ -174,3 +174,6 @@ OPEN
 ## 2026-11-21 PT D1 course-null rows FIXED; weather courses +5 (LR)
 - LR DB: 16 upcoming published events now have course_name from first-party league pages (UDisc league pages for Max's Snake Oil = Mountain Pride Park, La Mirada Weekly = La Mirada Regional Park, Disc Golf Scene league page for SoCal Mammoths = Martha McLean). Evidence written to internal_notes on each row. Rollback: set course_name null on those ids (listed in SESSION_LOG not needed; query internal_notes like '2026-11-21 course from%').
 - Weather: local-roots second UDisc crawl merged (+5: Buzzin' Fairways, Lake Piru, Riverbend, Rancho Jurupa, Buttonwillow; 70 total, 44 at 18+).
+
+## 2026-11-21 PT E1 issue triage (LR)
+- Closed with comment (upcoming coverage verified in production): #155 La Mirada, #157 Brengle/Morley, #148 Oak Grove Oct 31 (past). Still open: #162, #161, #147, #116, #115, #62 (dye, needs dyed Champion photos), #10 (umbrella). Next: check #161 Glow enrichment and #147/#115 against current DB state.
