@@ -170,3 +170,7 @@ OPEN
 - Left out on purpose: private (CUI, CSU San Marcos, Wrightwood CC), school/college (UCI, UTT), military (China Lake, Desert Winds, Camp Pendleton), unavailable (Val Verde, Hidden Meadows), unclear access (Colina Park Golf Course, Rock & Tree). Revisit if Andrew wants them.
 - Coverage caveat: crawl used UDisc city pages for ~175 SoCal cities; courses in unlisted towns may still be missing. Existing 35 kept with their old coordinates.
 - C1 dye: Andrew's 3 Champion photos (orange, red, glow on white) logged in app/dye-studio/research/owner-champion-photos-20261121.md (PR merged). They are base plastics, not dyes; no engine change (path-exponent test worsened anchors). Rim residuals on dyed Champion (Green rim 6-10, Blaze Orange rim 13-14) remain; needs the same dyes photographed on white.
+
+## 2026-11-21 PT D1 course-null rows FIXED; weather courses +5 (LR)
+- LR DB: 16 upcoming published events now have course_name from first-party league pages (UDisc league pages for Max's Snake Oil = Mountain Pride Park, La Mirada Weekly = La Mirada Regional Park, Disc Golf Scene league page for SoCal Mammoths = Martha McLean). Evidence written to internal_notes on each row. Rollback: set course_name null on those ids (listed in SESSION_LOG not needed; query internal_notes like '2026-11-21 course from%').
+- Weather: local-roots second UDisc crawl merged (+5: Buzzin' Fairways, Lake Piru, Riverbend, Rancho Jurupa, Buttonwillow; 70 total, 44 at 18+).
