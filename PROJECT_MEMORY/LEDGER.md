@@ -21,7 +21,7 @@ DONE
 OPEN
 - Finals format and qualifiers (Andrew: first Tuesday after new year if in town, else next Tuesday; format undecided). Recommendation recorded in DECISIONS 2026-11-22; not built.
 - Durable unsent-draft queue across cold reopen on /glow (nice to have). hbnf_buy_tag_v1 not wired to any page (needs a live-worker or admin caller).
-- League backup restore test: non-destructive check done 2026-11-21 (backup 11 equals live). A scratch-schema restore and diff on 2026-11-22 was not completed because the Supabase SQL tool paused for confirmation of a DROP SCHEMA; the equivalent read-only diff (restore into a CTE and compare) is open.
+- League backup restore test DONE 2026-11-22 15:40 PT: read-only CTE diff (no DROP, no writes) of newest hbnf_league_daily_backup row (taken 23:30Z, 94 rows total) against live league_state: 4 of 4 top-level keys equal, state_json identical, 29,460 bytes each, source_updated_at equals live updated_at (23:06:10Z).
 
 ## 2. Cart and Matrix (lane A; details in HISTORY_LEDGER_20261122.md)
 DONE (all verified by Andrew or live tests on the dates in history)
