@@ -50,3 +50,5 @@
 2026-11-21 16:45 PT | cart A4 | verified fallback watchdog and relay live; no config change; hotspot switch untested (owner) | Opal ssh, net log | none | A5 eyes-on, C1, E1
 - 2026-11-21 run 7: D3 CSS consolidation done under standing authorization; 4 !important remain in skin.css (3 needed overrides, reduced-motion). Rollback: revert LR PR 308.
 2026-11-21 20:55 PT | run 9 | no owner decisions; audit only | n/a
+
+- 2026-11-22: Owner delegated full ownership of the cart system (animations, underglow, UV, UI). Keep all 28 kernels; build originals + feedback-warp engine; replace Moods/Vibe/Scene words with Look/Color/Feel/Brightness; music-aware director planned. Limits unchanged: no spending, no outside contact, no hbnf-site live deploy, rollback before any flash.
