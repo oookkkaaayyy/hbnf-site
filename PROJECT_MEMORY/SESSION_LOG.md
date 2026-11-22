@@ -106,3 +106,4 @@ LR project wtymjxscneufjlkkywyg, source hbnf_internal_schedule: latest run 2026-
 2026-11-22 09:40 PT | run 22 | cart unreachable from Mac (Opal SSH and Elite timeout); status only | n/a
 2026-11-22 09:50 PT | profile | stat tile opens inline leaderboard dropdown, one screen, See more, tap again closes | live hbnf-edge verified | rollback hbnf-edge-prev3 | Opal /stats copy pending
 2026-11-22 10:40 PT | sprint run 23 | cart unreachable from Mac (Opal SSH timeout, Elite/aux 000); no changes besides SPRINT_STATUS | next: E1 Mon
+2026-11-22 10:30 PT | LR | Dye design page renamed Dye lab (nav label, title, manifest), Copy recipe button no longer overflows (LR PR 309 squash merged, checks green) | Andrew request | revert PR 309 | none

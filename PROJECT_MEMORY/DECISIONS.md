@@ -93,3 +93,5 @@ Verify admin pages live after every Opal deploy (placeholder tests miss global-r
 2026-11-22 06:40 PT | run 19 | no owner decisions; status check only | n/a
 
 2026-11-22 | Profile stat tap shows an inline one-screen leaderboard (See more for full board), second tap closes it | Andrew, live chat
+
+2026-11-22 | The Dye Studio / Dye design page is called "Dye lab" | Andrew, live chat
