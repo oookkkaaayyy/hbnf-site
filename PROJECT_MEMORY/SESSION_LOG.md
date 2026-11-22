@@ -116,3 +116,6 @@ LR project wtymjxscneufjlkkywyg, source hbnf_internal_schedule: latest run 2026-
 ## 2026-11-22 (profile v2 + stencil)
 Avatars, jump bar/more pill, share-card centering, Matt/Jerry usernames shipped to production edge and verified. Built a vector stencil for Jason Mintzer's disc swirl (15-arm design) from the photo; owner asked for rounder, more organic arm ends and corners (rework in progress).
 2026-11-22 13:40 PT | run 26 | cart unreachable from Mac (Opal SSH timeout, Elite 000); no changes besides SPRINT_STATUS run log | next: run 27, E1 Mon
+
+## 2026-11-22 (Opal deploy + stencil to Cricut)
+Deployed profile v2 files to the Opal and verified in Chrome; walked Cart, Arcade, Guest, Admin, Stats pages. Removed stale t_stats.py. Stencil: first versions drifted from the photo; final method traces the real edge (median of 15 rotations to remove noise, potrace) and is set up in Cricut Design Space (pen crosshair + cut, two mats, ORACAL 651 material). Machine not run.

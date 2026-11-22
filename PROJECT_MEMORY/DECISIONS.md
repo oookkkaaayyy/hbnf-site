@@ -104,3 +104,6 @@ Verify admin pages live after every Opal deploy (placeholder tests miss global-r
 
 ## 2026-11-22 avatars
 Owner wants any user to be able to change any player's photo with no verification. Table player_avatars is open to anon (insert/update/delete); check constraints limit size and force a JPEG data URL so it cannot carry script. Default icon is a generated disc (on-brand) rather than initials.
+
+## 2026-11-22 stencils
+Trace the original photo edge (no generated arm model) for any stencil from a customer design; crosshair on a separate Pen layer over the whole stencil; disc dyeable diameter 7.75 in.
