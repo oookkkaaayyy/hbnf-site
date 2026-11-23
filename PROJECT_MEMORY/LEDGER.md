@@ -106,3 +106,6 @@ OPEN
 - READY, NOT DEPLOYED: hbnf root pages carry the lg-defenses block (hbnf_defenses.css via apply_defenses.mjs); full run 0 failures after last fix. Deploy only via the normal hbnf path by the owner.
 - DONE: local-roots shared CSS defenses (end of app/src/skin.css) merged. Remaining LR findings: du gallery image from Supabase du-gallery legacy:17:right fails to load (data), gallery arrows covered by img, hbnf.com /json/palx 404 (edge, not deployed).
 - OPEN: dye preview (repo hbnf-disc-dye-preview) registered but 97 findings unfixed (layer list clipping on phones, 0px control gaps, Undo/Redo contrast). profile/ and worker-rendered pages not yet covered.
+
+## 2026-11-23 PT D&U dye render v14 (preview PRs 6, 7; local-roots PR 327 merged)
+- Layout guard --site dye: 0 failures (was 97). Stencil and Foil layers added; Ice and Splatter distinct; gloss tuned. Dye lab now uses mold-profile lighting. Engine unchanged (already KM over base with translucent transmission). Open: Champion transmission render, ice multi-colour bleed, guard steps for non-default tabs.
