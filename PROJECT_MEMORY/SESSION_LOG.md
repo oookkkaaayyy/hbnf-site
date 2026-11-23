@@ -167,3 +167,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 - 2026-11-23 ~10:05 PT: hbnf-oneoff worker patched for scorecard links (live, version c06f2c3e, rollback 2ea4e144); Andrew's current round (scorecard_k2kg...) started as hbnf_oneoff_rounds id 3, fetch ok, 2 players, no scores yet; dash.js rid() updated in repo, Opal deploy pending.
 - 2026-11-23 ~12:40 PT: playerAliases term oil -> Justin written to league_state (live, via SQL jsonb_set on glow.playerAliases; updated_at 19:36 UTC). Cart Matrix dark after 10:45 PT power dip; Andrew reseated wiring and it works (bad connection). Cart wiring hardening advice given (see chat); no purchases made.
 2026-11-23 14:50 PT | cart | run 39: MC deploy gate passed (v69, guard 0 failures); Opal deploy blocked, cart unreachable from Mac after 14:25 | sprint run | none | retry deploy when reachable
+
+2026-11-23 14:45 PT | run 40 | cart unreachable from Mac, cloud sites 200, status logged | SPRINT_STATUS | next: MC v69 Opal deploy when cart reachable
