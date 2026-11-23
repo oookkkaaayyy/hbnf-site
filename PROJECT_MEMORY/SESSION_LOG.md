@@ -153,3 +153,4 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 2026-11-22 23:13 PT | D&U lamp layout | Based on Andrew's 77 cm interior span and housings 22/26/22 cm, computed evenly spaced hanger center marks 12.75, 38.50, 64.25 cm from left post inside edge; four 1.75-cm housing gaps. No physical changes | Andrew's live measurements | none | owner installs hangers and verifies actual mount geometry
 2026-11-23 PT | D&U dye tool | PR 325 + preview PR 4: unified engine, refit, owner-photo rim, tied emission, LOO map | 64 + 44 tests, CI green | revert PR 325 | replace estimates when controlled photos arrive
+2026-11-23 PT | D&U syringe sourcing | Read manufacturer NORM-JECT 2-part PP/PE/acetone compatibility, lab-safety caution on rubber gasket, marketplace listings for B00BQLI27U/B09STNVK24; Amazon direct pricing/stock unavailable, no purchases or site changes | HSW, Caltech, manufacturer, Amazon mirrors | none | owner may select product
