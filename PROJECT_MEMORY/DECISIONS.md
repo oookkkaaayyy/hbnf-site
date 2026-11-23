@@ -119,3 +119,5 @@ Trace the original photo edge (no generated arm model) for any stencil from a cu
 2026-11-22 15:40 PT | run 28 | restore verification uses a read-only CTE diff of newest hbnf_league_daily_backup vs league_state, never a scratch-schema DROP | sprint conductor
 
 2026-11-22 | LR data quality close-out: lr-coverage-watch monitors only organizer, club and government pages (hash diff opens source_page_changed review items) and never UDisc, DGS or PDGA; disabled sources stay disabled while their notes document a real block; new events must pass core-field publish gate lr_event_publish_completeness_gate_trg; Supabase execute_sql without DROP/DELETE is the safe path when apply_migration prompts time out (a DROP TRIGGER IF EXISTS prompt timed out apply_migration once) | LR session
+
+2026-11-22 | Dye accuracy: model changes limited to what public evidence supports; UV emission bug fixed, quantitative films/anchors flat (LR PR 313, 317) | Andrew task brief, docs/dye-studio
