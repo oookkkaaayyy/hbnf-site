@@ -98,3 +98,11 @@ OPEN
 
 ## 2026-11-23 PT D&U dye preview render v13 (hbnf-disc-dye-preview PR 5 merged)
 - Disc render upgraded: 4 mold profiles, linear-light Lambert+Blinn lighting, gloss/grain per plastic, noise-warped dye edges, patterns Swirl/Bands/Splatter/Ice, phone overflow fixed. Evidence: docs/changelog in that repo. Open: port to local-roots Dye lab; further challenger rounds.
+
+## 2026-11-23 LAYOUT GUARD (hbnf-site PR 165, local-roots PR 326 merged)
+- DONE: scripts/layout_guard (Playwright; 9 viewports, large-text, populated/empty/long/no-cart scenarios, annotated screenshots, report.md/index.html). Sites: mc (all pages), hbnf (7 root pages), lr (live or branch preview via --base-url), dye (DYE_ROOT). npm: guard:layout, guard:layout:full, guard:mc; `check` runs it; deploy.yml installs Playwright; layout-guard.yml on PRs; mc_v3/deploy_gate.sh gates MC deploys.
+- DONE: MC v68 deployed to the Opal (Mac agent scripts 1800-1802, backups _mc/opal_backup_pre_v68*.tgz). Live files verified identical to the guard-clean bundle (22/22). Guard could not run against the Opal from the Linux container (no route to 192.168.77.1).
+- DONE: both bugs fixed (No live round vs UDisc overlap; UV Bar/Rim rows outside panel). MC full guard: 0 failures.
+- READY, NOT DEPLOYED: hbnf root pages carry the lg-defenses block (hbnf_defenses.css via apply_defenses.mjs); full run 0 failures after last fix. Deploy only via the normal hbnf path by the owner.
+- DONE: local-roots shared CSS defenses (end of app/src/skin.css) merged. Remaining LR findings: du gallery image from Supabase du-gallery legacy:17:right fails to load (data), gallery arrows covered by img, hbnf.com /json/palx 404 (edge, not deployed).
+- OPEN: dye preview (repo hbnf-disc-dye-preview) registered but 97 findings unfixed (layer list clipping on phones, 0px control gaps, Undo/Redo contrast). profile/ and worker-rendered pages not yet covered.

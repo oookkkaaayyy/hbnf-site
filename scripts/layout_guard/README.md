@@ -42,3 +42,8 @@ Add an entry to `sites.mjs`: `{ id, root, mount, handler (mock), pages:[{path,na
 
 ## Limits (honest)
 Chromium only (no WebKit here); fonts fall back from Avenir Next to a wider face, which is conservative. iOS 12 (no flex `gap`, no `min()`/`max()` before 11.1) is covered by the legacy `@supports not (inset:0)` block in `family.css`, not by an emulator. Real-device eyes-on remains the owner's check for taste, not for overlap.
+
+## Other sites
+- Local Roots: `node scripts/layout_guard/guard.mjs --site lr [--base-url https://<branch>.local-roots.pages.dev/]` (production by default, GET pass-through, writes swallowed).
+- Disc dye preview: `DYE_ROOT=/path/to/hbnf-disc-dye-preview/dist node scripts/layout_guard/guard.mjs --site dye` (findings still open).
+- Exemptions: skip links, sr-only and 1px clip elements, Cloudflare Insights beacons.

@@ -27,7 +27,8 @@ export function collect(cfg) {
   const scope = cfg && cfg.scope ? document.querySelector(cfg.scope) : null; // open modal/sheet: only its content is checked
   const inScope = (e) => !scope || scope === e || scope.contains(e);
   const isSkip = (el) => { const a = el.closest('a'); return !!a && (a.matches('.skip-link,.skip,[class*=skip-]') || /^skip to/i.test((a.textContent || '').trim())); }; // off-screen skip links are deliberate
-  const ignored = (el) => !!el.closest('[data-lg-ignore]') || !inScope(el) || isSkip(el);
+  const srOnly = (el) => { if (el.closest('.sr-only,.visually-hidden,.screen-reader-text')) return true; for (let a = el, i = 0; a && i < 4; a = a.parentElement, i++) { const r = a.getBoundingClientRect(); if (r.width <= 2 && r.height <= 2 && getComputedStyle(a).overflow !== 'visible') return true; } return false; };
+  const ignored = (el) => srOnly(el) || !!el.closest('[data-lg-ignore]') || !inScope(el) || isSkip(el);
   const vis = (el) => {
     try { if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; } catch (e) {}
     const cs = getComputedStyle(el);

@@ -63,3 +63,6 @@
 - D&U physical supplies (owner-confirmed 2026-11-22): Tandy refillable dye pens on hand; precise models/quantity not stated. Relevant manufacturer pages: SKU 2098-04 fine-tip set and SKU 2098-07 0.7 mm five-pack.
 
 - mc_v3/firmware_g60/: hbnf_structure.h (beat tracker, BeatStage, MusicReader), usermod_g60.cpp (g61 usermod), hbnf_games.h (games rebuilt), patch_g60.py and games_patch.py (how they derive from g59/g58). Mac build: ~/g28_build/W, env hbnf_elite_slim2, scripts agent/mac_done/105x. Native Mac runner: write .sh to work/agent/mac_inbox, read mac_outbox. Mac joins the cart Wi-Fi with networksetup -setairportnetwork en0 HBNF-Cart (reports an error but joins). Also hbnf_subjects.h (g64 subject engine).
+
+## Layout guard (2026-11-23)
+- scripts/layout_guard/{guard.mjs,checks.js,server.mjs,sites.mjs,viewports.mjs,apply_defenses.mjs,hbnf_defenses.css,mocks/,fixtures/,README.md}; mc_v3/deploy_gate.sh; .github/workflows/layout-guard.yml; Mac scripts work/agent/mac_inbox/1800-1802; backups work/_mc/opal_backup_pre_v68*.tgz.

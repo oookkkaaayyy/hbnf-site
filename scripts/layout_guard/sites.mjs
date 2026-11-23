@@ -49,3 +49,10 @@ SITES.lr = {
   pages: [LRP('', 'home'), LRP('events', 'events'), LRP('hb-night-flyers', 'hbnf'), LRP('weather', 'weather'), LRP('hbnf-season/', 'season'),
     LRP('dyed-and-unattached', 'du'), LRP('dyed-and-unattached/stencil', 'du-stencil'), LRP('events/hbnf-glow-2026-07-18', 'event-detail')],
 };
+
+// Disc Dye Optical Path Studio preview (separate repo oookkkaaayyy/hbnf-disc-dye-preview, static dist/). Run with
+// DYE_ROOT=/path/to/hbnf-disc-dye-preview/dist  node scripts/layout_guard/guard.mjs --site dye
+SITES.dye = {
+  id: 'dye', root: process.env.DYE_ROOT || '/home/claude/hbnf-disc-dye-preview/dist', mount: '/', handler: live.handler, settle: 900, optional: true,
+  pages: [{ path: 'index.html', name: 'studio', scenarios: ['live'] }],
+};
