@@ -11,10 +11,15 @@ struct BeatIn { float bass, mid, treble, energy; bool silent; float dt; uint32_t
 
 class BeatTracker {
  public:
-  float bpm=0.0f, conf=0.0f, phase=1.5f, env=0.0f, dEnv=0.0f;
+  float bpm=0.0f, conf=0.0f, phase=1.5f, env=0.0f, dEnv=0.0f; bool flywheel=true;
   uint32_t beatCount=0; bool beatNow=false, downbeatNow=false, phraseNow=false;
   uint8_t barPos=0; uint32_t lastPhraseMs=0; uint32_t lastBeatMs=0;
 
+  void assist(float bpm, float c) {   // external tempo from the autocorrelator: corrects the period and lifts confidence
+    if (c < 0.35f || bpm < 60.0f || bpm > 200.0f) return;
+    const float per = 60000.0f / bpm; periodMs_ = periodMs_ <= 0.0f ? per : periodMs_ + (per - periodMs_) * 0.35f;
+    this->bpm = 60000.0f / periodMs_; const float cc = c * 0.85f; if (cc > conf) conf = cc; if (ivN_ < 4) ivN_ = 4;
+  }
   void update(const BeatIn& in) {
     beatNow=downbeatNow=phraseNow=false;
     const float dt=in.dt<0.001f?0.001f:(in.dt>0.1f?0.1f:in.dt);
@@ -43,11 +48,12 @@ class BeatTracker {
         else isBeat=false;   // off-beat hit: ignored for the clock
       } else lastBeatMs=now;
       if(isBeat){ fire_(now,pk); }
-    } else if(conf>0.45f && period>0.0f && lastBeatMs){
+    } else if(flywheel && conf>0.45f && period>0.0f && lastBeatMs){
       const float pred=(float)lastBeatMs+period;
       if((float)now>pred+period*0.30f){ lastBeatMs=(uint32_t)pred; conf*=0.96f; fire_(now,0.5f); }
     }
     if(lastOnsetMs_ && (now-lastOnsetMs_)>2600u) conf*=expf(-dt/2.0f);
+    if(!flywheel) conf*=expf(-dt/0.9f);   // not periodic (vocals, speech, noise): never invent beats
     // envelope
     const float per=(period>0.0f?period:520.0f)*0.001f;
     float tau=per*0.30f; if(tau<0.07f)tau=0.07f; if(tau>0.20f)tau=0.20f;
@@ -82,7 +88,7 @@ class BeatTracker {
 inline BeatTracker& beat(){ static BeatTracker b; return b; }
 
 // ---- Post stage: one legible, beat-locked move per vibe, applied to every animation.
-struct StageIn { uint8_t vibe; float depth; float treble; float dt; uint32_t frame; };
+struct StageIn { uint8_t vibe; float depth; float treble; float dt; uint32_t frame; float kick, snare, hat; };
 
 class BeatStage {
  public:
@@ -103,8 +109,9 @@ class BeatStage {
     dbEnv_*=expf(-in.dt/0.22f); if(permT_<1.0f){ permT_+=in.dt/0.50f; if(permT_>1.0f)permT_=1.0f; }
     if(b.beatNow){ sweepDir_=-sweepDir_; }
     // treble sparkle
-    if(in.treble>0.55f && (v==3||v==4||v==1)){
-      const uint8_t n=(uint8_t)(2+(uint8_t)(in.treble*5.0f*depth)); uint32_t h=in.frame*2654435761u+0x9E3779B9u;
+    const float hatv=in.hat>in.treble?in.hat:in.treble;
+    if(hatv>0.5f && (v!=0||hatv>0.8f)){
+      const uint8_t n=(uint8_t)(2+(uint8_t)(hatv*5.0f*depth)); uint32_t h=in.frame*2654435761u+0x9E3779B9u;
       for(uint8_t k=0;k<n;k++){ h^=h<<13; h^=h>>17; h^=h<<5; sp_[h%512u]=255; }
     }
     const float ra=ringA[v]*depth, sa=sweepA[v]*depth;
@@ -124,6 +131,8 @@ class BeatStage {
       if(doRing){ const float x=(d-R)/Rw; if(x>-2.2f&&x<2.2f){ const float f=expf(-x*x); gain+=ringAmp*f*1.1f; const float add=ringAmp*f*60.0f; r+=add; gg+=add; bl+=add; } }
       if(doSweep){ const float x=((float)(i&31u)-swp)/2.6f; if(x>-2.5f&&x<2.5f){ const float f=expf(-x*x); gain+=sa*f*0.9f*(1.0f-b.phase*0.6f); } }
       if(v==4){ const float c=1.0f-d*(1.0f/19.0f); if(c>0.0f) gain+=0.55f*depth*de*c*c; }
+      if(in.kick>0.05f){ const float c=1.0f-d*(1.0f/22.0f); if(c>0.0f) gain+=0.50f*depth*in.kick*c*c; }   // onset-locked centre bloom: works without a tempo lock
+      if(in.snare>0.05f) gain+=0.16f*depth*in.snare;
       if(v==2 && dbEnv_>0.05f){ gain+=0.28f*depth*dbEnv_; }
       r*=gain; gg*=gain; bl*=gain;
       const uint8_t s=sp_[i]; if(s){ const float k=s*(1.0f/255.0f)*0.75f; r+=(255.0f-r)*k; gg+=(255.0f-gg)*k; bl+=(255.0f-bl)*k; }
@@ -176,3 +185,73 @@ class MusicReader {
 };
 
 } // namespace hbnf
+
+// ---- g65: level-independent onset analyser (per-bin normalisation, 5-band spectral flux, noise rejection) ----
+namespace hbnf {
+struct FluxOut { float p[5]; float musical; float flux; float bpm; float bpmConf; };
+class Flux16 {
+ public:
+  FluxOut update(const uint8_t f[16], float dt) {
+    if (dt < 0.004f) dt = 0.004f; if (dt > 0.1f) dt = 0.1f;
+    static const uint8_t lo[5] = {0, 2, 5, 9, 12}, hi[5] = {2, 5, 9, 12, 16};
+    float s[16];
+    const float aS = 1.0f - expf(-dt / 0.025f), pk = expf(-dt / 9.0f), fl = dt * 0.12f;
+    for (int i = 0; i < 16; i++) {
+      const float raw = (float)f[i];
+      if (raw < floor_[i]) floor_[i] += (raw - floor_[i]) * 0.25f; else floor_[i] += (raw - floor_[i]) * fl;
+      peak_[i] = raw > peak_[i] ? raw : peak_[i] * pk;
+      float rng = peak_[i] - floor_[i]; if (rng < 22.0f) rng = 22.0f;
+      float n = (raw - floor_[i]) / rng; n = n < 0 ? 0 : (n > 1 ? 1 : n);
+      sm_[i] += (n - sm_[i]) * aS; s[i] = sm_[i];
+    }
+    FluxOut o; float total = 0.0f;
+    for (int b = 0; b < 5; b++) {
+      float fx = 0.0f; for (int i = lo[b]; i < hi[b]; i++) { const float d = s[i] - prev_[i]; if (d > 0) fx += d; }
+      fx /= (float)(hi[b] - lo[b]);
+      mean_[b] += (fx - mean_[b]) * (1.0f - expf(-dt / 1.2f));
+      const float dev = fx > mean_[b] ? fx - mean_[b] : 0.0f; dev_[b] += (dev - dev_[b]) * (1.0f - expf(-dt / 1.5f));
+      float thr = mean_[b] + 1.5f * dev_[b]; if (thr < mean_[b] + 0.035f) thr = mean_[b] + 0.035f;
+      refr_[b] -= dt;
+      if (fx > thr && refr_[b] <= 0.0f) { float st = 0.40f + (fx - thr) * 6.0f; if (st > 1.0f) st = 1.0f; if (st > p_[b]) p_[b] = st; refr_[b] = b == 0 ? 0.11f : 0.07f; }
+      p_[b] *= expf(-dt / (b == 0 ? 0.16f : (b >= 3 ? 0.09f : 0.12f)));
+      total += fx * (b == 0 ? 2.0f : 1.0f);
+    }
+    for (int i = 0; i < 16; i++) prev_[i] = s[i];
+    // onset-strength history at ~21 Hz for periodicity (a rustle or speech is not periodic; a beat is)
+    // fixed-rate (48 ms) onset history on an absolute clock, so frame-time jitter cannot smear the periodicity
+    tAbs_ += dt; acc_ += total; nAcc_++;
+    const uint32_t idx = (uint32_t)(tAbs_ * (1.0f / 0.048f));
+    if (idx != curIdx_) {
+      float v = (acc_ / (float)nAcc_) * 40.0f; acc_ = 0; nAcc_ = 0;
+      uint32_t steps = idx - curIdx_; if (steps > 8) steps = 8;
+      for (uint32_t k = 0; k < steps; k++) { hist_[hp_] = (uint8_t)(k == 0 ? (v > 255 ? 255 : v) : 0); hp_ = (hp_ + 1) & 127; if (hn_ < 128) hn_++; if (++tick_ >= 12) { tick_ = 0; periodicity_(); } }
+      curIdx_ = idx;
+    }
+    musical_ += (musTarget_ - musical_) * (1.0f - expf(-dt / 1.5f));
+    for (int b = 0; b < 5; b++) o.p[b] = p_[b];
+    const float gate = 0.30f + 0.70f * musical_;
+    o.p[3] *= gate; o.p[4] *= gate; o.p[2] *= 0.5f + 0.5f * gate;
+    o.musical = musical_; o.flux = total; o.bpm = bpm_; o.bpmConf = bpmConf_;
+    return o;
+  }
+ private:
+  float floor_[16] = {0}, peak_[16] = {0}, sm_[16] = {0}, prev_[16] = {0}, mean_[5] = {0}, dev_[5] = {0}, p_[5] = {0}, refr_[5] = {0};
+  uint8_t hist_[128] = {0}; uint8_t hp_ = 0, hn_ = 0, tick_ = 0; float acc_ = 0, tAbs_ = 0, musical_ = 0.5f, musTarget_ = 0.5f, bpm_ = 0, bpmConf_ = 0; uint32_t curIdx_ = 0, nAcc_ = 0;
+  void periodicity_() {
+    if (hn_ < 96) return;
+    float m = 0; for (int i = 0; i < 128; i++) m += hist_[i]; m /= 128.0f;
+    float c0 = 0; for (int i = 0; i < 128; i++) { const float d = hist_[(hp_ + i) & 127] - m; c0 += d * d; }
+    if (c0 < 4.0f) { musTarget_ = 0.2f; return; }
+    float r[48]; float best = 0; int bl = 0;
+    for (int L = 5; L <= 44; L++) { float c = 0; for (int i = 0; i + L < 128; i++) c += (hist_[(hp_ + i) & 127] - m) * (hist_[(hp_ + i + L) & 127] - m); c *= 128.0f / (128 - L); r[L] = c / c0; }
+    for (int L = 6; L <= 43; L++) if (r[L] > r[L - 1] && r[L] >= r[L + 1] && r[L] > best) { best = r[L]; bl = L; }
+    float t = (best - 0.10f) / 0.25f; musTarget_ = t < 0.1f ? 0.1f : (t > 1.0f ? 1.0f : t);
+    if (bl) {   // parabolic peak, then fold to a musical 78..170 BPM range (prefer the strongest of lag and double lag)
+      const float a0 = r[bl - 1], b0 = r[bl], c0p = r[bl + 1]; const float den = a0 - 2.0f * b0 + c0p; const float off = den < -1e-6f ? 0.5f * (a0 - c0p) / den : 0.0f;
+      float lag = (float)bl + off; float bpm = 60.0f / (lag * 0.048f);
+      while (bpm > 172.0f) bpm *= 0.5f; while (bpm < 78.0f) bpm *= 2.0f;
+      bpm_ += (bpm - bpm_) * (bpm_ < 1.0f ? 1.0f : (fabsf(bpm - bpm_) > bpm_ * 0.12f ? 0.5f : 0.3f)); bpmConf_ = musTarget_;
+    }
+  }
+};
+}  // namespace hbnf

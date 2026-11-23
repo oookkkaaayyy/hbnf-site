@@ -153,3 +153,4 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 2026-11-22 23:13 PT | D&U lamp layout | Based on Andrew's 77 cm interior span and housings 22/26/22 cm, computed evenly spaced hanger center marks 12.75, 38.50, 64.25 cm from left post inside edge; four 1.75-cm housing gaps. No physical changes | Andrew's live measurements | none | owner installs hangers and verifies actual mount geometry
 2026-11-23 PT | D&U dye tool | PR 325 + preview PR 4: unified engine, refit, owner-photo rim, tied emission, LOO map | 64 + 44 tests, CI green | revert PR 325 | replace estimates when controlled photos arrive
+2026-11-23 PT | Live music tuning | Diagnosed starved/pumping mic front end, rebuilt onset analysis, sound-driven clocks, Auto self-management, longer dwell, eased transitions (g65-g73). Measured per-kernel audio coupling under live music (g63/live*.json).

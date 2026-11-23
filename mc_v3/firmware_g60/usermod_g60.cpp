@@ -726,9 +726,15 @@ static volatile bool hbnfRerollRequested=false;
 static volatile bool hbnfQuickNext=false;
 static volatile int8_t hbnfPinKernel=-1;
 static volatile bool hbnfSubjectsOn=true;
+static volatile bool hbnfAutoOn=false; static float hbnfAutoResp=50.0f,hbnfAutoEnergy=65.0f,hbnfAutoSpeed=1.0f;
+static uint8_t hbnfDbgFft[16]; static float hbnfDbgFlux[5]; static float hbnfDbgMus=0.0f,hbnfDbgBpm=0.0f,hbnfDrive=0.0f; static volatile bool hbnfAudioTime=true;
+static inline float hbnfClampF(float v,float a,float b){return v<a?a:(v>b?b:v);}
 // g63: per-kernel subject archetype (255 = kernel already has its own subject) and beat-layer depth.
 static inline uint8_t hbnfArchOf(uint8_t k){ static const uint8_t A[28]={3,255,1,255,255,255,255,255,4,255,0,2,255,4,255,255,255,0,0,1,3,255,3,255,255,255,255,2}; return k<28?A[k]:255; }
-static inline float hbnfBeatDepthMul(uint8_t k){ if(hbnfArchOf(k)!=255)return 0.10f; static const uint32_t NAT=(1u<<1)|(1u<<3)|(1u<<4)|(1u<<5)|(1u<<6)|(1u<<7)|(1u<<9)|(1u<<12)|(1u<<14)|(1u<<16)|(1u<<21)|(1u<<23)|(1u<<24)|(1u<<25)|(1u<<26); return (k<28&&((NAT>>k)&1u))?0.20f:0.60f; }
+static inline float hbnfBeatDepthMul(uint8_t k){ if(hbnfArchOf(k)!=255)return 0.15f; // subject kernels carry their own onset coupling
+  static const uint32_t WEAK=(1u<<0)|(1u<<2)|(1u<<4)|(1u<<5)|(1u<<6)|(1u<<7)|(1u<<8)|(1u<<13)|(1u<<15)|(1u<<16)|(1u<<26); // measured weakest audio coupling in the g65 live sweep
+  static const uint32_t BLOB=(1u<<3)|(1u<<9)|(1u<<25);
+  if(k<28&&((BLOB>>k)&1u))return 0.40f; if(k<28&&((WEAK>>k)&1u))return 0.85f; return 0.45f; }
 // g63: Auto picks by subject type: rhythmic mid-tempo -> blobs/rings, fast/loud -> geometry, sustained/quiet -> ribbons/lava/aurora/embers.
 static uint8_t hbnfRecentK[8]; static uint8_t hbnfRecentN=0;
 static uint8_t hbnfAutoKernel(uint8_t cand,uint32_t now,float bpm,float conf,float en,uint8_t vibe){
@@ -877,11 +883,15 @@ class FoundationRuntime {
     // Base field travel is ~8.2 seconds per low-word traversal at Motion=50.
     // fieldCoords() uses the high-word epoch as slow spatial/palette drift,
     // preventing an exact short loop while Motion remains the sole time-scale.
-    phaseQ16_ = advancePhaseQ16(phaseQ16_,dt,controls_.motion);
+    phaseQ16_ = advancePhaseQ16(phaseQ16_,dt*(hbnfAudioTime?(0.03f+1.05f*hbnfDrive):1.0f),controls_.motion);   // the compose-stage clock is sound-driven too
 
     if (audioNow_ != now) lastAudio_ = readAudio(now);
+    hbnfAutoOn=controls_.vibe==VIBE_AUTO;
     const Vibe nextVibe=controls_.vibe==VIBE_AUTO?autoVibe_.update(audioFeatures_,now):controls_.vibe;
-    if(nextVibe!=resolvedVibe_){resolvedVibe_=nextVibe;chooseVariant(now);}
+    if(nextVibe!=resolvedVibe_){
+      if(controls_.vibe==VIBE_AUTO){   // Auto: a vibe change is rare, and rides the next phrase-aligned variant change instead of cutting in
+        static uint32_t lastAutoVibeAt=0; if(lastAutoVibeAt==0||(uint32_t)(now-lastAutoVibeAt)>=60000u){ lastAutoVibeAt=now?now:1u; resolvedVibe_=nextVibe; nextVariantAt_=now; }
+      } else {resolvedVibe_=nextVibe;chooseVariant(now);} }
     // Keep every appearance-defining variant field fixed for the full dwell.
     // The effect clock supplies continuous motion; audio lanes supply continuous response.
     cached_ = makeFrame(++frameNo_, phaseQ16_, controls_, lastAudio_, variant_, previousVariant_, transitionMix(millis()));
@@ -952,7 +962,7 @@ class FoundationRuntime {
   VisualVariant variant_{};
   VisualVariant previousVariant_{};
   hbnf::GenerativeV4 generator_{};
-  hbnf::Vibe16 vibe_{};
+  hbnf::Vibe16 vibe_{}; hbnf::Flux16* flux_=nullptr; float autoE_=0.3f,autoT_=1.0f;
   hbnf::AudioExpression expression_{};
   VibeAudioFeatures vibeFeatures_{};
   AutoVibe2 autoVibe_{};
@@ -991,7 +1001,7 @@ class FoundationRuntime {
     variant_.warp=(uint8_t)(v.variantCode>>5);
     if(hbnfPinKernel>=0)variant_.kernel=(uint8_t)hbnfPinKernel;
     else if(controls_.vibe==VIBE_AUTO)variant_.kernel=hbnfAutoKernel(variant_.kernel,now,hbnf::beat().bpm,hbnf::beat().conf,audioFeatures_.spectralBrightness/255.0f,(uint8_t)resolvedVibe_);
-    variant_.salt=v.offset; variant_.dwellSeconds=hbnfPinKernel>=0?3600:v.dwellSeconds; variant_.signature=v.signature;
+    variant_.salt=v.offset; variant_.dwellSeconds=hbnfPinKernel>=0?3600:(decltype(variant_.dwellSeconds))(v.dwellSeconds<(controls_.vibe==VIBE_AUTO?55u:30u)?(controls_.vibe==VIBE_AUTO?55u:30u):v.dwellSeconds); variant_.signature=v.signature;
     const VibeAxes axes=vibeResponse(resolvedVibe_,audioFeatures_);
     variant_.profile=vibeProfileCode(resolvedVibe_);
     variant_.style=vibeStyleCode(resolvedVibe_);
@@ -1003,7 +1013,7 @@ class FoundationRuntime {
     variant_.hueOffset=(int8_t)((int16_t)axes.paletteMotion-128);
     if(axes.symmetry>190u)variant_.transform^=0x03u;
     static const uint16_t transitionMs[5]={4200,2300,1550,1900,4800};
-    transitionDurationMs_=transitionMs[(uint8_t)resolvedVibe_<5u?(uint8_t)resolvedVibe_:0u];
+    transitionDurationMs_=transitionMs[(uint8_t)resolvedVibe_<5u?(uint8_t)resolvedVibe_:0u]; if(transitionDurationMs_<2800u)transitionDurationMs_=2800u;
     if(hbnfQuickNext){transitionDurationMs_=1100;hbnfQuickNext=false;}
     nextVariantAt_=now+(uint32_t)variant_.dwellSeconds*1000u;
     hasSelectedVariant_=true;
@@ -1058,15 +1068,28 @@ class FoundationRuntime {
 #endif
     a.volume=(uint8_t)(volume<=0?0:(volume>=255?255:(uint8_t)(volume+0.5f)));
     const hbnf::VibeMetrics m=vibe_.update(fft,volume,dt);
+    if(!flux_)flux_=new hbnf::Flux16();
+    hbnf::FluxOut fo{}; if(flux_)fo=flux_->update(fft,dt);
+    hbnf::beat().flywheel=fo.musical>0.45f; if(fo.bpmConf>=0.6f&&fo.musical>0.6f)hbnf::beat().assist(fo.bpm,fo.bpmConf); hbnfDbgBpm=fo.bpm;
+    memcpy(hbnfDbgFft,fft,16); for(int i=0;i<5;i++)hbnfDbgFlux[i]=fo.p[i]; hbnfDbgMus=fo.musical;
+    float bP=m.bassPulse,mP=m.midPulse,tP=m.treblePulse;
+    if(!m.silent){ bP=fmaxf(bP,fo.p[0]); mP=fmaxf(mP,fmaxf(fo.p[1],fo.p[2])); tP=fmaxf(tP,fmaxf(fo.p[3],fo.p[4])); }
+    { float d=fmaxf(bP,fmaxf(mP*0.9f,tP*0.7f)); d=fmaxf(d,0.55f*hbnfClampF(m.energy,0.0f,1.0f)); if(m.silent)d=0.0f; { static float silT=0.0f; silT=m.silent?silT+dt:0.0f; if(silT>1.5f)d=fmaxf(d,0.07f); }  // true silence (no music): a very slow ambient drift so the display never freezes
+      hbnfDrive+=(d-hbnfDrive)*(1.0f-expf(-dt/(d>hbnfDrive?0.07f:0.40f))); }
+    {  // Auto: the cart sets response and motion from the music itself (sliders are ignored in Auto)
+      const hbnf::BeatTracker& bt=hbnf::beat(); autoE_+=(hbnfClampF(m.energy,0.0f,1.2f)-autoE_)*(1.0f-expf(-dt/3.0f));
+      const float tf=(bt.bpm>50.0f&&bt.conf>0.4f)?hbnfClampF(bt.bpm/110.0f,0.7f,1.5f):1.0f; autoT_+=(tf-autoT_)*(1.0f-expf(-dt/4.0f));
+      const float mus=fo.musical; hbnfAutoSpeed=hbnfClampF(0.50f*autoT_+0.30f*autoE_,0.45f,1.10f);
+      hbnfAutoResp=hbnfClampF((84.0f-32.0f*autoE_)*(0.65f+0.35f*mus),30.0f,92.0f); hbnfAutoEnergy=hbnfClampF(52.0f+32.0f*autoE_,40.0f,90.0f); }
     const hbnf::AudioExpressionSignals e=expression_.update(m,dt);
     const bool peak=synth?hbnfSynthPeak:(um->u_data[3]&&*reinterpret_cast<const uint8_t*>(um->u_data[3])!=0);
-    a=audioFromVibe(m.bassPulse,m.midPulse,m.treblePulse,m.bassAtt,m.midAtt,m.trebleAtt,m.energy,a.volume,peak);
+    a=audioFromVibe(bP,mP,tP,m.bassAtt,m.midAtt,m.trebleAtt,m.energy,a.volume,peak);
     a.lowEnergy=unit8(e.lowEnergy);a.midEnergy=unit8(e.midEnergy);a.highEnergy=unit8(e.highEnergy);
     a.transient=unit8(e.transient);a.slowEnergy=unit8(e.slowEnergy);
     VibeAudioInput input{};
     for(uint8_t i=0;i<16;i++)input.fft[i]=fft[i];
     input.volume=volume/255.0f;input.bassAtt=m.bassAtt;input.midAtt=m.midAtt;input.trebleAtt=m.trebleAtt;
-    input.bassPulse=m.bassPulse;input.midPulse=m.midPulse;input.treblePulse=m.treblePulse;
+    input.bassPulse=bP;input.midPulse=mP;input.treblePulse=tP;
     input.energy=m.energy;input.lowEnergy=e.lowEnergy;input.midEnergy=e.midEnergy;input.highEnergy=e.highEnergy;
     input.transient=e.transient;input.slowEnergy=e.slowEnergy;input.silent=m.silent;
 #if defined(HBNF_R6_FRAME_CONTEXT_TRACE)
@@ -1252,7 +1275,7 @@ class FoundationAnimartrix : public ANIMartRIX {
   void beginFrame(const CanonicalFrame& f,uint32_t now) {
     frame_=&f;
     outputScale_=hbnf_brightness::outputScale(f.controls.matrixBrightness);
-    const uint16_t responseQ8=energyResponseQ8(audioGainQ8(f.controls.audioResponse),f.controls.energy);
+    const uint16_t responseQ8=energyResponseQ8(audioGainQ8(hbnfAutoOn?(uint8_t)hbnfAutoResp:f.controls.audioResponse),hbnfAutoOn?(uint8_t)hbnfAutoEnergy:f.controls.energy);
     const uint32_t audioStart=hbnfCycles();
     audio_.beginFrameFromAudio(now,f.variant.profile,f.variant.style,f.variant.amount,responseQ8,32,16,
       (uint8_t)(220u+f.variant.kernel),f.audio.bassPulse,f.audio.midPulse,
@@ -1265,10 +1288,10 @@ class FoundationAnimartrix : public ANIMartRIX {
 
   // Trip: Milkdrop-style feedback field (warp + fade previous frame, add music-driven emitters). State is 3 KB (uint8).
   void Trip_Feedback() {
-    const uint32_t nowMs=millis(); float dt=fbLastMs_?(nowMs-fbLastMs_)/1000.0f:0.033f; fbLastMs_=nowMs; if(dt>0.1f)dt=0.1f;
+    const uint32_t nowMs=millis(); float dt=fbLastMs_?(nowMs-fbLastMs_)/1000.0f:0.033f; fbLastMs_=nowMs; if(dt>0.1f)dt=0.1f; fbPh_+=dt*2.0f*(hbnfAudioTime?(0.03f+1.05f*hbnfDrive):1.0f);
     const AudioFrame& au=frame_->audio; const AudioFeatures& af=runtime.audioFeaturesNow();
     hbnf::FbIn in{au.bassPulse/255.0f,au.midPulse/255.0f,au.treblePulse/255.0f,au.bassBody/255.0f,au.midBody/255.0f,au.trebleBody/255.0f,
-      au.energy/255.0f,af.spectralBrightness/255.0f,af.spectralChange/255.0f,fmodf(nowMs*0.002f,1.0f),dt};
+      au.energy/255.0f,af.spectralBrightness/255.0f,af.spectralChange/255.0f,fmodf(fbPh_,1.0f),dt};
     if(!fb_){ fb_=new (std::nothrow) hbnf::FeedbackField(); if(!fb_) return; fb_->reset(); }
     fb_->step(in,fbs_);
     uint8_t buf[32*16*3]; fb_->out(buf);
@@ -1282,13 +1305,13 @@ class FoundationAnimartrix : public ANIMartRIX {
     deferOutput_=true;
     memset(canonicalMatrixPixels,0,sizeof(canonicalMatrixPixels));
     const float motion=(float)frame_->controls.motion/100.0f;
-    const float motionScale=0.10f+1.90f*motion*motion;
-    setSpeedFactor(((float)speed/128.0f)*motionScale);
+    const float motionScale=hbnfAutoOn?hbnfAutoSpeed:(0.10f+1.90f*motion*motion);
+    setSpeedFactor(((float)speed/128.0f)*motionScale*(hbnfAudioTime?(0.03f+1.05f*hbnfDrive):1.0f));
     {
       const uint32_t nowMs=millis(); float dt=lensLastMs_?(nowMs-lensLastMs_)/1000.0f:0.03f; lensLastMs_=nowMs;
       const AudioFeatures& af=runtime.audioFeaturesNow(); const AudioFrame& au=frame_->audio;
       hbnf::LensFeat li{au.bassPulse/255.0f,au.bassBody/255.0f,au.midPulse/255.0f,au.midBody/255.0f,au.treblePulse/255.0f,au.trebleBody/255.0f,au.transient/255.0f,au.energy/255.0f,au.slowEnergy/255.0f,
-        af.spectralBrightness/255.0f,af.spectralChange/255.0f,af.silenceConfidence/255.0f,dt};
+        af.spectralBrightness/255.0f,af.spectralChange/255.0f,af.silenceConfidence/255.0f,dt*(hbnfAudioTime?(0.03f+1.05f*hbnfDrive):1.0f)};
       stageDt_=dt; { hbnf::BeatIn bi{au.bassPulse/255.0f,au.midPulse/255.0f,au.treblePulse/255.0f,au.energy/255.0f,af.silenceConfidence>200,dt,nowMs}; hbnf::beat().update(bi); }
       { // music character (slow EMA, ~8 s) steers the generator's kernel pick; never excludes any kernel
         const float tI=0.6f*au.slowEnergy+0.4f*au.energy; const float tD=0.6f*af.spectralBrightness+0.4f*af.spectralChange*2.0f;
@@ -1296,8 +1319,8 @@ class FoundationAnimartrix : public ANIMartRIX {
         mI+=((af.silenceConfidence>200?60.0f:tI)-mI)*a; mD+=(tD-mD)*a;
         hbnf::hbnfMusI=(uint8_t)(mI<0?0:(mI>255?255:mI)); hbnf::hbnfMusD=(uint8_t)(mD<0?0:(mD>255?255:mD)); }
       const uint8_t lensVibe=(uint8_t)(frame_->vibe<5?frame_->vibe:1);
-      hbnf::LensSettings ls; ls.audioGain=audioGainQ8(frame_->controls.audioResponse)/256.0f;
-      { float eg=frame_->controls.energy/65.0f; ls.energyGain=eg>1.6f?1.6f:eg; }
+      hbnf::LensSettings ls; ls.audioGain=audioGainQ8(hbnfAutoOn?(uint8_t)hbnfAutoResp:frame_->controls.audioResponse)/256.0f;
+      { float eg=(hbnfAutoOn?hbnfAutoEnergy:frame_->controls.energy)/65.0f; ls.energyGain=eg>1.6f?1.6f:eg; }
       ls.profile=hbnf::lensProfileFromCode(frame_->variant.profile); ls.style=hbnf::lensStyleFromCode(frame_->variant.style);
       ls.amount=frame_->variant.amount/224.0f; if(ls.amount>1.3f)ls.amount=1.3f;
       lens_.update(kernel,lensVibe,li,ls);
@@ -1305,7 +1328,7 @@ class FoundationAnimartrix : public ANIMartRIX {
       hbnf::GenSet gs; gs.audioGain=ls.audioGain; gs.energyGain=ls.energyGain; gs.amount=ls.amount;
       gen_.governor(hbnfPacingEmaQ8?(float)hbnfPacingEmaQ8/256.0f:0.0f);
       gen_.update(kernel,lensVibe,gi,gs); genVibe_=lensVibe; hbnfGenLevel=gen_.level();
-      setSpeedFactor(((float)speed/128.0f)*motionScale*gen_.speedMul);
+      setSpeedFactor(((float)speed/128.0f)*(hbnfAutoOn?hbnfAutoSpeed:motionScale)*gen_.speedMul*(hbnfAudioTime?(0.03f+1.05f*hbnfDrive):1.0f));
     }
     const uint32_t kernelStart=hbnfCycles(); hbnfPerfWorking.inKernel=true;
     switch(kernel) {
@@ -1344,6 +1367,7 @@ class FoundationAnimartrix : public ANIMartRIX {
     if(deferOutput_) {
       const uint32_t colorStart=hbnfCycles();
       const uint8_t mix=frame_->variantMix;
+      const uint8_t mixE=(uint8_t)(255u-(((uint32_t)(255u-mix)*(255u-mix)*(255u-mix))/65025u));   // ease: the new animation is moving from the first instant, the frozen old frame only lingers underneath
       { const uint8_t ar=hbnfArchOf(frame_->variant.kernel);
         if(hbnfSubjectsOn&&ar!=255){ const hbnf::BeatTracker& b2=hbnf::beat(); const AudioFrame& a2=frame_->audio;
           hbnf::SubjIn sin{a2.bassPulse/255.0f,a2.midPulse/255.0f,a2.treblePulse/255.0f,a2.energy/255.0f,a2.bassBody/255.0f,a2.midBody/255.0f,a2.trebleBody/255.0f,b2.env,b2.bpm,b2.conf,b2.beatNow,b2.downbeatNow,b2.beatCount,stageDt_};
@@ -1355,14 +1379,14 @@ class FoundationAnimartrix : public ANIMartRIX {
             p=Rgb8((uint8_t)((r*mi)>>8),(uint8_t)((g*mi)>>8),(uint8_t)((bl*mi)>>8)); } } }
       for(uint16_t y=0;y<16;y++) for(uint16_t x=0;x<32;x++) {
         const uint16_t i=y*32u+x;
-        canonicalMatrixPixels[i]=blend(transitionFromPixels[i],canonicalMatrixPixels[i],mix);
+        canonicalMatrixPixels[i]=blend(transitionFromPixels[i],canonicalMatrixPixels[i],mixE);
         lensIn_[i]={canonicalMatrixPixels[i].r,canonicalMatrixPixels[i].g,canonicalMatrixPixels[i].b};
       }
       lens_.apply(lensIn_,lensOut_); hbnfAutoExpose(lensOut_);
       { const hbnf::BeatTracker& bt=hbnf::beat(); const AudioFeatures& af2=runtime.audioFeaturesNow();
-        float resp=frame_->controls.audioResponse/50.0f; if(resp<0.3f)resp=0.3f; if(resp>1.5f)resp=1.5f;
+        float resp=(hbnfAutoOn?hbnfAutoResp:frame_->controls.audioResponse)/50.0f; if(resp<0.3f)resp=0.3f; if(resp>1.5f)resp=1.5f;
         const float depth=(0.35f+0.65f*bt.conf)*resp*(1.0f-af2.silenceConfidence/255.0f)*hbnfBeatDepthMul(frame_->variant.kernel);
-        hbnf::StageIn si{(uint8_t)(frame_->vibe<5?frame_->vibe:1),depth,frame_->audio.treblePulse/255.0f,stageDt_,frame_->frame};
+        hbnf::StageIn si{(uint8_t)(frame_->vibe<5?frame_->vibe:1),depth,frame_->audio.treblePulse/255.0f,stageDt_,frame_->frame,hbnfDbgFlux[0],fmaxf(hbnfDbgFlux[1],hbnfDbgFlux[2]),fmaxf(hbnfDbgFlux[3],hbnfDbgFlux[4])};
         stage_.apply(reinterpret_cast<uint8_t*>(lensOut_),bt,si); }
       for(uint16_t y=0;y<16;y++) for(uint16_t x=0;x<32;x++) {
         const uint16_t i=y*32u+x;
@@ -1412,7 +1436,7 @@ class FoundationAnimartrix : public ANIMartRIX {
 
   hbnf::AnimartrixAudioBridge audio_{};
   hbnf::SceneEngine2 lens_{}; hbnf::FeedbackField* fb_=nullptr; hbnf::FbStyle fbs_{}; uint32_t fbLastMs_=0;
-  hbnf::GenDirector gen_{}; uint8_t genVibe_=1; hbnf::BeatStage stage_{}; float stageDt_=0.03f; hbnf::SubjectEngine subj_{}; uint8_t subjMask_[512]{};
+  hbnf::GenDirector gen_{}; uint8_t genVibe_=1; hbnf::BeatStage stage_{}; float stageDt_=0.03f; hbnf::SubjectEngine subj_{}; float fbPh_=0.0f; uint8_t subjMask_[512]{};
   hbnf::LRgb lensIn_[512]{},lensOut_[512]{};
   uint32_t lensLastMs_=0;
   const CanonicalFrame* frame_=nullptr;
@@ -2394,7 +2418,7 @@ class HbnfFoundationV1Usermod : public Usermod {
     h["transport"]="wled-native-ddp-unicast";
     h["effectId"]=foundationEffectId;
     h["scene"]=(uint8_t)c.scene;
-    h["vibe"]=(uint8_t)c.vibe;h["fw"]="g64";h["subj"]=hbnfSubjectsOn;h["bpm"]=(int)(hbnf::beat().bpm+0.5f);h["beatConf"]=(int)(hbnf::beat().conf*100.0f);
+    h["vibe"]=(uint8_t)c.vibe;h["fw"]="g73";h["atime"]=hbnfAudioTime;h["subj"]=hbnfSubjectsOn;h["bpm"]=(int)(hbnf::beat().bpm+0.5f);h["beatConf"]=(int)(hbnf::beat().conf*100.0f);
     h["activeVibe"]=(uint8_t)runtime.resolvedVibe();
     h["motion"]=c.motion;
     h["audioResponse"]=c.audioResponse;
@@ -2488,6 +2512,7 @@ class HbnfFoundationV1Usermod : public Usermod {
     audio["treble"]=a.treble;
     audio["volume"]=a.volume;
     audio["peak"]=a.peak;
+    { JsonArray ff=audio.createNestedArray("fft"); for(int i=0;i<16;i++)ff.add(hbnfDbgFft[i]); JsonArray fl=audio.createNestedArray("flux"); for(int i=0;i<5;i++)fl.add((int)(hbnfDbgFlux[i]*100.0f)); audio["musical"]=(int)(hbnfDbgMus*100.0f); audio["fluxBpm"]=(int)hbnfDbgBpm; audio["autoResp"]=(int)hbnfAutoResp; audio["autoSpd"]=(int)(hbnfAutoSpeed*100.0f); }
   }
 
   void readFromJsonState(JsonObject& root) override {
@@ -2538,6 +2563,7 @@ class HbnfFoundationV1Usermod : public Usermod {
     bool vibeChanged=false;
     if(!h["vibe"].isNull()) { Vibe requested;if(vibeFrom(h["vibe"],requested)&&requested!=c.vibe){runtime.selectVibe(requested,millis());renderChanged=true;vibeChanged=true;} }
     if(h.containsKey("synth")){int sn=h["synth"].isNull()?-1:h["synth"].as<int>();if(sn>=0&&sn<4){hbnfSynthT0=millis();hbnfSynthTrack=(int8_t)sn;}else hbnfSynthTrack=-1;renderChanged=true;}
+    if(h.containsKey("atime")){hbnfAudioTime=h["atime"].as<int>()!=0;renderChanged=true;}
     if(h.containsKey("subj")){hbnfSubjectsOn=h["subj"].as<int>()!=0;renderChanged=true;}
     if(h.containsKey("pin")){int pn=h["pin"].isNull()?-1:h["pin"].as<int>();hbnfPinKernel=(int8_t)((pn>=0&&pn<28)?pn:-1);hbnfQuickNext=true;hbnfRerollRequested=true;renderChanged=true;}
     if(h.containsKey("next")){hbnfQuickNext=true;hbnfRerollRequested=true;renderChanged=true;}

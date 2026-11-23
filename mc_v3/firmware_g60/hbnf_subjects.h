@@ -23,6 +23,7 @@ class SubjectEngine {
     const float dt = in.dt < 0.002f ? 0.002f : (in.dt > 0.08f ? 0.08f : in.dt);
     es_ += (in.energy - es_) * (1.0f - expf(-dt / 0.9f));
     follow_(p_[0], in.bass, dt); follow_(p_[1], in.mid, dt); follow_(p_[2], in.treble, dt); follow_(p_[3], in.beatEnv, dt);
+    { float d = p_[0] > p_[1] ? p_[0] : p_[1]; if (p_[2] * 0.7f > d) d = p_[2] * 0.7f; drv_ += (d - drv_) * (1.0f - expf(-dt / (d > drv_ ? 0.07f : 0.40f))); }   // sound-driven clock for every subject
     if (arch != lastArch_) { memset(trail_, 0, sizeof(trail_)); nRing_ = 0; lastArch_ = arch; }
     switch (arch) {
       case 0: blobs_(in, dt, mask, 4, 1.0f, 1.0f); break;
@@ -34,10 +35,11 @@ class SubjectEngine {
   }
 
  private:
-  float es_ = 0.3f, p_[4] = {0, 0, 0, 0}, th_[4] = {0.0f, 1.7f, 3.4f, 5.1f}, ph_[3] = {0, 2.1f, 4.2f}, ang_[4] = {0, 1.6f, 3.1f, 4.7f};
+  float drv_ = 0.0f, es_ = 0.3f, p_[4] = {0, 0, 0, 0}, th_[4] = {0.0f, 1.7f, 3.4f, 5.1f}, ph_[3] = {0, 2.1f, 4.2f}, ang_[4] = {0, 1.6f, 3.1f, 4.7f};
   uint8_t trail_[512]; uint32_t lastBc_ = 0; float prevBass_ = 0.0f, idle_ = 0.0f; uint8_t lastArch_ = 255;
   struct Ring { float x, y, age, life, str; } ring_[6]; uint8_t nRing_ = 0; float cool_ = 0.0f;
 
+  static float fg_(float x2) { return 1.0f / (1.0f + x2 + 0.5f * x2 * x2); }   // cheap gaussian-like falloff (no expf per pixel)
   static uint8_t q_(float v) { return (uint8_t)((v < 0 ? 0 : (v > 1 ? 1 : v)) * 255.0f + 0.5f); }
   static void follow_(float& s, float v, float dt) { const float d = s * expf(-dt / 0.14f); s = v > d ? v : d; }
   static float sstep_(float a, float b, float x) { float t = (x - a) / (b - a); t = t < 0 ? 0 : (t > 1 ? 1 : t); return t * t * (3.0f - 2.0f * t); }
@@ -45,10 +47,10 @@ class SubjectEngine {
 
   void blobs_(const SubjIn& in, float dt, uint8_t* m, int n, float speed, float size) {
     static const float w[4] = {0.71f, 0.53f, 0.91f, 0.37f}, ax[4] = {1.0f, 0.8f, 0.9f, 0.6f};
-    const float tempo = (in.bpm > 40.0f && in.conf > 0.3f) ? in.bpm / 120.0f : 1.0f;
+    
     float cx[4], cy[4], r2[4], sx[4], sy[4];
     for (int i = 0; i < n; i++) {
-      th_[i] += dt * w[i] * speed * tempo * (0.55f + 1.1f * es_);
+      th_[i] += dt * w[i] * speed * (0.03f + 1.0f * drv_);
       cx[i] = 16.0f + 12.0f * ax[i] * sinf(th_[i] + 0.9f * i);
       cy[i] = 8.0f + 5.0f * sinf(th_[i] * 1.31f + 1.7f * i);
       const float s = p_[i & 3] * (speed < 0.5f ? 0.45f : 1.0f);
@@ -68,7 +70,7 @@ class SubjectEngine {
   }
 
   void ribbons_(const SubjIn& in, float dt, uint8_t* m) {
-    for (int i = 0; i < 3; i++) ph_[i] += dt * (0.7f + 0.3f * i) * (0.5f + 1.5f * es_) * ((in.bpm > 40.0f && in.conf > 0.3f) ? in.bpm / 110.0f : 1.0f);
+    for (int i = 0; i < 3; i++) ph_[i] += dt * (0.7f + 0.3f * i) * (0.03f + 1.05f * drv_);
     float amp[3], th[3];
     for (int i = 0; i < 3; i++) { const float s = p_[i]; amp[i] = 2.8f + 3.2f * s; th[i] = 1.5f + 1.9f * s; }
     for (int x = 0; x < 32; x++) {
@@ -76,7 +78,7 @@ class SubjectEngine {
       for (int i = 0; i < 3; i++) yc[i] = 8.0f + (i - 1) * 2.4f + amp[i] * sinf(0.21f * (1.0f + 0.35f * i) * x + ph_[i]) + 0.9f * sinf(0.33f * x - ph_[i] * 1.3f);
       for (int y = 0; y < 16; y++) {
         const float py = y + 0.5f; float v = 0.0f;
-        for (int i = 0; i < 3; i++) { const float d = (py - yc[i]) / th[i]; const float e = expf(-d * d); if (e > v) v = e; }
+        for (int i = 0; i < 3; i++) { const float d = (py - yc[i]) / th[i]; const float e = fg_(d * d); if (e > v) v = e; }
         m[y * 32 + x] = q_(v);
       }
     }
@@ -89,7 +91,7 @@ class SubjectEngine {
     for (int i = 0; i < 512; i++) trail_[i] = (uint8_t)((float)trail_[i] * dec);
     const float head = 1.0f + 1.5f * in.beatEnv;
     for (int c = 0; c < 4; c++) {
-      const float dir = (c & 1) ? -1.0f : 1.0f; ang_[c] += dt * rev * dir * (0.8f + 0.25f * c) * (0.8f + 0.5f * es_);
+      const float dir = (c & 1) ? -1.0f : 1.0f; ang_[c] += dt * rev * dir * (0.8f + 0.25f * c) * (0.03f + 1.05f * drv_);
       const float rx = (6.0f + 3.2f * c) * (1.0f + 0.28f * in.bassBody + 0.2f * p_[0]);
       const float ry = (3.0f + 1.3f * c) * (1.0f + 0.2f * in.midBody);
       const float tilt = 0.35f * c, ca = cosf(ang_[c]), sa = sinf(ang_[c]);
@@ -98,7 +100,7 @@ class SubjectEngine {
       const int x0 = (int)(hx - 3), x1 = (int)(hx + 3), y0 = (int)(hy - 3), y1 = (int)(hy + 3);
       for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) {
         if (x < 0 || x > 31 || y < 0 || y > 15) continue;
-        const float dx = x + 0.5f - hx, dy = y + 0.5f - hy, g = expf(-(dx * dx + dy * dy) / (head * head));
+        const float dx = x + 0.5f - hx, dy = y + 0.5f - hy, g = fg_((dx * dx + dy * dy) / (head * head));
         const uint8_t gq = q_(g); if (gq > trail_[y * 32 + x]) trail_[y * 32 + x] = gq;
       }
     }
@@ -109,7 +111,7 @@ class SubjectEngine {
     cool_ -= dt;
     const bool newBeat = in.beatCount != lastBc_; lastBc_ = in.beatCount;
     const float rise = in.bass - prevBass_; prevBass_ = in.bass; idle_ += dt;
-    const bool spawn = cool_ <= 0.0f && ((newBeat && in.conf > 0.25f) || (rise > 0.10f && in.bass > 0.22f) || in.bass > 0.55f || in.beat || idle_ > 0.9f);
+    const bool spawn = cool_ <= 0.0f && ((newBeat && in.conf > 0.25f) || (rise > 0.10f && in.bass > 0.22f) || in.bass > 0.55f);
     if (spawn) idle_ = 0.0f;
     if (spawn) {
       Ring r; const uint32_t h = hash_(in.beatCount * 2654435761u + 77u);
@@ -125,10 +127,11 @@ class SubjectEngine {
       for (int i = 0; i < nRing_; i++) {
         const Ring& r = ring_[i]; const float dx = px - r.x, dy = (py - r.y) * 1.15f, d = sqrtf(dx * dx + dy * dy);
         const float rad = r.age * sp, w = 0.9f + 0.7f * r.str, e = (d - rad) / w, fade = 1.0f - r.age / r.life;
-        float t = expf(-e * e) * fade * (0.55f + 0.45f * r.str);
-        const float core = (r.age < 0.25f) ? (1.0f - r.age * 4.0f) * expf(-d * d / (4.0f + 6.0f * r.str)) : 0.0f;   // origin flash
+        float t = fg_(e * e) * fade * (0.55f + 0.45f * r.str);
+        const float core = (r.age < 0.25f) ? (1.0f - r.age * 4.0f) * fg_(d * d / (4.0f + 6.0f * r.str)) : 0.0f;   // origin flash
         t += core; if (t > v) v = t;
       }
+      { const float gx = px - 16.0f, gy = (py - 8.0f) * 1.3f; const float rest = fg_((gx * gx + gy * gy) / 26.0f) * (0.22f + 0.45f * drv_); if (rest > v) v = rest; }   // resting core: never an empty screen between hits
       m[y * 32 + x] = q_(v);
     }
   }
