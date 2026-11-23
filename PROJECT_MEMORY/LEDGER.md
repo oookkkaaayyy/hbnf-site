@@ -121,6 +121,11 @@ OPEN
 - MC v69 (44px input floor, Messages portrait tidy, profile overlay fixes, arcade tab fit) is merged in the repo; bundle _mc/site69.tgz + script 1810_deploy69.sh prepared. Opal deploy is PENDING: the Mac bridge was disconnected for the whole second half of the session. Live Opal still runs v68.
 - READY, NOT DEPLOYED: live-snapshot pages (defenses, header tools dropdown at all widths, palx skip) for the hbnf worker.
 
+## 2026-11-23 MC v72 DEPLOYED to the Opal (verified)
+- Andrew's iPad photo (IMG_3689) showed a light, colour-inverted Mission Control at ~1024x768. Evidence it was Invert Colors, not light mode: Ocean swatch orange, Matrix button purple, clay outline blue. The served files were already the dark v68 layout. Repo has never had a light variant.
+- v72: `@media (inverted-colors:inverted)` counter-filter in family.css, color-scheme meta + inline dark html background on every page, UV Bar/Rim are small-caps captions, identical card headings, no mid-word "Bea/t". iPad fix on the device itself: Settings > Accessibility > Display & Text Size > Invert Colors off.
+- Guard: viewports ipad-4x3-l (1024x768), ipad-4x3-p (768x1024) and Safari-toolbar variants; MC runs under OS light and dark (`~light` suffix) and FAILS with `not-dark` if any page is not dark. 465 runs, 0 failures.
+- Deployed via Mac agent (1810 = v69, 1820 = v72, backups opal_backup_pre_v69/v72). Live files fetched over HTTP and compared with the bundle: all SAME except index/messages/admin, which differ only by the injected RSEC. HTML is served no-store; css/js bust by ?v=72.
 ## 2026-11-23 g74 treble fix (PREPARED, NOT FLASHED)
 - Cause of missing treble: cart mic path + AR scaling leave bins 9-15 at 0 for 90%+ of full-range music (Andrew confirmed JBLs are full range). Fix: per-bin tilt in AudioReactive postProcessFFTResults (mc_v3/firmware_g60/audio_reactive_g74.patch.py), cart AR cfg AGC 0 / gain 64 / squelch 0 / scale 0, Flux16 min bin range 22->10.
 - Status: source committed; cart cfg already changed live (prior cfg in elite_cfg_pre_scale.json on the Mac). Build+flash and silent-noise/synth verification pending: Mac bridge offline. Retry scheduled (trigger trig_01BZrHQiFo2Zk9k1rM1RRcJR). MC v69 deploy also pending (bundle site69.tgz + 1810_deploy69.sh).
