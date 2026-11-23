@@ -66,3 +66,4 @@
 
 ## Layout guard (2026-11-23)
 - scripts/layout_guard/{guard.mjs,checks.js,server.mjs,sites.mjs,viewports.mjs,apply_defenses.mjs,hbnf_defenses.css,mocks/,fixtures/,README.md}; mc_v3/deploy_gate.sh; .github/workflows/layout-guard.yml; Mac scripts work/agent/mac_inbox/1800-1802; backups work/_mc/opal_backup_pre_v68*.tgz.
+- hbnf-oneoff worker source notes: worker/hbnf-oneoff/README.md (scorecard support, rollback version).

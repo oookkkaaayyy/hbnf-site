@@ -161,3 +161,4 @@ Trace the original photo edge (no generated arm model) for any stencil from a cu
 
 ## 2026-11-23 treble via AR tilt, not mic/speaker change
 Decision: fix at the AR FFT stage (tilt + scale 0 + AGC 0), then lower Flux16 min range; verify silent-room bins stay ~0 (nylon-jacket rule) before declaring done. Rollback: g73 image + elite_cfg_pre_scale.json.
+2026-11-23 | One-off round tool accepts shared UDisc scorecard links (scorecards/scorecard_...) so a live round can feed the Matrix without an event; worker hbnf-oneoff patched live, MC paste box change committed, deploy to Opal pending cart access | Andrew, current chat | worker/hbnf-oneoff/README.md
