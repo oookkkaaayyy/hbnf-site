@@ -24,6 +24,7 @@ D1 LR data quality PARTIAL (8 disabled sources are policy-gated on organizer fee
 E1 final audit and fresh-chat tests PARTIAL (live audit 2026-11-21 20:50 done; issue triage read 2026-11-21: #161 closed, #10 #62 #115 #116 #147 #162 open and unchanged; live /hbnf-season 200; full audit and fresh-chat tests still to do Mon)
 
 ## RUN LOG (newest first)
+- 2026-11-22 23:40 PT run 34: Mac folder granted, Opal SSH ok (up 45 min, internet 0% loss, relay and netwatch running), Elite and aux /json/info 200. LOCK empty. No task unblocked: A4 hotspot and A5 eyes-on owner-gated, C1/C2/D1 spend or outside contact, E1 is Mon. Lock not taken. PARTIAL.
 - 2026-11-22 22:40 PT run 33: Mac folder granted, Opal SSH ok (up 5h16, internet 0% loss), Elite and aux /json/info 200. LOCK empty. No task unblocked: A4 hotspot and A5/g64f eyes-on owner-gated, C1/C2/D1 spend or outside contact, E1 is Mon. Lock not taken. PARTIAL.
 - 2026-11-22 21:40 PT run 32: Mac folder granted, Opal SSH ok (up 4h16, internet 0% loss), Elite and aux /json/info 200 (fw 16.0.1). LOCK empty. No task unblocked: A4 hotspot and A5/g60/g61 eyes-on owner-gated, C1/C2/D1 spend or outside contact, E1 is Mon. Lock not taken. PARTIAL.
 - 2026-11-22 20:40 PT run 30: Mac folder access granted but Opal 192.168.77.1 SSH timed out (port 22) and Elite/aux /json/info unreachable (000): Mac is not on the cart network (as runs 22 to 26). A3 to A5 cannot be checked; recorded. No other task unblocked (A4 hotspot and A5 eyes-on owner-gated, C1/C2/D1 spend or outside contact, E1 is Mon). Lock not taken. PARTIAL.
