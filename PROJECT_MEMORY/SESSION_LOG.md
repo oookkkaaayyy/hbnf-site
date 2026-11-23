@@ -160,3 +160,4 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-23 PT | UV independent control | Split the combined UV card into Bar and Rim rows in Mission Control v67 and deployed to the Opal.
 2026-11-23 01:40 PT | foundations | run 36 read-only check, no changes | Opal up 2h45, sites 200 | none | E1 Mon afternoon
 2026-11-23 | dye-tool worker | hbnf-disc-dye-preview PR 5 merged: render v13 (molds, lighting, organic edges, 4 new patterns, phone grid overflow fix), before/after in docs/changelog. Next: port render to local-roots Dye lab, stencil shapes, translucent transmission render, more challenger rounds.
+2026-11-23 PT | layout guard | Built scripts/layout_guard, fixed MC v68 (deployed), hbnf pages (ready, not deployed), local-roots PR 326 merged; dye preview and profile/ pages open.

@@ -21,6 +21,7 @@
 - Never overstate what the stencil tool or any feature can do in UI, previews or screenshots; show real output; label mocked content plainly.
 
 ## Engineering
+- LAYOUT GUARD (Andrew 2026-11-23, nonnegotiable): text overlapping buttons, text clipped or overflowing its container, content leaving its panel or the screen, controls cut off at the bottom, tiny or touching tap targets recur on nearly every redesign and he must never have to report them. Every UI change on every site (Mission Control, hbnf-site pages, Local Roots, D&U, dye preview) must pass `npm run guard:layout` (hbnf-site scripts/layout_guard) BEFORE any UI claim, PR or deploy; deploys are blocked when it fails. Fix at the shared-CSS level. Report the guard result line in the first reply about any UI work.
 - Claude owns UX/UI and engineering across LR, D&U and HBNF. Prefer a surgical root-cause fix over observe-and-repeat. Rebuild rather than polish a bad foundation.
 - Automation must be lean plain scripts on free services, not AI. At most one notification per real incident.
 - Every prompt for ChatGPT/Codex/Claude must be self-contained, require no manual setup from him, and state whether to use a new Work, Codex or regular Chat conversation. Goal-ledger format: end goal, metric now vs target, this pass, time budget, stop rule (two zero-progress passes), short report.

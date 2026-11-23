@@ -1,0 +1,58 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as mc from './mocks/mc.mjs';
+import * as hb from './mocks/hbnf.mjs';
+import * as live from './mocks/live.mjs';
+const here = path.dirname(fileURLToPath(import.meta.url));
+export const REPO = path.resolve(here, '../..');
+export const SIB = path.resolve(REPO, '..');
+const ALL_MC = mc.scenarioNames;
+const mcReady = "document.querySelector('#conn.good,#st.good')";
+// A page entry: { path, name, scenarios, steps, ready }   steps: [{name, click, close} | {name, clickEach}]
+// (clicks open sheets / tabs so those states are checked too)
+export const SITES = {
+  mc: {
+    id: 'mc', root: path.join(REPO, 'mc_v3/site'), mount: '/mission-control-local/', handler: mc.handler, ready: mcReady,
+    pages: [
+      { path: 'index.html', name: 'dashboard', scenarios: ALL_MC, steps: [{ name: 'base' }, { name: 'more', click: '#advBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'text', click: '#txBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'round', click: '#rdBtn', scope: '.sheet.open .sp', close: '.sx' }] },
+      { path: 'messages.html', name: 'messages', scenarios: ['live', 'none'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
+      { path: 'play/index.html', name: 'arcade', scenarios: ['live', 'nocart'], steps: [{ name: 'gate' }, { name: 'pick', actions: [{ fill: '#gi', value: 'Maximiliano Fernandez' }, { press: 'Enter' }, { wait: 600 }] }, { name: 'leaderboard', actions: [{ click: '#lbb' }, { wait: 600 }] }] },
+      { path: 'guest/index.html', name: 'guest', scenarios: ['live', 'nocart'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
+      { path: 'stats/index.html', name: 'stats', scenarios: ['live', 'nointernet'], steps: [{ name: 'base' }, { name: 'hub', clickEach: 'button[data-h]' }, { name: 'tab', clickEach: 'button[data-t]' }] },
+      { path: 'admin/index.html', name: 'admin', scenarios: ['live'] },
+      { path: 'classic.html', name: 'classic-redirect', scenarios: ['live'], noLarge: true },
+      { path: 'games.html', name: 'games-redirect', scenarios: ['live'], noLarge: true },
+      { path: 'v2/index.html', name: 'v2-redirect', scenarios: ['live'], noLarge: true },
+    ],
+  },
+};
+
+// HBNF public site (repo root pages). Served from the repo; league_state comes from fixtures/league_state.json.
+SITES.hbnf = {
+  id: 'hbnf', root: REPO, mount: '/', handler: hb.handler, settle: 900,
+  pages: [
+    { path: 'index.html', name: 'home', scenarios: ['live', 'empty'] },
+    { path: 'glow.html', name: 'glow', scenarios: ['live', 'empty'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
+    { path: 'skins.html', name: 'skins', scenarios: ['live', 'empty'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
+    { path: 'skills.html', name: 'skills', scenarios: ['live'] },
+    { path: 'random.html', name: 'random', scenarios: ['live'] },
+    { path: 'admin.html', name: 'admin', scenarios: ['live'] },
+    { path: 'tag-challenge.html', name: 'tag-challenge', scenarios: ['live'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
+  ],
+};
+
+// Local Roots + Dyed & Unattached: the React app is built by the local-roots repo, so this site runs against a deployed URL
+// (production by default; pass --base-url https://<branch>.local-roots.pages.dev/ to check a Cloudflare Pages preview before merging).
+const LRP = (p, name, extra = {}) => ({ path: p, name, scenarios: ['live'], ...extra });
+SITES.lr = {
+  id: 'lr', base: 'https://localrootsdg.com/', handler: live.handler, optional: true, settle: 1500,
+  pages: [LRP('', 'home'), LRP('events', 'events'), LRP('hb-night-flyers', 'hbnf'), LRP('weather', 'weather'), LRP('hbnf-season/', 'season'),
+    LRP('dyed-and-unattached', 'du'), LRP('dyed-and-unattached/stencil', 'du-stencil'), LRP('events/hbnf-glow-2026-07-18', 'event-detail')],
+};
+
+// Disc Dye Optical Path Studio preview (separate repo oookkkaaayyy/hbnf-disc-dye-preview, static dist/). Run with
+// DYE_ROOT=/path/to/hbnf-disc-dye-preview/dist  node scripts/layout_guard/guard.mjs --site dye
+SITES.dye = {
+  id: 'dye', root: process.env.DYE_ROOT || '/home/claude/hbnf-disc-dye-preview/dist', mount: '/', handler: live.handler, settle: 900, optional: true,
+  pages: [{ path: 'index.html', name: 'studio', scenarios: ['live'] }],
+};

@@ -12,7 +12,10 @@
     "backup:list": "node scripts/restore-live-state.mjs list",
     "test:tag-challenge": "node scripts/test-tag-challenge.mjs",
     "test:udisc-worker": "node scripts/test-udisc-worker.mjs",
-    "check": "npm run validate && npm run test:tag-challenge && npm run test:udisc-worker && npm run build",
+    "guard:layout": "node scripts/layout_guard/guard.mjs",
+    "guard:layout:full": "node scripts/layout_guard/guard.mjs --full",
+    "guard:mc": "node scripts/layout_guard/guard.mjs --site mc",
+    "check": "npm run validate && npm run test:tag-challenge && npm run test:udisc-worker && npm run guard:layout && npm run build",
     "deploy:preview": "npm run check && wrangler versions upload",
     "deploy:production": "npm run check && wrangler deploy"
   },

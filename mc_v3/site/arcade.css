@@ -1,7 +1,7 @@
 /* Arcade, shared by Arcade and Guest pages */
 .lead{font-size:1em}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;height:3.2em;padding:0 1.2em;border-radius:calc(var(--r) - 4px);border:1px solid var(--line);background:var(--raised);font-size:1.05em;font-weight:700}
-.btn:active:not(:disabled){filter:brightness(1.15)}.btn.primary{background:rgba(142,155,108,.72);border-color:rgba(142,155,108,.72);color:#150d07}
+.btn:active:not(:disabled){filter:brightness(1.15)}.btn.primary{background:var(--acc);border-color:var(--acc);color:#150d07}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:.6em}.wide{width:100%;max-width:24em}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin:0;padding:0;list-style:none;flex:none}
 .steps li{display:flex;align-items:center;gap:.6em;padding:.55em .75em;border-radius:calc(var(--r) - 4px);background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.9em;font-weight:600;min-width:0;white-space:nowrap}
@@ -33,7 +33,7 @@
 .mh{display:flex;align-items:center;justify-content:space-between;gap:.6em;flex:none}
 .who{display:flex;align-items:center;gap:.5em;min-width:0}.wn{font-weight:700;font-size:1.1em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wp{font-size:.7em;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:.1em .6em}
-.lk{background:none;border:0;color:var(--acc);font-weight:700;padding:.4em .2em;text-decoration:underline;text-underline-offset:.2em}.big2{align-self:center;padding:.6em 1em}
+.lk{flex:none;white-space:nowrap;background:none;border:0;color:var(--acc);font-weight:700;padding:.4em .2em;text-decoration:underline;text-underline-offset:.2em}.big2{align-self:center;padding:.6em 1em}
 .btn.sm{height:2.5em;font-size:.95em;padding:0 1em}
 .small{margin:0;font-size:.85em;color:var(--muted);max-width:26em}
 .h2{margin:0 0 .4em;font-size:1.3em;color:var(--text)}
@@ -55,7 +55,7 @@ html.playing,html.playing body{overflow:hidden}
 .lr{display:grid;grid-template-columns:2.2em 1fr auto;gap:.6em;align-items:center;padding:.6em .8em;border-radius:calc(var(--r) - 6px);background:var(--surface);border:1px solid var(--line);flex:none;color:var(--text)}
 .lr.me{border-color:var(--acc);background:var(--acc-bg)}.lr .pl{color:var(--muted);font-weight:700}.lr .nm{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lr .vl{font-weight:700}
 .lbl>.lead{margin:auto;text-align:center}
-@media (max-width:420px){.lbg .t{font-size:.74em;padding:.3em .2em}}
+@media (max-width:420px){.lbg .t{font-size:max(.8em,11.5px);padding:.3em .2em}}
 .center.gate{justify-content:flex-start;padding-top:10vh}
 
 /* three-way game card: Practice / Play / 2 players */
