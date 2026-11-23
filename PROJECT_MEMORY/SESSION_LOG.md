@@ -129,3 +129,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-22 15:40 PT | run 28 | B4 restore diff DONE: newest backup identical to live league_state (read-only CTE) | execute_sql | none | E1 Mon
 2026-11-22 PT | LR data quality close-out | LR PR 316 merged (coverage watch, gate, integrity v15 sync), review items resolved with evidence, 6 missing events added via candidate pipeline, counts in LEDGER | DB changes also applied live via execute_sql after an apply_migration prompt timeout; repo migration 20261122230000 records them | next: none required
 2026-11-22 PT | LR dye | PR 313 and 317: dataset, evals, transmission fix, plastic table, fluorescence priors | CI green, 57 tests | revert PR 317 | photo refinement optional
+
+2026-11-23 00:10 UTC | follow-up | LR PR 318 (Finals tab, heading order); restore diff passed (backup 97 equals live); v10 verified current | none | owner items only

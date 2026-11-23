@@ -19,7 +19,7 @@ DONE
 - Season rules (Andrew 2026-11-21): season Jan 1 to Dec 31 (2026 is the first); 2026-07-18 and 2026-08-22 count; trophy = lowest average to par per round; qualify at rounds >= ceil(season rounds / 3) (min 3); most-rounds recognition separate. Page https://localrootsdg.com/hbnf-season/ (tabs Live, Trophy, Awards, Season; labelled "Stats"), local-roots PR 299/310.
 - Profiles on hbnightflyers.com (live via hbnf-edge only): tappable names, picker, ?week= and ?player= deep links, disc avatars, shared photo upload (player_avatars), share card with link, inline stat leaderboards, ties as T<n>. hbprofile.js sha guard ecd02d0fe5b4: the v2 patch block is last in pf(); if the edge blob is rebuilt from repo, delete all runtime patches. Rollbacks hbnf-edge-prev..prev6.
 OPEN
-- Finals format and qualifiers (Andrew: first Tuesday after new year if in town, else next Tuesday; format undecided). Recommendation recorded in DECISIONS 2026-11-22; not built.
+- Finals: BUILT 2026-11-22 (LR PR 318, live at https://localrootsdg.com/hbnf-season/#finals): field = top 8 qualified by season average to par (ties at 8th included), date = first Tuesday after New Year (2027-01-05 for 2026); verified live in Chrome (Carlos, Quiotee, Jason, Andrew, Dylan, Matt, Fox, Kyle). Andrew can still change the format; it is a recommended default (DECISIONS). Trophy Race tab (#200) already live.
 - Durable unsent-draft queue across cold reopen on /glow (nice to have). hbnf_buy_tag_v1 not wired to any page (needs a live-worker or admin caller).
 - League backup restore test DONE 2026-11-22 15:40 PT: read-only CTE diff (no DROP, no writes) of newest hbnf_league_daily_backup row (taken 23:30Z, 94 rows total) against live league_state: 4 of 4 top-level keys equal, state_json identical, 29,460 bytes each, source_updated_at equals live updated_at (23:06:10Z).
 
@@ -35,7 +35,7 @@ OPEN
 ## 3. Local Roots (lane D) and weather
 DONE
 - 255 events, ~243 published (2026-11-21); 30 sources (22 enabled; 8 disabled deliberately pending organizer permission); recurring series engine; publication tiers. lr-sync-hbnf v10 (Tuesday Glow template) healthy. Weather: 18+ filter, 70 courses (44 at 18+, PR 302/304+). D1 null course rows filled from first-party league pages (Andrew: keep). PR 191 closed (events already published).
-- Accessibility: axe-core (WCAG 2 A/AA, 2.1, 2.2 AA including target size and contrast, plus best-practice) on 8 routes (/, /events, /submit-event, /weather, /hbnf-season/, D&U home, stencil, dye lab) at 390 and 1280 px, light and dark, run against production 2026-11-22: zero WCAG violations. Best-practice items fixed in LR PR 314 (page header region, unique HBNF link nav labels). Remaining best-practice: one heading-order on mobile event cards. CSS !important consolidation DONE (PR 308; 4 remain, justified).
+- Accessibility: axe-core (WCAG 2 A/AA, 2.1, 2.2 AA including target size and contrast, plus best-practice) on 8 routes (/, /events, /submit-event, /weather, /hbnf-season/, D&U home, stencil, dye lab) at 390 and 1280 px, light and dark, run against production 2026-11-22: zero WCAG violations. Best-practice items fixed in LR PR 314 (page header region, unique HBNF link nav labels). Mobile heading-order fixed in PR 318 (Upcoming events h2 visually hidden, not display none). CSS !important consolidation DONE (PR 308; 4 remain, justified).
 OPEN (another agent owns the LR data pipeline; do not touch from other lanes)
 - Real-device iOS checks (owner). LR data quality: see the 2026-11-22 DATA QUALITY entry (DONE).
 
@@ -53,7 +53,7 @@ OPEN
 - PROJECT_MEMORY canonical; mandate installed in hbnf-site and local-roots AGENTS.md/CLAUDE.md, hooks, PR template, auto-log Action, Codex global AGENTS.md, ChatGPT projects, Claude.ai project, Claude memory, Drive START_HERE.
 
 ## 6. Repo hygiene (verified 2026-11-22 23:20Z)
-- local-roots: closed today with evidence comments (branches kept): issues #147 #115; PRs 149 151 192 117 121 (superseded). Open issues #162 (data, other agent), #116 (cart hotspot test), #62 (dye), #10 (umbrella, status comment). Open draft PRs 201 198 170 (dye evidence, other agent), 163 (events P0, other agent), 123 (integrity watchdog lazy bundles, unreviewed). Merged today: #312 (C3), #314 (a11y).
+- local-roots: closed today with evidence comments (branches kept): issues #147 #115; PRs 149 151 192 117 121 (superseded). Open issues #162 (data, other agent), #116 (cart hotspot test), #62 (dye), #10 (umbrella, status comment). Open draft PRs 201 198 170 (dye evidence, other agent), 163 (events P0, other agent), 123 (integrity watchdog lazy bundles, unreviewed). Merged today: #312 (C3), #314 (a11y), #318 (Finals tab, heading order). du-stencil-gen v10 confirmed current and ACTIVE (v9 placeholder was replaced within ~30 s).
 - hbnf-site: PR 33 is a stale sprint-run note; superseded by this rewrite.
 - Never deploy hbnf-site to the live hbnf worker. Main is protected in both repos (PR flow in INVENTORY).
 
