@@ -141,3 +141,4 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 2026-11-22 PT | D&U dye pen fill question | Verified current Tandy 2098-07 and Deco Cuir fill instructions; provided exact tip-assembly removal and priming steps | docs-only, no hardware manipulation | none | owner to try pen
 2026-11-22 PT | D&U Onyx 11mL | Published measured-batch recipe scaled from 2026 ProChem instructions (0.093 tsp / 11 mL); no production or hardware change | manufacturer PDF | none | owner first test
+2026-11-22 PT | D&U Onyx 0.25g trial | Recorded owner's switch to fresh 11 mL batch and 0.25 g estimated starting dose; clarified exact mass conversion not established | ProChem manufacturer and independent powder-density observations | none | owner first pen test
