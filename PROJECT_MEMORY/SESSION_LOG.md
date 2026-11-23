@@ -143,3 +143,4 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-22 PT | D&U Onyx 11mL | Published measured-batch recipe scaled from 2026 ProChem instructions (0.093 tsp / 11 mL); no production or hardware change | manufacturer PDF | none | owner first test
 2026-11-22 PT | D&U Onyx 0.25g trial | Recorded owner's switch to fresh 11 mL batch and 0.25 g estimated starting dose; clarified exact mass conversion not established | ProChem manufacturer and independent powder-density observations | none | owner first pen test
 2026-11-22 PT | D&U Onyx 60 mL recipe | 11 mL provisional trial superseded by owner choice of 60 mL batch, same estimated concentration 1.36 g/60 mL for multiple Tandy pen tips and refills | current chat | none | first physical marker test
+2026-11-22 21:40 PT | sprint run 32 | cart reachable, health check only, no changes | Opal SSH, Elite/aux 200 | none | E1 Mon
