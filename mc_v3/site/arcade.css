@@ -68,3 +68,4 @@ html.playing,html.playing body{overflow:hidden}
 .over .top{width:100%;max-width:24em;display:flex;flex-direction:column;gap:.3em}.over .tt{font-size:.8em;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left}
 .over .top .lr{grid-template-columns:2em 1fr auto;padding:.45em .7em}
 .over{gap:.7em}
+html body .lbg .t,html body .lbg button{padding-left:.2em;padding-right:.2em;white-space:normal;min-width:0;overflow-wrap:anywhere;font-size:max(.78em,11px)}
