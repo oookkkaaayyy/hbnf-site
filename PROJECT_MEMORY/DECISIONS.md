@@ -129,3 +129,4 @@ Trace the original photo edge (no generated arm model) for any stencil from a cu
 2026-11-22 | Blend law stays Kubelka-Munk additive K/S (held-out CV on 890 mixing rows); closed superseded LR PRs 170 and 198 | Andrew task brief via coordinator
 
 2026-11-22 | Further dye-model experiments (rim dye path, base hue nudges) rejected for lack of measurable gain; logged in docs | Andrew task brief via coordinator
+2026-11-22 | D&U disc-dye pen ownership: Andrew says "I got the Tandy ones" and requests a complete use guide. Do not propose repurchasing markers; treat acetone mixture/long-term pen storage as an initial test, not proven safe indefinitely | Andrew, current chat
