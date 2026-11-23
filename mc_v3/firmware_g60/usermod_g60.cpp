@@ -19,6 +19,7 @@
 #include <ANIMartRIX.h>
 #include "hbnf_gen_director.h"
 #include "hbnf_structure.h"
+#include "hbnf_subjects.h"
 #include <string.h>
 #if defined(HBNF_R6_FRAME_CONTEXT_TRACE)
 #include "hbnf_outlier_trace.h"
@@ -723,6 +724,49 @@ static constexpr uint32_t HBNF_PACING_MAX_FRAME_MS=50u;   // below 20 FPS = too 
 static constexpr uint16_t HBNF_PACING_MIN_FRAMES=20u;
 static volatile bool hbnfRerollRequested=false;
 static volatile bool hbnfQuickNext=false;
+static volatile int8_t hbnfPinKernel=-1;
+static volatile bool hbnfSubjectsOn=true;
+// g63: per-kernel subject archetype (255 = kernel already has its own subject) and beat-layer depth.
+static inline uint8_t hbnfArchOf(uint8_t k){ static const uint8_t A[28]={3,255,1,255,255,255,255,255,4,255,0,2,255,4,255,255,255,0,0,1,3,255,3,255,255,255,255,2}; return k<28?A[k]:255; }
+static inline float hbnfBeatDepthMul(uint8_t k){ if(hbnfArchOf(k)!=255)return 0.10f; static const uint32_t NAT=(1u<<1)|(1u<<3)|(1u<<4)|(1u<<5)|(1u<<6)|(1u<<7)|(1u<<9)|(1u<<12)|(1u<<14)|(1u<<16)|(1u<<21)|(1u<<23)|(1u<<24)|(1u<<25)|(1u<<26); return (k<28&&((NAT>>k)&1u))?0.20f:0.60f; }
+// g63: Auto picks by subject type: rhythmic mid-tempo -> blobs/rings, fast/loud -> geometry, sustained/quiet -> ribbons/lava/aurora/embers.
+static uint8_t hbnfRecentK[8]; static uint8_t hbnfRecentN=0;
+static uint8_t hbnfAutoKernel(uint8_t cand,uint32_t now,float bpm,float conf,float en,uint8_t vibe){
+  static const uint8_t RH[]={3,9,25,10,18,17,8,4,14,0}; static const uint8_t FA[]={7,24,6,4,0,13,20,22,1,16}; static const uint8_t AT[]={5,12,2,19,11,27,26,23,21,15};
+  const uint8_t* P=AT; uint8_t n=10;
+  // vibe (the music reader's verdict) picks the family; a confident tempo can override it
+  if(vibe==2||vibe==3)P=FA; else if(vibe==1)P=RH;
+  if(conf>0.45f){ if(bpm>=140.0f)P=FA; else if(bpm>=85.0f)P=RH; else P=AT; }
+  if(en>0.8f)P=FA;
+  const uint32_t slow=hbnf::slowKernelMask();
+  auto ok=[&](uint8_t k){ if((slow>>k)&1u)return false; for(uint8_t i=0;i<hbnfRecentN;i++)if(hbnfRecentK[i]==k)return false; return true; };
+  uint8_t pick=255;
+  for(uint8_t i=0;i<n;i++)if(P[i]==cand&&ok(cand)){pick=cand;break;}
+  if(pick==255){ const uint8_t off=(uint8_t)((now*2654435761u)>>24)%n; for(uint8_t j=0;j<n;j++){ const uint8_t k=P[(off+j)%n]; if(ok(k)){pick=k;break;} } }
+  if(pick==255)pick=cand;
+  if(hbnfRecentN<6)hbnfRecentK[hbnfRecentN++]=pick; else { memmove(hbnfRecentK,hbnfRecentK+1,5); hbnfRecentK[5]=pick; }
+  return pick;
+}
+static volatile int8_t hbnfSynthTrack=-1; static uint32_t hbnfSynthT0=0; static uint8_t hbnfSynthFft[16]; static float hbnfSynthVol=0; static bool hbnfSynthPeak=false;
+static inline float hbnfSEnv(float t,float period,float decay,float off=0.0f){ float ph=fmodf(t-off+period*8.0f,period); return expf(-ph*decay); }
+static void hbnfSynthFill(uint32_t now){ // deterministic test music for tuning: drives the real audio pipeline with no sound in the room
+  const float t=(float)(now-hbnfSynthT0)*0.001f; float v[16]; for(int i=0;i<16;i++)v[i]=0.04f; float pk=0.0f;
+  switch(hbnfSynthTrack){
+   case 0:{ const float bt=60.0f/124.0f; const float sec=fmodf(t,bt*128.0f)/(bt*32.0f); const bool brk=sec>=3.0f&&sec<3.25f; const float k=brk?0.0f:hbnfSEnv(t,bt,15.0f);
+     const float hat=(sec>=1.0f)?hbnfSEnv(t,bt,38.0f,bt*0.5f):0.0f; const float clap=(sec>=1.0f)?hbnfSEnv(t,bt*2.0f,26.0f,bt):0.0f;
+     const float bass=brk?0.0f:0.55f*hbnfSEnv(t,bt*0.5f,3.5f); const float arp=(sec>=2.0f)?hbnfSEnv(t,bt*0.25f,12.0f):0.0f; const int an=(int)(t/(bt*0.25f))%4; const float pad=0.30f+0.25f*sinf(t*0.7f);
+     v[0]=k*0.95f+bass*0.5f; v[1]=k*0.9f+bass*0.7f; v[2]=k*0.5f+bass*0.6f; v[3]=bass*0.5f+k*0.2f; v[4]=pad*0.6f; v[5]=pad*0.7f; v[6]=pad*0.5f+clap*0.4f; v[7]=clap*0.7f+arp*(an==0?0.7f:0.1f); v[8]=clap*0.8f+arp*(an==1?0.8f:0.1f); v[9]=clap*0.6f+arp*(an==2?0.7f:0.1f); v[10]=arp*(an==3?0.8f:0.1f)+clap*0.4f; v[11]=hat*0.5f+arp*0.2f; v[12]=hat*0.8f; v[13]=hat*0.9f; v[14]=hat*0.7f; v[15]=hat*0.5f; pk=k; break; }
+   case 1:{ const float bt=60.0f/80.0f; const float k=hbnfSEnv(t,bt*2.0f,5.0f)*(fmodf(t,bt*8.0f)<bt*7.0f?1.0f:0.0f); const float sn=hbnfSEnv(t,bt*2.0f,9.0f,bt); const float sub=0.4f+0.3f*sinf(t*0.9f);
+     v[0]=k*1.0f+sub*0.5f; v[1]=k*0.95f+sub*0.6f; v[2]=k*0.7f+sub*0.4f; v[3]=k*0.4f; v[4]=sn*0.3f; v[5]=sn*0.4f; v[6]=sn*0.5f; v[7]=sn*0.4f; v[8]=sn*0.3f; v[9]=0.08f; v[10]=0.08f; pk=k; break; }
+   case 2:{ const float a=0.35f+0.3f*sinf(t*0.25f), b=0.35f+0.3f*sinf(t*0.17f+1.0f), c=0.3f+0.25f*sinf(t*0.11f+2.0f);
+     v[1]=a*0.5f; v[2]=a*0.7f; v[3]=a*0.5f; v[4]=b*0.7f; v[5]=b*0.8f; v[6]=b*0.6f; v[7]=c*0.6f; v[8]=c*0.5f; v[10]=c*0.4f*(0.5f+0.5f*sinf(t*1.3f)); v[12]=0.2f*(0.5f+0.5f*sinf(t*2.1f)); v[13]=0.15f*(0.5f+0.5f*sinf(t*1.7f)); break; }
+   default:{ const float bt=60.0f/174.0f; const float k=hbnfSEnv(t,bt*2.0f,18.0f)+hbnfSEnv(t,bt*2.0f,18.0f,bt*1.5f); const float sn=hbnfSEnv(t,bt*2.0f,22.0f,bt); const float hat=hbnfSEnv(t,bt*0.5f,45.0f); const float bass=0.5f*(0.5f+0.5f*sinf(t*3.0f));
+     v[0]=k*0.9f+bass*0.6f; v[1]=k*0.8f+bass*0.8f; v[2]=bass*0.7f+k*0.3f; v[3]=bass*0.4f; v[5]=sn*0.5f; v[6]=sn*0.8f; v[7]=sn*0.8f; v[8]=sn*0.6f; v[9]=0.3f*hat+sn*0.3f; v[10]=hat*0.5f; v[11]=hat*0.7f; v[12]=hat*0.9f; v[13]=hat*0.9f; v[14]=hat*0.8f; v[15]=hat*0.7f; pk=k; break; } }
+  float vol=0.0f; for(int i=0;i<16;i++){ float x=v[i]; if(x>1.0f)x=1.0f; if(x<0.0f)x=0.0f; hbnfSynthFft[i]=(uint8_t)(x*255.0f); vol+=x; }
+  hbnfSynthVol=vol/16.0f*255.0f*1.6f; if(hbnfSynthVol>255.0f)hbnfSynthVol=255.0f; hbnfSynthPeak=pk>0.85f;
+  if((uint32_t)(now-hbnfSynthT0)>1200000u)hbnfSynthTrack=-1; // safety: back to the microphone after 20 minutes
+}
+
 static uint32_t hbnfPacingEmaQ8=0,hbnfPacingLastMs=0,hbnfPacingSig=0;
 static uint16_t hbnfPacingFrames=0;
 static uint8_t hbnfPacingQuarantined=0;
@@ -945,7 +989,9 @@ class FoundationRuntime {
     variant_.speed=v.speed; variant_.profile=v.profile; variant_.style=v.style; variant_.amount=v.amount;
     variant_.transform=(uint8_t)(v.variantCode&7u);
     variant_.warp=(uint8_t)(v.variantCode>>5);
-    variant_.salt=v.offset; variant_.dwellSeconds=v.dwellSeconds; variant_.signature=v.signature;
+    if(hbnfPinKernel>=0)variant_.kernel=(uint8_t)hbnfPinKernel;
+    else if(controls_.vibe==VIBE_AUTO)variant_.kernel=hbnfAutoKernel(variant_.kernel,now,hbnf::beat().bpm,hbnf::beat().conf,audioFeatures_.spectralBrightness/255.0f,(uint8_t)resolvedVibe_);
+    variant_.salt=v.offset; variant_.dwellSeconds=hbnfPinKernel>=0?3600:v.dwellSeconds; variant_.signature=v.signature;
     const VibeAxes axes=vibeResponse(resolvedVibe_,audioFeatures_);
     variant_.profile=vibeProfileCode(resolvedVibe_);
     variant_.style=vibeStyleCode(resolvedVibe_);
@@ -959,7 +1005,7 @@ class FoundationRuntime {
     static const uint16_t transitionMs[5]={4200,2300,1550,1900,4800};
     transitionDurationMs_=transitionMs[(uint8_t)resolvedVibe_<5u?(uint8_t)resolvedVibe_:0u];
     if(hbnfQuickNext){transitionDurationMs_=1100;hbnfQuickNext=false;}
-    nextVariantAt_=now+(uint32_t)v.dwellSeconds*1000u;
+    nextVariantAt_=now+(uint32_t)variant_.dwellSeconds*1000u;
     hasSelectedVariant_=true;
   }
 
@@ -981,8 +1027,9 @@ class FoundationRuntime {
     um_data_t* um=nullptr;
     const float dt=audioNow_?(uint32_t)(now-audioNow_)/1000.0f:0.021f;
     audioNow_=now;
-    if (!UsermodManager::getUMData(&um, USERMOD_ID_AUDIOREACTIVE) ||
-        !um || um->u_size < 4 || !um->u_data || !um->u_data[2]) {
+    const bool synth=hbnfSynthTrack>=0; if(synth)hbnfSynthFill(now);
+    if (!synth && (!UsermodManager::getUMData(&um, USERMOD_ID_AUDIOREACTIVE) ||
+        !um || um->u_size < 4 || !um->u_data || !um->u_data[2])) {
 #if defined(HBNF_R6_FRAME_CONTEXT_TRACE)
       memset(lastFft_,0,sizeof(lastFft_));memset(lastVibeAudioInputFloatBits_,0,sizeof(lastVibeAudioInputFloatBits_));
       lastVibeAudioInputSilent_=true;lastVolumeFloatBits_=0;lastAudioSourcePresent_=false;
@@ -1000,19 +1047,19 @@ class FoundationRuntime {
       return a;
     }
 
-    const uint8_t* fft = reinterpret_cast<const uint8_t*>(um->u_data[2]);
+    const uint8_t* fft = synth?hbnfSynthFft:reinterpret_cast<const uint8_t*>(um->u_data[2]);
     // Exact WLED 16.0.1 AudioReactive exposes fftResult at u_data[2],
     // volumeSmth at [0], and samplePeak at [3]. Use the same representative
     // bands as WLED's own three-channel Spectrum palette: 0 / 4 / 10.
     float volume=0.0f;
-    if (um->u_data[0]) volume=*reinterpret_cast<const float*>(um->u_data[0]);
+    if (synth) volume=hbnfSynthVol; else if (um->u_data[0]) volume=*reinterpret_cast<const float*>(um->u_data[0]);
 #if defined(HBNF_R6_FRAME_CONTEXT_TRACE)
     memcpy(lastFft_,fft,sizeof(lastFft_));memcpy(&lastVolumeFloatBits_,&volume,sizeof(volume));lastAudioSourcePresent_=true;
 #endif
     a.volume=(uint8_t)(volume<=0?0:(volume>=255?255:(uint8_t)(volume+0.5f)));
     const hbnf::VibeMetrics m=vibe_.update(fft,volume,dt);
     const hbnf::AudioExpressionSignals e=expression_.update(m,dt);
-    const bool peak=um->u_data[3]&&*reinterpret_cast<const uint8_t*>(um->u_data[3])!=0;
+    const bool peak=synth?hbnfSynthPeak:(um->u_data[3]&&*reinterpret_cast<const uint8_t*>(um->u_data[3])!=0);
     a=audioFromVibe(m.bassPulse,m.midPulse,m.treblePulse,m.bassAtt,m.midAtt,m.trebleAtt,m.energy,a.volume,peak);
     a.lowEnergy=unit8(e.lowEnergy);a.midEnergy=unit8(e.midEnergy);a.highEnergy=unit8(e.highEnergy);
     a.transient=unit8(e.transient);a.slowEnergy=unit8(e.slowEnergy);
@@ -1297,6 +1344,15 @@ class FoundationAnimartrix : public ANIMartRIX {
     if(deferOutput_) {
       const uint32_t colorStart=hbnfCycles();
       const uint8_t mix=frame_->variantMix;
+      { const uint8_t ar=hbnfArchOf(frame_->variant.kernel);
+        if(hbnfSubjectsOn&&ar!=255){ const hbnf::BeatTracker& b2=hbnf::beat(); const AudioFrame& a2=frame_->audio;
+          hbnf::SubjIn sin{a2.bassPulse/255.0f,a2.midPulse/255.0f,a2.treblePulse/255.0f,a2.energy/255.0f,a2.bassBody/255.0f,a2.midBody/255.0f,a2.trebleBody/255.0f,b2.env,b2.bpm,b2.conf,b2.beatNow,b2.downbeatNow,b2.beatCount,stageDt_};
+          subj_.render(ar,sin,subjMask_);
+          const uint8_t fh=(uint8_t)(frame_->frame>>1); const uint16_t fr=(uint16_t)(128u+(uint16_t)(fh<128?fh:255-fh)), fg=(uint16_t)(255u-fr/2u), fb=(uint16_t)(fh>>1);
+          for(uint16_t i=0;i<512;i++){ const uint16_t mi=(uint16_t)subjMask_[i]+(subjMask_[i]>>7); Rgb8& p=canonicalMatrixPixels[i];
+            uint16_t r=p.r,g=p.g,bl=p.b; const uint16_t v=r>g?(r>bl?r:bl):(g>bl?g:bl);
+            if(v<24u){ r=fr; g=fg; bl=fb; } else { const uint16_t sc=(uint16_t)(46000u/v); r=(uint16_t)((r*sc)>>8); g=(uint16_t)((g*sc)>>8); bl=(uint16_t)((bl*sc)>>8); if(r>255)r=255; if(g>255)g=255; if(bl>255)bl=255; }
+            p=Rgb8((uint8_t)((r*mi)>>8),(uint8_t)((g*mi)>>8),(uint8_t)((bl*mi)>>8)); } } }
       for(uint16_t y=0;y<16;y++) for(uint16_t x=0;x<32;x++) {
         const uint16_t i=y*32u+x;
         canonicalMatrixPixels[i]=blend(transitionFromPixels[i],canonicalMatrixPixels[i],mix);
@@ -1305,7 +1361,7 @@ class FoundationAnimartrix : public ANIMartRIX {
       lens_.apply(lensIn_,lensOut_); hbnfAutoExpose(lensOut_);
       { const hbnf::BeatTracker& bt=hbnf::beat(); const AudioFeatures& af2=runtime.audioFeaturesNow();
         float resp=frame_->controls.audioResponse/50.0f; if(resp<0.3f)resp=0.3f; if(resp>1.5f)resp=1.5f;
-        const float depth=(0.35f+0.65f*bt.conf)*resp*(1.0f-af2.silenceConfidence/255.0f);
+        const float depth=(0.35f+0.65f*bt.conf)*resp*(1.0f-af2.silenceConfidence/255.0f)*hbnfBeatDepthMul(frame_->variant.kernel);
         hbnf::StageIn si{(uint8_t)(frame_->vibe<5?frame_->vibe:1),depth,frame_->audio.treblePulse/255.0f,stageDt_,frame_->frame};
         stage_.apply(reinterpret_cast<uint8_t*>(lensOut_),bt,si); }
       for(uint16_t y=0;y<16;y++) for(uint16_t x=0;x<32;x++) {
@@ -1356,7 +1412,7 @@ class FoundationAnimartrix : public ANIMartRIX {
 
   hbnf::AnimartrixAudioBridge audio_{};
   hbnf::SceneEngine2 lens_{}; hbnf::FeedbackField* fb_=nullptr; hbnf::FbStyle fbs_{}; uint32_t fbLastMs_=0;
-  hbnf::GenDirector gen_{}; uint8_t genVibe_=1; hbnf::BeatStage stage_{}; float stageDt_=0.03f;
+  hbnf::GenDirector gen_{}; uint8_t genVibe_=1; hbnf::BeatStage stage_{}; float stageDt_=0.03f; hbnf::SubjectEngine subj_{}; uint8_t subjMask_[512]{};
   hbnf::LRgb lensIn_[512]{},lensOut_[512]{};
   uint32_t lensLastMs_=0;
   const CanonicalFrame* frame_=nullptr;
@@ -2338,7 +2394,7 @@ class HbnfFoundationV1Usermod : public Usermod {
     h["transport"]="wled-native-ddp-unicast";
     h["effectId"]=foundationEffectId;
     h["scene"]=(uint8_t)c.scene;
-    h["vibe"]=(uint8_t)c.vibe;h["fw"]="g61";h["bpm"]=(int)(hbnf::beat().bpm+0.5f);h["beatConf"]=(int)(hbnf::beat().conf*100.0f);
+    h["vibe"]=(uint8_t)c.vibe;h["fw"]="g64";h["subj"]=hbnfSubjectsOn;h["bpm"]=(int)(hbnf::beat().bpm+0.5f);h["beatConf"]=(int)(hbnf::beat().conf*100.0f);
     h["activeVibe"]=(uint8_t)runtime.resolvedVibe();
     h["motion"]=c.motion;
     h["audioResponse"]=c.audioResponse;
@@ -2481,6 +2537,9 @@ class HbnfFoundationV1Usermod : public Usermod {
     if(!h["auxBrightness"].isNull()) { uint8_t v=(uint8_t)constrain(h["auxBrightness"].as<int>(),0,255); settingsChanged|=v!=c.auxBrightness; c.auxBrightness=v; }
     bool vibeChanged=false;
     if(!h["vibe"].isNull()) { Vibe requested;if(vibeFrom(h["vibe"],requested)&&requested!=c.vibe){runtime.selectVibe(requested,millis());renderChanged=true;vibeChanged=true;} }
+    if(h.containsKey("synth")){int sn=h["synth"].isNull()?-1:h["synth"].as<int>();if(sn>=0&&sn<4){hbnfSynthT0=millis();hbnfSynthTrack=(int8_t)sn;}else hbnfSynthTrack=-1;renderChanged=true;}
+    if(h.containsKey("subj")){hbnfSubjectsOn=h["subj"].as<int>()!=0;renderChanged=true;}
+    if(h.containsKey("pin")){int pn=h["pin"].isNull()?-1:h["pin"].as<int>();hbnfPinKernel=(int8_t)((pn>=0&&pn<28)?pn:-1);hbnfQuickNext=true;hbnfRerollRequested=true;renderChanged=true;}
     if(h.containsKey("next")){hbnfQuickNext=true;hbnfRerollRequested=true;renderChanged=true;}
     Scene previous=c.scene;
     if(!h["scene"].isNull()) c.scene=sceneFrom(h["scene"],c.scene);
