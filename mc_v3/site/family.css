@@ -1,13 +1,13 @@
 /* Local Roots family, night variant: earth tones, sage accent, Avenir Next, soft radii. No pure white. */
 :root{color-scheme:dark;--canvas:#150d07;--surface:#22160d;--raised:#32211a;--line:#4a301f;--text:#dccfb6;--muted:#9a8266;--acc:#8e9b6c;--acc-bg:rgba(142,155,108,.18);--clay:#c46a43;--r:18px;
- font-family:"Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;font-size:clamp(14px,2.2vmin,22px);-webkit-text-size-adjust:100%}
+ font-family:"Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;font-size:17px;font-size:2.2vmin;font-size:clamp(14px,2.2vmin,22px);-webkit-text-size-adjust:100%}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--canvas);color:var(--text);font-variant-numeric:tabular-nums;overscroll-behavior:none;-webkit-user-select:none;user-select:none;overflow:hidden}
 button,a,input,textarea,select{font:inherit;color:inherit}
 button,a{cursor:pointer;touch-action:manipulation;text-decoration:none}
 button:disabled,input:disabled{opacity:.4}
-.app{position:fixed;inset:0;display:flex;flex-direction:column;gap:.8em;padding:max(.7em,env(safe-area-inset-top)) max(1em,env(safe-area-inset-right)) max(.7em,env(safe-area-inset-bottom)) max(1em,env(safe-area-inset-left))}
+.app{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;display:flex;flex-direction:column;gap:.8em;padding:max(.7em,env(safe-area-inset-top)) max(1em,env(safe-area-inset-right)) max(.7em,env(safe-area-inset-bottom)) max(1em,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:.8em;flex:none}
 .bar h1{margin:0;font-size:1.6em;font-weight:700;letter-spacing:-.02em}
 .nav{display:flex;gap:.5em;align-items:center}
@@ -53,3 +53,15 @@ textarea{resize:none;font-family:inherit}
 .sp .stt{position:absolute;top:.5em;left:.9em;height:2.6em;display:flex;align-items:center;font-weight:700;font-size:1.05em}
 /* iOS Safari/PWA: keep the header clear of the translucent status-bar fade that overlays the top edge */
 @supports (-webkit-touch-callout:none){.app{padding-top:calc(max(.7em,env(safe-area-inset-top)) + 22px)}.sheet{padding-top:calc(max(1em,env(safe-area-inset-top)) + 22px)}}
+
+/* Legacy iPad (iOS < 14.5: no flex gap): margin fallbacks, only where inset/gap are unsupported */
+@supports not (inset:0){
+ .app>*+*{margin-top:.8em}
+ .bar>*+*,.nav>*+*{margin-left:.6em}
+ .dash .hd>*+*{margin-left:.6em}
+ .dash .card.uvc>*+*,.live.empty>*+*{margin-left:.8em}
+ .sp>*+*{margin-top:.7em}.sp .row>*+*{margin-left:.5em}
+ .live.empty .hd{flex-wrap:wrap}
+}
+.live.empty .hd output{white-space:normal;text-align:right;min-width:0}
+.live.empty .hd{min-width:0}

@@ -46,4 +46,4 @@
  .dash.nolive .qrow{grid-template-columns:repeat(5,1fr);grid-auto-rows:auto}
 }
 @media (orientation:landscape) and (max-height:520px){.dash.nolive{grid-template-columns:1.1fr 1.3fr 1fr}}
-@media (orientation:landscape){.live.empty{flex-direction:row;align-items:center;gap:1em}.live.empty .hd{flex:1;margin:0}.live.empty .lrow{margin:0;width:min(32em,60%)}}
+@media (orientation:landscape){.live.empty{flex-direction:row;align-items:center;gap:1em}.live.empty .hd{flex:1;margin:0}.live.empty .lrow{margin:0;width:min(32em,55%);flex:none}}
