@@ -37,6 +37,7 @@ const runs = []; let shotCount = 0; const MAXSHOTS = +(opt('max-shots') || 120);
 const browser = await chromium.launch();
 const t0 = Date.now();
 
+const colorSchemeOf = (ctx) => ctx.__scheme || 'light';
 async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   const pg = await ctx.newPage();
   const net = [], cons = [], expect = new Set();
@@ -112,6 +113,10 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
     } else await doStep(s.name, null);
   }
   const extra = [];
+  if (site.mustBeDark) { // the app is a night UI on a dark room display: it must be dark whatever the OS colour scheme says
+    const lum = await pg.evaluate(() => { const px = (c) => { const m = c.match(/[\d.]+/g).map(Number); return m.length > 3 && m[3] === 0 ? null : (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; }; const b = px(getComputedStyle(document.body).backgroundColor), h = px(getComputedStyle(document.documentElement).backgroundColor), t = px(getComputedStyle(document.body).color); return { bg: b == null ? h : b, text: t, scheme: getComputedStyle(document.documentElement).colorScheme }; }).catch(() => null);
+    if (lum && (lum.bg == null || lum.bg > 0.25 || lum.text < 0.4)) extra.push({ check: 'not-dark', sev: 'fail', el: 'body', msg: 'page is not dark (background luminance ' + (lum.bg == null ? 'transparent' : lum.bg.toFixed(2)) + ', text ' + (lum.text == null ? '?' : lum.text.toFixed(2)) + ') under OS colour scheme ' + colorSchemeOf(ctx), rects: [] });
+  }
   const bad = scn === 'nocart' || scn === 'nointernet' ? (m) => !/Failed to load resource|ERR_|net::|Failed to fetch|NetworkError|Load failed/i.test(m) : () => true;
   const INFRA = site.ignoreConsole ? new RegExp('cloudflareinsights|cdn-cgi|static\\.cloudflare|' + site.ignoreConsole, 'i') : /cloudflareinsights|cdn-cgi|static\.cloudflare/i;
   for (const m of [...new Set(cons.filter(bad).filter((x) => !INFRA.test(x)))].slice(0, 6)) extra.push({ check: 'console-error', sev: 'fail', el: '', msg: m.slice(0, 160), rects: [] });
@@ -124,22 +129,24 @@ const tasks = [];
 for (const sid of wantSites) {
   const site = SITES[sid]; if (!site) { console.error('unknown site', sid); process.exit(2); }
   if (!site.base && !fs.existsSync(site.root)) { console.log('skip ' + sid + ' (missing ' + site.root + ')'); continue; }
-  for (const vpName of vpNames) { if (!VIEWPORTS[vpName]) { console.error('unknown viewport', vpName); process.exit(2); } tasks.push({ site, vpName }); }
+  for (const vpName of vpNames) { if (!VIEWPORTS[vpName]) { console.error('unknown viewport', vpName); process.exit(2); } for (const scheme of (site.mustBeDark ? ['dark', 'light'] : ['dark'])) tasks.push({ site, vpName, scheme }); }
 }
-async function doTask({ site, vpName }) {
+async function doTask({ site, vpName, scheme }) {
   const vp = VIEWPORTS[vpName], isIos = IOS.has(vpName);
   const stat = site.base ? { close() {}, port: 0 } : await startStatic({ root: site.root, mount: site.mount, rewrites: site.rewrites || {}, ios: () => isIos, fallback: (process.env.GUARD_OFFLINE || process.env.CI) ? '' : (site.fallback || '') });
   const base = baseUrl || site.base || ('http://127.0.0.1:' + stat.port + site.mount);
-  const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: vp.touch, hasTouch: vp.touch, userAgent: vp.ua });
+  const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: vp.touch, hasTouch: vp.touch, userAgent: vp.ua, colorScheme: scheme });
+  ctx.__scheme = scheme; const vpLabel = scheme === 'light' ? vpName + '~light' : vpName;
   for (const page of site.pages) {
     if ((process.env.GUARD_OFFLINE || process.env.CI) && page.needsLive) continue; // pages whose assets only exist on the live edge (set in CI where the edge blocks runners)
     if (wantPage && !wantPage.some((w) => (page.path + ' ' + page.name).includes(w))) continue;
     if (page.viewports && !page.viewports.includes(vpName)) continue;
-    const scns = wantScn ? (page.scenarios || ['default']).filter((x) => wantScn.includes(x)) : (page.scenarios || ['default']);
+    let scns0 = page.scenarios || ['default']; if (scheme === 'light') scns0 = scns0.includes('live') ? ['live'] : scns0.slice(0, 1);
+    const scns = wantScn ? scns0.filter((x) => wantScn.includes(x)) : scns0;
     for (const scn of scns) {
-      const scales = large && LARGE_ON.has(vpName) && !page.noLarge ? [1, 1.35] : [1];
+      const scales = large && scheme !== 'light' && LARGE_ON.has(vpName) && !page.noLarge ? [1, 1.35] : [1];
       for (const scale of scales) {
-        try { runs.push(await runPage(site, base, page, vpName, vp, scn, scale, ctx)); } catch (e) { runs.push({ site: site.id, page: page.name, path: page.path, viewport: vpName, scenario: scn, scale, results: [], extra: [{ check: 'guard-error', sev: 'fail', el: '', msg: e.message.slice(0, 200), rects: [] }] }); }
+        try { runs.push(await runPage(site, base, page, vpLabel, vp, scn, scale, ctx)); } catch (e) { runs.push({ site: site.id, page: page.name, path: page.path, viewport: vpName, scenario: scn, scale, results: [], extra: [{ check: 'guard-error', sev: 'fail', el: '', msg: e.message.slice(0, 200), rects: [] }] }); }
       }
     }
     process.stdout.write('.');

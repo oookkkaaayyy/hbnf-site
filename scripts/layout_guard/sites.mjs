@@ -12,6 +12,7 @@ const mcReady = "document.querySelector('#conn.good,#st.good')";
 // (clicks open sheets / tabs so those states are checked too)
 export const SITES = {
   mc: {
+    mustBeDark: true,
     id: 'mc', root: path.join(REPO, 'mc_v3/site'), mount: '/mission-control-local/', handler: mc.handler, ready: mcReady,
     pages: [
       { path: 'index.html', name: 'dashboard', scenarios: ALL_MC, steps: [{ name: 'base' }, { name: 'more', click: '#advBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'text', click: '#txBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'round', click: '#rdBtn', scope: '.sheet.open .sp', close: '.sx' }] },

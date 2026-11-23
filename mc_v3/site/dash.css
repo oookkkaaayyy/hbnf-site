@@ -18,7 +18,7 @@
 .lrow .t,.qrow .t{min-height:var(--tap);font-size:1em;padding:.2em .3em}
 .qrow{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(4.2em,100%),1fr));grid-auto-rows:minmax(var(--tap),1fr);gap:.4em;min-height:0}
 .qrow .t{font-size:.95em}
-.quick .hd{margin-bottom:.35em}
+
 .sheet{align-items:center!important;justify-content:center!important}
 .sp .hd{margin:.2em 0 0}.sp .row{display:flex;flex-wrap:wrap;gap:.5em}.sp .row>*{flex:1 1 7em}
 .sp .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tap),1fr));gap:.4em}.sp .col{height:max(2.4em,var(--tap));border-radius:calc(var(--r) - 6px);border:2px solid transparent;padding:0}.sp .col[aria-pressed=true]{border-color:var(--text)}
