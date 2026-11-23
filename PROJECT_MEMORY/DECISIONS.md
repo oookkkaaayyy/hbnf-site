@@ -154,3 +154,4 @@ Trace the original photo edge (no generated arm model) for any stencil from a cu
 
 ## 2026-11-23 Layout guard is the gate for visible UI changes
 - Fix layout classes at the shared stylesheet (family.css, hbnf_defenses.css block, lr skin.css tail), not per page. Specificity prefix `html:root:root:root:root body` beats stacked !important patch layers. Guard exemptions: data-lg-ignore, skip links, sr-only/1px clip, Cloudflare beacons. Hazard: shared checkout branch switching loses untracked files, use git worktrees.
+2026-11-23 | Dye tool continued per Andrew (may not stop after analysis): web research done (UDisc dye guide, dgcoursereview threads) and consistent with the existing Kubelka-Munk engine, so no formula change; added Stencil and Foil layers, tuned look, layout guard dye 97 findings to 0, lighting ported to Dye lab | preview PRs 6 and 7, local-roots PR 327
