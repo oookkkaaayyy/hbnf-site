@@ -36,6 +36,7 @@ C.vibe=function(n){return C.post({vibe:VIBES.indexOf(n)})};
 C.scene=function(n){return C.post({scene:n})};
 C.palette=function(id){var m=/^profile-([0-7])$/.exec(id),s=/^solid-([0-9a-f]{6})$/i.exec(id),p;
  if(m)p={mode:"profile",profile:+m[1]};else if(s)p={mode:"solid",rgb:[0,2,4].map(function(i){return parseInt(s[1].slice(i,i+2),16)})};else p={mode:"legacy",id:"hbnf-balanced"};return C.post({palette:p})};
+C.uvLamp=function(which,mode){var o={mode:mode,level:255,base:mode==="follow"?64:0,gain:128},u={smooth:60};u[which]=o;return C.post({uv:u})};
 C.uv=function(mode){var l=function(){return {mode:mode,level:255,base:mode==="follow"?64:0,gain:128}};return C.post({uv:{rim:l(),bar:l(),smooth:60}})};
 C.next=function(){return C.post({next:Date.now()%100000})};
 C.allOff=function(on){return C.post({allOff:!!on})};
