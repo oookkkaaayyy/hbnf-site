@@ -18,3 +18,4 @@
 - 2026-11-21 03:00 PT: g55 UV/All off firmware and Mission Control UX overhaul deployed and tested; see LEDGER.
 - 2026-11-21 03:45 PT: A2 fixed (HTTP command path), g56 slow-kernel optimization flashed; verification of kernel 7 pending Mac reconnect.
 - 2026-11-21 04:30 PT: g56 kernel verification, Arcade poll tuning, network findings, SPRINT_STATUS updated; see LEDGER.
+2026-11-23 | dye-tool worker | hbnf-disc-dye-preview PR 5 merged: render v13 (molds, lighting, organic edges, 4 new patterns, phone grid overflow fix), before/after in docs/changelog. Next: port render to local-roots Dye lab, hotspot/stencil patterns, translucency transmission render, further challenger rounds.

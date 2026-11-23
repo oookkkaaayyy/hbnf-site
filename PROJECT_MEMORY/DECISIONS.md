@@ -32,3 +32,4 @@
 - 2026-11-21: Multiplayer games use a dedicated GET /hbnf/g endpoint (not JSON state POSTs) for low latency; slots are claimed per random client id; Opal serves the controller at /mission-control-local/play/index.html with a QR on the lobby.
 - 2026-11-21: UV Music mode = base level between beats, peak on beat (lighting-console convention); Off hides sliders and forces dark; master All off is firmware-side so any client can resume. Color applies on selection (no Apply step).
 - 2026-11-21: Elite keeps HBNFHotspot as second saved network (fallback for A4); no startup change. Arcade poll 500 ms to protect Elite Wi-Fi.
+2026-11-23 | Dye preview render v13: Andrew rejected "as good as it can get / needs controlled photos"; independent realism work done (mold profiles, lighting, bleed edges, Swirl/Bands/Splatter/Ice, phone overflow fix); colour engine unchanged | Andrew task brief, hbnf-disc-dye-preview PR 5

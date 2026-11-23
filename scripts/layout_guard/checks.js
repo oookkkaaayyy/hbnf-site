@@ -1,0 +1,343 @@
+/* Browser-side checks. Every exported function is serialised into the page by Playwright:
+   no imports, no closures over module scope. Escape hatch for deliberate exceptions: data-lg-ignore on an element
+   (applies to its subtree) or data-lg-joined on a control that is intentionally flush with a neighbour. */
+
+export function collect(cfg) {
+  const vw = innerWidth, vh = innerHeight;
+  const F = [];
+  const caps = {};
+  const MAXPER = 25;
+  const INTERACTIVE = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=link],[role=switch],[onclick],[tabindex]:not([tabindex="-1"])';
+  const R = (r) => ({ x: Math.round(r.left * 10) / 10, y: Math.round(r.top * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 });
+  const sel = (el) => {
+    if (!el || !el.tagName) return '?';
+    let s = el.tagName.toLowerCase();
+    if (el.id) s += '#' + el.id;
+    const c = (typeof el.className === 'string' ? el.className : '').trim().split(/\s+/).filter(Boolean).slice(0, 3);
+    if (c.length) s += '.' + c.join('.');
+    const t = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+    if (t) s += ' "' + t + '"';
+    return s;
+  };
+  const add = (check, el, msg, rects, sev) => {
+    caps[check] = (caps[check] || 0) + 1;
+    if (caps[check] > MAXPER) return;
+    F.push({ check, sev: sev || 'fail', el: sel(el), msg, rects: (rects || []).map(R) });
+  };
+  const ignored = (el) => !!el.closest('[data-lg-ignore]');
+  const vis = (el) => {
+    try { if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; } catch (e) {}
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const inter = (a, b) => {
+    const l = Math.max(a.left, b.left), t = Math.max(a.top, b.top), r = Math.min(a.right, b.right), bt = Math.min(a.bottom, b.bottom);
+    return { w: r - l, h: bt - t, left: l, top: t, right: r, bottom: bt };
+  };
+  const SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|HEAD|META|LINK|TITLE|OPTION|OPTGROUP|TEXTAREA|SELECT|svg|SVG|CANVAS|IFRAME)$/;
+  const isScroller = (cs, axis) => { const o = axis === 'x' ? cs.overflowX : cs.overflowY; return o === 'auto' || o === 'scroll'; };
+  const clipsAxis = (cs, axis) => { const o = axis === 'x' ? cs.overflowX : cs.overflowY; return o !== 'visible'; };
+  const boxParent = (el) => { let p = el.parentElement; while (p && getComputedStyle(p).display === 'contents') p = p.parentElement; return p; };
+  // clip rectangle imposed by ancestors (overflow != visible), including scrollers
+  const clipOf = (el) => {
+    let c = { left: -1e9, top: -1e9, right: 1e9, bottom: 1e9 };
+    let p = boxParent(el);
+    while (p && p !== document.documentElement) {
+      const cs = getComputedStyle(p);
+      if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') {
+        const r = p.getBoundingClientRect();
+        const l = r.left + p.clientLeft, t = r.top + p.clientTop;
+        const box = { left: l, top: t, right: l + p.clientWidth, bottom: t + p.clientHeight };
+        if (cs.overflowX !== 'visible') { c.left = Math.max(c.left, box.left); c.right = Math.min(c.right, box.right); }
+        if (cs.overflowY !== 'visible') { c.top = Math.max(c.top, box.top); c.bottom = Math.min(c.bottom, box.bottom); }
+      }
+      p = boxParent(p);
+    }
+    return c;
+  };
+  const hasScrollAncestor = (el, axis) => {
+    let p = boxParent(el);
+    while (p && p !== document.documentElement && p !== document.body) { if (isScroller(getComputedStyle(p), axis)) return true; p = boxParent(p); }
+    return false;
+  };
+  const posFixedAncestor = (el) => { let p = el; while (p && p !== document.documentElement) { if (getComputedStyle(p).position === 'fixed') return p; p = p.parentElement; } return null; };
+
+  // ---------- gather
+  const all = [...document.body.querySelectorAll('*')].filter((e) => !SKIP.test(e.tagName) && !ignored(e) && vis(e));
+  const ints = [...document.body.querySelectorAll(INTERACTIVE)].filter((e) => !ignored(e) && vis(e)).filter((e) => {
+    const r = e.getBoundingClientRect();
+    if (e.tagName === 'INPUT' && /^(checkbox|radio)$/.test(e.type) && (r.width <= 2 || r.height <= 2)) return false;
+    return r.width > 1 && r.height > 1;
+  });
+  const intRect = (e) => { const r = e.getBoundingClientRect(), c = clipOf(e); return { left: Math.max(r.left, c.left), top: Math.max(r.top, c.top), right: Math.min(r.right, c.right), bottom: Math.min(r.bottom, c.bottom), full: r }; };
+
+  // text boxes
+  const texts = [];
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = tw.nextNode())) {
+    if (!n.nodeValue.trim()) continue;
+    const el = n.parentElement;
+    if (!el || SKIP.test(el.tagName) || ignored(el) || !vis(el)) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n);
+    const rs = [...rg.getClientRects()].filter((r) => r.width > 0.5 && r.height > 0.5);
+    if (!rs.length) continue;
+    const c = clipOf(el);
+    for (const r of rs) {
+      const v = inter(r, c);
+      texts.push({ node: n, el, rect: r, clip: c, visible: v.w > 0 && v.h > 0 ? { left: v.left, top: v.top, right: v.right, bottom: v.bottom } : null, text: n.nodeValue.trim().slice(0, 30) });
+    }
+  }
+
+  // ---------- 1. text overlapping interactive / other text
+  const rectOK = (v) => v && (v.right - v.left) > 0 && (v.bottom - v.top) > 0;
+  const seen = new Set();
+  for (const t of texts) {
+    if (!t.visible) continue;
+    for (const I of ints) {
+      if (I.contains(t.el)) continue;
+      const ir = intRect(I);
+      const x = inter(t.visible, ir);
+      if (x.w > 2 && x.h > 2) {
+        const k = 'ti' + t.text + sel(I);
+        if (seen.has(k)) continue; seen.add(k);
+        add('text-overlap', t.el, 'text "' + t.text + '" overlaps control ' + sel(I), [t.rect, I.getBoundingClientRect()]);
+      }
+    }
+  }
+  for (let i = 0; i < texts.length; i++) {
+    const a = texts[i]; if (!a.visible) continue;
+    for (let j = i + 1; j < texts.length; j++) {
+      const b = texts[j]; if (!b.visible || a.node === b.node) continue;
+      const x = inter(a.visible, b.visible);
+      if (x.w <= 2 || x.h <= 2) continue;
+      const area = x.w * x.h, small = Math.min((a.visible.right - a.visible.left) * (a.visible.bottom - a.visible.top), (b.visible.right - b.visible.left) * (b.visible.bottom - b.visible.top));
+      if (area < 0.3 * small) continue;
+      const k = 'tt' + a.text + '|' + b.text;
+      if (seen.has(k)) continue; seen.add(k);
+      add('text-overlap', a.el, 'text "' + a.text + '" overlaps text "' + b.text + '" (' + sel(b.el) + ')', [a.rect, b.rect]);
+    }
+  }
+  // interactive vs interactive overlap handled in section 6
+
+  // ---------- 2. text clipped / overflowing its own container
+  const doneBox = new Set();
+  const blockOf = (el) => { let p = el; while (p && getComputedStyle(p).display.startsWith('inline') && p.tagName !== 'BUTTON' && p.tagName !== 'A') { p = p.parentElement; if (p && getComputedStyle(p).display === 'contents') continue; } return p || el; };
+  for (const t of texts) {
+    const B = blockOf(t.el);
+    if (!B || B === document.body || B === document.documentElement) continue;
+    const cs = getComputedStyle(B);
+    const br = B.getBoundingClientRect();
+    const box = { left: br.left + B.clientLeft, top: br.top + B.clientTop, right: br.left + B.clientLeft + B.clientWidth, bottom: br.top + B.clientTop + B.clientHeight };
+    const r = t.rect;
+    const ox = Math.max(box.left - r.left, r.right - box.right), oy = Math.max(box.top - r.top, r.bottom - box.bottom);
+    const interactive = !!B.closest('button,a[href],[role=button],[role=tab]');
+    if (ox > 1.5 && !isScroller(cs, 'x')) {
+      const k = 'ox' + sel(B); if (doneBox.has(k)) continue; doneBox.add(k);
+      if (cs.textOverflow === 'ellipsis' && clipsAxis(cs, 'x') && !interactive) add('text-truncated', B, 'text "' + t.text + '" truncated with ellipsis (' + Math.round(ox) + 'px)', [br], 'warn');
+      else add('text-clipped', B, 'text "' + t.text + '" ' + (clipsAxis(cs, 'x') ? 'is clipped' : 'spills out') + ' horizontally by ' + Math.round(ox) + 'px', [r, br]);
+    } else if (oy > 1.5 && !isScroller(cs, 'y')) {
+      const k = 'oy' + sel(B); if (doneBox.has(k)) continue; doneBox.add(k);
+      add('text-clipped', B, 'text "' + t.text + '" ' + (clipsAxis(cs, 'y') ? 'is clipped' : 'spills out') + ' vertically by ' + Math.round(oy) + 'px', [r, br]);
+    }
+  }
+  // text wholly hidden by an overflow:hidden ancestor (cut-off content)
+  for (const t of texts) {
+    if (t.visible) continue;
+    let p = boxParent(t.el), hidden = false;
+    while (p && p !== document.documentElement) { const cs = getComputedStyle(p); if ((cs.overflowX === 'hidden' || cs.overflowX === 'clip' || cs.overflowY === 'hidden' || cs.overflowY === 'clip') && !isScroller(cs, 'x') && !isScroller(cs, 'y')) { hidden = true; break; } if (isScroller(cs, 'x') || isScroller(cs, 'y')) break; p = boxParent(p); }
+    if (hidden) add('content-cut-off', t.el, 'text "' + t.text + '" is entirely cut off by ' + sel(p), [t.rect, p.getBoundingClientRect()]);
+  }
+  // buttons whose own scroll size exceeds their box
+  for (const I of ints) {
+    if (I.tagName === 'INPUT' || I.tagName === 'TEXTAREA') continue;
+    if (I.scrollWidth > I.clientWidth + 1.5 && getComputedStyle(I).overflowX !== 'visible') add('text-clipped', I, 'control content wider than control (' + I.scrollWidth + '>' + I.clientWidth + ')', [I.getBoundingClientRect()]);
+  }
+
+  // ---------- 3. element leaves its parent panel / frame
+  const framed = (el) => {
+    const cs = getComputedStyle(el);
+    if (cs.position === 'fixed') return true;
+    if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') return true;
+    if (parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0) return true;
+    const bg = cs.backgroundColor; if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) return true;
+    if (cs.backgroundImage !== 'none') return true;
+    return false;
+  };
+  const frameOf = (el) => { let p = boxParent(el); while (p && p !== document.body && p !== document.documentElement) { if (framed(p)) return p; p = boxParent(p); } return null; };
+  const escSeen = new Set();
+  for (const E of all) {
+    const cs = getComputedStyle(E);
+    if (cs.position === 'fixed') continue;
+    if (cs.display === 'inline' && E.tagName !== 'IMG') continue;
+    if (cs.display === 'contents') continue;
+    const F2 = frameOf(E); if (!F2) continue;
+    if (cs.position === 'absolute' && E.offsetParent && !F2.contains(E.offsetParent) && E.offsetParent !== F2) continue;
+    const fr = F2.getBoundingClientRect(), er = E.getBoundingClientRect(), fcs = getComputedStyle(F2);
+    // chain of scrollers between E and F2 relax the axis
+    const sx = isScroller(fcs, 'x') || hasScrollAncestorUntil(E, F2, 'x'), sy = isScroller(fcs, 'y') || hasScrollAncestorUntil(E, F2, 'y');
+    const dl = fr.left - er.left, dr = er.right - fr.right, dt = fr.top - er.top, db = er.bottom - fr.bottom;
+    let msg = '';
+    if (!sx && (dl > 1.5 || dr > 1.5)) msg += (dl > 1.5 ? ' left ' + Math.round(dl) : '') + (dr > 1.5 ? ' right ' + Math.round(dr) : '');
+    if (!sy && (dt > 1.5 || db > 1.5)) msg += (dt > 1.5 ? ' top ' + Math.round(dt) : '') + (db > 1.5 ? ' bottom ' + Math.round(db) : '');
+    if (msg) {
+      // report the outermost offender only
+      const par = boxParent(E);
+      if (par && escSeen.has(par)) continue;
+      escSeen.add(E);
+      add('escapes-panel', E, 'extends beyond ' + sel(F2) + ' by px:' + msg, [er, fr]);
+    }
+  }
+  function hasScrollAncestorUntil(el, stop, axis) { let p = boxParent(el); while (p && p !== stop) { if (isScroller(getComputedStyle(p), axis)) return true; p = boxParent(p); } return false; }
+
+  // ---------- 4. viewport / app frame / page scroll
+  const se = document.scrollingElement;
+  if (se.scrollWidth > vw + 1) {
+    let worst = null, wr = 0;
+    for (const E of all) { const r = E.getBoundingClientRect(); if (r.right > wr && !hasScrollAncestor(E, 'x') && !posFixedAncestor(E)) { wr = r.right; worst = E; } }
+    add('horizontal-scroll', worst || document.body, 'page scrolls horizontally: scrollWidth ' + se.scrollWidth + ' > viewport ' + vw + (worst ? ' (widest: ' + sel(worst) + ' to ' + Math.round(wr) + ')' : ''), worst ? [worst.getBoundingClientRect()] : []);
+  }
+  const hcs = getComputedStyle(document.documentElement), bcs = getComputedStyle(document.body);
+  const vOverflow = hcs.overflowY !== 'visible' ? hcs.overflowY : bcs.overflowY;
+  const canScroll = se.scrollHeight > vh + 1 && vOverflow !== 'hidden' && vOverflow !== 'clip';
+  const shell = !canScroll;
+  for (const E of all) {
+    if (hasScrollAncestor(E, 'x') && hasScrollAncestor(E, 'y')) continue;
+    const r = E.getBoundingClientRect(), cs = getComputedStyle(E);
+    if (cs.display === 'inline' && E.tagName !== 'IMG') continue;
+    const fx = posFixedAncestor(E);
+    if (fx && fx !== E && getComputedStyle(fx).position === 'fixed' && !fx.matches('.app,[data-app]')) { /* modal sheets etc: still must fit the viewport */ }
+    const inX = hasScrollAncestor(E, 'x'), inY = hasScrollAncestor(E, 'y');
+    if (!inX && (r.right > vw + 1.5 || r.left < -1.5)) { add('outside-viewport', E, 'extends beyond viewport horizontally (' + Math.round(r.left) + '..' + Math.round(r.right) + ' of ' + vw + ')', [r]); continue; }
+    if (!inY && shell && (r.bottom > vh + 1.5 || r.top < -1.5)) add('cut-off-bottom', E, 'app-shell content cut off: ' + Math.round(r.top) + '..' + Math.round(r.bottom) + ' of viewport height ' + vh + ' and the page cannot scroll', [r]);
+  }
+
+  // ---------- 5. tap targets
+  for (const I of ints) {
+    const r = I.getBoundingClientRect(), cs = getComputedStyle(I);
+    if (I.tagName === 'INPUT' && /^(checkbox|radio)$/.test(I.type)) { const l = I.closest('label'); if (l) { const lr = l.getBoundingClientRect(); if (lr.width >= 40 && lr.height >= 40) continue; } }
+    // inline text link inside a sentence: exempt
+    if (I.tagName === 'A' && cs.display === 'inline' && I.parentElement && (I.parentElement.textContent || '').trim().length > (I.textContent || '').trim().length + 3) continue;
+    if (Math.min(r.width, r.height) < 40 - 0.5) add('tap-target', I, 'tap target ' + Math.round(r.width) + 'x' + Math.round(r.height) + 'px is smaller than 40px', [r]);
+  }
+
+  // ---------- 6. touching / overlapping controls
+  for (let i = 0; i < ints.length; i++) {
+    for (let j = i + 1; j < ints.length; j++) {
+      const a = ints[i], b = ints[j];
+      if (a.contains(b) || b.contains(a)) continue;
+      if (a.closest('[data-lg-joined]') && a.closest('[data-lg-joined]') === b.closest('[data-lg-joined]')) continue;
+      if (a.tagName === 'LABEL' || b.tagName === 'LABEL') continue;
+      if (a.tagName === 'INPUT' && b.closest('label') && b.closest('label').contains(a)) continue;
+      const ra = intRect(a), rb = intRect(b);
+      const gx = Math.max(ra.left - rb.right, rb.left - ra.right), gy = Math.max(ra.top - rb.bottom, rb.top - ra.bottom);
+      if (ra.right <= ra.left || rb.right <= rb.left || ra.bottom <= ra.top || rb.bottom <= rb.top) continue;
+      if (gx < 4 && gy < 4) {
+        const ov = gx < 0 && gy < 0;
+        add(ov ? 'controls-overlap' : 'controls-touching', a, (ov ? 'overlaps ' : 'only ' + Math.max(0, Math.round(Math.max(gx, gy) * 10) / 10) + 'px from ') + sel(b), [a.getBoundingClientRect(), b.getBoundingClientRect()]);
+      }
+    }
+  }
+
+  // ---------- 7. font size
+  const fsSeen = new Set();
+  for (const t of texts) {
+    const fs = parseFloat(getComputedStyle(t.el).fontSize);
+    if (fs < 11 - 0.01) { const k = sel(t.el); if (fsSeen.has(k)) continue; fsSeen.add(k); add('small-text', t.el, 'font-size ' + fs.toFixed(1) + 'px is below 11px', [t.rect]); }
+  }
+
+  // ---------- 8. contrast
+  const parse = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  const over = (f, b) => ({ r: f.r * f.a + b.r * (1 - f.a), g: f.g * f.a + b.g * (1 - f.a), b: f.b * f.a + b.b * (1 - f.a), a: 1 });
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+  const bgFor = (el) => {
+    const layers = []; let p = el, opac = 1;
+    while (p && p.nodeType === 1) {
+      const cs = getComputedStyle(p);
+      if (cs.backgroundImage !== 'none') return null;
+      opac *= parseFloat(cs.opacity);
+      const c = parse(cs.backgroundColor); if (!c) return null;
+      if (c.a > 0) layers.push(c);
+      if (c.a >= 1) break;
+      p = p.parentElement;
+    }
+    let base = { r: 255, g: 255, b: 255, a: 1 };
+    for (let i = layers.length - 1; i >= 0; i--) base = over(layers[i], base);
+    return { bg: base, opacity: opac };
+  };
+  const cSeen = new Set();
+  for (const t of texts) {
+    const el = t.el, cs = getComputedStyle(el);
+    if (el.closest(':disabled,[aria-disabled=true]') ) continue;
+    if (cs.webkitTextFillColor && cs.webkitTextFillColor !== cs.color && /rgba\(.*,\s*0\)$/.test(cs.webkitTextFillColor)) continue;
+    const info = bgFor(el); if (!info) continue;
+    const fg = parse(cs.color); if (!fg) continue;
+    // does anything non-text (img/video/canvas/gradient) sit behind? skip when text overlaps such elements
+    const tc = over({ ...fg, a: fg.a * info.opacity }, info.bg);
+    const L1 = lum(tc), L2 = lum(info.bg), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+    const fs = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight, 10) >= 700;
+    const need = (fs >= 24 || (fs >= 18.66 && bold)) ? 3 : 4.5;
+    if (ratio < need) { const k = sel(el) + Math.round(ratio * 10); if (cSeen.has(k)) continue; cSeen.add(k); add('low-contrast', el, 'contrast ' + ratio.toFixed(2) + ':1 (needs ' + need + ') for "' + t.text + '"', [t.rect]); }
+  }
+
+  // ---------- 9. images
+  for (const im of document.querySelectorAll('img')) {
+    if (ignored(im)) continue;
+    const src = im.currentSrc || im.getAttribute('src');
+    if (!src && !im.closest('picture')) { add('broken-image', im, 'img without src', [im.getBoundingClientRect()]); continue; }
+    if (im.complete && im.naturalWidth === 0 && !/^data:/.test(src || '')) add('broken-image', im, 'image failed to load: ' + String(src).slice(0, 80), [im.getBoundingClientRect()]);
+    else if (im.complete && im.naturalWidth === 0) add('broken-image', im, 'inline image failed to decode', [im.getBoundingClientRect()]);
+  }
+  return { findings: F, meta: { vw, vh, canScroll, shell, scrollW: se.scrollWidth, scrollH: se.scrollHeight, interactive: ints.length, textBoxes: texts.length } };
+}
+
+/* Reachability: every control can be scrolled to, is fully inside the viewport there, and is not covered. */
+export function reach() {
+  const F = [];
+  const INTERACTIVE = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=link],[onclick]';
+  const vw = innerWidth, vh = innerHeight;
+  const sel = (el) => { let s = el.tagName.toLowerCase(); if (el.id) s += '#' + el.id; const c = (typeof el.className === 'string' ? el.className : '').trim().split(/\s+/).filter(Boolean).slice(0, 2); if (c.length) s += '.' + c.join('.'); const t = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 20); return t ? s + ' "' + t + '"' : s; };
+  const els = [...document.body.querySelectorAll(INTERACTIVE)].filter((e) => {
+    if (e.closest('[data-lg-ignore]')) return false;
+    try { if (e.checkVisibility && !e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; } catch (x) {}
+    const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
+    if (cs.pointerEvents === 'none') return false;
+    return r.width > 1 && r.height > 1 && !(e.tagName === 'INPUT' && /^(checkbox|radio)$/.test(e.type) && r.width <= 2);
+  });
+  for (const e of els) {
+    try { e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (x) {}
+    const r = e.getBoundingClientRect();
+    const fitsH = r.height <= vh, fitsW = r.width <= vw;
+    if ((fitsH && (r.bottom > vh + 1.5 || r.top < -1.5)) || (fitsW && (r.right > vw + 1.5 || r.left < -1.5))) { F.push({ check: 'unreachable', sev: 'fail', el: sel(e), msg: 'cannot be brought fully into view (' + Math.round(r.left) + ',' + Math.round(r.top) + ' to ' + Math.round(r.right) + ',' + Math.round(r.bottom) + ' in ' + vw + 'x' + vh + ')', rects: [] }); continue; }
+    const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 3, r.top + 3], [r.right - 3, r.bottom - 3]];
+    let covered = null;
+    for (const [x, y] of pts) {
+      if (x < 0 || y < 0 || x > vw || y > vh) continue;
+      const t = document.elementFromPoint(x, y);
+      if (!t || e.contains(t) || t.contains(e) || (e.closest('label') && e.closest('label').contains(t)) || (t.closest && t.closest('label') && t.closest('label').contains(e))) continue;
+      covered = t; break;
+    }
+    if (covered) F.push({ check: 'covered', sev: 'fail', el: sel(e), msg: 'control is covered by ' + sel(covered) + ' at its tap point', rects: [] });
+  }
+  window.scrollTo(0, 0);
+  return F.slice(0, 25);
+}
+
+export function annotate(items) {
+  const old = document.getElementById('__lg_overlay'); if (old) old.remove();
+  const o = document.createElement('div'); o.id = '__lg_overlay';
+  o.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none';
+  const sx = scrollX, sy = scrollY;
+  items.forEach((it, i) => {
+    const colors = { fail: '#ff2d55', warn: '#ff9f0a' };
+    (it.rects || []).forEach((r, k) => {
+      const b = document.createElement('div');
+      b.style.cssText = 'position:absolute;box-sizing:border-box;border:2px ' + (k ? 'dashed' : 'solid') + ' ' + colors[it.sev || 'fail'] + ';left:' + (r.x + sx) + 'px;top:' + (r.y + sy) + 'px;width:' + r.w + 'px;height:' + r.h + 'px';
+      if (!k) { const l = document.createElement('span'); l.textContent = i + 1; l.style.cssText = 'position:absolute;left:-2px;top:-16px;background:' + colors[it.sev || 'fail'] + ';color:#fff;font:700 11px/14px Arial;padding:0 4px;border-radius:3px'; b.appendChild(l); }
+      o.appendChild(b);
+    });
+  });
+  document.documentElement.appendChild(o);
+}

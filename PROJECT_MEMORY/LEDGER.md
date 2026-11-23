@@ -93,3 +93,6 @@ OPEN
 - Startup (A3): no cfg change made. The HBNFHotspot entry is the Elite's fallback network, so removing it would weaken A4; leaving it.
 - Not built: cloud guest relay and hbnf.org Cart Control; Elite built-in /hbnf page has no All off or UV controls (Mission Control has them).
 - Rollback bins in elite_618wl_prep/src_g27: g55_ux, g54_games, g53_uvtest.
+
+## 2026-11-23 PT D&U dye preview render v13 (hbnf-disc-dye-preview PR 5 merged)
+- Disc render upgraded: 4 mold profiles (flight rings, dome, rim), linear-light Lambert+Blinn lighting, gloss/grain per plastic, noise-warped dye edges, patterns Swirl/Bands/Splatter/Ice, phone overflow fixed. Evidence docs/changelog in that repo. Open: port to local-roots Dye lab; further challenger rounds (translucent transmission render, stencil shapes).
