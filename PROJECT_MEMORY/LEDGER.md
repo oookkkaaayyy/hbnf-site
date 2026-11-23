@@ -114,7 +114,7 @@ OPEN
 - DONE: guard site `hblive` (live-snapshot, what hbnightflyers.com serves); profile overlay step in MC stats; floating-overlay handling; checks text-squeezed, empty-track, ios12-css. Repo-root hbnf pages are not the deployed ones (LIVE_SYNC_WARNING.md).
 - READY, NOT DEPLOYED: live-snapshot pages with lg-defenses (hblive_defenses.css), header tools dropdown at all widths (glow, skins), cart page palx fetch skipped on the public host. hblive guard: 0 failures at last full run (9 viewports).
 - DONE in local-roots: du gallery photo-unavailable fallback, Escape no longer collapses the events list, tablet event-card layout, nav and wrapping fixes (PRs 328 merged, 329 pending).
-- MC v69: 44px input floor, Messages portrait tidy, profile overlay floors. Bundle _mc/site69.tgz built; Opal deploy waits on the Mac bridge (was offline).
+- MC v69: 44px input floor, Messages portrait tidy, profile overlay floors. Bundle _mc/site69.tgz built; Opal deploy DONE 2026-11-23 (v69 live; dash.js with scorecard paste deployed run 41, backup dash.js.pre_scorecard_20261123).
 
 ## 2026-11-23 LAYOUT GUARD final state (hbnf-site 165/168 merged, local-roots 326/328/329/330 merged)
 - Guard default sites: mc + hblive (live-snapshot with the live edge assets committed, runs offline in CI). Optional: hbnf (repo-root pages, not deployed), lr (production or preview via --base-url), dye. Production LR guard: 0 failures except two external items (du-gallery legacy:18:right storage object blocked/missing; hbnightflyers.com /json/palx 404 until the patched live-snapshot/hbnf-cart.html is deployed by the owner).
@@ -126,3 +126,6 @@ OPEN
 - v72: `@media (inverted-colors:inverted)` counter-filter in family.css, color-scheme meta + inline dark html background on every page, UV Bar/Rim are small-caps captions, identical card headings, no mid-word "Bea/t". iPad fix on the device itself: Settings > Accessibility > Display & Text Size > Invert Colors off.
 - Guard: viewports ipad-4x3-l (1024x768), ipad-4x3-p (768x1024) and Safari-toolbar variants; MC runs under OS light and dark (`~light` suffix) and FAILS with `not-dark` if any page is not dark. 465 runs, 0 failures.
 - Deployed via Mac agent (1810 = v69, 1820 = v72, backups opal_backup_pre_v69/v72). Live files fetched over HTTP and compared with the bundle: all SAME except index/messages/admin, which differ only by the injected RSEC. HTML is served no-store; css/js bust by ?v=72.
+## 2026-11-23 g74 treble fix (PREPARED, NOT FLASHED)
+- Cause of missing treble: cart mic path + AR scaling leave bins 9-15 at 0 for 90%+ of full-range music (Andrew confirmed JBLs are full range). Fix: per-bin tilt in AudioReactive postProcessFFTResults (mc_v3/firmware_g60/audio_reactive_g74.patch.py), cart AR cfg AGC 0 / gain 64 / squelch 0 / scale 0, Flux16 min bin range 22->10.
+- Status: source committed; cart cfg already changed live (prior cfg in elite_cfg_pre_scale.json on the Mac). Build+flash and silent-noise/synth verification pending: Mac bridge offline. Retry scheduled (trigger trig_01BZrHQiFo2Zk9k1rM1RRcJR). MC v69 deploy also pending (bundle site69.tgz + 1810_deploy69.sh).

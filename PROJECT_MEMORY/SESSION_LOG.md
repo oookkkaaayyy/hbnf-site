@@ -162,3 +162,12 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-23 | dye-tool worker | hbnf-disc-dye-preview PR 5 merged: render v13 (molds, lighting, organic edges, 4 new patterns, phone grid overflow fix), before/after in docs/changelog. Next: port render to local-roots Dye lab, stencil shapes, translucent transmission render, more challenger rounds.
 2026-11-23 PT | layout guard | Built scripts/layout_guard, fixed MC v68 (deployed), hbnf pages (ready, not deployed), local-roots PR 326 merged; dye preview and profile/ pages open.
 2026-11-23 | dye-tool worker | preview PR 6 (stencil, foil, ice/splat, guard clean) and PR 7 (changelog), local-roots PR 327 (Dye lab lighting); hbnf-site PR 162 closed. Next: Champion transmission render, multi-colour ice bleed, guard steps for non-default tabs.
+
+- 2026-11-23 13:40Z: Andrew asleep, music off. Layout guard shipped (hbnf-site #165/#168/#169, local-roots #326-330), MC v68 live; dye preview PRs 5-7, LR #327. g74 prepared; Mac bridge down so flash/v69 deploy deferred to retry.
+- 2026-11-23 ~10:05 PT: hbnf-oneoff worker patched for scorecard links (live, version c06f2c3e, rollback 2ea4e144); Andrew's current round (scorecard_k2kg...) started as hbnf_oneoff_rounds id 3, fetch ok, 2 players, no scores yet; dash.js rid() updated in repo, Opal deploy pending.
+- 2026-11-23 ~12:40 PT: playerAliases term oil -> Justin written to league_state (live, via SQL jsonb_set on glow.playerAliases; updated_at 19:36 UTC). Cart Matrix dark after 10:45 PT power dip; Andrew reseated wiring and it works (bad connection). Cart wiring hardening advice given (see chat); no purchases made.
+2026-11-23 14:50 PT | cart | run 39: MC deploy gate passed (v69, guard 0 failures); Opal deploy blocked, cart unreachable from Mac after 14:25 | sprint run | none | retry deploy when reachable
+
+2026-11-23 14:45 PT | run 40 | cart unreachable from Mac, cloud sites 200, status logged | SPRINT_STATUS | next: MC v69 Opal deploy when cart reachable
+
+2026-11-23 15:50 PT | cart/MC | Opal Mission Control v69 live (assets) plus dash.js with one-off scorecard link paste (repo PR 174) deployed; gate passed (258 runs, 0 failures); md5 7c7db2ce matches repo; backup /www/mission-control-local/dash.js.pre_scorecard_20261123 | run 41 | rollback: cp backup over dash.js | next: E1 final audit

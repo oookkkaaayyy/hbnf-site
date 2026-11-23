@@ -69,7 +69,7 @@ D.mount=function(root){var U=build(root);D.U=U;
  function tags(all){Cart.toast("Loading tags");sb("hbnf_matrix_tags_v1",{p_all:all}).then(function(d){var e=((d&&d.entries)||[]).filter(function(x){return typeof x==="string"&&x.length<=63}).slice(0,12);if(e.length<2)return Cart.toast("No tags to show");$("rdS").classList.remove("open");board(e,Math.min(30000,e.length*3200+900),"SCORES",all?"Showing all tags":"Showing tags")}).catch(function(){Cart.toast("Tags need internet",true)})}
  $("tags").onclick=function(){tags(false)};$("allTags").onclick=function(){tags(true)};
  /* round sheet */
- function rid(v){v=String(v||"").trim();var m=v.match(/events\/([A-Za-z0-9_-]+)/);if(m)return m[1];return /^[A-Za-z0-9_-]{4,}$/.test(v)?v:""}
+ function rid(v){v=String(v||"").trim();var m=v.match(/events\/([A-Za-z0-9_-]+)/);if(m)return m[1];var sc=v.match(/scorecards\/(scorecard_[A-Za-z0-9]{16,80})/i);if(sc)return sc[1];return /^[A-Za-z0-9_-]{4,}$/.test(v)?v:""}
  var active=false,tagOn=false;function setTag(v){tagOn=!!v;$("tagRound").setAttribute("aria-pressed",String(tagOn))}
  function roundPaint(){sb("hbnf_oneoff_status").then(function(s){var info=$("rinfo");D.status=s||null;paint();
   if(!s||!s.id){info.textContent="No one-off round.";$("end").hidden=true;$("rtags").textContent="";$("apply").hidden=true;return}
