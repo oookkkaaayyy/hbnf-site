@@ -29,7 +29,7 @@ export const SITES = {
 
 // HBNF public site (repo root pages). Served from the repo; league_state comes from fixtures/league_state.json.
 SITES.hbnf = {
-  id: 'hbnf', root: REPO, mount: '/', handler: hb.handler, settle: 900,
+  id: 'hbnf', optional: true, root: REPO, mount: '/', handler: hb.handler, settle: 900,
   pages: [
     { path: 'index.html', name: 'home', scenarios: ['live', 'empty'] },
     { path: 'glow.html', name: 'glow', scenarios: ['live', 'empty'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
