@@ -37,7 +37,84 @@
     .guest-invite p{margin:.45rem 0}.guest-invite a{color:#b4c58f;font-weight:700}
     @media(max-width:440px){.guest-invite{align-items:flex-start;gap:10px;padding:8px}.guest-invite img{width:132px}}
   </style>
-<style>html,body{background:#292119;color:#f4e9d6}*{text-shadow:none!important}input[type=range]{accent-color:#b4c58f}#guestModeStatus{display:none}</style><style id="hbnf-tablet">@media (min-width:700px){body{max-width:1120px;padding:22px 30px 40px}main{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}main>*{grid-column:1/-1;order:10;min-width:0}main>.hero-v6,main>.local-control-entry,main>.truth-panel{order:0}main>.quick-vibe{order:1}main>.quick-brightness{order:2;grid-column:auto}main>.quick-tuning{order:3;grid-column:auto}main>.cart-commands{order:4}main>#textPanel{order:5;grid-column:auto}main>section[aria-label="Guest access"]{order:6;grid-column:auto}.vibe-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.vibe-option{min-height:68px;font-size:.92rem;min-width:0;padding-inline:6px;letter-spacing:0;overflow-wrap:anywhere}.vibe-option strong{letter-spacing:0}input[type=range]{width:100%;min-width:0}.guest-invite{flex-wrap:wrap}.guest-invite img{width:150px;max-width:none}button,select,input[type=text],input[type=color],summary{min-height:48px}button{padding-inline:18px}summary{display:flex;align-items:center}input[type=range]{height:44px}.hb-pal-prev{flex-wrap:wrap}}@media (min-width:700px) and (max-width:900px){main{gap:14px}.panel{padding:14px}}.hb-pal-prev{display:flex;align-items:center;gap:10px;margin-top:8px}.hb-pal-bar{flex:1 1 90px;min-width:90px;height:22px;border-radius:11px;border:1px solid #3a2f23;background:#3a2f23}.hb-pal-chip{font-size:.8rem;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid #3a2f23;white-space:normal;max-width:100%;color:#e9d39b}.hb-pal-chip.ok{color:#b4c58f;border-color:#b4c58f}.hb-color-chip{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:.85rem;color:#f4e9d6}.hb-color-chip i{display:inline-block;width:26px;height:26px;border-radius:7px;border:1px solid #f4e9d6}.fine-grid label,.tune-grid label{min-width:0}.hb-pal-prev{min-width:0}</style></head>
+<style>html,body{background:#292119;color:#f4e9d6}*{text-shadow:none!important}input[type=range]{accent-color:#b4c58f}#guestModeStatus{display:none}</style><style id="hbnf-tablet">@media (min-width:700px){body{max-width:1120px;padding:22px 30px 40px}main{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}main>*{grid-column:1/-1;order:10;min-width:0}main>.hero-v6,main>.local-control-entry,main>.truth-panel{order:0}main>.quick-vibe{order:1}main>.quick-brightness{order:2;grid-column:auto}main>.quick-tuning{order:3;grid-column:auto}main>.cart-commands{order:4}main>#textPanel{order:5;grid-column:auto}main>section[aria-label="Guest access"]{order:6;grid-column:auto}.vibe-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.vibe-option{min-height:68px;font-size:.92rem;min-width:0;padding-inline:6px;letter-spacing:0;overflow-wrap:anywhere}.vibe-option strong{letter-spacing:0}input[type=range]{width:100%;min-width:0}.guest-invite{flex-wrap:wrap}.guest-invite img{width:150px;max-width:none}button,select,input[type=text],input[type=color],summary{min-height:48px}button{padding-inline:18px}summary{display:flex;align-items:center}input[type=range]{height:44px}.hb-pal-prev{flex-wrap:wrap}}@media (min-width:700px) and (max-width:900px){main{gap:14px}.panel{padding:14px}}.hb-pal-prev{display:flex;align-items:center;gap:10px;margin-top:8px}.hb-pal-bar{flex:1 1 90px;min-width:90px;height:22px;border-radius:11px;border:1px solid #3a2f23;background:#3a2f23}.hb-pal-chip{font-size:.8rem;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid #3a2f23;white-space:normal;max-width:100%;color:#e9d39b}.hb-pal-chip.ok{color:#b4c58f;border-color:#b4c58f}.hb-color-chip{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:.85rem;color:#f4e9d6}.hb-color-chip i{display:inline-block;width:26px;height:26px;border-radius:7px;border:1px solid #f4e9d6}.fine-grid label,.tune-grid label{min-width:0}.hb-pal-prev{min-width:0}</style>
+
+
+
+
+
+<style id="lg-defenses">/*lg-defenses:start*/
+/* HBNF public pages: structural layout defenses (scripts/layout_guard). Prevent by construction: shrinkable flex/grid children,
+   wrapping text, no fixed heights on text, 44px tap floor, 11px text floor, sticky header never hides a focused control. */
+html:root{scroll-padding-top:104px;scroll-padding-bottom:16px}
+html:root:root:root:root body .site-header>*,html:root:root:root:root body .brand-wrap>*,.brand-copy,.top-tools>*,.top-actions>*,.nav-actions>*,.header-actions>*,.dash-card>*,.dash-card-head>*,.panel-head>*,.section-head>*,.card-head>*,.event-btn>*,.row>*,.actions>*,.toolbar>*{min-width:0}
+html:root:root:root:root body .brand-title{line-height:1.3!important}
+html:root:root:root:root body .tagline,html:root:root:root:root body p.tagline{font-size:max(.88rem,11px)!important;line-height:1.35!important;overflow-wrap:anywhere}
+html:root:root:root:root body h1,html:root:root:root:root body h2,html:root:root:root:root body h3,html:root:root:root:root body h4,html:root:root:root:root body p,html:root:root:root:root body label,html:root:root:root:root body .pill,html:root:root:root:root body .btn,html:root:root:root:root body .kicker{overflow-wrap:anywhere}
+html:root:root:root:root body .pill{max-width:100%;white-space:normal!important;min-height:40px!important;line-height:1.25;text-align:center;justify-content:center}
+html:root:root:root:root body .btn,html:root:root:root:root body a.btn,html:root:root:root:root body .admin-link,html:root:root:root:root body select,html:root:root:root:root body .tools-menu-button,html:root:root:root:root body input[type="date"],html:root:root:root:root body input[type="number"],html:root:root:root:root body input[type="text"]{min-height:44px!important}
+html:root:root:root:root body .tools-menu-button{min-width:44px!important;min-height:44px!important;height:auto!important}
+html:root:root:root:root body .btn{max-width:100%;white-space:normal;line-height:1.25}
+html:root:root:root:root body table th,html:root:root:root:root body thead th,html:root:root:root:root body th{font-size:max(.75rem,11px)!important;line-height:1.3!important}
+html:root:root:root:root body .dash-title,html:root:root:root:root body .dash-stat-value{line-height:1.3!important}
+table{max-width:100%}
+img,svg,canvas,video{max-width:100%}
+html:root:root:root:root body .site-header{flex-wrap:wrap}
+html:root:root:root:root body .brand{flex:1 1 11em;min-width:0}
+html:root:root:root:root body .brand h1{line-height:1.2}
+html:root:root:root:root body .brand p{font-size:max(.7rem,11px);line-height:1.3}
+html:root:root:root:root body .top-links{max-width:100%;flex:0 1 auto;min-width:0}
+html:root:root:root:root body .top-links .btn,html:root:root:root:root body .nav .btn{min-height:44px;margin:0}
+html:root:root:root:root body .top-links{gap:10px}
+html:root:root:root:root body table th{font-size:max(.75rem,11px)!important}
+html:root:root:root:root body .brand-copy,html:root:root:root:root body .top-tools>*{min-width:0}
+html:root:root:root:root body #skinsDashLeaderboard .skins-dash-leaderboard th,html:root:root:root:root body #skinsDashHistory .skins-dash-history th{font-size:max(.75rem,11px)!important}
+html:root:root:root:root body table th,html:root:root:root:root body #skinsDashLeaderboard .skins-dash-leaderboard th,html:root:root:root:root body #skinsDashHistory .skins-dash-history th{letter-spacing:.03em!important;white-space:normal!important;overflow-wrap:anywhere}
+html:root:root:root:root body table td{white-space:normal!important;overflow-wrap:anywhere}
+html:root:root:root:root body .hero .kicker{margin:0 0 .45em!important;line-height:1.3!important;position:static!important}
+html:root:root:root:root body .hero h2{margin-top:0!important;line-height:1.2!important}
+html:root:root:root:root body .scorecard-card,html:root:root:root:root body .responsive-table-wrap,html:root:root:root:root body .dash-table-wrap,html:root:root:root:root body .table-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch;max-width:100%}
+html:root:root:root:root body input[type="file"]{min-height:44px!important;max-width:100%;padding:10px 12px}
+html:root:root:root:root body .summary span{font-size:max(.7rem,11px)}
+html:root:root:root:root body th.hole-col{min-width:5.2em;padding-left:.4em;padding-right:.4em}
+html:root:root:root:root body table.scorecard-table{table-layout:auto!important}
+html:root:root:root:root body th.hole-col{white-space:nowrap!important}
+html:root:root:root:root body th.hole-col{padding-left:2px!important;padding-right:2px!important;letter-spacing:0!important}
+html:root:root:root:root body .muted-note{overflow-wrap:anywhere!important;white-space:normal!important;min-width:0!important}
+/* floating Cart Control launcher (matrix-quick-controls.js) must never sit on top of the last content */
+html:root:root:root:root body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+html:root:root:root:root body .hbnf-mq-launch{min-height:44px!important;min-width:44px}
+html:root:root:root:root body p.eyebrow,html:root:root:root:root body .truth-badge,html:root:root:root:root body .eyebrow{font-size:max(.72rem,11px)!important}
+html:root:root:root:root body a.local-control-link,html:root:root:root:root body summary{min-height:44px;display:inline-flex;align-items:center}
+html:root:root:root:root body summary{display:flex}
+html:root:root:root:root body input[type=range]{min-height:44px}
+html:root:root:root:root body .vibe-option{margin:2px}
+html:root:root:root:root body a.b,html:root:root:root:root body a.back{min-height:44px;display:inline-flex;align-items:center;max-width:100%;white-space:normal}
+html:root:root:root:root body .pill{max-width:100%}
+html:root:root:root:root body button.row{margin-bottom:4px}
+html:root:root:root:root body .empty,html:root:root:root:root body p.empty,html:root:root:root:root body span.empty{color:#c8bba4!important}
+html:root:root:root:root body .skins-payout-label,html:root:root:root:root body .week-summary-half,html:root:root:root:root body .week-summary-half b,html:root:root:root:root body .week-summary-half span{font-size:max(.72rem,11px)!important}
+html:root:root:root:root body a.brand{min-height:44px}
+html:root:root:root:root body p.tagline{white-space:normal!important;max-width:100%}
+html:root:root:root:root body .guest-invite>div{min-width:0;flex:1 1 0}
+html:root:root:root:root body .guest-invite a,html:root:root:root:root body a.b{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;max-width:100%}
+html:root:root:root:root body .tagline,html:root:root:root:root body .brand p{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+html:root:root:root:root body .hbnf-mq-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+html:root:root:root:root body .brand-title{white-space:normal!important;overflow-wrap:anywhere}
+html:root:root:root:root body th.net-col{white-space:normal!important}
+html:root:root:root:root body label>span,html:root:root:root:root body .field-label{font-size:max(.72rem,11px)}
+html:root:root:root:root body .vibe-option strong{overflow-wrap:anywhere;font-size:max(.7rem,11px)}
+html:root:root:root:root body #featureLive{overflow-wrap:anywhere}
+html:root:root:root:root body .skins-back-partner span,html:root:root:root:root body .skins-back-partner label span{font-size:max(.72rem,11px)!important}
+html:root:root:root:root body th.net-col,html:root:root:root:root body td.net-col{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere;word-break:normal}
+html:root:root:root:root body .week-summary-compact,html:root:root:root:root body #weekSummary{display:flex!important;flex-wrap:wrap;gap:6px 14px;min-width:0}
+html:root:root:root:root body .week-summary-half{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere;flex:1 1 12em}
+html:root:root:root:root body .status,html:root:root:root:root body .status-box{overflow-wrap:anywhere;min-width:0}
+html:root:root:root:root body #frontScorecard .scorecard-table .net-col,html:root:root:root:root body #backScorecard .scorecard-table .net-col{width:96px!important;min-width:96px!important;max-width:none!important;overflow-wrap:break-word;hyphens:auto}
+html:root:root:root:root body #featureLive,html:root:root:root:root body #featureLive *{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+html:root:root:root:root body #featureLive{white-space:normal!important;text-overflow:clip!important;overflow:visible!important}
+/*lg-defenses:end*/</style>
+</head>
 <body><main>
   <header class="hero-v6">
     <div><p class="eyebrow">HBNF CART</p><h1>Mission Control</h1></div>
@@ -309,7 +386,7 @@ stops.forEach(function(s){ if(s.length>=4&&typeof s[1]==="number") parts.push(cs
 return parts.length>1?"linear-gradient(90deg,"+parts.join(",")+")":(parts.length?parts[0].split(" ")[0]:"");
 }
 function loadPal(){
-if(pal||palLoading)return; palLoading=true; pal={};
+if(pal||palLoading)return; if(/(^|\.)hbnightflyers\.com$/i.test(location.hostname))return; /* /json/palx exists only on the cart; public site 404s */ palLoading=true; pal={};
 var page=0;
 (function next(){
 fetch("/json/palx?page="+page,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){

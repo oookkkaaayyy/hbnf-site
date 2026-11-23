@@ -10,6 +10,7 @@ export function handler(scn) {
   return async function (url, req) {
     const u = new URL(url);
     if (/(^|\.)(googleapis|gstatic)\.com$/.test(u.hostname) || u.hostname === 'cdn.jsdelivr.net' || u.hostname === 'cdnjs.cloudflare.com' || u.hostname === 'unpkg.com') return { passthrough: true };
+    if (u.pathname === '/json/palx') return { json: { p: {}, m: 0 } }; // cart-only endpoint
     if (u.hostname.endsWith('supabase.co')) {
       if (req.method() !== 'GET') return { json: {} };
       if (u.pathname.includes('league_state')) return scn === 'empty' ? { json: [{ id: 1, state_json: { glow: { weeks: {} }, skins: {}, bagTags: [] }, updated_at: new Date().toISOString() }] } : { json: fixture() };

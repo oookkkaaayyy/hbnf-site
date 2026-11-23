@@ -18,7 +18,7 @@ export const SITES = {
       { path: 'messages.html', name: 'messages', scenarios: ['live', 'none'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
       { path: 'play/index.html', name: 'arcade', scenarios: ['live', 'nocart'], steps: [{ name: 'gate' }, { name: 'pick', actions: [{ fill: '#gi', value: 'Maximiliano Fernandez' }, { press: 'Enter' }, { wait: 600 }] }, { name: 'leaderboard', actions: [{ click: '#lbb' }, { wait: 600 }] }] },
       { path: 'guest/index.html', name: 'guest', scenarios: ['live', 'nocart'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
-      { path: 'stats/index.html', name: 'stats', scenarios: ['live', 'nointernet'], steps: [{ name: 'base' }, { name: 'hub', clickEach: 'button[data-h]' }, { name: 'tab', clickEach: 'button[data-t]' }] },
+      { path: 'stats/index.html', name: 'stats', scenarios: ['live', 'nointernet'], steps: [{ name: 'base' }, { name: 'hub', clickEach: 'button[data-h]' }, { name: 'tab', clickEach: 'button[data-t]' }, { name: 'profile', only: ['live'], actions: [{ click: 'button[data-h=pl]' }, { wait: 300 }, { click: 'a.pc' }, { wait: 500 }], scope: '.hbp', close: '.hbp [data-act=close]' }] },
       { path: 'admin/index.html', name: 'admin', scenarios: ['live'] },
       { path: 'classic.html', name: 'classic-redirect', scenarios: ['live'], noLarge: true },
       { path: 'games.html', name: 'games-redirect', scenarios: ['live'], noLarge: true },
@@ -55,4 +55,22 @@ SITES.lr = {
 SITES.dye = {
   id: 'dye', root: process.env.DYE_ROOT || '/home/claude/hbnf-disc-dye-preview/dist', mount: '/', handler: live.handler, settle: 900, optional: true,
   pages: [{ path: 'index.html', name: 'studio', scenarios: ['live'] }],
+};
+
+// What hbnightflyers.com actually serves (live-snapshot/ is the recorded live asset set; the repo-root pages are NOT what is deployed).
+// Fixes for these pages are committed to live-snapshot/ and are "ready, not deployed" until the owner deploys the worker.
+SITES.hblive = {
+  id: 'hblive', ignoreConsole: 'Cloud baseline unavailable', fallback: 'https://hbnightflyers.com', root: path.join(REPO, 'live-snapshot'), mount: '/', handler: hb.handler, settle: 900,
+  pages: [
+    { path: 'index.html', name: 'home', scenarios: ['live', 'empty'] },
+    { path: 'glow.html', name: 'glow', scenarios: ['live', 'empty'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
+    { path: 'skins.html', name: 'skins', scenarios: ['live', 'empty'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
+    { path: 'skills.html', name: 'skills', scenarios: ['live'] },
+    { path: 'random.html', name: 'random', scenarios: ['live'] },
+    { path: 'admin.html', name: 'admin', scenarios: ['live'] },
+    { path: 'standings.html', name: 'standings', scenarios: ['live', 'empty'] },
+    { path: 'live.html', name: 'live', scenarios: ['live', 'empty'] },
+    { path: 'ace-ledger.html', name: 'ace-ledger', scenarios: ['live'] },
+    { path: 'hbnf-cart.html', name: 'cart', scenarios: ['live'] },
+  ],
 };

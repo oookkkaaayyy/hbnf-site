@@ -95,12 +95,16 @@ export function collect(cfg) {
     }
   }
 
+  // floating overlays (position:fixed launchers/FABs) sit above scrolling content by design; reach() verifies content can scroll clear of them
+  const fixedUp = (e) => { for (let a = e; a && a !== document.documentElement; a = a.parentElement) { const cs2 = getComputedStyle(a), ps = cs2.position; if (ps === 'fixed' || ps === 'sticky' || (ps === 'absolute' && cs2.pointerEvents === 'none')) return a; } return null; };
+  const floatsOver = (a, b) => { const fa = fixedUp(a), fb = fixedUp(b); return fa !== fb; };
   // ---------- 1. text overlapping interactive / other text
   const seen = new Set();
   for (const t of texts) {
     if (!t.visible) continue;
     for (const I of ints) {
       if (I.contains(t.el)) continue;
+      if (floatsOver(I, t.el)) continue;
       const ir = intRect(I);
       const x = inter(t.visible, ir);
       if (x.w > 2 && x.h > 2) {
@@ -120,6 +124,7 @@ export function collect(cfg) {
       if (area < 0.3 * small) continue;
       const k = 'tt' + a.text + '|' + b.text;
       if (seen.has(k)) continue; seen.add(k);
+      if (floatsOver(a.el, b.el)) continue;
       add('text-overlap', a.el, 'text "' + a.text + '" overlaps text "' + b.text + '" (' + sel(b.el) + ')', [a.rect, b.rect]);
     }
   }
@@ -233,6 +238,8 @@ export function collect(cfg) {
     for (let j = i + 1; j < ints.length; j++) {
       const a = ints[i], b = ints[j];
       if (a.contains(b) || b.contains(a)) continue;
+      if (floatsOver(a, b)) continue;
+      if (a.closest('[role=tablist]') && a.closest('[role=tablist]') === b.closest('[role=tablist]')) continue; // segmented tab strip: flush by design
       if (a.closest('[data-lg-joined]') && a.closest('[data-lg-joined]') === b.closest('[data-lg-joined]')) continue;
       if (a.tagName === 'LABEL' || b.tagName === 'LABEL') continue;
       const ra = intRect(a), rb = intRect(b);
@@ -308,19 +315,30 @@ export function reach(cfg) {
     if (cs.pointerEvents === 'none') return false;
     return r.width > 1 && r.height > 1 && !(e.tagName === 'INPUT' && /^(checkbox|radio)$/.test(e.type) && r.width <= 2);
   });
-  for (const e of els) {
-    try { e.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' }); } catch (x) {}
+  const isFixed = (e) => { for (let a = e; a && a !== document.documentElement; a = a.parentElement) { const p = getComputedStyle(a).position; if (p === 'fixed') return true; } return false; };
+  const coverOf = (e) => {
     const r = e.getBoundingClientRect();
-    const fitsH = r.height <= vh, fitsW = r.width <= vw;
-    if ((fitsH && (r.bottom > vh + 1.5 || r.top < -1.5)) || (fitsW && (r.right > vw + 1.5 || r.left < -1.5))) { F.push({ check: 'unreachable', sev: 'fail', el: sel(e), msg: 'cannot be brought fully into view (' + Math.round(r.left) + ',' + Math.round(r.top) + ' to ' + Math.round(r.right) + ',' + Math.round(r.bottom) + ' in ' + vw + 'x' + vh + ')', rects: [] }); continue; }
     const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 3, r.top + 3], [r.right - 3, r.bottom - 3]];
-    let covered = null;
     for (const [x, y] of pts) {
       if (x < 0 || y < 0 || x > vw || y > vh) continue;
       const t = document.elementFromPoint(x, y);
       if (!t || e.contains(t) || t.contains(e) || (e.closest('label') && e.closest('label').contains(t)) || (t.closest && t.closest('label') && t.closest('label').contains(e))) continue;
-      covered = t; break;
+      return t;
     }
+    return null;
+  };
+  for (const e of els) {
+    const fixedEl = isFixed(e);
+    let covered = null, r = null;
+    // a person can scroll: try several scroll positions; only a control that is covered at ALL of them is reported
+    for (const blk of ['nearest', 'center', 'start', 'end']) {
+      try { e.scrollIntoView({ block: blk, inline: 'nearest', behavior: 'instant' }); } catch (x) {}
+      r = e.getBoundingClientRect();
+      covered = fixedEl ? null : coverOf(e);
+      if (!covered) break;
+    }
+    const fitsH = r.height <= vh, fitsW = r.width <= vw;
+    if ((fitsH && (r.bottom > vh + 1.5 || r.top < -1.5)) || (fitsW && (r.right > vw + 1.5 || r.left < -1.5))) { F.push({ check: 'unreachable', sev: 'fail', el: sel(e), msg: 'cannot be brought fully into view (' + Math.round(r.left) + ',' + Math.round(r.top) + ' to ' + Math.round(r.right) + ',' + Math.round(r.bottom) + ' in ' + vw + 'x' + vh + ')', rects: [] }); continue; }
     if (covered) F.push({ check: 'covered', sev: 'fail', el: sel(e), msg: 'control is covered by ' + sel(covered) + ' at its tap point', rects: [] });
   }
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
