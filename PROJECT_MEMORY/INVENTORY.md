@@ -57,3 +57,5 @@
 - Cloudflare worker inventory (19) and rollback copies hbnf-edge-prev..prev6: LEDGER section 0.
 
 - LR edge function lr-coverage-watch (verify_jwt false, vault secret local_roots_coverage_sync_secret, cron coverage-watch daily 11:41 UTC); table lr_coverage_watch; RPC lr_public_event_completeness; trigger lr_event_publish_completeness_gate_trg; cron completeness-gap-watch and duplicate-watch; lr-integrity-watch v15 (rollback v14).
+
+- Dye datasets: local-roots app/dye-studio/research/dataset/ (derived numbers only); eval script app/dye-studio/scripts/eval_dataset.mjs

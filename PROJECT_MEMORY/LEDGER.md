@@ -60,3 +60,8 @@ OPEN
 ## 2026-11-22 PT C1 dye accuracy (LR PRs 313, 317 merged)
 - 40-source public dataset, eval script (app/dye-studio/scripts/eval_dataset.mjs), docs/dye-studio/model-and-dataset-2026-11-22.md. Fluorescence emission priors fixed (pink/red/purple emission was at the violet end): UV365 hue classes 4/8 to 8/8, direction cases 17/18 to 18/18, coverage median 2.64 to 2.41; films 0.37 to 0.47, Champion anchors 6.15 to 6.47 (slightly worse). Champion default transmission fix, plastic table, UI confidence flags. 57 tests pass.
 - Open: UV Blast Green daylight look and Champion rim need dyed-on-known-plastic photos; no public quantitative overlap data; reddit/some dgcr pages unfetchable.
+
+## 2026-11-22 PT C1 dye accuracy (LR PRs 313, 317, 320 merged)
+- Public dataset in local-roots app/dye-studio/research/dataset/ (observations.json 40 sources; forum_observations.json 96 rows; photo_base_colors.csv 2300 derived rows; science_params.json; fluor_priors.json), eval app/dye-studio/scripts/eval_dataset.mjs, docs/dye-studio/model-and-dataset-2026-11-22.md. /home/claude/dye_research is ephemeral; the repo copy is durable (raw PhotochemCAD spectra intentionally not stored).
+- Original engine to now (dE2000): films 0.37 to 0.37, Champion anchors 6.15 to 6.09, coverage median 2.64 to 2.64 (p95 6.45 to 6.31), UV365 hue classes 4/8 to 8/8, direction cases 17/18 to 18/18, undyed Champion rim median 9.15 to 7.35 (330 photos). 59 tests pass.
+- Open: UV Blast Green daylight look, dyed Champion rim, per-plastic N_sat and leave-one-source-out CV need dye-recipe-labelled photos (none public); optional owner photos refine.
