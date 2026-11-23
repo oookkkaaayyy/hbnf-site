@@ -26,7 +26,8 @@ export function collect(cfg) {
   };
   const scope = cfg && cfg.scope ? document.querySelector(cfg.scope) : null; // open modal/sheet: only its content is checked
   const inScope = (e) => !scope || scope === e || scope.contains(e);
-  const ignored = (el) => !!el.closest('[data-lg-ignore]') || !inScope(el);
+  const isSkip = (el) => { const a = el.closest('a'); return !!a && (a.matches('.skip-link,.skip,[class*=skip-]') || /^skip to/i.test((a.textContent || '').trim())); }; // off-screen skip links are deliberate
+  const ignored = (el) => !!el.closest('[data-lg-ignore]') || !inScope(el) || isSkip(el);
   const vis = (el) => {
     try { if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; } catch (e) {}
     const cs = getComputedStyle(el);
@@ -140,7 +141,10 @@ export function collect(cfg) {
       else add('text-clipped', B, 'text "' + t.text + '" ' + (clipsAxis(cs, 'x') ? 'is clipped' : 'spills out') + ' horizontally by ' + Math.round(ox) + 'px', [r, br]);
     } else if (oy > 1.5 && !isScroller(cs, 'y')) {
       const k = 'oy' + sel(B); if (doneBox.has(k)) continue; doneBox.add(k);
-      add('text-clipped', B, 'text "' + t.text + '" ' + (clipsAxis(cs, 'y') ? 'is clipped' : 'spills out') + ' vertically by ' + Math.round(oy) + 'px', [r, br]);
+      // visible (unclipped) vertical spill is just a tight line-height: harmless unless it is large; clipped text is a real defect
+      const fs = parseFloat(cs.fontSize) || 16;
+      if (!clipsAxis(cs, 'y') && oy <= 0.5 * fs) add('text-tight', B, 'text "' + t.text + '" overshoots its box vertically by ' + Math.round(oy) + 'px (tight line-height, not clipped)', [r, br], 'warn');
+      else add('text-clipped', B, 'text "' + t.text + '" ' + (clipsAxis(cs, 'y') ? 'is clipped' : 'spills out') + ' vertically by ' + Math.round(oy) + 'px', [r, br]);
     }
   }
   // text wholly hidden by an overflow:hidden ancestor (cut-off content)
@@ -297,14 +301,14 @@ export function reach(cfg) {
   const vw = innerWidth, vh = innerHeight;
   const sel = (el) => { let s = el.tagName.toLowerCase(); if (el.id) s += '#' + el.id; const c = (typeof el.className === 'string' ? el.className : '').trim().split(/\s+/).filter(Boolean).slice(0, 2); if (c.length) s += '.' + c.join('.'); const t = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 20); return t ? s + ' "' + t + '"' : s; };
   const els = [...document.body.querySelectorAll(INTERACTIVE)].filter((e) => {
-    if (e.closest('[data-lg-ignore]') || (scope && !scope.contains(e))) return false;
+    if (e.closest('[data-lg-ignore]') || (scope && !scope.contains(e)) || (e.closest('a') && /^skip to/i.test((e.closest('a').textContent || '').trim()))) return false;
     try { if (e.checkVisibility && !e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; } catch (x) {}
     const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
     if (cs.pointerEvents === 'none') return false;
     return r.width > 1 && r.height > 1 && !(e.tagName === 'INPUT' && /^(checkbox|radio)$/.test(e.type) && r.width <= 2);
   });
   for (const e of els) {
-    try { e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (x) {}
+    try { e.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' }); } catch (x) {}
     const r = e.getBoundingClientRect();
     const fitsH = r.height <= vh, fitsW = r.width <= vw;
     if ((fitsH && (r.bottom > vh + 1.5 || r.top < -1.5)) || (fitsW && (r.right > vw + 1.5 || r.left < -1.5))) { F.push({ check: 'unreachable', sev: 'fail', el: sel(e), msg: 'cannot be brought fully into view (' + Math.round(r.left) + ',' + Math.round(r.top) + ' to ' + Math.round(r.right) + ',' + Math.round(r.bottom) + ' in ' + vw + 'x' + vh + ')', rects: [] }); continue; }
@@ -318,8 +322,8 @@ export function reach(cfg) {
     }
     if (covered) F.push({ check: 'covered', sev: 'fail', el: sel(e), msg: 'control is covered by ' + sel(covered) + ' at its tap point', rects: [] });
   }
-  window.scrollTo(0, 0);
-  document.querySelectorAll('*').forEach((e) => { if (e.scrollTop || e.scrollLeft) { e.scrollTop = 0; e.scrollLeft = 0; } });
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  document.querySelectorAll('*').forEach((e) => { if (e.scrollTop || e.scrollLeft) { e.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } });
   return F.slice(0, 25);
 }
 

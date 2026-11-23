@@ -1,6 +1,8 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as mc from './mocks/mc.mjs';
+import * as hb from './mocks/hbnf.mjs';
+import * as live from './mocks/live.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(here, '../..');
 export const SIB = path.resolve(REPO, '..');
@@ -23,4 +25,27 @@ export const SITES = {
       { path: 'v2/index.html', name: 'v2-redirect', scenarios: ['live'], noLarge: true },
     ],
   },
+};
+
+// HBNF public site (repo root pages). Served from the repo; league_state comes from fixtures/league_state.json.
+SITES.hbnf = {
+  id: 'hbnf', root: REPO, mount: '/', handler: hb.handler, settle: 900,
+  pages: [
+    { path: 'index.html', name: 'home', scenarios: ['live', 'empty'] },
+    { path: 'glow.html', name: 'glow', scenarios: ['live', 'empty'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
+    { path: 'skins.html', name: 'skins', scenarios: ['live', 'empty'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
+    { path: 'skills.html', name: 'skills', scenarios: ['live'] },
+    { path: 'random.html', name: 'random', scenarios: ['live'] },
+    { path: 'admin.html', name: 'admin', scenarios: ['live'] },
+    { path: 'tag-challenge.html', name: 'tag-challenge', scenarios: ['live'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
+  ],
+};
+
+// Local Roots + Dyed & Unattached: the React app is built by the local-roots repo, so this site runs against a deployed URL
+// (production by default; pass --base-url https://<branch>.local-roots.pages.dev/ to check a Cloudflare Pages preview before merging).
+const LRP = (p, name, extra = {}) => ({ path: p, name, scenarios: ['live'], ...extra });
+SITES.lr = {
+  id: 'lr', base: 'https://localrootsdg.com/', handler: live.handler, optional: true, settle: 1500,
+  pages: [LRP('', 'home'), LRP('events', 'events'), LRP('hb-night-flyers', 'hbnf'), LRP('weather', 'weather'), LRP('hbnf-season/', 'season'),
+    LRP('dyed-and-unattached', 'du'), LRP('dyed-and-unattached/stencil', 'du-stencil'), LRP('events/hbnf-glow-2026-07-18', 'event-detail')],
 };

@@ -9,6 +9,7 @@ export function startStatic({ root, mount = '/', rewrites = {}, ios = () => fals
   const srv = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://x'); let p = decodeURIComponent(u.pathname);
     for (const [from, to] of Object.entries(rewrites)) if (p.startsWith(from)) { p = to + p.slice(from.length); break; }
+    if (p.startsWith('/cdn-cgi/')) { res.writeHead(200, { 'content-type': 'text/javascript' }); return res.end(''); } // Cloudflare-injected, served by the edge in production
     if (!p.startsWith(mount)) { res.writeHead(404); return res.end('not under mount'); }
     let f = path.join(root, p.slice(mount.length));
     if (!f.startsWith(root)) { res.writeHead(403); return res.end(); }

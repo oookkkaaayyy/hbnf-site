@@ -43,9 +43,10 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   const handler = site.handler ? site.handler(scn) : null;
   await pg.route('**/*', async (route) => {
     const req = route.request(), url = req.url();
-    if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:') || url.startsWith('http://127.0.0.1')) return route.continue();
+    if (url.startsWith(base) || (site.base && new URL(url).origin === new URL(base).origin) || url.startsWith('data:') || url.startsWith('blob:') || url.startsWith('http://127.0.0.1')) return route.continue();
     let r = null;
     try { r = handler ? await handler(url, req) : null; } catch (e) { r = null; }
+    if (r && r.passthrough) return route.continue();
     if (r) {
       if (r.expectFail) expect.add(url);
       if (r.abort) return route.abort(r.abort);
@@ -110,8 +111,9 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   }
   const extra = [];
   const bad = scn === 'nocart' || scn === 'nointernet' ? (m) => !/Failed to load resource|ERR_|net::|Failed to fetch|NetworkError|Load failed/i.test(m) : () => true;
-  for (const m of [...new Set(cons.filter(bad))].slice(0, 6)) extra.push({ check: 'console-error', sev: 'fail', el: '', msg: m.slice(0, 160), rects: [] });
-  for (const m of [...new Set(net)].slice(0, 6)) extra.push({ check: 'network-failure', sev: 'fail', el: '', msg: m, rects: [] });
+  const INFRA = /cloudflareinsights|cdn-cgi|static\.cloudflare/i;
+  for (const m of [...new Set(cons.filter(bad).filter((x) => !INFRA.test(x)))].slice(0, 6)) extra.push({ check: 'console-error', sev: 'fail', el: '', msg: m.slice(0, 160), rects: [] });
+  for (const m of [...new Set(net.filter((x) => !INFRA.test(x)))].slice(0, 6)) extra.push({ check: 'network-failure', sev: 'fail', el: '', msg: m, rects: [] });
   await pg.close();
   return { site: site.id, page: page.name, path: page.path, viewport: vpName, scenario: scn, scale, results, extra };
 }
@@ -119,13 +121,13 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
 const tasks = [];
 for (const sid of wantSites) {
   const site = SITES[sid]; if (!site) { console.error('unknown site', sid); process.exit(2); }
-  if (!fs.existsSync(site.root)) { console.log('skip ' + sid + ' (missing ' + site.root + ')'); continue; }
+  if (!site.base && !fs.existsSync(site.root)) { console.log('skip ' + sid + ' (missing ' + site.root + ')'); continue; }
   for (const vpName of vpNames) { if (!VIEWPORTS[vpName]) { console.error('unknown viewport', vpName); process.exit(2); } tasks.push({ site, vpName }); }
 }
 async function doTask({ site, vpName }) {
   const vp = VIEWPORTS[vpName], isIos = IOS.has(vpName);
-  const stat = await startStatic({ root: site.root, mount: site.mount, rewrites: site.rewrites || {}, ios: () => isIos });
-  const base = baseUrl || ('http://127.0.0.1:' + stat.port + site.mount);
+  const stat = site.base ? { close() {}, port: 0 } : await startStatic({ root: site.root, mount: site.mount, rewrites: site.rewrites || {}, ios: () => isIos });
+  const base = baseUrl || site.base || ('http://127.0.0.1:' + stat.port + site.mount);
   const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: vp.touch, hasTouch: vp.touch, userAgent: vp.ua });
   for (const page of site.pages) {
     if (wantPage && !wantPage.some((w) => (page.path + ' ' + page.name).includes(w))) continue;
