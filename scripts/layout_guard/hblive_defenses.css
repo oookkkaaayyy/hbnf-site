@@ -68,3 +68,11 @@ html:root:root:root:root body #frontScorecard .scorecard-table .net-col,html:roo
 html:root:root:root:root body #featureLive,html:root:root:root:root body #featureLive *{overflow-wrap:break-word;word-break:break-word;min-width:0}
 html:root:root:root:root body #featureLive{white-space:normal!important;text-overflow:clip!important;overflow:visible!important}
 html:root:root:root:root body th.hole-col{min-width:6.2em!important}
+html:root:root:root:root body table{table-layout:auto!important}
+html:root:root:root:root body .skins-dash-history,html:root:root:root:root body #skinsDashHistory table{min-width:30em}
+html:root:root:root:root body td .empty,html:root:root:root:root body td span.empty{white-space:normal}
+html:root:root:root:root body th.hole-col{min-width:7.5em!important;padding:0 4px!important;letter-spacing:0!important;white-space:nowrap!important}
+html:root:root:root:root body #frontScorecard .scorecard-table .hole-col,html:root:root:root:root body #backScorecard .scorecard-table .hole-col{width:92px!important;min-width:92px!important;max-width:none!important}
+html:root:root:root:root body #skinsDashHistory .skins-dash-history col.hist-top-col{min-width:11em}
+html:root:root:root:root body #skinsDashHistory .skins-dash-history{min-width:30em;table-layout:auto!important}
+html:root:root:root:root body #skinsDashHistory,html:root:root:root:root body #skinsDashLeaderboard,html:root:root:root:root body .dash-card{overflow-x:auto!important;max-width:100%}
