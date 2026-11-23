@@ -123,3 +123,5 @@ Trace the original photo edge (no generated arm model) for any stencil from a cu
 2026-11-22 | Dye accuracy: model changes limited to what public evidence supports; UV emission bug fixed, quantitative films/anchors flat (LR PR 313, 317) | Andrew task brief, docs/dye-studio
 
 2026-11-22 | Finals built as recommended: Finals tab on /hbnf-season/ (top 8 qualified, first Tuesday after New Year); backup restore test passed by read-only diff | Andrew authorized recommended changes; LR PR 318
+
+2026-11-22 | Dye accuracy model changes limited to evidence: Champion rim exponent from 330 photos, separate UV emission, forum-rule confidence flags; films and anchors not regressed (LR PR 313, 317, 320) | Andrew task brief
