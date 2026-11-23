@@ -56,3 +56,7 @@ OPEN
 - local-roots: closed today with evidence comments (branches kept): issues #147 #115; PRs 149 151 192 117 121 (superseded). Open issues #162 (data, other agent), #116 (cart hotspot test), #62 (dye), #10 (umbrella, status comment). Open draft PRs 201 198 170 (dye evidence, other agent), 163 (events P0, other agent), 123 (integrity watchdog lazy bundles, unreviewed). Merged today: #312 (C3), #314 (a11y).
 - hbnf-site: PR 33 is a stale sprint-run note; superseded by this rewrite.
 - Never deploy hbnf-site to the live hbnf worker. Main is protected in both repos (PR flow in INVENTORY).
+
+## 2026-11-22 PT C1 dye accuracy (LR PRs 313, 317 merged)
+- 40-source public dataset, eval script (app/dye-studio/scripts/eval_dataset.mjs), docs/dye-studio/model-and-dataset-2026-11-22.md. Fluorescence emission priors fixed (pink/red/purple emission was at the violet end): UV365 hue classes 4/8 to 8/8, direction cases 17/18 to 18/18, coverage median 2.64 to 2.41; films 0.37 to 0.47, Champion anchors 6.15 to 6.47 (slightly worse). Champion default transmission fix, plastic table, UI confidence flags. 57 tests pass.
+- Open: UV Blast Green daylight look and Champion rim need dyed-on-known-plastic photos; no public quantitative overlap data; reddit/some dgcr pages unfetchable.
