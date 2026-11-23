@@ -127,3 +127,5 @@ Trace the original photo edge (no generated arm model) for any stencil from a cu
 2026-11-22 | Dye accuracy model changes limited to evidence: Champion rim exponent from 330 photos, separate UV emission, forum-rule confidence flags; films and anchors not regressed (LR PR 313, 317, 320) | Andrew task brief
 
 2026-11-22 | Blend law stays Kubelka-Munk additive K/S (held-out CV on 890 mixing rows); closed superseded LR PRs 170 and 198 | Andrew task brief via coordinator
+
+2026-11-22 | Further dye-model experiments (rim dye path, base hue nudges) rejected for lack of measurable gain; logged in docs | Andrew task brief via coordinator
