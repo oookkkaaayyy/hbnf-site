@@ -58,6 +58,7 @@
 
 - LR edge function lr-coverage-watch (verify_jwt false, vault secret local_roots_coverage_sync_secret, cron coverage-watch daily 11:41 UTC); table lr_coverage_watch; RPC lr_public_event_completeness; trigger lr_event_publish_completeness_gate_trg; cron completeness-gap-watch and duplicate-watch; lr-integrity-watch v15 (rollback v14).
 
+- Dye preview render changelog: hbnf-disc-dye-preview docs/changelog (before/after PNGs)
 - Dye datasets: local-roots app/dye-studio/research/dataset/ (derived numbers only); eval script app/dye-studio/scripts/eval_dataset.mjs
 - D&U physical supplies (owner-confirmed 2026-11-22): Tandy refillable dye pens on hand; precise models/quantity not stated. Relevant manufacturer pages: SKU 2098-04 fine-tip set and SKU 2098-07 0.7 mm five-pack.
 
