@@ -114,7 +114,7 @@ OPEN
 - DONE: guard site `hblive` (live-snapshot, what hbnightflyers.com serves); profile overlay step in MC stats; floating-overlay handling; checks text-squeezed, empty-track, ios12-css. Repo-root hbnf pages are not the deployed ones (LIVE_SYNC_WARNING.md).
 - READY, NOT DEPLOYED: live-snapshot pages with lg-defenses (hblive_defenses.css), header tools dropdown at all widths (glow, skins), cart page palx fetch skipped on the public host. hblive guard: 0 failures at last full run (9 viewports).
 - DONE in local-roots: du gallery photo-unavailable fallback, Escape no longer collapses the events list, tablet event-card layout, nav and wrapping fixes (PRs 328 merged, 329 pending).
-- MC v69: 44px input floor, Messages portrait tidy, profile overlay floors. Bundle _mc/site69.tgz built; Opal deploy waits on the Mac bridge (was offline).
+- MC v69: 44px input floor, Messages portrait tidy, profile overlay floors. Bundle _mc/site69.tgz built; Opal deploy DONE 2026-11-23 (v69 live; dash.js with scorecard paste deployed run 41, backup dash.js.pre_scorecard_20261123).
 
 ## 2026-11-23 LAYOUT GUARD final state (hbnf-site 165/168 merged, local-roots 326/328/329/330 merged)
 - Guard default sites: mc + hblive (live-snapshot with the live edge assets committed, runs offline in CI). Optional: hbnf (repo-root pages, not deployed), lr (production or preview via --base-url), dye. Production LR guard: 0 failures except two external items (du-gallery legacy:18:right storage object blocked/missing; hbnightflyers.com /json/palx 404 until the patched live-snapshot/hbnf-cart.html is deployed by the owner).
