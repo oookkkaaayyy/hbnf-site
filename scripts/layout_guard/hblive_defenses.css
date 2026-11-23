@@ -76,3 +76,4 @@ html:root:root:root:root body #frontScorecard .scorecard-table .hole-col,html:ro
 html:root:root:root:root body #skinsDashHistory .skins-dash-history col.hist-top-col{min-width:11em}
 html:root:root:root:root body #skinsDashHistory .skins-dash-history{min-width:30em;table-layout:auto!important}
 html:root:root:root:root body #skinsDashHistory,html:root:root:root:root body #skinsDashLeaderboard,html:root:root:root:root body .dash-card{overflow-x:auto!important;max-width:100%}
+html:root:root:root:root body .vibe-option strong,html:root:root:root:root body .vibe-option{overflow-wrap:anywhere}

@@ -128,10 +128,11 @@ for (const sid of wantSites) {
 }
 async function doTask({ site, vpName }) {
   const vp = VIEWPORTS[vpName], isIos = IOS.has(vpName);
-  const stat = site.base ? { close() {}, port: 0 } : await startStatic({ root: site.root, mount: site.mount, rewrites: site.rewrites || {}, ios: () => isIos, fallback: site.fallback || '' });
+  const stat = site.base ? { close() {}, port: 0 } : await startStatic({ root: site.root, mount: site.mount, rewrites: site.rewrites || {}, ios: () => isIos, fallback: (process.env.GUARD_OFFLINE || process.env.CI) ? '' : (site.fallback || '') });
   const base = baseUrl || site.base || ('http://127.0.0.1:' + stat.port + site.mount);
   const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: vp.touch, hasTouch: vp.touch, userAgent: vp.ua });
   for (const page of site.pages) {
+    if ((process.env.GUARD_OFFLINE || process.env.CI) && page.needsLive) continue; // pages whose assets only exist on the live edge (set in CI where the edge blocks runners)
     if (wantPage && !wantPage.some((w) => (page.path + ' ' + page.name).includes(w))) continue;
     if (page.viewports && !page.viewports.includes(vpName)) continue;
     const scns = wantScn ? (page.scenarios || ['default']).filter((x) => wantScn.includes(x)) : (page.scenarios || ['default']);

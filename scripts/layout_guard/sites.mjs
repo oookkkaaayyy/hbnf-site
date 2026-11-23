@@ -70,7 +70,7 @@ SITES.hblive = {
     { path: 'admin.html', name: 'admin', scenarios: ['live'] },
     { path: 'standings.html', name: 'standings', scenarios: ['live', 'empty'] },
     { path: 'live.html', name: 'live', scenarios: ['live', 'empty'] },
-    { path: 'ace-ledger.html', name: 'ace-ledger', scenarios: ['live'] },
-    { path: 'hbnf-cart.html', name: 'cart', scenarios: ['live'] },
+    { path: 'ace-ledger.html', name: 'ace-ledger', scenarios: ['live'], needsLive: true },
+    { path: 'hbnf-cart.html', name: 'cart', scenarios: ['live'], needsLive: true },
   ],
 };

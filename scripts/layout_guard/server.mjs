@@ -10,6 +10,7 @@ export function startStatic({ root, mount = '/', rewrites = {}, ios = () => fals
     const u = new URL(req.url, 'http://x'); let p = decodeURIComponent(u.pathname);
     for (const [from, to] of Object.entries(rewrites)) if (p.startsWith(from)) { p = to + p.slice(from.length); break; }
     if (p === '/json/palx') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"p":{},"m":0}'); } // cart-only WLED palette endpoint
+    if (p === '/api/public-league') { try { const fx = JSON.parse(fs.readFileSync(new URL('./fixtures/league_state.json', import.meta.url), 'utf8')); res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify([fx[0].state_json || fx[0]])); } catch (e) { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('[]'); } } // worker-rendered league feed (recorded public data)
     if (p.startsWith('/cdn-cgi/')) { res.writeHead(200, { 'content-type': 'text/javascript' }); return res.end(''); } // Cloudflare-injected, served by the edge in production
     if (!p.startsWith(mount)) { res.writeHead(404); return res.end('not under mount'); }
     let f = path.join(root, p.slice(mount.length));
