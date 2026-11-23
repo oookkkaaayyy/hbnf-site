@@ -25,7 +25,7 @@ function build(root){
 function text(t,c,ttl,label){return Cart.run(label,Cart.overlay({id:uid("txt"),kind:"text",ttlMs:ttl,text:t,color:c.toUpperCase()}))}
 function board(entries,ttl,lbl,name){return Cart.run(name,Cart.overlay({id:uid("sb"),kind:"scoreboard",ttlMs:ttl,label:lbl,entries:entries}))}
 D.mount=function(root){var U=build(root);D.U=U;
- function fit(){var l=U.lst,kids=[].slice.call(l.querySelectorAll(".e"));kids.forEach(function(k){k.style.visibility=""});var lb=l.getBoundingClientRect().bottom,hidden=0;kids.forEach(function(k){if(k.getBoundingClientRect().bottom>lb+1){k.style.visibility="hidden";hidden++}});return hidden}
+ function fit(){return 0}
  function paint(){var l=U.lst,es=D.entries,stale=D.online===false&&es.length;l.innerHTML="";l.classList.toggle("stale",!!stale);
   U.ttl.textContent=LBL[D.label]||"Scores";
   var st=D.status,o="";

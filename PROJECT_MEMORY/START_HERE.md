@@ -14,6 +14,7 @@ This folder is the single source of truth for Andrew's four connected projects: 
 8. Do not copy data that is retrievable from Supabase, GitHub, Cloudflare or Drive onto Andrew's Mac. Mirror nothing needlessly.
 9. Never put secrets, tokens or keys in this folder. Name the secret and where it lives, never its value.
 10. Honest status: never overstate what a tool, test or Andrew can do. If unsure about intended outcome, check DECISIONS before asking Andrew; ask only when DECISIONS is silent.
+11. UI WORK: before any UI change, redesign or UI status claim run the layout guard (`npm run guard:layout` in hbnf-site; scripts/layout_guard/README.md). It must exit 0 and its summary line goes in the report. New pages and states are added to scripts/layout_guard/sites.mjs in the same change. Mission Control deploys go through mc_v3/deploy_gate.sh.
 
 ## CHANGE DISCIPLINE (document as you go, enforced)
 - A change is not done until it is logged. Trigger events: PR merge, deploy, migration, firmware flash, config or secret-name change, owner decision, owner statement, discovered fact that contradicts LEDGER.

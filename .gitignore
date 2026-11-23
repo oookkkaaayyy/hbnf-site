@@ -3,3 +3,5 @@ dist/
 .wrangler/
 .DS_Store
 release-manifest.json
+
+layout-guard-report/

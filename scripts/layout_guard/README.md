@@ -1,0 +1,44 @@
+# Layout guard
+
+Automated gate that makes the "text overlaps a button / content leaves its panel / controls run off the bottom of the screen" failure class impossible to ship. Rule (OWNER_RULES): **no UI change, redesign or UI status claim without a green layout guard run.**
+
+## Run
+
+```
+npm run guard:layout            # quick matrix, every site present in this checkout (what CI and deploys run)
+npm run guard:layout:full       # adds the Safari-toolbar iPad variants and all Pro sizes
+node scripts/layout_guard/guard.mjs --site mc --page dashboard --viewport ipad-mini-l --scenario none --all-shots
+node scripts/layout_guard/guard.mjs --list
+```
+Needs Playwright with Chromium (`npm i --no-save playwright && npx playwright install chromium`, or `NODE_PATH=/path/to/node_modules`). Output: `layout-guard-report/report.md`, `report.json`, `index.html` and annotated screenshots in `shots/` (red box = offender, dashed = the thing it collides with or escapes). Exit code 1 on any failure. Flags: `--site a,b`, `--page substr,substr`, `--viewport a,b`, `--scenario a,b`, `--full`, `--no-large`, `--no-shots`, `--all-shots`, `--out dir`, `--base-url URL` (run against a deployed copy; mocks still apply).
+
+## What fails the run
+| check | meaning |
+|---|---|
+| text-overlap | a text line box intersects a control, or another text line box (30% of the smaller box) |
+| text-clipped / content-cut-off | text wider/taller than its own box (spills or is clipped), or hidden entirely by an `overflow:hidden` ancestor. Ellipsis truncation outside controls is a warning (`text-truncated`) |
+| escapes-panel | any element extends past the border box of its nearest framed ancestor (card, panel, app frame) by more than 1.5px |
+| outside-viewport / horizontal-scroll | element beyond the viewport left/right, or the page scrolls sideways |
+| cut-off-bottom / unreachable / covered | in an app shell that cannot scroll, content below the fold; any control that cannot be scrolled fully into view, or whose tap point is covered by another element |
+| tap-target | interactive element under 40px in either dimension (inline links inside a sentence are exempt) |
+| controls-touching / controls-overlap | two controls less than 4px apart or overlapping (`data-lg-joined` on the container exempts deliberately flush groups) |
+| small-text | text under 11px |
+| low-contrast | under 4.5:1 (3:1 for large text) where the background is a computable flat colour; disabled controls exempt |
+| broken-image | `<img>` that failed to load or has no src |
+| console-error / network-failure | console errors, page exceptions, failed or 4xx/5xx requests (requests a scenario deliberately kills are expected) |
+
+Escape hatches, use sparingly and say why in the commit: `data-lg-ignore` (subtree skipped), `data-lg-joined` (flush controls).
+
+## Matrix
+- Viewports (`viewports.mjs`): iPad mini portrait 744x1133 / landscape 1133x744 (plus Safari-toolbar 744x1010 / 1133x680 in `--full`), iPad Pro 11 (834x1194, 1194x834), iPad Pro 12.9 (1024x1366, 1366x1024), iPhone 390x844 and 360x640, desktop 1440x900. iPad/iPhone runs rewrite `@supports (-webkit-touch-callout:none)` to always-true so iOS-only CSS (the 36px status-bar offset) is exercised.
+- Large text: iPad mini both orientations, iPad Pro 11 landscape and iPhone 390 are re-run with the root font size x1.35 (Dynamic Type stand-in).
+- Scenarios (`mocks/*.mjs`): the cart API (`192.168.77.10/json/state`, `/json/info`, `/hbnf/g`) and Supabase RPCs are mocked. Mission Control runs `live` (12 players), `few`, `long` (very long names, UDisc error), `none` ("No live round"), `nointernet`, `nocart`. Sheets and tabs are opened as steps (`steps` in `sites.mjs`) so every state is checked, scoped to the open sheet.
+
+## Add a page or site
+Add an entry to `sites.mjs`: `{ id, root, mount, handler (mock), pages:[{path,name,scenarios,steps}] }`. Anything not mocked gets a generic stub (1x1 image, empty CSS/JS, `{}` JSON). A new page with no entry is NOT covered: add it in the same change.
+
+## Built in by construction (shared CSS, `mc_v3/site/family.css`)
+`.app *{min-width:0}` (flex/grid children can shrink), `overflow-wrap:anywhere` on text containers, wrapping `.bar/.nav/.hd`, app shell `100dvh` (with an `inset:0` fallback) plus `env(safe-area-inset-*)` padding, `.card/.dash/.cc` with `min-height:0` and `overflow:auto` so content scrolls inside its panel instead of escaping, grid rows `minmax(min-content,Nfr)` so a card can never be squeezed below its controls, `--tap:44px` floor on every control class, `auto-fit/minmax(min(Xem,100%),1fr)` rows instead of fixed column counts. Do not add fixed `height:` to anything that contains text.
+
+## Limits (honest)
+Chromium only (no WebKit here); fonts fall back from Avenir Next to a wider face, which is conservative. iOS 12 (no flex `gap`, no `min()`/`max()` before 11.1) is covered by the legacy `@supports not (inset:0)` block in `family.css`, not by an emulator. Real-device eyes-on remains the owner's check for taste, not for overlap.
