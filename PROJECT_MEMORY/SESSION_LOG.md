@@ -162,3 +162,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-23 | dye-tool worker | hbnf-disc-dye-preview PR 5 merged: render v13 (molds, lighting, organic edges, 4 new patterns, phone grid overflow fix), before/after in docs/changelog. Next: port render to local-roots Dye lab, stencil shapes, translucent transmission render, more challenger rounds.
 2026-11-23 PT | layout guard | Built scripts/layout_guard, fixed MC v68 (deployed), hbnf pages (ready, not deployed), local-roots PR 326 merged; dye preview and profile/ pages open.
 2026-11-23 | dye-tool worker | preview PR 6 (stencil, foil, ice/splat, guard clean) and PR 7 (changelog), local-roots PR 327 (Dye lab lighting); hbnf-site PR 162 closed. Next: Champion transmission render, multi-colour ice bleed, guard steps for non-default tabs.
+
+- 2026-11-23 13:40Z: Andrew asleep, music off. Layout guard shipped (hbnf-site #165/#168/#169, local-roots #326-330), MC v68 live; dye preview PRs 5-7, LR #327. g74 prepared; Mac bridge down so flash/v69 deploy deferred to retry.

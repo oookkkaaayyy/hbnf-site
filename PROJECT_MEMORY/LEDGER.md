@@ -120,3 +120,7 @@ OPEN
 - Guard default sites: mc + hblive (live-snapshot with the live edge assets committed, runs offline in CI). Optional: hbnf (repo-root pages, not deployed), lr (production or preview via --base-url), dye. Production LR guard: 0 failures except two external items (du-gallery legacy:18:right storage object blocked/missing; hbnightflyers.com /json/palx 404 until the patched live-snapshot/hbnf-cart.html is deployed by the owner).
 - MC v69 (44px input floor, Messages portrait tidy, profile overlay fixes, arcade tab fit) is merged in the repo; bundle _mc/site69.tgz + script 1810_deploy69.sh prepared. Opal deploy is PENDING: the Mac bridge was disconnected for the whole second half of the session. Live Opal still runs v68.
 - READY, NOT DEPLOYED: live-snapshot pages (defenses, header tools dropdown at all widths, palx skip) for the hbnf worker.
+
+## 2026-11-23 g74 treble fix (PREPARED, NOT FLASHED)
+- Cause of missing treble: cart mic path + AR scaling leave bins 9-15 at 0 for 90%+ of full-range music (Andrew confirmed JBLs are full range). Fix: per-bin tilt in AudioReactive postProcessFFTResults (mc_v3/firmware_g60/audio_reactive_g74.patch.py), cart AR cfg AGC 0 / gain 64 / squelch 0 / scale 0, Flux16 min bin range 22->10.
+- Status: source committed; cart cfg already changed live (prior cfg in elite_cfg_pre_scale.json on the Mac). Build+flash and silent-noise/synth verification pending: Mac bridge offline. Retry scheduled (trigger trig_01BZrHQiFo2Zk9k1rM1RRcJR). MC v69 deploy also pending (bundle site69.tgz + 1810_deploy69.sh).

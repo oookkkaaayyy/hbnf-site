@@ -158,3 +158,6 @@ Trace the original photo edge (no generated arm model) for any stencil from a cu
 
 ## 2026-11-23 overflow-wrap:anywhere is banned on layout containers
 - It collapses auto grid/flex min-content (event cards became 1-char columns). Use break-word with min-width:0. The guard's text-squeezed check catches it. iOS 12 rules: no clamp/:is/aspect-ratio (local-roots test enforces), min()/max() only with a fallback.
+
+## 2026-11-23 treble via AR tilt, not mic/speaker change
+Decision: fix at the AR FFT stage (tilt + scale 0 + AGC 0), then lower Flux16 min range; verify silent-room bins stay ~0 (nylon-jacket rule) before declaring done. Rollback: g73 image + elite_cfg_pre_scale.json.

@@ -200,7 +200,7 @@ class Flux16 {
       const float raw = (float)f[i];
       if (raw < floor_[i]) floor_[i] += (raw - floor_[i]) * 0.25f; else floor_[i] += (raw - floor_[i]) * fl;
       peak_[i] = raw > peak_[i] ? raw : peak_[i] * pk;
-      float rng = peak_[i] - floor_[i]; if (rng < 22.0f) rng = 22.0f;
+      float rng = peak_[i] - floor_[i]; if (rng < 10.0f) rng = 10.0f;
       float n = (raw - floor_[i]) / rng; n = n < 0 ? 0 : (n > 1 ? 1 : n);
       sm_[i] += (n - sm_[i]) * aS; s[i] = sm_[i];
     }
