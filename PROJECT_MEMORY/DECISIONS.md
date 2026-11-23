@@ -137,3 +137,4 @@ Trace the original photo edge (no generated arm model) for any stencil from a cu
 2026-11-22 21:15 PT | Mission Control v66 deployed on the Opal: zoom lock, Next look button, iOS header offset 36 px; the iPad regression was the Opal still serving v64 (iPad fix v65 never deployed) | Andrew: iPad layout reverted and zoomed, HBNF text sat too high
 
 2026-11-22 | D&U Tandy fill method: guidance grounded in current manufacturer SKU 2098-07 and independent retailer (remove entire writing-tip assembly, fill barrel through opening, preserve mixing balls, cap/shake/prime), not older cartridge-soak video | source clarification; no owner purchase/action
+2026-11-22 | D&U Onyx marker recipe: Andrew chose a provisional 10 mL Tandy barrel capacity and requested an 11 mL acetone-based trial batch to allow waste; scaled verified ProChem ratio yields 0.093 tsp powder per 11 mL acetone. Capacity is not manufacturer-confirmed | Andrew, chat + current ProChem directions
