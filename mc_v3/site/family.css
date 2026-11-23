@@ -52,7 +52,7 @@ textarea{resize:none;font-family:inherit}
 .sp.hasx{padding-top:3.4em}
 .sp .stt{position:absolute;top:.5em;left:.9em;height:2.6em;display:flex;align-items:center;font-weight:700;font-size:1.05em}
 /* iOS Safari/PWA: keep the header clear of the translucent status-bar fade that overlays the top edge */
-@supports (-webkit-touch-callout:none){.app{padding-top:calc(max(.7em,env(safe-area-inset-top)) + 22px)}.sheet{padding-top:calc(max(1em,env(safe-area-inset-top)) + 22px)}}
+@supports (-webkit-touch-callout:none){.app{padding-top:calc(max(.7em,env(safe-area-inset-top)) + 36px)}.sheet{padding-top:calc(max(1em,env(safe-area-inset-top)) + 36px)}}
 
 /* Legacy iPad (iOS < 14.5: no flex gap): margin fallbacks, only where inset/gap are unsupported */
 @supports not (inset:0){
@@ -65,3 +65,5 @@ textarea{resize:none;font-family:inherit}
 }
 .live.empty .hd output{white-space:normal;text-align:right;min-width:0}
 .live.empty .hd{min-width:0}
+
+html,body{touch-action:manipulation}
