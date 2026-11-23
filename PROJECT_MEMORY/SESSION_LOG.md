@@ -135,3 +135,4 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-22 16:40 PT | run 29 | cart reachable, no task unblocked, no changes | sprint conductor
 2026-11-22 PT | LR dye | PR 321 mixing CV, ramps, dataset ingest, Drive upload; closed PR 170 198 | CI green, 63 tests | revert PR 321 | photos optional
 2026-11-22 PT | LR dye | PR 322 full wiki plastic table, experiment log | CI green, 64 tests | revert PR 322 | photos optional
+2026-11-22 PT | iPad mini | PR 138 legacy iOS layout fix (inset + flex-gap fallbacks, v=65) merged; NOT YET DEPLOYED to Opal (unreachable, at course) | tgz of changed files: family.css dash.css index.html guest play stats | revert PR 138 | DEPLOY when Opal reachable, then Andrew checks iPad
