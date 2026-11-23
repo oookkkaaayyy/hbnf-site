@@ -157,7 +157,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1
 .tools-menu-button{display:none}
 .tools-menu-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .week-tool{position:relative}
-@media(max-width:760px){
+@media(min-width:0px){
  .site-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;padding:10px!important}
  .brand-wrap{min-width:0!important}
  .brand-title{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
@@ -748,7 +748,102 @@ body.hbnf-score-page :focus{outline:var(--ui-focus-width) solid var(--ui-focus) 
 body.hbnf-score-page :focus:not(:focus-visible){outline:none !important;box-shadow:none !important}
 body.hbnf-score-page :focus-visible{outline:var(--ui-focus-width) solid var(--ui-focus) !important;outline-offset:var(--ui-focus-offset) !important;box-shadow:0 0 0 3px rgba(41,33,25,.92) !important}
 body.hbnf-score-page #weekSelect,body.hbnf-score-page .tools-menu-button{min-height:var(--ui-target-min) !important;min-width:var(--ui-target-min) !important}
-</style></head><body class="hbnf-score-page"><div class="aurora"></div><div class="site-shell"><header class="site-header"><a class="brand-wrap" id="homeLogoLink" href="/" aria-label="Return to HB Night Flyers home"><img class="brand-logo" src="/hbnf-bone-ink-logo.png?v=20261018-bone-ink-1" alt="logo"><div><h1 class="brand-title">HB Night Flyers</h1><p class="tagline">Glow Doubles</p></div></a><div class="top-tools"><label class="week-tool">Active week<select id="weekSelect"></select></label><div class="header-tools-menu"><button type="button" class="tools-menu-button" aria-expanded="false" aria-label="More options">⌄</button>
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="lg-defenses">/*lg-defenses:start*/
+/* HBNF public pages: structural layout defenses (scripts/layout_guard). Prevent by construction: shrinkable flex/grid children,
+   wrapping text, no fixed heights on text, 44px tap floor, 11px text floor, sticky header never hides a focused control. */
+html:root{scroll-padding-top:104px;scroll-padding-bottom:16px}
+html:root:root:root:root body .site-header>*,html:root:root:root:root body .brand-wrap>*,.brand-copy,.top-tools>*,.top-actions>*,.nav-actions>*,.header-actions>*,.dash-card>*,.dash-card-head>*,.panel-head>*,.section-head>*,.card-head>*,.event-btn>*,.row>*,.actions>*,.toolbar>*{min-width:0}
+html:root:root:root:root body .brand-title{line-height:1.3!important}
+html:root:root:root:root body .tagline,html:root:root:root:root body p.tagline{font-size:max(.88rem,11px)!important;line-height:1.35!important;overflow-wrap:break-word}
+html:root:root:root:root body h1,html:root:root:root:root body h2,html:root:root:root:root body h3,html:root:root:root:root body h4,html:root:root:root:root body p,html:root:root:root:root body label,html:root:root:root:root body .pill,html:root:root:root:root body .btn,html:root:root:root:root body .kicker{overflow-wrap:break-word}
+html:root:root:root:root body .pill{max-width:100%;white-space:normal!important;min-height:40px!important;line-height:1.25;text-align:center;justify-content:center}
+html:root:root:root:root body .btn,html:root:root:root:root body a.btn,html:root:root:root:root body .admin-link,html:root:root:root:root body select,html:root:root:root:root body .tools-menu-button,html:root:root:root:root body input[type="date"],html:root:root:root:root body input[type="number"],html:root:root:root:root body input[type="text"]{min-height:44px!important}
+html:root:root:root:root body .tools-menu-button{min-width:44px!important;min-height:44px!important;height:auto!important}
+html:root:root:root:root body .btn{max-width:100%;white-space:normal;line-height:1.25}
+html:root:root:root:root body table th,html:root:root:root:root body thead th,html:root:root:root:root body th{font-size:max(.75rem,11px)!important;line-height:1.3!important}
+html:root:root:root:root body .dash-title,html:root:root:root:root body .dash-stat-value{line-height:1.3!important}
+table{max-width:100%}
+img,svg,canvas,video{max-width:100%}
+html:root:root:root:root body .site-header{flex-wrap:wrap}
+html:root:root:root:root body .brand{flex:1 1 11em;min-width:0}
+html:root:root:root:root body .brand h1{line-height:1.2}
+html:root:root:root:root body .brand p{font-size:max(.7rem,11px);line-height:1.3}
+html:root:root:root:root body .top-links{max-width:100%;flex:0 1 auto;min-width:0}
+html:root:root:root:root body .top-links .btn,html:root:root:root:root body .nav .btn{min-height:44px;margin:0}
+html:root:root:root:root body .top-links{gap:10px}
+html:root:root:root:root body table th{font-size:max(.75rem,11px)!important}
+html:root:root:root:root body .brand-copy,html:root:root:root:root body .top-tools>*{min-width:0}
+html:root:root:root:root body #skinsDashLeaderboard .skins-dash-leaderboard th,html:root:root:root:root body #skinsDashHistory .skins-dash-history th{font-size:max(.75rem,11px)!important}
+html:root:root:root:root body table th,html:root:root:root:root body #skinsDashLeaderboard .skins-dash-leaderboard th,html:root:root:root:root body #skinsDashHistory .skins-dash-history th{letter-spacing:.03em!important;white-space:normal!important;overflow-wrap:break-word}
+html:root:root:root:root body table td{white-space:normal!important;overflow-wrap:break-word}
+html:root:root:root:root body .hero .kicker{margin:0 0 .45em!important;line-height:1.3!important;position:static!important}
+html:root:root:root:root body .hero h2{margin-top:0!important;line-height:1.2!important}
+html:root:root:root:root body .scorecard-card,html:root:root:root:root body .responsive-table-wrap,html:root:root:root:root body .dash-table-wrap,html:root:root:root:root body .table-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch;max-width:100%}
+html:root:root:root:root body input[type="file"]{min-height:44px!important;max-width:100%;padding:10px 12px}
+html:root:root:root:root body .summary span{font-size:max(.7rem,11px)}
+html:root:root:root:root body th.hole-col{min-width:5.2em;padding-left:.4em;padding-right:.4em}
+html:root:root:root:root body table.scorecard-table{table-layout:auto!important}
+html:root:root:root:root body th.hole-col{white-space:nowrap!important}
+html:root:root:root:root body th.hole-col{padding-left:2px!important;padding-right:2px!important;letter-spacing:0!important}
+html:root:root:root:root body .muted-note{overflow-wrap:break-word!important;white-space:normal!important;min-width:0!important}
+/* floating Cart Control launcher (matrix-quick-controls.js) must never sit on top of the last content */
+html:root:root:root:root body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+html:root:root:root:root body .hbnf-mq-launch{min-height:44px!important;min-width:44px}
+html:root:root:root:root body p.eyebrow,html:root:root:root:root body .truth-badge,html:root:root:root:root body .eyebrow{font-size:max(.72rem,11px)!important}
+html:root:root:root:root body a.local-control-link,html:root:root:root:root body summary{min-height:44px;display:inline-flex;align-items:center}
+html:root:root:root:root body summary{display:flex}
+html:root:root:root:root body input[type=range]{min-height:44px}
+html:root:root:root:root body .vibe-option{margin:2px}
+html:root:root:root:root body a.b,html:root:root:root:root body a.back{min-height:44px;display:inline-flex;align-items:center;max-width:100%;white-space:normal}
+html:root:root:root:root body .pill{max-width:100%}
+html:root:root:root:root body button.row{margin-bottom:4px}
+html:root:root:root:root body .empty,html:root:root:root:root body p.empty,html:root:root:root:root body span.empty{color:#c8bba4!important}
+html:root:root:root:root body .skins-payout-label,html:root:root:root:root body .week-summary-half,html:root:root:root:root body .week-summary-half b,html:root:root:root:root body .week-summary-half span{font-size:max(.72rem,11px)!important}
+html:root:root:root:root body a.brand{min-height:44px}
+html:root:root:root:root body p.tagline{white-space:normal!important;max-width:100%}
+html:root:root:root:root body .guest-invite>div{min-width:0;flex:1 1 0}
+html:root:root:root:root body .guest-invite a,html:root:root:root:root body a.b{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:break-word;max-width:100%}
+html:root:root:root:root body .tagline,html:root:root:root:root body .brand p{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+html:root:root:root:root body .hbnf-mq-launch{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+html:root:root:root:root body .brand-title{white-space:normal!important;overflow-wrap:break-word}
+html:root:root:root:root body th.net-col{white-space:normal!important}
+html:root:root:root:root body label>span,html:root:root:root:root body .field-label{font-size:max(.72rem,11px)}
+html:root:root:root:root body .vibe-option strong{overflow-wrap:break-word;font-size:max(.7rem,11px)}
+html:root:root:root:root body #featureLive{overflow-wrap:break-word}
+html:root:root:root:root body .skins-back-partner span,html:root:root:root:root body .skins-back-partner label span{font-size:max(.72rem,11px)!important}
+html:root:root:root:root body th.net-col,html:root:root:root:root body td.net-col{min-width:0!important;white-space:normal!important;overflow-wrap:break-word;word-break:normal}
+html:root:root:root:root body .week-summary-compact,html:root:root:root:root body #weekSummary{display:flex!important;flex-wrap:wrap;gap:6px 14px;min-width:0}
+html:root:root:root:root body .week-summary-half{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:break-word;flex:1 1 12em}
+html:root:root:root:root body .status,html:root:root:root:root body .status-box{overflow-wrap:break-word;min-width:0}
+html:root:root:root:root body #frontScorecard .scorecard-table .net-col,html:root:root:root:root body #backScorecard .scorecard-table .net-col{width:96px!important;min-width:96px!important;max-width:none!important;overflow-wrap:break-word;hyphens:auto}
+html:root:root:root:root body #featureLive,html:root:root:root:root body #featureLive *{overflow-wrap:break-word;word-break:break-word;min-width:0}
+html:root:root:root:root body #featureLive{white-space:normal!important;text-overflow:clip!important;overflow:visible!important}
+html:root:root:root:root body th.hole-col{min-width:6.2em!important}
+html:root:root:root:root body table{table-layout:auto!important}
+html:root:root:root:root body .skins-dash-history,html:root:root:root:root body #skinsDashHistory table{min-width:30em}
+html:root:root:root:root body td .empty,html:root:root:root:root body td span.empty{white-space:normal}
+html:root:root:root:root body th.hole-col{min-width:7.5em!important;padding:0 4px!important;letter-spacing:0!important;white-space:nowrap!important}
+html:root:root:root:root body #frontScorecard .scorecard-table .hole-col,html:root:root:root:root body #backScorecard .scorecard-table .hole-col{width:92px!important;min-width:92px!important;max-width:none!important}
+html:root:root:root:root body #skinsDashHistory .skins-dash-history col.hist-top-col{min-width:11em}
+html:root:root:root:root body #skinsDashHistory .skins-dash-history{min-width:30em;table-layout:auto!important}
+html:root:root:root:root body #skinsDashHistory,html:root:root:root:root body #skinsDashLeaderboard,html:root:root:root:root body .dash-card{overflow-x:auto!important;max-width:100%}
+html:root:root:root:root body .vibe-option strong,html:root:root:root:root body .vibe-option{overflow-wrap:anywhere}
+html:root:root:root:root body #frontScorecard .scorecard-table .payout-col,html:root:root:root:root body #backScorecard .scorecard-table .payout-col{width:104px!important;min-width:104px!important;max-width:none!important}
+/*lg-defenses:end*/</style>
+</head><body class="hbnf-score-page"><div class="aurora"></div><div class="site-shell"><header class="site-header"><a class="brand-wrap" id="homeLogoLink" href="/" aria-label="Return to HB Night Flyers home"><img class="brand-logo" src="/hbnf-bone-ink-logo.png?v=20261018-bone-ink-1" alt="logo"><div><h1 class="brand-title">HB Night Flyers</h1><p class="tagline">Glow Doubles</p></div></a><div class="top-tools"><label class="week-tool">Active week<select id="weekSelect"></select></label><div class="header-tools-menu"><button type="button" class="tools-menu-button" aria-expanded="false" aria-label="More options">⌄</button>
 <div class="tools-menu-panel"><button id="backHomeBtn" class="btn">Back to Home</button><span id="syncStatus" class="pill">Local only</span><a class="btn ecosystem-menu-link" href="https://localrootsdg.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Local Roots in a new tab">Local Roots</a><a class="btn admin-link" href="admin.html">Admin</a></div>
 </div></div></header><div class="main-wrap"><div class="main-inner"><div class="mobile-page-switch"><label>View<select id="mobilePageSelect" aria-label="Choose Glow page"><option value="dashboardPage">Dashboard</option><option value="setupPage">Setup</option><option value="scoringPage">Scorecards</option><option value="standingsPage">Standings</option></select></label></div><div class="nav-row" id="leagueNav"><button class="nav-btn active" data-page="dashboardPage">Dashboard</button><button class="nav-btn" data-page="setupPage">Setup</button><button class="nav-btn" data-page="scoringPage">Scorecards</button><button class="nav-btn" data-page="standingsPage">Standings</button></div><div class="page active hbnf-dashboard" id="dashboardPage">
  <div class="dash-hero"><div><h2 class="dash-title">Glow Doubles</h2></div><div class="dash-status"><strong><span class="dash-dot"></span> League Active</strong><small id="glowDashWeek">Loading week…</small></div></div>

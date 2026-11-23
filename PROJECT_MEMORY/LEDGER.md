@@ -109,3 +109,9 @@ OPEN
 
 ## 2026-11-23 PT D&U dye render v14 (preview PRs 6, 7; local-roots PR 327 merged)
 - Layout guard --site dye: 0 failures (was 97). Stencil and Foil layers added; Ice and Splatter distinct; gloss tuned. Dye lab now uses mold-profile lighting. Engine unchanged (already KM over base with translucent transmission). Open: Champion transmission render, ice multi-colour bleed, guard steps for non-default tabs.
+
+## 2026-11-23 LAYOUT GUARD PHASE 2 (hbnf-site PR 168, local-roots PRs 328/329)
+- DONE: guard site `hblive` (live-snapshot, what hbnightflyers.com serves); profile overlay step in MC stats; floating-overlay handling; checks text-squeezed, empty-track, ios12-css. Repo-root hbnf pages are not the deployed ones (LIVE_SYNC_WARNING.md).
+- READY, NOT DEPLOYED: live-snapshot pages with lg-defenses (hblive_defenses.css), header tools dropdown at all widths (glow, skins), cart page palx fetch skipped on the public host. hblive guard: 0 failures at last full run (9 viewports).
+- DONE in local-roots: du gallery photo-unavailable fallback, Escape no longer collapses the events list, tablet event-card layout, nav and wrapping fixes (PRs 328 merged, 329 pending).
+- MC v69: 44px input floor, Messages portrait tidy, profile overlay floors. Bundle _mc/site69.tgz built; Opal deploy waits on the Mac bridge (was offline).

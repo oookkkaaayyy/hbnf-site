@@ -5,7 +5,7 @@
 /* STRUCTURAL DEFENSES (layout guard, scripts/layout_guard): flex/grid children may shrink below their content, long words wrap, panels scroll instead of overflowing */
 .app *,.sheet *{min-width:0}
 .t,.pill,.hd,.lead,.info,.btn,p,h1,h2,h3,output,label,.stt{overflow-wrap:break-word;word-break:break-word}
-@supports (overflow-wrap:anywhere){.t,.pill,.hd,.lead,.info,.btn,p,h1,h2,h3,output,label,.stt{overflow-wrap:anywhere;word-break:normal}}
+@supports (overflow-wrap:break-word){.t,.pill,.hd,.lead,.info,.btn,p,h1,h2,h3,output,label,.stt{overflow-wrap:break-word;word-break:normal}}
 img,svg,canvas,video{max-width:100%}
 html,body{margin:0;height:100%}
 body{background:var(--canvas);color:var(--text);font-variant-numeric:tabular-nums;overscroll-behavior:none;-webkit-user-select:none;user-select:none;overflow:hidden}
@@ -84,3 +84,5 @@ html,body{touch-action:manipulation}
 /* tap-target floor: no control may be smaller than --tap, whatever a page-level rule says */
 .t,.btn,.pill,.col,.sx,.nx,.lk{min-height:var(--tap)!important}
 html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body select,html body textarea{min-height:var(--tap,44px);box-sizing:border-box}
+/* button labels are leaves: breaking inside a word is fine here (never use anywhere on containers) */
+html body .t,html body .btn,html body .pill,html body button{overflow-wrap:anywhere;word-break:normal}

@@ -95,12 +95,16 @@ export function collect(cfg) {
     }
   }
 
+  // floating overlays (position:fixed launchers/FABs) sit above scrolling content by design; reach() verifies content can scroll clear of them
+  const fixedUp = (e) => { for (let a = e; a && a !== document.documentElement; a = a.parentElement) { const cs2 = getComputedStyle(a), ps = cs2.position; if (ps === 'fixed' || ps === 'sticky' || (ps === 'absolute' && cs2.pointerEvents === 'none')) return a; } return null; };
+  const floatsOver = (a, b) => { const fa = fixedUp(a), fb = fixedUp(b); return fa !== fb; };
   // ---------- 1. text overlapping interactive / other text
   const seen = new Set();
   for (const t of texts) {
     if (!t.visible) continue;
     for (const I of ints) {
       if (I.contains(t.el)) continue;
+      if (floatsOver(I, t.el)) continue;
       const ir = intRect(I);
       const x = inter(t.visible, ir);
       if (x.w > 2 && x.h > 2) {
@@ -120,6 +124,7 @@ export function collect(cfg) {
       if (area < 0.3 * small) continue;
       const k = 'tt' + a.text + '|' + b.text;
       if (seen.has(k)) continue; seen.add(k);
+      if (floatsOver(a.el, b.el)) continue;
       add('text-overlap', a.el, 'text "' + a.text + '" overlaps text "' + b.text + '" (' + sel(b.el) + ')', [a.rect, b.rect]);
     }
   }
@@ -233,6 +238,8 @@ export function collect(cfg) {
     for (let j = i + 1; j < ints.length; j++) {
       const a = ints[i], b = ints[j];
       if (a.contains(b) || b.contains(a)) continue;
+      if (floatsOver(a, b)) continue;
+      if (a.closest('[role=tablist]') && a.closest('[role=tablist]') === b.closest('[role=tablist]')) continue; // segmented tab strip: flush by design
       if (a.closest('[data-lg-joined]') && a.closest('[data-lg-joined]') === b.closest('[data-lg-joined]')) continue;
       if (a.tagName === 'LABEL' || b.tagName === 'LABEL') continue;
       const ra = intRect(a), rb = intRect(b);
@@ -291,6 +298,33 @@ export function collect(cfg) {
     if (!src && !im.closest('picture')) { add('broken-image', im, 'img without src', [im.getBoundingClientRect()]); continue; }
     if (im.complete && im.naturalWidth === 0) add('broken-image', im, 'image failed to load: ' + String(src).slice(0, 80), [im.getBoundingClientRect()]);
   }
+  // ---------- 13. recurring-pattern checks found in the visual audit
+  // (a) squeezed text: a block of words wrapped so narrow that lines hold 1-3 characters (a grid/flex column collapsed to min-content)
+  for (const t of texts) {
+    if (!t.visible || t.text.length < 10) continue;
+    try {
+      const rg = document.createRange(); rg.selectNodeContents(t.node);
+      const lines = new Set([...rg.getClientRects()].filter((q) => q.width > 0).map((q) => Math.round(q.top / 4)));
+      const full = (t.node.nodeValue || '').trim().length;
+      if (lines.size >= 6 && full / lines.size < 5) add('text-squeezed', t.el, 'text "' + t.text + '" wraps to ' + lines.size + ' lines of ~' + Math.round(full / lines.size) + ' chars: its column collapsed (check overflow-wrap:anywhere / auto grid tracks)', [t.rect]);
+    } catch (e) {}
+  }
+  // (b) a column that is much narrower than its container while a sibling column is empty (list pinned into a sidebar track)
+  for (const g of document.querySelectorAll('main *')) {
+    const cs = getComputedStyle(g); if (cs.display !== 'grid' || ignored(g)) continue;
+    const cols = cs.gridTemplateColumns.split(' ').map(parseFloat).filter((x) => !isNaN(x)); if (cols.length < 2) continue;
+    const kids = [...g.children].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 1 && r.height > 1; }); if (kids.length < 1) continue;
+    const gw = g.getBoundingClientRect().width; const kidMax = Math.max(...kids.map((k) => k.getBoundingClientRect().width));
+    if (kids.length === 1 && gw > 500 && kidMax < gw * 0.4 && cols.some((w) => w > kidMax * 1.5)) add('empty-track', g, 'only child is ' + Math.round(kidMax) + 'px wide inside a ' + Math.round(gw) + 'px grid with a wider empty track', [g.getBoundingClientRect()], 'warn');
+  }
+  // (c) iOS 12 (iPad mini) cannot parse these; the page must not depend on them for layout
+  if (!window.__lgCssLint) {
+    window.__lgCssLint = 1; const bad = {};
+    const re = /clamp\(|:is\(|:where\(|:has\(|aspect-ratio\s*:|\binset\s*:|(?:^|[;{\s])(?:min|max)\(/;
+    const walk = (rules) => { for (const r of rules) { try { if (r.cssRules && !r.selectorText) walk(r.cssRules); const t = r.cssText || ''; const m = re.exec(t); if (m && r.selectorText) bad[m[0].replace(/[^a-z-]/g, '') || m[0]] = (bad[m[0]] || 0) + 1; } catch (e) {} } };
+    for (const s of document.styleSheets) { try { walk(s.cssRules); } catch (e) {} }
+    const k = Object.keys(bad); if (k.length) add('ios12-css', document.body, 'CSS features unsupported on iOS 12 appear in ' + k.map((x) => x + ' x' + bad[x]).join(', ') + ' (give a plain fallback declaration first)', [], 'warn');
+  }
   return { findings: F, meta: { vw, vh, canScroll, shell, scrollW: se.scrollWidth, scrollH: se.scrollHeight, interactive: ints.length, textBoxes: texts.length } };
 }
 
@@ -308,19 +342,31 @@ export function reach(cfg) {
     if (cs.pointerEvents === 'none') return false;
     return r.width > 1 && r.height > 1 && !(e.tagName === 'INPUT' && /^(checkbox|radio)$/.test(e.type) && r.width <= 2);
   });
-  for (const e of els) {
-    try { e.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' }); } catch (x) {}
+  const isFixed = (e) => { for (let a = e; a && a !== document.documentElement; a = a.parentElement) { const p = getComputedStyle(a).position; if (p === 'fixed') return true; } return false; };
+  const coverOf = (e) => {
     const r = e.getBoundingClientRect();
-    const fitsH = r.height <= vh, fitsW = r.width <= vw;
-    if ((fitsH && (r.bottom > vh + 1.5 || r.top < -1.5)) || (fitsW && (r.right > vw + 1.5 || r.left < -1.5))) { F.push({ check: 'unreachable', sev: 'fail', el: sel(e), msg: 'cannot be brought fully into view (' + Math.round(r.left) + ',' + Math.round(r.top) + ' to ' + Math.round(r.right) + ',' + Math.round(r.bottom) + ' in ' + vw + 'x' + vh + ')', rects: [] }); continue; }
-    const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 3, r.top + 3], [r.right - 3, r.bottom - 3]];
-    let covered = null;
+    const ix = Math.min(12, r.width * 0.3), iy = Math.min(12, r.height * 0.3); // inset sample points so round/pill shapes are not judged by their empty corners
+    const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + ix, r.top + iy], [r.right - ix, r.bottom - iy]];
     for (const [x, y] of pts) {
       if (x < 0 || y < 0 || x > vw || y > vh) continue;
       const t = document.elementFromPoint(x, y);
       if (!t || e.contains(t) || t.contains(e) || (e.closest('label') && e.closest('label').contains(t)) || (t.closest && t.closest('label') && t.closest('label').contains(e))) continue;
-      covered = t; break;
+      return t;
     }
+    return null;
+  };
+  for (const e of els) {
+    const fixedEl = isFixed(e);
+    let covered = null, r = null;
+    // a person can scroll: try several scroll positions; only a control that is covered at ALL of them is reported
+    for (const blk of ['nearest', 'center', 'start', 'end']) {
+      try { e.scrollIntoView({ block: blk, inline: 'nearest', behavior: 'instant' }); } catch (x) {}
+      r = e.getBoundingClientRect();
+      covered = fixedEl ? null : coverOf(e);
+      if (!covered) break;
+    }
+    const fitsH = r.height <= vh, fitsW = r.width <= vw;
+    if ((fitsH && (r.bottom > vh + 1.5 || r.top < -1.5)) || (fitsW && (r.right > vw + 1.5 || r.left < -1.5))) { F.push({ check: 'unreachable', sev: 'fail', el: sel(e), msg: 'cannot be brought fully into view (' + Math.round(r.left) + ',' + Math.round(r.top) + ' to ' + Math.round(r.right) + ',' + Math.round(r.bottom) + ' in ' + vw + 'x' + vh + ')', rects: [] }); continue; }
     if (covered) F.push({ check: 'covered', sev: 'fail', el: sel(e), msg: 'control is covered by ' + sel(covered) + ' at its tap point', rects: [] });
   }
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });

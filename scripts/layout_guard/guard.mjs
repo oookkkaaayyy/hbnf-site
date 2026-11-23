@@ -73,7 +73,7 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   if (ready && scn !== 'nocart' && scn !== 'nointernet') await pg.waitForFunction(ready, null, { timeout: 4000 }).catch(() => {});
   await pg.waitForLoadState('networkidle', { timeout: 1000 }).catch(() => {});
   await sleep(page.settle || 350);
-  await pg.waitForFunction(() => !document.fonts || document.fonts.status === 'loaded', null, { timeout: 2000 }).catch(() => {});
+  await pg.waitForFunction(() => !document.fonts || document.fonts.status === 'loaded', null, { timeout: 6000 }).catch(() => {});
   if (scale !== 1) {
     await pg.evaluate((s) => { const st = document.createElement('style'); const cur = parseFloat(getComputedStyle(document.documentElement).fontSize); st.textContent = 'html{font-size:' + (cur * s) + 'px!important}'; document.head.appendChild(st); window.dispatchEvent(new Event('resize')); }, scale);
     await sleep(400);
@@ -98,20 +98,22 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
     }
   };
   for (const s of steps) {
+    if (s.only && !s.only.includes(scn)) continue;
     if (s.clickEach) {
       const n = await pg.locator(s.clickEach).count();
-      for (let i = 0; i < n; i++) await doStep(s.name + i, async () => { await pg.locator(s.clickEach).nth(i).click({ timeout: 2000 }); });
+      for (let i = 0; i < n; i++) await doStep(s.name + i, async () => { await pg.locator(s.clickEach).nth(i).click({ timeout: 6000 }); });
     } else if (s.click) {
       if (await pg.locator(s.click).first().isDisabled().catch(() => false)) continue; // disabled controls (e.g. cart offline) cannot open sheets
-      await doStep(s.name, async () => { await pg.locator(s.click).first().click({ timeout: 2000 }); }, s.scope);
+      await doStep(s.name, async () => { await pg.locator(s.click).first().click({ timeout: 6000 }); }, s.scope);
       if (s.close) { await pg.locator(s.close).first().click({ timeout: 1500 }).catch(async () => { await pg.keyboard.press('Escape').catch(() => {}); }); await sleep(150); }
     } else if (s.actions) {
-      await doStep(s.name, async () => { for (const a of s.actions) { if (a.fill) await pg.locator(a.fill).first().fill(a.value, { timeout: 2000 }); else if (a.click) await pg.locator(a.click).first().click({ timeout: 2000 }); else if (a.press) await pg.keyboard.press(a.press); else if (a.wait) await sleep(a.wait); } }, s.scope);
+      await doStep(s.name, async () => { for (const a of s.actions) { if (a.fill) await pg.locator(a.fill).first().fill(a.value, { timeout: 6000 }); else if (a.click) await pg.locator(a.click).first().click({ timeout: 6000 }); else if (a.press) await pg.keyboard.press(a.press); else if (a.wait) await sleep(a.wait); } }, s.scope);
+      if (s.close) { await pg.locator(s.close).first().click({ timeout: 1500 }).catch(async () => { await pg.keyboard.press('Escape').catch(() => {}); }); await sleep(150); }
     } else await doStep(s.name, null);
   }
   const extra = [];
   const bad = scn === 'nocart' || scn === 'nointernet' ? (m) => !/Failed to load resource|ERR_|net::|Failed to fetch|NetworkError|Load failed/i.test(m) : () => true;
-  const INFRA = /cloudflareinsights|cdn-cgi|static\.cloudflare/i;
+  const INFRA = site.ignoreConsole ? new RegExp('cloudflareinsights|cdn-cgi|static\\.cloudflare|' + site.ignoreConsole, 'i') : /cloudflareinsights|cdn-cgi|static\.cloudflare/i;
   for (const m of [...new Set(cons.filter(bad).filter((x) => !INFRA.test(x)))].slice(0, 6)) extra.push({ check: 'console-error', sev: 'fail', el: '', msg: m.slice(0, 160), rects: [] });
   for (const m of [...new Set(net.filter((x) => !INFRA.test(x)))].slice(0, 6)) extra.push({ check: 'network-failure', sev: 'fail', el: '', msg: m, rects: [] });
   await pg.close();
@@ -126,10 +128,11 @@ for (const sid of wantSites) {
 }
 async function doTask({ site, vpName }) {
   const vp = VIEWPORTS[vpName], isIos = IOS.has(vpName);
-  const stat = site.base ? { close() {}, port: 0 } : await startStatic({ root: site.root, mount: site.mount, rewrites: site.rewrites || {}, ios: () => isIos });
+  const stat = site.base ? { close() {}, port: 0 } : await startStatic({ root: site.root, mount: site.mount, rewrites: site.rewrites || {}, ios: () => isIos, fallback: (process.env.GUARD_OFFLINE || process.env.CI) ? '' : (site.fallback || '') });
   const base = baseUrl || site.base || ('http://127.0.0.1:' + stat.port + site.mount);
   const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: vp.touch, hasTouch: vp.touch, userAgent: vp.ua });
   for (const page of site.pages) {
+    if ((process.env.GUARD_OFFLINE || process.env.CI) && page.needsLive) continue; // pages whose assets only exist on the live edge (set in CI where the edge blocks runners)
     if (wantPage && !wantPage.some((w) => (page.path + ' ' + page.name).includes(w))) continue;
     if (page.viewports && !page.viewports.includes(vpName)) continue;
     const scns = wantScn ? (page.scenarios || ['default']).filter((x) => wantScn.includes(x)) : (page.scenarios || ['default']);

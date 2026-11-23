@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#150d07"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><title>Messages</title><link rel="stylesheet" href="./family.css?v=68">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#150d07"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><title>Messages</title><link rel="stylesheet" href="./family.css?v=69">
 <style>
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;flex:none}.tabs .t{min-height:0;height:2.7em;font-size:1em}
 .panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:.8em}.hide{display:none!important}
 .two{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1em}
-@media (orientation:portrait){.two{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr)}}
+@media (orientation:portrait){.two{grid-template-columns:1fr;grid-auto-rows:auto;align-content:start}}
 .card{gap:.6em}.row{display:flex;gap:.5em}.row>*{flex:1}
 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em}.cols .t{min-height:2.6em}
 .col{height:2.6em;border-radius:calc(var(--r) - 6px);border:2px solid transparent;padding:0}.col[aria-pressed=true]{border-color:var(--text)}
@@ -25,7 +25,7 @@ textarea{flex:1;min-height:5em}
 <div class="card"><div class="hd">UDisc event</div><input id="link" type="text" inputmode="url" placeholder="Paste the UDisc event link" autocomplete="off"><div class="row"><button class="t" id="tagRound" aria-pressed="false">Tag round</button><button class="t primary" id="start">Start round</button></div><button class="t" id="end" hidden>Round concluded</button></div>
 <div class="card"><div class="hd">Status</div><p class="info" id="rinfo">Checking…</p><p class="info" id="rtags"></p><button class="t" id="apply" hidden>Apply tags</button></div></div></section>
 </div>
-<script src="./cart.js?v=68"></script>
+<script src="./cart.js?v=69"></script>
 <script>
 (function(){
 var SBU="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/",SBK="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",RSEC="__RSEC__";
