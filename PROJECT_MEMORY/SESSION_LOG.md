@@ -140,3 +140,4 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-22 21:15 PT | cart + Mission Control + games | firmware g60/g61 flashed (structure stage, Auto reader, Next look, jitter fix, text offset, games rebuilt); Mission Control v66 on Opal | live verification only (no eyes-on yet) | rollback g60/g59 bins, opal_backup_pre_v66.tgz | Andrew eyes-on with music; tune constants
 
 2026-11-22 PT | D&U dye pen fill question | Verified current Tandy 2098-07 and Deco Cuir fill instructions; provided exact tip-assembly removal and priming steps | docs-only, no hardware manipulation | none | owner to try pen
+2026-11-22 PT | D&U Onyx 11mL | Published measured-batch recipe scaled from 2026 ProChem instructions (0.093 tsp / 11 mL); no production or hardware change | manufacturer PDF | none | owner first test
