@@ -345,7 +345,8 @@ export function reach(cfg) {
   const isFixed = (e) => { for (let a = e; a && a !== document.documentElement; a = a.parentElement) { const p = getComputedStyle(a).position; if (p === 'fixed') return true; } return false; };
   const coverOf = (e) => {
     const r = e.getBoundingClientRect();
-    const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 3, r.top + 3], [r.right - 3, r.bottom - 3]];
+    const ix = Math.min(12, r.width * 0.3), iy = Math.min(12, r.height * 0.3); // inset sample points so round/pill shapes are not judged by their empty corners
+    const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + ix, r.top + iy], [r.right - ix, r.bottom - iy]];
     for (const [x, y] of pts) {
       if (x < 0 || y < 0 || x > vw || y > vh) continue;
       const t = document.elementFromPoint(x, y);
