@@ -164,3 +164,4 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-23 | dye-tool worker | preview PR 6 (stencil, foil, ice/splat, guard clean) and PR 7 (changelog), local-roots PR 327 (Dye lab lighting); hbnf-site PR 162 closed. Next: Champion transmission render, multi-colour ice bleed, guard steps for non-default tabs.
 
 - 2026-11-23 13:40Z: Andrew asleep, music off. Layout guard shipped (hbnf-site #165/#168/#169, local-roots #326-330), MC v68 live; dye preview PRs 5-7, LR #327. g74 prepared; Mac bridge down so flash/v69 deploy deferred to retry.
+- 2026-11-23 ~10:05 PT: hbnf-oneoff worker patched for scorecard links (live, version c06f2c3e, rollback 2ea4e144); Andrew's current round (scorecard_k2kg...) started as hbnf_oneoff_rounds id 3, fetch ok, 2 players, no scores yet; dash.js rid() updated in repo, Opal deploy pending.
