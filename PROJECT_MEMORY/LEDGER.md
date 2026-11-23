@@ -86,3 +86,5 @@ OPEN
 
 ## 2026-11-22 PT D&U disc-dye preview tool (repo hbnf-disc-dye-preview)
 - PR 2 merged: fluorescence backing model, UV365 hue-class priors (src/fluor_priors.json), prov/est per dye, eval script. Measured films and Champion anchors unchanged (anchors 5.09). Open: replace ESTIMATE dyes (every dye except 6 measured films, 2 Champion anchors) with controlled-source photos; Champion rim hue error (Blaze Orange rim ~14 dE) unresolved.
+
+- 2026-11-22 23:13 PT | D&U rig: Owner measured 77 cm clear span between inside edges of posts, lamp housing widths left-to-right 22/26/22 cm. Recommended equal edge-to-edge gaps of 1.75 cm (4 gaps), hanger centers at 12.75 / 38.50 / 64.25 cm measured from left post inside edge. Layout calculations only; no holes drilled or fixture clearances/load tests confirmed. Prior completed frame remains unchanged.
