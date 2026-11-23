@@ -5,7 +5,7 @@
 /* STRUCTURAL DEFENSES (layout guard, scripts/layout_guard): flex/grid children may shrink below their content, long words wrap, panels scroll instead of overflowing */
 .app *,.sheet *{min-width:0}
 .t,.pill,.hd,.lead,.info,.btn,p,h1,h2,h3,output,label,.stt{overflow-wrap:break-word;word-break:break-word}
-@supports (overflow-wrap:anywhere){.t,.pill,.hd,.lead,.info,.btn,p,h1,h2,h3,output,label,.stt{overflow-wrap:anywhere;word-break:normal}}
+@supports (overflow-wrap:break-word){.t,.pill,.hd,.lead,.info,.btn,p,h1,h2,h3,output,label,.stt{overflow-wrap:break-word;word-break:normal}}
 img,svg,canvas,video{max-width:100%}
 html,body{margin:0;height:100%}
 body{background:var(--canvas);color:var(--text);font-variant-numeric:tabular-nums;overscroll-behavior:none;-webkit-user-select:none;user-select:none;overflow:hidden}

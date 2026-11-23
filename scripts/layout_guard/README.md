@@ -47,3 +47,10 @@ Chromium only (no WebKit here); fonts fall back from Avenir Next to a wider face
 - Local Roots: `node scripts/layout_guard/guard.mjs --site lr [--base-url https://<branch>.local-roots.pages.dev/]` (production by default, GET pass-through, writes swallowed).
 - Disc dye preview: `DYE_ROOT=/path/to/hbnf-disc-dye-preview/dist node scripts/layout_guard/guard.mjs --site dye` (findings still open).
 - Exemptions: skip links, sr-only and 1px clip elements, Cloudflare Insights beacons.
+
+## Live-site coverage and recurring-pattern checks (added after the visual audit)
+- `--site hblive` runs the pages hbnightflyers.com really serves (`live-snapshot/`, missing assets fetched read-only from the live origin). The repo-root `*.html` pages are NOT what is deployed (see LIVE_SYNC_WARNING.md); fixes for live pages go into `live-snapshot/` and stay "ready, not deployed" until the owner deploys the worker.
+- MC `stats` also opens the player profile overlay (`profile/hbprofile.js`, mirrored in `mc_v3/site/stats/`).
+- Floating overlays (position fixed, sticky, or click-through absolute) are not flagged as overlapping content; instead every control must be reachable at one of four scroll positions without being covered.
+- New checks: `text-squeezed` (a column collapsed to min-content: lines of 1-3 characters, usually from `overflow-wrap:anywhere` on an auto-sized grid/flex item; use `break-word` plus `min-width:0`), `empty-track` (warn: list sitting in a sidebar track), `ios12-css` (warn: clamp, :is, :where, :has, aspect-ratio, inset, min()/max() need a plain fallback first).
+- Lessons baked into the CSS defenses: never use `overflow-wrap:anywhere` on layout containers; keep a visible sidebar `<dialog open>` from closing on Escape (it left the list squeezed into the 210px sidebar track); give tablet breakpoints an explicit grid slot for every child (an implicit third column overlapped the text).

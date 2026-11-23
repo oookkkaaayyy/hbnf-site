@@ -298,6 +298,33 @@ export function collect(cfg) {
     if (!src && !im.closest('picture')) { add('broken-image', im, 'img without src', [im.getBoundingClientRect()]); continue; }
     if (im.complete && im.naturalWidth === 0) add('broken-image', im, 'image failed to load: ' + String(src).slice(0, 80), [im.getBoundingClientRect()]);
   }
+  // ---------- 13. recurring-pattern checks found in the visual audit
+  // (a) squeezed text: a block of words wrapped so narrow that lines hold 1-3 characters (a grid/flex column collapsed to min-content)
+  for (const t of texts) {
+    if (!t.visible || t.text.length < 10) continue;
+    try {
+      const rg = document.createRange(); rg.selectNodeContents(t.node);
+      const lines = new Set([...rg.getClientRects()].filter((q) => q.width > 0).map((q) => Math.round(q.top / 4)));
+      const full = (t.node.nodeValue || '').trim().length;
+      if (lines.size >= 6 && full / lines.size < 5) add('text-squeezed', t.el, 'text "' + t.text + '" wraps to ' + lines.size + ' lines of ~' + Math.round(full / lines.size) + ' chars: its column collapsed (check overflow-wrap:anywhere / auto grid tracks)', [t.rect]);
+    } catch (e) {}
+  }
+  // (b) a column that is much narrower than its container while a sibling column is empty (list pinned into a sidebar track)
+  for (const g of document.querySelectorAll('main *')) {
+    const cs = getComputedStyle(g); if (cs.display !== 'grid' || ignored(g)) continue;
+    const cols = cs.gridTemplateColumns.split(' ').map(parseFloat).filter((x) => !isNaN(x)); if (cols.length < 2) continue;
+    const kids = [...g.children].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 1 && r.height > 1; }); if (kids.length < 1) continue;
+    const gw = g.getBoundingClientRect().width; const kidMax = Math.max(...kids.map((k) => k.getBoundingClientRect().width));
+    if (kids.length === 1 && gw > 500 && kidMax < gw * 0.4 && cols.some((w) => w > kidMax * 1.5)) add('empty-track', g, 'only child is ' + Math.round(kidMax) + 'px wide inside a ' + Math.round(gw) + 'px grid with a wider empty track', [g.getBoundingClientRect()], 'warn');
+  }
+  // (c) iOS 12 (iPad mini) cannot parse these; the page must not depend on them for layout
+  if (!window.__lgCssLint) {
+    window.__lgCssLint = 1; const bad = {};
+    const re = /clamp\(|:is\(|:where\(|:has\(|aspect-ratio\s*:|\binset\s*:|(?:^|[;{\s])(?:min|max)\(/;
+    const walk = (rules) => { for (const r of rules) { try { if (r.cssRules && !r.selectorText) walk(r.cssRules); const t = r.cssText || ''; const m = re.exec(t); if (m && r.selectorText) bad[m[0].replace(/[^a-z-]/g, '') || m[0]] = (bad[m[0]] || 0) + 1; } catch (e) {} } };
+    for (const s of document.styleSheets) { try { walk(s.cssRules); } catch (e) {} }
+    const k = Object.keys(bad); if (k.length) add('ios12-css', document.body, 'CSS features unsupported on iOS 12 appear in ' + k.map((x) => x + ' x' + bad[x]).join(', ') + ' (give a plain fallback declaration first)', [], 'warn');
+  }
   return { findings: F, meta: { vw, vh, canScroll, shell, scrollW: se.scrollWidth, scrollH: se.scrollHeight, interactive: ints.length, textBoxes: texts.length } };
 }
 
