@@ -83,3 +83,4 @@ html,body{touch-action:manipulation}
 .sheet .sp{max-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 /* tap-target floor: no control may be smaller than --tap, whatever a page-level rule says */
 .t,.btn,.pill,.col,.sx,.nx,.lk{min-height:var(--tap)!important}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body select,html body textarea{min-height:var(--tap,44px);box-sizing:border-box}
