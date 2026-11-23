@@ -73,3 +73,5 @@ OPEN
 
 ## 2026-11-22 PT C1 dye accuracy final pass (LR PR 322 merged)
 - Plastic table now 41 plastics from the full r/discdyeing wiki table. Rejected (documented in docs/dye-studio/model-and-dataset-2026-11-22.md update 5): Champion rim dye-path exponent, base-color hue nudges, per-dye refit by hue class. Disc-tool metrics final: films 0.37 (unchanged), anchors 6.15 to 6.09, undyed Champion rim median 9.15 to 7.35, UV365 4/8 to 8/8, direction 17/18 to 18/18. Dyed Blaze Orange rim residual (about 13) is a hue error and remains; needs dyed-on-known-plastic photos.
+
+- 2026-11-22: hbnf-site PR 138 (iPad mini legacy iOS CSS fix, cache v=65) merged to repo; Opal deploy PENDING (Opal offline).
