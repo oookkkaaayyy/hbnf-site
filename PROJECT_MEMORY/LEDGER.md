@@ -45,6 +45,7 @@ OPEN (another agent owns the LR data pipeline; do not touch from other lanes)
 
 ## 4. D&U (lane C)
 OWNER EQUIPMENT (2026-11-22): Andrew confirms he obtained Tandy refillable dye pens for hand-drawn disc dyeing. Exact models and quantity unconfirmed. Tandy's 0.5/0.7 mm fill instructions verified; long-term acetone containment and clean reuse across colors are not established.
+- RECIPE NOTE (2026-11-22): For provisional 10 mL Tandy barrel capacity, Andrew requested 11 mL ProChem Onyx + acetone batch, allowing waste. Current 2026 Pro Chemical & Dye acetone-painting ratio 1/2 tsp dye per 2 US fl oz (59.15 mL) acetone scales to 0.093 tsp powder in 11 mL acetone; no water. Barrel capacity remains an unverified assumption, not a measured specification.
 - FILLING SOURCE CHECK (2026-11-22): Current 2098-04/2098-07 pen is filled through transparent barrel after unscrewing entire writing-tip/valve assembly (not via tiny nib or older 2016 soakable cartridge); leave 2 mixing balls inside, reattach with cap fitted, shake and gently press to prime. Evidence Tandy 2098-07 official instructions and Deco Cuir detailed SKU 2098-07 guide.
 DONE
 - Gallery, Stencil page (photo step, gestures, session persistence, "Put on a disc"), Dye lab (renamed 2026-11-22), 170 mm safe zone enforced (PR 300), du-notify, admin Submissions/Gallery/Designs panels, rig frame complete (owner: no more braces; laser mount via 1/4-20 bolt through the single top rail, still physical OPEN).
