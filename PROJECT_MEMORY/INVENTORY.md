@@ -71,3 +71,5 @@
 
 ## HBNF course planner (2026-11-23 inspection)
 - UDisc course: Huntington Beach Central Park, Map Manager v2. Hole detail route `/manage/v2/map-manager/holes/{hole_id}` exposes own tee/target records; each point settings route has an Advanced options panel with latitude/longitude values. Settings lists 18 holes and Glo (`sk3vp9p7a4q559sf2jjmiehm`). Verified samples: Hole 1 Target A `nKLW` = 33.699275970458984, -118.00760650634766; Hole 11 Main tee `7pck` = 33.6975212097168, -118.00672912597656. Full index not collected; do not treat samples as a complete dataset.
+
+- HBNF course planner capture (2026-11-24): no complete coordinate dataset artifact exists yet. UDisc Map Manager v2 overview currently read as 40 tees + 69 target positions; 90 coordinates captured (83 main course, 7 Glo targets), 19 unresolved (14 Glo tees, 5 Glo targets). No walking graph/elevation join exists. Source route: /manage/v2/map-manager/holes/{hole_id}; per-point Edit > Advanced coordinates. Read-only; no Map Manager edits.
