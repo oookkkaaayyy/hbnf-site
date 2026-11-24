@@ -26,7 +26,7 @@ const wantSites = list('site') || Object.keys(SITES).filter((k) => !SITES[k].opt
 const wantPage = list('page'), wantScn = list('scenario'), baseUrl = opt('base-url');
 const vpNames = list('viewport') || (opt('full') ? FULL : QUICK);
 const shots = !opt('no-shots'); const large = !opt('no-large');
-const LARGE_ON = new Set(['ipad-mini-p', 'iphone-390', 'ipad-pro11-l', 'ipad-mini-l']);
+const LARGE_ON = new Set(['chrome-1440x789', 'chrome-1280x720', 'chrome-1366x657', 'chrome-1024x600', 'ipad-safari-l', 'ipad-safari-p', 'iphone-safari', 'ipad-mini-p', 'iphone-390', 'ipad-pro11-l', 'ipad-mini-l']);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PNG1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 
@@ -84,7 +84,7 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   const doStep = async (label, action, scope) => {
     try { if (action) await action(); } catch (e) { results.push({ label, error: 'step failed: ' + e.message.split('\n')[0].slice(0, 100) }); return; }
     await sleep(250);
-    const res = await pg.evaluate(collect, { scope });
+    const res = await pg.evaluate(collect, { scope, fit: !!(page.fit && vp.fit && !scope && scale === 1) && label.indexOf('base') === 0 });
     const rc = await pg.evaluate(reach, { scope });
     res.findings.push(...rc);
     results.push({ label, ...res });
@@ -136,6 +136,7 @@ async function doTask({ site, vpName, scheme }) {
   const stat = site.base ? { close() {}, port: 0 } : await startStatic({ root: site.root, mount: site.mount, rewrites: site.rewrites || {}, ios: () => isIos, fallback: (process.env.GUARD_OFFLINE || process.env.CI) ? '' : (site.fallback || '') });
   const base = baseUrl || site.base || ('http://127.0.0.1:' + stat.port + site.mount);
   const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: vp.touch, hasTouch: vp.touch, userAgent: vp.ua, colorScheme: scheme });
+  if (isIos && !/safari|chrome/.test(vpName)) await ctx.addInitScript(() => { try { Object.defineProperty(navigator, 'standalone', { get: () => true }); } catch (e) {} }); // installed home-screen app; '*-safari' viewports are the normal browser with toolbars
   ctx.__scheme = scheme; const vpLabel = scheme === 'light' ? vpName + '~light' : vpName;
   for (const page of site.pages) {
     if ((process.env.GUARD_OFFLINE || process.env.CI) && page.needsLive) continue; // pages whose assets only exist on the live edge (set in CI where the edge blocks runners)

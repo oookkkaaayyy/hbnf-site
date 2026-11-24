@@ -64,7 +64,7 @@ var pend=0,pendT=0;
 function open(k,solo,pm){PM=pm||'play';lastTwo=false;send('open','g='+k+(solo?'&s=1':''));var nm=k.replace('2','');for(var i=0;i<GAMES.length;i++)if(GAMES[i].k===nm){nm=GAMES[i].n;break}
  pend=Date.now();hint('');mode='x';sig='';
  h('<div class="center"><p class="lead">Starting '+nm+'</p><div class="spin"></div></div>');
- clearTimeout(pendT);pendT=setTimeout(function(){if(pend&&S.s===0){pend=0;mode='';sig='';draw();hint('Couldn’t start that game. Tap a game to try again.')}},4000)}
+ clearTimeout(pendT);pendT=setTimeout(function(){if(pend&&S.s===0){pend=0;mode='';sig='';draw();hint('Couldn’t start. Try again.')}},4000)}
 function chip(){return '<div class="who"><span class="wn">'+(P?esc(P.name):'Guest')+'</span>'+(P&&P.status==='pending'&&!P.local?'<span class="wp">new</span>':'')+'<button class="lk" id="wc">'+(P?'Switch':'Add name')+'</button></div>'}
 function menu(){
  hint('');
@@ -80,7 +80,7 @@ function menu(){
  document.getElementById('wc').onclick=function(){gate(true)};
  [].forEach.call(V.querySelectorAll('.m'),function(b){b.onclick=function(){var k=b.getAttribute('data-m'),sl=b.getAttribute('data-s')==='1',pm=b.getAttribute('data-pm');
   if(pm==='play'&&!P){askName(k,sl);return}open(k,sl,pm==='two'?'vs':pm)}})}
-function askName(k,sl){mode='a';sig='ask';h('<div class="center gate"><p class="lead">Play for the leaderboard?</p><p class="small">Scores only count for named players. Add a name, or try the game in practice mode first.</p><button class="btn primary wide" id="an">Add my name</button><button class="btn wide" id="ap">Practice instead</button><button class="lk" id="ab">Back</button></div>');
+function askName(k,sl){mode='a';sig='ask';h('<div class="center gate"><p class="lead">Play for the leaderboard?</p><button class="btn primary wide" id="an">Add my name</button><button class="btn wide" id="ap">Practice instead</button><button class="lk" id="ab">Back</button></div>');
  document.getElementById('an').onclick=function(){afterGate=function(){open(k,sl,'play')};gate(true)};document.getElementById('ap').onclick=function(){open(k,sl,'practice')};document.getElementById('ab').onclick=function(){mode='';sig='';draw()}}
 
 /* name gate: greeting for a recognized player, name entry for a new one, or guest */
@@ -88,10 +88,10 @@ function gate(force){
  mode='g';sig='gate';hint('');
  function done(){gated=true;ss('hbnfgate','1');view='games';mode='';sig='';var f=afterGate;afterGate=null;if(f&&P)f();else draw()}
  if(P&&!force){
-  h('<div class="center gate"><p class="lead">Welcome back</p><div class="gname">'+esc(P.name)+'</div><div class="duo wide"><button class="btn primary" id="gc">Continue</button><button class="btn" id="gn">Not me</button></div><p class="small">Your scores save to your profile.</p></div>');
+  h('<div class="center gate"><p class="lead">Welcome back</p><div class="gname">'+esc(P.name)+'</div><div class="duo wide"><button class="btn primary" id="gc">Continue</button><button class="btn" id="gn">Not me</button></div></div>');
   document.getElementById('gc').onclick=done;
   document.getElementById('gn').onclick=function(){P=null;ls('hbnfname',null);ls('hbnfpend',null);DEV=newDev();ls('hbnfd',DEV);gate(true)};return}
- h('<div class="center gate"><p class="lead">'+(force?'Change player':'Who’s playing?')+'</p><form id="gf" class="gform" autocomplete="off"><input id="gi" type="text" maxlength="16" placeholder="Player name" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Player name"><button class="btn primary" type="submit">Play</button></form><div class="gerr" id="ge" role="alert"></div><button class="btn wide" id="gg">Play as guest</button><p class="small">Name your scores to join the leaderboards. Guests can play, but scores are not saved.</p></div>');
+ h('<div class="center gate"><p class="lead">'+(force?'Change player':'Who’s playing?')+'</p><form id="gf" class="gform" autocomplete="off"><input id="gi" type="text" maxlength="16" placeholder="Player name" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Player name"><button class="btn primary" type="submit">Play</button></form><div class="gerr" id="ge" role="alert"></div><button class="btn wide" id="gg">Play as guest</button><p class="small">Guest scores are not saved</p></div>');
  document.getElementById('gf').onsubmit=function(e){e.preventDefault();var n=document.getElementById('gi').value.replace(/\s+/g,' ').trim(),ge=document.getElementById('ge');
   if(n.length<2){ge.textContent='Enter at least 2 characters.';return}
   if(!/^[A-Za-z0-9][A-Za-z0-9 .'-]{1,15}$/.test(n)){ge.textContent='Letters, numbers, spaces and . - \' only.';return}
@@ -100,12 +100,12 @@ function gate(force){
 
 function lobby(){
  hint('');
- h('<div class="center"><div><h2 class="h2">'+title()+': waiting for Player 2</h2><p class="lead">Player 2 scans this code with a phone camera, or opens the Guest page and taps Join. You will both confirm before it starts.</p></div><div class="qrf" id="qr"></div><button class="btn wide" id="x">Cancel</button></div>');
+ h('<div class="center"><div><h2 class="h2">'+title()+': waiting for Player 2</h2><p class="lead">Player 2: scan this code, or tap Join on the Guest page.</p></div><div class="qrf" id="qr"></div><button class="btn wide" id="x">Cancel</button></div>');
  try{var o=qrcode(0,'M');o.addData(location.href.split('?')[0].split('#')[0]);o.make();document.getElementById('qr').innerHTML=o.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}
  document.getElementById('x').onclick=function(){send('stop')}}
 function readyView(){ // both players are in: nobody starts until both tap Ready
  var me=Math.max(0,S.me),r=S.r|0,mine=(r>>me)&1,other=me===0?'Player 2':'Player 1',col=me===0?'d1':'d2';hint('');
- h('<div class="center"><div><h2 class="h2">'+title()+': get ready</h2><p class="lead">You are <b class="'+col+'">'+(me===0?'Player 1 · blue':'Player 2 · orange')+'</b>. The game starts when both players tap Ready.</p></div><div class="slots"><span class="slot d1"><span class="dot d1'+((r&1)?' f':'')+'"></span>Player 1 '+((r&1)?'ready':'not ready')+'</span><span class="slot d2"><span class="dot d2'+((r&2)?' f':'')+'"></span>Player 2 '+((r&2)?'ready':'not ready')+'</span></div>'+(mine?'<p class="lead">Waiting for '+other+'…</p>':'<button class="btn primary wide big3" id="rd">I’m ready</button>')+'<button class="lk" id="x">Leave game</button></div>');
+ h('<div class="center"><div><h2 class="h2">'+title()+': get ready</h2><p class="lead">You are <b class="'+col+'">'+(me===0?'Player 1 · blue':'Player 2 · orange')+'</b></p></div><div class="slots"><span class="slot d1"><span class="dot d1'+((r&1)?' f':'')+'"></span>Player 1 '+((r&1)?'ready':'not ready')+'</span><span class="slot d2"><span class="dot d2'+((r&2)?' f':'')+'"></span>Player 2 '+((r&2)?'ready':'not ready')+'</span></div>'+(mine?'<p class="lead">Waiting for '+other+'…</p>':'<button class="btn primary wide big3" id="rd">I’m ready</button>')+'<button class="lk" id="x">Leave game</button></div>');
  var b=document.getElementById('rd');if(b)b.onclick=function(){send('ready');S.r=(S.r|0)|(1<<me);sig='';draw()};
  document.getElementById('x').onclick=function(){send('exit')}}
 function cd(){var me=Math.max(0,S.me);hint('');h('<div class="center"><p class="lead">'+title()+' starts in</p><div class="big">'+Math.max(1,Math.ceil(S.cd/1000))+'</div><p class="small">Eyes on the matrix.'+(S.n>1?' You are <b class="'+(me===0?'d1':'d2')+'">Player '+(me+1)+'</b>.':'')+'</p></div>')}
@@ -168,7 +168,7 @@ function over(){
  else{head='Score '+S.p1;sub='<div class="small">'+({snake:'apples',breakout:'bricks',tetris:'points',flappy:'pipes'}[base]||'points')+'</div>'}
  var r=S.r|0,mine=(r>>me)&1,theirs=(r>>(1-me))&1,oth=me===0?'Player 2':'Player 1';
  var again=two?(mine?'<button class="btn primary" id="ag" disabled>Waiting for '+oth+'…</button>':'<button class="btn primary" id="ag">'+(theirs?'Rematch: '+oth+' is ready':'Play again')+'</button>'):'<button class="btn primary" id="ag">Play again</button>';
- h('<div class="center over"><p class="lead">'+title()+(prac?' · practice':'')+' · game over</p><div class="res">'+head+'</div>'+sub+'<div class="sv" id="sv" hidden></div>'+(prac?'<p class="small">Practice rounds don’t count toward your scores. Your time played is saved.</p>':'<div class="top" id="top"></div>')+(two&&theirs&&!mine?'<p class="small">'+oth+' wants a rematch. Tap to start together.</p>':'')+'<div class="duo wide">'+again+'<button class="btn" id="mn">Change game</button></div><button class="lk big2" id="ex">Exit arcade</button>'+((P||prac)?'':'<p class="small">Playing as guest. Add a name from the games screen to save scores.</p>')+'</div>');
+ h('<div class="center over"><p class="lead">'+title()+(prac?' · practice':'')+' · game over</p><div class="res">'+head+'</div>'+sub+'<div class="sv" id="sv" hidden></div>'+(prac?'<p class="small">Practice: not scored</p>':'<div class="top" id="top"></div>')+(two&&theirs&&!mine?'<p class="small">'+oth+' wants a rematch</p>':'')+'<div class="duo wide">'+again+'<button class="btn" id="mn">Change game</button></div><button class="lk big2" id="ex">Exit arcade</button>'+((P||prac)?'':'<p class="small">Guest: score not saved</p>')+'</div>');
  function leave(v){send('exit');pend=0;S.s=0;S.me=-1;mode='';sig='';view=v;draw()}
  document.getElementById('ag').onclick=function(){if(!mine){send('again');S.r=(S.r|0)|(1<<me);if(two){sig='';draw()}}};
  document.getElementById('mn').onclick=function(){leave('games')};
@@ -194,9 +194,9 @@ function loadStats(cb){
  if(window.HBStats)return cb();
  var n=0,u=['../stats/hbdata.js?v=63','../stats/hbstats.js?v=63'];
  (function nx(){if(n>=u.length)return cb();var s=document.createElement('script');s.src=u[n++];s.onload=nx;s.onerror=function(){cb('x')};document.head.appendChild(s)})()}
-function boardsFor(k){var M=HBStats.MODES[k],out=[];
+function boardsFor(k){var M=HBStats.MODES[k],out=[],multi=Object.keys(M).filter(function(m){return m!=='solo'}).length>1;
  Object.keys(M).forEach(function(m){if(m==='solo'){out.push({t:'High score',id:'arc_'+k+'_best'});out.push({t:'Average',id:'arc_'+k+'_avg'})}
-  else{out.push({t:M[m]+' wins',id:'arc_'+k+'_'+m+'_wins'});out.push({t:'Win rate',id:'arc_'+k+'_'+m+'_rate'});out.push({t:'Streak',id:'arc_'+k+'_'+m+'_streak'})}});
+  else{var p=multi?(m==='cpu'?'CPU ':'2P '):'';out.push({t:p+(multi?'wins':'Wins'),id:'arc_'+k+'_'+m+'_wins'});out.push({t:p+(multi?'rate':'Win rate'),id:'arc_'+k+'_'+m+'_rate'});out.push({t:p+(multi?'streak':'Streak'),id:'arc_'+k+'_'+m+'_streak'})}});
  return out}
 function lbview(){
  hint('');var tabs='';
@@ -204,12 +204,12 @@ function lbview(){
  h('<div class="lbv"><div class="mh"><button class="btn sm" id="lbk">Back</button><strong class="lbt">Leaderboards</strong><a class="btn sm" href="../stats/index.html">All stats</a></div><div class="lbg" id="lbg">'+tabs+'</div><div class="lbs" id="lbs"></div><div class="lbl" id="lbl"><div class="spin"></div></div></div>');
  document.getElementById('lbk').onclick=function(){view='games';sig='';draw()};
  [].forEach.call(V.querySelectorAll('#lbg .t'),function(b){b.onclick=function(){lbGame=b.getAttribute('data-g');lbTab=0;paintLB()}});
- function bad(){var e=document.getElementById('lbl');if(e)e.innerHTML='<p class="lead">Leaderboards need internet. Connect the cart to a hotspot and try again.</p>'}
+ function bad(){var e=document.getElementById('lbl');if(e)e.innerHTML='<p class="lead">Offline. Leaderboards need internet.</p>'}
  loadStats(function(err){if(err)return bad();HBStats.load().then(function(m){LB=m;paintLB()}).catch(bad)})}
 function paintLB(){
  if(!LB||view!=='lb')return;var bs=boardsFor(lbGame);if(lbTab>=bs.length)lbTab=0;
  [].forEach.call(V.querySelectorAll('#lbg .t'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-g')===lbGame))});
- document.getElementById('lbs').innerHTML=bs.map(function(b,i){return '<button class="t sm" data-i="'+i+'" aria-pressed="'+(i===lbTab)+'">'+b.t+'</button>'}).join('');
+ document.getElementById('lbs').className='lbs'+(bs.length>5?' six':'');document.getElementById('lbs').innerHTML=bs.map(function(b,i){return '<button class="t sm" data-i="'+i+'" aria-pressed="'+(i===lbTab)+'">'+b.t+'</button>'}).join('');
  [].forEach.call(V.querySelectorAll('#lbs .t'),function(b){b.onclick=function(){lbTab=+b.getAttribute('data-i');paintLB()}});
  var b=bs[lbTab],bd=HBStats.board(LB,b.id),el=document.getElementById('lbl'),myKey=null;
  if(P){var nm=String(P.hbnf_name||P.name).toLowerCase();myKey=Object.keys(LB.profiles).filter(function(x){return x.toLowerCase()===nm||String(LB.profiles[x].name||'').toLowerCase()===nm})[0]||null}

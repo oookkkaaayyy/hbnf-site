@@ -54,5 +54,10 @@ function arcade(fn, req) {
   if (fn === 'arcade_me') return { json: { player: null } };
   if (fn === 'arcade_register') { let n = 'Player'; try { n = JSON.parse(req.postData() || '{}').p_name || n; } catch (e) {} return { json: { player: { id: 'p1', name: n, hbnf_name: n } } }; }
   if (fn === 'arcade_agg') return { json: {} };
+  if (fn === 'arcade_admin_list') return { json: { names: ['Andrew', 'Carlos', 'Maximiliano', 'Quiotee', 'Jason'], players: [
+    { id: 'a1', name: 'Andy', hbnf_name: 'Andrew', status: 'pending', plays: 14, devices: 2, last: '2026-11-21T20:00:00Z' },
+    { id: 'a2', name: 'Maximiliano Fern', hbnf_name: null, status: 'pending', plays: 3, devices: 1, last: '2026-11-22T20:00:00Z' },
+    { id: 'a3', name: 'Quiotee', hbnf_name: 'Quiotee', status: 'matched', plays: 41, devices: 1, last: '2026-11-22T20:00:00Z' },
+    { id: 'a4', name: 'Sam', hbnf_name: 'Sam', status: 'new', plays: 1, devices: 1, last: null }] } };
   return { json: { ok: true } };
 }

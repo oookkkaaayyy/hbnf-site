@@ -24,12 +24,15 @@ Needs Playwright with Chromium (`npm i --no-save playwright && npx playwright in
 | controls-touching / controls-overlap | two controls less than 4px apart or overlapping (`data-lg-joined` on the container exempts deliberately flush groups) |
 | small-text | text under 11px |
 | low-contrast | under 4.5:1 (3:1 for large text) where the background is a computable flat colour; disabled controls exempt |
+| scroll-needed | (v73) on a page marked `fit: true` in sites.mjs (Mission Control dashboard) at any viewport marked fit (>=700 wide and >=570 high, standard text size), the page or any panel needs scrolling. Data lists marked `data-lg-scroll-ok` (the live leaderboard) may scroll |
+| label-wraps / label-broken | (v73) a button, pill, tab or .t label occupies more than one line, or a word of it is split across lines. Card-like buttons with several blocks of text and `data-lg-wrap` are exempt |
 | broken-image | `<img>` that failed to load or has no src |
 | console-error / network-failure | console errors, page exceptions, failed or 4xx/5xx requests (requests a scenario deliberately kills are expected) |
 
 Escape hatches, use sparingly and say why in the commit: `data-lg-ignore` (subtree skipped), `data-lg-joined` (flush controls).
 
 ## Matrix
+- Browser-with-chrome viewports (v73, the case the installed-app sizes missed): `chrome-1440x789`, `chrome-1920x969`, `chrome-1280x720`, `chrome-1366x657`, `chrome-1024x600`, `chrome-1280x720-z125` (125% browser zoom = 1024x576 CSS px), `chrome-1440x789-z125`, `ipad-safari-l` 1024x704, `ipad-safari-p` 768x924, `iphone-safari` 390x664. `*-safari` and `chrome-*` runs are NOT standalone (no `navigator.standalone`), so the installed-app-only 36px status-bar offset (`html.sa`) is absent there, exactly as in a real browser tab.
 - Viewports (`viewports.mjs`): iPad mini portrait 744x1133 / landscape 1133x744 (plus Safari-toolbar 744x1010 / 1133x680 in `--full`), iPad Pro 11 (834x1194, 1194x834), iPad Pro 12.9 (1024x1366, 1366x1024), iPhone 390x844 and 360x640, desktop 1440x900. iPad/iPhone runs rewrite `@supports (-webkit-touch-callout:none)` to always-true so iOS-only CSS (the 36px status-bar offset) is exercised.
 - Large text: iPad mini both orientations, iPad Pro 11 landscape and iPhone 390 are re-run with the root font size x1.35 (Dynamic Type stand-in).
 - Scenarios (`mocks/*.mjs`): the cart API (`192.168.77.10/json/state`, `/json/info`, `/hbnf/g`) and Supabase RPCs are mocked. Mission Control runs `live` (12 players), `few`, `long` (very long names, UDisc error), `none` ("No live round"), `nointernet`, `nocart`. Sheets and tabs are opened as steps (`steps` in `sites.mjs`) so every state is checked, scoped to the open sheet.
