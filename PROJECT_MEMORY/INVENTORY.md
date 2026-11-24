@@ -67,3 +67,7 @@
 ## Layout guard (2026-11-23)
 - scripts/layout_guard/{guard.mjs,checks.js,server.mjs,sites.mjs,viewports.mjs,apply_defenses.mjs,hbnf_defenses.css,mocks/,fixtures/,README.md}; mc_v3/deploy_gate.sh; .github/workflows/layout-guard.yml; Mac scripts work/agent/mac_inbox/1800-1802; backups work/_mc/opal_backup_pre_v68*.tgz. MC v73: mc_v3/deploy/{site73.tgz,site73.sha256,1830_deploy73.sh,1831_rollback_v73.sh}; mc_v3/site/fit.js (label fit).
 - hbnf-oneoff worker source notes: worker/hbnf-oneoff/README.md (scorecard support, rollback version).
+
+
+## HBNF course planner (2026-11-23 inspection)
+- UDisc course: Huntington Beach Central Park, Map Manager v2. Hole detail route `/manage/v2/map-manager/holes/{hole_id}` exposes own tee/target records; each point settings route has an Advanced options panel with latitude/longitude values. Settings lists 18 holes and Glo (`sk3vp9p7a4q559sf2jjmiehm`). Verified samples: Hole 1 Target A `nKLW` = 33.699275970458984, -118.00760650634766; Hole 11 Main tee `7pck` = 33.6975212097168, -118.00672912597656. Full index not collected; do not treat samples as a complete dataset.
