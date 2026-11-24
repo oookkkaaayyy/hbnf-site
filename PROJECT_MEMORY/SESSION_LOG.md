@@ -184,3 +184,7 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 2026-11-23 | lane B g74 | glow draft marker, buy-tag admin CLI, SECDEF audit SQL (not run); ready not deployed | next: Andrew approves SQL, deploy glow via hbnf-edge path
 2026-11-24 | handoff | HANDOFF_PROTOCOL, WHERE_THINGS_ARE, watchdog hook (PR 188, LR 334); MC v73 deployed live; PR 183 conflict resolved; handoff audit run | next: font file for share card, PR 183 CI, then audio rework in new chat
+
+2026-11-23 21:00 PT | lane B share-card icon | hbprofile.js default icon = logo + tag number; LIVE on hbnf-edge (runtime patch block last in pf(), serves /profile/tagdigits.js); verified on hbnightflyers.com (tag 3 and tagless player, no console errors); layout guard mc 680 runs 0 failures | PR 194, rollback worker hbnf-edge-prev7 | next: PR 183 label-wraps fix, then audio rework
+
+2026-11-24 session: merged PR 183, merged main into PR 194, held report_v1 revoke, Mac access denied.

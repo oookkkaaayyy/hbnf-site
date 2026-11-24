@@ -159,3 +159,13 @@ OPEN
 ## 2026-11-24 handoff state (DONE unless marked)
 - DONE: handoff protocol live (PR 188, LR 334). DONE: MC v73 deployed to Opal 2026-11-23 20:25 PT, HTTP-verified, backup opal_backup_pre_v73.tgz.
 - OPEN: PR 183 (CI pending, conflict resolved); share-card icon (blocked on font file); security revoke (hbnf_cart_bridge_report_v1, not run); audio rework (see handoffs/NEXT_SESSION.md); cart still g74e, AR AGC 0 gain 20 squelch 3.
+
+## 2026-11-23 21:00 PT share-card default icon LIVE (PR 194)
+- DONE: default avatar and share-card icon is the HBNF logo with the player's tag number (HBTagDigits vector digits, no font). Live via hbnf-edge (Andrew authorized): new runtime patch block at the end of pf() applies the hbprofile.js change and serves /profile/tagdigits.js; logo from /hbnf-bone-ink-logo.png. Verified live (tag 3 shows; tagless player shows empty center; no console errors). Guard mc: 680 runs, 0 failures. Rollback: worker hbnf-edge-prev7 (copy of the pre-change hbnf-edge). If the edge blob is rebuilt from repo, drop the runtime patches including this one.
+- Failure mode: if the logo or digits fail to load the card falls back to the generated disc.
+
+## 2026-11-24 PR 183 MERGED (squash 731a002)
+- hblive label-wraps fixed at shared CSS (scripts/layout_guard/hblive_defenses.css, re-applied to live-snapshot pages); glow week pill uses data-lg-wrap. Guard green in CI.
+- Glow draft queue and buy-tag admin caller from lane B g74 merged. Not deployed to the live worker.
+- hbnf_cart_bridge_report_v1 NOT revoked: 4118 successful Opal bridge calls in 24h, key role unknown from logs. SQL in SECDEF_AUDIT_20261123.sql stays unrun until the bridge key is read from the Opal bridge script on the Mac.
+- Share-card icon PR 194 waits on a green guard after merging main.
