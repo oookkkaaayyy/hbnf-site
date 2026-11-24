@@ -104,7 +104,7 @@
 - `hbnf-site/PROJECT_MEMORY/course_geometry/walking_graph.json`, `walking_distance_matrix.json`, and `walking_time_matrix.json`: refreshed for all 103 points plus Goldenwest start; newly added point connectors are provisional. See course_geometry/README.md.
 
 ## HBNF provisional layout (2026-11-24)
-- `PROJECT_MEMORY/course_geometry/provisional_18_hole_layout_2026-11-24.md`: provisional main-course 18-hole geometric recommendation and geographic order, derived from saved candidates and coordinates; pair eligibility, obstacles, and actual walking continuity remain unverified.
+- `PROJECT_MEMORY/course_geometry/provisional_18_hole_layout_2026-11-24.md`: provisional main-course 18-hole geometric recommendation and geographic order, displayed in feet; source candidates retain meters. Pair eligibility, obstacles, and actual walking continuity remain unverified.
 
 - HBNF social media protocol: `PROJECT_MEMORY/social_media/HBNF_SOCIAL_POST_FRAMEWORK.md` (reference-first gates, concise copy, used-reference starter index; created on branch social-media-framework-20261124).
 - `PROJECT_MEMORY/course_geometry/points_partial.csv`: Practice 4 (memorial) refined from UDisc Advanced to 33.6982482, -118.0066195; EPQS elevation refreshed to 12.448874474 m. Graph point p86 updated; remaining Glo coordinate capture is open due to intermittent stale/blank UDisc panels.
