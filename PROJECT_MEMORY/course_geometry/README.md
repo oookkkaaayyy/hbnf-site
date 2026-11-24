@@ -66,3 +66,10 @@ A read-only pass through the 18 active main-hole Map Manager lists found and cap
 The Map Manager overview separately reports 40 tees and 69 target positions; those are overview totals whose relationship to repeated/shared per-hole records and the Glo page has not been reconciled. Therefore this capture establishes completeness for the 96 point links visible in the 18 main-hole lists at capture time, but does not certify every unique map element. Owner-deferred Glo capture remains deferred: 14 Glo tees and 3 Glo target positions were not added.
 
 The 13 new points have not yet been incorporated into the walking graph or distance/time matrices; those routing artifacts remain based on the prior 90-point bundle and must be regenerated before using route outputs for these points. Elevation fields are blank for the new rows pending batch EPQS lookup. The Goldenwest course-side lot remains the only allowed route start.
+
+
+## 2026-11-24 complete main-hole point capture and route refresh
+
+The 13 new UDisc Advanced records now have USGS EPQS elevations (raster 60725, 1 m resolution), and the walking graph and both all-pairs matrices now include all 103 CSV records plus the owner-confirmed Goldenwest start (104 matrix nodes). The graph contains 721 nodes and 726 edges; each added point connects by a straight-line connector to its nearest OSM walking-network node. These connectors remain unverified on foot and can cross grass or obstacles. Existing OSM path coverage caveats still apply.
+
+The 18 active main-hole lists shown during capture account for 96 point entries, plus 7 existing Glo targets. UDisc overview totals (40 tees/69 target positions) remain unreconciled to per-hole/shared positions. The owner deferred capture of 14 Glo tees and 3 Glo target positions; no Map Manager edits were made. Only the Goldenwest shop/course lot is an allowed start.
