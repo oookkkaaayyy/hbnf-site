@@ -189,3 +189,4 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 2026-11-24 session: merged PR 183, merged main into PR 194, held report_v1 revoke, Mac access denied.
 2026-11-23 22:49 PT | HBNF course planner planning | Read PROJECT_MEMORY + scoring state; established read-only UDisc/Map Manager boundary and owner preference for persistent course geometry + transient round state, with targeted video only for unresolved physical ambiguities. No UDisc edits, no production changes, no planner built. | current chat | next: owner reviews execution plan
+2026-11-23 23:25 PT | HBNF physical bag tags | exact historic Amazon product identified (WRAPXPERT B0C8HQC6TB); documented earlier shallow-cut failure and proposed stronger test calibration for Cricut Explore 4/iPad; no device action or actual cut performed | prior user Amazon link + current Cricut Explore 4 material support | no rollback | owner physical test of one Eckmannpsych Small number.

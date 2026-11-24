@@ -67,3 +67,4 @@
 ## Layout guard (2026-11-23)
 - scripts/layout_guard/{guard.mjs,checks.js,server.mjs,sites.mjs,viewports.mjs,apply_defenses.mjs,hbnf_defenses.css,mocks/,fixtures/,README.md}; mc_v3/deploy_gate.sh; .github/workflows/layout-guard.yml; Mac scripts work/agent/mac_inbox/1800-1802; backups work/_mc/opal_backup_pre_v68*.tgz. MC v73: mc_v3/deploy/{site73.tgz,site73.sha256,1830_deploy73.sh,1831_rollback_v73.sh}; mc_v3/site/fit.js (label fit).
 - hbnf-oneoff worker source notes: worker/hbnf-oneoff/README.md (scorecard support, rollback version).
+- HBNF bag-tag number vinyl: WRAPXPERT Glow in the Dark Permanent Adhesive Vinyl, holographic/iridescent opal white, glows green, 12in x 5ft, Amazon ASIN B0C8HQC6TB (owner's earlier Amazon link); intended for Cricut Explore 4 small Eckmannpsych Small numerals. Earlier ordinary settings undercut. Proposed 240 pressure / 2 passes is UNVERIFIED on this specific roll.
