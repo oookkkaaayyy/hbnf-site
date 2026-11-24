@@ -74,9 +74,9 @@
 - Watchdog ~/local-roots/work/watchdog/watchdog.py with watchdog_YYYYMMDD.csv and watchdog_incidents.log.
 - Opal patch files ~/local-roots/work/opal_patch/ (netwatch_orig_20261124.sh, netwatch_g78.sh, keys/opal_id).
 
-- HBNF geometry partial coordinate snapshot (2026-11-24): PROJECT_MEMORY/course_geometry/huntington-beach-central-park-partial.csv.md. 90 UDisc Advanced coordinate records, source precision preserved; 83 main course, 7 Glo targets. Incomplete: 14 Glo tees + 5 Glo targets remain; no graph/elevation join yet.
+- HBNF geometry capture (2026-11-24): PROJECT_MEMORY/course_geometry/points_partial.csv and adjacent README/CSV summary. 103 UDisc Advanced coordinate records (96 main-hole-list entries and 7 Glo targets); EPQS elevations and graph/matrices refreshed for the 103 records plus Goldenwest start. Practice 2 (tall) now has exact coordinate precision and refreshed EPQS elevation. Remaining Glo coordinates are being captured read-only; UDisc overview totals remain unreconciled.
 
-- HBNF geometry capture memory closeout (2026-11-24): partial coordinate file merged on main by PR #201 (merge 88e1830a92ae2ca6d2d8fa98f53dfcaab5106b07); superseded PR #198 closed. The earlier '19 Glo points remain/capture next' statement is superseded by Andrew's later deferral; do not pursue Glo points until he supplies them.
+- HBNF geometry capture memory closeout (2026-11-24): historical 90-record snapshot and PR #201 closeout; later main-hole completion, route refresh, and Andrew's renewed authorization to capture Glo supersede the former deferral.
 
 
 ## HBNF course geometry planner (2026-11-24)
@@ -95,7 +95,7 @@
 
 
 ## HBNF course geometry additions (2026-11-24)
-- `hbnf-site/PROJECT_MEMORY/course_geometry/points_partial.csv`: 103 UDisc point records after read-only capture of 13 additional main-hole list entries (96 main entries total, 7 Glo targets); new 13 lack EPQS elevation until refreshed. See adjacent README for capture scope and outstanding route graph/matrix regeneration.
+- `hbnf-site/PROJECT_MEMORY/course_geometry/points_partial.csv`: 103 UDisc point records (96 main entries, 7 previously saved Glo targets); all 103 have EPQS elevation and are in refreshed route graph/matrices. Practice 2 (tall) was refined to exact Advanced coordinate precision in this Glo capture pass. Andrew-provided 14Tall coordinate is present. Remaining Glo items are authorized for direct read-only capture.
 
 
 ## HBNF geometry refresh (2026-11-24)
