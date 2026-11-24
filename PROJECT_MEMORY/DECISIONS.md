@@ -165,3 +165,5 @@ Decision: fix at the AR FFT stage (tilt + scale 0 + AGC 0), then lower Flux16 mi
 2026-11-23 | HBNF player alias: UDisc name "term oil" is Justin; added to league_state glow.playerAliases (keys "term oil" and "Term Oil" to "Justin") so rounds show Justin | Andrew, current chat
 
 2026-11-23 15:50 PT | cart/MC | Opal Mission Control v69 live (assets) plus dash.js with one-off scorecard link paste (repo PR 174) deployed; gate passed (258 runs, 0 failures); md5 7c7db2ce matches repo; backup /www/mission-control-local/dash.js.pre_scorecard_20261123 | run 41 | rollback: cp backup over dash.js | next: E1 final audit
+
+2026-11-23 16:45 PT | sprint | run 42 made no decisions; audit only | none | none | none
