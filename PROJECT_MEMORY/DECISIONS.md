@@ -179,3 +179,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-23 | Dye render v15: ambient lift removed because engine colours are photo-derived diffuse targets; patterns not ported to Dye lab because lab layers are physical mm specs; no new public colour data exists so estimates stay tagged | Andrew task brief (maximal accuracy, rejects 'needs controlled photos') | preview PR 9, local-roots PR 333
 
 2026-11-24 | Chats must self-monitor length, do handoff audit, pass cold-start test and prompt Andrew to start a new chat; Codex via GitHub issues/PRs approved as partner (same access); share-card default icon = brand logo with tag number in Eckmannpsych, editable; PR 183 and revoke approved if recommended; audio: single final-quality design pass, rework (never remove) all kernels | Andrew, live chat
+
+2026-11-24 | Sprint conductor trigger trig_013hLTPaPR1dt6VE5UuCfMNV disabled indefinitely until Andrew explicitly restarts it; font is licensed (not free), keep one copy at Mac work/fonts | Andrew, live chat
