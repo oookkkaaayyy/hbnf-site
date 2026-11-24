@@ -193,3 +193,7 @@ OPEN
 
 ## HBNF social media (2026-11-24)
 - Framework drafted at `PROJECT_MEMORY/social_media/HBNF_SOCIAL_POST_FRAMEWORK.md` from Andrew's Instagram export (posts and Reels, 79 media assets reviewed). Treat cultural adaptations as source-first, immediately recognizable, visually tied to actual disc golf, minimally captioned, and screened against used references. The Instagram export confirms “Great Pumpkins” / *It's the Great Pumpkin, Charlie Brown* is already used. Drive retry located the active production protocol and approved corpus, plus an archived House Style MASTER. Added the supplemental index `00A HBNF Social Creative Framework — Index` in the HBNF Social Production Drive folder and linked it from `00 START HERE`; production protocol remains authoritative for production.
+
+
+## HBNF social media (2026-11-24 Glow post)
+- Completed a 1080×1920 Turkey Shoot arcade-flyer adaptation with event-details panel for the Tuesday, Nov 24 Glow Doubles round. Final image is in ChatGPT Library as `HBNF_Turkey_Shoot_Glow_2026-11-24_1080x1920.png`. Event details were taken from the existing HBNF Glow listing. Recommended AC/DC “Shoot to Thrill” as the music pairing. No Canva AI credits used.
