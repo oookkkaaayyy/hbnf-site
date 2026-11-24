@@ -1,17 +1,18 @@
-# NEXT SESSION HANDOFF (rewritten 2026-11-24, after g82h)
+# NEXT SESSION HANDOFF (rewritten 2026-11-24 11:45 PT, after g83a and the first audible Auto test)
 
 Read first: START_HERE.md, OWNER_RULES.md, sessions/2026-11-24_a3_a7_baseline_blocked.md.
 
 ## State
-- Cart 192.168.77.10 runs g82h: work/elite_618wl_prep/src_g27/matrix_elite_g82h_candidate.bin. Rollback g81e (matrix_elite_g81e_candidate.bin) or g79c (sha prefix 94fc5b7457e6) via OTA: `curl -H "Expect:" -F update=@<bin> http://192.168.77.10/update`.
-- g82 behaviour: Reactivity slider no longer used; automatic gain (peak-tracked drive, 0.7x to 1.5x on the Auto response) applies in every mode. Speed is 0.75x to 1.25x of the music-derived pace in every mode.
-- Structural fps fix: hot render code lives in IRAM (IRAM_ATTR on FoundationAnimartrix::render, writePixel, setPixelColor, pnoise, hbPnNI, render_value, calculate_oscillators and 14 kernels: Module_Experiment10, Deep_Ocean, Nebula_Veil, Aurora_Curtains, Orbit_Petals, RGB_Blobs5, Spiralus2, Scaledemo1, Polar_Waves, Caleido2, Caleido3, Waves, Chasing_Spirals, Center_Field, Distance_Experiment, Complex_Kaleido) and platformio_override.ini slim2 has -mtext-section-literals (required, otherwise the linker reports literal placed after use). Kernel 27 (Module_Experiment10) now renders even columns only and interpolates the hue sum for odd columns.
-- Silent fps on g82h, all 28 kernels: min 33 (k1 33, k13 36, k3 38), k27 43, k16 41, k19 42, k21 42, k7 43. Under audio replay: k1 36.7, k27 41.6, k16 42.9, k19 42.9, k7 43.5, k21 42.0. IRAM now about 115 KB of 128 KB used, so little room remains; remaining flash-resident kernels (Ember_Drift, Plasma_Lava, Ripple_Interference and the small ones) run fine today but any added IRAM code needs a size check (pio size, iram0.text).
-- Sources durable in work/matrix_tuning/g75/g80_src: usermod_hbnf_foundation_v1.cpp, ANIMartRIX.h, platformio_override_g82h.ini, patch7.py, patch8.py. Binaries g82a..h and g82_pad* in src_g27 (pad* and g82a..g are superseded, safe to delete).
-- Build: PATH=$HOME/.local/bin:$PATH pio run -e hbnf_elite_slim2 in $HOME/b/W2 (device_bash VM; run in foreground under 175 s; background jobs are killed). Sweep script $HOME/b/fps.py (not durable; recreate: POST /json/state {"v":true,"HBNF":{"pin":k}} then read /json/info leds.fps).
+- Cart 192.168.77.10 runs g83a (src_g27/matrix_elite_g83a_candidate.bin) in Auto, no kernel pinned. g83a = g82h plus: Auto scene change also fires when the resolved vibe changes (min 20 s apart), novelty trigger threshold 0.12 (was 0.22), and /json/state HBNF.audio.nov (novelty x100). Rollback g82h (matrix_elite_g82h_candidate.bin), g81e, g79c (sha prefix 94fc5b7457e6): `curl -H "Expect:" -F update=@<bin> http://192.168.77.10/update`.
+- g82 behaviour: Reactivity retired (automatic gain), Speed 0.75x to 1.25x of music pace, hot render code in IRAM (-mtext-section-literals). Silent fps all 28 kernels 33 or better on g82h. g83a spot check with music playing: k1 30, k27 35, k16 38, k19 37, k21 34, k7 37, k13 30.
+- Mission Control v74 UI (live on Opal /www/mission-control-local): Reactivity slider removed (controls.js?v=74), dash.css?v=74 grid areas no longer reserve the rea cell. Originals: Opal /root/*.pre_v74, Mac work/_mc/controls_v73_orig.js and dash_v73_orig.css. Verified on the phone-width layout only; iPad and guest pages not checked.
+- First audible Auto test (2026-11-24 11:25 PT, owner played Spotify on Mac, 11 min, g82h): look (kernel) changes only 4, at 99, 254, 403, 552 s, i.e. 149 to 155 s apart = the 150 s fallback dwell, so scenes were NOT music-driven; activeVibe flipped 21 times (1, 2, 4), so the music reader does see changes. autoResp 48 to 96 (med 79), autoSpd 45 to 78 (med 56), bpm 81 to 153. Log: work/matrix_tuning/g75/g82h_auto_music_log.jsonl. After g83a (165 s sample, g83a_auto_music_log.jsonl): 3 kernel changes at 61, 105, 126 s, no fixed interval. Whether those changes feel musical to the owner is unjudged; no visual review done.
+- Computer use blocks Spotify (policy), so the owner must press play for audible tests. Tests: tell Andrew conditions first (quiet room, normal talk-over level, no other audio).
+- Build: PATH=$HOME/.local/bin:$PATH pio run -e hbnf_elite_slim2 in $HOME/b/W2 (device_bash VM, foreground under 175 s). Sources durable in work/matrix_tuning/g75/g80_src (usermod_hbnf_foundation_v1.cpp now g83a, ANIMartRIX.h, platformio_override_g82h.ini). Logger $HOME/b/autolog.py (not durable): poll /json/state every 2 s, record HBNF.kernel, activeVibe, audio.autoResp, autoSpd, fluxBpm, musical, volume, nov.
 
 ## Open items in order
-1. Remove the Reactivity slider (and narrow Speed) in the cart web UI: firmware ignores Reactivity now. UI sources: HBNF_LOCAL_UI in the firmware tree and mission-control-local controls.js under work/_mc. Not done yet.
-2. A5 Auto on real music: needs audible playback. Tell Andrew first: quiet room, normal talk-over level, about 10 minutes, no other audio. Run on g82h.
-3. A4 lead alignment (channels within a frame today; none applied).
-4. PR 203 (g78) merge; PR 195 conflicts; PR 210 merge.
+1. Judge Auto on music by eye with the owner (are scene changes on musical moments, is the look matched to the song); tune the nov threshold (0.12) and the 20 s vibe-change spacing from logged nov values.
+2. Check Mission Control v74 on iPad width and the guest page.
+3. A4 lead alignment (channels within a frame; none applied).
+4. Superseded bins safe to delete: g82a..g, g82_pad*, g80*, g81a..d.
+5. PR 203 (g78) merge; PR 195 conflicts; PR 210 merge.
