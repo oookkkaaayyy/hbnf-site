@@ -2,7 +2,7 @@
 
 Status: incomplete snapshot captured read-only on 2026-11-24. Not a complete course map; do not use for final layouts or routing yet.
 
-UDisc Map Manager overview: 40 tees and 69 target positions (109 records). This file contains 90 records (83 main-course points and 7 Glo targets). The remaining 19 are 14 Glo tees and 5 Glo targets. Main-course coordinate values preserve the Advanced fields as read; Glo values preserve the displayed precision. No Map Manager edits or saves were made.
+UDisc Map Manager overview reports 40 tees and 69 target positions; the scope of those counts relative to temporary Glo is not reconciled in this capture. The separate Glo page lists 14 tees and 10 target positions. This file contains 90 records: 83 points grouped under main-course feature IDs and 7 Glo targets. Thus 17 Glo points are still pending (14 tees and 3 targets), as the owner has deferred them. Main-course completeness is also unresolved; do not infer it from overview arithmetic. Main-course coordinate values preserve the Advanced fields as read; Glo values preserve the displayed precision. No Map Manager edits or saves were made.
 
 Elevation: USGS The National Map Elevation Point Query Service (EPQS), queried per coordinate in meters, 2026-11-24. API: https://epqs.nationalmap.gov/v1/json. All 90 lookups succeeded; raster ID 60725; reported raster resolution 1 m. Values across these 90 points range 0.62–12.90 m (mean 10.33 m). This is coarse terrain context, not a surveyed grade model; don't infer precise throw slope from short-distance differences.
 
