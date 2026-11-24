@@ -189,3 +189,7 @@ OPEN
 - Captured 13 previously absent main-hole list records read-only; `points_partial.csv` now contains 103 coordinate records (96 main-hole point-list entries and 7 previously captured Glo targets). Added EPQS raster 60725 elevations at 1 m resolution for all 13.
 - Refreshed `walking_graph.json`, `walking_distance_matrix.json`, and `walking_time_matrix.json` to include 103 points plus the single allowed Goldenwest course-side start. New points use straight-line connectors to nearest OSM walking-network nodes; connectors are provisional/unverified. The graph has 721 nodes and 726 edges.
 - UDisc overview counts (40 tees, 69 target positions) remain unreconciled to per-hole/shared elements. Glo capture remains owner-deferred: 14 tees and 3 target positions not captured. No Map Manager writes occurred.
+
+
+## HBNF social media (2026-11-24)
+- Framework drafted at `PROJECT_MEMORY/social_media/HBNF_SOCIAL_POST_FRAMEWORK.md` from Andrew's Instagram export (posts and Reels, 79 media assets reviewed). Treat cultural adaptations as source-first, immediately recognizable, visually tied to actual disc golf, minimally captioned, and screened against used references. The Instagram export confirms “Great Pumpkins” / *It's the Great Pumpkin, Charlie Brown* is already used. Drive House Style MASTER/Registry synchronization could not be verified in this session.
