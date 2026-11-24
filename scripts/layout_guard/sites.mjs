@@ -55,7 +55,14 @@ SITES.lr = {
 // DYE_ROOT=/path/to/hbnf-disc-dye-preview/dist  node scripts/layout_guard/guard.mjs --site dye
 SITES.dye = {
   id: 'dye', root: process.env.DYE_ROOT || '/home/claude/hbnf-disc-dye-preview/dist', mount: '/', handler: live.handler, settle: 900, optional: true,
-  pages: [{ path: 'index.html', name: 'studio', scenarios: ['live'] }],
+  pages: [{ path: 'index.html', name: 'studio', scenarios: ['live'], steps: [
+    { name: 'layers' },
+    { name: 'tab', clickEach: '#tabs button' },
+    { name: 'tab-disc-champion', actions: [{ click: '#tabs button[data-t=disc]' }, { click: 'button[data-act=plastic][data-id=champion]' }, { click: 'button[data-act=light][data-id=back]' }] },
+    { name: 'add-menu', actions: [{ click: '#tabs button[data-t=layers]' }, { click: 'button[data-act=addtoggle]' }] },
+    { name: 'add-ice', actions: [{ click: 'button[data-act=addlayer][data-t=ice]' }] },
+    { name: 'picker', actions: [{ click: 'button[data-act=dyeadd]' }], scope: '#sheet', close: '#px' },
+  ] }],
 };
 
 // What hbnightflyers.com actually serves (live-snapshot/ is the recorded live asset set; the repo-root pages are NOT what is deployed).

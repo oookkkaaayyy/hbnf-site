@@ -108,7 +108,7 @@ OPEN
 - OPEN: dye preview (repo hbnf-disc-dye-preview) registered but 97 findings unfixed (layer list clipping on phones, 0px control gaps, Undo/Redo contrast). profile/ and worker-rendered pages not yet covered.
 
 ## 2026-11-23 PT D&U dye render v14 (preview PRs 6, 7; local-roots PR 327 merged)
-- Layout guard --site dye: 0 failures (was 97). Stencil and Foil layers added; Ice and Splatter distinct; gloss tuned. Dye lab now uses mold-profile lighting. Engine unchanged (already KM over base with translucent transmission). Open: Champion transmission render, ice multi-colour bleed, guard steps for non-default tabs.
+- Layout guard --site dye: 0 failures (was 97). Stencil and Foil layers added; Ice and Splatter distinct; gloss tuned. Dye lab now uses mold-profile lighting. Engine unchanged (already KM over base with translucent transmission). Closed 2026-11-23 by v15 below.
 
 ## 2026-11-23 LAYOUT GUARD PHASE 2 (hbnf-site PR 168, local-roots PRs 328/329)
 - DONE: guard site `hblive` (live-snapshot, what hbnightflyers.com serves); profile overlay step in MC stats; floating-overlay handling; checks text-squeezed, empty-track, ios12-css. Repo-root hbnf pages are not the deployed ones (LIVE_SYNC_WARNING.md).
@@ -141,3 +141,8 @@ OPEN
 - D2: issues #155 #157 #148 closed with evidence 2026-11-21 (events published; Oct 31 past); PR 191 stays closed. No further coverage action.
 - D3: a11y and !important consolidation already DONE (PR 314/318/308). Guard leftovers fixed in PR 332: du-gallery legacy rows 17-18 now use bundled images (row cap was 16, caused the storage network-failure); mobile gallery arrows get a stacking context. Branch-preview guard (--site lr --page du, 4 viewports) 0 failures; the arrows-covered finding no longer reproduced on production.
 - D4: closed PR 163 (superseded by 315/316), branch kept. Open drafts: 201 (dye evidence, other agent), 123 (lazy-bundle watchdog probe; not superseded, v15 only fixed the label marker).
+## 2026-11-23 PT D&U dye render v15 (preview PR 9 merged; local-roots PR 333; hbnf-site guard steps PR)
+- DONE: UV Blast Green and black depiction (constant +0.012 ambient lift removed; green blue channel 29 to 0, Onyx dE about 10 to 0); Champion sub-surface scatter plus Backlit light mode (preview), sub-surface in Dye lab; Ice multi-colour bleed (Voronoi melt cells, Bleed slider); layout guard dye site now steps through all tabs, add menu, Champion Backlit, ice layer, dye picker (12 runs, 0 failures).
+- Sources and guesses documented: local-roots docs/dye-studio/model-and-dataset-2026-11-22.md update 9. No new public quantitative disc or UV Blast data found; guesses (sub-surface 0.17, ice cell size) tagged estimate. Engine and metrics unchanged.
+- Dye lab port: render fixes and translucent look only. Swirl/Bands/Splatter/Ice/Stencil-shape/Foil NOT ported (lab layers are mm specs for real dyeing); Andrew may override.
+- Stencil (C2): existing stencil tests (170 mm zone, compiler, cut sheet) 17/17 pass; gallery-standard generation quality needs production generations (costs spend), not assessed.
