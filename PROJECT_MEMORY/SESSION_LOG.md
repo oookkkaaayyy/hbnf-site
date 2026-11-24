@@ -206,3 +206,6 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 
 2026-11-24 | HBNF geometry continuation | Read-only UDisc Map Manager capture added 13 missing main-hole point-list coordinates (10 tees, 3 targets) to the durable CSV, bringing it to 103 records: 96 main-hole entries and 7 existing Glo targets. No Map Manager edits/saves. Owner-deferred 14 Glo tees and 3 Glo target positions remain out of scope. UDisc overview totals remain unreconciled; new elevations and graph/matrix regeneration are pending. Only Goldenwest course-side lot is the allowed route start.
+
+
+2026-11-24 | HBNF geometry route refresh | Queried USGS EPQS for 13 newly captured main-hole positions (all raster 60725, 1 m); refreshed walking graph and distance/time matrices for 103 point records plus Goldenwest start. New point connectors snap by straight-line distance to nearest OSM foot-accessible graph node and remain unverified. Glo positions remain owner-deferred; no Map Manager edits.
