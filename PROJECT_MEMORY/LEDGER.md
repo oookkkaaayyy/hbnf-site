@@ -177,3 +177,9 @@ OPEN
 - OPEN: onset F1 (100 ms) and lag did not improve (house kernels 17 to 26 mean F1 0.51 vs baseline 0.60; lag 115 to 195 ms), possibly confounded by Wi-Fi drops; kernel 17 house 3.4 s black, kernel 19 rock 1.7 s, kernel 22 rock 1.8 s; kernel 22 F1 0.38; tempo and response system, Auto genre calibration, loud capture not started.
 - OPEN DISCREPANCY: LEDGER g73 line says AudioReactive config AGC 3, gain 200, squelch 0, but the cart at this session start (elite_cfg_pre_g75a.json) had AGC 0, gain 20, squelch 3, and that was re-posted after each flash. Mic works (podcast at phone speaker: vol to 150, bands to 255). Decide which config is right with real music.
 - INFRA: the Opal (GL-SFT1200) uptime reset at about 00:24 and 00:55 PT 2026-11-24; each reboot drops HBNF-Cart Wi-Fi and the Mac. Cause unproven (not timers, scripts, heat or memory). Persistent syslog now at /root/syslog.persist on the Opal; hbnf_netwatch.sh patched (no wifi reload nudge before 15 failed checks, scans every 180 s, health log /root/hbnf_health.log); backup /root/hbnf_netwatch.sh.bak_20261124.
+
+
+## 2026-11-24 course geometry capture update
+- Read-only UDisc Map Manager capture added 13 previously absent main-hole point-list records to `course_geometry/points_partial.csv`; total 103 rows: 96 entries across the 18 active main-hole lists and 7 Glo targets. The 14 Glo tees and 3 Glo target positions remain owner-deferred.
+- The 13 added points have no EPQS elevations and are not yet present in route graph or matrices; route outputs must not be treated as covering them until regenerated. UDisc overview totals (40 tees/69 target positions) are not reconciled to repeated/shared point-list entries.
+- Only owner-confirmed route start remains the Goldenwest course-side shop/holes lot. No Map Manager writes occurred.

@@ -58,3 +58,11 @@ Status: durable partial geometry, elevation, site-feature, walking-network, and 
 - Validate mapped route gaps, crossings, and play-area clearance; add tree/canopy, obstacle, and safety layers from suitable imagery or targeted owner observations.
 - Set layout scoring weights and constraints only from owner-approved preferences.
 - Generate the chosen layout, one-person guide, two-person guide, and diagnostics from the existing Docs format without overwriting existing owner content.
+
+## 2026-11-24 live UDisc main-hole capture
+
+A read-only pass through the 18 active main-hole Map Manager lists found and captured 13 point records absent from the earlier CSV: 10 tees and 3 targets. Together with the existing records, the CSV now contains 103 records (96 main-hole point-list entries and 7 Glo targets). The 13 new rows preserve the displayed Advanced latitude/longitude precision. No Map Manager fields were changed or saved.
+
+The Map Manager overview separately reports 40 tees and 69 target positions; those are overview totals whose relationship to repeated/shared per-hole records and the Glo page has not been reconciled. Therefore this capture establishes completeness for the 96 point links visible in the 18 main-hole lists at capture time, but does not certify every unique map element. Owner-deferred Glo capture remains deferred: 14 Glo tees and 3 Glo target positions were not added.
+
+The 13 new points have not yet been incorporated into the walking graph or distance/time matrices; those routing artifacts remain based on the prior 90-point bundle and must be regenerated before using route outputs for these points. Elevation fields are blank for the new rows pending batch EPQS lookup. The Goldenwest course-side lot remains the only allowed route start.
