@@ -174,3 +174,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 2026-11-23 16:45 PT | run 42 | final live audit: cart, cron, sites all healthy, no changes made | SPRINT_STATUS | next: none, window closes 18:00 PT
 2026-11-23 17:40 PT | foundations | run 43 final read-only audit, all healthy, nothing unblocked | SPRINT_STATUS | none | window closes 18:00
+
+2026-11-23 | lane D | D1-D4 closed out; LR PR 332 merged (gallery legacy rows, arrows); PR 163 closed | LEDGER 'LANE D close-out'

@@ -170,3 +170,5 @@ Decision: fix at the AR FFT stage (tilt + scale 0 + AGC 0), then lower Flux16 mi
 
 ## 2026-11-24 fixed gain + squelch 3 instead of AGC
 AGC 1/2/3 pushed every band to 255 with the tilt; fixed gain 20 + squelch 3 chosen. Loudness handled by Flux16 per-bin normalisation; course volume 2-3x louder than tested may clip bass.
+
+2026-11-23 | LR lane D: PR 163 closed as superseded by PRs 315/316; PR 123 kept (lazy-chunk probe unmerged); Match Made in Hell Pro Day 2027 registration left blank (no public source) | roadmap lane D | LR PR 332
