@@ -145,6 +145,9 @@ def optimize(matrix, request):
         if key not in matrix:
             raise ValueError(f"Unknown captured point: {key}")
     people = int(request.get("people", 1))
+    for key in [end, *tasks]:
+        if matrix[start][key] is None:
+            raise ValueError(f"Selected point {key} is disconnected from start {start}")
     if people == 1:
         route, cost = best_route(matrix, start, tasks, end)
         return {"people": 1, "method": "multi-start nearest neighbor + 2-opt",
@@ -168,7 +171,11 @@ def main():
     args = parser.parse_args()
     matrix = load_matrix(args.matrix)
     request = json.loads(Path(args.request).read_text())
-    print(json.dumps(optimize(matrix, request), indent=2))
+    try:
+        result = optimize(matrix, request)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
