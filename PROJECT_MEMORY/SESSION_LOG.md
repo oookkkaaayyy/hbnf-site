@@ -189,3 +189,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 2026-11-24 session: merged PR 183, merged main into PR 194, held report_v1 revoke, Mac access denied.
 2026-11-23 22:49 PT | HBNF course planner planning | Read PROJECT_MEMORY + scoring state; established read-only UDisc/Map Manager boundary and owner preference for persistent course geometry + transient round state, with targeted video only for unresolved physical ambiguities. No UDisc edits, no production changes, no planner built. | current chat | next: owner reviews execution plan
+
+2026-11-24 00:00 PT | matrix audio g75 to g77 | silent replay harness (feed hook, corpus, scorer), baseline of 27 kernels, found subject-mask darkness, g77 flashed, Opal netwatch patched, Opal reboot evidence, PR 199 | next: onset alignment and latency, kernels 17/19/22 dropouts, tempo/response system, Auto genre playlist, loud capture, resolve AR config discrepancy, find Opal reboot cause from /root/syslog.persist
