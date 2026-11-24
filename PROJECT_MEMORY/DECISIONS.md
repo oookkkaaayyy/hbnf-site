@@ -173,3 +173,7 @@ AGC 1/2/3 pushed every band to 255 with the tilt; fixed gain 20 + squelch 3 chos
 
 ## 2026-11-23 MC v73 labels and close buttons
 Andrew (browser view): no page scroll on the dashboard, labels never wrap, X centred. Decision: labels are nowrap with a font-shrink floor of 11px instead of wrapping; round icon controls use a square box and absolute-offset glyph (no reliance on button flex/grid support). Layout guard now fails on page scroll at tablet+ (fit viewports), wrapped or broken labels and off-centre icons.
+2026-11-23 | LR lane D: PR 163 closed as superseded by PRs 315/316; PR 123 kept (lazy-chunk probe unmerged); Match Made in Hell Pro Day 2027 registration left blank (no public source) | roadmap lane D | LR PR 332
+2026-11-23 | lane B: draft queue is a durable unsent marker over the existing local state (state already persists in hbnf-sync-glow); buy_tag admin caller is a service-key CLI, not a public page, because the function is service_role only | session task | PR laneb-g74
+
+2026-11-23 | Dye render v15: ambient lift removed because engine colours are photo-derived diffuse targets; patterns not ported to Dye lab because lab layers are physical mm specs; no new public colour data exists so estimates stay tagged | Andrew task brief (maximal accuracy, rejects 'needs controlled photos') | preview PR 9, local-roots PR 333
