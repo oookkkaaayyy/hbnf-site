@@ -432,6 +432,8 @@ table.dash-table:not(.scorecard-table) .money{color:var(--h5-green-soft,var(--br
 
 
 
+
+
 <style id="lg-defenses">/*lg-defenses:start*/
 /* HBNF public pages: structural layout defenses (scripts/layout_guard). Prevent by construction: shrinkable flex/grid children,
    wrapping text, no fixed heights on text, 44px tap floor, 11px text floor, sticky header never hides a focused control. */
@@ -513,6 +515,11 @@ html:root:root:root:root body #skinsDashHistory .skins-dash-history{min-width:30
 html:root:root:root:root body #skinsDashHistory,html:root:root:root:root body #skinsDashLeaderboard,html:root:root:root:root body .dash-card{overflow-x:auto!important;max-width:100%}
 html:root:root:root:root body .vibe-option strong,html:root:root:root:root body .vibe-option{overflow-wrap:anywhere}
 html:root:root:root:root body #frontScorecard .scorecard-table .payout-col,html:root:root:root:root body #backScorecard .scorecard-table .payout-col{width:104px!important;min-width:104px!important;max-width:none!important}
+/* labels never wrap: buttons and pills stay on one line; their flex rows wrap instead (guard check label-wraps) */
+html:root:root:root:root body .btn,html:root:root:root:root body a.btn,html:root:root:root:root body button.btn,html:root:root:root:root body .pill,html:root:root:root:root body .dash-action{white-space:nowrap!important;flex-shrink:0}
+html:root:root:root:root body .top-tools,html:root:root:root:root body .inline-tools,html:root:root:root:root body .top-actions,html:root:root:root:root body .actions,html:root:root:root:root body .dash-card-head,html:root:root:root:root body .panel-header{flex-wrap:wrap}
+html:root:root:root:root body .top-tools>.pill{grid-column:1/-1;justify-self:start}
+html:root:root:root:root body .pill[data-lg-wrap]{white-space:normal!important;flex-shrink:1;min-width:0}
 /*lg-defenses:end*/</style>
 </head><body><div class="site-shell"><header class="site-header"><div class="brand-wrap" id="homeLogoLink"><img class="brand-logo" src="apple-touch-icon.png" alt="HB Night Flyers logo"><div><h1 class="brand-title">HB Night Flyers</h1><p class="tagline">Admin</p></div></div><div class="top-tools"><a class="btn" href="glow.html">Glow</a><a class="btn" href="skins.html">Skins</a><a class="btn" href="index.html">Home</a><span class="pill" id="syncStatus">Loading…</span></div></header><main class="main-wrap">
 <section class="panel"><div class="panel-header"><div><h2 style="margin:0">Backups / Undo / Redo</h2></div><div class="inline-tools"><button class="btn" id="refreshBtn">Refresh</button><button class="btn" id="downloadCurrentBtn">Download Current JSON</button></div></div><div class="summary-grid" id="stateSummary"></div></section>
