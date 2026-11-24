@@ -86,3 +86,5 @@
 - `throw_candidates.json`: same-feature geometric pairs, not playable-eligibility assertions.
 - `route_optimizer.py`, `planner_architecture.md`, `README.md`: deterministic heuristic route tool and planner design/caveats.
 - Reference format only: current 11/17/26 light guide Doc `1bVD5G_XKRNZmFWJL3R1StvDIH-O6bT31bQCykyhmH9o`; inspected read-only, unchanged.
+
+- HBNF geometry planner merged 2026-11-24 via PR #205 (merge 3691d0e1fb9acea1bb3975132a63a7fd279fab87); rollback is revert PR #205. Superseded conflicting PR #204 closed.
