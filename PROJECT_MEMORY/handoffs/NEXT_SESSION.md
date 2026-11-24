@@ -1,26 +1,18 @@
-# NEXT SESSION (overwrite at every handoff; written 2026-11-23)
-Status: handoff audit run 2026-11-24 by the long chat. Source of truth for what is next.
+# NEXT SESSION HANDOFF (rewritten 2026-11-24 11:45 PT, after g83a and the first audible Auto test)
 
-DONE this chat: handoff system (PR 188, 334 merged); MC v73 LIVE on Opal; PR 183 conflict resolved (CI pending).
+Read first: START_HERE.md, OWNER_RULES.md, sessions/2026-11-24_a3_a7_baseline_blocked.md.
 
-## Open items, in Andrew's approved order
-1. DONE: Mission Control v73 deployed.
-2. FONT RESOLVED: use profile/tagdigits.js (vector digits, no font shipped; see WHERE_THINGS_ARE). Build the default icon: HBNF logo (brand color) with tag number via HBTagDigits.draw, keep user upload. Old note: Font file location: font is at Mac ~/local-roots/work/fonts/Eckmannpsych-Small.ttf (see WHERE_THINGS_ARE Fonts). Player share-card default icon: brand-colored HBNF logo with current tag number in bag-tag font; user upload still allowed (about 30 min; check allowed deploy route first, never the live hbnf worker).
-3. Finish PR 183 (hblive guard failures: iPhone-390 Chromium crashes on hblive/live, cart, ace-ledger; missing hbnf-guest-qr.png) and apply hbnf_cart_bridge_report_v1 revoke after verifying the cart bridge (about 45 min). Andrew: serious threats only; this is low severity.
-4. Handoff audit and cold-start test, then new chat (HANDOFF_PROTOCOL.md).
-5. Matrix audio: replay harness over captured data, per-kernel scoring (onset alignment, dropouts, stillness, equal-loudness consistency), rework all 28 kernels with intentional sound-to-motion mappings (rework, never remove), tempo plus response as one system, Auto-mode genre via a 30 min calibration Spotify playlist, course-volume loud capture, under-glow watchdog logger (dropouts seen 3-4 times in 5-8 min at the course, no pattern).
-6. Remaining: unexplained cart reboot, matrix brightness read 24, dye gaps, Codex delegation via GitHub issues (Andrew confirmed Codex has the same access).
+## State
+- Cart 192.168.77.10 runs g83a (src_g27/matrix_elite_g83a_candidate.bin) in Auto, no kernel pinned. g83a = g82h plus: Auto scene change also fires when the resolved vibe changes (min 20 s apart), novelty trigger threshold 0.12 (was 0.22), and /json/state HBNF.audio.nov (novelty x100). Rollback g82h (matrix_elite_g82h_candidate.bin), g81e, g79c (sha prefix 94fc5b7457e6): `curl -H "Expect:" -F update=@<bin> http://192.168.77.10/update`.
+- g82 behaviour: Reactivity retired (automatic gain), Speed 0.75x to 1.25x of music pace, hot render code in IRAM (-mtext-section-literals). Silent fps all 28 kernels 33 or better on g82h. g83a spot check with music playing: k1 30, k27 35, k16 38, k19 37, k21 34, k7 37, k13 30.
+- Mission Control v74 UI (live on Opal /www/mission-control-local): Reactivity slider removed (controls.js?v=74), dash.css?v=74 grid areas no longer reserve the rea cell. Originals: Opal /root/*.pre_v74, Mac work/_mc/controls_v73_orig.js and dash_v73_orig.css. Verified on the phone-width layout only; iPad and guest pages not checked.
+- First audible Auto test (2026-11-24 11:25 PT, owner played Spotify on Mac, 11 min, g82h): look (kernel) changes only 4, at 99, 254, 403, 552 s, i.e. 149 to 155 s apart = the 150 s fallback dwell, so scenes were NOT music-driven; activeVibe flipped 21 times (1, 2, 4), so the music reader does see changes. autoResp 48 to 96 (med 79), autoSpd 45 to 78 (med 56), bpm 81 to 153. Log: work/matrix_tuning/g75/g82h_auto_music_log.jsonl. After g83a (165 s sample, g83a_auto_music_log.jsonl): 3 kernel changes at 61, 105, 126 s, no fixed interval. Whether those changes feel musical to the owner is unjudged; no visual review done.
+- Computer use blocks Spotify (policy), so the owner must press play for audible tests. Tests: tell Andrew conditions first (quiet room, normal talk-over level, no other audio).
+- Build: PATH=$HOME/.local/bin:$PATH pio run -e hbnf_elite_slim2 in $HOME/b/W2 (device_bash VM, foreground under 175 s). Sources durable in work/matrix_tuning/g75/g80_src (usermod_hbnf_foundation_v1.cpp now g83a, ANIMartRIX.h, platformio_override_g82h.ini). Logger $HOME/b/autolog.py (not durable): poll /json/state every 2 s, record HBNF.kernel, activeVibe, audio.autoResp, autoSpd, fluxBpm, musical, volume, nov.
 
-## Decisions pending from Andrew
-- DONE: sprint conductor disabled by Andrew's instruction.
-- Share-card font route: (a) Andrew confirms license tier and approves pre-made digit images he makes himself, (b) approve buying the Web license, or (c) no custom font. Recommended (a) or (c) first.
-- Font file for share card (above).
-
-## Gotchas
-- Never use `cat > file` without a heredoc in Bash (hangs).
-- Worktree laneb-g74 at hbnf-g74b was behind remote; always fetch and check HEAD..origin/<branch> before merging.
-- Claude Code Stop hook now also runs handoff-check.sh; at hard length it blocks stop until the audit is done.
-- Andrew's rules: no em dashes, results-first short replies, copy text in code blocks.
-
-## Cold-start test (2026-11-24)
-Passed 10 of 10 questions, each sourced to a file. One conflict to resolve before the security revoke: LEDGER section 0 lists hbnf_cart_bridge_report_v1 among 24 anon-executable functions called intentional, while SECDEF_AUDIT treats it as a finding. Revoking blindly could break the cart bridge: first read how the bridge authenticates (Cloudflare worker or cart code), then decide; do not revoke without verifying.
+## Open items in order
+1. Judge Auto on music by eye with the owner (are scene changes on musical moments, is the look matched to the song); tune the nov threshold (0.12) and the 20 s vibe-change spacing from logged nov values.
+2. Check Mission Control v74 on iPad width and the guest page.
+3. A4 lead alignment (channels within a frame; none applied).
+4. Superseded bins safe to delete: g82a..g, g82_pad*, g80*, g81a..d.
+5. PR 203 (g78) merge; PR 195 conflicts; PR 210 merge.

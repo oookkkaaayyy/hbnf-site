@@ -48,3 +48,13 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Live patch | Cloudflare worker hbnf-edge (account e3bc6b78...) | last try block in pf(): gzip+base64 payload (old/new strings for hbprofile.js, tagdigits.js) | modified 2026-11-24T05:01Z | GET workers/scripts/hbnf-edge/content/v2 | worker hbnf-edge-prev7 |
 
 - Opal bridge script (source): ~/local-roots/work/opal_cartbridge/hbnf_cartbridge.lua (runs on Opal as /root/hbnf_cartbridge.lua). Mac folder grants this session: ~/HBNF, ~/Code, ~/aks_gh, ~/local-roots.
+## Matrix audio harness and g75 to g77 firmware (2026-11-24)
+| what | host | location | version | retrieve | rollback |
+|---|---|---|---|---|---|
+| Replay harness, corpus, runs, scores | Mac | ~/local-roots/work/matrix_tuning/g75 | 2026-11-24 | Mac or device bridge | n/a |
+| g75a/g75b/g76/g76b/g77 binaries | Mac | ~/local-roots/work/elite_618wl_prep/src_g27/matrix_elite_gNN_candidate.bin | g77 live | OTA curl -F update=@bin http://192.168.77.10/update, then re-post AR cfg | g74e binary in same folder |
+| Build tree | Mac | ~/g28_build/W (usermods/hbnf_foundation_v1) | g77, backup .pre_g76 | pio run -e hbnf_elite_slim2 | restore .pre_g76 |
+| Watchdog logger | Mac | ~/local-roots/work/watchdog | running | csv and incidents log | n/a |
+| Opal netwatch patch | Opal 192.168.77.1 | /root/hbnf_netwatch.sh, backup .bak_20261124, health log /root/hbnf_health.log, syslog /root/syslog.persist | 2026-11-24 | ssh with work/opal_patch/keys/opal_id (ssh-rsa) | cp backup back, /etc/init.d/hbnf-netwatch restart |
+| Cart config backups | Mac | ~/local-roots/work/elite_cfg_pre_g75a.json, elite_cfg_pre_g75_ab.json | AGC0 gain20 squelch3 | file | POST /json/cfg |
+- Cart matrix g80/g81 work (2026-11-24): session note PROJECT_MEMORY/sessions/2026-11-24_a3_a7_baseline_blocked.md (PR 210); Mac sources and binaries under ~/local-roots/work/elite_618wl_prep/src_g27 and ~/local-roots/work/matrix_tuning/g75/g80_src; rollback matrix_elite_g79c.bin.

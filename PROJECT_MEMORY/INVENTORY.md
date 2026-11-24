@@ -67,3 +67,41 @@
 ## Layout guard (2026-11-23)
 - scripts/layout_guard/{guard.mjs,checks.js,server.mjs,sites.mjs,viewports.mjs,apply_defenses.mjs,hbnf_defenses.css,mocks/,fixtures/,README.md}; mc_v3/deploy_gate.sh; .github/workflows/layout-guard.yml; Mac scripts work/agent/mac_inbox/1800-1802; backups work/_mc/opal_backup_pre_v68*.tgz. MC v73: mc_v3/deploy/{site73.tgz,site73.sha256,1830_deploy73.sh,1831_rollback_v73.sh}; mc_v3/site/fit.js (label fit).
 - hbnf-oneoff worker source notes: worker/hbnf-oneoff/README.md (scorecard support, rollback version).
+
+## Matrix audio replay harness (2026-11-24)
+- ~/local-roots/work/matrix_tuning/g75/: run_cap.py (feed .fbin at real hop over UDP 21400, pin kernels, capture websocket), score.py (lag, rho, onset F1, black, stillness, lum, pace), lib/ (ar.py, gen.py corpus generator), corpus/ (house, hiphop, rock, edm, ambient, vocal at 0 dB plus house level variants), runs/ (base2*, g76*, g77*), quiet/ (quiet-room captures), source snapshots usermod_hbnf_foundation_v1.g75a/g75b/g76/g77 and build logs.
+- Firmware binaries ~/local-roots/work/elite_618wl_prep/src_g27/matrix_elite_g75a/g75b/g76/g76b/g77_candidate.bin (g75a sha ad016f1a..., g75b sha 305e62fe..., g76 sha ee3c86d5...). Build: ~/g28_build/W, env hbnf_elite_slim2, usermod hbnf_foundation_v1 (g77 patch backups *.pre_g76).
+- Watchdog ~/local-roots/work/watchdog/watchdog.py with watchdog_YYYYMMDD.csv and watchdog_incidents.log.
+- Opal patch files ~/local-roots/work/opal_patch/ (netwatch_orig_20261124.sh, netwatch_g78.sh, keys/opal_id).
+
+- HBNF geometry capture (2026-11-24): PROJECT_MEMORY/course_geometry/points_partial.csv and adjacent README/CSV summary. 103 UDisc Advanced coordinate records (96 main-hole-list entries and 7 Glo targets); EPQS elevations and graph/matrices refreshed for the 103 records plus Goldenwest start. Practice 2 (tall) now has exact coordinate precision and refreshed EPQS elevation. Remaining Glo coordinates are being captured read-only; UDisc overview totals remain unreconciled.
+
+- HBNF geometry capture memory closeout (2026-11-24): historical 90-record snapshot and PR #201 closeout; later main-hole completion, route refresh, and Andrew's renewed authorization to capture Glo supersede the former deferral.
+
+
+## HBNF course geometry planner (2026-11-24)
+- `PROJECT_MEMORY/course_geometry/points_partial.csv` and `huntington-beach-central-park-partial.csv.md`: 90 partial UDisc point records with source coordinates and EPQS elevation.
+- `walking_graph.json`, `walking_distance_matrix.json`, `walking_time_matrix.json`: dated provisional OSM network; only allowed start is Goldenwest course-side shop lot OSM 187489243.
+- `site_features.json`, `site_proximity.json`: OSM feature snapshot and point proximity diagnostics; not field verified.
+- `throw_candidates.json`: same-feature geometric pairs, not playable-eligibility assertions.
+- `route_optimizer.py`, `planner_architecture.md`, `README.md`: deterministic heuristic route tool and planner design/caveats.
+- Reference format only: current 11/17/26 light guide Doc `1bVD5G_XKRNZmFWJL3R1StvDIH-O6bT31bQCykyhmH9o`; inspected read-only, unchanged.
+
+- HBNF geometry planner merged 2026-11-24 via PR #205 (merge 3691d0e1fb9acea1bb3975132a63a7fd279fab87); rollback is revert PR #205. Superseded conflicting PR #204 closed.
+
+- `PROJECT_MEMORY/course_geometry/city_reference_notes.md`: dated interpretation and limitations of two official City of Huntington Beach course/aerial map references.
+
+- Official City context and PROJECT_MEMORY wording correction merged 2026-11-24 via PR #208 (merge 1ac4981169cbd93bc50f3471de50afc1c3026cbb); rollback is revert PR #208.
+- Matrix firmware builds (Mac, ~/local-roots/work/elite_618wl_prep/src_g27): matrix_elite_g79c (rollback, sha 94fc5b7457e6), g80a..h, g81a..e candidates; live is g81e (same size as g81d). Source and patches: ~/local-roots/work/matrix_tuning/g75/g80_src (usermod_hbnf_foundation_v1.cpp, hbnf_structure.h, ANIMartRIX.h, patch1..6.py). Latency scripts: matrix_tuning/g75/lat3.py, lat4.py. Build tree: build VM $HOME/b/W2 (not durable).
+
+
+## HBNF course geometry additions (2026-11-24)
+- `hbnf-site/PROJECT_MEMORY/course_geometry/points_partial.csv`: 103 UDisc point records (96 main entries, 7 previously saved Glo targets); all 103 have EPQS elevation and are in refreshed route graph/matrices. Practice 2 (tall) was refined to exact Advanced coordinate precision in this Glo capture pass. Andrew-provided 14Tall coordinate is present. Remaining Glo items are authorized for direct read-only capture.
+
+
+## HBNF geometry refresh (2026-11-24)
+- `hbnf-site/PROJECT_MEMORY/course_geometry/points_partial.csv`: 103 point records; 13 newly captured main-hole entries now include USGS EPQS elevations.
+- `hbnf-site/PROJECT_MEMORY/course_geometry/walking_graph.json`, `walking_distance_matrix.json`, and `walking_time_matrix.json`: refreshed for all 103 points plus Goldenwest start; newly added point connectors are provisional. See course_geometry/README.md.
+
+- HBNF social media protocol: `PROJECT_MEMORY/social_media/HBNF_SOCIAL_POST_FRAMEWORK.md` (reference-first gates, concise copy, used-reference starter index; created on branch social-media-framework-20261124).
+- `PROJECT_MEMORY/course_geometry/points_partial.csv`: Practice 4 (memorial) refined from UDisc Advanced to 33.6982482, -118.0066195; EPQS elevation refreshed to 12.448874474 m. Graph point p86 updated; remaining Glo coordinate capture is open due to intermittent stale/blank UDisc panels.
