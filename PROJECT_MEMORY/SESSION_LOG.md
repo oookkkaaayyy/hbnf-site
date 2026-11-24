@@ -209,3 +209,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 
 2026-11-24 | HBNF geometry route refresh | Queried USGS EPQS for 13 newly captured main-hole positions (all raster 60725, 1 m); refreshed walking graph and distance/time matrices for 103 point records plus Goldenwest start. New point connectors snap by straight-line distance to nearest OSM foot-accessible graph node and remain unverified. Glo positions remain owner-deferred; no Map Manager edits.
+
+2026-11-24 | HBNF social | Reviewed Instagram posts/Reels export and drafted persistent post framework with source-first gates and used-reference starter index. Added repo path to INVENTORY; Drive style-doc sync unavailable in this session. | branch social-media-framework-20261124 | next: review PR and later merge
