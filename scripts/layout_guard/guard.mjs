@@ -4,6 +4,7 @@
    Usage: node scripts/layout_guard/guard.mjs [--site mc,hbnf,...] [--page substr] [--viewport name,...] [--scenario name,...]
           [--full] [--parallel N] [--all-shots] [--no-large] [--no-shots] [--out dir] [--base-url url] [--list] */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { collect, reach, annotate } from './checks.js';
@@ -102,13 +103,13 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
     if (s.only && !s.only.includes(scn)) continue;
     if (s.clickEach) {
       const n = await pg.locator(s.clickEach).count();
-      for (let i = 0; i < n; i++) await doStep(s.name + i, async () => { await pg.locator(s.clickEach).nth(i).click({ timeout: 6000 }); });
+      for (let i = 0; i < n; i++) await doStep(s.name + i, async () => { await pg.locator(s.clickEach).nth(i).click({ timeout: 15000 }); });
     } else if (s.click) {
       if (await pg.locator(s.click).first().isDisabled().catch(() => false)) continue; // disabled controls (e.g. cart offline) cannot open sheets
-      await doStep(s.name, async () => { await pg.locator(s.click).first().click({ timeout: 6000 }); }, s.scope);
+      await doStep(s.name, async () => { await pg.locator(s.click).first().click({ timeout: 15000 }); }, s.scope);
       if (s.close) { await pg.locator(s.close).first().click({ timeout: 1500 }).catch(async () => { await pg.keyboard.press('Escape').catch(() => {}); }); await sleep(150); }
     } else if (s.actions) {
-      await doStep(s.name, async () => { for (const a of s.actions) { if (a.fill) await pg.locator(a.fill).first().fill(a.value, { timeout: 6000 }); else if (a.click) await pg.locator(a.click).first().click({ timeout: 6000 }); else if (a.press) await pg.keyboard.press(a.press); else if (a.wait) await sleep(a.wait); } }, s.scope);
+      await doStep(s.name, async () => { for (const a of s.actions) { if (a.fill) await pg.locator(a.fill).first().fill(a.value, { timeout: 15000 }); else if (a.click) await pg.locator(a.click).first().click({ timeout: 15000 }); else if (a.press) await pg.keyboard.press(a.press); else if (a.wait) await sleep(a.wait); } }, s.scope);
       if (s.close) { await pg.locator(s.close).first().click({ timeout: 1500 }).catch(async () => { await pg.keyboard.press('Escape').catch(() => {}); }); await sleep(150); }
     } else await doStep(s.name, null);
   }
@@ -153,7 +154,7 @@ async function doTask({ site, vpName, scheme }) {
   }
   await ctx.close(); stat.close();
 }
-const PAR = Math.max(1, +(opt('parallel') || 6));
+const PAR = Math.max(1, +(opt('parallel') || Math.min(6, os.cpus().length || 2))); // 6 workers on a 2-core box crashed Chromium (iphone-390 pages closed)
 let ti = 0;
 await Promise.all(Array.from({ length: Math.min(PAR, tasks.length) }, async () => { while (ti < tasks.length) await doTask(tasks[ti++]); }));
 await browser.close();

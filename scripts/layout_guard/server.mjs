@@ -23,7 +23,8 @@ export function startStatic({ root, mount = '/', rewrites = {}, ios = () => fals
     if (!fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
     const ext = path.extname(f).toLowerCase(); let body = fs.readFileSync(f);
     if (/\.(html|css)$/.test(ext) && ios(req)) body = Buffer.from(iosRewrite(body.toString('utf8')));
-    res.writeHead(200, { 'content-type': MIME[ext] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(body);
+    let ct = MIME[ext] || 'application/octet-stream'; if (ext === '.png' && /^\s*(<\?xml|<svg)/i.test(body.subarray(0, 64).toString('utf8'))) ct = 'image/svg+xml'; // snapshot QR is SVG content under a .png name
+    res.writeHead(200, { 'content-type': ct, 'cache-control': 'no-store' }); res.end(body);
   });
   return new Promise((ok) => srv.listen(0, '127.0.0.1', () => ok({ srv, port: srv.address().port, close: () => srv.close() })));
 }

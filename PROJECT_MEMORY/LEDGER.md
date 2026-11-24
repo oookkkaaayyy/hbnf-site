@@ -135,3 +135,5 @@ OPEN
 - Verified with real music at normal course volume ("talk over it"): all 16 bins usable, <=1% clipping. AGC modes 1-3 saturate all bands (rejected). Squelch 6 silences room noise but starves quiet music; squelch 3 chosen. Louder than ~3x current level will clip bass (fixed gain).
 - One unexplained cart reboot during the 28-kernel capture (kernel 21; not reproducible). Mean onset correlation ~0.33 (28 kernels).
 - Open: genre reading in Auto still unvalidated; Mission Control website-view polish (no-scroll, UV label wrap) not done; MC v72 live on Opal.
+
+- 2026-11-23 layout guard hardening (PR 183): hblive failures fixed at root. (a) live-snapshot/hbnf-guest-qr.png is SVG content under a .png name; guard static server now sniffs it and serves image/svg+xml (the live edge serves the real bytes). (b) iphone-390 "browser has been closed" crashes were Chromium overload: default parallelism was 6 on a 2-core box; default is now min(6, cpu count) (override --parallel). (c) step click timeout 6 s to 15 s for load flakes (mc dashboard nocart round step passed in isolation). Full run is slow on 2 cores (~13 min).
