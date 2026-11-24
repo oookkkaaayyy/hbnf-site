@@ -14,7 +14,7 @@ Format: what | host | location | hash or version | how to retrieve | rollback. C
 ## Mission Control (Opal)
 | what | host | location | version | retrieve | rollback |
 |---|---|---|---|---|---|
-| MC live | Opal 192.168.77.1 | /mission-control-local | v72 live; v73 merged, deploy pending until done (check LEDGER) | | opal_backup_pre_vNN.tgz in Mac work/_mc |
+| MC live | Opal 192.168.77.1 | /mission-control-local | v73 LIVE since 2026-11-23 20:25 PT (verified by HTTP compare; index/messages/admin differ only by injected RSEC) | | ~/local-roots/work/_mc/opal_backup_pre_v73.tgz (2,372,941 B) and pre_v72/v69; script mc_v3/deploy/1831_rollback_v73.sh |
 | MC v73 deploy kit | GitHub | hbnf-site mc_v3/deploy/ site73.tgz, site73.sha256 (b0ff2e12...a112a1c0), 1830_deploy73.sh, 1831_rollback_v73.sh | v73 | git | 1831_rollback_v73.sh |
 | Layout guard | GitHub | hbnf-site scripts/layout_guard; local-roots uses it via guard.mjs --site lr | | git | n/a |
 
@@ -27,7 +27,9 @@ Write .sh into ~/local-roots/work/agent/mac_inbox, read mac_outbox/<name>.out. A
 | hbnf-site | GitHub private | oookkkaaayyy/hbnf-site | never deploy to live worker hbnf; main protected, use PR + squash |
 | local-roots | GitHub public | oookkkaaayyy/local-roots | no secrets or business-private details |
 | dye preview | GitHub | oookkkaaayyy/hbnf-disc-dye-preview | PRs 5,6,7,9 merged |
-| Open PR 183 (glow draft flag, buy-tag CLI, SECDEF audit SQL) | hbnf-site | branch laneb-g74 | SQL not run; revoke needs bridge check first |
+| Open PR 183 (glow draft flag, buy-tag CLI, SECDEF audit SQL) | hbnf-site | branch laneb-g74 (conflict with main resolved 2026-11-24; CI re-running) | SQL not run; revoke needs bridge check first; hblive guard failures: iPhone-390 Chromium crashes on hblive/live, cart, ace-ledger; missing hbnf-guest-qr.png |
+| Handoff protocol | hbnf-site | PROJECT_MEMORY/HANDOFF_PROTOCOL.md, .claude/handoff-check.sh (PR 188 merged); local-roots CLAUDE.md (PR 334 merged) | | | |
 
 ## Live state not in git
-Scheduled tasks and triggers: list with list_triggers at handoff and record ids here. Supabase security finding: hbnf_cart_bridge_report_v1 has no secret check (PROJECT_MEMORY/SECDEF_AUDIT_20261123.sql on PR 183 branch).
+Scheduled tasks (list_triggers, 2026-11-24): trig_013hLTPaPR1dt6VE5UuCfMNV 'HBNF LR DU sprint conductor' hourly :37 PT Sat-Mon, STILL ENABLED though its prompt says stop after Mon 2026-11-23 18:00 PT (each fire starts a fresh session; Andrew to decide whether to disable); trig_01BncNZSGqzoJP9Vq9NKd2gu 'Nov 30 evidence refresh' (one-shot 2026-11-30 17:00Z); trig_01PjTEaRph6q6vBD8581EDnK 'Refresh LR event evidence' (one-shot 2026-11-30 09:10Z); trig_018hwTcnMptPRi9vn6MfXtM5 'Local Roots weekly event discovery sweep' Mondays 06:41 PT; trig_01P1b4w5mj4hVcQPcDxLEwJT 'AKS daily peer check' daily 06:17 PT.
+Share-card assets: logo apple-touch-icon.png (green neon), live-snapshot/hbnf-bone-ink-logo.png (cream, transparent); font Eckmannpsych-Small.ttf lives ONLY at Mac ~/Library/Mobile Documents/com~apple~CloudDocs/Downloads/ (outside connected folder; access request was denied). Card code: profile/hbprofile.js shareCard()/drawDisc(); live via hbnf-edge only (see LEDGER sha guard note); mc_v3/site/stats/hbprofile.js is the MC copy. Supabase security finding: hbnf_cart_bridge_report_v1 has no secret check (PROJECT_MEMORY/SECDEF_AUDIT_20261123.sql on PR 183 branch).
