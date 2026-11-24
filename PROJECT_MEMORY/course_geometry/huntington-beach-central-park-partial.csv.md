@@ -7,7 +7,7 @@ UDisc Map Manager overview: 40 tees and 69 target positions (109 records). This 
 Elevation: USGS The National Map Elevation Point Query Service (EPQS), queried per coordinate in meters, 2026-11-24. API: https://epqs.nationalmap.gov/v1/json. All 90 lookups succeeded; raster ID 60725; reported raster resolution 1 m. Values across these 90 points range 0.62–12.90 m (mean 10.33 m). This is coarse terrain context, not a surveyed grade model; don't infer precise throw slope from short-distance differences.
 
 ```csv
-feature_id,point_type,point_id,label,latitude,longitude,elevation_m,epqs_resolution_m,epqs_raster_id,coordinate_source
+feature_id,point_type,point_id,label,latitude,longitude,coordinate_source,elevation_m,epqs_resolution_m,epqs_raster_id,elevation_source
 rflz,targets,nKLW,A,33.6992744,-118.0076059,UDisc Advanced coordinates,11.869963646,1,60725,UDisc Advanced + USGS EPQS 2026-11-24
 rflz,targets,bbaN,B,33.6993058,-118.0078413,UDisc Advanced coordinates,11.588732719,1,60725,UDisc Advanced + USGS EPQS 2026-11-24
 rflz,targets,9Mfd,C,33.6992078,-118.0079695,UDisc Advanced coordinates,11.650903702,1,60725,UDisc Advanced + USGS EPQS 2026-11-24
