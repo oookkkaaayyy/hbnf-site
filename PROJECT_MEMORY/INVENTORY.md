@@ -67,3 +67,9 @@
 ## Layout guard (2026-11-23)
 - scripts/layout_guard/{guard.mjs,checks.js,server.mjs,sites.mjs,viewports.mjs,apply_defenses.mjs,hbnf_defenses.css,mocks/,fixtures/,README.md}; mc_v3/deploy_gate.sh; .github/workflows/layout-guard.yml; Mac scripts work/agent/mac_inbox/1800-1802; backups work/_mc/opal_backup_pre_v68*.tgz. MC v73: mc_v3/deploy/{site73.tgz,site73.sha256,1830_deploy73.sh,1831_rollback_v73.sh}; mc_v3/site/fit.js (label fit).
 - hbnf-oneoff worker source notes: worker/hbnf-oneoff/README.md (scorecard support, rollback version).
+
+## Matrix audio replay harness (2026-11-24)
+- ~/local-roots/work/matrix_tuning/g75/: run_cap.py (feed .fbin at real hop over UDP 21400, pin kernels, capture websocket), score.py (lag, rho, onset F1, black, stillness, lum, pace), lib/ (ar.py, gen.py corpus generator), corpus/ (house, hiphop, rock, edm, ambient, vocal at 0 dB plus house level variants), runs/ (base2*, g76*, g77*), quiet/ (quiet-room captures), source snapshots usermod_hbnf_foundation_v1.g75a/g75b/g76/g77 and build logs.
+- Firmware binaries ~/local-roots/work/elite_618wl_prep/src_g27/matrix_elite_g75a/g75b/g76/g76b/g77_candidate.bin (g75a sha ad016f1a..., g75b sha 305e62fe..., g76 sha ee3c86d5...). Build: ~/g28_build/W, env hbnf_elite_slim2, usermod hbnf_foundation_v1 (g77 patch backups *.pre_g76).
+- Watchdog ~/local-roots/work/watchdog/watchdog.py with watchdog_YYYYMMDD.csv and watchdog_incidents.log.
+- Opal patch files ~/local-roots/work/opal_patch/ (netwatch_orig_20261124.sh, netwatch_g78.sh, keys/opal_id).

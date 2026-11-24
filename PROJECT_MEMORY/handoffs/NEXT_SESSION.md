@@ -1,26 +1,22 @@
-# NEXT SESSION (overwrite at every handoff; written 2026-11-23)
-Status: handoff audit run 2026-11-24 by the long chat. Source of truth for what is next.
+# NEXT SESSION HANDOFF (2026-11-24 about 01:30 PT)
 
-DONE this chat: handoff system (PR 188, 334 merged); MC v73 LIVE on Opal; PR 183 conflict resolved (CI pending).
+Read first: START_HERE.md, OWNER_RULES.md, this file, sessions/2026-11-23_matrix_audio_g75.md, sessions/2026-11-24_*.md, LEDGER (2026-11-24 section).
 
-## Open items, in Andrew's approved order
-1. DONE: Mission Control v73 deployed.
-2. FONT RESOLVED: use profile/tagdigits.js (vector digits, no font shipped; see WHERE_THINGS_ARE). Build the default icon: HBNF logo (brand color) with tag number via HBTagDigits.draw, keep user upload. Old note: Font file location: font is at Mac ~/local-roots/work/fonts/Eckmannpsych-Small.ttf (see WHERE_THINGS_ARE Fonts). Player share-card default icon: brand-colored HBNF logo with current tag number in bag-tag font; user upload still allowed (about 30 min; check allowed deploy route first, never the live hbnf worker).
-3. Finish PR 183 (hblive guard failures: iPhone-390 Chromium crashes on hblive/live, cart, ace-ledger; missing hbnf-guest-qr.png) and apply hbnf_cart_bridge_report_v1 revoke after verifying the cart bridge (about 45 min). Andrew: serious threats only; this is low severity.
-4. Handoff audit and cold-start test, then new chat (HANDOFF_PROTOCOL.md).
-5. Matrix audio: replay harness over captured data, per-kernel scoring (onset alignment, dropouts, stillness, equal-loudness consistency), rework all 28 kernels with intentional sound-to-motion mappings (rework, never remove), tempo plus response as one system, Auto-mode genre via a 30 min calibration Spotify playlist, course-volume loud capture, under-glow watchdog logger (dropouts seen 3-4 times in 5-8 min at the course, no pattern).
-6. Remaining: unexplained cart reboot, matrix brightness read 24, dye gaps, Codex delegation via GitHub issues (Andrew confirmed Codex has the same access).
+## Goal
+Make the Elite 4D-EXMU matrix as music reactive as physically possible before the course round: every motion caused by music, nothing out of rhythm, smooth, no black or frozen display, Auto manages speed/sensitivity/look, blended transitions, nothing removed from the 28 kernels. Owner rules: tell him exactly what physical conditions a test needs first; no audible music without alerting him; no external communication; no cost; he has granted full computer and Spotify control.
 
-## Decisions pending from Andrew
-- DONE: sprint conductor disabled by Andrew's instruction.
-- Share-card font route: (a) Andrew confirms license tier and approves pre-made digit images he makes himself, (b) approve buying the Web license, or (c) no custom font. Recommended (a) or (c) first.
-- Font file for share card (above).
+## State
+- Cart 192.168.77.10 runs g77 (brightness floor under subject mask). Rollback g74e. Replay harness and scoring in ~/local-roots/work/matrix_tuning/g75 (see INVENTORY).
+- Opal 192.168.77.1 reboots about every 30 min (cause unproven); read /root/syslog.persist via ssh -i ~/local-roots/work/opal_patch/keys/opal_id -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa root@192.168.77.1 after the next reboot. A reboot drops the Mac Wi-Fi; do not chase it further than reading that log.
+- Tool notes: device_bash VM reaches the cart but background jobs die when a call ends and calls are limited to 180 s; run replay in foreground chunks (about 2 kernels per call) or via the Mac agent (write .sh into ~/local-roots/work/agent/mac_inbox, output in mac_outbox, 900 s job limit). Mac Terminal is click-only for computer use.
 
-## Gotchas
-- Never use `cat > file` without a heredoc in Bash (hangs).
-- Worktree laneb-g74 at hbnf-g74b was behind remote; always fetch and check HEAD..origin/<branch> before merging.
-- Claude Code Stop hook now also runs handoff-check.sh; at hard length it blocks stop until the audit is done.
-- Andrew's rules: no em dashes, results-first short replies, copy text in code blocks.
+## Next items in order
+1. Resolve AudioReactive config discrepancy (LEDGER g73 says AGC 3, gain 200, squelch 0; cart had AGC 0, gain 20, squelch 3). Compare with a real-music capture and pick one.
+2. Recalibrate the replay corpus level against real mic data (real music saturates bands at 255; replay is quieter).
+3. Re-measure onset F1 and lag on g77 vs g74e on the same kernels in one clean session (no Wi-Fi drops) to see whether g77 regressed alignment.
+4. Dropouts: kernel 17 house 3.4 s black, 19 rock 1.7 s, 22 rock 1.8 s; kernel 22 F1 0.38, lag 225 ms; kernel 27 not re-measured on g77.
+5. Tempo and response as one system, Auto genre via a 30 minute calibration playlist (build in Spotify desktop app with the computer tools; no create_playlist tool exists; ask owner before any audible playback), course-volume loud capture plan.
+6. Merge PR 199 and PR 195 (squash, after CI green). Do not revoke hbnf_cart_bridge_report_v1.
 
-## Cold-start test (2026-11-24)
-Passed 10 of 10 questions, each sourced to a file. One conflict to resolve before the security revoke: LEDGER section 0 lists hbnf_cart_bridge_report_v1 among 24 anon-executable functions called intentional, while SECDEF_AUDIT treats it as a finding. Revoking blindly could break the cart bridge: first read how the bridge authenticates (Cloudflare worker or cart code), then decide; do not revoke without verifying.
+## Paste this to start the new chat
+Continue the HBNF Elite matrix audio work. Read oookkkaaayyy/hbnf-site PROJECT_MEMORY/START_HERE.md, OWNER_RULES.md, HANDOFF_PROTOCOL.md, handoffs/NEXT_SESSION.md, LEDGER (2026-11-24), DECISIONS (newest 40), INVENTORY, WHERE_THINGS_ARE, BACKLOG (branch docs/matrix-audio-g75-session until PR 199 merges). Start with item 1 of NEXT_SESSION and work through the list without waiting for replies. Tell me exactly what physical conditions any test needs before running it. Report each reply starting with "Done and ready for grading" or "Not done, not ready for grading". No em dashes.
