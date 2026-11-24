@@ -75,3 +75,5 @@
 - Opal patch files ~/local-roots/work/opal_patch/ (netwatch_orig_20261124.sh, netwatch_g78.sh, keys/opal_id).
 
 - HBNF geometry partial coordinate snapshot (2026-11-24): PROJECT_MEMORY/course_geometry/huntington-beach-central-park-partial.csv.md. 90 UDisc Advanced coordinate records, source precision preserved; 83 main course, 7 Glo targets. Incomplete: 14 Glo tees + 5 Glo targets remain; no graph/elevation join yet.
+
+- HBNF geometry capture memory closeout (2026-11-24): partial coordinate file merged on main by PR #201 (merge 88e1830a92ae2ca6d2d8fa98f53dfcaab5106b07); superseded PR #198 closed. Remaining 19 Glo points were not captured because UDisc tab reconnection returned Debugger unattached twice.
