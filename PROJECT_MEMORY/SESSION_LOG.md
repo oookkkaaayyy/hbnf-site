@@ -188,3 +188,4 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-23 21:00 PT | lane B share-card icon | hbprofile.js default icon = logo + tag number; LIVE on hbnf-edge (runtime patch block last in pf(), serves /profile/tagdigits.js); verified on hbnightflyers.com (tag 3 and tagless player, no console errors); layout guard mc 680 runs 0 failures | PR 194, rollback worker hbnf-edge-prev7 | next: PR 183 label-wraps fix, then audio rework
 
 2026-11-24 session: merged PR 183, merged main into PR 194, held report_v1 revoke, Mac access denied.
+2026-11-23 22:49 PT | HBNF course planner planning | Read PROJECT_MEMORY + scoring state; established read-only UDisc/Map Manager boundary and owner preference for persistent course geometry + transient round state, with targeted video only for unresolved physical ambiguities. No UDisc edits, no production changes, no planner built. | current chat | next: owner reviews execution plan
