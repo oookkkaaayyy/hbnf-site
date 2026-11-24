@@ -154,3 +154,7 @@ OPEN
 - Sources and guesses documented: local-roots docs/dye-studio/model-and-dataset-2026-11-22.md update 9. No new public quantitative disc or UV Blast data found; guesses (sub-surface 0.17, ice cell size) tagged estimate. Engine and metrics unchanged.
 - Dye lab port: render fixes and translucent look only. Swirl/Bands/Splatter/Ice/Stencil-shape/Foil NOT ported (lab layers are mm specs for real dyeing); Andrew may override.
 - Stencil (C2): existing stencil tests (170 mm zone, compiler, cut sheet) 17/17 pass; gallery-standard generation quality needs production generations (costs spend), not assessed.
+
+## 2026-11-24 handoff state (DONE unless marked)
+- DONE: handoff protocol live (PR 188, LR 334). DONE: MC v73 deployed to Opal 2026-11-23 20:25 PT, HTTP-verified, backup opal_backup_pre_v73.tgz.
+- OPEN: PR 183 (CI pending, conflict resolved); share-card icon (blocked on font file); security revoke (hbnf_cart_bridge_report_v1, not run); audio rework (see handoffs/NEXT_SESSION.md); cart still g74e, AR AGC 0 gain 20 squelch 3.
