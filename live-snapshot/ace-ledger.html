@@ -22,6 +22,8 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
 
 
 
+
+
 <style id="lg-defenses">/*lg-defenses:start*/
 /* HBNF public pages: structural layout defenses (scripts/layout_guard). Prevent by construction: shrinkable flex/grid children,
    wrapping text, no fixed heights on text, 44px tap floor, 11px text floor, sticky header never hides a focused control. */
@@ -103,6 +105,11 @@ html:root:root:root:root body #skinsDashHistory .skins-dash-history{min-width:30
 html:root:root:root:root body #skinsDashHistory,html:root:root:root:root body #skinsDashLeaderboard,html:root:root:root:root body .dash-card{overflow-x:auto!important;max-width:100%}
 html:root:root:root:root body .vibe-option strong,html:root:root:root:root body .vibe-option{overflow-wrap:anywhere}
 html:root:root:root:root body #frontScorecard .scorecard-table .payout-col,html:root:root:root:root body #backScorecard .scorecard-table .payout-col{width:104px!important;min-width:104px!important;max-width:none!important}
+/* labels never wrap: buttons and pills stay on one line; their flex rows wrap instead (guard check label-wraps) */
+html:root:root:root:root body .btn,html:root:root:root:root body a.btn,html:root:root:root:root body button.btn,html:root:root:root:root body .pill,html:root:root:root:root body .dash-action{white-space:nowrap!important;flex-shrink:0}
+html:root:root:root:root body .top-tools,html:root:root:root:root body .inline-tools,html:root:root:root:root body .top-actions,html:root:root:root:root body .actions,html:root:root:root:root body .dash-card-head,html:root:root:root:root body .panel-header{flex-wrap:wrap}
+html:root:root:root:root body .top-tools>.pill{grid-column:1/-1;justify-self:start}
+html:root:root:root:root body .pill[data-lg-wrap]{white-space:normal!important;flex-shrink:1;min-width:0}
 /*lg-defenses:end*/</style>
 </head><body><main><a class="b" href="/">&larr; Back</a><h1>Ace ledger</h1><div class="g" id="g"></div><table><thead><tr><th>Date</th><th></th><th>Ace pot</th><th>Reserve</th><th>Retainer</th></tr></thead><tbody id="t"></tbody></table></main><script>
 (function(){function m(v){return '$'+Math.round(v).toLocaleString('en-US')}

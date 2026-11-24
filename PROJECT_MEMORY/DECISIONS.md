@@ -170,6 +170,7 @@ Decision: fix at the AR FFT stage (tilt + scale 0 + AGC 0), then lower Flux16 mi
 
 ## 2026-11-24 fixed gain + squelch 3 instead of AGC
 AGC 1/2/3 pushed every band to 255 with the tilt; fixed gain 20 + squelch 3 chosen. Loudness handled by Flux16 per-bin normalisation; course volume 2-3x louder than tested may clip bass.
+2026-11-23 | guard: parallelism defaults to CPU count; SVG-named-png served as svg; step click timeout 15 s | PR 183
 
 ## 2026-11-23 MC v73 labels and close buttons
 Andrew (browser view): no page scroll on the dashboard, labels never wrap, X centred. Decision: labels are nowrap with a font-shrink floor of 11px instead of wrapping; round icon controls use a square box and absolute-offset glyph (no reliance on button flex/grid support). Layout guard now fails on page scroll at tablet+ (fit viewports), wrapped or broken labels and off-centre icons.
@@ -178,6 +179,10 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 2026-11-23 | Dye render v15: ambient lift removed because engine colours are photo-derived diffuse targets; patterns not ported to Dye lab because lab layers are physical mm specs; no new public colour data exists so estimates stay tagged | Andrew task brief (maximal accuracy, rejects 'needs controlled photos') | preview PR 9, local-roots PR 333
 
+2026-11-23 | lane B: draft queue is a durable unsent marker over the existing local state (state already persists in hbnf-sync-glow); buy_tag admin caller is a service-key CLI, not a public page, because the function is service_role only | session task | PR laneb-g74
 2026-11-24 | Chats must self-monitor length, do handoff audit, pass cold-start test and prompt Andrew to start a new chat; Codex via GitHub issues/PRs approved as partner (same access); share-card default icon = brand logo with tag number in Eckmannpsych, editable; PR 183 and revoke approved if recommended; audio: single final-quality design pass, rework (never remove) all kernels | Andrew, live chat
+2026-11-23 21:30 PT | hblive label-wraps fixed at shared CSS: buttons, pills and dash-actions nowrap, their flex rows wrap, header pill spans the grid; glow week pill is the one deliberate data-lg-wrap exemption (long date at large text) | PR 183
 
 2026-11-24 | Sprint conductor trigger trig_013hLTPaPR1dt6VE5UuCfMNV disabled indefinitely until Andrew explicitly restarts it; font is licensed (not free), keep one copy at Mac work/fonts | Andrew, live chat
+
+2026-11-24 | hbnf_cart_bridge_report_v1 NOT revoked: edge logs show 4118 successful calls in 24h from the Opal bridge (curl/7.63.0) beside 92k desired_v1 calls; the key role could not be read from logs, so a revoke could stop live cart state reporting. Revoke SQL stays unrun in SECDEF_AUDIT_20261123.sql; next step is to read the key from the Opal bridge script, or add a p_secret check.
