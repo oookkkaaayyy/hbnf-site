@@ -134,4 +134,11 @@ OPEN
 - Cart runs g74e (reports fw "g73"; same source tag). AR tilt {1,1,1,1,1.4,1.8,3,4.5,6,10,12,14,15,15,15,15}; Flux16 min bin range 10. Cart AR cfg: AGC 0, gain 20, squelch 3, scale 0 (persisted; previous cfgs: elite_cfg_pre_g74*.json on the Mac).
 - Verified with real music at normal course volume ("talk over it"): all 16 bins usable, <=1% clipping. AGC modes 1-3 saturate all bands (rejected). Squelch 6 silences room noise but starves quiet music; squelch 3 chosen. Louder than ~3x current level will clip bass (fixed gain).
 - One unexplained cart reboot during the 28-kernel capture (kernel 21; not reproducible). Mean onset correlation ~0.33 (28 kernels).
-- Open: genre reading in Auto still unvalidated; Mission Control website-view polish (no-scroll, UV label wrap) not done; MC v72 live on Opal.
+- Open: genre reading in Auto still unvalidated; Mission Control website-view polish is DONE in repo as v73 (see next section) but NOT deployed; MC v72 is still live on the Opal.
+
+## 2026-11-23 PT MC v73 (website-in-browser fixes) MERGED, NOT DEPLOYED (Opal off the cart network)
+- Andrew's reports (normal browser, not the app): dashboard needed page scroll, UV Bar/Rim Off/Beat/On labels wrapped, many small polish gaps, the X of the More popup was not centred.
+- Fixes: dashboard fits without scrolling at tablet and up (portrait tablet sliders inline, 5-column Celebrate row, 9-column colour grid), labels white-space:nowrap plus fit.js (ES5, shrinks one label's font to a floor of 11px, never wraps or breaks mid-word), all sheet X buttons are square boxes with the glyph centred by absolute offset (family.css .sx), stats profile close is now an SVG in a 44px square (hbprofile.js), iOS status-bar padding only in standalone (html.sa), focus/hover/active states, Safari-chrome-aware viewports.
+- Guard: new inner-height viewports chrome-1440x789, 1366x657, 1280x720, 1024x600, zoom 125% variants, ipad-safari-l 1024x704, ipad-safari-p 768x924, iphone-safari 390x664; new checks scroll-needed (dashboard fit), label-wraps/label-broken, icon-off-centre (SVG and glyph buttons); step measurement waits for navigation to finish. Gate result is in the session log.
+- Deploy bundle: mc_v3/deploy/site73.tgz (+ .sha256), scripts 1830_deploy73.sh and 1831_rollback_v73.sh. To deploy when the Opal is back: see SESSION_LOG 2026-11-23 MC v73 entry.
+- Screenshots reviewed by Playwright at 1440x789, 1366x657, 1280x720, 1024x704, 768x924, 390x664 on every MC page; phone (390x664) still scrolls inside panels by design.

@@ -356,6 +356,22 @@ export function collect(cfg) {
     if (broke) add('label-broken', b, 'button text "' + broke + '" is broken in the middle of a word', [b.getBoundingClientRect()]);
     else if (tops.size > 1) add('label-wraps', b, 'button text "' + (b.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30) + '" wraps to ' + tops.size + ' lines (labels must stay on one line)', [b.getBoundingClientRect()]);
   }
+  // ---------- 15. icon not centred in its circular/square frame (close X, icon buttons): glyph centre vs frame centre, frame equal width/height
+  for (const b of document.querySelectorAll('button,[role=button],a')) {
+    if (ignored(b) || !vis(b)) continue;
+    const txt = (b.textContent || '').trim(), glyphOnly = !b.querySelector('svg,img') && txt.length > 0 && txt.length <= 2 && !/[A-Za-z0-9]/.test(txt); // text glyph such as a close cross
+    const g = glyphOnly ? b : b.querySelector('svg,img'); if (!g || (!glyphOnly && txt)) continue;
+    const r = b.getBoundingClientRect(); if (r.width < 16 || r.height < 16) continue;
+    const bs = getComputedStyle(b), round = parseFloat(bs.borderTopLeftRadius) >= Math.min(r.width, r.height) / 2 - 1;
+    if (!round && Math.abs(r.width - r.height) > 2) continue;
+    let gr = g.getBoundingClientRect();
+    if (glyphOnly) { const rg = document.createRange(); rg.selectNodeContents(b); gr = rg.getBoundingClientRect(); }
+    try { if (g.tagName.toLowerCase() === 'svg' && g.getBBox) { const bb = g.querySelector('path,circle,line,rect,polyline,polygon'); if (bb) gr = [...g.children].filter((c) => c.getBoundingClientRect).reduce((a, c) => { const q = c.getBoundingClientRect(); return { left: Math.min(a.left, q.left), top: Math.min(a.top, q.top), right: Math.max(a.right, q.right), bottom: Math.max(a.bottom, q.bottom) }; }, { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 }); } } catch (e) {}
+    const gw = (gr.right !== undefined ? gr.right - gr.left : gr.width), gh = (gr.bottom !== undefined ? gr.bottom - gr.top : gr.height);
+    const dx = (gr.left + gw / 2) - (r.left + r.width / 2), dy = (gr.top + gh / 2) - (r.top + r.height / 2);
+    if (Math.abs(dx) > 1.5 || Math.abs(dy) > 1.5) add('icon-off-centre', b, 'icon is ' + dx.toFixed(1) + 'px / ' + dy.toFixed(1) + 'px off the centre of its frame', [r]);
+    else if (round && Math.abs(r.width - r.height) > 1.5) add('icon-off-centre', b, 'round frame is not square: ' + r.width.toFixed(1) + ' x ' + r.height.toFixed(1), [r]);
+  }
   return { findings: F, meta: { vw, vh, canScroll, shell, scrollW: se.scrollWidth, scrollH: se.scrollHeight, interactive: ints.length, textBoxes: texts.length } };
 }
 

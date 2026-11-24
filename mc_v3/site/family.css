@@ -54,7 +54,7 @@ textarea{resize:none;font-family:inherit}
 
 /* sheets: one behaviour everywhere (see sheet.js) */
 .sheet{cursor:pointer}.sheet .sp{cursor:auto;position:relative}
-.sp .sx{position:absolute;top:.5em;right:.5em;width:max(2.6em,var(--tap));height:max(2.6em,var(--tap));border-radius:50%;border:1px solid var(--line);background:var(--raised);display:grid;place-items:center;padding:0;z-index:2}.sp .sx svg{width:1.1em;height:1.1em}
+.sp .sx{position:absolute;top:.5em;right:.5em;width:max(2.6em,var(--tap));height:max(2.6em,var(--tap));min-width:var(--tap);flex:none;border-radius:50%;border:1px solid var(--line);background:var(--raised);display:block;padding:0;margin:0;line-height:1;z-index:2}.sp .sx svg{position:absolute;display:block;top:50%;left:50%;width:1.1em;height:1.1em;margin:-.55em 0 0 -.55em;padding:0}
 .sp.hasx{padding-top:max(3.4em,calc(var(--tap) + 1em))}
 .sp .stt{position:absolute;top:.5em;left:.9em;height:max(2.6em,var(--tap));display:flex;align-items:center;font-weight:700;font-size:1.05em}
 /* iOS Safari/PWA: keep the header clear of the translucent status-bar fade that overlays the top edge */
@@ -110,3 +110,5 @@ html body .sp .row>.t,html body .sp .row>a.t{flex:1 1 7em}
 html body .sp .hd:first-of-type{margin-top:0}
 .st.bad{color:var(--clay)}
 ::selection{background:var(--acc-bg)}
+/* v73: round icon controls are square boxes, the glyph is centred by absolute offset (no reliance on button flex/grid support) */
+html body .sp .sx{width:max(2.6em,var(--tap));height:max(2.6em,var(--tap));min-height:var(--tap);padding:0;line-height:1;overflow:visible}

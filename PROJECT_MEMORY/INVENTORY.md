@@ -65,5 +65,5 @@
 - mc_v3/firmware_g60/: hbnf_structure.h (beat tracker, BeatStage, MusicReader), usermod_g60.cpp (g61 usermod), hbnf_games.h (games rebuilt), patch_g60.py and games_patch.py (how they derive from g59/g58). Mac build: ~/g28_build/W, env hbnf_elite_slim2, scripts agent/mac_done/105x. Native Mac runner: write .sh to work/agent/mac_inbox, read mac_outbox. Mac joins the cart Wi-Fi with networksetup -setairportnetwork en0 HBNF-Cart (reports an error but joins). Also hbnf_subjects.h (g64 subject engine).
 
 ## Layout guard (2026-11-23)
-- scripts/layout_guard/{guard.mjs,checks.js,server.mjs,sites.mjs,viewports.mjs,apply_defenses.mjs,hbnf_defenses.css,mocks/,fixtures/,README.md}; mc_v3/deploy_gate.sh; .github/workflows/layout-guard.yml; Mac scripts work/agent/mac_inbox/1800-1802; backups work/_mc/opal_backup_pre_v68*.tgz.
+- scripts/layout_guard/{guard.mjs,checks.js,server.mjs,sites.mjs,viewports.mjs,apply_defenses.mjs,hbnf_defenses.css,mocks/,fixtures/,README.md}; mc_v3/deploy_gate.sh; .github/workflows/layout-guard.yml; Mac scripts work/agent/mac_inbox/1800-1802; backups work/_mc/opal_backup_pre_v68*.tgz. MC v73: mc_v3/deploy/{site73.tgz,site73.sha256,1830_deploy73.sh,1831_rollback_v73.sh}; mc_v3/site/fit.js (label fit).
 - hbnf-oneoff worker source notes: worker/hbnf-oneoff/README.md (scorecard support, rollback version).

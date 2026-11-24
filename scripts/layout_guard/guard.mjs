@@ -74,7 +74,7 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   if (ready && scn !== 'nocart' && scn !== 'nointernet') await pg.waitForFunction(ready, null, { timeout: 4000 }).catch(() => {});
   await pg.waitForLoadState('networkidle', { timeout: 1000 }).catch(() => {});
   await sleep(page.settle || 350);
-  await pg.waitForFunction(() => !document.fonts || document.fonts.status === 'loaded', null, { timeout: 6000 }).catch(() => {});
+  await pg.waitForFunction(() => !document.fonts || document.fonts.status === 'loaded', null, { timeout: 12000 }).catch(() => {});
   if (scale !== 1) {
     await pg.evaluate((s) => { const st = document.createElement('style'); const cur = parseFloat(getComputedStyle(document.documentElement).fontSize); st.textContent = 'html{font-size:' + (cur * s) + 'px!important}'; document.head.appendChild(st); window.dispatchEvent(new Event('resize')); }, scale);
     await sleep(400);
@@ -84,6 +84,8 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   const doStep = async (label, action, scope) => {
     try { if (action) await action(); } catch (e) { results.push({ label, error: 'step failed: ' + e.message.split('\n')[0].slice(0, 100) }); return; }
     await sleep(250);
+    await pg.waitForLoadState('load', { timeout: 5000 }).catch(() => {}); // a step that navigates must be fully styled before it is measured
+    await pg.waitForFunction(() => !document.fonts || document.fonts.status === 'loaded', null, { timeout: 3000 }).catch(() => {});
     const res = await pg.evaluate(collect, { scope, fit: !!(page.fit && vp.fit && !scope && scale === 1) && label.indexOf('base') === 0 });
     const rc = await pg.evaluate(reach, { scope });
     res.findings.push(...rc);
@@ -102,13 +104,13 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
     if (s.only && !s.only.includes(scn)) continue;
     if (s.clickEach) {
       const n = await pg.locator(s.clickEach).count();
-      for (let i = 0; i < n; i++) await doStep(s.name + i, async () => { await pg.locator(s.clickEach).nth(i).click({ timeout: 6000 }); });
+      for (let i = 0; i < n; i++) await doStep(s.name + i, async () => { await pg.locator(s.clickEach).nth(i).click({ timeout: 12000 }); });
     } else if (s.click) {
       if (await pg.locator(s.click).first().isDisabled().catch(() => false)) continue; // disabled controls (e.g. cart offline) cannot open sheets
-      await doStep(s.name, async () => { await pg.locator(s.click).first().click({ timeout: 6000 }); }, s.scope);
+      await doStep(s.name, async () => { await pg.locator(s.click).first().click({ timeout: 12000 }); }, s.scope);
       if (s.close) { await pg.locator(s.close).first().click({ timeout: 1500 }).catch(async () => { await pg.keyboard.press('Escape').catch(() => {}); }); await sleep(150); }
     } else if (s.actions) {
-      await doStep(s.name, async () => { for (const a of s.actions) { if (a.fill) await pg.locator(a.fill).first().fill(a.value, { timeout: 6000 }); else if (a.click) await pg.locator(a.click).first().click({ timeout: 6000 }); else if (a.press) await pg.keyboard.press(a.press); else if (a.wait) await sleep(a.wait); } }, s.scope);
+      await doStep(s.name, async () => { for (const a of s.actions) { if (a.fill) await pg.locator(a.fill).first().fill(a.value, { timeout: 12000 }); else if (a.click) await pg.locator(a.click).first().click({ timeout: 12000 }); else if (a.press) await pg.keyboard.press(a.press); else if (a.wait) await sleep(a.wait); } }, s.scope);
       if (s.close) { await pg.locator(s.close).first().click({ timeout: 1500 }).catch(async () => { await pg.keyboard.press('Escape').catch(() => {}); }); await sleep(150); }
     } else await doStep(s.name, null);
   }

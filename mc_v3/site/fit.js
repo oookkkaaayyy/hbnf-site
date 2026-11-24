@@ -11,7 +11,7 @@ function fitOne(e){
  var a=avail(e),w=textW(e);
  if(w<=a+.5)return;
  var base=parseFloat(getComputedStyle(e).fontSize)||16,s=base;
- while(w>a+.5&&s>Math.max(base*MIN,11)){s-=.5;e.style.fontSize=s+"px";w=textW(e)}
+ var floor=Math.max(base*MIN,11);while(w>a+.5&&s>floor){s=Math.max(s-.5,floor);e.style.fontSize=s+"px";w=textW(e)}
 }
 function run(){busy=true;try{var n=document.querySelectorAll(SEL);for(var i=0;i<n.length;i++)fitOne(n[i])}catch(x){}busy=false}
 function later(){if(busy)return;clearTimeout(timer);timer=setTimeout(run,60)}

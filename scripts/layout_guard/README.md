@@ -26,6 +26,7 @@ Needs Playwright with Chromium (`npm i --no-save playwright && npx playwright in
 | low-contrast | under 4.5:1 (3:1 for large text) where the background is a computable flat colour; disabled controls exempt |
 | scroll-needed | (v73) on a page marked `fit: true` in sites.mjs (Mission Control dashboard) at any viewport marked fit (>=700 wide and >=570 high, standard text size), the page or any panel needs scrolling. Data lists marked `data-lg-scroll-ok` (the live leaderboard) may scroll |
 | label-wraps / label-broken | (v73) a button, pill, tab or .t label occupies more than one line, or a word of it is split across lines. Card-like buttons with several blocks of text and `data-lg-wrap` are exempt |
+| icon-off-centre | (v73) an icon-only or glyph-only button (close X) whose glyph centre is more than 1.5px from the centre of its frame, or a round frame that is not square |
 | broken-image | `<img>` that failed to load or has no src |
 | console-error / network-failure | console errors, page exceptions, failed or 4xx/5xx requests (requests a scenario deliberately kills are expected) |
 

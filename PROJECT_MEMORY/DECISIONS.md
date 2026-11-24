@@ -170,3 +170,6 @@ Decision: fix at the AR FFT stage (tilt + scale 0 + AGC 0), then lower Flux16 mi
 
 ## 2026-11-24 fixed gain + squelch 3 instead of AGC
 AGC 1/2/3 pushed every band to 255 with the tilt; fixed gain 20 + squelch 3 chosen. Loudness handled by Flux16 per-bin normalisation; course volume 2-3x louder than tested may clip bass.
+
+## 2026-11-23 MC v73 labels and close buttons
+Andrew (browser view): no page scroll on the dashboard, labels never wrap, X centred. Decision: labels are nowrap with a font-shrink floor of 11px instead of wrapping; round icon controls use a square box and absolute-offset glyph (no reliance on button flex/grid support). Layout guard now fails on page scroll at tablet+ (fit viewports), wrapped or broken labels and off-centre icons.
