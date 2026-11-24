@@ -189,3 +189,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 2026-11-24 session: merged PR 183, merged main into PR 194, held report_v1 revoke, Mac access denied.
 2026-11-23 22:49 PT | HBNF course planner planning | Read PROJECT_MEMORY + scoring state; established read-only UDisc/Map Manager boundary and owner preference for persistent course geometry + transient round state, with targeted video only for unresolved physical ambiguities. No UDisc edits, no production changes, no planner built. | current chat | next: owner reviews execution plan
+
+2026-11-23 PT | HBNF course geometry | Read-only UDisc inspection confirmed new point-record workflow, sample coordinate fields, active/inactive/temporary/shared states, and Glo course entry; no edits or publish actions. Full inventory and walking graph not completed after batch navigation timeout; no dataset artifact created. | UDisc Map Manager settings + Hole 1/Hole 5/Hole 9 details; sample Hole 1 A, Hole 11 Main | rollback none (read-only) | Resume with bounded per-hole record capture/export
