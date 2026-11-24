@@ -92,3 +92,4 @@
 - `PROJECT_MEMORY/course_geometry/city_reference_notes.md`: dated interpretation and limitations of two official City of Huntington Beach course/aerial map references.
 
 - Official City context and PROJECT_MEMORY wording correction merged 2026-11-24 via PR #208 (merge 1ac4981169cbd93bc50f3471de50afc1c3026cbb); rollback is revert PR #208.
+- Matrix firmware builds (Mac, ~/local-roots/work/elite_618wl_prep/src_g27): matrix_elite_g79c (rollback, sha 94fc5b7457e6), g80a..h, g81a..e candidates; live is g81e (same size as g81d). Source and patches: ~/local-roots/work/matrix_tuning/g75/g80_src (usermod_hbnf_foundation_v1.cpp, hbnf_structure.h, ANIMartRIX.h, patch1..6.py). Latency scripts: matrix_tuning/g75/lat3.py, lat4.py. Build tree: build VM $HOME/b/W2 (not durable).
