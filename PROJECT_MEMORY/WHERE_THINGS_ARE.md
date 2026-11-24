@@ -46,3 +46,5 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 |---|---|---|---|---|---|
 | Default icon code | GitHub | hbnf-site profile/hbprofile.js, mc_v3/site/stats/hbprofile.js, profile/tagdigits.js, logo copies in profile/ and mc_v3/site/stats/ | PR 194 | git | n/a |
 | Live patch | Cloudflare worker hbnf-edge (account e3bc6b78...) | last try block in pf(): gzip+base64 payload (old/new strings for hbprofile.js, tagdigits.js) | modified 2026-11-24T05:01Z | GET workers/scripts/hbnf-edge/content/v2 | worker hbnf-edge-prev7 |
+
+- Opal bridge script (source): ~/local-roots/work/opal_cartbridge/hbnf_cartbridge.lua (runs on Opal as /root/hbnf_cartbridge.lua). Mac folder grants this session: ~/HBNF, ~/Code, ~/aks_gh, ~/local-roots.
