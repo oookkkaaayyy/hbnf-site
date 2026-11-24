@@ -96,3 +96,8 @@
 
 ## HBNF course geometry additions (2026-11-24)
 - `hbnf-site/PROJECT_MEMORY/course_geometry/points_partial.csv`: 103 UDisc point records after read-only capture of 13 additional main-hole list entries (96 main entries total, 7 Glo targets); new 13 lack EPQS elevation until refreshed. See adjacent README for capture scope and outstanding route graph/matrix regeneration.
+
+
+## HBNF geometry refresh (2026-11-24)
+- `hbnf-site/PROJECT_MEMORY/course_geometry/points_partial.csv`: 103 point records; 13 newly captured main-hole entries now include USGS EPQS elevations.
+- `hbnf-site/PROJECT_MEMORY/course_geometry/walking_graph.json`, `walking_distance_matrix.json`, and `walking_time_matrix.json`: refreshed for all 103 points plus Goldenwest start; newly added point connectors are provisional. See course_geometry/README.md.
