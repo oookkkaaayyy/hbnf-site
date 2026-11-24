@@ -92,3 +92,7 @@
 - `PROJECT_MEMORY/course_geometry/city_reference_notes.md`: dated interpretation and limitations of two official City of Huntington Beach course/aerial map references.
 
 - Official City context and PROJECT_MEMORY wording correction merged 2026-11-24 via PR #208 (merge 1ac4981169cbd93bc50f3471de50afc1c3026cbb); rollback is revert PR #208.
+
+
+## HBNF course geometry additions (2026-11-24)
+- `hbnf-site/PROJECT_MEMORY/course_geometry/points_partial.csv`: 103 UDisc point records after read-only capture of 13 additional main-hole list entries (96 main entries total, 7 Glo targets); new 13 lack EPQS elevation until refreshed. See adjacent README for capture scope and outstanding route graph/matrix regeneration.
