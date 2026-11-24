@@ -202,3 +202,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 
 2026-11-24 | HBNF social framework source boundary | GitHub `PROJECT_MEMORY/social_media/HBNF_SOCIAL_POST_FRAMEWORK.md` is the creative ideation reference; Drive `00A HBNF Social Creative Framework — Index` links it to the current production protocol and approved corpus. Drive production docs remain authoritative for Canva workflow, event specs, copy, and completion. | Verified against active Drive docs and merged PR #213
+
+2026-11-24 | HBNF social post | Andrew selected Turkey Shoot option 1 and requested event details added in the flyer’s style plus a fitting song. Final approved candidate uses the existing flyer adaptation and concise event facts; AC/DC “Shoot to Thrill” recommended. | Andrew, current chat
