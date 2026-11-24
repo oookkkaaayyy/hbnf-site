@@ -1,23 +1,23 @@
 # Huntington Beach Central Park geometry planner
 
-Status: durable partial geometry, elevation, site-feature, walking-network, and route-optimization foundation. Not yet ready to issue a recommended playable 18-hole layout or final light guides.
+Status: durable geometry, elevation, site-feature, walking-network, and route-optimization foundation. Owner-supplied basket coordinates are recorded. Fourteen Glo tees and the provisional Hanging by 15 UDisc ID remain unresolved. The refreshed graph/matrices cover all 107 points. An exploratory 18-hole shortlist is saved, not a validated playable recommendation.
 
 ## Geometry inventory
 
 - UDisc Map Manager overview showed 40 tees and 69 target positions. The separate Glo course page showed 14 tees and 10 targets. Their scope and totals are not reconciled with this capture.
-- points_partial.csv contains 103 UDisc records: 96 entries grouped under the 18 active main-hole lists and 7 Glo targets. Main-course completeness relative to UDisc's overview totals remains unresolved.
-- Andrew authorized read-only Glo capture. Practice 2 (tall) and Practice 4 (memorial) are stored at exact Advanced precision; 14Tall is stored at the owner-supplied exact coordinates. Other Glo points remain to be captured.
+- points_partial.csv contains 107 records: 96 entries from the 18 active main-hole lists and 11 Glo targets. Owner screenshots added four targets, refined Hanging by 9, and added Hanging by 15 with a provisional ID. Fourteen Glo tee coordinates remain pending. Main-course completeness relative to UDisc's overview totals remains unresolved.
+- Andrew authorized read-only Glo capture. Practice 2 (tall) and Practice 4 (memorial) are stored at exact Advanced precision; 14Tall is stored at the owner-supplied exact coordinates. The 14 Glo tee coordinates remain to be captured.
 - Coordinate display precision is preserved; no Map Manager edits or saves were made.
-- USGS EPQS returned elevation for all 103 course points and 706 walking-graph nodes. The chosen Goldenwest parking centroid was also queried. Reported raster resolution is 1 m; USGS says service-wide RMSE is 0.53 m, not a location-specific guarantee.
-- Elevation values are terrain context, not survey data. The observed course-point range was 0.62 to 12.90 m, mean 10.33 m.
+- USGS EPQS returned elevation for all 107 course points and 617 mapped walking-network nodes. The chosen Goldenwest parking centroid was also queried. Reported raster resolution is 1 m; USGS says service-wide RMSE is 0.53 m, not a location-specific guarantee.
+- Elevation values are terrain context, not survey data. The observed course-point range is 0.62 to 12.90 m, mean 10.51 m.
 
 ## Walking network and site context
 
-- OpenStreetMap snapshot: 36 selected footway/path/cycleway/service ways, 530 source segments, 708 final graph nodes and 713 edges, including point and parking connectors.
+- OpenStreetMap snapshot: 36 selected footway/path/cycleway/service ways and 530 source segments. The current complete graph has 725 nodes and 730 edges, including point and parking connectors.
 - Credit: © OpenStreetMap contributors. Data is ODbL 1.0: https://www.openstreetmap.org/copyright. Snapshot query bbox: -118.0103,33.6968,-118.0058,33.7001; retrieved 2026-11-24.
 - Only allowed route start: the Goldenwest shop/course parking lot, OSM feature 187489243, confirmed by Andrew. It connects to the mapped walking network by a 7.02 m straight connector. The other three mapped parking areas are not disc-golf route starts.
-- The walking graph has 7 disconnected components. The matrices include 103 course points plus the Goldenwest start (104 nodes) and have 696 unreachable ordered pairs out of 8,281. Null means no path was found; do not route across it.
-- 12 course-point connectors exceed 50 m; the longest is 66.18 m. Connectors are straight-line estimates, may cross grass or obstacles, and are not mapped paths.
+- The walking graph has 7 disconnected components. The matrices include 107 course points plus the Goldenwest start (108 nodes) and have 832 unreachable ordered pairs out of 11,664. Null means no path was found; do not route across it.
+- 13 course-point connectors exceed 50 m; the longest is 66.18 m. Connectors are straight-line estimates, may cross grass or obstacles, and are not mapped paths.
 - site_features.json preserves 44 nearby mapped park features, including water, playgrounds, gates, parking, buildings and paths. site_proximity.json measures each saved point to those features. It flags UDisc point R5FP (feature ID 6zbN, Main tee) 8.4 m from a mapped playground polygon; confirm before using it.
 - OSM features are incomplete and may be outdated. Trees, low branches, throw corridors, closures, and night safety are not comprehensively mapped. No aerial-image classification or field verification has been performed.
 
@@ -35,7 +35,7 @@ Status: durable partial geometry, elevation, site-feature, walking-network, and 
 
 ## Throw candidates
 
-- throw_candidates.json records 86 same-feature tee-to-target geometric combinations: horizontal distances 28.2 to 129.9 m and EPQS elevation deltas -2.92 to +8.06 m.
+- `throw_candidates.json` retains the original 86 same-feature combinations (28.2–129.9 m; elevation delta −2.92 to +8.06 m). `layout_candidates_partial.json` enumerates 122 combinations across the 18 main-hole feature groups (28.2–172.0 m).
 - UDisc activity/status, valid tee-to-target pairings, current basket state, safety, and obstacles were not captured. These rows are geometric candidates only, not playable recommendations.
 
 ## Reusable route optimizer
@@ -52,8 +52,8 @@ Status: durable partial geometry, elevation, site-feature, walking-network, and 
 
 ## Still required before final outputs
 
-- Reconcile UDisc course totals and capture remaining Glo point coordinates from each item's Advanced fields, along with any missing main-course records/statuses.
-- Identify the selected round layout, current basket positions, and point-pair eligibility.
+- Capture the 14 remaining Glo tee coordinates and reconcile the provisional ID for Hanging by 15 pad.
+- Identify the current round selection and UDisc tee-target eligibility; capture the 14 Glo tee coordinates and reconcile Hanging by 15's provisional ID.
 - The Goldenwest lot identity is owner-confirmed; field-check the exact 7.02 m connector alignment before treating it as a verified walking path.
 - Validate mapped route gaps, crossings, and play-area clearance; add tree/canopy, obstacle, and safety layers from suitable imagery or targeted owner observations.
 - Set layout scoring weights and constraints only from owner-approved preferences.
@@ -61,15 +61,23 @@ Status: durable partial geometry, elevation, site-feature, walking-network, and 
 
 ## 2026-11-24 live UDisc main-hole capture
 
-A read-only pass through the 18 active main-hole Map Manager lists found and captured 13 point records absent from the earlier CSV: 10 tees and 3 targets. Together with the existing records, the CSV now contains 103 records (96 main-hole point-list entries and 7 Glo targets). The 13 new rows preserve the displayed Advanced latitude/longitude precision. No Map Manager fields were changed or saved.
+A read-only pass through the 18 active main-hole Map Manager lists found and captured 13 point records absent from the earlier CSV: 10 tees and 3 targets. Together with the existing records, the CSV now contains 103 records (96 main-hole point-list entries and 7 Glo targets). The 13 new rows preserve displayed Advanced latitude/longitude precision. No Map Manager fields were changed or saved.
 
 The Map Manager overview separately reports 40 tees and 69 target positions; those are overview totals whose relationship to repeated/shared per-hole records and the Glo page has not been reconciled. Therefore this capture establishes completeness for the 96 point links visible in the 18 main-hole lists at capture time, but does not certify every unique map element. Andrew has since authorized read-only capture of remaining Glo assets.
 
-The following section records the later elevation and walking graph refresh for all 103 points. The Goldenwest course-side lot remains the only allowed route start.
+The next section records the then-current elevation and walking graph refresh for all 103 points. A later owner-screenshot update below expands the table and graph to 107 points. The Goldenwest course-side lot remains the only allowed route start.
 
 
 ## 2026-11-24 complete main-hole point capture and route refresh
 
-The 13 new UDisc Advanced records now have USGS EPQS elevations (raster 60725, 1 m resolution), and the walking graph and both all-pairs matrices now include all 103 CSV records plus the owner-confirmed Goldenwest start (104 matrix nodes). The graph contains 721 nodes and 726 edges; each added point connects by a straight-line connector to its nearest OSM walking-network node. These connectors remain unverified on foot and can cross grass or obstacles. Existing OSM path coverage caveats still apply.
+The 13 new UDisc Advanced records now have USGS EPQS elevations (raster 60725, 1 m resolution), and the walking graph and both all-pairs matrices now include all 107 CSV points plus the owner-confirmed Goldenwest start (108 matrix nodes). At that stage the graph contained 721 nodes and 726 edges; each added point connects by a straight-line connector to its nearest OSM walking-network node. These connectors remain unverified on foot and can cross grass or obstacles. Existing OSM path coverage caveats still apply.
 
-The 18 active main-hole lists shown during capture account for 96 point entries, plus 7 Glo targets. UDisc overview totals (40 tees/69 target positions) remain unreconciled to per-hole/shared positions. Andrew authorized read-only capture of all remaining Glo items. Practice 2 (tall) was read from its Advanced fields at 33.6987849, -118.0070499; its EPQS elevation was refreshed to 12.293886185 m (raster 60725, 1 m resolution). Andrew supplied 14Tall at 33.6978268, -118.0090905. Practice 1 (shop) coordinate was not independently re-read in this session; the CSV retains its prior rounded coordinates. Practice 4 (memorial) was read from Advanced at 33.6982482, -118.0066195; USGS EPQS returned 12.448874474 m (raster 60725, 1 m). Its graph coordinate/elevation was updated; existing nearest-path connector remains at the prior snap and 2.74 m length, effectively unchanged by the sub-meter coordinate refinement. No Map Manager edits or saves were made. Only the Goldenwest shop/course lot is an allowed start.
+The 18 active main-hole lists shown during capture account for 96 point entries; 11 Glo targets are now represented after owner screenshot additions. UDisc overview totals (40 tees/69 target positions) remain unreconciled to per-hole/shared positions. Andrew authorized read-only capture of Glo items. Practice 2 (tall) was read from its Advanced fields at 33.6987849, -118.0070499; its EPQS elevation was refreshed to 12.293886185 m (raster 60725, 1 m resolution). Andrew supplied 14Tall at 33.6978268, -118.0090905. Practice 1 (shop) was previously observed at 33.6989856, -118.0070618; this continuation reconciled it to that exact value and refreshed its EPQS elevation. Practice 4 (memorial) was read from Advanced at 33.6982482, -118.0066195; USGS EPQS returned 12.448874474 m (raster 60725, 1 m). Later owner screenshots added four Glo targets at full displayed precision and a new Hanging by 15 pad. All five target records have EPQS elevations; four new target points and the refined Hanging by 9 point are in the refreshed graph/matrices. No Map Manager edits or saves were made. Only the Goldenwest shop/course lot is an allowed start.
+
+## 2026-11-24 owner screenshot coordinate additions
+
+Andrew supplied screenshots showing the Glo target coordinates: Hanging by 9 pad 33.6990973, -118.0085606; Hanging by 6 long 33.6986163, -118.0086515; Hanging by 14 pad 33.6976929, -118.0096047; Hanging by 12 33.6976869, -118.0081359; and the newly added Hanging by 15 pad 33.6979794, -118.0079575. These are transcribed owner screenshot evidence. The new position's UDisc point ID was not visible, so its CSV key is provisional and must be reconciled on the next read-only Map Manager visit. USGS EPQS elevations were queried for all five. Existing Hanging by 9 CSV row was corrected from rounded values to screenshot precision.
+
+These new Glo targets are appended to the coordinate table and the graph/matrices now cover all 107 points. The 14 Glo tee coordinates remain uncaptured. The basket positions alone do not identify current layout eligibility or safe tee-to-basket pairings, so they support route/layout candidates rather than a final playable recommendation. No Google Doc was changed.
+
+See `layout_scoring_model.md` and `layout_candidate_review.md` for the hard gates, ranking formula, and 18-hole exploratory shortlist. The 18 representative pairings are unverified and must not be treated as playable until UDisc eligibility and safety are checked.
