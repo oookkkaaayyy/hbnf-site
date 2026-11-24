@@ -178,3 +178,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-23 | lane B: draft queue is a durable unsent marker over the existing local state (state already persists in hbnf-sync-glow); buy_tag admin caller is a service-key CLI, not a public page, because the function is service_role only | session task | PR laneb-g74
 
 2026-11-23 | Dye render v15: ambient lift removed because engine colours are photo-derived diffuse targets; patterns not ported to Dye lab because lab layers are physical mm specs; no new public colour data exists so estimates stay tagged | Andrew task brief (maximal accuracy, rejects 'needs controlled photos') | preview PR 9, local-roots PR 333
+
+2026-11-23 | lane B: draft queue is a durable unsent marker over the existing local state (state already persists in hbnf-sync-glow); buy_tag admin caller is a service-key CLI, not a public page, because the function is service_role only | session task | PR laneb-g74

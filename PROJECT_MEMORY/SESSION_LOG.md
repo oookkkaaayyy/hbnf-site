@@ -181,3 +181,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-23 | lane B g74 | glow draft marker, buy-tag admin CLI, SECDEF audit SQL (not run); ready not deployed | next: Andrew approves SQL, deploy glow via hbnf-edge path
 
 2026-11-23 | D&U dye worker | render v15, Dye lab port, guard steps for dye tabs, sources doc | preview PR 9, LR PR 333 | next: Andrew decides whether to port freeform patterns to the lab; stencil gallery check on production generations
+
+2026-11-23 | lane B g74 | glow draft marker, buy-tag admin CLI, SECDEF audit SQL (not run); ready not deployed | next: Andrew approves SQL, deploy glow via hbnf-edge path
