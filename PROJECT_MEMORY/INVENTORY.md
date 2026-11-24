@@ -90,3 +90,5 @@
 - HBNF geometry planner merged 2026-11-24 via PR #205 (merge 3691d0e1fb9acea1bb3975132a63a7fd279fab87); rollback is revert PR #205. Superseded conflicting PR #204 closed.
 
 - `PROJECT_MEMORY/course_geometry/city_reference_notes.md`: dated interpretation and limitations of two official City of Huntington Beach course/aerial map references.
+
+- Official City context and PROJECT_MEMORY wording correction merged 2026-11-24 via PR #208 (merge 1ac4981169cbd93bc50f3471de50afc1c3026cbb); rollback is revert PR #208.
