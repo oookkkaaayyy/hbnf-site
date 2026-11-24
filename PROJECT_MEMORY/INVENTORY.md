@@ -105,3 +105,9 @@
 
 - HBNF social media protocol: `PROJECT_MEMORY/social_media/HBNF_SOCIAL_POST_FRAMEWORK.md` (reference-first gates, concise copy, used-reference starter index; created on branch social-media-framework-20261124).
 - `PROJECT_MEMORY/course_geometry/points_partial.csv`: Practice 4 (memorial) refined from UDisc Advanced to 33.6982482, -118.0066195; EPQS elevation refreshed to 12.448874474 m. Graph point p86 updated; remaining Glo coordinate capture is open due to intermittent stale/blank UDisc panels.
+
+- Glo screenshot coordinates (2026-11-24): course_geometry/points_partial.csv now has 107 point rows, including four new target rows, refined Hanging by 9, and new Hanging by 15 with a provisional UDisc ID. EPQS elevations and walking graph/matrices are refreshed. Exploratory candidate review/scoring are in layout_candidate_review.md, layout_candidates_partial.json, and layout_scoring_model.md. Fourteen Glo tees remain outstanding.
+- `PROJECT_MEMORY/course_geometry/layout_candidate_review.md`: 18-hole feature-group exploratory representative shortlist; each pairing explicitly unverified.
+- `PROJECT_MEMORY/course_geometry/layout_candidates_partial.json`: 122 tee-target geometric candidates from captured point coordinates plus transition metrics.
+- `PROJECT_MEMORY/course_geometry/layout_scoring_model.md`: provisional ranking criteria with UDisc pairing and safety hard gates.
+- Updated geometry assets: points_partial.csv (107 points), walking_graph.json (725 nodes/730 edges), walking_distance_matrix.json and walking_time_matrix.json (108 points including Goldenwest start).
