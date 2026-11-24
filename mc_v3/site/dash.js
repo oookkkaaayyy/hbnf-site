@@ -8,12 +8,12 @@ function sb(fn,b,ms){var ctl=window.AbortController?new AbortController():null,t
 var uid=function(p){return p+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)};
 var D=window.Dash={entries:[],label:"",status:null,evt:null,online:null,lastOk:0};
 var LBL={GLOW:"Glow",F9:"Front 9",B9:"Back 9",SCORES:"Scores"};
-function ago(t){if(!t)return"";var s=Math.max(0,Math.round((Date.now()-Date.parse(t))/1000));return s<90?s+" s ago":Math.round(s/60)+" min ago"}
+function ago(t){if(!t)return"";var s=Math.max(0,Math.round((Date.now()-Date.parse(t))/1000));return s<10?"just now":s<90?s+" s ago":Math.round(s/60)+" min ago"}
 function parse(x){var m=/^(.*?)\s+([+-]?\d+|-|0)$/.exec(x);return m?{n:m[1],v:m[2]}:{n:x,v:""}}
 /* ---- live card ---- */
 function build(root){
  var live=el("section","card live"),hd=el("div","hd"),ttl=el("span","ttl","Scores"),out=el("output","","");hd.appendChild(ttl);hd.appendChild(out);live.appendChild(hd);
- var lst=el("div","lst");lst.id="lst";live.appendChild(lst);
+ var lst=el("div","lst");lst.id="lst";lst.setAttribute("data-lg-scroll-ok","");live.appendChild(lst);
  var row=el("div","lrow"),ud=el("a","t","UDisc"),hb=el("a","t","HBNF"),rd=el("button","t","Round"),mx=el("button","t primary","Matrix");
  ud.id="udisc";ud.target="_blank";ud.rel="noopener";ud.href="https://udisc.com/";hb.href="https://hbnightflyers.com/";hb.target="_blank";hb.rel="noopener";rd.id="rdBtn";mx.id="mxBtn";
  [ud,hb,rd,mx].forEach(function(b){row.appendChild(b)});live.appendChild(row);
@@ -35,8 +35,8 @@ D.mount=function(root){var U=build(root);D.U=U;
   U.out.textContent=o;U.out.classList.toggle("bad",D.online===false||!!(st&&st.last_error&&D.label==="GLOW"));
   if(st&&st.active&&st.last_error&&D.online!==false)U.out.textContent="UDisc problem";
   var live=l.parentNode,root=live.parentNode;live.classList.toggle("empty",!es.length);root.classList.toggle("nolive",!es.length);
-  if(!es.length){U.out.textContent=D.online===false?"Offline · scores need internet":D.online===null?"Loading…":"No live round right now";U.out.classList.toggle("bad",D.online===false);l.classList.remove("two")}
-  else{var ranked=D.label==="GLOW";l.classList.toggle("two",es.length>5);var prev=null,rk=0;
+  if(!es.length){U.out.textContent=D.online===false?"Offline · scores need internet":D.online===null?"Loading…":"No live round right now";U.out.classList.toggle("bad",D.online===false);l.classList.remove("two");l.classList.remove("three")}
+  else{var ranked=D.label==="GLOW";l.classList.toggle("two",es.length>5);l.classList.toggle("three",es.length>8);var prev=null,rk=0;
    es.forEach(function(x,i){var p=parse(x);if(/^HOLE\b/i.test(x)&&i===0&&ranked){return}
     var e=el("div","e");if(ranked){rk++;var same=prev!==null&&prev===p.v;e.appendChild(el("span","r",same?"T":String(rk)));prev=p.v}else e.appendChild(el("span","r",""));
     e.appendChild(el("span","n",p.n));var v=el("span","v"+(ranked&&/^-/.test(p.v)&&p.v!=="-"?" u":ranked&&/^\+/.test(p.v)?" o":""),p.v);e.appendChild(v);l.appendChild(e)});

@@ -22,6 +22,7 @@ export function startStatic({ root, mount = '/', rewrites = {}, ios = () => fals
     }
     if (!fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
     const ext = path.extname(f).toLowerCase(); let body = fs.readFileSync(f);
+    if (ext === '.html' && u.searchParams.get('guardkey')) body = Buffer.from(body.toString('utf8').replace(/__RSEC__/g, 'guardkey')); // simulate the secret the deploy injects
     if (/\.(html|css)$/.test(ext) && ios(req)) body = Buffer.from(iosRewrite(body.toString('utf8')));
     res.writeHead(200, { 'content-type': MIME[ext] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(body);
   });

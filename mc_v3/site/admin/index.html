@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><style>html{background:#150d07;color-scheme:dark}</style><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#150d07"><title>Arcade Players</title>
-<link rel="stylesheet" href="../family.css?v=72">
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><style>html{background:#150d07;color-scheme:dark}</style><script>try{if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode:standalone)").matches))document.documentElement.className+=" sa"}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#150d07"><title>Arcade Players</title>
+<link rel="stylesheet" href="../family.css?v=73">
 <style>
 .app{gap:.6em}.main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:.6em;padding-bottom:1em}
 .pl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.8em .9em;display:flex;flex-direction:column;gap:.55em}.pl.pend{border-color:var(--acc)}
 .top{display:flex;justify-content:space-between;gap:.6em;align-items:center}.nm{font-weight:700;font-size:1.1em}.meta{color:var(--muted);font-size:.85em}
-.badge{font-size:.75em;font-weight:700;padding:.15em .7em;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.badge.pending{border-color:var(--acc);color:var(--text);background:var(--acc-bg)}.badge.matched{color:var(--acc);border-color:var(--acc)}
+.badge{font-size:max(.75em,11px);font-weight:700;padding:.15em .7em;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.badge.pending{border-color:var(--acc);color:var(--text);background:var(--acc-bg)}.badge.matched{color:var(--acc);border-color:var(--acc)}
 .row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}.row>*{min-width:0}.row input,.row select{flex:1;min-width:8em;background:var(--raised);border:1px solid var(--line);border-radius:calc(var(--r) - 4px);padding:.6em .8em;color:var(--text);font-size:1em;-webkit-user-select:text;user-select:text}
-.b{height:2.6em;padding:0 1em;border-radius:calc(var(--r) - 4px);border:1px solid var(--line);background:var(--raised);font-weight:700}.b.p{background:var(--acc);border-color:var(--acc);color:#150d07}
+.b{min-height:var(--tap);height:auto;white-space:nowrap;padding:0 1em;border-radius:calc(var(--r) - 4px);border:1px solid var(--line);background:var(--raised);font-weight:700}.b.p{background:var(--acc);border-color:var(--acc);color:#150d07}
 .sug{font-size:.9em;color:var(--text);background:var(--acc-bg);border:1px solid var(--acc);border-radius:calc(var(--r) - 4px);padding:.5em .7em;display:flex;gap:.6em;align-items:center;justify-content:space-between}
 .empty{color:var(--muted);text-align:center;padding:2em}
-details summary{cursor:pointer;color:var(--muted);font-size:.9em;padding:.3em 0}
+details summary{cursor:pointer;color:var(--muted);font-size:.9em;min-height:var(--tap);display:flex;align-items:center}details summary:hover{color:var(--text)}.lead:empty{display:none}.empty{display:flex;align-items:center;justify-content:center;flex:1;grid-column:1/-1}.main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(24em,100%),1fr));gap:.6em;align-content:start;grid-auto-rows:min-content}.pl .row{flex-wrap:nowrap}.pl .row select{min-width:0}@media (max-width:420px){.pl .row{flex-wrap:wrap}}
 </style></head><body>
 <div class="app"><header class="bar"><h1>Arcade players</h1><div class="nav"><a class="pill" href="../index.html">Cart</a><a class="pill" href="../stats/index.html">Stats</a></div></header>
 <p class="lead" id="sum"></p><main class="main" id="m"><div class="empty">Loading…</div></main></div>
@@ -47,4 +47,4 @@ function act(b){var el=b.closest(".pl"),p=D.players[+el.getAttribute("data-i")],
  call.then(function(r){if(r&&r.error){toast("Not saved: "+r.error,1);return}toast("Saved");load()}).catch(function(){toast("Couldn’t reach the database",1)})}
 var RSEC=window.RSEC;load();
 })();
-</script></body></html>
+</script><script src="../fit.js?v=73"></script></body></html>
