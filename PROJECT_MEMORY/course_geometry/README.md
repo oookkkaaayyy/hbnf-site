@@ -28,6 +28,11 @@ Status: durable partial geometry, elevation, site-feature, walking-network, and 
 - walking_distance_matrix.json provides shortest mapped distance for comparison.
 - The source model is Tobler’s 1993 variable-terrain hiking model; the formula is documented in Esri’s vertical-factor reference. These are estimates, not observed walking times.
 
+## Official City map context
+
+- City of Huntington Beach course information and its Central Park West aerial map both place the course and course parking by Goldenwest. This independently corroborates the owner-confirmed Goldenwest shop/course lot as the only route start; the owner statement remains the controlling selection. Sources, scope limits, and what these older/static maps cannot establish are recorded in `city_reference_notes.md`.
+- The city sheet's static hole/basket and multiple-tees/pins fields do not establish current UDisc inventory or basket state. The aerial map was not used for obstacle/path classification.
+
 ## Throw candidates
 
 - throw_candidates.json records 86 same-feature tee-to-target geometric combinations: horizontal distances 28.2 to 129.9 m and EPQS elevation deltas -2.92 to +8.06 m.

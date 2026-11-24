@@ -76,7 +76,7 @@
 
 - HBNF geometry partial coordinate snapshot (2026-11-24): PROJECT_MEMORY/course_geometry/huntington-beach-central-park-partial.csv.md. 90 UDisc Advanced coordinate records, source precision preserved; 83 main course, 7 Glo targets. Incomplete: 14 Glo tees + 5 Glo targets remain; no graph/elevation join yet.
 
-- HBNF geometry capture memory closeout (2026-11-24): partial coordinate file merged on main by PR #201 (merge 88e1830a92ae2ca6d2d8fa98f53dfcaab5106b07); superseded PR #198 closed. Remaining 19 Glo points were not captured because UDisc tab reconnection returned Debugger unattached twice.
+- HBNF geometry capture memory closeout (2026-11-24): partial coordinate file merged on main by PR #201 (merge 88e1830a92ae2ca6d2d8fa98f53dfcaab5106b07); superseded PR #198 closed. The earlier '19 Glo points remain/capture next' statement is superseded by Andrew's later deferral; do not pursue Glo points until he supplies them.
 
 
 ## HBNF course geometry planner (2026-11-24)
@@ -88,3 +88,5 @@
 - Reference format only: current 11/17/26 light guide Doc `1bVD5G_XKRNZmFWJL3R1StvDIH-O6bT31bQCykyhmH9o`; inspected read-only, unchanged.
 
 - HBNF geometry planner merged 2026-11-24 via PR #205 (merge 3691d0e1fb9acea1bb3975132a63a7fd279fab87); rollback is revert PR #205. Superseded conflicting PR #204 closed.
+
+- `PROJECT_MEMORY/course_geometry/city_reference_notes.md`: dated interpretation and limitations of two official City of Huntington Beach course/aerial map references.
