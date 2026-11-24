@@ -187,3 +187,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 2026-11-23 21:00 PT | Share-card and avatar default icon = HBNF moon logo with the player's bag tag number replacing the logo numeral, vector digits from profile/tagdigits.js (no font loaded); tagless players show an empty center; user photo upload unchanged. Andrew explicitly authorized the hbnf-edge deploy (never worker hbnf) | Andrew, live chat | PR 194, hbnf-edge-prev7 rollback
 2026-11-24 | hbnf_cart_bridge_report_v1 NOT revoked: edge logs show 4118 successful calls in 24h from the Opal bridge (curl/7.63.0) beside 92k desired_v1 calls; the key role could not be read from logs, so a revoke could stop live cart state reporting. Revoke SQL stays unrun in SECDEF_AUDIT_20261123.sql; next step is to read the key from the Opal bridge script, or add a p_secret check.
+
+2026-11-24 | Mac folder access request denied by the permission classifier twice this chat; Mac-dependent work (bridge key, firmware, matrix audio harness on captured data) is blocked until Andrew approves the folder prompt or a Mac-side session does it.
