@@ -214,3 +214,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 
 2026-11-24 PT | HBNF social framework closeout | Merged PR #213 (commit 26908300e1d182359b34b680d3de470a3dd0b6bb). Retried Drive lookup successfully: active docs are `00 START HERE`, `01 SKINS`, and `02 Approved Reference Corpus`; the old House Style MASTER is archived. Created Drive index `00A HBNF Social Creative Framework — Index` and appended a supplemental-framework link to `00 START HERE`. No Canva AI credits used and no AKS/Delta Inbox changes. | GitHub PR #213; Drive documents reopened after save | none | framework is indexed for future requests
+
+2026-11-24 PT | HBNF social post | Added event-detail overlay to Turkey Shoot Glow flyer (1080×1920), saved final image in Library; recommended AC/DC “Shoot to Thrill”. No Canva AI credits used. | Library item; event facts checked against HBNF Glow listing | none | Andrew to review/use in Canva
