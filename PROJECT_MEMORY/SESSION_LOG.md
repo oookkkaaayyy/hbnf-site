@@ -174,6 +174,7 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 2026-11-23 16:45 PT | run 42 | final live audit: cart, cron, sites all healthy, no changes made | SPRINT_STATUS | next: none, window closes 18:00 PT
 2026-11-23 17:40 PT | foundations | run 43 final read-only audit, all healthy, nothing unblocked | SPRINT_STATUS | none | window closes 18:00
+2026-11-23 18:00 PT | mc-v73 | MC v73 code + bundle + guard checks merged; Opal off network so NOT deployed | mc_v3/deploy/ | next: deploy: put mc_v3/deploy/site73.tgz and site73.sha256 in the Mac ~/local-roots/work/_mc/, put 1830_deploy73.sh in work/agent/mac_inbox, join HBNF-Cart Wi-Fi, read mac_outbox (expects SAME for all files except index/messages/admin); rollback 1831_rollback_v73.sh
 
 2026-11-23 | lane D | D1-D4 closed out; LR PR 332 merged (gallery legacy rows, arrows); PR 163 closed | LEDGER 'LANE D close-out'
 2026-11-23 | lane B g74 | glow draft marker, buy-tag admin CLI, SECDEF audit SQL (not run); ready not deployed | next: Andrew approves SQL, deploy glow via hbnf-edge path

@@ -325,6 +325,53 @@ export function collect(cfg) {
     for (const s of document.styleSheets) { try { walk(s.cssRules); } catch (e) {} }
     const k = Object.keys(bad); if (k.length) add('ios12-css', document.body, 'CSS features unsupported on iOS 12 appear in ' + k.map((x) => x + ' x' + bad[x]).join(', ') + ' (give a plain fallback declaration first)', [], 'warn');
   }
+  // ---------- 14. browser-with-chrome failures (added v73): page/dash scroll needed, button label wraps or breaks mid-word
+  if (cfg && cfg.fit) {
+    const se2 = document.scrollingElement || document.documentElement;
+    if (se2.scrollHeight > vh + 1.5) add('scroll-needed', document.body, 'page needs vertical scrolling: content ' + se2.scrollHeight + 'px in a ' + vh + 'px viewport', []);
+    for (const e of document.querySelectorAll('body *')) {
+      if (ignored(e) || e.closest('[data-lg-scroll-ok]') || !vis(e)) continue;
+      const cs = getComputedStyle(e);
+      if (!isScroller(cs, 'y') || e.closest('.sheet')) continue;
+      if (e.scrollHeight > e.clientHeight + 2) add('scroll-needed', e, 'panel needs scrolling to show all content (' + e.scrollHeight + 'px content, ' + e.clientHeight + 'px visible); the main view must fit without scrolling at this size', [e.getBoundingClientRect()]);
+    }
+  }
+  for (const b of document.querySelectorAll('button,a.t,a.pill,.pill,.t,[role=button],[role=tab],summary,label.t')) {
+    if (ignored(b) || !vis(b) || b.closest('[data-lg-wrap]') || b.matches('input')) continue;
+    if ([...b.children].some((c) => !/^inline/.test(getComputedStyle(c).display) && c.tagName !== 'BR')) continue; // card-like button (several blocks of text): multi-line by design
+    const tw = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let n, tops = new Set(), broke = null, total = 0;
+    while ((n = tw.nextNode())) {
+      const v = n.nodeValue; if (!v.trim()) continue;
+      const re = /\S+/g; let m;
+      while ((m = re.exec(v))) {
+        const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+        const rs = [...rg.getClientRects()].filter((q) => q.width > 0.5);
+        total++;
+        const wt = new Set(rs.map((q) => Math.round(q.top / 3)));
+        if (wt.size > 1 && !broke) broke = m[0];
+        rs.forEach((q) => tops.add(Math.round((q.top + q.height / 2) / 6)));
+      }
+    }
+    if (!total) continue;
+    if (broke) add('label-broken', b, 'button text "' + broke + '" is broken in the middle of a word', [b.getBoundingClientRect()]);
+    else if (tops.size > 1) add('label-wraps', b, 'button text "' + (b.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30) + '" wraps to ' + tops.size + ' lines (labels must stay on one line)', [b.getBoundingClientRect()]);
+  }
+  // ---------- 15. icon not centred in its circular/square frame (close X, icon buttons): glyph centre vs frame centre, frame equal width/height
+  for (const b of document.querySelectorAll('button,[role=button],a')) {
+    if (ignored(b) || !vis(b)) continue;
+    const txt = (b.textContent || '').trim(), glyphOnly = !b.querySelector('svg,img') && txt.length > 0 && txt.length <= 2 && !/[A-Za-z0-9]/.test(txt); // text glyph such as a close cross
+    const g = glyphOnly ? b : b.querySelector('svg,img'); if (!g || (!glyphOnly && txt)) continue;
+    const r = b.getBoundingClientRect(); if (r.width < 16 || r.height < 16) continue;
+    const bs = getComputedStyle(b), round = parseFloat(bs.borderTopLeftRadius) >= Math.min(r.width, r.height) / 2 - 1;
+    if (!round && Math.abs(r.width - r.height) > 2) continue;
+    let gr = g.getBoundingClientRect();
+    if (glyphOnly) { const rg = document.createRange(); rg.selectNodeContents(b); gr = rg.getBoundingClientRect(); }
+    try { if (g.tagName.toLowerCase() === 'svg' && g.getBBox) { const bb = g.querySelector('path,circle,line,rect,polyline,polygon'); if (bb) gr = [...g.children].filter((c) => c.getBoundingClientRect).reduce((a, c) => { const q = c.getBoundingClientRect(); return { left: Math.min(a.left, q.left), top: Math.min(a.top, q.top), right: Math.max(a.right, q.right), bottom: Math.max(a.bottom, q.bottom) }; }, { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 }); } } catch (e) {}
+    const gw = (gr.right !== undefined ? gr.right - gr.left : gr.width), gh = (gr.bottom !== undefined ? gr.bottom - gr.top : gr.height);
+    const dx = (gr.left + gw / 2) - (r.left + r.width / 2), dy = (gr.top + gh / 2) - (r.top + r.height / 2);
+    if (Math.abs(dx) > 1.5 || Math.abs(dy) > 1.5) add('icon-off-centre', b, 'icon is ' + dx.toFixed(1) + 'px / ' + dy.toFixed(1) + 'px off the centre of its frame', [r]);
+    else if (round && Math.abs(r.width - r.height) > 1.5) add('icon-off-centre', b, 'round frame is not square: ' + r.width.toFixed(1) + ' x ' + r.height.toFixed(1), [r]);
+  }
   return { findings: F, meta: { vw, vh, canScroll, shell, scrollW: se.scrollWidth, scrollH: se.scrollHeight, interactive: ints.length, textBoxes: texts.length } };
 }
 

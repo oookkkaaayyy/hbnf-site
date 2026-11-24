@@ -16,7 +16,7 @@
 .lst.stale{opacity:.55}
 .lrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(4.5em,100%),1fr));gap:.5em;margin-top:.55em;flex:none}
 .lrow .t,.qrow .t{min-height:var(--tap);font-size:1em;padding:.2em .3em}
-.qrow{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(4.2em,100%),1fr));grid-auto-rows:minmax(var(--tap),1fr);gap:.4em;min-height:0}
+.qrow{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(var(--tap),1fr);gap:.4em;min-height:0}
 .qrow .t{font-size:.95em}
 
 .sheet{align-items:center!important;justify-content:center!important}
@@ -48,3 +48,19 @@
  .dash .color .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.35em}.dash .color .t{font-size:.9em;padding:.1em}
 }
 @media (max-width:520px){.dash .style .grid .t{font-size:.9em;padding:.1em}.dash .color .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.live{min-height:14em}}
+
+/* v73 portrait tablet in a browser (768x924, 744x1010): sliders put title+value beside the track so the whole dashboard fits without scrolling */
+@media (orientation:portrait) and (min-width:700px){
+ .dash .slc{flex-direction:row;align-items:center}
+ .dash .slc .hd{flex:none;width:6.6em;margin:0 .9em 0 0;flex-direction:column;align-items:flex-start;justify-content:center;gap:.1em}
+ .dash .slc .sl{flex:1;min-width:0;min-height:var(--tap)}
+ .dash .slc .hd output{font-size:1em}
+}
+@media (orientation:portrait) and (min-width:700px){
+ .dash .color .grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:.35em}.dash .color .t{font-size:.9em;padding:.1em}
+ .dash .lst.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* ---- v73: phone portrait style grid 3x2, never 5+1; Celebrate and lrow labels one line ---- */
+@media (max-width:520px){.dash .style .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lst .e .n{text-overflow:ellipsis}
