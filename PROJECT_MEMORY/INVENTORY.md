@@ -73,3 +73,5 @@
 - Firmware binaries ~/local-roots/work/elite_618wl_prep/src_g27/matrix_elite_g75a/g75b/g76/g76b/g77_candidate.bin (g75a sha ad016f1a..., g75b sha 305e62fe..., g76 sha ee3c86d5...). Build: ~/g28_build/W, env hbnf_elite_slim2, usermod hbnf_foundation_v1 (g77 patch backups *.pre_g76).
 - Watchdog ~/local-roots/work/watchdog/watchdog.py with watchdog_YYYYMMDD.csv and watchdog_incidents.log.
 - Opal patch files ~/local-roots/work/opal_patch/ (netwatch_orig_20261124.sh, netwatch_g78.sh, keys/opal_id).
+
+- HBNF geometry partial coordinate snapshot (2026-11-24): PROJECT_MEMORY/course_geometry/huntington-beach-central-park-partial.csv.md. 90 UDisc Advanced coordinate records, source precision preserved; 83 main course, 7 Glo targets. Incomplete: 14 Glo tees + 5 Glo targets remain; no graph/elevation join yet.
