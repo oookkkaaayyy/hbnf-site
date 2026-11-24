@@ -77,3 +77,12 @@
 - HBNF geometry partial coordinate snapshot (2026-11-24): PROJECT_MEMORY/course_geometry/huntington-beach-central-park-partial.csv.md. 90 UDisc Advanced coordinate records, source precision preserved; 83 main course, 7 Glo targets. Incomplete: 14 Glo tees + 5 Glo targets remain; no graph/elevation join yet.
 
 - HBNF geometry capture memory closeout (2026-11-24): partial coordinate file merged on main by PR #201 (merge 88e1830a92ae2ca6d2d8fa98f53dfcaab5106b07); superseded PR #198 closed. Remaining 19 Glo points were not captured because UDisc tab reconnection returned Debugger unattached twice.
+
+
+## HBNF course geometry planner (2026-11-24)
+- `PROJECT_MEMORY/course_geometry/points_partial.csv` and `huntington-beach-central-park-partial.csv.md`: 90 partial UDisc point records with source coordinates and EPQS elevation.
+- `walking_graph.json`, `walking_distance_matrix.json`, `walking_time_matrix.json`: dated provisional OSM network; only allowed start is Goldenwest course-side shop lot OSM 187489243.
+- `site_features.json`, `site_proximity.json`: OSM feature snapshot and point proximity diagnostics; not field verified.
+- `throw_candidates.json`: same-feature geometric pairs, not playable-eligibility assertions.
+- `route_optimizer.py`, `planner_architecture.md`, `README.md`: deterministic heuristic route tool and planner design/caveats.
+- Reference format only: current 11/17/26 light guide Doc `1bVD5G_XKRNZmFWJL3R1StvDIH-O6bT31bQCykyhmH9o`; inspected read-only, unchanged.
