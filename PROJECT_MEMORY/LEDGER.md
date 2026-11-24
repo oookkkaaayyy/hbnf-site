@@ -129,3 +129,9 @@ OPEN
 ## 2026-11-23 g74 treble fix (PREPARED, NOT FLASHED)
 - Cause of missing treble: cart mic path + AR scaling leave bins 9-15 at 0 for 90%+ of full-range music (Andrew confirmed JBLs are full range). Fix: per-bin tilt in AudioReactive postProcessFFTResults (mc_v3/firmware_g60/audio_reactive_g74.patch.py), cart AR cfg AGC 0 / gain 64 / squelch 0 / scale 0, Flux16 min bin range 22->10.
 - Status: source committed; cart cfg already changed live (prior cfg in elite_cfg_pre_scale.json on the Mac). Build+flash and silent-noise/synth verification pending: Mac bridge offline. Retry scheduled (trigger trig_01BZrHQiFo2Zk9k1rM1RRcJR). MC v69 deploy also pending (bundle site69.tgz + 1810_deploy69.sh).
+
+## 2026-11-24 g74e audio firmware FLASHED (final tilt) - DONE
+- Cart runs g74e (reports fw "g73"; same source tag). AR tilt {1,1,1,1,1.4,1.8,3,4.5,6,10,12,14,15,15,15,15}; Flux16 min bin range 10. Cart AR cfg: AGC 0, gain 20, squelch 3, scale 0 (persisted; previous cfgs: elite_cfg_pre_g74*.json on the Mac).
+- Verified with real music at normal course volume ("talk over it"): all 16 bins usable, <=1% clipping. AGC modes 1-3 saturate all bands (rejected). Squelch 6 silences room noise but starves quiet music; squelch 3 chosen. Louder than ~3x current level will clip bass (fixed gain).
+- One unexplained cart reboot during the 28-kernel capture (kernel 21; not reproducible). Mean onset correlation ~0.33 (28 kernels).
+- Open: genre reading in Auto still unvalidated; Mission Control website-view polish (no-scroll, UV label wrap) not done; MC v72 live on Opal.
