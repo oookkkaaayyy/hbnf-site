@@ -182,3 +182,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-23 | D&U dye worker | render v15, Dye lab port, guard steps for dye tabs, sources doc | preview PR 9, LR PR 333 | next: Andrew decides whether to port freeform patterns to the lab; stencil gallery check on production generations
 
 2026-11-24 | handoff | HANDOFF_PROTOCOL, WHERE_THINGS_ARE, watchdog hook (PR 188, LR 334); MC v73 deployed live; PR 183 conflict resolved; handoff audit run | next: font file for share card, PR 183 CI, then audio rework in new chat
+
+2026-11-23 21:00 PT | lane B share-card icon | hbprofile.js default icon = logo + tag number; LIVE on hbnf-edge (runtime patch block last in pf(), serves /profile/tagdigits.js); verified on hbnightflyers.com (tag 3 and tagless player, no console errors); layout guard mc 680 runs 0 failures | PR 194, rollback worker hbnf-edge-prev7 | next: PR 183 label-wraps fix, then audio rework

@@ -158,3 +158,7 @@ OPEN
 ## 2026-11-24 handoff state (DONE unless marked)
 - DONE: handoff protocol live (PR 188, LR 334). DONE: MC v73 deployed to Opal 2026-11-23 20:25 PT, HTTP-verified, backup opal_backup_pre_v73.tgz.
 - OPEN: PR 183 (CI pending, conflict resolved); share-card icon (blocked on font file); security revoke (hbnf_cart_bridge_report_v1, not run); audio rework (see handoffs/NEXT_SESSION.md); cart still g74e, AR AGC 0 gain 20 squelch 3.
+
+## 2026-11-23 21:00 PT share-card default icon LIVE (PR 194)
+- DONE: default avatar and share-card icon is the HBNF logo with the player's tag number (HBTagDigits vector digits, no font). Live via hbnf-edge (Andrew authorized): new runtime patch block at the end of pf() applies the hbprofile.js change and serves /profile/tagdigits.js; logo from /hbnf-bone-ink-logo.png. Verified live (tag 3 shows; tagless player shows empty center; no console errors). Guard mc: 680 runs, 0 failures. Rollback: worker hbnf-edge-prev7 (copy of the pre-change hbnf-edge). If the edge blob is rebuilt from repo, drop the runtime patches including this one.
+- Failure mode: if the logo or digits fail to load the card falls back to the generated disc.

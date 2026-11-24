@@ -181,3 +181,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-24 | Chats must self-monitor length, do handoff audit, pass cold-start test and prompt Andrew to start a new chat; Codex via GitHub issues/PRs approved as partner (same access); share-card default icon = brand logo with tag number in Eckmannpsych, editable; PR 183 and revoke approved if recommended; audio: single final-quality design pass, rework (never remove) all kernels | Andrew, live chat
 
 2026-11-24 | Sprint conductor trigger trig_013hLTPaPR1dt6VE5UuCfMNV disabled indefinitely until Andrew explicitly restarts it; font is licensed (not free), keep one copy at Mac work/fonts | Andrew, live chat
+
+2026-11-23 21:00 PT | Share-card and avatar default icon = HBNF moon logo with the player's bag tag number replacing the logo numeral, vector digits from profile/tagdigits.js (no font loaded); tagless players show an empty center; user photo upload unchanged. Andrew explicitly authorized the hbnf-edge deploy (never worker hbnf) | Andrew, live chat | PR 194, hbnf-edge-prev7 rollback
