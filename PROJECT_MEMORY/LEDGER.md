@@ -135,3 +135,9 @@ OPEN
 - Verified with real music at normal course volume ("talk over it"): all 16 bins usable, <=1% clipping. AGC modes 1-3 saturate all bands (rejected). Squelch 6 silences room noise but starves quiet music; squelch 3 chosen. Louder than ~3x current level will clip bass (fixed gain).
 - One unexplained cart reboot during the 28-kernel capture (kernel 21; not reproducible). Mean onset correlation ~0.33 (28 kernels).
 - Open: genre reading in Auto still unvalidated; Mission Control website-view polish (no-scroll, UV label wrap) not done; MC v72 live on Opal.
+
+## 2026-11-23 LANE D close-out (local-roots PR 332 merged; PR 163 closed)
+- D1 verified live: 8 disabled sources unchanged (each blocked, watched by lr-coverage-watch); 6 open review items, all low or automated (OG Weekly evidence text, Oak Grove page changed, La Mirada Weekly and SoCal Mammoths series checks, HBNF 09-02 disappearance, Match Made in Hell Pro Day 2027 missing registration: no public 2027 page exists yet, left unfilled rather than guessed).
+- D2: issues #155 #157 #148 closed with evidence 2026-11-21 (events published; Oct 31 past); PR 191 stays closed. No further coverage action.
+- D3: a11y and !important consolidation already DONE (PR 314/318/308). Guard leftovers fixed in PR 332: du-gallery legacy rows 17-18 now use bundled images (row cap was 16, caused the storage network-failure); mobile gallery arrows get a stacking context. Branch-preview guard (--site lr --page du, 4 viewports) 0 failures; the arrows-covered finding no longer reproduced on production.
+- D4: closed PR 163 (superseded by 315/316), branch kept. Open drafts: 201 (dye evidence, other agent), 123 (lazy-bundle watchdog probe; not superseded, v15 only fixed the label marker).
