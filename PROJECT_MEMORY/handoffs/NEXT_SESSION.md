@@ -5,14 +5,15 @@ DONE this chat: handoff system (PR 188, 334 merged); MC v73 LIVE on Opal; PR 183
 
 ## Open items, in Andrew's approved order
 1. DONE: Mission Control v73 deployed.
-2. UNBLOCKED 2026-11-24: font is at Mac ~/local-roots/work/fonts/Eckmannpsych-Small.ttf (see WHERE_THINGS_ARE Fonts). Player share-card default icon: brand-colored HBNF logo with current tag number in bag-tag font; user upload still allowed (about 30 min; check allowed deploy route first, never the live hbnf worker).
+2. LICENSE DECISION NEEDED FIRST (see WHERE_THINGS_ARE Fonts): web embedding of Eckmannpsych needs a Web license. Font file location: font is at Mac ~/local-roots/work/fonts/Eckmannpsych-Small.ttf (see WHERE_THINGS_ARE Fonts). Player share-card default icon: brand-colored HBNF logo with current tag number in bag-tag font; user upload still allowed (about 30 min; check allowed deploy route first, never the live hbnf worker).
 3. Finish PR 183 (hblive guard failures: iPhone-390 Chromium crashes on hblive/live, cart, ace-ledger; missing hbnf-guest-qr.png) and apply hbnf_cart_bridge_report_v1 revoke after verifying the cart bridge (about 45 min). Andrew: serious threats only; this is low severity.
 4. Handoff audit and cold-start test, then new chat (HANDOFF_PROTOCOL.md).
 5. Matrix audio: replay harness over captured data, per-kernel scoring (onset alignment, dropouts, stillness, equal-loudness consistency), rework all 28 kernels with intentional sound-to-motion mappings (rework, never remove), tempo plus response as one system, Auto-mode genre via a 30 min calibration Spotify playlist, course-volume loud capture, under-glow watchdog logger (dropouts seen 3-4 times in 5-8 min at the course, no pattern).
 6. Remaining: unexplained cart reboot, matrix brightness read 24, dye gaps, Codex delegation via GitHub issues (Andrew confirmed Codex has the same access).
 
 ## Decisions pending from Andrew
-- Disable the sprint conductor trigger trig_013hLTPaPR1dt6VE5UuCfMNV (window ended 2026-11-23 18:00 PT; still firing hourly)? Recommended yes.
+- DONE: sprint conductor disabled by Andrew's instruction.
+- Share-card font route: (a) Andrew confirms license tier and approves pre-made digit images he makes himself, (b) approve buying the Web license, or (c) no custom font. Recommended (a) or (c) first.
 - Font file for share card (above).
 
 ## Gotchas
