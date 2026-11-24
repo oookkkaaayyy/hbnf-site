@@ -108,7 +108,7 @@ OPEN
 - OPEN: dye preview (repo hbnf-disc-dye-preview) registered but 97 findings unfixed (layer list clipping on phones, 0px control gaps, Undo/Redo contrast). profile/ and worker-rendered pages not yet covered.
 
 ## 2026-11-23 PT D&U dye render v14 (preview PRs 6, 7; local-roots PR 327 merged)
-- Layout guard --site dye: 0 failures (was 97). Stencil and Foil layers added; Ice and Splatter distinct; gloss tuned. Dye lab now uses mold-profile lighting. Engine unchanged (already KM over base with translucent transmission). Open: Champion transmission render, ice multi-colour bleed, guard steps for non-default tabs.
+- Layout guard --site dye: 0 failures (was 97). Stencil and Foil layers added; Ice and Splatter distinct; gloss tuned. Dye lab now uses mold-profile lighting. Engine unchanged (already KM over base with translucent transmission). Closed 2026-11-23 by v15 below.
 
 ## 2026-11-23 LAYOUT GUARD PHASE 2 (hbnf-site PR 168, local-roots PRs 328/329)
 - DONE: guard site `hblive` (live-snapshot, what hbnightflyers.com serves); profile overlay step in MC stats; floating-overlay handling; checks text-squeezed, empty-track, ios12-css. Repo-root hbnf pages are not the deployed ones (LIVE_SYNC_WARNING.md).
@@ -134,6 +134,24 @@ OPEN
 - Cart runs g74e (reports fw "g73"; same source tag). AR tilt {1,1,1,1,1.4,1.8,3,4.5,6,10,12,14,15,15,15,15}; Flux16 min bin range 10. Cart AR cfg: AGC 0, gain 20, squelch 3, scale 0 (persisted; previous cfgs: elite_cfg_pre_g74*.json on the Mac).
 - Verified with real music at normal course volume ("talk over it"): all 16 bins usable, <=1% clipping. AGC modes 1-3 saturate all bands (rejected). Squelch 6 silences room noise but starves quiet music; squelch 3 chosen. Louder than ~3x current level will clip bass (fixed gain).
 - One unexplained cart reboot during the 28-kernel capture (kernel 21; not reproducible). Mean onset correlation ~0.33 (28 kernels).
+- Open: genre reading in Auto still unvalidated; Mission Control website-view polish is DONE in repo as v73 (see next section) but NOT deployed; MC v72 is still live on the Opal.
+
+## 2026-11-23 PT MC v73 (website-in-browser fixes) MERGED, NOT DEPLOYED (Opal off the cart network)
+- Andrew's reports (normal browser, not the app): dashboard needed page scroll, UV Bar/Rim Off/Beat/On labels wrapped, many small polish gaps, the X of the More popup was not centred.
+- Fixes: dashboard fits without scrolling at tablet and up (portrait tablet sliders inline, 5-column Celebrate row, 9-column colour grid), labels white-space:nowrap plus fit.js (ES5, shrinks one label's font to a floor of 11px, never wraps or breaks mid-word), all sheet X buttons are square boxes with the glyph centred by absolute offset (family.css .sx), stats profile close is now an SVG in a 44px square (hbprofile.js), iOS status-bar padding only in standalone (html.sa), focus/hover/active states, Safari-chrome-aware viewports.
+- Guard: new inner-height viewports chrome-1440x789, 1366x657, 1280x720, 1024x600, zoom 125% variants, ipad-safari-l 1024x704, ipad-safari-p 768x924, iphone-safari 390x664; new checks scroll-needed (dashboard fit), label-wraps/label-broken, icon-off-centre (SVG and glyph buttons); step measurement waits for navigation to finish. Gate result is in the session log.
+- Deploy bundle: mc_v3/deploy/site73.tgz (+ .sha256), scripts 1830_deploy73.sh and 1831_rollback_v73.sh. To deploy when the Opal is back: see SESSION_LOG 2026-11-23 MC v73 entry.
+- Screenshots reviewed by Playwright at 1440x789, 1366x657, 1280x720, 1024x704, 768x924, 390x664 on every MC page; phone (390x664) still scrolls inside panels by design.
 - Open: genre reading in Auto still unvalidated; Mission Control website-view polish (no-scroll, UV label wrap) not done; MC v72 live on Opal.
 
 - 2026-11-23 layout guard hardening (PR 183): hblive failures fixed at root. (a) live-snapshot/hbnf-guest-qr.png is SVG content under a .png name; guard static server now sniffs it and serves image/svg+xml (the live edge serves the real bytes). (b) iphone-390 "browser has been closed" crashes were Chromium overload: default parallelism was 6 on a 2-core box; default is now min(6, cpu count) (override --parallel). (c) step click timeout 6 s to 15 s for load flakes (mc dashboard nocart round step passed in isolation). Full run is slow on 2 cores (~13 min).
+## 2026-11-23 LANE D close-out (local-roots PR 332 merged; PR 163 closed)
+- D1 verified live: 8 disabled sources unchanged (each blocked, watched by lr-coverage-watch); 6 open review items, all low or automated (OG Weekly evidence text, Oak Grove page changed, La Mirada Weekly and SoCal Mammoths series checks, HBNF 09-02 disappearance, Match Made in Hell Pro Day 2027 missing registration: no public 2027 page exists yet, left unfilled rather than guessed).
+- D2: issues #155 #157 #148 closed with evidence 2026-11-21 (events published; Oct 31 past); PR 191 stays closed. No further coverage action.
+- D3: a11y and !important consolidation already DONE (PR 314/318/308). Guard leftovers fixed in PR 332: du-gallery legacy rows 17-18 now use bundled images (row cap was 16, caused the storage network-failure); mobile gallery arrows get a stacking context. Branch-preview guard (--site lr --page du, 4 viewports) 0 failures; the arrows-covered finding no longer reproduced on production.
+- D4: closed PR 163 (superseded by 315/316), branch kept. Open drafts: 201 (dye evidence, other agent), 123 (lazy-bundle watchdog probe; not superseded, v15 only fixed the label marker).
+## 2026-11-23 PT D&U dye render v15 (preview PR 9 merged; local-roots PR 333; hbnf-site guard steps PR)
+- DONE: UV Blast Green and black depiction (constant +0.012 ambient lift removed; green blue channel 29 to 0, Onyx dE about 10 to 0); Champion sub-surface scatter plus Backlit light mode (preview), sub-surface in Dye lab; Ice multi-colour bleed (Voronoi melt cells, Bleed slider); layout guard dye site now steps through all tabs, add menu, Champion Backlit, ice layer, dye picker (12 runs, 0 failures).
+- Sources and guesses documented: local-roots docs/dye-studio/model-and-dataset-2026-11-22.md update 9. No new public quantitative disc or UV Blast data found; guesses (sub-surface 0.17, ice cell size) tagged estimate. Engine and metrics unchanged.
+- Dye lab port: render fixes and translucent look only. Swirl/Bands/Splatter/Ice/Stencil-shape/Foil NOT ported (lab layers are mm specs for real dyeing); Andrew may override.
+- Stencil (C2): existing stencil tests (170 mm zone, compiler, cut sheet) 17/17 pass; gallery-standard generation quality needs production generations (costs spend), not assessed.

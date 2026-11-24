@@ -54,11 +54,11 @@ textarea{resize:none;font-family:inherit}
 
 /* sheets: one behaviour everywhere (see sheet.js) */
 .sheet{cursor:pointer}.sheet .sp{cursor:auto;position:relative}
-.sp .sx{position:absolute;top:.5em;right:.5em;width:max(2.6em,var(--tap));height:max(2.6em,var(--tap));border-radius:50%;border:1px solid var(--line);background:var(--raised);display:grid;place-items:center;padding:0;z-index:2}.sp .sx svg{width:1.1em;height:1.1em}
+.sp .sx{position:absolute;top:.5em;right:.5em;width:max(2.6em,var(--tap));height:max(2.6em,var(--tap));min-width:var(--tap);flex:none;border-radius:50%;border:1px solid var(--line);background:var(--raised);display:block;padding:0;margin:0;line-height:1;z-index:2}.sp .sx svg{position:absolute;display:block;top:50%;left:50%;width:1.1em;height:1.1em;margin:-.55em 0 0 -.55em;padding:0}
 .sp.hasx{padding-top:max(3.4em,calc(var(--tap) + 1em))}
 .sp .stt{position:absolute;top:.5em;left:.9em;height:max(2.6em,var(--tap));display:flex;align-items:center;font-weight:700;font-size:1.05em}
 /* iOS Safari/PWA: keep the header clear of the translucent status-bar fade that overlays the top edge */
-@supports (-webkit-touch-callout:none){.app{padding-top:calc(max(.7em,env(safe-area-inset-top)) + 36px)}.sheet{padding-top:calc(max(1em,env(safe-area-inset-top)) + 36px)}}
+@supports (-webkit-touch-callout:none){html.sa .app{padding-top:calc(max(.7em,env(safe-area-inset-top)) + 36px)}html.sa .sheet{padding-top:calc(max(1em,env(safe-area-inset-top)) + 36px)}}
 
 /* Legacy iPad (iOS < 14.5: no flex gap): margin fallbacks, only where inset/gap are unsupported */
 @supports not (inset:0){
@@ -94,3 +94,21 @@ html body .uvrow .t{padding-left:0;padding-right:0;font-size:.94em;white-space:n
 html body .card>.hd{margin:0 0 max(.5em,6px);font-size:.95em}
 /* Mission Control is always a night UI. If the iPad has Invert Colors on, undo the inversion so the page still shows dark. */
 @media (inverted-colors:inverted){html{background:#150d07;-webkit-filter:invert(1) hue-rotate(180deg);filter:invert(1) hue-rotate(180deg)}}
+
+/* v73: labels are one line, always. fit.js shrinks a label's font when its button is too narrow. */
+html body .t,html body .pill,html body .btn,html body .col,html body .tabs .t,html body button.t,html body a.t{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+
+/* ---- v73 polish: interaction states, sheet rows, consistent headings ---- */
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=text]:focus-visible,input[type=url]:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 2px 8px #0008,0 0 0 .3em var(--acc)}
+.t,.btn,.pill,.col,.sx{transition:transform .08s,filter .12s,border-color .12s,background-color .12s}
+.t:active:not(:disabled),.btn:active:not(:disabled),a.pill:active,button.pill:active:not(:disabled){transform:scale(.97)}
+@media (hover:hover){.t:hover:not(:disabled):not(.primary),.btn:hover:not(:disabled):not(.primary),a.pill:hover,button.pill:hover:not(:disabled),.sx:hover{border-color:var(--acc)}.t.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){filter:brightness(1.08)}}
+button:disabled,.t:disabled,.btn:disabled{cursor:not-allowed}
+html body .sp .row>.t,html body .sp .row>a.t{flex:1 1 7em}
+html body .sp .hd:first-of-type{margin-top:0}
+.st.bad{color:var(--clay)}
+::selection{background:var(--acc-bg)}
+/* v73: round icon controls are square boxes, the glyph is centred by absolute offset (no reliance on button flex/grid support) */
+html body .sp .sx{width:max(2.6em,var(--tap));height:max(2.6em,var(--tap));min-height:var(--tap);padding:0;line-height:1;overflow:visible}

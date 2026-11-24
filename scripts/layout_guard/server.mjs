@@ -22,6 +22,7 @@ export function startStatic({ root, mount = '/', rewrites = {}, ios = () => fals
     }
     if (!fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
     const ext = path.extname(f).toLowerCase(); let body = fs.readFileSync(f);
+    if (ext === '.html' && u.searchParams.get('guardkey')) body = Buffer.from(body.toString('utf8').replace(/__RSEC__/g, 'guardkey')); // simulate the secret the deploy injects
     if (/\.(html|css)$/.test(ext) && ios(req)) body = Buffer.from(iosRewrite(body.toString('utf8')));
     let ct = MIME[ext] || 'application/octet-stream'; if (ext === '.png' && /^\s*(<\?xml|<svg)/i.test(body.subarray(0, 64).toString('utf8'))) ct = 'image/svg+xml'; // snapshot QR is SVG content under a .png name
     res.writeHead(200, { 'content-type': ct, 'cache-control': 'no-store' }); res.end(body);

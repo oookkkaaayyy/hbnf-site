@@ -15,12 +15,13 @@ export const SITES = {
     mustBeDark: true,
     id: 'mc', root: path.join(REPO, 'mc_v3/site'), mount: '/mission-control-local/', handler: mc.handler, ready: mcReady,
     pages: [
-      { path: 'index.html', name: 'dashboard', scenarios: ALL_MC, steps: [{ name: 'base' }, { name: 'more', click: '#advBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'text', click: '#txBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'round', click: '#rdBtn', scope: '.sheet.open .sp', close: '.sx' }] },
+      { path: 'index.html', name: 'dashboard', fit: true, scenarios: ALL_MC, steps: [{ name: 'base' }, { name: 'more', click: '#advBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'text', click: '#txBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'round', click: '#rdBtn', scope: '.sheet.open .sp', close: '.sx' }] },
       { path: 'messages.html', name: 'messages', scenarios: ['live', 'none'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
       { path: 'play/index.html', name: 'arcade', scenarios: ['live', 'nocart'], steps: [{ name: 'gate' }, { name: 'pick', actions: [{ fill: '#gi', value: 'Maximiliano Fernandez' }, { press: 'Enter' }, { wait: 600 }] }, { name: 'leaderboard', actions: [{ click: '#lbb' }, { wait: 600 }] }] },
       { path: 'guest/index.html', name: 'guest', scenarios: ['live', 'nocart'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
       { path: 'stats/index.html', name: 'stats', scenarios: ['live', 'nointernet'], steps: [{ name: 'base' }, { name: 'hub', clickEach: 'button[data-h]' }, { name: 'tab', clickEach: 'button[data-t]' }, { name: 'profile', only: ['live'], actions: [{ click: 'button[data-h=pl]' }, { wait: 300 }, { click: 'a.pc' }, { wait: 500 }], scope: '.hbp', close: '.hbp [data-act=close]' }] },
-      { path: 'admin/index.html', name: 'admin', scenarios: ['live'] },
+      { path: 'admin/index.html', name: 'admin-nokey', scenarios: ['live'] },
+      { path: 'admin/index.html', query: '?guardkey=1', name: 'admin', scenarios: ['live', 'nointernet'] },
       { path: 'classic.html', name: 'classic-redirect', scenarios: ['live'], noLarge: true },
       { path: 'games.html', name: 'games-redirect', scenarios: ['live'], noLarge: true },
       { path: 'v2/index.html', name: 'v2-redirect', scenarios: ['live'], noLarge: true },
@@ -55,7 +56,14 @@ SITES.lr = {
 // DYE_ROOT=/path/to/hbnf-disc-dye-preview/dist  node scripts/layout_guard/guard.mjs --site dye
 SITES.dye = {
   id: 'dye', root: process.env.DYE_ROOT || '/home/claude/hbnf-disc-dye-preview/dist', mount: '/', handler: live.handler, settle: 900, optional: true,
-  pages: [{ path: 'index.html', name: 'studio', scenarios: ['live'] }],
+  pages: [{ path: 'index.html', name: 'studio', scenarios: ['live'], steps: [
+    { name: 'layers' },
+    { name: 'tab', clickEach: '#tabs button' },
+    { name: 'tab-disc-champion', actions: [{ click: '#tabs button[data-t=disc]' }, { click: 'button[data-act=plastic][data-id=champion]' }, { click: 'button[data-act=light][data-id=back]' }] },
+    { name: 'add-menu', actions: [{ click: '#tabs button[data-t=layers]' }, { click: 'button[data-act=addtoggle]' }] },
+    { name: 'add-ice', actions: [{ click: 'button[data-act=addlayer][data-t=ice]' }] },
+    { name: 'picker', actions: [{ click: 'button[data-act=dyeadd]' }], scope: '#sheet', close: '#px' },
+  ] }],
 };
 
 // What hbnightflyers.com actually serves (live-snapshot/ is the recorded live asset set; the repo-root pages are NOT what is deployed).

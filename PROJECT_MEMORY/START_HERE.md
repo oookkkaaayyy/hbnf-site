@@ -13,7 +13,8 @@ This folder is the single source of truth for Andrew's four connected projects: 
 7. Anything a session creates that a future session may need (source, scripts, binaries, build inputs, exports) must be saved to GitHub or Drive and its path logged in INVENTORY.md. Never leave it only in a chat or sandbox.
 8. Do not copy data that is retrievable from Supabase, GitHub, Cloudflare or Drive onto Andrew's Mac. Mirror nothing needlessly.
 9. Never put secrets, tokens or keys in this folder. Name the secret and where it lives, never its value.
-10. Honest status: never overstate what a tool, test or Andrew can do. If unsure about intended outcome, check DECISIONS before asking Andrew; ask only when DECISIONS is silent.
+10. CHAT LENGTH: every chat applies HANDOFF_PROTOCOL.md. When a trigger fires (long transcript, compaction, major checkpoint), do the handoff audit yourself, pass the cold-start test, then tell Andrew `Handoff ready. Start a new chat now.` with the new-chat prompt. Andrew will not do this on his own; you must prompt him. Never let a chat run past the HARD trigger.
+11. Honest status: never overstate what a tool, test or Andrew can do. If unsure about intended outcome, check DECISIONS before asking Andrew; ask only when DECISIONS is silent.
 11. UI WORK: before any UI change, redesign or UI status claim run the layout guard (`npm run guard:layout` in hbnf-site; scripts/layout_guard/README.md). It must exit 0 and its summary line goes in the report. New pages and states are added to scripts/layout_guard/sites.mjs in the same change. Mission Control deploys go through mc_v3/deploy_gate.sh.
 
 ## CHANGE DISCIPLINE (document as you go, enforced)
@@ -25,6 +26,8 @@ This folder is the single source of truth for Andrew's four connected projects: 
 - ONE ledger: LEDGER.md here is canonical. Drive COORDINATOR_STATE, HBNF_MASTER_INDEX and AKS STATE pages are secondary and defer to it. HISTORY_BACKFILL.md holds the Nov 10-21 timeline.
 
 ## FILES
+- HANDOFF_PROTOCOL.md: when and how a chat hands off to a new chat; prompt template.
+- WHERE_THINGS_ARE.md: artifact index (paths, hosts, hashes, rollbacks). handoffs/NEXT_SESSION.md: current resume note.
 - OWNER_RULES.md: how Andrew wants work done (style, copy, cost, communication, safety).
 - LEDGER.md: current truth per lane: done (with date and evidence), open, blocked. Rewritten each session.
 - DECISIONS.md: append-only dated decisions and requirements Andrew has stated.
@@ -44,6 +47,7 @@ This folder is the single source of truth for Andrew's four connected projects: 
 - ChatGPT: project instructions contain the pointer text in OWNER_RULES.md section "Paste for ChatGPT".
 
 ## RESUME IN 5 MINUTES (fresh chat)
+0. Read handoffs/NEXT_SESSION.md and WHERE_THINGS_ARE.md first.
 1. Read LEDGER.md section 0 (live snapshot) and your lane section (1 HBNF, 2 Cart, 3 LR, 4 D&U); skim DECISIONS.md newest 40; INVENTORY.md for ids and deploy runbooks; BACKLOG.md for what is next.
 2. Verify the snapshot is still true with one read-only call per system: Cloudflare workers list, Supabase cron (cron.job_run_details), local-roots and hbnf-site open PRs/issues, Opal/Elite reachability via the Mac (device_bash).
 3. Hard bans: no deploy of hbnf-site to worker hbnf; no overwrite of Opal admin/index.html; no live taps on the cart beyond existing e2e tests; local-roots is public (no secrets or business-private details); other agents own the LR event pipeline and the dye predictor.

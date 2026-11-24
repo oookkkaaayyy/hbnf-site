@@ -8,7 +8,7 @@ VER="${1:-}"
 echo "== layout guard (Mission Control, full device matrix) =="
 node scripts/layout_guard/guard.mjs --site mc --full --max-shots 40
 echo "== asset versions =="
-vs=$(grep -rhoE '(family|arcade|dash)\.css\?v=[0-9]+|(cart|controls|dash|sheet|arcade)\.js\?v=[0-9]+' mc_v3/site --include=*.html | grep -oE '[0-9]+$' | sort -u)
+vs=$(grep -rhoE '(family|arcade|dash)\.css\?v=[0-9]+|(cart|controls|dash|sheet|arcade|fit)\.js\?v=[0-9]+' mc_v3/site --include=*.html | grep -oE '[0-9]+$' | sort -u)
 echo "versions in html: $vs"
 [ "$(echo "$vs" | wc -l)" -eq 1 ] || { echo "FAIL: mixed asset versions"; exit 1; }
 [ -z "$VER" ] || [ "$vs" = "$VER" ] || { echo "FAIL: html uses v=$vs, expected v=$VER"; exit 1; }
