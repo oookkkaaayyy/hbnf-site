@@ -183,3 +183,9 @@ OPEN
 - Read-only UDisc Map Manager capture added 13 previously absent main-hole point-list records to `course_geometry/points_partial.csv`; total 103 rows: 96 entries across the 18 active main-hole lists and 7 Glo targets. The 14 Glo tees and 3 Glo target positions remain owner-deferred.
 - The 13 added points have no EPQS elevations and are not yet present in route graph or matrices; route outputs must not be treated as covering them until regenerated. UDisc overview totals (40 tees/69 target positions) are not reconciled to repeated/shared point-list entries.
 - Only owner-confirmed route start remains the Goldenwest course-side shop/holes lot. No Map Manager writes occurred.
+
+
+## 2026-11-24 geometry and route refresh
+- Captured 13 previously absent main-hole list records read-only; `points_partial.csv` now contains 103 coordinate records (96 main-hole point-list entries and 7 previously captured Glo targets). Added EPQS raster 60725 elevations at 1 m resolution for all 13.
+- Refreshed `walking_graph.json`, `walking_distance_matrix.json`, and `walking_time_matrix.json` to include 103 points plus the single allowed Goldenwest course-side start. New points use straight-line connectors to nearest OSM walking-network nodes; connectors are provisional/unverified. The graph has 721 nodes and 726 edges.
+- UDisc overview counts (40 tees, 69 target positions) remain unreconciled to per-hole/shared elements. Glo capture remains owner-deferred: 14 tees and 3 target positions not captured. No Map Manager writes occurred.
