@@ -20,3 +20,6 @@ DONE this chat: handoff system (PR 188, 334 merged); MC v73 LIVE on Opal; PR 183
 - Worktree laneb-g74 at hbnf-g74b was behind remote; always fetch and check HEAD..origin/<branch> before merging.
 - Claude Code Stop hook now also runs handoff-check.sh; at hard length it blocks stop until the audit is done.
 - Andrew's rules: no em dashes, results-first short replies, copy text in code blocks.
+
+## Cold-start test (2026-11-24)
+Passed 10 of 10 questions, each sourced to a file. One conflict to resolve before the security revoke: LEDGER section 0 lists hbnf_cart_bridge_report_v1 among 24 anon-executable functions called intentional, while SECDEF_AUDIT treats it as a finding. Revoking blindly could break the cart bridge: first read how the bridge authenticates (Cloudflare worker or cart code), then decide; do not revoke without verifying.
