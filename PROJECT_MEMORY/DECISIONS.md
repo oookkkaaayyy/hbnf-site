@@ -184,3 +184,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-23 21:30 PT | hblive label-wraps fixed at shared CSS: buttons, pills and dash-actions nowrap, their flex rows wrap, header pill spans the grid; glow week pill is the one deliberate data-lg-wrap exemption (long date at large text) | PR 183
 
 2026-11-24 | Sprint conductor trigger trig_013hLTPaPR1dt6VE5UuCfMNV disabled indefinitely until Andrew explicitly restarts it; font is licensed (not free), keep one copy at Mac work/fonts | Andrew, live chat
+
+2026-11-24 | hbnf_cart_bridge_report_v1 NOT revoked: edge logs show 4118 successful calls in 24h from the Opal bridge (curl/7.63.0) beside 92k desired_v1 calls; the key role could not be read from logs, so a revoke could stop live cart state reporting. Revoke SQL stays unrun in SECDEF_AUDIT_20261123.sql; next step is to read the key from the Opal bridge script, or add a p_secret check.
