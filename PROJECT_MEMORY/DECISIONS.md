@@ -193,3 +193,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 
 2026-11-23 | HBNF course planner capture boundary | Andrew: redesigned Map Manager can be explored to identify coordinates, but NO EDITS; proceed efficiently and avoid wasted exploration. Captured read-only coordinate method; complete dataset/graph still pending. | Andrew, current chat
+
+2026-11-24 | HBNF course geometry capture | Andrew reaffirmed that point coordinates are available through each point's Edit > Advanced panel and authorized continuing read-only extraction. Do not save or edit Map Manager records. Retrieved 90/109 coordinates before browser automation disconnected; 19 remain. | Andrew, current chat | Map Manager remained unmodified
