@@ -56,3 +56,4 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Watchdog logger | Mac | ~/local-roots/work/watchdog | running | csv and incidents log | n/a |
 | Opal netwatch patch | Opal 192.168.77.1 | /root/hbnf_netwatch.sh, backup .bak_20261124, health log /root/hbnf_health.log, syslog /root/syslog.persist | 2026-11-24 | ssh with work/opal_patch/keys/opal_id (ssh-rsa) | cp backup back, /etc/init.d/hbnf-netwatch restart |
 | Cart config backups | Mac | ~/local-roots/work/elite_cfg_pre_g75a.json, elite_cfg_pre_g75_ab.json | AGC0 gain20 squelch3 | file | POST /json/cfg |
+- Cart matrix g80/g81 work (2026-11-24): session note PROJECT_MEMORY/sessions/2026-11-24_a3_a7_baseline_blocked.md (PR 210); Mac sources and binaries under ~/local-roots/work/elite_618wl_prep/src_g27 and ~/local-roots/work/matrix_tuning/g75/g80_src; rollback matrix_elite_g79c.bin.
