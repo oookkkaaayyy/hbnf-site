@@ -193,3 +193,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 
 2026-11-24 | Matrix audio | Owner: tell him exactly what physical conditions a test needs before running it (replay tests need none; mic tests need quiet room or defined music level); quiet-room mic floor reads zero at squelch 3 (valid reading taken 23:57 to 23:58 PT). Owner granted full Spotify and computer control, no external communication, no cost, no autonomous audible music (alert first, cart speakers need Bluetooth). Decision: keep g77 on the cart (brightness fix) pending re-measure of onset alignment. Decision: Opal netwatch nudge made conservative; persistent log enabled to find the reboot cause.
+
+2026-11-24 | HBNF course geometry | Andrew reaffirmed that every target/tee exposes coordinates through Edit > Advanced and instructed us to proceed. Keep Map Manager read-only; do not save edits. Partial capture contains 90/109 coordinates; remaining 19 Glo points. | Andrew, current chat
