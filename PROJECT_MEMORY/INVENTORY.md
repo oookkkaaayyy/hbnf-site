@@ -130,3 +130,10 @@
 - `.github/workflows/course-layout-regressions.yml`: runs those checks on relevant PRs and pushes. Rollback is revert of the planner-hardening commit.
 
 - AKS Canonical Registry record `AKS-REC-000121` documents HBNF layout design and light-guide safeguards; GitHub Actions verification run `45561759053` passed for commit `384cb054e946a46ed2d3179bec8fe9d6ee6164f7`.
+
+
+## Glow geometry contract (2026-11-24)
+- Contract: data/glow/CONTRACT.md (schema v2); canonical position and historical-layout records under data/glow/geometry/; stats remain Claude-owned at data/glow/stats/.
+- Validator: PROJECT_MEMORY/course_geometry/validate_glow_geometry.py (standard library, manual/CI-free). No stats data existed at ingestion.
+- Readable guide evidence: Drive IDs 15XXiq9zOdksMA_d2vHnLnns3YShil5jl, 1U6h-PAoVsUc3vP7XQ3_pt0_JtxuLhkii, 1q7Dp6-KNiox6cnEE6PHw5NLodXOK4FNc, 1veh1BO8anuYPGBPBZ1lfnvvw46RBdcva4l_id4XJko8. Unreadable/insufficient dates are enumerated in PROJECT_MEMORY/course_geometry/README.md.
+- Duplicate output alias: optimized_glo_light_guide_2026-11-24.md points to optimized_glo_layout_2026-11-24.md; canonical full content retained.
