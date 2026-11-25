@@ -1,3 +1,25 @@
+# NEXT SESSION HANDOFF (rewritten 2026-11-25 00:30 PT, end of the Glow round 2026-11-24 session)
+
+Read first: START_HERE.md, OWNER_RULES.md, LEDGER.md (top entries 2026-11-24), DECISIONS.md, sessions/2026-11-24_*.md.
+
+## DONE this session (do not rebuild)
+- Glow round automation: payouts, names, tags runbook, hbnf_matrix_feed_v2 TAGS block (auto 60 s to 45 min after last score, independent of admin toggle), MC dash v75, firmware g84d (TAGS loop, winner highlight, pixel fit, clip guard; rollback matrix_elite_g83a_candidate.bin).
+- Actions: layout guard PR-only, docs/data skip, Playwright cache (PR 229, 235); course-layout-regressions PR-only (PR 232); weekly full guard and pre-push hook (PR 237, verify merged).
+- Supabase: cart upsert throttle (40 s), cron checks 30 min / hourly, Disk IO not yet re-measured in dashboard.
+- Opal Wi-Fi: hbnf_netwatch v3 monitor only (backup hbnf_netwatch.sh.pre_v3_20261125); gl-repeater is the single uplink controller (scan 300 s, switch 120 s, applies after repeater restart). Course uplink = iPhone hotspot HBNFHotspot, home = Frontier3920. Root cause of iPad jumping to hotspot: netwatch wifi reload plus AP channel following uplink (48 to 36) at 21:21 on 2026-11-24.
+- Safari hole repository: coordinator chat owns it (PR 236 Claude stats/encyclopedia, PR 233 Codex geometry). Skins and Main-layout rounds excluded; 2026-11-03 is a Safari round.
+
+## OPEN (owner-confirmed or unfinished)
+1. Matrix: owner saw TAGS and says it looks right; more display and audio optimization still wanted (see below).
+2. iPad: Auto-Join Hotspot must be Never on iPad mini (owner forgot the hotspot network once). Verify gl-repeater values after next Opal reboot and that AP stays on channel with uplink changes.
+3. Supabase: re-measure cart_device_observed writes and Disk IO; Cloudflare heartbeat move deferred (DECISIONS).
+4. Cart: A4 lead alignment, MC v74 iPad and guest layout check, audio rework, AGC config discrepancy (LEDGER g73 line vs cart), superseded bins g82a..g, g82_pad*, g80*, g81a..d, PR 195 and 203 and 210 state, underglow watchdog after g84 flash.
+5. HBNF: wire hbnf_buy_tag_v1 to an admin caller, durable unsent-draft queue on /glow, ace pot round-number target, Supabase quota banner (restrictions from 09 Dec 2026), hbnf_cart_bridge_report_v1 revoke not run.
+6. Safari repository: merge PR 236 when green; Codex PR 233 is draft (12 historical layout sources unreadable); recover per-round scores from UDisc for Safari rounds with guides.
+7. Other lanes (D&U dye accuracy, Local Roots data quality, 31 stale local-roots draft PRs, PR 197 docs).
+
+
+----- previous handoff (2026-11-24 11:45) -----
 # NEXT SESSION HANDOFF (rewritten 2026-11-24 11:45 PT, after g83a and the first audible Auto test)
 
 Read first: START_HERE.md, OWNER_RULES.md, sessions/2026-11-24_a3_a7_baseline_blocked.md.
