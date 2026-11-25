@@ -27,7 +27,7 @@
     "18 short to 18",
     "10 reg to 9"
    ],
-   "note": "No UDisc event id found; not scored."
+   "notes": "No UDisc event id found; not scored."
   },
   "2025-12-02": {
    "name": "12:2 Glow Layout",
@@ -53,7 +53,7 @@
     "18 short to 18",
     "10 main to 9"
    ],
-   "note": "Guide reads '1 main to practice'; transcribed as long practice (1 main always targeted practice 3). No UDisc event id found; not scored."
+   "notes": "Guide reads '1 main to practice'; transcribed as long practice (1 main always targeted practice 3). No UDisc event id found; not scored."
   },
   "2025-12-09": {
    "name": "12/9/25 Glow Layout",
@@ -229,7 +229,7 @@
     "16 main to Practice 3 (par 4)",
     "Path near 16 long to Practice 1"
    ],
-   "note": "Hole 8 par 4 taken from the UDisc layout (guide left it unmarked); total matches UDisc 60."
+   "notes": "Hole 8 par 4 taken from the UDisc layout (guide left it unmarked); total matches UDisc 60."
   },
   "2026-03-03": {
    "name": "3.3.26 Glow Layout",
@@ -279,7 +279,8 @@
     "12 main to Practice 4",
     "Path by 16's basket to Practice 1",
     "1 main to Practice 3 (CTP)"
-   ]
+   ],
+   "owner_par_confirmed": "2026-11-25: owner confirmed hole 3 (5 main to 13) is par 4; UDisc layout par differs"
   },
   "2026-05-23": {
    "name": "5.23.26 Monthly Glow Layout",
@@ -403,8 +404,9 @@
     "8 main → 1",
     "9 short → Practice 2 (tall)",
     "Parking lot → 9",
-    "1 main → 7 (par 4)"
-   ]
+    "1 main → 7"
+   ],
+   "owner_par_confirmed": "2026-11-25: owner confirmed hole 18 (1 main to 7) was par 3; holes 1, 5, 11 par 4"
   },
   "2026-11-24": {
    "name": "HB Glow Dubs 11.24.26 (UDisc layout 150408)",
