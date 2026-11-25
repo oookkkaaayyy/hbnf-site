@@ -138,3 +138,9 @@ button,select,input,textarea{min-height:44px}
 @media(max-width:560px){.hero-v6{gap:8px}.hero-v6 h1{font-size:clamp(1.35rem,6vw,1.65rem);letter-spacing:-.035em}.truth-badge{font-size:.64rem;padding:7px 8px}.cart-commands .sub-controls>button{min-height:44px;margin:8px 0}}
 @media(max-width:560px){.vibe-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.vibe-option{min-height:54px;padding:10px 6px!important}.vibe-option strong{font-size:.82rem;letter-spacing:-.02em}.vibe-option[data-vibe="cosmic"]{grid-column:auto;width:auto;justify-self:stretch}.quick-brightness-grid{gap:8px}.quick-brightness .device{padding:10px}.quick-brightness .range-head{font-size:.9rem}}
 @media(max-width:350px){.vibe-options{grid-template-columns:repeat(2,minmax(0,1fr))}.vibe-option[data-vibe="cosmic"]{grid-column:auto;width:auto}}
+/*label-fit*/
+.cart-commands .row{grid-template-columns:repeat(auto-fit,minmax(min(7.5em,100%),1fr))!important}
+.cart-commands .row>button{white-space:nowrap}
+@media(max-width:560px){.vibe-options{grid-template-columns:repeat(auto-fit,minmax(min(6.6em,100%),1fr))!important}}
+.vibe-option{overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
+.vibe-option strong{overflow-wrap:normal!important;word-break:normal!important}
