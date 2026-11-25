@@ -106,6 +106,7 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
       const n = await pg.locator(s.clickEach).count();
       for (let i = 0; i < n; i++) await doStep(s.name + i, async () => { await pg.locator(s.clickEach).nth(i).click({ timeout: 12000 }); });
     } else if (s.click) {
+      if (s.optional && !(await pg.locator(s.click).first().isVisible().catch(() => false))) continue; // control only exists at some viewports
       if (await pg.locator(s.click).first().isDisabled().catch(() => false)) continue; // disabled controls (e.g. cart offline) cannot open sheets
       await doStep(s.name, async () => { await pg.locator(s.click).first().click({ timeout: 12000 }); }, s.scope);
       if (s.close) { await pg.locator(s.close).first().click({ timeout: 1500 }).catch(async () => { await pg.keyboard.press('Escape').catch(() => {}); }); await sleep(150); }

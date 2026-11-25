@@ -143,3 +143,5 @@
 - scripts/glow/refresh.py, .github/workflows/glow-refresh.yml: regenerate and mirror hole outputs from stored scores (no Supabase).
 
 - scripts/glow/layout_grade.py, data/glow/stats/layout_grades.json: layout grader (Layout Studio core).
+
+- Layout Studio: local-roots app/public/hbnf-holes/studio/ (index.html, studio.js), URL /hbnf-holes/studio/. Reads hole_encyclopedia.json.
