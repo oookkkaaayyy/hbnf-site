@@ -97,10 +97,20 @@ def main(out_paths):
             return named.get("Temp by 6"), "a"
         return None, None
 
+    pins = {}
+    pp = os.path.join(GEO, "owner_pins.json")
+    if os.path.exists(pp):
+        for pid, (la, lo) in json.load(open(pp)).items():
+            pins[pid] = "pin:" + pid
+            xy["pin:" + pid] = [float(la), float(lo), 0.0]
     holes = {}
     for h in enc:
         pk, pf = pad(h["pad_id"])
         bk, bf = bsk(h["basket_id"])
+        if h["pad_id"] in pins:
+            pk, pf = pins[h["pad_id"]], "v"
+        if h["basket_id"] in pins:
+            bk, bf = pins[h["basket_id"]], "v"
         if pk and bk and xy.get(pk) and xy.get(bk):
             holes[h["hole_id"]] = {"p": pk, "b": bk, "pf": pf, "bf": bf, "n": h["stats"].get("team_holes") or 0,
                                    "avg": h["stats"].get("avg_strokes"), "par": h.get("par") or 3}
