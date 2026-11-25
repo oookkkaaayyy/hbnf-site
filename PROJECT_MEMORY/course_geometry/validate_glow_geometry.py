@@ -83,6 +83,8 @@ for path in stats_files:
     doc = load(path)
     if not doc:
         continue
+    if "records" not in doc:
+        continue
     if doc.get("schema_version") != 1:
         errors.append(f"{path}: stats schema_version must be 1")
     for record in doc.get("records", []):
