@@ -239,3 +239,6 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 ## 2026-11-25 hole log live
 - hbnf-site PR 236 and local-roots PR 335 merged. Page live at localrootsdg.com/hbnf-holes/. Layout guard (lr, holes): 27 runs, 0 failures.
 - Open: 11-03 guide, scores for 04-18..10-24, 11-17 par mismatch, 11-24 holes 2/3, automation (D), PR 231 disposition, durability items.
+
+## 2026-11-25 scores backfill
+- Ingested UDisc per-hole scores for 12 earlier Safari rounds; transcribed 7 guides. Unresolved with no guide found: 2026-11-03, 08-22, 09-19; 02-10 guide is an uncatalogued .pkgf. Mac folder access request was denied; not circumvented. par mismatches flagged: 02-24, 03-03, 04-18, 11-17.
