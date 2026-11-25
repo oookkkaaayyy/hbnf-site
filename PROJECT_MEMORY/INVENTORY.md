@@ -109,7 +109,7 @@
 ## HBNF Glo layout and light guide (2026-11-24)
 - `PROJECT_MEMORY/course_geometry/optimized_glo_layout_2026-11-24.md`: Andrew's exact 18-hole Glo order, superseding the previous proposed order; target variants/distances not named in his request are flagged for UDisc confirmation.
 - `PROJECT_MEMORY/course_geometry/optimized_glo_light_guide_2026-11-24.md`: one-person 28-position checkbox list and two-person no-duplicate split; routing is organized by hole sequence, not a measured shortest-walk route.
-- Google Doc copy `11/24/26 Glo Layout & Light Placement Guide (Draft)`, ID `1oRkPXCbLf6rcf22FhTYx97ZP3G8pGx_RwgKa4p0oV8E`; copied from owner-edited template `11.17.26 Glow Light Placement Guide (1 Person)`, ID `1bVD5G_XKRNZmFWJL3R1StvDIH-O6bT31bQCykyhmH9o`. Original remains unchanged.
+- Google Doc `11/24/26 Glo Light Placement Guide`, ID `17WZTszIwtapUpR9METI9y2Mv7lGoShgEFpDFbuPmNrE`; copy of owner-edited `11.17.26 Glow Light Placement Guide (1 Person)`, ID `1bVD5G_XKRNZmFWJL3R1StvDIH-O6bT31bQCykyhmH9o`. Preserves the two-tab table template; original remains unchanged. Earlier plain-text draft copy was trashed.
 
 - HBNF social media protocol: `PROJECT_MEMORY/social_media/HBNF_SOCIAL_POST_FRAMEWORK.md` (reference-first gates, concise copy, used-reference starter index; created on branch social-media-framework-20261124).
 - `PROJECT_MEMORY/course_geometry/points_partial.csv`: Practice 4 (memorial) refined from UDisc Advanced to 33.6982482, -118.0066195; EPQS elevation refreshed to 12.448874474 m. Graph point p86 updated; remaining Glo coordinate capture is open due to intermittent stale/blank UDisc panels.
