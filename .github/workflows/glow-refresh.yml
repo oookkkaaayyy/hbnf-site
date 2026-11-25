@@ -1,0 +1,32 @@
+name: glow-refresh
+on:
+  push:
+    branches: [main]
+    paths: ['data/glow/stats/scores.json', 'data/glow/stats/layouts.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: glow-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/glow/refresh.py
+      - id: diff
+        run: |
+          if git diff --quiet; then echo changed=false >> "$GITHUB_OUTPUT"; else echo changed=true >> "$GITHUB_OUTPUT"; fi
+      - if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          b=glow-refresh/${GITHUB_SHA::8}
+          git config user.name "glow-refresh"; git config user.email "noreply@github.com"
+          git checkout -b "$b"; git add -A holes data/glow/stats
+          git commit -m "Regenerate hole outputs from stored scores"
+          git push origin "$b"
+          gh pr create --base main --head "$b" --title "Regenerate hole outputs" --body "Automated rebuild from stored scores. No Supabase access." || echo "PR creation not permitted; branch pushed"

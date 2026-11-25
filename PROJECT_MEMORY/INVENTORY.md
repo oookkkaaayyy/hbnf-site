@@ -139,3 +139,5 @@
 
 ## Safari Hole Repository (2026-11-25)
 - data/glow/CONTRACT.md; data/glow/stats/{layouts,scores,hole_encyclopedia,hole_log_public}.json; scripts/glow/{hole_ids,build_hole_stats}.py; tests/test_hole_stats.py; .github/workflows/glow-stats.yml; holes/ (page source). Live mirror: local-roots app/public/hbnf-holes/. Codex prompt: PROJECT_MEMORY/handoffs/CODEX_geometry_ingestion_prompt.md.
+
+- scripts/glow/refresh.py, .github/workflows/glow-refresh.yml: regenerate and mirror hole outputs from stored scores (no Supabase).
