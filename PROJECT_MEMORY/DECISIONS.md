@@ -203,3 +203,9 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-24 | HBNF UDisc event layout | Andrew asked to change tonight's Layout Manager hole 8 tee from 17 Main to 17 Short, update its hole note, and ensure the layout shows Active. Saved 17 Short → Basket A on hole 8, 274 ft, par 3; note “8. 17 short to 8”; layout 150408 reads Active. | Andrew, current chat; UDisc readback | restore 17 Main and note “8. 17 to 8”
 
 2026-11-24 | HBNF planner quality contract | The planner’s purpose is to independently design and optimize creative, compelling layouts and usable light guides, not only capture coordinates. The 2026-11-24 errors must become executable acceptance checks. Owner/live mismatches, uncertain tee/basket identities, unsupported Active/safety claims, inventory/reuse errors, unsafe card starts, and guide omissions block delivery. Absolute zero-error guarantees are not technically supportable; known failure classes must fail closed and unknown evidence must be labeled. | Andrew, current request | revert planner-hardening commit; no UDisc edits
+
+## Safari hole repository
+2026-11-24 | Safari holes (custom Glow pad-to-basket pairings) are the unit of the hole repository, not dates. Skins rounds and standard Main-layout rounds (2026-11-10, UDisc layout 14840) are excluded from Safari hole stats; 2026-11-03 is a real Safari round. Stats owned by Claude (data/glow/stats), geometry by ChatGPT (data/glow/geometry), handoff only via PRs, keyed by hole_id and position_id | owner message 2026-11-25
+2026-11-24 | Matrix TAGS display triggers from score activity, not the admin complete toggle; loops continuously with winner highlight | owner message
+2026-11-24 | Text fit is enforced in firmware (pixel-fit trim plus clip guard) for all Matrix text | owner message
+
