@@ -1,11 +1,9 @@
-name: Layout guard weekly full
-# One scheduled full matrix on main per week. Per-PR runs use the quick matrix. Failure creates at most one email per week.
+name: Layout guard full (manual)
+# Manual only. The weekly schedule was removed 2026-11-25 to protect the free Actions allowance (about 30 minutes per run).
 on:
-  schedule:
-    - cron: "41 10 * * 1"
   workflow_dispatch:
 concurrency:
-  group: layout-guard-weekly
+  group: layout-guard-full
   cancel-in-progress: true
 jobs:
   full:

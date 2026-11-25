@@ -1,0 +1,8 @@
+# 2026-11-25 GitHub Actions minutes exhausted (verified in the signed-in built-in browser)
+
+- Evidence: github.com/settings/billing: Actions compute $12.00 used of $12.00 included, billed $0 (spending limit $0, so jobs refuse to start: checks fail in 2 s with no steps). Included usage resets in 6 days (Dec 1). Usage by day: Nov 24 $7.84, Nov 25 $2.04 of a $26.72 gross month (local-roots $14.72 is covered by the public-repo discount, hbnf-site $12.00 consumed the whole allowance). Cause: the 12-minute layout guard ran on every push to many PRs from several chats on Nov 24 to 25.
+- No cost was incurred and none should be: do NOT raise the spending limit.
+- main is NOT enforced by rulesets or branch protection (private repo on GitHub Free: 'rulesets not enforced'), so failed or missing checks do not block merges. The PROJECT_MEMORY rule is by convention.
+- Changes (this PR): layout-guard.yml runs once for a non-draft PR when opened, reopened or marked ready, or when the label `guard` is added; not on every push. layout-guard-weekly.yml (added earlier today) is now manual only. Daily jobs live-backup and auto-log are cheap (about 20 s) and unchanged. course-layout-regressions is PR-only and unchanged.
+- Rules for every chat until Dec 1: open UI PRs as draft, push as often as needed, mark ready once (one 12-minute run); run `npm run guard:layout` locally (Mac, pre-push hook) before marking ready; merge without waiting for Actions while the allowance is exhausted, and say in the PR that the local guard passed. After Dec 1 the same rules keep usage near 125 runs per month at most.
+- Rollback: revert this PR.
