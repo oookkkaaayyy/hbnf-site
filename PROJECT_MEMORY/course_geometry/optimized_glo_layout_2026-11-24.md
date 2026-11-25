@@ -1,47 +1,95 @@
-# Optimized HBNF Glo layout draft
+# HBNF Glo layout and light placement guide — 2026-11-24
 
-**Read-only source reviewed:** UDisc “HB Glow Dubs 11.17.26” layout and current Main/Short layout pages, saved point table, walking graph, and owner-supplied Glo basket coordinates. This is a new recommendation; it was not written into UDisc or the existing Google Doc.
+Andrew's specified hole sequence, preserved exactly. Distances in feet where available; this request supplied no target variants or lengths beyond named practice/hanging positions, so unprovided details require UDisc confirmation.
 
-## Fixed four-hole stretch
+1. Main 1 → Practice 3 (CTP)
+2. Parking lot → hole 7
+3. Main 8 → hole 16
+4. Path by 16 → hole 11
+5. Main 12 → Hanging by 15
+6. Short 12 → hole 15
+7. Main 16 → hole 18
+8. Main 17 → hole 8
+9. Short 9 → hole 17
+10. Short 13 → hole 12
+11. Main 16 → hole 11
+12. Main 12 → hole 5
+13. Main 14 → hole 15
+14. Short 13 → hole 14
+15. Short 18 → hole 1
+16. Short 9 → hole 9
+17. Main 8 → Practice 4 (memorial)
+18. Path by 16 → Practice 1 (shop)
 
-These four pairings remain consecutive and in the exact requested order:
-1. **Path by 16 long tee → Basket A on hole 11 — 297 ft**
-2. **Main tee on hole 12 → Hanging by 15 pad — 229 ft**
-3. **Short tee on hole 12 → Basket B on hole 15 — 379 ft**
-4. **Main tee on hole 16 → Basket B on hole 18 — 413 ft**
+## One-person light placement — 28 unique positions
+Follow in order; confirm each numbered-hole target variant in UDisc.
 
-The first pairing and its 297 ft distance come from the saved UDisc Glo layout. The other three distances are straight-line estimates from saved coordinates; UDisc pairing eligibility is not confirmed.
+01 ☐ Main tee 1 | hole 1
+02 ☐ Practice basket 3 (CTP) | hole 1
+03 ☐ Goldenwest parking tee | hole 2
+04 ☐ Target hole 7 | hole 2
+05 ☐ Main tee 8 | holes 3,17
+06 ☐ Target hole 16 | hole 3
+07 ☐ Path by 16 tee | holes 4,18
+08 ☐ Target hole 11 | holes 4,11
+09 ☐ Main tee 12 | holes 5,12
+10 ☐ Hanging by 15 pad | hole 5
+11 ☐ Short tee 12 | hole 6
+12 ☐ Target hole 15 | holes 6,13
+13 ☐ Main tee 16 | holes 7,11
+14 ☐ Target hole 18 | hole 7
+15 ☐ Main tee 17 | hole 8
+16 ☐ Target hole 8 | hole 8
+17 ☐ Short tee 9 | holes 9,16
+18 ☐ Target hole 17 | hole 9
+19 ☐ Short tee 13 | holes 10,14
+20 ☐ Target hole 12 | hole 10
+21 ☐ Target hole 5 | hole 12
+22 ☐ Main tee 14 | hole 13
+23 ☐ Target hole 14 | hole 14
+24 ☐ Short tee 18 | hole 15
+25 ☐ Target hole 1 | hole 15
+26 ☐ Target hole 9 | hole 16
+27 ☐ Practice basket 4 (memorial) | hole 17
+28 ☐ Practice basket 1 (shop) | hole 18
 
-## Suggested 18-hole order
+12 tee/parking lights | 16 target/practice lights.
 
-| New hole | Tee → target | Throw (ft) | Source / note |
-|---:|---|---:|---|
-| 1 | Parkinglot tee → Basket A on hole 8 | 439 | UDisc saved Glow layout |
-| 2 | Main tee on hole 1 → Practice basket 3 (long, CTP) | 212 | UDisc saved Glow layout |
-| 3 | Main tee on hole 10 → Basket D on hole 9 | 205 | UDisc saved Glow layout |
-| 4 | Main tee on hole 1 → Basket B on hole 7 | 245 | UDisc saved Glow layout |
-| 5 | Short tee on hole 7 → Basket B on hole 18 | 274 | UDisc saved Glow layout |
-| 6 | Main tee on hole 15 → Basket C on hole 16 | 191 | UDisc saved Glow layout |
-| 7 | Path by 16 long tee → Basket A on hole 11 | 297 | UDisc saved Glow layout; tee coordinate is proxied for routing; PathBy16Long location is approximated at the midpoint of the captured Main/Short 16 tees for routing. |
-| 8 | Main tee on hole 12 → Hanging by 15 pad | 229 | Owner supplied target coordinates; throw distance direct-line estimate |
-| 9 | Short tee on hole 12 → Basket B on hole 15 | 379 | Owner requested pairing; throw distance direct-line estimate |
-| 10 | Main tee on hole 16 → Basket B on hole 18 | 413 | Owner requested pairing; throw distance direct-line estimate |
-| 11 | Short tee on hole 15 → Basket B on hole 6 | 230 | UDisc saved Glow layout |
-| 12 | Main tee on hole 12 → Basket A on hole 5 | 660 | UDisc saved Glow layout |
-| 13 | Main tee on hole 6 → Basket B on hole 15 | 231 | UDisc saved Glow layout |
-| 14 | Main tee on hole 18 → Basket B on hole 7 | 365 | UDisc saved Glow layout |
-| 15 | Main tee on hole 8 → Basket C on hole 16 | 227 | UDisc saved Glow layout |
-| 16 | Path by 16 long tee → Practice basket 1 (shop) | 270 | UDisc saved Glow layout; tee coordinate is proxied for routing; PathBy16Long location is approximated at the midpoint of the captured Main/Short 16 tees for routing. |
-| 17 | Main tee on hole 8 → Basket C on hole 1 | 270 | UDisc saved Glow layout |
-| 18 | Short tee on hole 9 → Practice basket 2 (tall) | 329 | UDisc saved Glow layout |
+## Two-person split
 
-## Route-flow result
+Start at Goldenwest course parking. Shared positions appear only once.
 
-The order keeps the four-hole block intact and orders the other holes around it using the saved walking network where connected, with straight-line fallback estimates where the network has no path. Best-found estimated walk sequence is about 14,505 ft including start/end; this is a planning estimate, not measured mileage.
+**Person 1 — holes 1–9 plus shared target on 15**
+01 ☐ Main tee 1 | hole 1
+02 ☐ Practice basket 3 (CTP) | hole 1
+03 ☐ Goldenwest parking tee | hole 2
+04 ☐ Target hole 7 | hole 2
+05 ☐ Main tee 8 | hole 3
+06 ☐ Target hole 16 | hole 3
+07 ☐ Path by 16 tee | hole 4
+08 ☐ Target hole 11 | hole 4
+09 ☐ Main tee 12 | hole 5
+10 ☐ Hanging by 15 pad | hole 5
+11 ☐ Short tee 12 | hole 6
+12 ☐ Target hole 15 | holes 6,13
+13 ☐ Main tee 16 | hole 7
+14 ☐ Target hole 18 | hole 7
+15 ☐ Main tee 17 | hole 8
+16 ☐ Target hole 8 | hole 8
+17 ☐ Short tee 9 | hole 9
+18 ☐ Target hole 17 | hole 9
 
-## Limits
+**Person 2 — remaining unique positions**
+01 ☐ Short tee 13 | holes 10,14
+02 ☐ Target hole 12 | hole 10
+03 ☐ Target hole 5 | hole 12
+04 ☐ Main tee 14 | hole 13
+05 ☐ Target hole 14 | hole 14
+06 ☐ Short tee 18 | hole 15
+07 ☐ Target hole 1 | hole 15
+08 ☐ Target hole 9 | hole 16
+09 ☐ Practice basket 4 (memorial) | hole 17
+10 ☐ Practice basket 1 (shop) | hole 18
 
-- The 14 unchanged pairings are retained from the existing UDisc Glo event layout; the 4-hole block uses the owner-specified pairings.
-- Path by 16 long is not present as a coordinate record. A midpoint proxy is used only to sort route stops; its exact coordinate is still needed for a precise walk guide.
-- Safety, exact throw corridors, and current UDisc eligibility for the four requested pairings have not been field-checked.
-- Source points and geometry remain in their stored units; displayed throws are feet.
+This two-person division is by numbered holes, not a measured shortest walking route. Confirm numbered-hole target variants before placing lights. Path-by-16 tee coordinate remains approximate for route planning. This guide does not change UDisc.
+

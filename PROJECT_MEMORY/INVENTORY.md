@@ -107,8 +107,8 @@
 - `PROJECT_MEMORY/course_geometry/provisional_18_hole_layout_2026-11-24.md`: provisional main-course 18-hole geometric recommendation and geographic order, displayed in feet; source candidates retain meters. Pair eligibility, obstacles, and actual walking continuity remain unverified.
 
 ## HBNF Glo layout and light guide (2026-11-24)
-- `PROJECT_MEMORY/course_geometry/optimized_glo_layout_2026-11-24.md`: proposed 18-hole Glo order in feet; contains Andrew's fixed four-hole block at holes 7–10, estimated custom throw lengths, retained public-layout pairings, and routing/eligibility/safety caveats.
-- `PROJECT_MEMORY/course_geometry/optimized_glo_light_guide_2026-11-24.md`: one-person and two-person light-placement routes using the established checkbox-stop format; travel and duration are estimated.
+- `PROJECT_MEMORY/course_geometry/optimized_glo_layout_2026-11-24.md`: Andrew's exact 18-hole Glo order, superseding the previous proposed order; target variants/distances not named in his request are flagged for UDisc confirmation.
+- `PROJECT_MEMORY/course_geometry/optimized_glo_light_guide_2026-11-24.md`: one-person 28-position checkbox list and two-person no-duplicate split; routing is organized by hole sequence, not a measured shortest-walk route.
 - Google Doc copy `11/24/26 Glo Layout & Light Placement Guide (Draft)`, ID `1oRkPXCbLf6rcf22FhTYx97ZP3G8pGx_RwgKa4p0oV8E`; copied from owner-edited template `11.17.26 Glow Light Placement Guide (1 Person)`, ID `1bVD5G_XKRNZmFWJL3R1StvDIH-O6bT31bQCykyhmH9o`. Original remains unchanged.
 
 - HBNF social media protocol: `PROJECT_MEMORY/social_media/HBNF_SOCIAL_POST_FRAMEWORK.md` (reference-first gates, concise copy, used-reference starter index; created on branch social-media-framework-20261124).

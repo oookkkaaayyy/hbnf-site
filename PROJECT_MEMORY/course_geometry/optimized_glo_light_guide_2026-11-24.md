@@ -1,94 +1,95 @@
-# HBNF Glo round | Light placement guide
+# HBNF Glo layout and light placement guide — 2026-11-24
 
-**Companion to the optimized Glo layout draft.** Follows the existing guide’s numbered checkbox stops and hole-served labels. New draft only; the 11/17/26 owner-edited Google Doc remains unchanged.
+Andrew's specified hole sequence, preserved exactly. Distances in feet where available; this request supplied no target variants or lengths beyond named practice/hanging positions, so unprovided details require UDisc confirmation.
 
-## One person
+1. Main 1 → Practice 3 (CTP)
+2. Parking lot → hole 7
+3. Main 8 → hole 16
+4. Path by 16 → hole 11
+5. Main 12 → Hanging by 15
+6. Short 12 → hole 15
+7. Main 16 → hole 18
+8. Main 17 → hole 8
+9. Short 9 → hole 17
+10. Short 13 → hole 12
+11. Main 16 → hole 11
+12. Main 12 → hole 5
+13. Main 14 → hole 15
+14. Short 13 → hole 14
+15. Short 18 → hole 1
+16. Short 9 → hole 9
+17. Main 8 → Practice 4 (memorial)
+18. Path by 16 → Practice 1 (shop)
 
-## One-person route
+## One-person light placement — 28 unique positions
+Follow in order; confirm each numbered-hole target variant in UDisc.
 
-WALKING ROUTE  |  FOLLOW IN ORDER
+01 ☐ Main tee 1 | hole 1
+02 ☐ Practice basket 3 (CTP) | hole 1
+03 ☐ Goldenwest parking tee | hole 2
+04 ☐ Target hole 7 | hole 2
+05 ☐ Main tee 8 | holes 3,17
+06 ☐ Target hole 16 | hole 3
+07 ☐ Path by 16 tee | holes 4,18
+08 ☐ Target hole 11 | holes 4,11
+09 ☐ Main tee 12 | holes 5,12
+10 ☐ Hanging by 15 pad | hole 5
+11 ☐ Short tee 12 | hole 6
+12 ☐ Target hole 15 | holes 6,13
+13 ☐ Main tee 16 | holes 7,11
+14 ☐ Target hole 18 | hole 7
+15 ☐ Main tee 17 | hole 8
+16 ☐ Target hole 8 | hole 8
+17 ☐ Short tee 9 | holes 9,16
+18 ☐ Target hole 17 | hole 9
+19 ☐ Short tee 13 | holes 10,14
+20 ☐ Target hole 12 | hole 10
+21 ☐ Target hole 5 | hole 12
+22 ☐ Main tee 14 | hole 13
+23 ☐ Target hole 14 | hole 14
+24 ☐ Short tee 18 | hole 15
+25 ☐ Target hole 1 | hole 15
+26 ☐ Target hole 9 | hole 16
+27 ☐ Practice basket 4 (memorial) | hole 17
+28 ☐ Practice basket 1 (shop) | hole 18
 
-01   ☐  Parkinglot tee  |  hole(s) 1
-02   ☐  Practice basket 2 (tall)  |  hole(s) 18
-03   ☐  Main tee on hole 1  |  hole(s) 2, 4
-04   ☐  Practice basket 1 (shop)  |  hole(s) 16
-05   ☐  Basket D on hole 9  |  hole(s) 3
-06   ☐  Main tee on hole 8  |  hole(s) 15, 17
-07   ☐  Basket C on hole 1  |  hole(s) 17
-08   ☐  Short tee on hole 9  |  hole(s) 18
-09   ☐  Basket A on hole 8  |  hole(s) 1
-10   ☐  Basket B on hole 7  |  hole(s) 4, 14
-11   ☐  Short tee on hole 7  |  hole(s) 5
-12   ☐  Basket B on hole 18  |  hole(s) 5, 10
-13   ☐  Main tee on hole 15  |  hole(s) 6
-14   ☐  Short tee on hole 12  |  hole(s) 9
-15   ☐  Hanging by 15 pad  |  hole(s) 8
-16   ☐  Basket A on hole 11  |  hole(s) 7
-17   ☐  Short tee on hole 15  |  hole(s) 11
-18   ☐  Main tee on hole 16  |  hole(s) 10
-19   ☐  Main tee on hole 18  |  hole(s) 14
-20   ☐  Basket B on hole 15  |  hole(s) 9, 13
-21   ☐  Basket A on hole 5  |  hole(s) 12
-22   ☐  Basket B on hole 6  |  hole(s) 11
-23   ☐  Main tee on hole 6  |  hole(s) 13
-24   ☐  Main tee on hole 12  |  hole(s) 8, 12
-25   ☐  Path by 16 long tee  |  hole(s) 7, 16
-26   ☐  Basket C on hole 16  |  hole(s) 6, 15
-27   ☐  Main tee on hole 10  |  hole(s) 3
-28   ☐  Practice basket 3 (long, CTP)  |  hole(s) 2
+12 tee/parking lights | 16 target/practice lights.
 
-14 BASKET LIGHTS  |  14 TEE LIGHTS
+## Two-person split
 
-## Two people
+Start at Goldenwest course parking. Shared positions appear only once.
 
-Each person starts and returns to Goldenwest parking. The split minimizes the estimated time until both finish, including an assumed one-minute light placement at each stop and walking at 3 mph. This gives Person 1 about 51 minutes for 23 lights and Person 2 about 53 minutes for 5 lights. The unequal stop counts reflect the longer travel to Person 2’s cluster. These are planning estimates, not observed times.
+**Person 1 — holes 1–9 plus shared target on 15**
+01 ☐ Main tee 1 | hole 1
+02 ☐ Practice basket 3 (CTP) | hole 1
+03 ☐ Goldenwest parking tee | hole 2
+04 ☐ Target hole 7 | hole 2
+05 ☐ Main tee 8 | hole 3
+06 ☐ Target hole 16 | hole 3
+07 ☐ Path by 16 tee | hole 4
+08 ☐ Target hole 11 | hole 4
+09 ☐ Main tee 12 | hole 5
+10 ☐ Hanging by 15 pad | hole 5
+11 ☐ Short tee 12 | hole 6
+12 ☐ Target hole 15 | holes 6,13
+13 ☐ Main tee 16 | hole 7
+14 ☐ Target hole 18 | hole 7
+15 ☐ Main tee 17 | hole 8
+16 ☐ Target hole 8 | hole 8
+17 ☐ Short tee 9 | hole 9
+18 ☐ Target hole 17 | hole 9
 
-## Person 1 route
+**Person 2 — remaining unique positions**
+01 ☐ Short tee 13 | holes 10,14
+02 ☐ Target hole 12 | hole 10
+03 ☐ Target hole 5 | hole 12
+04 ☐ Main tee 14 | hole 13
+05 ☐ Target hole 14 | hole 14
+06 ☐ Short tee 18 | hole 15
+07 ☐ Target hole 1 | hole 15
+08 ☐ Target hole 9 | hole 16
+09 ☐ Practice basket 4 (memorial) | hole 17
+10 ☐ Practice basket 1 (shop) | hole 18
 
-WALKING ROUTE  |  FOLLOW IN ORDER
+This two-person division is by numbered holes, not a measured shortest walking route. Confirm numbered-hole target variants before placing lights. Path-by-16 tee coordinate remains approximate for route planning. This guide does not change UDisc.
 
-01   ☐  Parkinglot tee  |  hole(s) 1
-02   ☐  Basket D on hole 9  |  hole(s) 3
-03   ☐  Short tee on hole 7  |  hole(s) 5
-04   ☐  Short tee on hole 12  |  hole(s) 9
-05   ☐  Basket A on hole 11  |  hole(s) 7
-06   ☐  Basket A on hole 5  |  hole(s) 12
-07   ☐  Basket B on hole 15  |  hole(s) 9, 13
-08   ☐  Main tee on hole 18  |  hole(s) 14
-09   ☐  Main tee on hole 16  |  hole(s) 10
-10   ☐  Short tee on hole 15  |  hole(s) 11
-11   ☐  Hanging by 15 pad  |  hole(s) 8
-12   ☐  Main tee on hole 15  |  hole(s) 6
-13   ☐  Basket B on hole 18  |  hole(s) 5, 10
-14   ☐  Basket B on hole 7  |  hole(s) 4, 14
-15   ☐  Basket A on hole 8  |  hole(s) 1
-16   ☐  Short tee on hole 9  |  hole(s) 18
-17   ☐  Basket C on hole 1  |  hole(s) 17
-18   ☐  Main tee on hole 8  |  hole(s) 15, 17
-19   ☐  Practice basket 1 (shop)  |  hole(s) 16
-20   ☐  Main tee on hole 1  |  hole(s) 2, 4
-21   ☐  Practice basket 2 (tall)  |  hole(s) 18
-22   ☐  Main tee on hole 10  |  hole(s) 3
-23   ☐  Practice basket 3 (long, CTP)  |  hole(s) 2
-
-12 BASKET LIGHTS  |  11 TEE LIGHTS
-
-## Person 2 route
-
-WALKING ROUTE  |  FOLLOW IN ORDER
-
-01   ☐  Basket B on hole 6  |  hole(s) 11
-02   ☐  Main tee on hole 6  |  hole(s) 13
-03   ☐  Main tee on hole 12  |  hole(s) 8, 12
-04   ☐  Path by 16 long tee  |  hole(s) 7, 16
-05   ☐  Basket C on hole 16  |  hole(s) 6, 15
-
-2 BASKET LIGHTS  |  3 TEE LIGHTS
-
-## Route assumptions
-
-- Start/end: the owner-confirmed Goldenwest shop/course parking lot.
-- Walking distance uses the saved OSM route matrix when a path exists; disconnected pairs use a conservative straight-line multiplier as a planning estimate, not a safe route.
-- “Path by 16 long tee” has no captured coordinate. For routing only, it is approximated by the midpoint of the known Main and Short hole-16 tees; replace with its exact position when available.
-- Light counts reflect unique positions in this draft: 14 basket lights and 14 tee lights (28 stops including the Goldenwest parking tee).
-- One-person estimate is about 92 minutes for 28 placements, assuming 3 mph walking and one minute per light. Connector fallbacks and the PathBy16Long proxy make all time estimates provisional.
