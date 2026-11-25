@@ -180,6 +180,31 @@
     "Path near 16 long to Practice 1"
    ]
   },
+  "2026-02-10": {
+   "name": "2.10.26 Glow Layout",
+   "source": "Drive 1v3z6CJamdqck2hAi7THPSAp8CeFPv0m- (pkgf preview)",
+   "scored": true,
+   "holes": [
+    "1 main to Practice 3",
+    "8 main to 14 (par 4)",
+    "7 short to 15",
+    "15 short to 11",
+    "12 main to 5 (par 4)",
+    "6 main to 14",
+    "15 short to 6",
+    "18 main to Practice 3 (par 4)",
+    "10 short to 7",
+    "17 short to 17",
+    "15 short to 1 (par 4)",
+    "1 short to 8",
+    "9 short to 9",
+    "Path by 9 to 12 (par 4)",
+    "16 short to 10",
+    "11 short to 11",
+    "16 main to Practice 4 (par 4)",
+    "Path near 16 long to Practice 1"
+   ]
+  },
   "2026-02-24": {
    "name": "2.24.26 Glow Layout",
    "source": "Drive 11G793PRJ8LWKksFbTmqc3VN0Z9gEX-3S",
@@ -413,7 +438,6 @@
  "unresolved_rounds": {
   "2026-11-03": "Safari round (UDisc layout HB Glow Dubs 11.3.26), scores stored; owner guide not found in Drive or Gmail; Pages guide files may exist only on the Mac (folder access request denied 2026-11-25)",
   "2026-08-22": "Safari round (UDisc layout HB Glow Dubs 8.22.26), scores stored; guide not in Drive (the Pages file created that day was later overwritten as the 10.24 guide)",
-  "2026-09-19": "Safari round (UDisc layout HB Glow Dubs 9.19.26), scores stored; guide not in Drive",
-  "2026-02-10": "Safari round, scores stored; guide exists in Drive as a .pkgf archive (1v3z6CJamdqck2hAi7THPSAp8CeFPv0m-), not yet transcribed"
+  "2026-09-19": "Safari round (UDisc layout HB Glow Dubs 9.19.26), scores stored; guide not in Drive"
  }
 }
