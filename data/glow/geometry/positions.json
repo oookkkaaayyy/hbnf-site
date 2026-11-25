@@ -766,7 +766,7 @@
       "elevation_m": 11.74982357
     },
     {
-      "position_id": "udisc:0AK2",
+      "position_id": "0AK2",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -785,7 +785,7 @@
       "elevation_m": 11.593985558
     },
     {
-      "position_id": "udisc:0BL6",
+      "position_id": "0BL6",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -804,7 +804,7 @@
       "elevation_m": 11.689711571
     },
     {
-      "position_id": "udisc:0yZj",
+      "position_id": "0yZj",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -823,7 +823,7 @@
       "elevation_m": 11.417869568
     },
     {
-      "position_id": "udisc:1d4k",
+      "position_id": "1d4k",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -842,7 +842,7 @@
       "elevation_m": 11.749539375
     },
     {
-      "position_id": "udisc:1JQf",
+      "position_id": "1JQf",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -861,7 +861,7 @@
       "elevation_m": 12.018654823
     },
     {
-      "position_id": "udisc:2gfV",
+      "position_id": "2gfV",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -880,7 +880,7 @@
       "elevation_m": 9.589162827
     },
     {
-      "position_id": "udisc:2Jw7",
+      "position_id": "2Jw7",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -899,7 +899,7 @@
       "elevation_m": 12.029091835
     },
     {
-      "position_id": "udisc:3eq7",
+      "position_id": "3eq7",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -918,7 +918,7 @@
       "elevation_m": 11.989751816
     },
     {
-      "position_id": "udisc:3vsF",
+      "position_id": "3vsF",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -937,7 +937,7 @@
       "elevation_m": 6.213129044
     },
     {
-      "position_id": "udisc:5f5N",
+      "position_id": "5f5N",
       "position_type": "basket",
       "label": "D",
       "physical_number": null,
@@ -956,7 +956,7 @@
       "elevation_m": 6.618159294
     },
     {
-      "position_id": "udisc:5fmj",
+      "position_id": "5fmj",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -975,7 +975,7 @@
       "elevation_m": 12.161064148
     },
     {
-      "position_id": "udisc:5on9",
+      "position_id": "5on9",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -994,7 +994,7 @@
       "elevation_m": 12.341491699
     },
     {
-      "position_id": "udisc:5uSx",
+      "position_id": "5uSx",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -1013,7 +1013,7 @@
       "elevation_m": 11.7786026
     },
     {
-      "position_id": "udisc:6aaF",
+      "position_id": "6aaF",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -1032,7 +1032,7 @@
       "elevation_m": 11.850328445
     },
     {
-      "position_id": "udisc:6vgQ",
+      "position_id": "6vgQ",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -1051,7 +1051,7 @@
       "elevation_m": 12.168363571
     },
     {
-      "position_id": "udisc:749W",
+      "position_id": "749W",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -1070,7 +1070,7 @@
       "elevation_m": 5.338159084
     },
     {
-      "position_id": "udisc:7MoX",
+      "position_id": "7MoX",
       "position_type": "basket",
       "label": "D",
       "physical_number": null,
@@ -1089,7 +1089,7 @@
       "elevation_m": 11.810921669
     },
     {
-      "position_id": "udisc:7pck",
+      "position_id": "7pck",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -1108,7 +1108,7 @@
       "elevation_m": 11.755205154
     },
     {
-      "position_id": "udisc:7UxD",
+      "position_id": "7UxD",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -1127,7 +1127,7 @@
       "elevation_m": 11.950731277
     },
     {
-      "position_id": "udisc:7vs0",
+      "position_id": "7vs0",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -1146,7 +1146,7 @@
       "elevation_m": 11.593235016
     },
     {
-      "position_id": "udisc:8twa",
+      "position_id": "8twa",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -1165,7 +1165,7 @@
       "elevation_m": 11.926288605
     },
     {
-      "position_id": "udisc:9Mfd",
+      "position_id": "9Mfd",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -1184,7 +1184,7 @@
       "elevation_m": 11.650903702
     },
     {
-      "position_id": "udisc:9oVV",
+      "position_id": "9oVV",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -1203,7 +1203,7 @@
       "elevation_m": 11.697216988
     },
     {
-      "position_id": "udisc:9vGv",
+      "position_id": "9vGv",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -1222,7 +1222,7 @@
       "elevation_m": 11.87579155
     },
     {
-      "position_id": "udisc:9vMS",
+      "position_id": "9vMS",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -1241,7 +1241,7 @@
       "elevation_m": 2.011260986
     },
     {
-      "position_id": "udisc:Av9h",
+      "position_id": "Av9h",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -1260,7 +1260,7 @@
       "elevation_m": 12.194405556
     },
     {
-      "position_id": "udisc:b435",
+      "position_id": "b435",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -1279,7 +1279,7 @@
       "elevation_m": 12.457369804
     },
     {
-      "position_id": "udisc:bbaN",
+      "position_id": "bbaN",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -1298,7 +1298,7 @@
       "elevation_m": 11.588732719
     },
     {
-      "position_id": "udisc:BDFb",
+      "position_id": "BDFb",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -1317,7 +1317,7 @@
       "elevation_m": 9.276391029
     },
     {
-      "position_id": "udisc:Cpdp",
+      "position_id": "Cpdp",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -1336,7 +1336,7 @@
       "elevation_m": 8.837119102
     },
     {
-      "position_id": "udisc:DagR",
+      "position_id": "DagR",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -1355,7 +1355,7 @@
       "elevation_m": 2.765998125
     },
     {
-      "position_id": "udisc:dd9g",
+      "position_id": "dd9g",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -1374,7 +1374,7 @@
       "elevation_m": 11.939964294
     },
     {
-      "position_id": "udisc:do45",
+      "position_id": "do45",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -1393,7 +1393,7 @@
       "elevation_m": 12.062108994
     },
     {
-      "position_id": "udisc:drH8",
+      "position_id": "drH8",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -1412,7 +1412,7 @@
       "elevation_m": 12.902163506
     },
     {
-      "position_id": "udisc:DsgO",
+      "position_id": "DsgO",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -1431,7 +1431,7 @@
       "elevation_m": 6.317343712
     },
     {
-      "position_id": "udisc:eBUv",
+      "position_id": "eBUv",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -1450,7 +1450,7 @@
       "elevation_m": 9.341627121
     },
     {
-      "position_id": "udisc:erz5au2hm1hsyncpwtg7ap3m",
+      "position_id": "erz5au2hm1hsyncpwtg7ap3m",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -1469,7 +1469,7 @@
       "elevation_m": 11.484427452
     },
     {
-      "position_id": "udisc:eVMb",
+      "position_id": "eVMb",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -1488,7 +1488,7 @@
       "elevation_m": 12.017903328
     },
     {
-      "position_id": "udisc:F63l",
+      "position_id": "F63l",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -1507,7 +1507,7 @@
       "elevation_m": 12.612827301
     },
     {
-      "position_id": "udisc:FgsB",
+      "position_id": "FgsB",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -1526,7 +1526,7 @@
       "elevation_m": 9.979792595
     },
     {
-      "position_id": "udisc:fx1E",
+      "position_id": "fx1E",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -1545,7 +1545,7 @@
       "elevation_m": 2.812548637
     },
     {
-      "position_id": "udisc:g49qc3m3oe7756jtthox1qtm",
+      "position_id": "g49qc3m3oe7756jtthox1qtm",
       "position_type": "basket",
       "label": "Hanging by 6 long",
       "physical_number": 6,
@@ -1564,7 +1564,7 @@
       "elevation_m": 7.581408501
     },
     {
-      "position_id": "udisc:gijg",
+      "position_id": "gijg",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -1583,7 +1583,7 @@
       "elevation_m": 12.491049767
     },
     {
-      "position_id": "udisc:GTRG",
+      "position_id": "GTRG",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -1602,7 +1602,7 @@
       "elevation_m": 12.06712532
     },
     {
-      "position_id": "udisc:HBE4",
+      "position_id": "HBE4",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -1621,7 +1621,7 @@
       "elevation_m": 10.261454582
     },
     {
-      "position_id": "udisc:HY58",
+      "position_id": "HY58",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -1640,7 +1640,7 @@
       "elevation_m": 9.386992455
     },
     {
-      "position_id": "udisc:i5HQ",
+      "position_id": "i5HQ",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -1659,7 +1659,7 @@
       "elevation_m": 11.476534843
     },
     {
-      "position_id": "udisc:imrS",
+      "position_id": "imrS",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -1678,7 +1678,7 @@
       "elevation_m": 11.790850639
     },
     {
-      "position_id": "udisc:ivH2",
+      "position_id": "ivH2",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -1697,7 +1697,7 @@
       "elevation_m": 12.411034584
     },
     {
-      "position_id": "udisc:JVQ1",
+      "position_id": "JVQ1",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -1716,7 +1716,7 @@
       "elevation_m": 12.240180016
     },
     {
-      "position_id": "udisc:Jzmc",
+      "position_id": "Jzmc",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -1735,7 +1735,7 @@
       "elevation_m": 7.727498531
     },
     {
-      "position_id": "udisc:LdUs",
+      "position_id": "LdUs",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -1754,7 +1754,7 @@
       "elevation_m": 12.335727692
     },
     {
-      "position_id": "udisc:lpYI",
+      "position_id": "lpYI",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -1773,7 +1773,7 @@
       "elevation_m": 11.876716614
     },
     {
-      "position_id": "udisc:lY9y",
+      "position_id": "lY9y",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -1792,7 +1792,7 @@
       "elevation_m": 12.075183868
     },
     {
-      "position_id": "udisc:lyGk",
+      "position_id": "lyGk",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -1811,7 +1811,7 @@
       "elevation_m": 8.675992012
     },
     {
-      "position_id": "udisc:MbYm",
+      "position_id": "MbYm",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -1830,7 +1830,7 @@
       "elevation_m": 6.402378082
     },
     {
-      "position_id": "udisc:mlki",
+      "position_id": "mlki",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -1849,7 +1849,7 @@
       "elevation_m": 11.940024376
     },
     {
-      "position_id": "udisc:mllO",
+      "position_id": "mllO",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -1868,7 +1868,7 @@
       "elevation_m": 12.041935921
     },
     {
-      "position_id": "udisc:myip",
+      "position_id": "myip",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -1887,7 +1887,7 @@
       "elevation_m": 12.210424423
     },
     {
-      "position_id": "udisc:nKLW",
+      "position_id": "nKLW",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -1906,7 +1906,7 @@
       "elevation_m": 11.869963646
     },
     {
-      "position_id": "udisc:orhsro137rclo8ltna7q1llc",
+      "position_id": "orhsro137rclo8ltna7q1llc",
       "position_type": "basket",
       "label": "Hanging by 14 pad",
       "physical_number": 14,
@@ -1925,7 +1925,7 @@
       "elevation_m": 8.921627045
     },
     {
-      "position_id": "udisc:owUC",
+      "position_id": "owUC",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -1944,7 +1944,7 @@
       "elevation_m": 12.06519413
     },
     {
-      "position_id": "udisc:pin_a92i6v3321a3nms4x8alemxq",
+      "position_id": "pin_a92i6v3321a3nms4x8alemxq",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -1963,7 +1963,7 @@
       "elevation_m": 11.994659424
     },
     {
-      "position_id": "udisc:pin_bbql2ph7e57m6gwzhg0cinzt",
+      "position_id": "pin_bbql2ph7e57m6gwzhg0cinzt",
       "position_type": "basket",
       "label": "Practice 1 (shop)",
       "physical_number": 1,
@@ -1982,7 +1982,7 @@
       "elevation_m": 12.22120285
     },
     {
-      "position_id": "udisc:pin_c8ektcu2fvn9gfdzo0psd8a6",
+      "position_id": "pin_c8ektcu2fvn9gfdzo0psd8a6",
       "position_type": "basket",
       "label": "Practice 4 (memorial)",
       "physical_number": 4,
@@ -2001,7 +2001,7 @@
       "elevation_m": 12.448874474
     },
     {
-      "position_id": "udisc:pin_d9kgl2qw7ux3r84738xj2uxj",
+      "position_id": "pin_d9kgl2qw7ux3r84738xj2uxj",
       "position_type": "basket",
       "label": "D",
       "physical_number": null,
@@ -2020,7 +2020,7 @@
       "elevation_m": 12.248609543
     },
     {
-      "position_id": "udisc:pin_ngsl89cp9nrcvarc1lp0w3yh",
+      "position_id": "pin_ngsl89cp9nrcvarc1lp0w3yh",
       "position_type": "basket",
       "label": "Practice 2 (tall)",
       "physical_number": 2,
@@ -2039,7 +2039,7 @@
       "elevation_m": 12.293886185
     },
     {
-      "position_id": "udisc:pin_q0xj0jdnm7tygm6b4xn0z9ax",
+      "position_id": "pin_q0xj0jdnm7tygm6b4xn0z9ax",
       "position_type": "basket",
       "label": "14Tall",
       "physical_number": 14,
@@ -2058,7 +2058,7 @@
       "elevation_m": 11.271165848
     },
     {
-      "position_id": "udisc:pin_r5mdjfn2aijvp58jejyhcdji",
+      "position_id": "pin_r5mdjfn2aijvp58jejyhcdji",
       "position_type": "basket",
       "label": "D",
       "physical_number": null,
@@ -2077,7 +2077,7 @@
       "elevation_m": 12.048279762
     },
     {
-      "position_id": "udisc:pin_rq3t467hkpl4uesbmia4gy8z",
+      "position_id": "pin_rq3t467hkpl4uesbmia4gy8z",
       "position_type": "basket",
       "label": "New 16",
       "physical_number": 16,
@@ -2096,7 +2096,7 @@
       "elevation_m": 12.132502556
     },
     {
-      "position_id": "udisc:pin_sce601boe6zv13tm6bzmwelz",
+      "position_id": "pin_sce601boe6zv13tm6bzmwelz",
       "position_type": "basket",
       "label": "E",
       "physical_number": null,
@@ -2115,7 +2115,7 @@
       "elevation_m": 12.094031334
     },
     {
-      "position_id": "udisc:pin_tpgg71gbryxk3gg88x3t271a",
+      "position_id": "pin_tpgg71gbryxk3gg88x3t271a",
       "position_type": "basket",
       "label": "Practice 3 (long)",
       "physical_number": 3,
@@ -2134,7 +2134,7 @@
       "elevation_m": 12.248822212
     },
     {
-      "position_id": "udisc:pin_uveg30y6ngu8aacpl28gyug4",
+      "position_id": "pin_uveg30y6ngu8aacpl28gyug4",
       "position_type": "basket",
       "label": "D",
       "physical_number": null,
@@ -2153,7 +2153,7 @@
       "elevation_m": 11.767618179
     },
     {
-      "position_id": "udisc:pin_x98c3yjakk8mira2qngipyts",
+      "position_id": "pin_x98c3yjakk8mira2qngipyts",
       "position_type": "basket",
       "label": "New 1 (2)",
       "physical_number": 1,
@@ -2172,7 +2172,7 @@
       "elevation_m": 10.948467255
     },
     {
-      "position_id": "udisc:pin_zcoeqi4jm5zh5hmcz57eauvc",
+      "position_id": "pin_zcoeqi4jm5zh5hmcz57eauvc",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -2191,7 +2191,7 @@
       "elevation_m": 12.423978806
     },
     {
-      "position_id": "udisc:pin_zr1dea5aahcpd65s67k1y3wm",
+      "position_id": "pin_zr1dea5aahcpd65s67k1y3wm",
       "position_type": "basket",
       "label": "E",
       "physical_number": null,
@@ -2210,7 +2210,7 @@
       "elevation_m": 11.89404583
     },
     {
-      "position_id": "udisc:pIRP",
+      "position_id": "pIRP",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -2229,7 +2229,7 @@
       "elevation_m": 6.18846941
     },
     {
-      "position_id": "udisc:qaV0",
+      "position_id": "qaV0",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -2248,7 +2248,7 @@
       "elevation_m": 11.909632683
     },
     {
-      "position_id": "udisc:qE3q",
+      "position_id": "qE3q",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -2267,7 +2267,7 @@
       "elevation_m": 7.502409935
     },
     {
-      "position_id": "udisc:qe4S",
+      "position_id": "qe4S",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -2286,7 +2286,7 @@
       "elevation_m": 12.058596611
     },
     {
-      "position_id": "udisc:qYVq",
+      "position_id": "qYVq",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -2305,7 +2305,7 @@
       "elevation_m": 12.068735123
     },
     {
-      "position_id": "udisc:R3zZ",
+      "position_id": "R3zZ",
       "position_type": "basket",
       "label": "C",
       "physical_number": null,
@@ -2324,7 +2324,7 @@
       "elevation_m": 8.476535797
     },
     {
-      "position_id": "udisc:R5FP",
+      "position_id": "R5FP",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -2343,7 +2343,7 @@
       "elevation_m": 0.616428673
     },
     {
-      "position_id": "udisc:r6K6",
+      "position_id": "r6K6",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -2362,7 +2362,7 @@
       "elevation_m": 11.765165329
     },
     {
-      "position_id": "udisc:Re3P",
+      "position_id": "Re3P",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -2381,7 +2381,7 @@
       "elevation_m": 12.059612274
     },
     {
-      "position_id": "udisc:rPlT",
+      "position_id": "rPlT",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -2400,7 +2400,7 @@
       "elevation_m": 4.448410511
     },
     {
-      "position_id": "udisc:S0tQ",
+      "position_id": "S0tQ",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -2419,7 +2419,7 @@
       "elevation_m": 6.254868507
     },
     {
-      "position_id": "udisc:s3yjx5p0jrnnmmkkcbw3bnhm",
+      "position_id": "s3yjx5p0jrnnmmkkcbw3bnhm",
       "position_type": "basket",
       "label": "Hanging by 12",
       "physical_number": 12,
@@ -2438,7 +2438,7 @@
       "elevation_m": 11.919314384
     },
     {
-      "position_id": "udisc:Smos",
+      "position_id": "Smos",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -2457,7 +2457,7 @@
       "elevation_m": 2.943562031
     },
     {
-      "position_id": "udisc:sQOa",
+      "position_id": "sQOa",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -2476,7 +2476,7 @@
       "elevation_m": 11.493156433
     },
     {
-      "position_id": "udisc:Syax",
+      "position_id": "Syax",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -2495,7 +2495,7 @@
       "elevation_m": 12.280143738
     },
     {
-      "position_id": "udisc:tee_d5dizhfd27s51g5or802rina",
+      "position_id": "tee_d5dizhfd27s51g5or802rina",
       "position_type": "pad",
       "label": "Temp by 6",
       "physical_number": 6,
@@ -2514,7 +2514,7 @@
       "elevation_m": 12.56817627
     },
     {
-      "position_id": "udisc:TMsW",
+      "position_id": "TMsW",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -2533,7 +2533,7 @@
       "elevation_m": 11.949626923
     },
     {
-      "position_id": "udisc:UUEu",
+      "position_id": "UUEu",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -2552,7 +2552,7 @@
       "elevation_m": 11.760048866
     },
     {
-      "position_id": "udisc:Uymn",
+      "position_id": "Uymn",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -2571,7 +2571,7 @@
       "elevation_m": 2.881349325
     },
     {
-      "position_id": "udisc:V05X",
+      "position_id": "V05X",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -2590,7 +2590,7 @@
       "elevation_m": 12.389300346
     },
     {
-      "position_id": "udisc:wMqo",
+      "position_id": "wMqo",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -2609,7 +2609,7 @@
       "elevation_m": 12.409268379
     },
     {
-      "position_id": "udisc:WSRz",
+      "position_id": "WSRz",
       "position_type": "pad",
       "label": "Short",
       "physical_number": null,
@@ -2628,7 +2628,7 @@
       "elevation_m": 11.796521187
     },
     {
-      "position_id": "udisc:wud5",
+      "position_id": "wud5",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -2647,7 +2647,7 @@
       "elevation_m": 12.649096489
     },
     {
-      "position_id": "udisc:xpjhm2nuyg9hkah35j8vt6v3",
+      "position_id": "xpjhm2nuyg9hkah35j8vt6v3",
       "position_type": "basket",
       "label": "Hanging by 9 pad",
       "physical_number": 9,
@@ -2666,7 +2666,7 @@
       "elevation_m": 10.722104073
     },
     {
-      "position_id": "udisc:xQW4",
+      "position_id": "xQW4",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -2685,7 +2685,7 @@
       "elevation_m": 12.304626465
     },
     {
-      "position_id": "udisc:Ynk3",
+      "position_id": "Ynk3",
       "position_type": "pad",
       "label": "Main",
       "physical_number": null,
@@ -2704,7 +2704,7 @@
       "elevation_m": 12.208293915
     },
     {
-      "position_id": "udisc:yZEL",
+      "position_id": "yZEL",
       "position_type": "basket",
       "label": "A",
       "physical_number": null,
@@ -2723,7 +2723,7 @@
       "elevation_m": 6.848584175
     },
     {
-      "position_id": "udisc:zAeB",
+      "position_id": "zAeB",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -2742,7 +2742,7 @@
       "elevation_m": 11.871260643
     },
     {
-      "position_id": "udisc:ZIwJ",
+      "position_id": "ZIwJ",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
@@ -2761,7 +2761,7 @@
       "elevation_m": 5.677721024
     },
     {
-      "position_id": "udisc:znWv",
+      "position_id": "znWv",
       "position_type": "basket",
       "label": "B",
       "physical_number": null,
