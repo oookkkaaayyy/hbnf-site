@@ -1,3 +1,8 @@
+# BACKLOG (re-derived 2026-11-24 from LEDGER; verify against live systems)
+1. HBNF: capture remaining 14 Glo tee coordinates; reconcile Hanging by 15 point ID and current UDisc pairings/basket state; re-read the owner/live hole 2/3 discrepancy.
+2. HBNF: validate walking connectors/crossings, throw corridors, and night conditions before safety certification; owner weights remain unset, so compare transparent profiles.
+3. Existing unrelated backlog below, subject to current LEDGER state.
+
 # BACKLOG (re-derived 2026-11-22 from LEDGER; ordered by impact; verify against LEDGER and live first)
 Owner-physical or owner-decision items are marked OWNER. Items DONE in LEDGER are not listed.
 1. OWNER: A4 hotspot field test (#116); real-device iPhone/iPad checks of Mission Control, stencil gestures, Stencil to Dye push; RSEC key rotation decision; D&U laser mount.

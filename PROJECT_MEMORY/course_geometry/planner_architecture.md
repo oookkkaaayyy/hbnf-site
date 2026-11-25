@@ -39,3 +39,8 @@ Mapped: OSM contributor feature.
 Derived: distance, smoothed slope, graph connector, route cost.
 Visual inference: aerial interpretation (not yet performed).
 Owner verified: Andrew’s course/location statements or later field observation.
+
+
+## Current design and fail-closed implementation
+
+The protocol and executable checks are in `LAYOUT_PLANNING_PROTOCOL.md`, `layout_planner.py`, `light_guide_optimizer.py`, `layout_record.schema.json`, and `test_layout_planner.py`. The planner generates full-round alternatives from captured combinations, applies fixed owner constraints and hard evidence gates, preserves Pareto trade-offs, audits owner intent against live layout fields, and derives unique light tasks. Route output starts only at the Goldenwest lot and requires connected graph paths. Unknown inputs remain blockers/diagnostics; the route search is a deterministic heuristic, not a proof of global optimality.

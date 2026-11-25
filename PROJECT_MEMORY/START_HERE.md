@@ -53,3 +53,7 @@ This folder is the single source of truth for Andrew's four connected projects: 
 3. Hard bans: no deploy of hbnf-site to worker hbnf; no overwrite of Opal admin/index.html; no live taps on the cart beyond existing e2e tests; local-roots is public (no secrets or business-private details); other agents own the LR event pipeline and the dye predictor.
 4. Supabase SQL tool: a statement that DROPs or otherwise looks destructive pauses for confirmation and times out; avoid scratch-schema drops, use read-only CTEs.
 5. Session end: rewrite LEDGER section 0 and your lane, append DECISIONS and SESSION_LOG, commit through a PR (main protected).
+
+
+## HBNF layout and guide work
+Read `course_geometry/LAYOUT_PLANNING_PROTOCOL.md` before any layout or light-placement guide. Its regression suite turns owner corrections into executable acceptance checks. A failed check blocks delivery; missing tee, pairing, safety, or live-state evidence must be reported explicitly, never guessed.

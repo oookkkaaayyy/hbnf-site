@@ -81,3 +81,8 @@ Andrew supplied screenshots showing the Glo target coordinates: Hanging by 9 pad
 These new Glo targets are appended to the coordinate table and the graph/matrices now cover all 107 points. The 14 Glo tee coordinates remain uncaptured. The basket positions alone do not identify current layout eligibility or safe tee-to-basket pairings, so they support route/layout candidates rather than a final playable recommendation. No Google Doc was changed.
 
 See `layout_scoring_model.md` and `layout_candidate_review.md` for the hard gates, ranking formula, and 18-hole exploratory shortlist. The 18 representative pairings are unverified and must not be treated as playable until UDisc eligibility and safety are checked.
+
+
+## Planner safeguards and use
+
+Read `LAYOUT_PLANNING_PROTOCOL.md` before producing layouts or light guides. The executable helper files, schema, and regression suite live beside this README. Run `python3 -m unittest discover -s PROJECT_MEMORY/course_geometry -p 'test_layout_planner.py' -v`; CI runs the same suite. The planner compares complete-round alternatives and preserves trade-offs when owner weights are unset. Geometric candidates never become playable/safe claims without current pairing and field evidence. The exact owner plan and live UDisc readback are separate inputs; discrepancies stop delivery.

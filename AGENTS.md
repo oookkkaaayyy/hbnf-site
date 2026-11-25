@@ -1,2 +1,6 @@
 # MANDATORY: read PROJECT_MEMORY first
 Before any plan, build, status claim or change, read PROJECT_MEMORY/START_HERE.md and follow its protocol (OWNER_RULES, LEDGER, DECISIONS, INVENTORY, BACKLOG). Never call anything missing or not done without searching PROJECT_MEMORY and the live systems. Never rebuild anything LEDGER marks done. Before ending a session, update LEDGER.md, DECISIONS.md and SESSION_LOG.md and commit. Never deploy this repo to the live worker.
+
+
+## HBNF layout planning safeguard
+Before designing or presenting an HBNF layout or light guide, read `PROJECT_MEMORY/course_geometry/LAYOUT_PLANNING_PROTOCOL.md`. Run `python3 -m unittest discover -s PROJECT_MEMORY/course_geometry -p 'test_layout_planner.py' -v` before delivery. Owner rules, the exact current UDisc state, and safety evidence must be reconciled; missing evidence blocks claims, not the work of generating clearly labeled alternatives.

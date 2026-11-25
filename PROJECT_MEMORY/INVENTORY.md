@@ -121,3 +121,10 @@
 - Updated geometry assets: points_partial.csv (107 points), walking_graph.json (725 nodes/730 edges), walking_distance_matrix.json and walking_time_matrix.json (108 points including Goldenwest start).
 
 - UDisc Layout Manager layout ID 150408: HB Glow Dubs 11.24.26 Events, Nov 24–25; current round-specific state and owner layout details recorded in LEDGER and SESSION_LOG. Rollback: restore hole 8 tee to 17 Main and note to “8. 17 to 8”.
+
+
+## HBNF planner safeguards (2026-11-24)
+- `PROJECT_MEMORY/course_geometry/LAYOUT_PLANNING_PROTOCOL.md`: design mission, evidence layers, optimization workflow, acceptance rules, and known limits.
+- `layout_planner.py`, `light_guide_optimizer.py`, `layout_record.schema.json`: evidence-gated whole-round suggestions, audits, light-task derivation, and one/two-person route helpers.
+- `test_layout_planner.py`, `layout_regressions.json`: repeatable regression suite and named known failure classes; 14 local cases passed.
+- `.github/workflows/course-layout-regressions.yml`: runs those checks on relevant PRs and pushes. Rollback is revert of the planner-hardening commit.

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "source": "Andrew's corrections in 2026-11-24 chat",
+  "cases": [
+    {"id": "SORT-COLUMNS-INDEPENDENTLY", "failure": "Only one inventory column was sorted, or rows were presented as paired assignments after independent sorting.", "required_check": "Pads and baskets are sorted independently; rendered header states the sort; hole pairing is shown only in the hole-by-hole table."},
+    {"id": "SORT-NUMERIC-NOT-ALPHABETIC", "failure": "Position numbers were misordered or treated basket letters as numerical order.", "required_check": "Sort numeric physical-hole IDs ascending; keep pad variants deterministically ordered; omit basket letters in the inventory."},
+    {"id": "PRESERVE-REPEATED-ASSIGNMENTS", "failure": "Repeated pads or baskets were omitted from the full assignment inventory.", "required_check": "Inventory contains one occurrence per layout hole; reuse report separately groups stable position IDs and hole numbers."},
+    {"id": "NO-MIXED-HOLE-NUMBER-SPACES", "failure": "Layout sequence number was confused with the physical hole number named by a pad or basket.", "required_check": "Every record stores layout_hole, pad_id, and basket_id separately; owner-plan/live comparison reports every mismatch."},
+    {"id": "NO-UNSUPPORTED-CARD-START", "failure": "A start was recommended using adjacency or a nearby basket, without checking the tee or other card's throws.", "required_check": "Rank by the actual tee coordinates; require dated pairwise throw-corridor and walk-crossing clearance; otherwise return blocked."},
+    {"id": "NO-GUIDE-DRIFT", "failure": "Light placement stops did not match unique positions in the selected layout or were split with duplicates/omissions.", "required_check": "Derive tasks by stable tee/basket ID; every unique position assigned exactly once; list all holes served; check route connectivity."},
+    {"id": "NO-UNVERIFIED-ACTIVE-CLAIM", "failure": "A saved layout was described as Active without checking its current status.", "required_check": "Require dated UDisc Layout Manager readback with status exactly Active."},
+    {"id": "NO-OWNER-LIVE-SILENT-CONFLICT", "failure": "Owner-approved hole sequence and live UDisc assignment were mixed without disclosing the differences.", "required_check": "Compare hole-by-hole and block a reconciled-layout claim until each mismatch is resolved."},
+    {"id": "NOT-TRANSCRIPTION-ONLY", "failure": "The work stopped at copying data and did not design and compare complete layouts.", "required_check": "Generate cross-course geometry candidates, evaluate whole-round criteria, compare named trade-off profiles, and derive guides from the selected round."}
+  ]
+}

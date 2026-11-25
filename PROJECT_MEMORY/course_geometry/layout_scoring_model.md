@@ -24,3 +24,8 @@ Store each criterion separately and preserve raw evidence:
 ## Recommendation status
 
 No numeric weights have been owner-approved. Do not generate one “best layout” or final light route yet. Provide a candidate shortlist with criterion values, uncertainty, and exact open checks once eligible pairings and route network are reconciled. Any weight set used for exploration must be explicitly labeled exploratory and include a sensitivity comparison rather than a single definitive score.
+
+
+## Executable ranking safeguards (2026-11-24)
+
+Use `LAYOUT_PLANNING_PROTOCOL.md` and `layout_planner.py`. Full-round suggestions must honor required pairings, exclude unverified pairings from playable recommendations, and return named exploratory profiles/Pareto trade-offs while owner weights remain unset. No arbitrary scalar winner, safety score, difficulty claim, or active-state claim is permitted. Local regression command: `python3 -m unittest discover -s PROJECT_MEMORY/course_geometry -p 'test_layout_planner.py' -v`.
