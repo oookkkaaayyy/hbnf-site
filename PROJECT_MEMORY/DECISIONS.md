@@ -209,3 +209,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-24 | Matrix TAGS display triggers from score activity, not the admin complete toggle; loops continuously with winner highlight | owner message
 2026-11-24 | Text fit is enforced in firmware (pixel-fit trim plus clip guard) for all Matrix text | owner message
 
+2026-11-25 | Cart heartbeat stays in Supabase (writes bounded to 1 per 40 s per device, about 4k per day); Cloudflare move deferred unless Disk IO stays elevated | measurement
+2026-11-25 | Opal uplink: single controller (gl-repeater). hbnf_netwatch never reloads wifi. Course uplink is the iPhone hotspot HBNFHotspot, home is Frontier3920 | owner incident 2026-11-24
