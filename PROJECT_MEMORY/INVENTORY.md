@@ -128,3 +128,5 @@
 - `layout_planner.py`, `light_guide_optimizer.py`, `layout_record.schema.json`: evidence-gated whole-round suggestions, audits, light-task derivation, and one/two-person route helpers.
 - `test_layout_planner.py`, `layout_regressions.json`: repeatable regression suite and named known failure classes; 14 local cases passed.
 - `.github/workflows/course-layout-regressions.yml`: runs those checks on relevant PRs and pushes. Rollback is revert of the planner-hardening commit.
+
+- AKS Canonical Registry record `AKS-REC-000121` documents HBNF layout design and light-guide safeguards; GitHub Actions verification run `45561759053` passed for commit `384cb054e946a46ed2d3179bec8fe9d6ee6164f7`.
