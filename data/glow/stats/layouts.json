@@ -217,7 +217,7 @@
     "12 main to 5 (par 4)",
     "6 main to 17",
     "15 short to 6",
-    "18 main to 10",
+    "18 main to 10 (par 4)",
     "10 short to 7",
     "17 short to 17",
     "15 short to 1 (par 4)",
@@ -228,7 +228,8 @@
     "11 short to 11",
     "16 main to Practice 3 (par 4)",
     "Path near 16 long to Practice 1"
-   ]
+   ],
+   "note": "Hole 8 par 4 taken from the UDisc layout (guide left it unmarked); total matches UDisc 60."
   },
   "2026-03-03": {
    "name": "3.3.26 Glow Layout",
