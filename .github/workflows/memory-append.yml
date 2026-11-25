@@ -31,13 +31,20 @@ jobs:
           M: ${{ inputs.mode }}
           T: ${{ inputs.text }}
           B: ${{ inputs.branch }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           case "$F" in *..*|/*) echo bad path; exit 1;; esac
           P="PROJECT_MEMORY/$F"
           [ -f "$P" ] || { echo missing file; exit 1; }
           printf '%b\n' "$T" > /tmp/add.txt
-          if [ "$M" = prepend ]; then cat /tmp/add.txt "$P" > /tmp/new.txt; else { cat "$P"; [ -n "$(tail -c1 "$P")" ] && echo; cat /tmp/add.txt; } > /tmp/new.txt; fi
+          if [ "$M" = prepend ]; then
+            cat /tmp/add.txt "$P" > /tmp/new.txt
+          else
+            cp "$P" /tmp/new.txt
+            if [ -n "$(tail -c1 "$P")" ]; then echo >> /tmp/new.txt; fi
+            cat /tmp/add.txt >> /tmp/new.txt
+          fi
           cp /tmp/new.txt "$P"
           git config user.name "claude-memory"
           git config user.email "noreply@anthropic.com"
@@ -46,5 +53,3 @@ jobs:
           git commit -m "PROJECT_MEMORY: $M to $F"
           git push origin "$B"
           gh pr create --title "PROJECT_MEMORY: $M to $F" --body "Automated memory $M." --base main --head "$B"
-        env:
-          GH_TOKEN: ${{ github.token }}
