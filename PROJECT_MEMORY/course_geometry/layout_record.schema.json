@@ -1,97 +1,193 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hbnightflyers.com/schemas/layout-record-v1.json",
-  "title": "HBNF round layout record",
+  "$id": "https://hbnightflyers.com/schemas/layout-record-v2.json",
+  "title": "HBNF dated Glow layout record",
   "type": "object",
-  "required": ["metadata", "positions", "holes"],
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_date",
+    "metadata",
+    "holes"
+  ],
   "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "event_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
     "metadata": {
       "type": "object",
-      "required": ["id", "name", "source", "captured_at"],
+      "required": [
+        "id",
+        "name",
+        "record_kind",
+        "source_evidence",
+        "captured_at"
+      ],
       "properties": {
-        "id": {"type": "string", "minLength": 1},
-        "name": {"type": "string", "minLength": 1},
-        "source": {"type": "string", "minLength": 1},
-        "captured_at": {"type": "string", "format": "date-time"},
-        "status": {"enum": ["Active", "Deactivated", "Draft", "Unknown"]},
-        "status_source": {"type": "string"},
-        "status_checked_at": {"type": "string", "format": "date-time"},
-        "status_evidence_id": {"type": "string"},
-        "event_date": {"type": ["string", "null"]}
-      }
-    },
-    "positions": {
-      "type": "object",
-      "required": ["pads", "baskets"],
-      "properties": {
-        "pads": {"type": "array", "items": {"$ref": "#/$defs/position"}},
-        "baskets": {"type": "array", "items": {"$ref": "#/$defs/position"}}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_kind": {
+          "enum": [
+            "historical_round",
+            "owner_draft"
+          ]
+        },
+        "source_evidence": {
+          "type": "object",
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          }
+        },
+        "source_pairings": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        }
       }
     },
     "holes": {
       "type": "array",
       "minItems": 1,
-      "items": {"$ref": "#/$defs/hole"}
-    },
-    "safety_review": {"$ref": "#/$defs/safetyReview"}
+      "items": {
+        "$ref": "#/$defs/hole"
+      }
+    }
   },
   "$defs": {
-    "position": {
-      "type": "object",
-      "required": ["id", "label"],
-      "properties": {
-        "id": {"type": "string", "minLength": 1},
-        "label": {"type": "string", "minLength": 1},
-        "course_number": {"type": ["integer", "null"], "minimum": 1},
-        "variant": {"type": ["string", "null"]},
-        "special_name": {"type": ["string", "null"]},
-        "latitude": {"type": "number", "minimum": -90, "maximum": 90},
-        "longitude": {"type": "number", "minimum": -180, "maximum": 180},
-        "coordinate_source": {"type": "string"},
-        "coordinate_precision": {"type": "string"}
-      }
-    },
     "hole": {
       "type": "object",
-      "required": ["layout_hole", "pad_id", "basket_id", "par", "note", "pairing_state"],
+      "additionalProperties": false,
+      "required": [
+        "layout_hole",
+        "physical_pad_number",
+        "physical_basket_number",
+        "pad_position_id",
+        "basket_position_id",
+        "target_type",
+        "par",
+        "distance_ft",
+        "note",
+        "pairing_state",
+        "pairing_evidence",
+        "safety_state",
+        "current_state_state"
+      ],
       "properties": {
-        "layout_hole": {"type": "integer", "minimum": 1},
-        "physical_pad_number": {"type": ["integer", "null"], "minimum": 1},
-        "physical_basket_number": {"type": ["integer", "null"], "minimum": 1},
-        "pad_id": {"type": "string", "minLength": 1},
-        "basket_id": {"type": "string", "minLength": 1},
-        "par": {"type": "integer", "minimum": 1, "maximum": 9},
-        "distance_ft": {"type": ["number", "null"], "minimum": 0},
-        "distance_evidence": {"type": ["string", "null"]},
-        "note": {"type": "string"},
-        "note_evidence": {"type": ["string", "null"]},
-        "pairing_state": {"enum": ["confirmed", "unverified", "rejected"]},
-        "pairing_evidence": {"type": ["string", "null"]},
-        "safety_state": {"enum": ["verified_clear", "blocked", "unknown"]},
-        "safety_evidence": {"type": ["string", "null"]},
-        "current_state_state": {"enum": ["confirmed", "unknown"]},
-        "current_state_evidence": {"type": ["string", "null"]},
-        "shot_shape": {"type": ["string", "null"]}
-      }
-    },
-    "review" : {
-      "type": "object",
-      "required": ["state", "evidence_id", "checked_at"],
-      "properties": {
-        "state": {"enum": ["verified_clear", "blocked", "unknown"]},
-        "evidence_id": {"type": "string", "minLength": 1},
-        "checked_at": {"type": "string", "format": "date-time"}
-      }
-    },
-    "safetyReview": {
-      "type": "object",
-      "required": ["throw_corridors", "walking_connectors", "walk_crossings", "night_conditions"],
-      "properties": {
-        "throw_corridors": {"$ref": "#/$defs/review"},
-        "walking_connectors": {"$ref": "#/$defs/review"},
-        "walk_crossings": {"$ref": "#/$defs/review"},
-        "night_conditions": {"$ref": "#/$defs/review"},
-        "known_conflicts": {"type": "array", "items": {"type": "string"}}
+        "layout_hole": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "physical_pad_number": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "physical_basket_number": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "pad_position_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basket_position_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_type": {
+          "enum": [
+            "basket",
+            "landmark"
+          ]
+        },
+        "par": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 9
+        },
+        "distance_ft": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "distance_evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "source_line": {
+          "type": "string"
+        },
+        "pairing_state": {
+          "enum": [
+            "confirmed",
+            "unverified",
+            "rejected"
+          ]
+        },
+        "pairing_evidence": {
+          "type": "string"
+        },
+        "safety_state": {
+          "enum": [
+            "verified_clear",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "safety_evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "current_state_state": {
+          "enum": [
+            "confirmed",
+            "unknown"
+          ]
+        },
+        "current_state_evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     }
   }
