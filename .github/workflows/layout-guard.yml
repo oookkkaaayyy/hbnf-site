@@ -1,29 +1,42 @@
 name: Layout guard
 # Fails the PR when any page overlaps, clips, overflows, is cut off, or has tiny/touching controls (see scripts/layout_guard/README.md).
+# Minutes control: PR only (main is only reached through guarded PRs), superseded runs are cancelled, and docs-only changes skip the browser steps.
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
   workflow_dispatch:
+concurrency:
+  group: layout-guard-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   guard:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect site changes
+        id: chg
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo run=true >> "$GITHUB_OUTPUT"; exit 0; fi
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" | grep -qvE '^(PROJECT_MEMORY/|docs/|[^/]*\.md$)'; then echo run=true >> "$GITHUB_OUTPUT"; else echo run=false >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
+        if: steps.chg.outputs.run == 'true'
         with:
           node-version: 22
       - name: Install Playwright
+        if: steps.chg.outputs.run == 'true'
         run: |
           npm install --prefix "$RUNNER_TEMP/pw" playwright
           NODE_PATH="$RUNNER_TEMP/pw/node_modules" "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
       - name: Run layout guard (quick matrix, all sites present in this repo)
+        if: steps.chg.outputs.run == 'true'
         run: GUARD_OFFLINE=1 node scripts/layout_guard/guard.mjs --max-shots 40
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.chg.outputs.run == 'true'
         with:
           name: layout-guard-report
           path: layout-guard-report/
-          retention-days: 14
+          retention-days: 3
