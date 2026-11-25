@@ -23,7 +23,7 @@ if positions_doc and positions_doc.get("schema_version") != 2:
     errors.append("positions.json: schema_version must be 2")
 positions = (positions_doc or {}).get("positions", [])
 ids = {}
-allowed_variants = {"Main", "Short", "Glo", "Practice", "Hanging", "Path", None}
+allowed_variants = {"main", "short", "short-mod", "long", "glo", "practice", "hanging", "path", "near", "parking", "sidewalk", None}
 for position in positions:
     pid = position.get("position_id")
     if not pid:
@@ -37,7 +37,7 @@ for position in positions:
         errors.append(f"{pid}: latitude/longitude must both be set or both null")
     if lat is not None and not (-90 <= lat <= 90 and -180 <= lon <= 180):
         errors.append(f"{pid}: coordinate out of bounds")
-    if position.get("variant") not in allowed_variants:
+    if (position.get("variant") or "").lower() not in {v or "" for v in allowed_variants}:
         errors.append(f"{pid}: invalid variant")
 
 layout_by_key = {}
