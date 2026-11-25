@@ -119,3 +119,5 @@
 - `PROJECT_MEMORY/course_geometry/layout_candidates_partial.json`: 122 tee-target geometric candidates from captured point coordinates plus transition metrics.
 - `PROJECT_MEMORY/course_geometry/layout_scoring_model.md`: provisional ranking criteria with UDisc pairing and safety hard gates.
 - Updated geometry assets: points_partial.csv (107 points), walking_graph.json (725 nodes/730 edges), walking_distance_matrix.json and walking_time_matrix.json (108 points including Goldenwest start).
+
+- UDisc Layout Manager layout ID 150408: HB Glow Dubs 11.24.26 Events, Nov 24–25; current round-specific state and owner layout details recorded in LEDGER and SESSION_LOG. Rollback: restore hole 8 tee to 17 Main and note to “8. 17 to 8”.
