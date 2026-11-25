@@ -215,3 +215,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-11-25: Rounds without a guide stay in unresolved_rounds and are not scored into hole stats; a revised guide replaces the earlier transcription for the same date.
 
 2026-11-25 | Cart heartbeat stays on Supabase: measured 2 rows, about 3 upserts per minute with a 40 s throttle, DB 45 MB, so the Cloudflare move would add firmware risk for no measurable gain; revisit only if Supabase usage shows otherwise | Claude measurement
+
+- 2026-11-25 DECISION: Layout Studio is private. Cloudflare Access app 'HBNF Layout Studio' (id abec4269-38da-4312-957c-56e033193c23, free tier, email one-time PIN, allow andrewzarnich@gmail.com) gates localrootsdg.com, www and pages.dev (incl. previews) at /hbnf-holes/studio. Public link removed (local-roots fix/studio-private). The layout guard cannot reach the gated URL; run it against a local server.
