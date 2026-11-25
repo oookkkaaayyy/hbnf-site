@@ -1,0 +1,19 @@
+name: glow-stats
+on:
+  pull_request:
+    paths: ['data/glow/stats/**', 'scripts/glow/**', 'tests/test_hole_stats.py', 'holes/**']
+  push:
+    branches: [main]
+    paths: ['data/glow/stats/**', 'scripts/glow/**', 'tests/test_hole_stats.py']
+concurrency:
+  group: glow-stats-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest tests.test_hole_stats -v
+      - run: python3 scripts/glow/build_hole_stats.py && git diff --exit-code data/glow/stats
+      - run: cmp data/glow/stats/hole_encyclopedia.json holes/hole_encyclopedia.json && cmp data/glow/stats/hole_log_public.json holes/hole_log_public.json

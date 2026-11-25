@@ -209,3 +209,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-24 | Matrix TAGS display triggers from score activity, not the admin complete toggle; loops continuously with winner highlight | owner message
 2026-11-24 | Text fit is enforced in firmware (pixel-fit trim plus clip guard) for all Matrix text | owner message
 
+2026-11-25 | Safari Hole Repository: hole identity is the pad to basket pairing (hole_id H:<pad>><basket>); star markers, par and layout position are occurrence attributes; stats keyed by hole_id and event_date+layout_hole. Skins rounds and 2026-11-10 (Main 14840) excluded. Public hole log lives at localrootsdg.com/hbnf-holes/ (hbnf-edge route to hbnightflyers.com pending; hbnf-site is never deployed to the hbnf worker) | owner message 2026-11-25 (coordinator prompt)
+2026-11-25 | Geometry (ChatGPT/Codex) and stats/hole log (Claude) split by folder; contract data/glow/CONTRACT.md; handoff only by PR/issue; Codex prompt at PROJECT_MEMORY/handoffs/CODEX_geometry_ingestion_prompt.md | owner message 2026-11-25

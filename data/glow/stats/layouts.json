@@ -1,0 +1,139 @@
+{
+ "schema_version": 1,
+ "owner": "claude",
+ "note": "Owner guide transcriptions. layout_hole = index in guide; physical numbers as written. Star markers kept as occurrence attributes. Par 3 unless the guide marks par 4.",
+ "layouts": {
+  "2026-01-13": {
+   "name": "1.13.26 Glow Layout",
+   "source": "Drive 1ewINPe0dW5kU-mrqE96Qv7yRFhYQYtU6",
+   "scored": false,
+   "holes": [
+    "Parking near pad 10 to 7",
+    "Near pad 8 to 1",
+    "1 short to 8",
+    "Near pad 9 to 17",
+    "Near basket 6 to 15",
+    "16 main to 11",
+    "12 main to 12",
+    "15 short to 14 (tall basket)",
+    "15 short (modified) to 6",
+    "Near pad 18 to 8",
+    "9 main to 1",
+    "1 main to Practice 3 (long)",
+    "Near pad 8 to 16",
+    "17 short (modified) to 12",
+    "15 short to 16",
+    "16 short (modified) to 10",
+    "Near pad 11 to corner practice",
+    "Path near 16 long to Practice 2 (tall)"
+   ]
+  },
+  "2026-07-18": {
+   "name": "7.18.26 Glow Layout",
+   "source": "Drive 1U6h-PAoVsUc3vP7XQ3_pt0_JtxuLhkii",
+   "scored": false,
+   "holes": [
+    "Parking near tall practice basket to 1 (or 8)",
+    "1 short to 2",
+    "3 short to 4",
+    "4 to 6",
+    "Path by stairs to 13",
+    "6 short to 17",
+    "15 short to 6",
+    "18 to 8",
+    "9 short to tree above 9 tee pad",
+    "9 short to 9",
+    "1 to Practice Basket 3 (CTP)",
+    "Sidewalk by memorial basket to 7",
+    "8 to 16",
+    "17 short to 12",
+    "16 to 10 (par 4)",
+    "12 to 5 (par 4)",
+    "7 to 18",
+    "Sidewalk by 16 basket to Practice 1"
+   ]
+  },
+  "2026-10-24": {
+   "name": "10.24.26 Glow Layout",
+   "source": "Drive 1q7Dp6-KNiox6cnEE6PHw5NLodXOK4FNc",
+   "scored": false,
+   "holes": [
+    "1 short to 8",
+    "9 short to 7",
+    "8 to 16",
+    "Path near 16 long to 17 (par 4)",
+    "15 short to 6",
+    "7 short to 18",
+    "17 short to 12",
+    "16 short to 10",
+    "11 to 17 (par 4, double mando)",
+    "18 short to 8",
+    "1 to Practice 3 (CTP)",
+    "10 short to 10",
+    "12 to 5",
+    "14 to 15",
+    "13 short to 12",
+    "16 short to 14",
+    "18 to 16 (par 4)",
+    "Path near 16 long to Practice 1"
+   ]
+  },
+  "2026-11-17": {
+   "name": "11.17.26 Glow Layout",
+   "source": "Drive 1veh1BO8anuYPGBPBZ1lfnvvw46RBdcva4l_id4XJko8",
+   "scored": true,
+   "holes": [
+    "Parking lot ★ → 8 (par 4)",
+    "7 short → 18",
+    "Path by 16 long ★ → 11",
+    "16 short → 15 ★",
+    "18 main ★ → 16 ★ (par 4)",
+    "15 main ★ → 14",
+    "15 main → 16 ★",
+    "Path by 16 long → Practice 1 (short)",
+    "1 main ★ → Practice 3 (long, CTP)",
+    "8 main ★ → 16",
+    "12 main → 5 (par 4)",
+    "6 main → 15",
+    "15 short → 6",
+    "18 main → 7 ★",
+    "8 main → 1",
+    "9 short → Practice 2 (tall)",
+    "Parking lot → 9",
+    "1 main → 7 (par 4)"
+   ]
+  },
+  "2026-11-24": {
+   "name": "HB Glow Dubs 11.24.26 (UDisc layout 150408)",
+   "source": "course_geometry/optimized_glo_layout_2026-11-24.md; hole 8 per LEDGER UDisc Layout Manager readback (17 Short)",
+   "scored": true,
+   "notes": {
+    "8": "owner plan text says Main 17; LEDGER records UDisc layout 150408 hole 8 as 17 Short (note '8. 17 short to 8'); Short used",
+    "2,3": "LEDGER notes a live-readback discrepancy at holes 2/3 against the owner sequence; unreconciled"
+   },
+   "holes": [
+    "Main 1 to Practice 3 (CTP)",
+    "Parking lot to 7",
+    "Main 8 to 16",
+    "Path by 16 to 11",
+    "Main 12 to 17 (par 4)",
+    "Short 12 to 15",
+    "Main 16 to 18",
+    "Short 17 to 8",
+    "Short 9 to 17",
+    "Short 13 to 12",
+    "Main 16 to 11",
+    "Main 12 to 5 (par 4)",
+    "Main 14 to 15",
+    "Short 15 to 6",
+    "Short 18 to 1",
+    "Short 9 to 9",
+    "Main 8 to Practice 4 (memorial)",
+    "Path by 16 to Practice 1 (shop)"
+   ]
+  }
+ },
+ "unresolved_rounds": {
+  "2026-11-03": "Safari round, scores stored, layout guide not found in Drive (searched titles for 11.3/10.31/11.03; folders contain .pages/.pkgf not yet exported)"
+ }
+}

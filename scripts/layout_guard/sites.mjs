@@ -48,7 +48,7 @@ SITES.hbnf = {
 const LRP = (p, name, extra = {}) => ({ path: p, name, scenarios: ['live'], ...extra });
 SITES.lr = {
   id: 'lr', base: 'https://localrootsdg.com/', handler: live.handler, optional: true, settle: 1500,
-  pages: [LRP('', 'home'), LRP('events', 'events'), LRP('hb-night-flyers', 'hbnf'), LRP('weather', 'weather'), LRP('hbnf-season/', 'season'),
+  pages: [LRP('', 'home'), LRP('events', 'events'), LRP('hb-night-flyers', 'hbnf'), LRP('weather', 'weather'), LRP('hbnf-season/', 'season'), LRP('hbnf-holes/', 'holes'),
     LRP('dyed-and-unattached', 'du'), LRP('dyed-and-unattached/stencil', 'du-stencil'), LRP('events/hbnf-glow-2026-07-18', 'event-detail')],
 };
 
