@@ -1,16 +1,18 @@
 name: HBNF course layout regressions
+# PR only (no duplicate run after merge), path scoped, superseded runs cancelled.
 on:
   pull_request:
     paths:
       - 'PROJECT_MEMORY/course_geometry/**'
+      - 'data/glow/geometry/**'
       - '.github/workflows/course-layout-regressions.yml'
-  push:
-    paths:
-      - 'PROJECT_MEMORY/course_geometry/**'
-      - '.github/workflows/course-layout-regressions.yml'
+concurrency:
+  group: course-layout-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   layout-regressions:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
