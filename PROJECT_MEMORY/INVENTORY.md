@@ -130,3 +130,9 @@
 - `.github/workflows/course-layout-regressions.yml`: runs those checks on relevant PRs and pushes. Rollback is revert of the planner-hardening commit.
 
 - AKS Canonical Registry record `AKS-REC-000121` documents HBNF layout design and light-guide safeguards; GitHub Actions verification run `45561759053` passed for commit `384cb054e946a46ed2d3179bec8fe9d6ee6164f7`.
+
+## Glow data (2026-11-24)
+- data/glow/stats/hole_log.json, data/glow/stats/layout_guides_ingested.json (Claude). data/glow/geometry (ChatGPT, pending).
+- Matrix firmware source: Mac work/matrix_tuning/g75/g80_src/usermod_hbnf_foundation_v1.cpp (g84d); bins in work/elite_618wl_prep/src_g27. MC dash v75: work/_mc/v75.
+- Supabase: hbnf_matrix_feed_v2 (TAGS block), hbnf_cart_upsert_observed (40 s throttle).
+
