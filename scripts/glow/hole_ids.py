@@ -38,9 +38,11 @@ def parse_pad(raw):
     if m:
         v, n = m.group(1), int(m.group(2))
         return dict(id=f"pad:{v}-{n}", kind="tee", number=n, variant=v, label=f"{v.title()} {n}", star=star, flags=flags)
-    m = re.fullmatch(r"(\d+)\s*(main|short|long)?\s*(\(modified\))?", low)
+    m = re.fullmatch(r"(\d+)\s*(main|short|long)?\s*(\(modified\))?(\(ish\))?", low)
     if m:
         n = int(m.group(1)); v = m.group(2) or "main"
+        if m.group(4):
+            flags.append("short_ish")
         if not m.group(2):
             flags.append("variant_inferred_main")
         if m.group(3):
@@ -55,6 +57,14 @@ def parse_pad(raw):
         return dict(id="pad:parking-lot", kind="special", number=None, variant="parking", label="Parking lot", star=star, flags=[])
     if re.fullmatch(r"path (by|near) 16( long)?", low):
         return dict(id="pad:path-by-16", kind="special", number=None, variant="path", label="Path by 16", star=star, flags=[])
+    m = re.fullmatch(r"path by (\d+)'s (basket|pad)", low)
+    if m and m.group(1) == "16":
+        return dict(id="pad:path-by-16", kind="special", number=None, variant="path", label="Path by 16", star=star, flags=[])
+    if m:
+        return dict(id=f"pad:path-by-{m.group(1)}-{m.group(2)}", kind="special", number=None, variant="path", label=f"Path by {m.group(1)} ({m.group(2)})", star=star, flags=["location_unverified"])
+    m = re.fullmatch(r"path by (\d+)", low)
+    if m:
+        return dict(id=f"pad:path-by-{m.group(1)}-basket", kind="special", number=None, variant="path", label=f"Path by {m.group(1)}", star=star, flags=["location_unverified"])
     if low == "path by stairs":
         return dict(id="pad:path-by-stairs", kind="special", number=None, variant="path", label="Path by stairs", star=star, flags=["location_unverified"])
     m = re.fullmatch(r"sidewalk by (memorial basket|16 basket)", low)
@@ -85,6 +95,8 @@ def parse_basket(raw):
         return dict(id="bsk:practice-2", kind="practice", number=2, label=PRACTICE_LABEL[2], star=star, flags=[])
     if low in ("long practice",):
         return dict(id="bsk:practice-3", kind="practice", number=3, label=PRACTICE_LABEL[3], star=star, flags=[])
+    if low == "hanging near pad 9":
+        return dict(id="bsk:hanging-near-pad-9", kind="special", number=None, label="Hanging basket near pad 9", star=star, flags=["location_unverified"])
     if low == "tree above 9 tee pad":
         return dict(id="bsk:tree-above-9-pad", kind="special", number=None, label="Tree above 9 tee pad", star=star, flags=["location_unverified"])
     slug = re.sub(r"[^a-z0-9]+", "-", low).strip("-")
