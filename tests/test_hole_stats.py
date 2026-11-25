@@ -27,8 +27,8 @@ class T(unittest.TestCase):
     def test_stats_keyed_by_pairing_across_rounds(self):
         holes, _, _ = build(L, S)
         h = holes["H:main-1>practice-3"]
-        self.assertEqual(h["stats"]["rounds_scored"], 11)
-        self.assertEqual(h["stats"]["team_holes"], 67)
+        self.assertEqual(h["stats"]["rounds_scored"], 14)
+        self.assertEqual(h["stats"]["team_holes"], 84)
     def test_every_scored_round_has_layout(self):
         for d in S["rounds"]:
             if d not in L["layouts"]: self.assertIn(d, L["unresolved_rounds"])

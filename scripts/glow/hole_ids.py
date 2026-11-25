@@ -109,7 +109,7 @@ def parse_hole(text):
     parts = re.split(r"\s+(?:to|→)\s+", body, maxsplit=1)
     if len(parts) != 2:
         raise ValueError(f"cannot split pairing: {text!r}")
-    pad, bsk = parse_pad(parts[0]), parse_basket(parts[1])
+    pad, bsk = parse_pad(re.sub(r"\breg\b", "main", parts[0].strip(), flags=re.I)), parse_basket(parts[1])
     # "(modified)" can trail the pad token: handled by regex above.
     hole_id = "H:" + pad["id"][4:] + ">" + bsk["id"][4:]
     return dict(hole_id=hole_id, pad=pad, basket=bsk, par=par, source_text=text)
