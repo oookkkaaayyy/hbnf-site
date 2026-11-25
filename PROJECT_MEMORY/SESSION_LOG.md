@@ -235,3 +235,7 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 2026-11-25 | Claude | Merged PR 232. Built Safari hole encyclopedia: hole_ids grammar, layouts.json (5 guides), scores.json (3 scored Safari rounds, 20 team rounds, totals verified vs UDisc), hole_encyclopedia.json (66 holes, 30 scored, 64 positions), hole_log_public.json, tests, CI glow-stats.yml, public page holes/ (mirror in local-roots app/public/hbnf-holes). CONTRACT.md and Codex prompt written. Gaps: 11-03 layout guide not found (scores unused), 11-17 guide par total 58 vs UDisc 57, .pages/.pkgf guides not yet converted. Next: 11-03 guide recovery, earlier-round scores from UDisc, automation (D).
 2026-11-25 | Claude | Layout guard: data/glow/ changes skip browser steps; Playwright browser cache added. Supabase cron: consistency-check and ace-parity-check every 30 min, glow-stage-next hourly (was 5 and 10 min). Rollback: revert PR and re-run cron.alter_job with old schedules.
 2026-11-25 | Claude | Handoff rewrite (NEXT_SESSION.md) after the 2026-11-24 Glow round session; unfinished-business audit.
+
+## 2026-11-25 hole log live
+- hbnf-site PR 236 and local-roots PR 335 merged. Page live at localrootsdg.com/hbnf-holes/. Layout guard (lr, holes): 27 runs, 0 failures.
+- Open: 11-03 guide, scores for 04-18..10-24, 11-17 par mismatch, 11-24 holes 2/3, automation (D), PR 231 disposition, durability items.
