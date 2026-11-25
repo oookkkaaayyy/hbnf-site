@@ -1,0 +1,34 @@
+name: Layout guard weekly full
+# One scheduled full matrix on main per week. Per-PR runs use the quick matrix. Failure creates at most one email per week.
+on:
+  schedule:
+    - cron: "41 10 * * 1"
+  workflow_dispatch:
+concurrency:
+  group: layout-guard-weekly
+  cancel-in-progress: true
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-v1
+      - name: Install Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - run: GUARD_OFFLINE=1 node scripts/layout_guard/guard.mjs --full
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: layout-guard-full-report
+          path: layout-guard-report/
+          retention-days: 3

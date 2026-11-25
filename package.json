@@ -17,7 +17,9 @@
     "guard:mc": "node scripts/layout_guard/guard.mjs --site mc",
     "check": "npm run validate && npm run test:tag-challenge && npm run test:udisc-worker && npm run guard:layout && npm run build",
     "deploy:preview": "npm run check && wrangler versions upload",
-    "deploy:production": "npm run check && wrangler deploy"
+    "deploy:production": "npm run check && wrangler deploy",
+    "hooks:install": "chmod +x .githooks/pre-push && git config core.hooksPath .githooks",
+    "postinstall": "chmod +x .githooks/pre-push 2>/dev/null; git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "wrangler": "4.112.0"
