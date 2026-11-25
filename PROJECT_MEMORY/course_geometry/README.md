@@ -1,5 +1,17 @@
 # Huntington Beach Central Park geometry planner
 
+## Glow historical geometry ingestion (2026-11-24)
+
+The versioned geometry contract is `data/glow/CONTRACT.md` (schema v2). The geometry dataset now contains 107 UDisc-captured points, the Goldenwest course-parking start, 14 stable unresolved Glo-tee slots, and 56 source-named legacy positions: 178 position IDs total. Four readable historical guides (2026-01-13, 2026-07-18, 2026-10-24, 2026-11-17) are transcribed as 72 layout-hole records. Distances were not supplied in those guides and remain null. One 2026-07-18 pairing (layout hole 1) is explicitly ambiguous and marked unverified; all other pairings are confirmed against guide text, not live UDisc state. These records are source ingestion, not new layout recommendations.
+
+The course geometry CSV identifies UDisc point IDs and coordinates but does not map most historical “Main”/“Short” locations to physical feature IDs or physical-hole numbers. Historical labels therefore receive stable `legacy:` IDs with null coordinates until exact identity is established. The 14 Glo tee slots have stable IDs but remain 14/14 unresolved for coordinates. Owner-supplied/recorded special target coordinates are retained; “Hanging by 15 pad” has its owner coordinate but no verified UDisc point ID.
+
+Guide inventory: 16 historical layout-guide dates were identified. Four have readable complete layouts. 2026-01-20 has a light guide but no complete layout pairing source; 2026-08-22 has a light guide and no matching layout. No readable alternate was located for the layout originals dated 2025-11-11, 2025-12-02, 2025-12-09, 2025-12-15, 2025-12-22, 2026-02-10, 2026-02-24, 2026-03-03, 2026-04-18, 2026-05-23, and 2026-06-20; these remain unreadable Pages sources in this pass. The 2026-11-24 owner document is marked Draft and is not counted as a historical round.
+
+The 8,825 ft matrix anomaly corresponds to graph nodes `xUmd|7pck` and `xUmd|0yZj` (2,689.79 m); their straight-line separation is about 92 m. This is a graph-route anomaly, but current feature-to-physical-hole mapping does not establish that it is hole 2. The reported missing hole-14 path likewise cannot be assigned to physical hole 14 from current IDs. Both remain explicit investigation gaps, not accepted routes.
+
+A standard-library, CI-free reference validator is at `validate_glow_geometry.py`. No stats files were present at ingestion; it will check future Claude-owned stats keys against these dated layout and position records. Workflow files were not changed because they are outside the authorized paths for this task.
+
 Status: durable geometry, elevation, site-feature, walking-network, and route-optimization foundation. Owner-supplied basket coordinates are recorded. Fourteen Glo tees and the provisional Hanging by 15 UDisc ID remain unresolved. The refreshed graph/matrices cover all 107 points. An exploratory 18-hole shortlist is saved, not a validated playable recommendation.
 
 ## Geometry inventory
