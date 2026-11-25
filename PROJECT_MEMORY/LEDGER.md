@@ -206,3 +206,5 @@ OPEN
 - 2026-11-25: Public hole log LIVE at localrootsdg.com/hbnf-holes/ (local-roots PR 335, hbnf-site PR 236). Guard 0 failures. Open items listed in SESSION_LOG.
 
 - 2026-11-25: Layout Studio LIVE at localrootsdg.com/hbnf-holes/studio/ (local-roots PR 341, linked from the holes page). Slots, live grade with deltas vs base layout, swap, suggest (min 12 team holes), copy, local save. Guard on preview: studio 0 failures, hole 0 failures. Layout guard gained optional steps and a studio entry in sites.mjs. Walk time and crossfire grading wait on Codex geometry distances.
+
+- 2026-11-25: Studio v2 (local-roots PR 343): hole estimates shrunk toward par-specific priors (k=6) so thin samples cannot dominate; Easier/Harder rank by strokes vs par; Undo; Rank among historical layouts; Dup bsk count. Functional test (apply, undo, move, persist, no console errors) and local guard 0 failures. Studio sits behind Cloudflare Access.
