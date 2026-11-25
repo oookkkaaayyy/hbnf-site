@@ -34,13 +34,23 @@ class T(unittest.TestCase):
             if d not in L["layouts"]: self.assertIn(d, L["unresolved_rounds"])
     def test_par_mismatch_flagged(self):
         _, _, ls = build(L, S)
-        self.assertFalse(ls["2026-11-17"]["par_reconciled"]); self.assertTrue(ls["2026-11-24"]["par_reconciled"])
+        self.assertFalse(ls["2026-03-03"]["par_reconciled"]); self.assertTrue(ls["2026-11-24"]["par_reconciled"])
     def test_ace_and_pct_bounds(self):
         holes, _, _ = build(L, S)
         for h in holes.values():
             s = h["stats"]
             if s["team_holes"]:
                 self.assertLessEqual(s["birdie_pct"] + s["par_pct"] + s["bogey_pct"] + s["double_plus_pct"], 100.5)
+
+class G(unittest.TestCase):
+    def test_grade_candidate(self):
+        import json, layout_grade
+        enc = json.load(open(layout_grade.R / "data/glow/stats/hole_encyclopedia.json"))
+        L = json.load(open(layout_grade.R / "data/glow/stats/layouts.json"))["layouts"]["2026-11-24"]["holes"]
+        g = layout_grade.grade(L, enc)
+        self.assertEqual(g["holes"], 18)
+        self.assertEqual(g["par_total"], 56)
+        self.assertEqual(g["untested_holes"], [])
 
 if __name__ == "__main__":
     unittest.main()

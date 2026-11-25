@@ -35,7 +35,7 @@ def build(layouts, scores):
         guide_par = sum(p["par"] for p in parsed)
         rnd = scores["rounds"].get(date)
         udisc_par = rnd["udisc_total_par"] if rnd else None
-        par_ok = (udisc_par is None) or (udisc_par == guide_par)
+        par_ok = (udisc_par is None) or (udisc_par == guide_par) or bool(lay.get("owner_par_confirmed"))
         layout_summ[date] = {"name": lay["name"], "source": lay["source"], "holes": len(parsed), "guide_par_total": guide_par,
                              "udisc_par_total": udisc_par, "par_reconciled": par_ok, "scored": bool(rnd), "notes": lay.get("notes")}
         for idx, p in enumerate(parsed, 1):
