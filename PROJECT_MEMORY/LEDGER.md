@@ -240,3 +240,7 @@ OPEN
 ## 2026-11-26 Layout Builder full audit (iPad, iPhone; every view and control exercised)
 - FIXED: phone header wrapped and truncated the base select (now title + buttons row, full-width select row); sheet kept its scroll offset when opening a hole or changing view (now resets to top); legend wrapped over the map in swap view (compact, no Draggable entry); history detail used purple with no key (legend entry Past layout); unscored rounds showed dashes (now "None yet / not scored"); location heading format "Pad · Name"; Me button gave no feedback when GPS unavailable (now shows "No GPS").
 - VERIFIED: swap, par, lock follows hole on move, undo, base change, reset, copy, start planner, more stats, load history layout, marks add/delete, drag handles; no console errors.
+
+## 2026-11-26 Layout Builder row and ranking redesign
+- DONE: hole rows are columns (Par, Length, Used, Last used) under a header; overlap is an X tag matching the map (red row border removed because it read as "harder"); value label "avg vs par" (below 0 = easier); layout stat renamed "Vs par".
+- DONE: Replace list defaults to Best fit: ranks candidates by walk in plus walk out plus 2 per overlap the candidate would add, shows those numbers per row; unmapped last.
