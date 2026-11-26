@@ -7,6 +7,7 @@ R = Path(__file__).resolve().parents[2]
 subprocess.run([sys.executable, str(R / "scripts/glow/build_hole_stats.py")], check=True, cwd=R)
 subprocess.run([sys.executable, str(R / "scripts/glow/layout_grade.py")], check=True, cwd=R)
 subprocess.run([sys.executable, str(R / "scripts/glow/build_studio_geo.py")], check=True, cwd=R)
+subprocess.run([sys.executable, str(R / "scripts/glow/build_round_summaries.py")], check=True, cwd=R)
 S = R / "data/glow/stats"
 dests = [R / "holes"]
 if "--lr-dir" in sys.argv:
@@ -17,4 +18,5 @@ for d in dests:
 if "--lr-dir" in sys.argv:
     (dests[-1] / "studio").mkdir(exist_ok=True)
     shutil.copyfile(S / "studio_geo.json", dests[-1] / "studio" / "geo.json")
+    shutil.copyfile(S / "round_summaries.json", dests[-1] / "studio" / "rounds.json")
 print("mirrored to", [str(d) for d in dests])
