@@ -242,3 +242,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 ## 2026-11-26 Cloud state
 - Builder state lives in Supabase, newest write wins, every overwritten version kept in hbnf_studio_state_log (no automated erasure).
+
+## 2026-11-26 Build view structure
+- Draft is an 18-slot array (null = blank). Manual selection and suggestions are separate cards; layout finalizes when all 18 are set.
