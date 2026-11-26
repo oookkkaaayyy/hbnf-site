@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Each score is a two-player team score; a player's figures reflect the team. name_review lists names sharing a first name that may be one person; not merged until the owner confirms.",
+ "note": "Each score is a two-player team score; a player's figures reflect the team. name_review lists names sharing a first name that may be one person; pairs the owner confirmed as different people (data/glow/player_aliases.json distinct) are excluded.",
  "players": {
   "Alejandro villa": [
    {
@@ -4230,9 +4230,7 @@
       "rel": 0
      }
     ]
-   }
-  ],
-  "Brian Rose": [
+   },
    {
     "date": "2026-08-22",
     "team_id": "UDISC_20260822_06",
@@ -6426,7 +6424,7 @@
     ]
    }
   ],
-  "Daniel Benincasa": [
+  "Danny": [
    {
     "date": "2026-08-22",
     "team_id": "UDISC_20260822_02",
@@ -14346,7 +14344,7 @@
    {
     "date": "2026-08-22",
     "team_id": "UDISC_20260822_02",
-    "partner": "Daniel Benincasa",
+    "partner": "Danny",
     "layout": "HB Glow Dubs 8.22.26",
     "team_total": 47,
     "to_par": -11,
@@ -20624,7 +20622,7 @@
    {
     "date": "2026-10-24",
     "team_id": "UDISC_20261024_02",
-    "partner": "Brian Rose",
+    "partner": "Brian",
     "layout": "HB Glow Dubs 10.24.26",
     "team_total": 45,
     "to_par": -13,
@@ -26634,7 +26632,7 @@
    {
     "date": "2026-08-22",
     "team_id": "UDISC_20260822_06",
-    "partner": "Brian Rose",
+    "partner": "Brian",
     "layout": "HB Glow Dubs 8.22.26",
     "team_total": 52,
     "to_par": -6,

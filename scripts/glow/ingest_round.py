@@ -17,6 +17,11 @@ else:
     row = json.load(urllib.request.urlopen(req, timeout=30))[0]
 glow = row["state_json"]["glow"]
 alias = {k.lower(): v for k, v in (glow.get("playerAliases") or {}).items()}
+if "--dry-run" not in args:  # snapshot of the live alias table; apply_names.py and every builder read this one file
+    ap = os.path.join(ROOT, "data", "glow", "player_aliases.json")
+    cur = json.load(open(ap)) if os.path.exists(ap) else {}
+    cur["aliases"] = dict(sorted(alias.items()))
+    json.dump(cur, open(ap, "w"), indent=1)
 sp = os.path.join(D, "scores.json")
 S = json.load(open(sp))
 enc = json.load(open(os.path.join(D, "hole_encyclopedia.json")))

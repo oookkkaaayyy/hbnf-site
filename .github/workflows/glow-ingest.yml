@@ -1,7 +1,7 @@
 name: glow-ingest
 on:
   schedule:
-    - cron: '17 16 * * 3'
+    - cron: '5 5,6 * * 3'
   workflow_dispatch:
 permissions:
   contents: write
