@@ -257,3 +257,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 ## 2026-11-26 Duplicate locations
 - Duplicates are reconciled only after owner confirmation, as reversible aliases (state.mg.m, mg.no). Source data and history ids unchanged.
+
+## 2026-11-26 Studio viewport
+- App shell never document-scrolls; only the sheet and map scroll.
