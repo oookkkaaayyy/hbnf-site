@@ -260,3 +260,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 ## 2026-11-26 Studio viewport
 - App shell never document-scrolls; only the sheet and map scroll.
+
+## 2026-11-26 Player data
+- Per-player records are team-based and private (never mirrored to the public repo). Aliases are not auto-merged; owner confirms name_review pairs.

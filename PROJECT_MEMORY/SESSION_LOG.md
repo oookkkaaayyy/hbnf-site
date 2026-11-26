@@ -286,3 +286,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 ## 2026-11-26 04:40 Phone UX fix-all pass.
 
 ## 2026-11-26 11:40 Fixed unscored history rounds.
+
+## 2026-11-26 12:30 Player stats, round ingest, safe-area fix.

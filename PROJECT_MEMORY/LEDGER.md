@@ -278,3 +278,7 @@ OPEN
 
 ## 2026-11-26 Score rows
 - DONE: 11-17 and 11-24 score rows now carry hole_pars (guide-derived, totals match UDisc). Cause: those rows were entered 2026-11-25 with only udisc_total_par; the summary builder required per-hole pars.
+
+## 2026-11-26 Per-player data and round intake
+- DONE: scripts/glow/build_player_stats.py writes player_rounds.json and player_summary.json (private) from team scores, player score = team score, 61 players; name_review lists Brian/Brian Rose, Daniel/Daniel Benincasa, Jacob C/Jacob O for owner confirmation. scripts/glow/ingest_round.py (adds new rounds from league_state, read-only, never edits existing) plus workflow glow-ingest.yml weekly Wed 16:17 UTC. refresh.py runs the player build. 12 tests pass.
+- OPEN: Actions billing blocked until about Dec 1; until then run `python3 scripts/glow/ingest_round.py && python3 scripts/glow/refresh.py --lr-dir <local-roots>/app/public/hbnf-holes` after each round (any Claude session does this at start when a round date is newer than scores.json). Player profile pages not built yet.

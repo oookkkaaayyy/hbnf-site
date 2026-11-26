@@ -1,0 +1,32 @@
+name: glow-ingest
+on:
+  schedule:
+    - cron: '17 16 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: glow-ingest
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/glow/ingest_round.py | tee /tmp/ingest.txt
+      - run: python3 scripts/glow/refresh.py
+      - id: diff
+        run: |
+          if git diff --quiet; then echo changed=false >> "$GITHUB_OUTPUT"; else echo changed=true >> "$GITHUB_OUTPUT"; fi
+      - if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          b=glow-ingest/${GITHUB_SHA::8}
+          git config user.name "glow-ingest"; git config user.email "noreply@github.com"
+          git checkout -b "$b"; git add -A holes data/glow/stats
+          git commit -m "Ingest new Glow round and regenerate outputs"
+          git push origin "$b"
+          gh pr create --base main --head "$b" --title "Ingest new Glow round" --body "$(cat /tmp/ingest.txt)" || echo "PR creation not permitted; branch pushed"
