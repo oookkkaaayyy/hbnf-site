@@ -227,3 +227,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-11-25 DECISION (naming/metrics): the tool is called Layout Builder everywhere; no "Studio" in titles. Usage metric = rounds used / complete historical layouts plus rounds-ago and a New flag; difficulty metric = average team strokes to par (unchanged standard). Cloudflare Access app name should read Layout Builder.
 
 - 2026-11-26 DECISION (UX principle): no bare numbers. Every value carries a label or unit, every color has a key, navigation is tabs, and generated results land in the editable layout (no read-only preview state). Detail stays one tap deep.
+
+## 2026-11-26 Layout Builder navigation
+- No links out of the Layout Builder to public hole pages (dead ends). Every position (existing or new) is edited by dragging handles on the map or by placing at crosshair/My location; all saved as pins.
