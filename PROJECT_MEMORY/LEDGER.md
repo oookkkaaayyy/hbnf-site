@@ -252,3 +252,6 @@ OPEN
 
 ## 2026-11-26 Layout Builder cloud save
 - DONE: Supabase tables hbnf_studio_state (row id layout-builder: base, slots, lock, draft, customs, ts) and hbnf_studio_state_log (trigger keeps every prior version; no delete policy for anon). Client saves 1.5 s after each change, pulls on load and when the tab becomes visible, newest timestamp wins, status text "Saved to cloud" in the build view. Closes the earlier OPEN item on drafts and custom combinations.
+
+## 2026-11-26 Layout Builder 18-slot strip
+- DONE: New layout shows all 18 holes as selectable slots (blank dashed until set, filled slots colored by difficulty with par). Selecting a slot edits that hole; suggestions and walk/overlap use nearest filled neighbors; map labels use true hole numbers; drafts may be sparse and sync to cloud. Local Roots script v28.
