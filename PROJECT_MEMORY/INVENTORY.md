@@ -152,3 +152,4 @@
 - 2026-11-26 Supabase: table hbnf_player_round_scores; functions hbnf_ingest_round_v1(text), hbnf_ingest_pending_rounds_v1(); cron hbnf-ingest-rounds-catchup (0 5,6 * * 3). Repo: data/glow/player_aliases.json, scripts/glow/apply_names.py. local-roots: app/public/hbnf-holes/shell.css.
 
 - mc_v3/site now mirrors Opal /mission-control-local/ (excluding admin/index.html) as of 2026-11-26.
+- 2026-11-26: mc_v3/deploy/deploy.sh <ver> (Mac to Opal; marker /root/mc_repo_sha on Opal; backups ~/local-roots/work/_mc/opal_backup_pre_v<ver>.tgz); scripts/mc/drift_check.sh [ref].

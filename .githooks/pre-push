@@ -5,3 +5,6 @@ base=$(git merge-base HEAD origin/main 2>/dev/null) || exit 0
 if git diff --name-only "$base" HEAD | grep -qvE '^(PROJECT_MEMORY/|docs/|data/glow/|\.github/|[^/]*\.md$)'; then
   GUARD_OFFLINE=1 node scripts/layout_guard/guard.mjs --max-shots 40 || { echo "Layout guard failed: push blocked."; exit 1; }
 fi
+# Cart UI drift report (warning only; skips silently off the cart network). GitHub runners cannot reach the Opal.
+if [ -x scripts/mc/drift_check.sh ]; then scripts/mc/drift_check.sh origin/main; [ $? -eq 1 ] && echo "WARNING: Opal Cart UI differs from origin/main"; fi
+exit 0
