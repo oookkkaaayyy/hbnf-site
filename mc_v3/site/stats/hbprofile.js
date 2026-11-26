@@ -41,17 +41,7 @@ function drawDisc(x,cx,cy,r,key){var R=mulb(hash32(key)),hue=Math.floor(R()*360)
  x.fillStyle="hsl("+hue2+",55%,9%)";x.beginPath();x.arc(cx,cy,r*.13,0,6.2832);x.fill();
  var gl=x.createRadialGradient(cx-r*.35,cy-r*.45,0,cx-r*.35,cy-r*.45,r*1.1);gl.addColorStop(0,"rgba(255,255,255,.28)");gl.addColorStop(.5,"rgba(255,255,255,0)");x.fillStyle=gl;x.fillRect(cx-r,cy-r,2*r,2*r);
  x.restore();x.lineWidth=Math.max(1,r*.05);x.strokeStyle="rgba(255,255,255,.35)";x.beginPath();x.arc(cx,cy,r-x.lineWidth/2,0,6.2832);x.stroke()}
-var SC=(document.currentScript&&document.currentScript.src||"").replace(/[^\/]*$/,""),LG=null,LGOK=0,LGI=0;
-function tagOf(key){var p=M&&M.profiles&&M.profiles[key];if(!p){var k=avKey(key);for(var n in (M&&M.profiles||{}))if(avKey(n)===k){p=M.profiles[n];break}}return p&&p.tag!=null?String(p.tag):""}
-function brandAssets(){if(!root.HBTagDigits&&!brandAssets.td){brandAssets.td=1;var s=document.createElement("script");s.src=SC+"tagdigits.js?v=1";s.onload=function(){DISC={};avRefresh(document)};s.onerror=function(){};document.head.appendChild(s)}
- if(!LG){var u=[SC+"hbnf-bone-ink-logo.png","/hbnf-bone-ink-logo.png"];LG=new Image();LG.onload=function(){LGOK=1;DISC={};avRefresh(document)};LG.onerror=function(){if(++LGI<u.length)LG.src=u[LGI]};LG.src=u[0]}}
-function brandReady(){brandAssets();return LGOK&&root.HBTagDigits}
-/* default icon: HBNF logo (cream on bag-tag brown) with the player's tag number in place of the logo numeral, vector digits from tagdigits.js */
-function drawBrand(x,cx,cy,r,tag){var s=2*r*1.02/512,ox=cx-256*s,oy=cy-256*s;x.save();x.beginPath();x.arc(cx,cy,r,0,6.2832);x.clip();x.fillStyle="#372c21";x.fillRect(cx-r,cy-r,2*r,2*r);x.drawImage(LG,ox,oy,512*s,512*s);
- x.fillStyle="#372c21";x.fillRect(ox+232*s,oy+168*s,110*s,126*s);if(tag)root.HBTagDigits.draw(x,tag,ox+287*s,oy+233*s,170*s,"#f6edde",104*s);
- x.restore();x.lineWidth=Math.max(1,r*.05);x.strokeStyle="#c9a45c";x.beginPath();x.arc(cx,cy,r-x.lineWidth/2,0,6.2832);x.stroke()}
-function drawIcon(x,cx,cy,r,key){if(brandReady())drawBrand(x,cx,cy,r,tagOf(key));else drawDisc(x,cx,cy,r,key)}
-function discURL(key){var k=avKey(key),t=tagOf(key),ck=k+"|"+t+"|"+(LGOK&&root.HBTagDigits?1:0);if(!DISC[ck]){var c=document.createElement("canvas");c.width=c.height=160;drawIcon(c.getContext("2d"),80,80,80,k);try{DISC[ck]=c.toDataURL("image/png")}catch(e){DISC[ck]=""}}return DISC[ck]}
+function discURL(key){var k=avKey(key);if(!DISC[k]){var c=document.createElement("canvas");c.width=c.height=160;drawDisc(c.getContext("2d"),80,80,80,k);try{DISC[k]=c.toDataURL("image/png")}catch(e){DISC[k]=""}}return DISC[k]}
 function avSrc(key,big){var a=AVC[avKey(key)];var u=a&&(big?(a.img||a.thumb):(a.thumb||a.img));return u||discURL(key)}
 function avImg(key,big,cls){return'<img'+(cls?' class="'+cls+'"':'')+' data-av="'+esc(key)+'"'+(big?' data-big="1"':'')+' alt="" src="'+avSrc(key,big)+'">'}
 function avRefresh(scope){[].forEach.call((scope||document).querySelectorAll("img[data-av]"),function(im){var s=avSrc(im.getAttribute("data-av"),im.hasAttribute("data-big"));if(im.getAttribute("src")!==s)im.setAttribute("src",s)})}
@@ -154,7 +144,7 @@ function shareCard(p,av){
  var W=1080,Hh=1350,c=document.createElement("canvas");c.width=W;c.height=Hh;var x=c.getContext("2d");
  var gr=x.createLinearGradient(0,0,W,Hh);gr.addColorStop(0,"#2a1a0c");gr.addColorStop(1,"#0e0804");x.fillStyle=gr;x.fillRect(0,0,W,Hh);
  x.fillStyle="#c9a45c";x.fillRect(0,0,W,14);
- if(av){x.save();x.beginPath();x.arc(130,170,80,0,7);x.clip();x.drawImage(av,50,90,160,160);x.restore();x.lineWidth=5;x.strokeStyle="#c9a45c";x.beginPath();x.arc(130,170,78,0,7);x.stroke()}else drawIcon(x,130,170,80,p.key);
+ if(av){x.save();x.beginPath();x.arc(130,170,80,0,7);x.clip();x.drawImage(av,50,90,160,160);x.restore();x.lineWidth=5;x.strokeStyle="#c9a45c";x.beginPath();x.arc(130,170,78,0,7);x.stroke()}else drawDisc(x,130,170,80,p.key);
  x.textAlign="left";x.fillStyle="#f3e9dc";x.font="800 76px system-ui,sans-serif";x.textBaseline="alphabetic";var nm=p.name;while(x.measureText(nm).width>770&&nm.length>3)nm=nm.slice(0,-1);x.fillText(nm,240,170);
  var tg=handle(p);x.fillStyle="rgba(243,233,220,.65)";x.font="500 38px system-ui,sans-serif";x.fillText(tg?tg+" on UDisc":"HB Night Flyers",240,222);
  var ids=["glow_rounds","glow_wins","glow_money","glow_avgplace","glow_avgrel","skins_total","skins_pay","glow_birdies"].filter(function(i){var st=M.statById[i];return st&&val(st,p)!=null}).slice(0,6);
