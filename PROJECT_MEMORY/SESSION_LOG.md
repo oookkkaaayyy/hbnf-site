@@ -271,3 +271,6 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 
 ## 2026-11-26 04:00 Build view redesign: jump strip, differentiated cards (owner request). Guard green.
 ## 2026-11-26 02:30 Final polish pass: icon, iPad mini 2 compatibility. Guard green.
+
+## 2026-11-26 D&U stencil alignment
+Research found disc-dyer tutorial and practitioner methods using center marks/openings plus laser; practitioner responses recommend taping disc to prevent movement, and a removable pin through the disc/stencil center as a physical registration aid. Recorded as an unvalidated open direction, not a proven owner setup. No purchases or hardware changes.

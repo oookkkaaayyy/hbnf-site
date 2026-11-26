@@ -247,3 +247,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - Draft is an 18-slot array (null = blank). Manual selection and suggestions are separate cards; layout finalizes when all 18 are set.
 ## 2026-11-26 iOS 12 support
 - Studio JS stays ES5; flex gap has generated margin fallback under .nogap (detected in head).
+
+2026-11-26 | D&U: full-surface 651 stencil registration failure; pursue physical center registration and prevent disc movement, with a tiny temporary center opening and patch if needed; no new purchase authorized or made | Andrew's reported repeated misalignment; external method research
