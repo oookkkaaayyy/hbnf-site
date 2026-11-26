@@ -236,3 +236,7 @@ OPEN
 
 ## 2026-11-26 Layout Builder Locations tab (local-roots PR, branch lb-locations)
 - DONE: "Pins" tab renamed Locations (pin means basket in disc golf). Pads and Baskets are separate segments with counts, names no longer repeat the Pad/Basket prefix, filters Needs location / All / Trees and OB / Add new. Selected location shows a draggable labeled marker on the map. Guard steps bsk and newpt added.
+
+## 2026-11-26 Layout Builder full audit (iPad, iPhone; every view and control exercised)
+- FIXED: phone header wrapped and truncated the base select (now title + buttons row, full-width select row); sheet kept its scroll offset when opening a hole or changing view (now resets to top); legend wrapped over the map in swap view (compact, no Draggable entry); history detail used purple with no key (legend entry Past layout); unscored rounds showed dashes (now "None yet / not scored"); location heading format "Pad · Name"; Me button gave no feedback when GPS unavailable (now shows "No GPS").
+- VERIFIED: swap, par, lock follows hole on move, undo, base change, reset, copy, start planner, more stats, load history layout, marks add/delete, drag handles; no console errors.
