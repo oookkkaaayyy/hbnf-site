@@ -150,3 +150,5 @@
 - Supabase table public.hbnf_studio_pins (id, kind, lat, lon, note, updated_at): Studio pins and marks. Pull with scripts/glow/pull_pins.py.
 - Supabase tables public.hbnf_studio_state (id layout-builder: layout, draft, custom pad/basket combos) and hbnf_studio_state_log (prior versions kept by trigger). Written by the Layout Builder client.
 - 2026-11-26 Supabase: table hbnf_player_round_scores; functions hbnf_ingest_round_v1(text), hbnf_ingest_pending_rounds_v1(); cron hbnf-ingest-rounds-catchup (0 5,6 * * 3). Repo: data/glow/player_aliases.json, scripts/glow/apply_names.py. local-roots: app/public/hbnf-holes/shell.css.
+
+- mc_v3/site now mirrors Opal /mission-control-local/ (excluding admin/index.html) as of 2026-11-26.

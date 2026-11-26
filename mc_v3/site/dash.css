@@ -3,7 +3,7 @@
 .dash{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;gap:.7em;align-content:stretch;
  grid-template-columns:minmax(0,1.25fr) minmax(0,1.3fr) minmax(0,1fr);
  grid-template-rows:repeat(3,minmax(min-content,1fr)) minmax(min-content,1.45fr);
- grid-template-areas:"live style bri" "live style rea" "live color spd" "quick color uv"}
+ grid-template-areas:"live style bri" "live style bri" "live color spd" "quick color uv"}
 .dash>.card{min-width:0;padding:.65em .8em}
 .dash .hd{margin-bottom:.5em;gap:.2em .6em;align-items:center}
 .live{grid-area:live;min-height:12em}.quick{grid-area:quick}
@@ -33,13 +33,13 @@
 .live.empty .hd output{white-space:normal;text-align:right;min-width:0}
 .live.empty .lrow{flex:1 1 21em;margin:0}
 .dash.nolive{grid-template-rows:min-content repeat(3,minmax(min-content,1fr)) minmax(min-content,1.45fr);
- grid-template-areas:"live live live" "quick style bri" "quick style rea" "quick color spd" "quick color uv"}
+ grid-template-areas:"live live live" "quick style bri" "quick style bri" "quick color spd" "quick color uv"}
 .dash.nolive .qrow{grid-template-columns:minmax(0,1fr)}
 @media (orientation:landscape) and (max-height:520px){.dash.nolive{grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr)}}
 @media (orientation:portrait){
  .dash,.dash.nolive{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5em;
   grid-template-rows:minmax(min-content,2.3fr) minmax(min-content,1fr) minmax(min-content,1.5fr) minmax(min-content,.8fr) minmax(min-content,1fr) minmax(min-content,1.1fr) minmax(min-content,.8fr);
-  grid-template-areas:"live live" "style style" "color color" "bri bri" "rea spd" "uv uv" "quick quick"}
+  grid-template-areas:"live live" "style style" "color color" "bri bri" "spd spd" "uv uv" "quick quick"}
  .dash.nolive{grid-template-rows:min-content minmax(min-content,1fr) minmax(min-content,1.5fr) minmax(min-content,.8fr) minmax(min-content,1fr) minmax(min-content,1.1fr) minmax(min-content,.8fr)}
  .dash.nolive .qrow{grid-template-columns:repeat(auto-fit,minmax(min(4.2em,100%),1fr))}
  .dash>.card{padding:.5em .7em}

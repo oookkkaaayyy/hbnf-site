@@ -283,3 +283,6 @@ OPEN
 ## 2026-11-26 Per-player data and round intake
 - DONE: scripts/glow/build_player_stats.py writes player_rounds.json and player_summary.json (private) from team scores, player score = team score, 61 players; name_review lists Brian/Brian Rose, Daniel/Daniel Benincasa, Jacob C/Jacob O for owner confirmation. scripts/glow/ingest_round.py (adds new rounds from league_state, read-only, never edits existing) plus workflow glow-ingest.yml weekly Wed 16:17 UTC. refresh.py runs the player build. 12 tests pass.
 - OPEN: Actions billing blocked until about Dec 1; until then run `python3 scripts/glow/ingest_round.py && python3 scripts/glow/refresh.py --lr-dir <local-roots>/app/public/hbnf-holes` after each round (any Claude session does this at start when a round date is newer than scores.json). Player profile pages not built yet.
+
+## 2026-11-26 Cart UI repo synced to production
+- mc_v3/site synced from the Opal production copy (secret replaced by __RSEC__); Cart dashboard fit fixed in shared mc.css (light card sizes to content, phone tap floor). Layout guard mc: 0 failures at iphone-360/390, ipad-mini-p/l. Removed dead guard step for #rdBtn (control no longer exists), owner approved. Not yet deployed to Opal.

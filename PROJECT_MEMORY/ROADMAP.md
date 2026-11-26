@@ -38,3 +38,17 @@ E1 Issue triage (#10 #62 #115 #116 #147 #161 #162), PROJECT_MEMORY audit against
 
 ## Schedule
 Sat 01:00 to 13:00 lanes A, B, C in parallel (3 chats). Sat 13:00 to Sun 13:00 lane D plus remaining A/B/C tasks. Sun 13:00 to Mon 12:00 overflow, OWNER checks, hardening. Mon 12:00 to 18:00 lane E and final verification. Anything unfinished is listed in LEDGER OPEN with reason.
+
+## 2026-11-26 HBNF data and tools: end state and steps (owner delegated all decisions to Claude)
+END STATE: one system with one source of truth per kind of data, every tool reading it, nothing hand-copied.
+- People: live glow.playerAliases (Supabase) is the only name table; data/glow/player_aliases.json is its snapshot for builds. DONE.
+- Round results: hbnf_player_round_scores (Supabase), filled by hbnf_glow_autoclose_v1 at round close. DONE. Read through RPC hbnf_round_results_v1, hbnf_player_stats_v1, hbnf_player_rounds_v1(name) (anon, aggregates only). DONE.
+- Course data (holes, layouts, pads, baskets, positions): git data/glow plus hbnf_studio_pins; rebuilt by scripts/glow/refresh.py; changes rarely (new layout guide, new pad), so on-demand.
+- Cart UI: Opal copy is production; repo mc_v3 must equal it (secrets as __RSEC__). Synced 2026-11-26.
+STEPS, in order:
+1. Cart UI guard to green (this is the largest open defect): phone tap floor fixed in mc.css (--tap 2.5rem/40px); remaining controls-overlap and text-overlap on iPhone 360/390 and iPad mini portrait; then deploy_gate.sh, then deploy to Opal.
+2. Make Opal deploy pull from repo only (deploy_gate.sh then deploy script), so Opal and repo cannot drift again; add a drift check (hash of Opal files vs repo) to the weekly guard run.
+3. Player profiles (hbprofile.js, hbnf-edge) read hbnf_player_stats_v1 and hbnf_player_rounds_v1: hole-by-hole record per player, partner history, best and worst rounds. Retire the private git player_summary.json files once profiles read the RPCs.
+4. Round close pipeline: new layout guide intake (UDisc layout of the round) so the new round's holes enter the encyclopedia without a manual step; stats and Layout Builder refresh on one trigger.
+5. Fix GitHub Actions billing (about Dec 1) so glow-ingest (Tue 22:05 PT) and the weekly guard run unattended.
+6. Studio: Locations to place (18 pads, 2 baskets) then pull_pins plus refresh; 10 same-place pad groups to confirm.
