@@ -233,3 +233,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 ## 2026-11-26 Terminology
 - Never use "pin" for a map location in owner-facing UI (disc golf: pin = basket). Use "location". Supabase table name hbnf_studio_pins is internal only.
+
+## 2026-11-26 Row design and color semantics
+- One color meaning per channel: circle/line color = difficulty (green easier), X tag = overlap. No red row borders. Metrics are aligned columns, never sentence strings. Swap lists default to Best fit (flow), not difficulty.
