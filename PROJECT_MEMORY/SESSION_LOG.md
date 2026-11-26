@@ -280,3 +280,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 ## 2026-11-26 03:30 Icon fix, map badge fan-out.
 
 ## 2026-11-26 04:10 Same place merge tab.
+
+## 2026-11-26 04:10 Phone scroll fix.
