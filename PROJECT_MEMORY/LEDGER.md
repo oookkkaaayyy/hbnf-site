@@ -226,3 +226,10 @@ OPEN
 - 2026-11-25: Layout Builder home screen icon (local-roots PR 353): apple-touch-icon 180, icon 192/512, manifest, standalone meta; icon is an original route-and-basket mark in the Cabin palette. Access session already 720 h (re-sign-in about monthly via emailed code, use localrootsdg.com).
 
 - 2026-11-26: Layout Builder clarity overhaul (local-roots feat/builder-ux). Owner feedback: unlabeled numbers and unexplained colors. Changes: every hole row is self-labeled (Par, ft, Used n/N rounds, last-used text, to-par with unit); map key (Easier/Even/Harder/Overlap); tabs Layout, Auto, Pins, History replace header buttons; scorecard cells carry sub-labels and vs-start deltas; Auto applies directly to the working layout with an Undo banner, so every hole stays editable; per-hole Par 3/4/5 selector, Lock hole (Auto keeps locked holes), Move earlier/later; plain-language goal names. Guard steps updated (hole, auto, starts, built, pins, pin, marks, hist, histdetail).
+
+## 2026-11-26 Layout Builder interaction fixes (local-roots PR 355)
+- DONE: selected hole shows draggable Pad and Basket handles; drag saves to hbnf_studio_pins (point) and recomputes length and to-par; pad/basket coordinates shown with set/approx/mapped.
+- DONE: swap list rows no longer use color-only circles; header "Replace hole N with"; map legend shows Swap option and Draggable in swap view; hover tooltip on candidate fairways ("Replace with X (click)").
+- DONE: Pins tab "New point" (Pad/Basket + name, place at crosshair or My location, id pad:new-<slug> / bsk:new-<slug>, draggable). Claude folds these into the encyclopedia via pull_pins.py.
+- DONE: removed the "Holes" exit link from the Layout Builder header (dead end); approx lengths now read "approx N ft".
+- Guard: state newpt added to sites.mjs.
