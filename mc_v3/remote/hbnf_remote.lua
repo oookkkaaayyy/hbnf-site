@@ -1,6 +1,7 @@
--- HBNF remote agent: outbound long-poll to control.hbnightflyers.com; applies queued patches to the Elite; reports state.
+-- HBNF remote agent: outbound long-poll to the relay Worker; applies queued patches to the Elite; reports state.
+-- Uses the workers.dev address because control.hbnightflyers.com resolves to the Opal itself on the cart Wi-Fi.
 local j = require("luci.jsonc")
-local URL, KEY, ELITE = "https://control.hbnightflyers.com/api/agent", "__KEY__", "192.168.77.10"
+local URL, KEY, ELITE = "https://hbnf-cart-remote.azworker.workers.dev/api/agent", "__KEY__", "192.168.77.10"
 local function sh(c) local p = io.popen(c .. " 2>/dev/null"); local o = p:read("*a") or ""; p:close(); return o end
 local function q(s) return "'" .. s:gsub("'", "'\\''") .. "'" end
 local done, fails = {}, 0
