@@ -245,3 +245,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 ## 2026-11-26 Build view structure
 - Draft is an 18-slot array (null = blank). Manual selection and suggestions are separate cards; layout finalizes when all 18 are set.
+## 2026-11-26 iOS 12 support
+- Studio JS stays ES5; flex gap has generated margin fallback under .nogap (detected in head).
