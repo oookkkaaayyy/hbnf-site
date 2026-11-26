@@ -246,3 +246,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 - 2026-11-25 (coordinator session, late): scores for 18 rounds, grader, geometry merge, cart label fixes, Layout Studio shipped (local-roots PR 341). Open: 11-03, 08-22, 09-19 guides missing; 2025-11-11 and 12-02 unscored by owner decision; 03-03 par flag; Actions dead until about Dec 1; ~/HBNF superseded binaries undeletable (classifier denial); glow-refresh workflow unverified.
 
 - 2026-11-25 (coordinator, evening): Studio v3 map redesign shipped (local-roots PR 348); guard sites.mjs updated; no Claude Code sessions used.
+
+- 2026-11-25 (late): PRs 349, 350 for Studio; closed PR 344; refresh.py dry run clean.
