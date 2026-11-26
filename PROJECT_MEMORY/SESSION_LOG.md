@@ -244,3 +244,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 - Ingested UDisc per-hole scores for 12 earlier Safari rounds; transcribed 7 guides. Unresolved with no guide found: 2026-11-03, 08-22, 09-19; 02-10 guide is an uncatalogued .pkgf. Mac folder access request was denied; not circumvented. par mismatches flagged: 02-24, 03-03, 04-18, 11-17.
 
 - 2026-11-25 (coordinator session, late): scores for 18 rounds, grader, geometry merge, cart label fixes, Layout Studio shipped (local-roots PR 341). Open: 11-03, 08-22, 09-19 guides missing; 2025-11-11 and 12-02 unscored by owner decision; 03-03 par flag; Actions dead until about Dec 1; ~/HBNF superseded binaries undeletable (classifier denial); glow-refresh workflow unverified.
+
+- 2026-11-25 (coordinator, evening): Studio v3 map redesign shipped (local-roots PR 348); guard sites.mjs updated; no Claude Code sessions used.
