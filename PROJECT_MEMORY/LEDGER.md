@@ -260,3 +260,6 @@ OPEN
 - DONE: New layout shows all 18 holes as selectable slots (blank dashed until set, filled slots colored by difficulty with par). Selecting a slot edits that hole; suggestions and walk/overlap use nearest filled neighbors; map labels use true hole numbers; drafts may be sparse and sync to cloud. Local Roots script v28.
 ## 2026-11-26 Studio polish
 - DONE: new home screen icon (basket, fairway path, glow), name HBNF Layouts, iOS 12 (iPad mini 2) flex-gap fallback via .nogap class. Home link: https://localrootsdg.com/hbnf-holes/studio/
+
+## 2026-11-26 Map badges and icon
+- DONE: icon embedded inline in studio index.html (Cloudflare Access redirects icon files, so iOS got none). Holes sharing a pad now fan out on the map so every hole number shows. Script v31.

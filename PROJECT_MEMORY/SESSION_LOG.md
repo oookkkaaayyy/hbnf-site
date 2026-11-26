@@ -276,3 +276,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 Research found disc-dyer tutorial and practitioner methods using center marks/openings plus laser; practitioner responses recommend taping disc to prevent movement, and a removable pin through the disc/stencil center as a physical registration aid. Recorded as an unvalidated open direction, not a proven owner setup. No purchases or hardware changes.
 
 2026-11-26 PT | D&U stencil registration | Corrected prior assistant advice and its attribution. Researched actual-rim outlines (DGCR threads 60383 and 42273), a release-lined disc-sized aperture (r/discdyeing/vws369), and the distinction from laser placement and spin jigs. No hardware change or validated physical result.
+
+## 2026-11-26 03:30 Icon fix, map badge fan-out.
