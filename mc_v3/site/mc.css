@@ -1,0 +1,45 @@
+/* g90 mission control: 3 columns (Round | Look | Light + Celebrate), same cards in portrait stacked. No empty rows: Speed lives inside Light and hides without leaving a gap. */
+.dash{grid-template-columns:minmax(0,1.2fr) minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);
+ grid-template-areas:"live style light" "live color quick";gap:.7em;overflow:hidden}
+.dash>.card{padding:.7em .8em}
+.dash .hd{margin-bottom:.45em}
+.dash .live{min-height:0}.dash .live .hd .ttl{color:var(--text);font-size:1.1em}
+.live .lk{display:flex;gap:.5em;flex:none;margin-bottom:.5em}.live .lk input{flex:1;min-width:0;height:var(--tap)}.live .lk .t{flex:none;min-width:4.5em;min-height:var(--tap)}
+.live .lst{flex:1 1 0;height:auto;min-height:0}
+.live .lst .e{padding:.3em .1em;font-size:1.08em}
+.live .info{margin:.4em 0 0;flex:none}
+.live .lrow{display:flex;gap:.5em;flex:none;margin-top:.55em}.live .lrow .t{flex:1 1 0;min-height:var(--tap);font-size:.95em}.live .lrow .t.primary{flex:1.5 1 0}
+.live #apply{flex:none;margin-top:.5em}
+.dash .style,.dash .color{min-height:0}
+.dash .light{justify-content:space-between;gap:.3em}
+.dash .light .card.sub{background:none;border:0;border-radius:0;padding:0;flex:1 1 0;min-height:0;overflow:visible;flex-direction:row;align-items:center;gap:.8em}
+.dash .light .card.sub .hd{flex:none;width:5.2em;margin:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:.1em}
+.dash .light .card.sub .sl{flex:1;min-width:0;min-height:var(--tap)}
+.dash .light .card.uvc{flex-direction:column;align-items:stretch;justify-content:center}
+.dash .light .card.uvc .hd{width:auto;flex-direction:row;margin:0 0 .25em}
+.dash .light .uvrow{display:flex;align-items:center;gap:.4em;margin-bottom:.3em}.dash .light .uvrow .lb{flex:none;width:2.6em;color:var(--muted);font-weight:700}.dash .light .uvrow .t{flex:1 1 0;min-height:var(--tap);font-size:.95em}
+.dash .quick{min-height:0}.dash .qrow{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(var(--tap),1fr)}
+@media (orientation:portrait){
+ .dash{overflow:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.17fr) minmax(0,1.05fr) minmax(0,.52fr);grid-auto-rows:minmax(0,1fr);gap:.4em;
+  grid-template-areas:"live" "style" "color" "light" "quick"}
+ .dash .live{min-height:0}.dash .light{gap:.3em}
+ .dash>.card{padding:.45em .65em}
+ .dash{--tap:2.35rem}
+ .dash .hd{margin-bottom:.25em}
+ .dash .light .card.uvc{flex-direction:row;align-items:center;gap:.5em}
+ .dash .light .card.uvc .hd{flex:none;width:2.4em}
+ .dash .light .uvwrap{flex:1;min-width:0;display:flex;gap:.5em}
+ .dash .light .uvrow{flex:1 1 0;min-width:0;margin:0;gap:.25em}
+ .dash .light .uvrow .lb{width:auto;font-size:.8em}
+ .dash .light .uvrow .t{min-width:0;padding-left:.3em;padding-right:.3em;font-size:.9em}
+ .live .lst{min-height:1.6em}
+}
+.dash .light .card.uvc .hd{justify-content:flex-start;width:auto}
+.dash .light .card.uvc{flex:2 1 0}.dash .light .uvrow{flex:1 1 0;margin:0 0 .4em}.dash .light .uvrow .t{align-self:stretch;min-height:var(--tap);font-size:1.02em}
+.dash .light .card.sub:not(.uvc){flex:1 1 0}
+.dash .light .card.sub:not(.uvc) .hd{width:6em}.dash .light .card.sub:not(.uvc) .hd output{font-size:1.2em;color:var(--text)}
+.dash .qrow{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(var(--tap),1fr)}
+.dash .qrow .t{font-size:1.05em}
+.live .lst .msg{margin:auto;color:var(--muted)}
+@media (orientation:portrait){.dash .qrow{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.dash .qrow .t:last-child{grid-column:1/-1}@media (orientation:portrait){.dash .qrow .t:last-child{grid-column:auto}}
