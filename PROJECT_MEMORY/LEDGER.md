@@ -286,3 +286,4 @@ OPEN
 
 ## 2026-11-26 Cart UI repo synced to production
 - mc_v3/site synced from the Opal production copy (secret replaced by __RSEC__); Cart dashboard fit fixed in shared mc.css (light card sizes to content, phone tap floor). Layout guard mc: 0 failures at iphone-360/390, ipad-mini-p/l. Removed dead guard step for #rdBtn (control no longer exists), owner approved. Not yet deployed to Opal.
+- 2026-11-26 15:30 PT: Cart deploy gate PASSED at asset v96 (full matrix: 937 runs, 0 failures). Repo mc_v3 bumped to ?v=96 (admin/index.html untouched and excluded from the gate and deploy). New single deploy path mc_v3/deploy/deploy.sh and scripts/mc/drift_check.sh (tested against a local copy only; never run against the Opal). NOT DEPLOYED: the Mac folder access request was denied in that session, so the Opal still runs the production copy synced at b3ee667.

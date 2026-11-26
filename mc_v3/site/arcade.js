@@ -197,7 +197,7 @@ function overlayTop(){ // after the final score has been seen, show the board on
 /* ---------- leaderboards ---------- */
 function loadStats(cb){
  if(window.HBStats)return cb();
- var n=0,u=['../stats/hbdata.js?v=63','../stats/hbstats.js?v=63'];
+ var n=0,u=['../stats/hbdata.js?v=96','../stats/hbstats.js?v=96'];
  (function nx(){if(n>=u.length)return cb();var s=document.createElement('script');s.src=u[n++];s.onload=nx;s.onerror=function(){cb('x')};document.head.appendChild(s)})()}
 function boardsFor(k){var M=HBStats.MODES[k],out=[],multi=Object.keys(M).filter(function(m){return m!=='solo'}).length>1;
  Object.keys(M).forEach(function(m){if(m==='solo'){out.push({t:'High score',id:'arc_'+k+'_best'});out.push({t:'Average',id:'arc_'+k+'_avg'})}

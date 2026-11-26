@@ -291,3 +291,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 - 2026-11-26 PT | names/ingest/shell | aliases applied live and in git, hbnf_player_round_scores plus autoclose hook and catch-up cron (migrations hbnf_player_round_scores_v1, hbnf_autoclose_ingests_player_scores), shell.css and guard root checks | guard lr 0 failures (one flaky tile abort, rerun clean); full hbnf guard 4532 failures (corrects an earlier '0 failures' claim that was wrong: that run never finished): mc/classic-redirect legacy page (tap-target, text-clipped, escapes-panel, not from this change) plus new viewport-fit finding on hblive glow and skins | rollback: restore autoclose from migration before; aliases reverse map in DECISIONS | next: owner decision on JB/Ryan, Actions billing
 
 - 2026-11-26: Cart UI sync and guard fixes (branch mc-sync-from-opal). Names/ingest/shell fixes shipped earlier in the day.
+
+## 2026-11-26 15:30 Cart gate green at v96, deploy and drift scripts added; Opal deploy waiting on Mac folder access.
