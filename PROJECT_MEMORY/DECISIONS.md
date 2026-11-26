@@ -249,3 +249,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - Studio JS stays ES5; flex gap has generated margin fallback under .nogap (detected in head).
 
 2026-11-26 | D&U: full-surface 651 stencil registration failure; pursue physical center registration and prevent disc movement, with a tiny temporary center opening and patch if needed; no new purchase authorized or made | Andrew's reported repeated misalignment; external method research
+
+2026-11-26 PT | D&U stencil registration | Andrew reports that the RockSeed crosshair shifts with working height when tilted, and the circular molding mark does not identify a precise point. Supersedes the prior assistant pin recommendation: the cited anecdote pierced the disc; resting a pin underneath an intact disc cannot register vinyl on top. The pin and sacrificial-disc trial were not owner decisions. The physical application issue remains open; no alternative is owner-tested or accepted.
