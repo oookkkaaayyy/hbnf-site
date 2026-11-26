@@ -269,3 +269,6 @@ OPEN
 
 ## 2026-11-26 Phone scroll lock
 - DONE: studio body is position:fixed with a scroll reset, phone panel has fixed height so the map no longer resizes with sheet content. Fixes header stuck off-screen on iPhone.
+
+## 2026-11-26 Phone UX fixes
+- DONE: location detail hides list chips; place mode panel 36vh (bigger map); New layout panel 60vh; legend clears Fit. Guard step pinback added.
