@@ -252,3 +252,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 - 2026-11-25 (night): Studio pins, location, marks, start planner built; Supabase table created; pull_pins.py added.
 
 - 2026-11-25 (late night): Layout Builder rename, History view, usage stats, round summaries (local-roots PR 352).
+
+- 2026-11-25 (midnight): Layout Builder icon shipped (PR 353).
