@@ -275,3 +275,6 @@ OPEN
 
 ## 2026-11-26 Round summaries
 - DONE: 11-17 and 11-24 showed Not scored because their score rows had no per-hole pars; build_round_summaries now falls back to encyclopedia guide pars and layout names. 2025-11-11, 2025-12-02, 2026-11-03 stay unscored (no UDisc event or guide).
+
+## 2026-11-26 Score rows
+- DONE: 11-17 and 11-24 score rows now carry hole_pars (guide-derived, totals match UDisc). Cause: those rows were entered 2026-11-25 with only udisc_total_par; the summary builder required per-hole pars.
