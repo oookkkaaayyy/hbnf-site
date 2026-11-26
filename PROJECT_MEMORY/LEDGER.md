@@ -272,3 +272,6 @@ OPEN
 
 ## 2026-11-26 Phone UX fixes
 - DONE: location detail hides list chips; place mode panel 36vh (bigger map); New layout panel 60vh; legend clears Fit. Guard step pinback added.
+
+## 2026-11-26 Round summaries
+- DONE: 11-17 and 11-24 showed Not scored because their score rows had no per-hole pars; build_round_summaries now falls back to encyclopedia guide pars and layout names. 2025-11-11, 2025-12-02, 2026-11-03 stay unscored (no UDisc event or guide).

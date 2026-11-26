@@ -284,3 +284,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 ## 2026-11-26 04:10 Phone scroll fix.
 
 ## 2026-11-26 04:40 Phone UX fix-all pass.
+
+## 2026-11-26 11:40 Fixed unscored history rounds.
