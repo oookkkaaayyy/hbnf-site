@@ -266,3 +266,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 ## 2026-11-26 02:00 Owner feedback: to-par semantics, red border, text-string metrics, swap ordering; all fixed.
 
 ## 2026-11-26 02:30 New layout workflow shipped (owner request: blank slate, manual box, suggestions).
+
+## 2026-11-26 03:00 Cloud save for Layout Builder drafts (owner request).

@@ -239,3 +239,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 ## 2026-11-26 New layout workflow
 - Manual selection is primary; suggestions are secondary and below it. Par editable at every step.
+
+## 2026-11-26 Cloud state
+- Builder state lives in Supabase, newest write wins, every overwritten version kept in hbnf_studio_state_log (no automated erasure).

@@ -148,3 +148,4 @@
 
 - studio geometry: scripts/glow/build_studio_geo.py, data/glow/stats/studio_geo.json (mirror local-roots studio/geo.json, behind Access).
 - Supabase table public.hbnf_studio_pins (id, kind, lat, lon, note, updated_at): Studio pins and marks. Pull with scripts/glow/pull_pins.py.
+- Supabase tables public.hbnf_studio_state (id layout-builder: layout, draft, custom pad/basket combos) and hbnf_studio_state_log (prior versions kept by trigger). Written by the Layout Builder client.
