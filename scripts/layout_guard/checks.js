@@ -24,6 +24,14 @@ export function collect(cfg) {
     if (caps[check] > MAXPER) return;
     F.push({ check, sev: sev || 'fail', el: sel(el), msg, rects: (rects || []).map(R) });
   };
+  { // installed-app shell: the root paints its own background (no default-dark vignette under the status bar or below the content), viewport-fit=cover whenever the status bar is translucent, a fixed shell reaches the bottom edge
+    const cs = getComputedStyle(document.documentElement), bs = getComputedStyle(document.body);
+    const clear = (c) => !c || c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c);
+    if (clear(cs.backgroundColor) && !clear(bs.backgroundColor)) add('root-bg', document.documentElement, 'html has no background while body paints one: iOS shows the default color in the status-bar and bottom bands', []);
+    const vm = document.querySelector('meta[name=viewport]'), tr = document.querySelector('meta[name=apple-mobile-web-app-status-bar-style][content=black-translucent]');
+    if (tr && !(vm && /viewport-fit=cover/.test(vm.content))) add('viewport-fit', document.documentElement, 'black-translucent status bar without viewport-fit=cover: env(safe-area-inset-*) is 0 and the header sits under the status bar', []);
+    if (bs.position === 'fixed') { const b = document.body.getBoundingClientRect(); if (Math.abs(b.bottom - vh) > 1.5 || Math.abs(b.top) > 1.5) add('shell-fill', document.body, 'fixed app shell does not span the viewport (top ' + Math.round(b.top) + ', bottom ' + Math.round(b.bottom) + ' of ' + vh + ')', []); }
+  }
   const scope = cfg && cfg.scope ? document.querySelector(cfg.scope) : null; // open modal/sheet: only its content is checked
   const inScope = (e) => !scope || scope === e || scope.contains(e);
   const isSkip = (el) => { const a = el.closest('a'); return !!a && (a.matches('.skip-link,.skip,[class*=skip-]') || /^skip to/i.test((a.textContent || '').trim())); }; // off-screen skip links are deliberate

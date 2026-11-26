@@ -1,20 +1,7 @@
 {
  "schema_version": 1,
- "note": "Each score is a two-player team score; a player's figures reflect the team. name_review lists names sharing a first name that may be one person; not merged until the owner confirms.",
- "name_review": [
-  [
-   "Brian",
-   "Brian Rose"
-  ],
-  [
-   "Daniel",
-   "Daniel Benincasa"
-  ],
-  [
-   "Jacob C",
-   "Jacob O"
-  ]
- ],
+ "note": "Each score is a two-player team score; a player's figures reflect the team. name_review lists names sharing a first name that may be one person; pairs the owner confirmed as different people (data/glow/player_aliases.json distinct) are excluded.",
+ "name_review": [],
  "players": {
   "Alejandro villa": {
    "rounds": 1,
@@ -131,34 +118,19 @@
    }
   },
   "Brian": {
-   "rounds": 1,
-   "scored_rounds": 1,
-   "team_holes": 18,
-   "to_par_total": -5,
-   "avg_to_par_per_round": -5.0,
-   "best_round_to_par": -5,
-   "birdies": 5,
-   "pars": 13,
+   "rounds": 3,
+   "scored_rounds": 3,
+   "team_holes": 54,
+   "to_par_total": -24,
+   "avg_to_par_per_round": -8.0,
+   "best_round_to_par": -13,
+   "birdies": 24,
+   "pars": 30,
    "bogeys_or_worse": 0,
    "first": "2025-12-09",
-   "last": "2025-12-09",
-   "partners": {
-    "Slater92647": 1
-   }
-  },
-  "Brian Rose": {
-   "rounds": 2,
-   "scored_rounds": 2,
-   "team_holes": 36,
-   "to_par_total": -19,
-   "avg_to_par_per_round": -9.5,
-   "best_round_to_par": -13,
-   "birdies": 19,
-   "pars": 17,
-   "bogeys_or_worse": 0,
-   "first": "2026-08-22",
    "last": "2026-10-24",
    "partners": {
+    "Slater92647": 1,
     "Sebastian": 1,
     "Mason": 1
    }
@@ -294,7 +266,7 @@
    "last": "2026-11-24",
    "partners": {}
   },
-  "Daniel Benincasa": {
+  "Danny": {
    "rounds": 1,
    "scored_rounds": 1,
    "team_holes": 18,
@@ -568,7 +540,7 @@
     "Brandon": 1,
     "Sebastian": 1,
     "Erik": 1,
-    "Daniel Benincasa": 1,
+    "Danny": 1,
     "Mason": 1,
     "Carlos": 1,
     "Fox": 1,
@@ -775,7 +747,7 @@
    "partners": {
     "Quiotee": 1,
     "Jason": 1,
-    "Brian Rose": 1,
+    "Brian": 1,
     "Jeremy": 1,
     "Ryan": 1
    }
@@ -1008,7 +980,7 @@
    "partners": {
     "Quiotee": 1,
     "Jason": 1,
-    "Brian Rose": 1
+    "Brian": 1
    }
   },
   "Shitty": {

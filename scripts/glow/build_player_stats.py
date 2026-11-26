@@ -43,8 +43,9 @@ for p, rs in sorted(rounds.items()):
 first = collections.defaultdict(list)
 for p in summ:
     first[p.split()[0].lower()].append(p)
-review = sorted([v for v in first.values() if len(v) > 1])
-note = "Each score is a two-player team score; a player's figures reflect the team. name_review lists names sharing a first name that may be one person; not merged until the owner confirms."
+ok = {frozenset(x) for x in json.load(open(os.path.join(ROOT, "data", "glow", "player_aliases.json"))).get("distinct", [])}
+review = sorted([v for v in first.values() if len(v) > 1 and frozenset(v) not in ok])
+note = "Each score is a two-player team score; a player's figures reflect the team. name_review lists names sharing a first name that may be one person; pairs the owner confirmed as different people (data/glow/player_aliases.json distinct) are excluded."
 json.dump({"schema_version": 1, "note": note, "players": {p: rs for p, rs in sorted(rounds.items())}}, open(os.path.join(D, "player_rounds.json"), "w"), indent=1)
 json.dump({"schema_version": 1, "note": note, "name_review": review, "players": summ}, open(os.path.join(D, "player_summary.json"), "w"), indent=1)
 print("players", len(summ), "name_review", review)

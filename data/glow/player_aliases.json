@@ -1,0 +1,59 @@
+{
+ "aliases": {
+  "alejandro": "Alejandro villa",
+  "alex jewell": "Alex Jewell",
+  "andrew": "Andrew",
+  "ben benson": "Ben",
+  "birdman": "Jason",
+  "brian rose": "Brian",
+  "cam": "Cam",
+  "carlos celio": "Carlos",
+  "chris b": "Chris",
+  "cody cline": "Cody",
+  "daniel benincasa": "Danny",
+  "daniel romero": "Daniel",
+  "dylan jones": "Dylan",
+  "erik d": "Erik",
+  "fox": "Fox",
+  "harley bolton": "Harley",
+  "isaiah gonzalez": "Zay",
+  "j fox": "Fox",
+  "j. capra": "Jacob C",
+  "jacob olson": "Jacob O",
+  "jaikub salcedo": "jaikub salcedo",
+  "james spongberg": "James",
+  "jason mintzer": "Jason",
+  "jayden baerg": "Jayden",
+  "jim vannan": "Jim",
+  "jose salcedo": "Jose Salcedo",
+  "keoki yuen": "Keoki",
+  "kyle gundlach": "Kyle",
+  "mason treat": "Mason",
+  "matt l.": "Matt",
+  "matthew levinson": "Matt",
+  "nut zak": "Zak",
+  "quiotee sanders": "Quiotee",
+  "rusty edwards": "Rusty",
+  "salvador drasdo": "Salvador Drasdo",
+  "sebastian": "Sebastian",
+  "shwilly": "Bill",
+  "term oil": "Justin",
+  "test player a": "Test Player A",
+  "test player b": "Test Player B",
+  "test player c": "Test Player C",
+  "test player d": "Test Player D",
+  "tony howell": "Tony",
+  "zimgirdib": "Karl"
+ },
+ "distinct": [
+  [
+   "Jacob C",
+   "Jacob O"
+  ],
+  [
+   "Daniel",
+   "Danny"
+  ]
+ ],
+ "note": "owner confirmed 2026-11-26: Brian Rose = Brian; Daniel Benincasa = Danny (not Daniel Romero); Jacob C and Jacob O are different people"
+}

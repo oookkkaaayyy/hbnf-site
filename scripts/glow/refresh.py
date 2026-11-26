@@ -4,6 +4,7 @@ Usage: refresh.py [--lr-dir PATH_TO_local-roots/app/public/hbnf-holes]"""
 import shutil, subprocess, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]
+subprocess.run([sys.executable, str(R / "scripts/glow/apply_names.py")], check=True, cwd=R)
 subprocess.run([sys.executable, str(R / "scripts/glow/build_hole_stats.py")], check=True, cwd=R)
 subprocess.run([sys.executable, str(R / "scripts/glow/layout_grade.py")], check=True, cwd=R)
 subprocess.run([sys.executable, str(R / "scripts/glow/build_studio_geo.py")], check=True, cwd=R)

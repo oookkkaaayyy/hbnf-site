@@ -288,3 +288,4 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 ## 2026-11-26 11:40 Fixed unscored history rounds.
 
 ## 2026-11-26 12:30 Player stats, round ingest, safe-area fix.
+- 2026-11-26 PT | names/ingest/shell | aliases applied live and in git, hbnf_player_round_scores plus autoclose hook and catch-up cron (migrations hbnf_player_round_scores_v1, hbnf_autoclose_ingests_player_scores), shell.css and guard root checks | guard lr 0 failures (one flaky tile abort, rerun clean), hbnf 0 failures | rollback: restore autoclose from migration before; aliases reverse map in DECISIONS | next: owner decision on JB/Ryan, Actions billing
