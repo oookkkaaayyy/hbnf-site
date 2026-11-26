@@ -3124,7 +3124,28 @@
       4
      ]
     }
-   ]
+   ],
+   "hole_pars": [
+    4,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "hole_pars_source": "layout guide with owner par corrections; sum equals UDisc total"
   },
   "2026-11-24": {
    "udisc_total_par": 56,
@@ -3344,7 +3365,28 @@
       3
      ]
     }
-   ]
+   ],
+   "hole_pars": [
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "hole_pars_source": "layout guide with owner par corrections; sum equals UDisc total"
   }
  }
 }
