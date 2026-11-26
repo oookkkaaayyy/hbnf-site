@@ -230,3 +230,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 ## 2026-11-26 Layout Builder navigation
 - No links out of the Layout Builder to public hole pages (dead ends). Every position (existing or new) is edited by dragging handles on the map or by placing at crosshair/My location; all saved as pins.
+
+## 2026-11-26 Terminology
+- Never use "pin" for a map location in owner-facing UI (disc golf: pin = basket). Use "location". Supabase table name hbnf_studio_pins is internal only.

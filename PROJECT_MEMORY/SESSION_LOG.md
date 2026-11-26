@@ -258,3 +258,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 - 2026-11-26: Layout Builder UX overhaul shipped.
 
 ## 2026-11-26 00:30 Layout Builder drag edit, new points, nav cleanup (Owner feedback: green circles, wrong parking pad with no edit, purple hover unexplained, Holes link dead end).
+
+## 2026-11-26 00:55 Locations tab redesign (owner feedback: pin terminology, repeated Pad prefix, pads and baskets mixed).

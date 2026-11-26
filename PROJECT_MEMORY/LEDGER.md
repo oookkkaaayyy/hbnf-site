@@ -233,3 +233,6 @@ OPEN
 - DONE: Pins tab "New point" (Pad/Basket + name, place at crosshair or My location, id pad:new-<slug> / bsk:new-<slug>, draggable). Claude folds these into the encyclopedia via pull_pins.py.
 - DONE: removed the "Holes" exit link from the Layout Builder header (dead end); approx lengths now read "approx N ft".
 - Guard: state newpt added to sites.mjs.
+
+## 2026-11-26 Layout Builder Locations tab (local-roots PR, branch lb-locations)
+- DONE: "Pins" tab renamed Locations (pin means basket in disc golf). Pads and Baskets are separate segments with counts, names no longer repeat the Pad/Basket prefix, filters Needs location / All / Trees and OB / Add new. Selected location shows a draggable labeled marker on the map. Guard steps bsk and newpt added.
