@@ -1,0 +1,1115 @@
+{
+ "schema_version": 1,
+ "note": "Each score is a two-player team score; a player's figures reflect the team. name_review lists names sharing a first name that may be one person; not merged until the owner confirms.",
+ "name_review": [
+  [
+   "Brian",
+   "Brian Rose"
+  ],
+  [
+   "Daniel",
+   "Daniel Benincasa"
+  ],
+  [
+   "Jacob C",
+   "Jacob O"
+  ]
+ ],
+ "players": {
+  "Alejandro villa": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -5,
+   "avg_to_par_per_round": -5.0,
+   "best_round_to_par": -5,
+   "birdies": 6,
+   "pars": 11,
+   "bogeys_or_worse": 1,
+   "first": "2026-11-17",
+   "last": "2026-11-17",
+   "partners": {
+    "Michael": 1
+   }
+  },
+  "Alex Jewell": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -10,
+   "avg_to_par_per_round": -5.0,
+   "best_round_to_par": -5,
+   "birdies": 12,
+   "pars": 22,
+   "bogeys_or_worse": 2,
+   "first": "2025-12-22",
+   "last": "2026-08-22",
+   "partners": {
+    "Andrew": 1
+   }
+  },
+  "Andrew": {
+   "rounds": 18,
+   "scored_rounds": 17,
+   "team_holes": 306,
+   "to_par_total": -153,
+   "avg_to_par_per_round": -9.0,
+   "best_round_to_par": -14,
+   "birdies": 159,
+   "pars": 139,
+   "bogeys_or_worse": 8,
+   "first": "2025-12-09",
+   "last": "2026-11-24",
+   "partners": {
+    "Matt": 3,
+    "Dylan": 2,
+    "Marc": 2,
+    "Frank": 1,
+    "Alex Jewell": 1,
+    "Kyle": 1,
+    "Quiotee": 1,
+    "Rusty": 1,
+    "Carlos": 1,
+    "James": 1,
+    "Jim": 1,
+    "Harley": 1,
+    "Jacob O": 1
+   }
+  },
+  "Ben": {
+   "rounds": 4,
+   "scored_rounds": 4,
+   "team_holes": 72,
+   "to_par_total": -40,
+   "avg_to_par_per_round": -10.0,
+   "best_round_to_par": -14,
+   "birdies": 40,
+   "pars": 29,
+   "bogeys_or_worse": 3,
+   "first": "2026-01-20",
+   "last": "2026-11-17",
+   "partners": {
+    "Robert": 1,
+    "Dylan": 1,
+    "Jacob O": 1,
+    "Karl": 1
+   }
+  },
+  "Bill": {
+   "rounds": 3,
+   "scored_rounds": 3,
+   "team_holes": 54,
+   "to_par_total": -19,
+   "avg_to_par_per_round": -6.33,
+   "best_round_to_par": -9,
+   "birdies": 21,
+   "pars": 30,
+   "bogeys_or_worse": 3,
+   "first": "2026-04-18",
+   "last": "2026-07-18",
+   "partners": {
+    "Jim": 1,
+    "Keoki": 1,
+    "Matt": 1
+   }
+  },
+  "Brandon": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -13,
+   "avg_to_par_per_round": -6.5,
+   "best_round_to_par": -11,
+   "birdies": 14,
+   "pars": 21,
+   "bogeys_or_worse": 1,
+   "first": "2026-02-10",
+   "last": "2026-09-19",
+   "partners": {
+    "Jason": 1,
+    "Karl": 1
+   }
+  },
+  "Brian": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -5,
+   "avg_to_par_per_round": -5.0,
+   "best_round_to_par": -5,
+   "birdies": 5,
+   "pars": 13,
+   "bogeys_or_worse": 0,
+   "first": "2025-12-09",
+   "last": "2025-12-09",
+   "partners": {
+    "Slater92647": 1
+   }
+  },
+  "Brian Rose": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -19,
+   "avg_to_par_per_round": -9.5,
+   "best_round_to_par": -13,
+   "birdies": 19,
+   "pars": 17,
+   "bogeys_or_worse": 0,
+   "first": "2026-08-22",
+   "last": "2026-10-24",
+   "partners": {
+    "Sebastian": 1,
+    "Mason": 1
+   }
+  },
+  "Cam": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -9,
+   "avg_to_par_per_round": -9.0,
+   "best_round_to_par": -9,
+   "birdies": 9,
+   "pars": 9,
+   "bogeys_or_worse": 0,
+   "first": "2026-11-24",
+   "last": "2026-11-24",
+   "partners": {
+    "JB": 1
+   }
+  },
+  "Carlos": {
+   "rounds": 7,
+   "scored_rounds": 7,
+   "team_holes": 126,
+   "to_par_total": -71,
+   "avg_to_par_per_round": -10.14,
+   "best_round_to_par": -14,
+   "birdies": 70,
+   "pars": 54,
+   "bogeys_or_worse": 2,
+   "first": "2025-12-16",
+   "last": "2026-11-17",
+   "partners": {
+    "Quiotee": 2,
+    "Derrell": 1,
+    "Dylan": 1,
+    "Matt": 1,
+    "Andrew": 1,
+    "Jason": 1
+   }
+  },
+  "Cheese": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -3,
+   "avg_to_par_per_round": -3.0,
+   "best_round_to_par": -3,
+   "birdies": 5,
+   "pars": 11,
+   "bogeys_or_worse": 2,
+   "first": "2026-09-19",
+   "last": "2026-09-19",
+   "partners": {
+    "Jim": 1
+   }
+  },
+  "Chris": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -6,
+   "avg_to_par_per_round": -6.0,
+   "best_round_to_par": -6,
+   "birdies": 6,
+   "pars": 11,
+   "bogeys_or_worse": 1,
+   "first": "2026-04-18",
+   "last": "2026-04-18",
+   "partners": {
+    "Jayden": 1
+   }
+  },
+  "Clark": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -12,
+   "avg_to_par_per_round": -12.0,
+   "best_round_to_par": -12,
+   "birdies": 12,
+   "pars": 6,
+   "bogeys_or_worse": 0,
+   "first": "2025-12-16",
+   "last": "2025-12-16",
+   "partners": {
+    "Doug": 1
+   }
+  },
+  "Curtis": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -8,
+   "avg_to_par_per_round": -8.0,
+   "best_round_to_par": -8,
+   "birdies": 8,
+   "pars": 10,
+   "bogeys_or_worse": 0,
+   "first": "2026-09-19",
+   "last": "2026-09-19",
+   "partners": {
+    "James": 1
+   }
+  },
+  "Cuzzo": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -9,
+   "avg_to_par_per_round": -9.0,
+   "best_round_to_par": -9,
+   "birdies": 10,
+   "pars": 7,
+   "bogeys_or_worse": 1,
+   "first": "2025-12-09",
+   "last": "2025-12-09",
+   "partners": {
+    "Harley": 1
+   }
+  },
+  "Daniel": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -4,
+   "avg_to_par_per_round": -4.0,
+   "best_round_to_par": -4,
+   "birdies": 4,
+   "pars": 14,
+   "bogeys_or_worse": 0,
+   "first": "2026-11-24",
+   "last": "2026-11-24",
+   "partners": {}
+  },
+  "Daniel Benincasa": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -11,
+   "avg_to_par_per_round": -11.0,
+   "best_round_to_par": -11,
+   "birdies": 12,
+   "pars": 5,
+   "bogeys_or_worse": 1,
+   "first": "2026-08-22",
+   "last": "2026-08-22",
+   "partners": {
+    "Jason": 1
+   }
+  },
+  "David": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -6,
+   "avg_to_par_per_round": -6.0,
+   "best_round_to_par": -6,
+   "birdies": 7,
+   "pars": 10,
+   "bogeys_or_worse": 1,
+   "first": "2026-09-19",
+   "last": "2026-09-19",
+   "partners": {
+    "Erik": 1
+   }
+  },
+  "Derrell": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -17,
+   "avg_to_par_per_round": -8.5,
+   "best_round_to_par": -9,
+   "birdies": 18,
+   "pars": 16,
+   "bogeys_or_worse": 2,
+   "first": "2025-12-16",
+   "last": "2026-01-20",
+   "partners": {
+    "Carlos": 1,
+    "Fox": 1
+   }
+  },
+  "Doug": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -26,
+   "avg_to_par_per_round": -13.0,
+   "best_round_to_par": -14,
+   "birdies": 26,
+   "pars": 10,
+   "bogeys_or_worse": 0,
+   "first": "2025-12-09",
+   "last": "2025-12-16",
+   "partners": {
+    "Scotty": 1,
+    "Clark": 1
+   }
+  },
+  "Dylan": {
+   "rounds": 13,
+   "scored_rounds": 12,
+   "team_holes": 216,
+   "to_par_total": -109,
+   "avg_to_par_per_round": -9.08,
+   "best_round_to_par": -14,
+   "birdies": 115,
+   "pars": 93,
+   "bogeys_or_worse": 8,
+   "first": "2025-12-09",
+   "last": "2026-11-24",
+   "partners": {
+    "Andrew": 2,
+    "Fox": 2,
+    "Harley": 2,
+    "Mark": 1,
+    "Carlos": 1,
+    "Karl": 1,
+    "Ben": 1,
+    "Jayden": 1,
+    "Tony": 1,
+    "Kyle": 1
+   }
+  },
+  "Erik": {
+   "rounds": 6,
+   "scored_rounds": 6,
+   "team_holes": 108,
+   "to_par_total": -17,
+   "avg_to_par_per_round": -2.83,
+   "best_round_to_par": -6,
+   "birdies": 28,
+   "pars": 69,
+   "bogeys_or_worse": 11,
+   "first": "2025-12-22",
+   "last": "2026-09-19",
+   "partners": {
+    "Kyle": 1,
+    "Fox": 1,
+    "Jerrymurphy": 1,
+    "Jason": 1,
+    "David": 1
+   }
+  },
+  "Fox": {
+   "rounds": 13,
+   "scored_rounds": 12,
+   "team_holes": 216,
+   "to_par_total": -78,
+   "avg_to_par_per_round": -6.5,
+   "best_round_to_par": -12,
+   "birdies": 90,
+   "pars": 111,
+   "bogeys_or_worse": 15,
+   "first": "2026-01-13",
+   "last": "2026-11-24",
+   "partners": {
+    "Dylan": 2,
+    "Quiotee": 1,
+    "Derrell": 1,
+    "Erik": 1,
+    "Matt": 1,
+    "James": 1,
+    "Jim": 1,
+    "Karl": 1,
+    "Zak": 1,
+    "Jason": 1,
+    "Rusty": 1
+   }
+  },
+  "Frank": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -12,
+   "avg_to_par_per_round": -12.0,
+   "best_round_to_par": -12,
+   "birdies": 12,
+   "pars": 6,
+   "bogeys_or_worse": 0,
+   "first": "2025-12-16",
+   "last": "2025-12-16",
+   "partners": {
+    "Andrew": 1
+   }
+  },
+  "Harley": {
+   "rounds": 8,
+   "scored_rounds": 8,
+   "team_holes": 144,
+   "to_par_total": -65,
+   "avg_to_par_per_round": -8.12,
+   "best_round_to_par": -10,
+   "birdies": 70,
+   "pars": 69,
+   "bogeys_or_worse": 5,
+   "first": "2025-12-09",
+   "last": "2026-11-24",
+   "partners": {
+    "Dylan": 2,
+    "Cuzzo": 1,
+    "Scotty": 1,
+    "Nolan": 1,
+    "Zak": 1,
+    "Salvador Drasdo": 1,
+    "Andrew": 1
+   }
+  },
+  "JB": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -9,
+   "avg_to_par_per_round": -9.0,
+   "best_round_to_par": -9,
+   "birdies": 9,
+   "pars": 9,
+   "bogeys_or_worse": 0,
+   "first": "2026-11-24",
+   "last": "2026-11-24",
+   "partners": {
+    "Cam": 1
+   }
+  },
+  "Jacob C": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -7,
+   "avg_to_par_per_round": -7.0,
+   "best_round_to_par": -7,
+   "birdies": 7,
+   "pars": 11,
+   "bogeys_or_worse": 0,
+   "first": "2026-11-24",
+   "last": "2026-11-24",
+   "partners": {
+    "Karl": 1
+   }
+  },
+  "Jacob O": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -15,
+   "avg_to_par_per_round": -7.5,
+   "best_round_to_par": -9,
+   "birdies": 16,
+   "pars": 19,
+   "bogeys_or_worse": 1,
+   "first": "2026-09-19",
+   "last": "2026-11-24",
+   "partners": {
+    "Ben": 1,
+    "Andrew": 1
+   }
+  },
+  "Jake": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -6,
+   "avg_to_par_per_round": -6.0,
+   "best_round_to_par": -6,
+   "birdies": 7,
+   "pars": 10,
+   "bogeys_or_worse": 1,
+   "first": "2025-12-16",
+   "last": "2025-12-16",
+   "partners": {
+    "Robert": 1
+   }
+  },
+  "James": {
+   "rounds": 3,
+   "scored_rounds": 3,
+   "team_holes": 54,
+   "to_par_total": -22,
+   "avg_to_par_per_round": -7.33,
+   "best_round_to_par": -8,
+   "birdies": 25,
+   "pars": 27,
+   "bogeys_or_worse": 2,
+   "first": "2026-04-18",
+   "last": "2026-09-19",
+   "partners": {
+    "Fox": 1,
+    "Andrew": 1,
+    "Curtis": 1
+   }
+  },
+  "Jason": {
+   "rounds": 8,
+   "scored_rounds": 7,
+   "team_holes": 126,
+   "to_par_total": -57,
+   "avg_to_par_per_round": -8.14,
+   "best_round_to_par": -11,
+   "birdies": 61,
+   "pars": 60,
+   "bogeys_or_worse": 5,
+   "first": "2026-02-10",
+   "last": "2026-11-17",
+   "partners": {
+    "Brandon": 1,
+    "Sebastian": 1,
+    "Erik": 1,
+    "Daniel Benincasa": 1,
+    "Mason": 1,
+    "Carlos": 1,
+    "Fox": 1,
+    "Tony": 1
+   }
+  },
+  "Jayden": {
+   "rounds": 5,
+   "scored_rounds": 5,
+   "team_holes": 90,
+   "to_par_total": -47,
+   "avg_to_par_per_round": -9.4,
+   "best_round_to_par": -12,
+   "birdies": 49,
+   "pars": 38,
+   "bogeys_or_worse": 3,
+   "first": "2026-04-18",
+   "last": "2026-09-19",
+   "partners": {
+    "Chris": 1,
+    "Matt": 1,
+    "Kyle": 1,
+    "Quiotee": 1,
+    "Dylan": 1
+   }
+  },
+  "Jeremy": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -8,
+   "avg_to_par_per_round": -8.0,
+   "best_round_to_par": -8,
+   "birdies": 8,
+   "pars": 10,
+   "bogeys_or_worse": 0,
+   "first": "2026-11-17",
+   "last": "2026-11-17",
+   "partners": {
+    "Mason": 1
+   }
+  },
+  "Jerrymurphy": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -10,
+   "avg_to_par_per_round": -5.0,
+   "best_round_to_par": -10,
+   "birdies": 12,
+   "pars": 22,
+   "bogeys_or_worse": 2,
+   "first": "2025-12-09",
+   "last": "2026-05-23",
+   "partners": {
+    "Kyle": 1,
+    "Erik": 1
+   }
+  },
+  "Jim": {
+   "rounds": 4,
+   "scored_rounds": 4,
+   "team_holes": 72,
+   "to_par_total": -25,
+   "avg_to_par_per_round": -6.25,
+   "best_round_to_par": -11,
+   "birdies": 28,
+   "pars": 40,
+   "bogeys_or_worse": 4,
+   "first": "2026-04-18",
+   "last": "2026-09-19",
+   "partners": {
+    "Bill": 1,
+    "Fox": 1,
+    "Andrew": 1,
+    "Cheese": 1
+   }
+  },
+  "Jose Salcedo": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -16,
+   "avg_to_par_per_round": -8.0,
+   "best_round_to_par": -10,
+   "birdies": 17,
+   "pars": 18,
+   "bogeys_or_worse": 1,
+   "first": "2026-07-18",
+   "last": "2026-08-22",
+   "partners": {
+    "jaikub salcedo": 1,
+    "Tony": 1
+   }
+  },
+  "Karl": {
+   "rounds": 12,
+   "scored_rounds": 11,
+   "team_holes": 198,
+   "to_par_total": -54,
+   "avg_to_par_per_round": -4.91,
+   "best_round_to_par": -9,
+   "birdies": 72,
+   "pars": 110,
+   "bogeys_or_worse": 16,
+   "first": "2025-12-09",
+   "last": "2026-11-24",
+   "partners": {
+    "Matt": 3,
+    "Shitty": 1,
+    "Dylan": 1,
+    "Kyle": 1,
+    "Fox": 1,
+    "Rusty": 1,
+    "Brandon": 1,
+    "Tony": 1,
+    "Ben": 1,
+    "Jacob C": 1
+   }
+  },
+  "Keoki": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -7,
+   "avg_to_par_per_round": -7.0,
+   "best_round_to_par": -7,
+   "birdies": 8,
+   "pars": 9,
+   "bogeys_or_worse": 1,
+   "first": "2026-06-20",
+   "last": "2026-06-20",
+   "partners": {
+    "Bill": 1
+   }
+  },
+  "Kyle": {
+   "rounds": 9,
+   "scored_rounds": 8,
+   "team_holes": 144,
+   "to_par_total": -48,
+   "avg_to_par_per_round": -6.0,
+   "best_round_to_par": -11,
+   "birdies": 59,
+   "pars": 75,
+   "bogeys_or_worse": 10,
+   "first": "2025-12-09",
+   "last": "2026-11-17",
+   "partners": {
+    "Jerrymurphy": 1,
+    "Zak": 1,
+    "Erik": 1,
+    "Andrew": 1,
+    "Karl": 1,
+    "Jayden": 1,
+    "Dylan": 1,
+    "Richard": 1
+   }
+  },
+  "Marc": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -17,
+   "avg_to_par_per_round": -8.5,
+   "best_round_to_par": -9,
+   "birdies": 17,
+   "pars": 18,
+   "bogeys_or_worse": 1,
+   "first": "2026-04-18",
+   "last": "2026-05-23",
+   "partners": {
+    "Andrew": 2
+   }
+  },
+  "Mark": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -9,
+   "avg_to_par_per_round": -9.0,
+   "best_round_to_par": -9,
+   "birdies": 9,
+   "pars": 9,
+   "bogeys_or_worse": 0,
+   "first": "2025-12-16",
+   "last": "2025-12-16",
+   "partners": {
+    "Dylan": 1
+   }
+  },
+  "Mason": {
+   "rounds": 5,
+   "scored_rounds": 5,
+   "team_holes": 90,
+   "to_par_total": -44,
+   "avg_to_par_per_round": -8.8,
+   "best_round_to_par": -13,
+   "birdies": 46,
+   "pars": 42,
+   "bogeys_or_worse": 2,
+   "first": "2026-08-22",
+   "last": "2026-11-24",
+   "partners": {
+    "Quiotee": 1,
+    "Jason": 1,
+    "Brian Rose": 1,
+    "Jeremy": 1,
+    "Ryan": 1
+   }
+  },
+  "Matt": {
+   "rounds": 12,
+   "scored_rounds": 11,
+   "team_holes": 198,
+   "to_par_total": -96,
+   "avg_to_par_per_round": -8.73,
+   "best_round_to_par": -14,
+   "birdies": 100,
+   "pars": 92,
+   "bogeys_or_worse": 6,
+   "first": "2025-12-16",
+   "last": "2026-11-03",
+   "partners": {
+    "Karl": 3,
+    "Andrew": 3,
+    "Carlos": 1,
+    "Fox": 1,
+    "Jayden": 1,
+    "Bill": 1,
+    "Quiotee": 1
+   }
+  },
+  "Michael": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -5,
+   "avg_to_par_per_round": -5.0,
+   "best_round_to_par": -5,
+   "birdies": 6,
+   "pars": 11,
+   "bogeys_or_worse": 1,
+   "first": "2026-11-17",
+   "last": "2026-11-17",
+   "partners": {
+    "Alejandro villa": 1
+   }
+  },
+  "Nicholas": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -7,
+   "avg_to_par_per_round": -7.0,
+   "best_round_to_par": -7,
+   "birdies": 8,
+   "pars": 9,
+   "bogeys_or_worse": 1,
+   "first": "2026-02-24",
+   "last": "2026-02-24",
+   "partners": {
+    "Quiotee": 1
+   }
+  },
+  "Nolan": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -8,
+   "avg_to_par_per_round": -8.0,
+   "best_round_to_par": -8,
+   "birdies": 8,
+   "pars": 10,
+   "bogeys_or_worse": 0,
+   "first": "2025-12-22",
+   "last": "2025-12-22",
+   "partners": {
+    "Harley": 1
+   }
+  },
+  "Quiotee": {
+   "rounds": 11,
+   "scored_rounds": 11,
+   "team_holes": 198,
+   "to_par_total": -98,
+   "avg_to_par_per_round": -8.91,
+   "best_round_to_par": -13,
+   "birdies": 101,
+   "pars": 93,
+   "bogeys_or_worse": 4,
+   "first": "2026-01-13",
+   "last": "2026-11-24",
+   "partners": {
+    "Carlos": 2,
+    "Fox": 1,
+    "Andrew": 1,
+    "Nicholas": 1,
+    "Rusty": 1,
+    "Sebastian": 1,
+    "Jayden": 1,
+    "Mason": 1,
+    "Matt": 1,
+    "Tony": 1
+   }
+  },
+  "Richard": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -4,
+   "avg_to_par_per_round": -4.0,
+   "best_round_to_par": -4,
+   "birdies": 5,
+   "pars": 12,
+   "bogeys_or_worse": 1,
+   "first": "2026-11-17",
+   "last": "2026-11-17",
+   "partners": {
+    "Kyle": 1
+   }
+  },
+  "Robert": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -14,
+   "avg_to_par_per_round": -7.0,
+   "best_round_to_par": -8,
+   "birdies": 15,
+   "pars": 19,
+   "bogeys_or_worse": 2,
+   "first": "2025-12-16",
+   "last": "2026-01-20",
+   "partners": {
+    "Jake": 1,
+    "Ben": 1
+   }
+  },
+  "Royce": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -5,
+   "avg_to_par_per_round": -5.0,
+   "best_round_to_par": -5,
+   "birdies": 8,
+   "pars": 7,
+   "bogeys_or_worse": 3,
+   "first": "2026-10-24",
+   "last": "2026-10-24",
+   "partners": {
+    "Rusty": 1
+   }
+  },
+  "Rusty": {
+   "rounds": 5,
+   "scored_rounds": 5,
+   "team_holes": 90,
+   "to_par_total": -36,
+   "avg_to_par_per_round": -7.2,
+   "best_round_to_par": -10,
+   "birdies": 42,
+   "pars": 42,
+   "bogeys_or_worse": 6,
+   "first": "2026-02-24",
+   "last": "2026-11-24",
+   "partners": {
+    "Andrew": 1,
+    "Quiotee": 1,
+    "Karl": 1,
+    "Royce": 1,
+    "Fox": 1
+   }
+  },
+  "Ryan": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -5,
+   "avg_to_par_per_round": -5.0,
+   "best_round_to_par": -5,
+   "birdies": 6,
+   "pars": 11,
+   "bogeys_or_worse": 1,
+   "first": "2026-11-24",
+   "last": "2026-11-24",
+   "partners": {
+    "Mason": 1
+   }
+  },
+  "Salvador Drasdo": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -4,
+   "avg_to_par_per_round": -4.0,
+   "best_round_to_par": -4,
+   "birdies": 6,
+   "pars": 11,
+   "bogeys_or_worse": 1,
+   "first": "2026-07-18",
+   "last": "2026-07-18",
+   "partners": {
+    "Harley": 1
+   }
+  },
+  "Scotty": {
+   "rounds": 2,
+   "scored_rounds": 2,
+   "team_holes": 36,
+   "to_par_total": -23,
+   "avg_to_par_per_round": -11.5,
+   "best_round_to_par": -14,
+   "birdies": 23,
+   "pars": 13,
+   "bogeys_or_worse": 0,
+   "first": "2025-12-09",
+   "last": "2025-12-16",
+   "partners": {
+    "Doug": 1,
+    "Harley": 1
+   }
+  },
+  "Sebastian": {
+   "rounds": 3,
+   "scored_rounds": 3,
+   "team_holes": 54,
+   "to_par_total": -24,
+   "avg_to_par_per_round": -8.0,
+   "best_round_to_par": -10,
+   "birdies": 24,
+   "pars": 29,
+   "bogeys_or_worse": 1,
+   "first": "2026-04-18",
+   "last": "2026-08-22",
+   "partners": {
+    "Quiotee": 1,
+    "Jason": 1,
+    "Brian Rose": 1
+   }
+  },
+  "Shitty": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -5,
+   "avg_to_par_per_round": -5.0,
+   "best_round_to_par": -5,
+   "birdies": 6,
+   "pars": 11,
+   "bogeys_or_worse": 1,
+   "first": "2025-12-09",
+   "last": "2025-12-09",
+   "partners": {
+    "Karl": 1
+   }
+  },
+  "Slater92647": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -5,
+   "avg_to_par_per_round": -5.0,
+   "best_round_to_par": -5,
+   "birdies": 5,
+   "pars": 13,
+   "bogeys_or_worse": 0,
+   "first": "2025-12-09",
+   "last": "2025-12-09",
+   "partners": {
+    "Brian": 1
+   }
+  },
+  "Tony": {
+   "rounds": 5,
+   "scored_rounds": 4,
+   "team_holes": 72,
+   "to_par_total": -29,
+   "avg_to_par_per_round": -7.25,
+   "best_round_to_par": -10,
+   "birdies": 31,
+   "pars": 39,
+   "bogeys_or_worse": 2,
+   "first": "2026-08-22",
+   "last": "2026-11-24",
+   "partners": {
+    "Jose Salcedo": 1,
+    "Dylan": 1,
+    "Karl": 1,
+    "Jason": 1,
+    "Quiotee": 1
+   }
+  },
+  "Zak": {
+   "rounds": 4,
+   "scored_rounds": 4,
+   "team_holes": 72,
+   "to_par_total": -42,
+   "avg_to_par_per_round": -10.5,
+   "best_round_to_par": -12,
+   "birdies": 44,
+   "pars": 25,
+   "bogeys_or_worse": 3,
+   "first": "2025-12-16",
+   "last": "2026-09-19",
+   "partners": {
+    "Kyle": 1,
+    "Harley": 1,
+    "Fox": 1
+   }
+  },
+  "Zay": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": 0,
+   "avg_to_par_per_round": 0.0,
+   "best_round_to_par": 0,
+   "birdies": 3,
+   "pars": 12,
+   "bogeys_or_worse": 3,
+   "first": "2026-10-24",
+   "last": "2026-10-24",
+   "partners": {}
+  },
+  "jaikub salcedo": {
+   "rounds": 1,
+   "scored_rounds": 1,
+   "team_holes": 18,
+   "to_par_total": -6,
+   "avg_to_par_per_round": -6.0,
+   "best_round_to_par": -6,
+   "birdies": 7,
+   "pars": 10,
+   "bogeys_or_worse": 1,
+   "first": "2026-07-18",
+   "last": "2026-07-18",
+   "partners": {
+    "Jose Salcedo": 1
+   }
+  }
+ }
+}

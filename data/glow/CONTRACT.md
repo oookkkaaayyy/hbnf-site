@@ -21,3 +21,7 @@ Owners: Claude owns data/glow/stats and holes/. ChatGPT/Codex owns data/glow/geo
 - Par is 3 unless the guide marks par 4. When the guide par total disagrees with the UDisc total par for the round, par 4 holes of that round are flagged par_state=guide_round_total_mismatch.
 - Scores are two-player team scores; per-player figures are team-based.
 - No automated step deletes data. Aggregates are rebuilt from inputs.
+
+## Per-player data and round intake (2026-11-26)
+- data/glow/stats/player_rounds.json and player_summary.json (private, never mirrored to the public site): each player's per-hole record for every round, equal to the team score and par; partner named; name_review lists names that share a first name and may be one person (merge only on owner confirmation).
+- scripts/glow/ingest_round.py adds newly synced rounds from league_state udiscSync rows (read-only, adds only, reports differences, skips excluded weeks) and stores hole_pars from the layout guide when they match the UDisc total. Workflow glow-ingest.yml runs it weekly then refresh.py and opens a PR.

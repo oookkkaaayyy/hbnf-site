@@ -8,6 +8,7 @@ subprocess.run([sys.executable, str(R / "scripts/glow/build_hole_stats.py")], ch
 subprocess.run([sys.executable, str(R / "scripts/glow/layout_grade.py")], check=True, cwd=R)
 subprocess.run([sys.executable, str(R / "scripts/glow/build_studio_geo.py")], check=True, cwd=R)
 subprocess.run([sys.executable, str(R / "scripts/glow/build_round_summaries.py")], check=True, cwd=R)
+subprocess.run([sys.executable, str(R / "scripts/glow/build_player_stats.py")], check=True, cwd=R)
 S = R / "data/glow/stats"
 dests = [R / "holes"]
 if "--lr-dir" in sys.argv:
