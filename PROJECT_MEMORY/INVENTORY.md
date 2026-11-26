@@ -147,3 +147,4 @@
 - Layout Studio: local-roots app/public/hbnf-holes/studio/ (index.html, studio.js), URL /hbnf-holes/studio/. Reads hole_encyclopedia.json.
 
 - studio geometry: scripts/glow/build_studio_geo.py, data/glow/stats/studio_geo.json (mirror local-roots studio/geo.json, behind Access).
+- Supabase table public.hbnf_studio_pins (id, kind, lat, lon, note, updated_at): Studio pins and marks. Pull with scripts/glow/pull_pins.py.
