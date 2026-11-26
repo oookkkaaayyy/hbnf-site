@@ -254,3 +254,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 ## 2026-11-26 Icon delivery
 - Studio is behind Access: home screen icon must be a data URI in the page, not a file.
+
+## 2026-11-26 Duplicate locations
+- Duplicates are reconciled only after owner confirmation, as reversible aliases (state.mg.m, mg.no). Source data and history ids unchanged.

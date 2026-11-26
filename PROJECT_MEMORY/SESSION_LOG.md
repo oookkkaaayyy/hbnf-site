@@ -278,3 +278,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 2026-11-26 PT | D&U stencil registration | Corrected prior assistant advice and its attribution. Researched actual-rim outlines (DGCR threads 60383 and 42273), a release-lined disc-sized aperture (r/discdyeing/vws369), and the distinction from laser placement and spin jigs. No hardware change or validated physical result.
 
 ## 2026-11-26 03:30 Icon fix, map badge fan-out.
+
+## 2026-11-26 04:10 Same place merge tab.

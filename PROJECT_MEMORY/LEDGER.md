@@ -263,3 +263,6 @@ OPEN
 
 ## 2026-11-26 Map badges and icon
 - DONE: icon embedded inline in studio index.html (Cloudflare Access redirects icon files, so iOS got none). Holes sharing a pad now fan out on the map so every hole number shows. Script v31.
+
+## 2026-11-26 Same place merge
+- DONE: Locations > Same place groups pads/baskets at one location (10 pad groups found). Owner confirms merge or Not the same. Merge is an alias (cloud state mg), nothing deleted; builder lists, pairs and suggestions use the kept name. Guard step dups added.
