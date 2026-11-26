@@ -244,3 +244,8 @@ OPEN
 ## 2026-11-26 Layout Builder row and ranking redesign
 - DONE: hole rows are columns (Par, Length, Used, Last used) under a header; overlap is an X tag matching the map (red row border removed because it read as "harder"); value label "avg vs par" (below 0 = easier); layout stat renamed "Vs par".
 - DONE: Replace list defaults to Best fit: ranks candidates by walk in plus walk out plus 2 per overlap the candidate would add, shows those numbers per row; unmapped last.
+
+## 2026-11-26 Layout Builder: New layout workflow (local-roots lb-build)
+- DONE: "New layout" button (Layout tab) and "New blank layout" in the picker start a hole-by-hole build. Manual box: Pad dropdown (sorted by walk from previous basket), Basket dropdown (played-from-this-pad first, then others by distance, used baskets excluded), Par 3/4/5, preview row with all metrics (model estimate for untested), Add as hole N. New pad / New basket: name, place at map crosshair or My location, confirm; saved as pad:new-<slug> / bsk:new-<slug> pins.
+- DONE: Suggested next holes (top 5) scored on walk in, overlaps with previous two holes, return-to-parking leg near the end, par variety, consecutive hard holes, freshness, untested penalty. Map shows nearby candidate fairways (click adds). Draft holes editable (par, remove), saved in localStorage; at 18 holes it becomes the layout. New pad/basket combinations are stored in browser localStorage (hbnf-studio-custom); new locations sync to Supabase pins.
+- OPEN: custom combinations and drafted layouts do not sync to Supabase (only locations do).

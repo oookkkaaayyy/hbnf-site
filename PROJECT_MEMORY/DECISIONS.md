@@ -236,3 +236,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 ## 2026-11-26 Row design and color semantics
 - One color meaning per channel: circle/line color = difficulty (green easier), X tag = overlap. No red row borders. Metrics are aligned columns, never sentence strings. Swap lists default to Best fit (flow), not difficulty.
+
+## 2026-11-26 New layout workflow
+- Manual selection is primary; suggestions are secondary and below it. Par editable at every step.

@@ -264,3 +264,5 @@ Verified LR sync fix live, resolved 17 stale HBNF review items, confirmed weathe
 ## 2026-11-26 01:20 Full UX audit and fixes of Layout Builder (owner asked Claude to find defects before replying).
 
 ## 2026-11-26 02:00 Owner feedback: to-par semantics, red border, text-string metrics, swap ordering; all fixed.
+
+## 2026-11-26 02:30 New layout workflow shipped (owner request: blank slate, manual box, suggestions).
