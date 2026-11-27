@@ -1,3 +1,8 @@
+# NEXT SESSION HANDOFF (2026-11-27 02:05 PT)
+Layout Builder #339 installed as v37, awaiting owner grading (LEDGER last entry). Supabase health item below remains open.
+
+----- earlier handoffs -----
+
 # NEXT SESSION HANDOFF (2026-11-26 17:15 PT)
 FIRST: check Supabase health (LEDGER last entry); matrix live cycle and glow autoclose crons were not running. Then ROADMAP step 3.
 

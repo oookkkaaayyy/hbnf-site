@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import * as mc from './mocks/mc.mjs';
 import * as hb from './mocks/hbnf.mjs';
 import * as live from './mocks/live.mjs';
+import * as studio from './mocks/studio.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(here, '../..');
 export const SIB = path.resolve(REPO, '..');
@@ -48,9 +49,13 @@ SITES.hbnf = {
 const LRP = (p, name, extra = {}) => ({ path: p, name, scenarios: ['live'], ...extra });
 SITES.lr = {
   id: 'lr', base: 'https://localrootsdg.com/', handler: live.handler, optional: true, settle: 1500,
-  pages: [LRP('', 'home'), LRP('events', 'events'), LRP('hb-night-flyers', 'hbnf'), LRP('weather', 'weather'), LRP('hbnf-season/', 'season'), LRP('hbnf-holes/', 'holes'), LRP('hbnf-holes/studio/', 'studio', { steps: [{ name: 'base' }, { name: 'hole', click: '[data-i="2"]' }, { name: 'auto', click: '#auto' }, { name: 'starts', click: '[data-sn="3"]' }, { name: 'built', click: '[data-ag=easier]' }, { name: 'pins', click: '#pinsBtn' }, { name: 'bsk', click: '[data-tk=bsk]' }, { name: 'pin', click: '#sheet [data-t]' }, { name: 'pinback', click: '#sheet [data-a=list]' }, { name: 'marks', click: '[data-pf=marks]', optional: true }, { name: 'newpt', click: '[data-pf=new]', optional: true }, { name: 'dups', click: '[data-pf=dup]', optional: true }, { name: 'layoutback', click: '#layoutTab' }, { name: 'newl', click: '[data-a=newl]' }, { name: 'newpad', click: '[data-a=newpad]', optional: true }, { name: 'hist', click: '#histBtn' }, { name: 'histdetail', click: '#sheet [data-h]' }] }),
+  pages: [LRP('', 'home'), LRP('events', 'events'), LRP('hb-night-flyers', 'hbnf'), LRP('weather', 'weather'), LRP('hbnf-season/', 'season'), LRP('hbnf-holes/', 'holes'), LRP('hbnf-holes/studio/', 'studio', { steps: [{ name: 'base' }, { name: 'hole', click: '[data-i="2"]' }, { name: 'inline-preview', optional: true, actions: [{ select: '#ibsk', index: 1 }] }, { name: 'inline-more', click: '[data-a=xp]', optional: true }, { name: 'auto', click: '#auto' }, { name: 'starts', click: '[data-sn="3"]' }, { name: 'built', click: '[data-ag=easier]' }, { name: 'pins', click: '#pinsBtn' }, { name: 'bsk', click: '[data-tk=bsk]' }, { name: 'pin', click: '#sheet [data-t]' }, { name: 'pinback', click: '#sheet [data-a=list]' }, { name: 'marks', click: '[data-pf=marks]', optional: true }, { name: 'newpt', click: '[data-pf=new]', optional: true }, { name: 'dups', click: '[data-pf=dup]', optional: true }, { name: 'dups-map', click: '[data-pm]', optional: true }, { name: 'dups-merge', click: '[data-pg]', optional: true }, { name: 'retired', actions: [{ click: '#sheet [data-a=back]' }, { click: '[data-pf=ret]' }] }, { name: 'layoutback', click: '#layoutTab' }, { name: 'newl', click: '[data-a=newl]' }, { name: 'newpad', click: '[data-a=newpad]', optional: true }, { name: 'hist', click: '#histBtn' }, { name: 'histdetail', click: '#sheet [data-h]' }] }),
     LRP('dyed-and-unattached', 'du'), LRP('dyed-and-unattached/stencil', 'du-stencil'), LRP('events/hbnf-glow-2026-07-18', 'event-detail')],
 };
+
+// Layout Builder served from the local-roots checkout with isolated data (STUDIO_ROOT overrides the path).
+SITES.studio = { id: 'studio', optional: true, root: process.env.STUDIO_ROOT || path.join(SIB, 'local-roots/app/public'), mount: '/', handler: studio.handler, settle: 1500,
+  pages: [{ ...SITES.lr.pages.find((p) => p.name === 'studio'), path: 'hbnf-holes/studio/index.html' }] };
 
 // Disc Dye Optical Path Studio preview (separate repo oookkkaaayyy/hbnf-disc-dye-preview, static dist/). Run with
 // DYE_ROOT=/path/to/hbnf-disc-dye-preview/dist  node scripts/layout_guard/guard.mjs --site dye
