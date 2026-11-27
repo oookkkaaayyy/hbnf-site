@@ -1,3 +1,8 @@
+# NEXT SESSION HANDOFF (2026-11-27 01:30 PT)
+Layout Builder v38 installed (map markers), awaiting owner review.
+
+----- earlier handoffs -----
+
 # NEXT SESSION HANDOFF (2026-11-27 02:05 PT)
 Layout Builder #339 installed as v37, awaiting owner grading (LEDGER last entry). Supabase health item below remains open.
 
