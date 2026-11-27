@@ -1,4 +1,5 @@
 ## 2026-11-26 D&U stencil registration
+- Owner uses widely varying disc diameters and weeds the 651 only after applying the intact stencil to the disc. A flat cardstock opening may not engage the widest rim before the dome touches the adhesive. The prior cardstock suggestion is withdrawn as a general solution; no replacement procedure has owner validation.
 - OPEN: Andrew reports that the RockSeed crosshair shifts with working height when tilted, and the circular molding mark does not identify a precise point. Supersedes the prior assistant pin recommendation: the cited anecdote pierced the disc; resting a pin underneath an intact disc cannot register vinyl on top. The pin and sacrificial-disc trial were not owner decisions. The physical application issue remains open; no alternative is owner-tested or accepted. | Evidence: owner correction in D&U chat; original entry commit 6d7b970. See DECISIONS and SESSION_LOG.
 
 ## 2026-11-25 Safari Hole Repository (current)
