@@ -1,3 +1,8 @@
+# NEXT SESSION HANDOFF (2026-11-26 17:15 PT)
+FIRST: check Supabase health (LEDGER last entry); matrix live cycle and glow autoclose crons were not running. Then ROADMAP step 3.
+
+----- earlier handoffs -----
+
 # NEXT SESSION HANDOFF (2026-11-26 16:15 PT)
 ROADMAP "2026-11-26 HBNF data and tools": steps 1 and 2 DONE (v96 live; mc_v3/deploy/deploy.sh and scripts/mc/drift_check.sh). Next: step 3, player profiles read hbnf_player_stats_v1 and hbnf_player_rounds_v1. Do not redeploy v96.
 

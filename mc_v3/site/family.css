@@ -108,6 +108,7 @@ input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webk
 button:disabled,.t:disabled,.btn:disabled{cursor:not-allowed}
 html body .sp .row>.t,html body .sp .row>a.t{flex:1 1 7em}
 html body .sp .hd:first-of-type{margin-top:0}
+html body .sp .seg+.hd{margin-top:1.1em}
 .st.bad{color:var(--clay)}
 ::selection{background:var(--acc-bg)}
 /* v73: round icon controls are square boxes, the glyph is centred by absolute offset (no reliance on button flex/grid support) */

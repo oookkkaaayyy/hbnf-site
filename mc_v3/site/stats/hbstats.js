@@ -298,11 +298,18 @@ function rankOf(model,statId,key){var b=board(model,statId);if(!b)return null;va
 /* ---------- Loading ---------- */
 function rpc(fn,body,ms){var ctl=typeof AbortController!=="undefined"?new AbortController():null,t=ctl&&setTimeout(function(){ctl.abort()},ms||9000);
  return fetch(SB.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json"},body:JSON.stringify(body||{}),cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw Error("x");return r.json()})}
-function getState(){return fetch(SB.url+"/rest/v1/league_state?id=eq.1&select=state_json,updated_at",{headers:{apikey:SB.key,Authorization:"Bearer "+SB.key},cache:"no-store"}).then(function(r){if(!r.ok)throw Error("x");return r.json()}).then(function(a){return a&&a[0]})}
+function getState(){var ctl=typeof AbortController!=="undefined"?new AbortController():null,t,url=SB.url+"/rest/v1/league_state?id=eq.1&select=state_json,updated_at";
+ var req=fetch(url,{headers:{apikey:SB.key,Authorization:"Bearer "+SB.key},cache:"no-store",signal:ctl?ctl.signal:undefined});
+ /* Promise.race: old iOS has no AbortController */
+ var cap=new Promise(function(_,no){t=setTimeout(function(){if(ctl)ctl.abort();no(Error("timeout"))},12000)});
+ return Promise.race([req.then(function(r){if(!r.ok)throw Error("x");return r.json()}).then(function(a){clearTimeout(t);return a&&a[0]}),cap])}
 var cache={rev:null,state:null};
+/* last good copy: stats still open when the database or the internet is down */
+var KEEP="hbstats_last";
+function saved(){try{return JSON.parse(localStorage.getItem(KEEP)||"null")}catch(e){return null}}
 function load(){
- return Promise.all([getState().then(function(r){cache.state=(r&&r.state_json)||cache.state;cache.rev=r&&r.updated_at;return cache.state}),rpc("arcade_agg").catch(function(){return{players:[],agg:[]}})]).then(function(a){
-  if(!a[0])throw Error("nostate");return build(a[0],a[1])})}
+ return Promise.all([getState().then(function(r){cache.state=(r&&r.state_json)||cache.state;cache.rev=r&&r.updated_at;return cache.state}),rpc("arcade_agg").catch(function(){return null})]).then(function(a){
+  if(!a[0])throw Error("nostate");var old=saved(),ar=a[1]||(old&&old.a)||{players:[],agg:[]};try{localStorage.setItem(KEEP,JSON.stringify({s:a[0],a:ar}))}catch(e){}return build(a[0],ar)}).catch(function(e){var c=saved();if(c&&c.s)return build(c.s,c.a);throw e})}
 
 var H={build:build,board:board,rankOf:rankOf,load:load,rpc:rpc,GAMES:GAMES,MODES:MODES,UNIT:UNIT,fmt:{int:fmtInt,rel:fmtRel,pct:fmtPct,f1:fmt1,f2:fmt2,money:money,dur:dur},makeCanon:makeCanon};
 if(typeof module!=="undefined"&&module.exports)module.exports=H;else root.HBStats=H;

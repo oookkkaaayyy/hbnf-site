@@ -274,3 +274,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - Repo mc_v3/site had drifted from Opal; synced. Guard step for removed #rdBtn dropped with owner approval. Next: drift check and deploy via deploy_gate.sh.
 - 2026-11-26: Cart UI deploys only through mc_v3/deploy/deploy.sh (gate, drift refusal, backup, no admin/index.html). Drift check runs from the Mac pre-push hook because GitHub runners cannot reach the Opal.
 - 2026-11-26: Andrew, in brief: do all of it and complete the work (no manual steps). Deploy run from the Mac device shell with local-roots connected.
+- 2026-11-26: Andrew: usage extremely low, ration; restarting Supabase did not help.
