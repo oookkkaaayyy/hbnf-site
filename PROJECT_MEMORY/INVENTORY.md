@@ -158,3 +158,4 @@
 - D&U proposed mechanical stencil applicator v1: `PROJECT_MEMORY/du_stencil_jig_v1.md` (dimensions, loading process, acceptance test; unbuilt).
 
 - D&U physical inventory recovered from owner history 2026-11-26 (not a fresh stock count): six PCAD neon colors and Onyx; iDye Poly Blue/Crimson; UV Blast Blaze Orange/Red/Green/Clear; Bait Plastics UV powder; Cricut Explore 4, Oracal 651, stencil vinyl, transfer tape, mats, Tandy refillable pens, glass mixing jars, pipettes, record player, three-disc heating frame/lamps, RockSeed laser, acetone, Floetrol, silicone oil, shaving cream, pie tins, toothpicks, Magic Erasers. D.A.V.E.S. and hinge clamps discussed, purchase not confirmed.
+- Layout Builder location reconciliation work order: private hbnf-site issue #339 (https://github.com/oookkkaaayyy/hbnf-site/issues/339); source baseline v36, no new runtime files.
