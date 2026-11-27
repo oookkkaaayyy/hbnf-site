@@ -156,3 +156,5 @@
 - 2026-11-26: only ~/local-roots needs connecting for Opal deploys; the device shell reaches the Opal over SSH (copy the key to /tmp, chmod 600). Without an hbnf-site checkout there, ship mc_v3 via ~/local-roots/work/_mc/mc_v96_deploy.tgz style bundle.
 
 - D&U proposed mechanical stencil applicator v1: `PROJECT_MEMORY/du_stencil_jig_v1.md` (dimensions, loading process, acceptance test; unbuilt).
+
+- D&U physical inventory recovered from owner history 2026-11-26 (not a fresh stock count): six PCAD neon colors and Onyx; iDye Poly Blue/Crimson; UV Blast Blaze Orange/Red/Green/Clear; Bait Plastics UV powder; Cricut Explore 4, Oracal 651, stencil vinyl, transfer tape, mats, Tandy refillable pens, glass mixing jars, pipettes, record player, three-disc heating frame/lamps, RockSeed laser, acetone, Floetrol, silicone oil, shaving cream, pie tins, toothpicks, Magic Erasers. D.A.V.E.S. and hinge clamps discussed, purchase not confirmed.
