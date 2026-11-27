@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><style>html{background:#150d07;color-scheme:dark}</style><script>try{if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode:standalone)").matches))document.documentElement.className+=" sa"}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#150d07"><title>HBNF Stats</title>
-<link rel="stylesheet" href="../family.css?v=96">
+<link rel="stylesheet" href="../family.css?v=97">
 <style>
 .app{gap:.6em}
 .main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:.8em;padding-bottom:1em}
@@ -30,7 +30,7 @@
 </style></head><body>
 <div class="app"><header class="bar"><h1 id="ttl">Stats</h1><div class="nav"><a class="pill" id="back" href="#">Players</a><a class="pill" href="../index.html">Cart</a><a class="pill" href="../guest/index.html">Guest</a></div></header>
 <main class="main" id="m"><div class="empty">Loading stats…</div></main></div>
-<script src="hbdata.js?v=96"></script><script src="hbstats.js?v=96"></script><script src="hbusers.js?v=96"></script><script src="hbprofile.js?v=96"></script>
+<script src="hbdata.js?v=97"></script><script src="hbstats.js?v=97"></script><script src="hbusers.js?v=97"></script><script src="hbprofile.js?v=97"></script>
 <script>
 (function(){
 var SITE=(location.protocol==="https:"&&/hbnf|nightflyers/i.test(location.host))?"":"https://hbnightflyers.com/",H=window.HBStats,M=null,m=document.getElementById("m"),ttl=document.getElementById("ttl"),back=document.getElementById("back"),tab=sessionStorage.getItem("st_tab")||"ov",hubTab="pl",sort="name",qtxt="";
@@ -107,8 +107,8 @@ function render(keep){if(!M)return;var r=route(),y=m.scrollTop;
  if(r.k==="p"){hub();if(!(window.HBProfile&&document.querySelector(".hbp")))HBProfile.open(M,r.a,{base:SITE,statsUrl:"",board:function(id){HBProfile.close();location.hash="#b/"+id},onClose:function(){if(route().k==="p")location.hash=""}})}else if(r.k==="b"){HBProfile.close();board(r.a)}else{HBProfile.close();hub()}
  if(keep)m.scrollTop=y;else m.scrollTop=0;var ae=document.activeElement}
 function digest(x){return JSON.stringify(Object.keys(x.profiles).map(function(k){var p=x.profiles[k];return[k,p.glow.totalRounds,p.glow.totalWins,p.glow.sumRel,p.skins.skins,p.arcade&&p.arcade.plays]}))}
-function refresh(first){H.load().then(function(x){var d=digest(x);var changed=d!==last;M=x;if(first||changed){last=d;var typing=document.activeElement&&document.activeElement.id==="q";if(!typing)render(!first)}}).catch(function(){if(first)m.innerHTML='<div class="empty">Stats need internet. Connect to a network and reload.</div>'})}
+function refresh(first){H.load().then(function(x){var d=digest(x);var changed=d!==last,none=!M;M=x;if(first||none||changed){last=d;var typing=document.activeElement&&document.activeElement.id==="q";if(!typing)render(!first&&!none)}}).catch(function(){if(!M)m.innerHTML='<div class="empty">Stats unavailable. Retrying.</div>'})}
 window.addEventListener("hashchange",function(){render(false)});
 refresh(true);setInterval(function(){if(!document.hidden)refresh(false)},15000);document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh(false)});
 })();
-</script><script src="../fit.js?v=96"></script></body></html>
+</script><script src="../fit.js?v=97"></script></body></html>

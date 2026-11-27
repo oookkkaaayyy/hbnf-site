@@ -295,3 +295,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 ## 2026-11-26 15:30 Cart gate green at v96, deploy and drift scripts added; Opal deploy waiting on Mac folder access.
 
 ## 2026-11-26 16:15 Cart UI v96 deployed to the Opal and verified.
+
+## 2026-11-26 17:15 Cart UI v97 (stats resilience, Mix spacing); Supabase degraded, open.
