@@ -305,3 +305,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 2026-11-26 PT | D&U | Recorded the mechanical placement requirement from Andrew's stencil alignment conversation. No fixture was built, purchased, or accepted.
 
 2026-11-26 PT | D&U | Read project records; specified scrap-wood adjustable four-jaw centering fixture and guided stencil carrier v1, with pre-weed registration, liner removal and measurement test | PROJECT_MEMORY/du_stencil_jig_v1.md | rollback: revert documentation commit | next: owner prototype and measured trial, no purchases made.
+
+2026-11-26 PT | D&U | Owner doubts homemade jaw fixture can deliver precision after hours of work; requests buyable components. Dyers Guild D.A.V.E.S. Auto Centering (NOT Classic) has synchronized three arms, ratchet and 7.2 mm spindle hole; product range $9.95–24.95 https://dyersguild.co/product/daves-spin-dye-jig-rig/. Recommend evaluating this before fabricating jaws. Commercial linear rail and print registration hardware are candidate complements, not a validated complete applicator. No order made; fit, runout and stencil registration remain physical tests.
