@@ -265,6 +265,9 @@ OPEN
 
 ## 2026-11-26 Layout Builder 18-slot strip
 - DONE: New layout shows all 18 holes as selectable slots (blank dashed until set, filled slots colored by difficulty with par). Selecting a slot edits that hole; suggestions and walk/overlap use nearest filled neighbors; map labels use true hole numbers; drafts may be sparse and sync to cloud. Local Roots script v28.
+## 2026-11-27 Layout Builder orientation
+- 2026-11-27 00:03 PT | Layout Builder orientation | inspected canonical PROJECT_MEMORY, Scoring STATE, Drive search, Claude commit history and current Local Roots source; source index references studio.js?v=36, latest named Layout Builder commit 95603af2a98896be309cee04bccd93459b689bba (PR #371), 128 hole pairings, 17 complete layouts, 120 geometry-mapped holes. Read-only live Supabase query: 12 location records, 8 prior state versions, base 2026-11-24, 18 slots, no filled draft or custom pairs, saved 2026-11-27 06:18:23 UTC. Private page inaccessible to web reader; deployed asset parity and current browser/device experience not independently verified. No app, production, UDisc or course changes. No new owner acceptance or priority decision. | rollback: revert documentation PR | next: continue from existing source and owner direction, verify gated live UI before any UI claim; preserve saved layout.
+
 ## 2026-11-26 Studio polish
 - DONE: new home screen icon (basket, fairway path, glow), name HBNF Layouts, iOS 12 (iPad mini 2) flex-gap fallback via .nogap class. Home link: https://localrootsdg.com/hbnf-holes/studio/
 
