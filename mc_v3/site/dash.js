@@ -85,8 +85,7 @@ D.mount=function(root){var U=build(root);D.U=U;
    else{rt.hidden=true;ap.hidden=true}}).catch(function(){});
   rt.hidden=true;ap.hidden=true}
  function roundPaint(){return sb("hbnf_oneoff_status").then(showRound).catch(function(){})}
- function start(){if(busy||active)return;var e=rid(U.inp.value);if(!e)return;busy=true;
-  sb("hbnf_oneoff_start",{p_secret:window.RSEC,p_event_id:e,p_url:U.inp.value.trim(),p_label:"",p_tag:tagOn}).then(function(r){if(r.error)throw Error(r.error);Cart.toast("Round started");U.inp.value="";return roundPaint()}).then(function(){load()}).catch(function(){Cart.toast("Round not started",true)}).then(function(){busy=false})}
+ function start(){if(busy||active)return;var e=rid(U.inp.value);if(!e)return;busy=true;var guard=setTimeout(function(){if(busy){busy=false;Cart.toast("Round not started",true);roundPaint()}},15000);sb("hbnf_oneoff_start",{p_secret:window.RSEC,p_event_id:e,p_url:U.inp.value.trim(),p_label:"",p_tag:tagOn},12000).then(function(r){if(!r||r.error)throw Error(r&&r.error||"start");Cart.toast("Round started");U.inp.value="";return roundPaint()}).then(function(){load()}).catch(function(){Cart.toast("Round not started",true)}).then(function(){clearTimeout(guard);busy=false;roundPaint()})}
  var deb=0;function maybeStart(){clearTimeout(deb);deb=setTimeout(function(){if(rid(U.inp.value)&&/udisc\.com|scorecard_|events\//i.test(U.inp.value))start()},500)}
  U.inp.addEventListener("input",maybeStart);U.inp.addEventListener("paste",function(){setTimeout(maybeStart,50)});
  U.st.onclick=function(){if(!rid(U.inp.value))return Cart.toast("Paste the UDisc link",true);start()};
