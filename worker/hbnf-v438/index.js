@@ -1709,7 +1709,7 @@ var __hbnfCartWait = async function(request) {
       const d = await r.json();
       if (Number(d.revision) > rev) return new Response(JSON.stringify({ changed: true, revision: d.revision, state: d.state }), { status: 200, headers: h });
       if (Date.now() >= end) return new Response(JSON.stringify({ changed: false, revision: d.revision }), { status: 200, headers: h });
-      await new Promise((res) => setTimeout(res, 500));
+      await new Promise((res) => setTimeout(res, 2500));
     }
   } catch (e) { return new Response(JSON.stringify({ changed: false, error: true }), { status: 200, headers: h }); }
 };
