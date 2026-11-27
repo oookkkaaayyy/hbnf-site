@@ -281,3 +281,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-26 PT | D&U | Owner rejects judging opposing gaps from above an upside-down disc and securing the backed alignment with a tape hinge. Viewing parallax and holding the registration through backing removal are the objections; this is not a report that he tried the hinge. No replacement has been physically accepted.
 
 2026-11-26 PT | D&U | Andrew requires a mechanical stencil applicator that keeps the rim and unweeded artwork in registration through first adhesive contact. Hand alignment or hand-guided lowering is insufficient.
+
+2026-11-26 PT | D&U | Owner requests cheapest DIY mechanical stencil-centering method, is willing to build, and requests step-by-step build guide. Four-jaw adjustable jig and guided frame v1 proposed by assistant; not owner-approved or physically validated. | current D&U chat | no purchase or production changes
