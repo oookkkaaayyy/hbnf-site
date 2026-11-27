@@ -277,3 +277,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-11-26: Andrew: usage extremely low, ration; restarting Supabase did not help.
 
 2026-11-26 PT | D&U | Owner requirement: full-sheet transfer and on-disc weeding, across widely varying disc sizes. | Andrew in stencil alignment chat.
+
+2026-11-26 PT | D&U | Owner rejects judging opposing gaps from above an upside-down disc and securing the backed alignment with a tape hinge. Viewing parallax and holding the registration through backing removal are the objections; this is not a report that he tried the hinge. No replacement has been physically accepted.
