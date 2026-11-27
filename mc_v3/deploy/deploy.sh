@@ -22,6 +22,8 @@ git archive HEAD mc_v3/site | tar xf - -C "$T"
 rm -f "$T/mc_v3/site/admin/index.html"
 grep -rl __RSEC__ "$T/mc_v3/site" | while IFS= read -r f; do RS="$RS" perl -pi -e 's/__RSEC__/$ENV{RS}/g' "$f"; done
 COPYFILE_DISABLE=1 tar czf - -C "$T/mc_v3/site" . | "${S[@]}" "tar xzf - -C /www/mission-control-local"
+# tar keeps the sender's uid; return the deployed files to root
+(cd "$T/mc_v3/site" && find . ! -path ./admin/index.html) | "${S[@]}" 'cd /www/mission-control-local && while read f; do chown 0:0 "$f"; done'
 git rev-parse HEAD | "${S[@]}" 'cat > /root/mc_repo_sha'
 scripts/mc/drift_check.sh HEAD
 echo "DEPLOYED v$VER. Rollback: cat $B | ssh (same options) root@192.168.77.1 'tar xzf - -C /www'"

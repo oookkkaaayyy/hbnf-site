@@ -153,3 +153,4 @@
 
 - mc_v3/site now mirrors Opal /mission-control-local/ (excluding admin/index.html) as of 2026-11-26.
 - 2026-11-26: mc_v3/deploy/deploy.sh <ver> (Mac to Opal; marker /root/mc_repo_sha on Opal; backups ~/local-roots/work/_mc/opal_backup_pre_v<ver>.tgz); scripts/mc/drift_check.sh [ref].
+- 2026-11-26: only ~/local-roots needs connecting for Opal deploys; the device shell reaches the Opal over SSH (copy the key to /tmp, chmod 600). Without an hbnf-site checkout there, ship mc_v3 via ~/local-roots/work/_mc/mc_v96_deploy.tgz style bundle.
