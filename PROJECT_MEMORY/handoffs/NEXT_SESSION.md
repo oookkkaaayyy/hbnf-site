@@ -1,3 +1,8 @@
+# NEXT SESSION HANDOFF (2026-11-26 16:15 PT)
+ROADMAP "2026-11-26 HBNF data and tools": steps 1 and 2 DONE (v96 live; mc_v3/deploy/deploy.sh and scripts/mc/drift_check.sh). Next: step 3, player profiles read hbnf_player_stats_v1 and hbnf_player_rounds_v1. Do not redeploy v96.
+
+----- earlier handoffs -----
+
 # NEXT SESSION HANDOFF (2026-11-26 15:30 PT)
 ROADMAP "2026-11-26 HBNF data and tools":
 1. Gate PASSED at v96. Remaining: Opal deploy. Needs the ~/local-roots and hbnf-site folders connected (Add folder in the Claude desktop app) and the Mac on HBNF-Cart. On the Mac, from an up to date hbnf-site checkout with Playwright: `mc_v3/deploy/deploy.sh 96`. It refuses if the Opal differs from b3ee667.

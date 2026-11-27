@@ -293,3 +293,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 - 2026-11-26: Cart UI sync and guard fixes (branch mc-sync-from-opal). Names/ingest/shell fixes shipped earlier in the day.
 
 ## 2026-11-26 15:30 Cart gate green at v96, deploy and drift scripts added; Opal deploy waiting on Mac folder access.
+
+## 2026-11-26 16:15 Cart UI v96 deployed to the Opal and verified.
