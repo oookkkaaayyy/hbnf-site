@@ -297,3 +297,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 ## 2026-11-26 16:15 Cart UI v96 deployed to the Opal and verified.
 
 ## 2026-11-26 17:15 Cart UI v97 (stats resilience, Mix spacing); Supabase degraded, open.
+
+2026-11-26 PT | D&U | Recorded mixed diameters and mandatory on-disc weeding. Withdrew flat cardstock as a general alignment recommendation. Rim-margin measurement, on-disc weeding and center-hinge source material reviewed; combined method not physically verified.
