@@ -301,3 +301,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 2026-11-26 PT | D&U | Recorded mixed diameters and mandatory on-disc weeding. Withdrew flat cardstock as a general alignment recommendation. Rim-margin measurement, on-disc weeding and center-hinge source material reviewed; combined method not physically verified.
 
 2026-11-26 PT | D&U | Updated stencil placement requirements from owner feedback. Located a firsthand face-up laser application followed by on-disc weeding (r/discdyeing/u3fftj). Actual-disc center verification remains a separate setup issue; no physical validation reported.
+
+2026-11-26 PT | D&U | Recorded the mechanical placement requirement from Andrew's stencil alignment conversation. No fixture was built, purchased, or accepted.
