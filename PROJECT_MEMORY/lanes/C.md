@@ -33,3 +33,6 @@ Supabase load: no new calls from the map. Polling now adapts: 10 s only while a 
 - `hbnf-edge` patched (PUT, bindings preserved): serves `/glowmap.js` and injects it on glow/index/skins/tag-challenge via PROF_HEAD. Rollback: redeploy version v30 `9bdfff0e-0a9f-46c7-beca-ae9e6d0e73f3`.
 - Verified live on /glow Scorecards (week 2026-11-24): map renders above scores, 18 chips, tap shows hole detail, Expand 230 px to 631 px. Hole 5 showed Par and Ft only (no library stats for that layout match); stats appear where Layout Builder data matches.
 - Lane C idle. Remaining non-blocking: hblive viewport-fit pre-push blocker, real active-round check of the Mission Control map and matrix text, optional drop of unused table `hbnf_udisc_layouts`.
+
+## 2026-11-27 close
+- Lanes B and C idle, no open lane PRs: LANES.md deleted per its Closing check.
