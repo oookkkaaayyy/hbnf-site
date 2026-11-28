@@ -1,4 +1,4 @@
-(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="./holemap.css?v=4";h.appendChild(l);var a=document.createElement("script");a.src="./holedata.js?v=4";a.onload=function(){var q=document.createElement("script");q.src="./holemap.js?v=4";h.appendChild(q)};h.appendChild(a)}catch(e){}})();
+(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="./leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="./holemap.css?v=6";h.appendChild(l2);var a=document.createElement("script");a.src="./holedata.js?v=4";a.onload=function(){var q=document.createElement("script");q.src="./holemap.js?v=6";h.appendChild(q)};h.appendChild(a)}catch(e){}})();
 /* Dashboard: live scores, quick actions, text and round sheets */
 (function(){
 var SBU="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/",SBK="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC";
@@ -36,7 +36,7 @@ D.mount=function(root){var U=build(root);D.U=U;
  (function hm(){if(window.HoleMap&&HoleMap.attach){HoleMap.attach(U.lst.parentNode,U.lst);hmSync()}else setTimeout(hm,300)})();
  function fit(){return 0}
  function paint(){var l=U.lst,es=D.entries,stale=D.online===false&&es.length;l.innerHTML="";l.classList.toggle("stale",!!stale);
-  U.ttl.textContent=es.length?(LBL[D.label]||"Scores"):"Round";
+  U.ttl.textContent="Round";
   var st=D.status,o="";
   if(D.online===false)o=D.lastOk?"Offline":"Offline";
   else if(D.label==="GLOW"&&!(st&&st.active)){var hh=/^HOLE (\d+)/i.exec(es[0]||"");o=hh?"Hole "+hh[1]:"Final"}
