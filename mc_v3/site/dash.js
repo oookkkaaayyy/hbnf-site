@@ -31,7 +31,7 @@ function text(t,c,ttl,label){return Cart.run(label,Cart.overlay({id:uid("txt"),k
 function board(entries,ttl,lbl,name){return Cart.run(name,Cart.overlay({id:uid("sb"),kind:"scoreboard",ttlMs:ttl,label:lbl,entries:entries}))}
 D.mount=function(root){var U=build(root);D.U=U;
  var lastH=-1,lastE="";function hmInfo(){var st=D.status;if(st&&st.active&&st.event_id)return{active:true,event:st.event_id,cur:Math.min(17,st.min_holes|0)};
-  if(D.label==="GLOW"&&D.entries.length&&D.evt&&D.evt.event_id){var m=/^HOLE (\d+)/i.exec(D.entries[0]||"");return{active:true,event:D.evt.event_id,cur:m?Math.max(0,Math.min(17,(+m[1])-1)):0}}return{active:false}}
+  if(D.label==="GLOW"&&D.entries.length&&D.evt&&D.evt.event_id){var m=/^HOLE (\d+)/i.exec(D.entries[0]||"");return{active:true,glow:true,event:D.evt.event_id,cur:m?Math.max(0,Math.min(17,(+m[1])-1)):0}}return{active:false}}
  function hmSync(){if(!window.HoleMap)return;var i=hmInfo();HoleMap.sync(i);if(!i.active){lastH=-1;lastE="";return}if(lastE!==i.event){lastE=i.event;lastH=i.cur;return}if(i.cur===lastH)return;lastH=i.cur;var n=HoleMap.next(i.cur);if(n&&Cart.ready)text("H"+n.n+" PAR "+n.par+" "+n.ft+"FT","#DCCFB6",7000,"Next hole")}
  (function hm(){if(window.HoleMap&&HoleMap.attach){HoleMap.attach(U.lst.parentNode,U.lst);hmSync()}else setTimeout(hm,300)})();
  function fit(){return 0}
