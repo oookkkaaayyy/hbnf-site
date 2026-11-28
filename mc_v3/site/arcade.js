@@ -1,7 +1,7 @@
 /* Arcade client: game picker, player name gate, swipe controls, exit, results, leaderboards.
    Talks to the cart's /hbnf/g endpoint and (when online) to Supabase for names, scores and boards. */
 (function(){
-var EL='http://192.168.77.10';
+var EL=(location.protocol==='https:'?location.origin+'/hbnf-cart':'http://192.168.77.10');
 var SBU='https://phcpbvuqibyarpfrftgx.supabase.co',SBK='sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC';
 var ICON={
 snake:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h14"/><circle cx="26" cy="9" r="1.5" fill="currentColor"/></svg>',

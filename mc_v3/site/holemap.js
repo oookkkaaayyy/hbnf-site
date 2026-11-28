@@ -20,9 +20,9 @@ function fit(){if(FIT)return FIT;FIT={};var d=window.HBD;if(!d)return FIT;var by
   var den=n*sxx-sx*sx;if(!den)continue;var b=(n*sxy-sx*sy)/den;FIT[par]=[(sy-b*sx)/n,b]}return FIT}
 function est(par,m){var f=fit()[par];return f?Math.max(-1,Math.min(1.5,f[0]+f[1]*m)):null}
 function nm(h){var d=window.HBD;if(!d)return"";var c=index()[h.hid+"|"+h.tid],best=null,bd=45;(c||[]).forEach(function(x){var m=mdist(x.b,h.basket);if(m<bd){bd=m;best=x}});var t=best&&d.S[best.id];return t?String(t[0]).replace(/\s*\([^)]*\)\s*$/,""):""}
-function rows(){var r=M.L?M.L.holes.map(function(h,i){var s=stat(h)||{},ok=(s.plays||0)>=3&&s.rel!=null,rel=s.rel==null?null:s.rel,es=false;if(!ok){var e=est(h.par,h.m);if(e!=null){rel=e;ok=true;es=true}}return{i:i,n:i+1,p:h.tee,b:h.basket,dog:h.dog||[],par:h.par,ft:h.ft,rel:rel,ok:ok,es:es,label:s.label||nm(h)}}):[];
+function rows(){var r=M.L?M.L.holes.map(function(h,i){var s=M.glow?(stat(h)||{}):{},ok=(s.plays||0)>=3&&s.rel!=null,rel=s.rel==null?null:s.rel,es=false;if(!ok&&M.glow){var e=est(h.par,h.m);if(e!=null){rel=e;ok=true;es=true}}return{i:i,n:i+1,p:h.tee,b:h.basket,dog:h.dog||[],par:h.par,ft:h.ft,rel:rel,ok:ok,es:es,label:s.label||nm(h)}}):[];
  var t=r.filter(function(x){return x.ok}).sort(function(a,b){return b.rel-a.rel});t.forEach(function(x,k){x.rk=k+1;x.rn=t.length;x.lv=k<t.length/3?0:k<2*t.length/3?1:2});
- r.forEach(function(x){x.col=x.ok?LV[x.lv][1]:"#9a9a9a"});return r}
+ r.forEach(function(x){x.col=x.ok?LV[x.lv][1]:(M.glow?"#9a9a9a":"#d8c9a8")});return r}
 function need(cb){if(window.L)return cb();if(!M._q){M._q=[];var s=document.createElement("script");s.src=M.leaf;s.onload=function(){var q=M._q;M._q=null;q.forEach(function(f){f()})};s.onerror=function(){M._q=null};document.head.appendChild(s)}M._q.push(cb)}
 function ll(a){return[a[0],a[1]]}
 function inter(on){var m=M.map;if(!m)return;["dragging","touchZoom","doubleClickZoom","scrollWheelZoom","boxZoom"].forEach(function(k){if(m[k])m[k][on?"enable":"disable"]()});
@@ -52,13 +52,13 @@ function det(r){var P=M.P,x=r[M.sel>=0?M.sel:Math.max(M.cur,0)];P.dt.innerHTML="
  P.dt.appendChild(cell("Hole",String(x.n),"",x.i===M.cur?"Current":""));
  P.dt.appendChild(cell("Par",String(x.par),"",""));
  P.dt.appendChild(cell("Distance",String(x.ft),"ft",""));
- P.dt.appendChild(cell("Difficulty",x.rk?ord(x.rk):"-","",sub,x.ok?x.col:null));
+ P.dt.classList.toggle("n3",!M.glow);if(M.glow)P.dt.appendChild(cell("Difficulty",x.rk?ord(x.rk):"-","",sub,x.ok?x.col:null));
  if(!M.glow||!x.label)return;var nb=el("div","hmp-nm"),t=el("span","",x.label);nb.appendChild(t);P.dt.appendChild(nb)}
 function pick(i){M.sel=i;M.man=true;M.zoomed=true;render()}
 function getLayout(ev,cb){var k="hbnf_ul_"+ev,c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(c)cb(c);
  var x=new XMLHttpRequest();x.open("GET",API+encodeURIComponent(ev),true);x.timeout=15000;x.onload=function(){try{var d=JSON.parse(x.responseText);if(d&&d.holes){try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}if(!c||JSON.stringify(c)!==JSON.stringify(d))cb(d)}}catch(e){}};x.send()}
 M.attach=function(card,before){if(M.P)return;var w=el("div","hmp"),mp=el("div","hmp-map"),ex=el("button","hmp-ex","Expand"),ch=el("div","hmp-ch"),dt=el("div","hmp-dt");ex.type="button";w.hidden=true;
- var ed=el("a","hmp-ex hmp-ed","Layout");ed.href=M.edit;ed.target="_blank";ed.rel="noopener";w.appendChild(mp);w.appendChild(ed);w.appendChild(ex);w.appendChild(ch);w.appendChild(dt);card.insertBefore(w,before);M.P={w:w,map:mp,ch:ch,dt:dt,ex:ex,card:card};
+ var ed=el("a","hmp-ex hmp-ed","Layout");ed.href=M.edit;w.appendChild(mp);w.appendChild(ed);w.appendChild(ex);w.appendChild(ch);w.appendChild(dt);card.insertBefore(w,before);M.P={w:w,map:mp,ch:ch,dt:dt,ex:ex,card:card};
  function full(on){M.exp=on;M.zoomed=false;if(on){M.home=w.parentNode;M.nx=w.nextSibling;document.body.appendChild(w);document.documentElement.classList.add("hmfull")}else{document.documentElement.classList.remove("hmfull");if(M.home)M.home.insertBefore(w,M.nx&&M.nx.parentNode===M.home?M.nx:null)}
   w.classList.toggle("full",on);ex.textContent=on?"\u2715":"Expand";ex.setAttribute("aria-label",on?"Close":"Expand");inter(on);M._fk="";setTimeout(function(){if(M.map)M.map.invalidateSize();render()},60)}
  M.full=full;ex.onclick=function(){full(!M.exp)};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&M.exp)full(false)});

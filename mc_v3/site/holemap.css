@@ -65,3 +65,5 @@ html.hmfull,html.hmfull body{overflow:hidden}
 .hmp.full .hmp-ch{padding:.55em .6em;gap:.4em}
 .hmp.full .hmp-c{min-width:3.2em;min-height:3.2em;border-radius:1.6em;font-size:1.05em}
 .hmp.full .hmp-dt{padding-bottom:env(safe-area-inset-bottom)}
+
+.hmp-dt.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
