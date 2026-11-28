@@ -48,6 +48,7 @@ D.mount=function(root){var U=build(root);D.U=U;
   
   var dm=document.querySelector(".dash");if(dm){var rd=!!(st&&st.active)||es.length>0;dm.classList.toggle("rnd",rd);dm.classList.toggle("nr",!rd);dm.classList.toggle("big",es.length>8)}
   if(!es.length){U.out.textContent=(D.status&&D.status.active)?(D.status.last_error?"UDisc problem":"Waiting for scores"):"";U.out.classList.toggle("bad",!!(D.status&&D.status.active&&D.status.last_error));l.classList.remove("two");l.classList.remove("three")}
+  else if(D.bd&&D.bd.rows.length&&(D.label==="GLOW"||D.label==="SCORES")&&hmInfo().event===D.bd.ev){l.classList.remove("two");l.classList.remove("three");Board.fill(l,D.bd.rows);fit()}
   else{var ranked=D.label==="GLOW";l.classList.toggle("two",es.length>5);l.classList.toggle("three",es.length>8);var prev=null,rk=0;
    es.forEach(function(x,i){var p=parse(x);if(/^HOLE\b/i.test(x)&&i===0&&ranked){return}
     var e=el("div","e");if(ranked){rk++;var same=prev!==null&&prev===p.v;e.appendChild(el("span","r",same?"T":String(rk)));prev=p.v}else e.appendChild(el("span","r",""));
@@ -65,7 +66,7 @@ D.mount=function(root){var U=build(root);D.U=U;
    if(s&&s.event_id&&s.active)D.evt={event_id:s.event_id};
    var g=norm(f);if(f&&f.active&&g){D.entries=g.entries.slice(0,20);D.label=f.label||"SCORES"}else{D.entries=[];D.label=""}
    paint()
-  }).then(function(){if(!(D.status&&D.status.active))return sb("hbnf_glow_event_public").then(function(e){if(e&&e.event_id)D.evt=e}).catch(function(){})}).then(function(){paint()})}
+  }).then(function(){if(!(D.status&&D.status.active))return sb("hbnf_glow_event_public").then(function(e){if(e&&e.event_id)D.evt=e}).catch(function(){})}).then(function(){paint()}).then(function(){var i=hmInfo();if(!i.active||!window.Board){D.bd=null;return}Board.get(i.event,function(d){D.bd=d?{ev:i.event,rows:d.rows}:null;paint()})})}
  D.load=load;load();(function tk(){setTimeout(function(){if(!document.hidden)load();tk()},(D.status&&D.status.active)||D.entries.length?10000:90000)})();document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});window.addEventListener("online",load);
  if(window.ResizeObserver)new ResizeObserver(function(){fit()}).observe(U.lst);window.addEventListener("resize",function(){setTimeout(fit,50)});window.addEventListener("orientationchange",function(){setTimeout(fit,300)});
  U.mx.onclick=function(){var e=D.entries.filter(function(x){return typeof x==="string"&&x.length<=63&&!/^HOLE\b/i.test(x)}).slice(0,12);if(!e.length)return Cart.toast("No scores to show",true);var lb=D.label==="GLOW"||D.label==="F9"||D.label==="B9"?D.label:"SCORES";board(e,22000,lb,"Showing scores")};

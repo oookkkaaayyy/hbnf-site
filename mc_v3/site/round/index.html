@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Round</title>
+<style>html{background:#150d07;color-scheme:dark}</style>
+<link rel="stylesheet" href="../family.css?v=114"><link rel="stylesheet" href="../mc.css?v=114"><link rel="stylesheet" href="../dash.css?v=114">
+<style>.dash.rnd.rv{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"live"}.dash.rv .live{grid-area:live}.rv .lk{display:none}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}#cc{flex:1;min-height:0;display:flex}.dash.rv{flex:1;min-height:0;height:auto;overflow:hidden}
+@media (min-aspect-ratio:1/1){.rv .live.hm{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:.5em .8em}.rv .live.hm .hd{grid-column:1/-1}.rv .live.hm .hmp{grid-column:1;grid-row:2;height:auto;min-height:0;margin:0}.rv .live.hm .lst{grid-column:2;grid-row:2;height:auto;min-height:0}}
+.rv .lst{grid-template-columns:minmax(0,1fr)!important}
+</style>
+</head><body>
+<div class="app">
+<header class="bar"><h1 id="ttl">Round</h1><div class="nav"><a class="pill" id="lb" href="https://localrootsdg.com/hbnf-holes/studio/">Layout builder</a></div></header>
+<main id="cc"><div class="dash rnd rv"><section class="card live round" id="card"><div class="hd"><span class="ttl">Round</span><output id="out"></output></div><div class="lst" id="lst"></div></section></div></main>
+</div>
+<script src="../fit.js?v=114"></script><script src="../board.js?v=114"></script>
+<script>
+(function(){
+var SB="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/",K="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",LK="hbnf_round_last";
+function $(i){return document.getElementById(i)}
+function rpc(n,cb){var x=new XMLHttpRequest();x.open("POST",SB+n,true);x.timeout=12000;x.setRequestHeader("apikey",K);x.setRequestHeader("Content-Type","application/json");
+ x.onload=function(){var d=null;try{d=JSON.parse(x.responseText)}catch(e){}cb(x.status<300?d:null)};x.onerror=x.ontimeout=function(){cb(null)};x.send("{}")}
+function last(){try{return localStorage.getItem(LK)||""}catch(e){return""}}
+function keep(e){try{localStorage.setItem(LK,e)}catch(x){}}
+var ev="",live=false,minH=0,bd=null,att=false;
+function paint(){var l=$("lst");l.innerHTML="";
+ if(bd&&bd.rows.length){l.className="lst"+(bd.rows.length>8?" three":bd.rows.length>5?" two":"");Board.fill(l,bd.rows);$("out").textContent=bd.done?"Final":"Live";if(bd.event)$("ttl").textContent=bd.event}
+ else{l.className="lst";$("out").textContent=""}
+ sync()}
+function sync(){if(!window.HoleMap||!ev)return;if(!att&&HoleMap.attach){HoleMap.leaf="../leaflet.js?v=1";HoleMap.attach($("card"),$("lst"));att=true}
+ var done=bd&&bd.done;HoleMap.sync({active:true,event:ev,glow:/glow/i.test(ev),cur:done?0:Math.max(0,Math.min(17,live?minH:(bd?bd.min:0)))})}
+function board(){if(!ev)return;Board.get(ev,function(d){bd=d;if(d&&!live)minH=d.min;paint()})}
+function load(){rpc("hbnf_oneoff_status",function(s){
+ if(s&&s.event_id&&s.active){ev=s.event_id;live=true;minH=s.min_holes|0;keep(ev);board();return}
+ live=false;rpc("hbnf_glow_event_public",function(e){ev=(e&&e.event_id)||last();if(ev)keep(ev);board()})})}
+(function w(){if(window.HoleMap&&HoleMap.attach){sync()}else setTimeout(w,300)})();
+load();(function tk(){setTimeout(function(){if(!document.hidden)load();tk()},live?10000:120000)})();
+document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
+})();
+</script>
+<script>(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="../leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="../holemap.css?v=12";h.appendChild(l2);var a=document.createElement("script");a.src="../holedata.js?v=4";a.onload=function(){var m=document.createElement("script");m.src="../mapx.js?v=3";m.onload=m.onerror=function(){var q=document.createElement("script");q.src="../holemap.js?v=12";h.appendChild(q)};h.appendChild(m)};h.appendChild(a)}catch(e){}})();</script>
+</body></html>
