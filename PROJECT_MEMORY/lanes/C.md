@@ -28,3 +28,8 @@ Supabase load: no new calls from the map. Polling now adapts: 10 s only while a 
 - Built `scripts/mc/glowmap/glowmap.js` (holedata + holemap + glue; gz+base64 copy alongside). Attaches above `#scorecards` in `#scoringPage`, reads the week from `data-scroll-week`, maps date to UDisc event id with an embedded table (17 weeks, 2026-11-03 to 2027-02-23, from `hbnf_udisc_glow_event_bindings`; weeks outside it show no map), layout from the layout Worker, localStorage cache. Zero Supabase calls, no polling, no Mac.
 - Deploy needs a patch to the `hbnf-edge` Worker (service `hbnf-edge`, account e3bc6b78...): serve `/glowmap.js` and add `<script src="/glowmap.js?v=1" defer>` to PROF_HEAD. Current version v30 (9bdfff0e-0a9f-46c7-beca-ae9e6d0e73f3) is the rollback target. The automated deploy was blocked by the permission classifier (production public site); owner approval required.
 - Table of runtime dependencies above applies; scorecard map: reads Worker + static data, writes localStorage, Mac not needed.
+
+## 2026-11-27 glow scorecard map deployed (owner approved)
+- `hbnf-edge` patched (PUT, bindings preserved): serves `/glowmap.js` and injects it on glow/index/skins/tag-challenge via PROF_HEAD. Rollback: redeploy version v30 `9bdfff0e-0a9f-46c7-beca-ae9e6d0e73f3`.
+- Verified live on /glow Scorecards (week 2026-11-24): map renders above scores, 18 chips, tap shows hole detail, Expand 230 px to 631 px. Hole 5 showed Par and Ft only (no library stats for that layout match); stats appear where Layout Builder data matches.
+- Lane C idle. Remaining non-blocking: hblive viewport-fit pre-push blocker, real active-round check of the Mission Control map and matrix text, optional drop of unused table `hbnf_udisc_layouts`.
