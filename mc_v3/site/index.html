@@ -7,17 +7,21 @@
 </style></head><body>
 <div class="app">
 <header class="bar"><h1>Cart</h1>
-<div class="nav"><a class="pill" href="./play/index.html">Arcade</a><a class="pill" href="./guest/index.html#jn">Guests</a><button class="pill" id="advBtn">More</button><button class="pill" id="allOff" disabled>All off</button><span class="pill st" id="conn">Connecting</span></div></header>
+<div class="nav"><a class="pill" href="./play/index.html">Arcade</a><a class="pill" href="./stats/index.html">Stats</a><button class="pill" id="advBtn">More</button><button class="pill" id="allOff" disabled>All off</button><span class="pill st" id="conn">Connecting</span></div></header>
 <main id="cc"></main>
-<div class="sheet" id="sheet"><div class="sp" id="sp" data-title="More"><div class="hd">Mix</div><div class="seg" id="mix"></div><div class="hd">Matrix brightness<output id="mV">—</output></div><input id="mb" type="range" min="0" max="255" value="128"><div class="hd">Underglow brightness<output id="aV">—</output></div><input id="ab" type="range" min="0" max="255" value="128"><div class="hd">Matrix</div><div class="row"><button class="t" id="tags">Show tags</button><button class="t" id="allTags">All tags</button></div><div class="hd">Links</div><div class="row"><a class="t" href="./stats/index.html">Stats</a><a class="t" href="./admin/index.html">Arcade players</a><a class="t" href="https://hbnightflyers.com/" target="_blank" rel="noopener">HBNF</a></div></div></div>
+<div class="sheet" id="sheet"><div class="sp" id="sp" data-title="More"><div class="hd">Mix</div><div class="seg" id="mix"></div><div class="hd">Matrix brightness<output id="mV">—</output></div><input id="mb" type="range" min="0" max="255" value="128"><div class="hd">Underglow brightness<output id="aV">—</output></div><input id="ab" type="range" min="0" max="255" value="128"><div class="hd">Matrix</div><div class="row"><button class="t" id="tags">Show tags</button><button class="t" id="allTags">All tags</button></div><div class="hd">Links</div><div class="row"><button class="t" id="joinB">Join</button><a class="t" href="./admin/index.html">Arcade players</a></div></div></div>
+<div class="wel hide" id="wel"><h2>Cart</h2><div class="ok">Connected</div><button class="t go" id="go">Start</button></div>
+<div class="sheet" id="jnS"><div class="sp" data-title="Join"><div class="hd">Wi-Fi</div><div class="qrf" id="jq"></div><div class="jt"><b>HBNF-Cart</b><span>goodlife</span></div></div></div>
 <div class="sheet" id="txS"><div class="sp" data-title="Text"><div class="hd">Message</div><input id="msg" type="text" maxlength="63" placeholder="Type a message" enterkeyhint="send" autocomplete="off"><div class="hd">Color</div><div class="cols" id="cols"></div><div class="row"><button class="t primary" id="show">Show</button></div></div></div>
 
 </div>
-<script src="./fit.js?v=101"></script><script src="./sheet.js?v=101"></script><script src="./cart.js?v=101"></script><script src="./controls.js?v=101"></script><script>window.RSEC="__RSEC__";</script><script src="./dash.js?v=101"></script>
+<script src="./play/qr.js"></script><script src="./fit.js?v=101"></script><script src="./sheet.js?v=101"></script><script src="./cart.js?v=101"></script><script src="./controls.js?v=101"></script><script>window.RSEC="__RSEC__";</script><script src="./dash.js?v=101"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
 Cart.bindPill($("conn"));CartControls.mount($("cc"),{dash:true});Dash.mount($("cc"));
+if(/[?&]cp=1/.test(location.search)){$("wel").classList.remove("hide");$("go").onclick=function(){try{fetch("/hbnf-cp-ack",{cache:"no-store"})}catch(e){}$("wel").classList.add("hide")}}
+$("joinB").onclick=function(){var q=$("jq");if(!q.firstChild){try{var o=qrcode(0,"M");o.addData("WIFI:T:WPA;S:HBNF-Cart;P:goodlife;;");o.make();q.innerHTML=o.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){q.textContent="HBNF-Cart"}}$("jnS").classList.add("open")};
 var MIX=[["course-flow","Balanced"],["field-mix","Upbeat"],["hbnf-signature","Signature"],["quiet-cosmos","Drift"]],mixB=[];
 MIX.forEach(function(m){var b=document.createElement("button");b.className="t";b.textContent=m[1];b.dataset.mix=m[0];b.onclick=function(){Cart.run(m[1],Cart.scene(m[0]))};$("mix").appendChild(b);mixB.push(b)});
 function paint(e){e.style.setProperty("--p",((+e.value-+e.min)/(+e.max-+e.min)*100)+"%")}
