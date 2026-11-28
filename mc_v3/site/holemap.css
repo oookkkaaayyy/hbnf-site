@@ -67,3 +67,10 @@ html.hmfull,html.hmfull body{overflow:hidden}
 .hmp.full .hmp-dt{padding-bottom:env(safe-area-inset-bottom)}
 
 .hmp-dt.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.hmp-pl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35em;margin-top:.1em}
+.hmp-pp{font-size:.8em;font-weight:700;border-radius:1em;padding:.15em .7em;border:1px solid #6d5f48;color:#b8a888}
+.hmp-pp.go{background:#6b3a1f;border-color:#6b3a1f;color:#f1d9b8}
+.hmp-pp.wait{border-color:#8a5a33;color:#d9b48a}
+.hmp-pin.keep span{outline:2px dashed #b8a888;outline-offset:2px}
+.hmp-pin.pull span{outline:3px solid #e2a066;outline-offset:2px}

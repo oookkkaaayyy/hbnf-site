@@ -74,28 +74,26 @@
 .wel{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:#150d07;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1em;text-align:center}.wel.hide{display:none}.wel h2{margin:0;font-size:1.6em}.wel .ok{color:var(--text)}.wel .go{min-width:60vmin;height:2.7em;font-size:1.15em}
 html.ro .adm{display:none!important}
 
-/* v111: normal-shaped buttons everywhere. Cards size to their content; the Round card (map and leaderboard) takes all remaining room. */
+/* v113: right column fills the screen; every row grows with the space available, controls stay normally shaped */
 @media (orientation:landscape){
- .dash{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"live style" "live color" "live quick" "live light";align-content:stretch}
+ .dash{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(min-content,1.5fr) minmax(min-content,.85fr) minmax(min-content,.85fr) minmax(min-content,1.8fr);grid-template-areas:"live style" "live color" "live quick" "live light";align-content:stretch}
  .dash.rnd{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
- .dash.nr{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
- .dash .style .grid{grid-auto-rows:var(--tap);align-content:start}
- .dash .color .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:.35em;grid-auto-rows:var(--tap)}
- .dash .color .grid .t{min-height:var(--tap);font-size:.8em;padding:.1em}
- .dash .qrow{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:var(--tap);flex:none}
- .dash .qrow .t{grid-column:auto!important;font-size:.9em;padding:.1em}
- .dash .light{justify-content:flex-start;gap:.35em}
- .dash .light .card.sub{flex:0 0 auto}
- .dash .light .card.uvc{flex:1 1 auto;min-height:0}
- .dash .light .uvwrap{flex:0 0 auto;display:grid;grid-template-rows:none;grid-auto-rows:var(--tap);gap:.4em;min-height:0}
- .dash .light .uvrow{height:auto;min-height:var(--tap);overflow:visible}
- .dash .light .uvrow .t{height:auto;max-height:none;min-height:var(--tap)}
- .dash .light .card.uvc{flex:0 0 auto}
+ .dash .style .grid{grid-auto-rows:minmax(var(--tap),1fr);align-content:stretch}
+ .dash .color .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:.35em;grid-auto-rows:minmax(var(--tap),1fr)}
+ .dash .color .grid .t{min-height:var(--tap);font-size:.85em;padding:.1em}
+ .dash .qrow{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(var(--tap),1fr);flex:1 1 auto}
+ .dash .qrow .t{grid-column:auto!important;font-size:.95em;padding:.1em}
+ .dash .light{justify-content:space-evenly;gap:.35em}
+ .dash .light .card.sub{flex:1 1 auto;min-height:var(--tap)}
+ .dash .light .card.uvc{flex:2 1 auto;min-height:min-content}
+ .dash .light .uvwrap{flex:1 1 auto;display:grid;grid-template-rows:none;grid-auto-rows:auto;align-content:space-evenly;gap:.4em;min-height:min-content}
+ .dash .light .uvrow{height:auto;min-height:var(--tap);overflow:visible;margin:0}
+ .dash .light .uvrow .t{height:auto;max-height:none;min-height:max(var(--tap),2.9em);align-self:stretch}
 }
 @media (orientation:portrait){
  .dash{grid-template-rows:minmax(min-content,1.9fr) minmax(min-content,.9fr) minmax(min-content,.7fr) minmax(min-content,1.05fr) minmax(min-content,.5fr)}
 }
-@media (orientation:landscape) and (max-height:640px){.dash{overflow-y:auto;-webkit-overflow-scrolling:touch;grid-template-rows:auto auto auto minmax(min-content,auto)}.dash .light{overflow:visible;min-height:min-content}.dash .light .card.uvc{flex:0 0 auto}}
+@media (orientation:landscape){.dash{overflow-y:auto;-webkit-overflow-scrolling:touch;gap:.55em}}
 
 @media (orientation:portrait){.dash.nr{grid-template-rows:minmax(min-content,auto) minmax(min-content,1.5fr) minmax(min-content,1.2fr) minmax(min-content,1.5fr) minmax(min-content,.8fr)}.dash.nr .live{min-height:0}}
 .dash.nr .live .lst{display:none}
@@ -103,3 +101,4 @@ html.ro .adm{display:none!important}
 .dash.nr .style .grid,.dash.nr .color .grid,.dash.nr .qrow{grid-auto-rows:minmax(var(--tap),1fr)}
 .dash.nr .light{justify-content:space-evenly}}
 @media (orientation:landscape){.dash.nr .color .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(var(--tap),1fr)}.dash.nr .qrow{grid-auto-rows:minmax(var(--tap),4em);align-content:center}}
+@media (orientation:landscape){.dash.nr .light .uvwrap{grid-auto-rows:auto}.dash.nr .light{justify-content:space-around}}
