@@ -371,3 +371,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 - 2026-11-27 18:50 PT | Layout Builder item 4 closed: PR local-roots #376 merged, Access gate removed, guard 0 failures, tap-to-place verified. Lane closed.
 
 - 2026-11-27: MC v99 deployed (5a08500); g103 quiet-room ambient firmware flashed. See lanes/C.md.
+
+- 2026-11-27: MC v100 deployed (9183f41). See lanes/C.md.
