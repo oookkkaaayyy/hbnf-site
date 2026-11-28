@@ -64,3 +64,4 @@
 /* ---- v73: phone portrait style grid 3x2, never 5+1; Celebrate and lrow labels one line ---- */
 @media (max-width:520px){.dash .style .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lst .e .n{text-overflow:ellipsis}
+.lst .e .th{flex:none;color:var(--muted);font-size:.78em;font-weight:500}
