@@ -41,3 +41,6 @@ Supabase load: no new calls from the map. Polling now adapts: 10 s only while a 
 - Dropped unused Supabase table `hbnf_udisc_layouts`.
 - hblive viewport-fit blocker: `live-snapshot/glow.html` and `skins.html` viewport meta now carries `viewport-fit=cover`; hblive guard run: 351 runs, 0 failing. (Live edge worker serves its own header handling; snapshot is not deployed.)
 - Real-round check: sample one-off round (HB Central Park, event scorecard_kyqassmld0m5tnq2ge75u6z2) active. Worker returns the 18-hole layout; Mac browser pane loaded Mission Control and the map was attached and visible. Owner's iPad showed no map because the page was opened before the v98 deploy and still ran the old script; a reload loads the new one (uhttpd ignores ?v, so old URLs already serve the new files).
+
+## 2026-11-27 home page Round tab map
+- Owner's "Round" tab is the public home page (`hbnightflyers.com/`, `#main` with `#wk` week select), not /glow Scorecards. The served `/glowmap.js` (hbnf-edge, script tag now `?v=2`) rewrites the glue at serve time: when `#wk` and `#main` exist, the map attaches before the team-rows card and follows `#wk` changes. Verified live: map renders between the winner card and team rows, 18 chips, updates on week change. Rollback: previous hbnf-edge version (see Cloudflare versions list; v30 is the pre-glowmap version).
