@@ -1,0 +1,7 @@
+dash.js changes (applied live on the Opal as /www/mission-control-local/dash.js, backup dash.js.pre_s57):
+1. First line added: injects ./holemap.css and ./holemap.js.
+2. After `D.mount=function(root){var U=build(root);D.U=U;` add hmHole(s) (on hole change while a round is active, sends text overlay "H<n> PAR <p> <ft>FT" for 7 s) and a loop that calls HoleMap.mount(U.mx.parentNode).
+3. In showRound(s): call try{hmHole(s)}catch(e){} first.
+index.html: dash.js?v=97 -> v=98.
+holemap.js (9578 bytes) is on the Mac at ~/local-roots/work/g102_s57/mc/holemap.js and on the Opal; layout slots come from Supabase hbnf_studio_state id=layout-builder.
+Full files: ~/local-roots/work/g102_s57/mc/{dash.new.js,holemap.js,holemap.css}.
