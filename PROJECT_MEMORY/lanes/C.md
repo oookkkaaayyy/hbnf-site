@@ -19,3 +19,12 @@ Deploys run from the Mac only (deploy path unchanged). During rounds the Mac and
 | Quiet-room screensaver | cart firmware only | none | No |
 | HBNF /glow scorecard map | not built yet (hbnf-edge inject, owner lane C) | none | No (planned: Worker + localStorage) |
 Supabase load: no new calls from the map. Polling now adapts: 10 s only while a round is active or scores exist, 90 s idle, none while the tab is hidden; the round-status refresh runs every 20 s only during an active round. No timers when hidden.
+
+## 2026-11-27 merge and deploy
+- PR #370 merged as 246d042 after the gate passed (layout guard 937 runs, 0 failing; assets v=98; RSEC placeholder intact). Gate ran in the cloud sandbox (the Mac has no node). Deployed to the Opal by the Mac with the deploy.sh steps (backup `~/local-roots/work/_mc/opal_backup_pre_v98.tgz`, RSEC substitution, tar, chown, `/root/mc_repo_sha`) via `~/local-roots/work/_mc/deploy246.sh`. Live files verified (dash.js 12,972 B, holemap.js, holedata.js, holemap.css, index.html v=98). DEPLOY LOCK cleared. Rollback: extract the backup tgz to /www.
+- Drive-by: deploy.sh cannot run on the Mac as is (no node for the gate, no GitHub auth for clone). Follow-up: install node on the Mac or keep the cloud-gate plus deploy246-style script.
+
+## HBNF /glow scorecard map: staged, not deployed
+- Built `scripts/mc/glowmap/glowmap.js` (holedata + holemap + glue; gz+base64 copy alongside). Attaches above `#scorecards` in `#scoringPage`, reads the week from `data-scroll-week`, maps date to UDisc event id with an embedded table (17 weeks, 2026-11-03 to 2027-02-23, from `hbnf_udisc_glow_event_bindings`; weeks outside it show no map), layout from the layout Worker, localStorage cache. Zero Supabase calls, no polling, no Mac.
+- Deploy needs a patch to the `hbnf-edge` Worker (service `hbnf-edge`, account e3bc6b78...): serve `/glowmap.js` and add `<script src="/glowmap.js?v=1" defer>` to PROF_HEAD. Current version v30 (9bdfff0e-0a9f-46c7-beca-ae9e6d0e73f3) is the rollback target. The automated deploy was blocked by the permission classifier (production public site); owner approval required.
+- Table of runtime dependencies above applies; scorecard map: reads Worker + static data, writes localStorage, Mac not needed.
