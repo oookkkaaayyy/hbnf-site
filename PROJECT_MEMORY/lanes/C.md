@@ -36,3 +36,8 @@ Supabase load: no new calls from the map. Polling now adapts: 10 s only while a 
 
 ## 2026-11-27 close
 - Lanes B and C idle, no open lane PRs: LANES.md deleted per its Closing check.
+
+## 2026-11-27 follow-ups
+- Dropped unused Supabase table `hbnf_udisc_layouts`.
+- hblive viewport-fit blocker: `live-snapshot/glow.html` and `skins.html` viewport meta now carries `viewport-fit=cover`; hblive guard run: 351 runs, 0 failing. (Live edge worker serves its own header handling; snapshot is not deployed.)
+- Real-round check: sample one-off round (HB Central Park, event scorecard_kyqassmld0m5tnq2ge75u6z2) active. Worker returns the 18-hole layout; Mac browser pane loaded Mission Control and the map was attached and visible. Owner's iPad showed no map because the page was opened before the v98 deploy and still ran the old script; a reload loads the new one (uhttpd ignores ?v, so old URLs already serve the new files).
