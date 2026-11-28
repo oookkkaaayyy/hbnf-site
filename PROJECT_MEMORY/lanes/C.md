@@ -49,3 +49,7 @@ Supabase load: no new calls from the map. Polling now adapts: 10 s only while a 
 - MC v99 deployed to Opal (commit 5a08500): Leaflet satellite hole map mirroring Layout Builder, details bar (par, ft after number, difficulty), plain "Round" title, uniform vibe fonts. Backup: Mac ~/local-roots/work/_mc/opal_backup_pre_v99.tgz. Runtime deps unchanged (no Mac/Opal at play time beyond MC itself).
 - g103 firmware flashed (env hbnf_elite_slim2): ambient drive floor 0.32 (clock ~0.37x) so quiet room flows steadily; music takes over within ~0.14 s. Rollback: ~/local-roots/work/g102_s57/fw_g102_s57.bin; cfg saved cfg_before_g103.json; um.AudioReactive re-posted.
 - Pending: HBNF /glow scorecard maps still old SVG map; upgrade to Leaflet bundle.
+
+## 2026-11-27 v100 Mission Control (commit 9183f41, deployed to Opal)
+- UV card in the Light column now uses explicit flex/grid rows (iPad mini 2 / iOS 12 grew the UV buttons past the card). Difficulty shows ordinal rank (e.g. 13th hardest). Pad/basket names (library label) shown on Glow rounds only. Picking a hole zooms the map to it (All chip when expanded). Layout link to hbnightflyers.com/hbnf-holes/studio/ on the map. Backup: Mac _mc/opal_backup_pre_v100.tgz.
+- Open: iPhone reportedly still shows the pre-v99 page (Opal serves v100 with no-store html); iPhone access URL unknown. HBNF /glow maps still old SVG.
