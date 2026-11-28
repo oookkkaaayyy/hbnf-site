@@ -27,3 +27,9 @@
 .live.hm-exp .hmp{flex:1 1 auto}
 .live.hm-exp .lst{flex:0 0 3.4em;height:3.4em}
 @media (orientation:portrait){.hmp{min-height:19em}.live.hm-exp .hmp{min-height:26em}}
+
+.hmp-nm{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:.25em .6em;border-top:1px solid var(--line);font-size:.8em;color:var(--text);min-width:0}
+.hmp-nm span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hmp-ed{flex:none;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:1em;padding:.15em .8em;font-weight:600}
+.hmp-c.all{padding:0 .8em}
+.live.hm .lst{touch-action:pan-y;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:3.2em}
