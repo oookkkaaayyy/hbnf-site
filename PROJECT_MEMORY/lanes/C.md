@@ -53,3 +53,8 @@ Supabase load: no new calls from the map. Polling now adapts: 10 s only while a 
 ## 2026-11-27 v100 Mission Control (commit 9183f41, deployed to Opal)
 - UV card in the Light column now uses explicit flex/grid rows (iPad mini 2 / iOS 12 grew the UV buttons past the card). Difficulty shows ordinal rank (e.g. 13th hardest). Pad/basket names (library label) shown on Glow rounds only. Picking a hole zooms the map to it (All chip when expanded). Layout link to hbnightflyers.com/hbnf-holes/studio/ on the map. Backup: Mac _mc/opal_backup_pre_v100.tgz.
 - Open: iPhone reportedly still shows the pre-v99 page (Opal serves v100 with no-store html); iPhone access URL unknown. HBNF /glow maps still old SVG.
+
+## 2026-11-27 v102 one view for everyone (commit 63a3185)
+- Deployed to Opal (backup _mc/opal_backup_pre_v102.tgz) and relay (relay_sync.sh). Worker hbnf-cart-remote patched (owner approved): no key needed for pages/API, guest paths redirect to Cart, non-key viewers get index.pub.html (RSEC empty), all ALLOW keys rate limited via x-guest; /admin still key only. Rollback: re-PUT previous worker (repo mc_v3/remote/worker.js lags; pre-patch source is in this chat only: guest page served /file/pub/guest.html, 404 BOOT for no key).
+- Relay copy had been stale since v95 (no holemap, stats 404); now synced. MC stats profile default icon = HBNF logo with tag number (ported from profile/hbprofile.js).
+- See PROJECT_MEMORY/PATHWAYS.md. /www/mc-preview removed.

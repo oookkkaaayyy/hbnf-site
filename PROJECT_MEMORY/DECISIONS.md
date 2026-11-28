@@ -341,3 +341,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-27 PT | Layout Builder queue item 3 | Owner directs merging near pad N into pad N, mod N into N, short mod N into short N. Applied as Layout Builder merge aliases (cloud mg.m) for same-point pads only; pins and slots untouched; parking and basket near-pad entries deliberately left out as different places. | Andrew, work queue 2026-11-27
 
 - 2026-11-27 14:50 PT | Andrew approved (chat): access to ~/local-roots and ~/HBNF, push access to local-roots and hbnf-site. Layout Builder placement must reuse the existing GPS path; owner taps or drags, no drafted lists. Approved best-recommendation default for the Access gate question.
+
+2026-11-27 | Guest and owner views merged into one Mission Control; relay open (rate limited), round admin gated by RSEC | Andrew approved, delegated design

@@ -332,3 +332,5 @@ OPEN
 - 2026-11-27: MC v99 deployed (5a08500); g103 quiet-room ambient firmware flashed. See lanes/C.md.
 
 - 2026-11-27: MC v100 deployed (9183f41). See lanes/C.md.
+
+- 2026-11-27: MC v102 one-view/relay sync/worker patch deployed (63a3185). See lanes/C.md, PATHWAYS.md.
