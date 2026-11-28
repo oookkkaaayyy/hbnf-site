@@ -3,7 +3,7 @@
 (function(){["gesturestart","gesturechange","gestureend"].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});
 document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();
 (function(){
-var IP="192.168.77.10",BASE="http://"+IP,MAC="20500d55e0d0";
+var IP="192.168.77.10",BASE=(location.protocol==="https:"?location.origin+"/hbnf-cart":"http://"+IP),MAC="20500d55e0d0";
 var C=window.Cart={BASE:BASE,state:null,link:"connecting",ready:false,subs:[],identity:false};
 var q=Promise.resolve();
 function enq(fn){var r=q.then(fn,fn);q=r.catch(function(){});return r}
