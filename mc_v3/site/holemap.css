@@ -55,3 +55,13 @@
 .hmp.full{position:fixed;left:0;top:0;right:0;bottom:0;z-index:3000;margin:0;border-radius:0;height:auto;min-height:0;padding-top:env(safe-area-inset-top);background:#1d1812}
 .hmp.full .hmp-ex:not(.hmp-ed){min-width:2.6em;font-size:1.1em;padding:0;top:calc(.4em + env(safe-area-inset-top))}
 .hmp.full .hmp-ed{top:calc(.4em + env(safe-area-inset-top))}
+
+html.hmfull,html.hmfull body{overflow:hidden}
+.hmp.full{position:fixed;left:0;top:0;right:0;bottom:0;width:auto;z-index:5000;padding-top:0;border:0}
+.hmp.full .hmp-ex:not(.hmp-ed){width:3em;height:3em;min-height:0;border-radius:50%;font-size:1.25em;top:calc(.5em + env(safe-area-inset-top));right:.5em}
+.hmp.full .hmp-ed{top:calc(.5em + env(safe-area-inset-top));left:.5em;min-height:2.6em}
+.hmp.full .mx-loc{right:.6em;bottom:.8em;width:3em;height:3em}
+.hmp.full .leaflet-control-zoom{margin:0 0 .8em .6em}
+.hmp.full .hmp-ch{padding:.55em .6em;gap:.4em}
+.hmp.full .hmp-c{min-width:3.2em;min-height:3.2em;border-radius:1.6em;font-size:1.05em}
+.hmp.full .hmp-dt{padding-bottom:env(safe-area-inset-bottom)}
