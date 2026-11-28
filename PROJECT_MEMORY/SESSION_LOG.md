@@ -378,3 +378,4 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 - 2026-11-28: v103 build/gate (840 runs, 0 failing)/deploy; relay_sync.sh now ships mapx.js; backups _mc/opal_backup_pre_v103.tgz; deploy script _mc/deploy196c.sh.
 - 2026-11-28: v104 gate 840 runs 0 failing; deploy _mc/deploy7867.sh; backup _mc/opal_backup_pre_v104.tgz. QA harness: /tmp/qa/run.mjs (headless long-press flow), not persisted.
 - 2026-11-28: v106-v108 build/gates (840 runs, 0 failing); deploys deploy9c50.sh, deploy5c82.sh; relay_sync.sh Arcade probe pill.
+- 2026-11-28: v110 gate 840 runs 0 failing; deploy deployaeec.sh.
