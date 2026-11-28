@@ -14,12 +14,13 @@ function parse(x){var m=/^(.*?)\s+([+-]?\d+|-|0)$/.exec(x);return m?{n:m[1],v:m[
 /* ---- round card (leaderboard + link + controls) and celebrate card ---- */
 function build(root){
  var live=el("section","card live round"),hd=el("div","hd"),ttl=el("span","ttl","Round"),out=el("output","","");hd.appendChild(ttl);hd.appendChild(out);live.appendChild(hd);
- var lk=el("div","lk"),inp=el("input");inp.type="text";inp.id="link";inp.placeholder="UDisc link";inp.setAttribute("inputmode","url");inp.setAttribute("autocomplete","off");inp.setAttribute("autocapitalize","off");inp.setAttribute("autocorrect","off");
+ if(!window.RSEC||String(window.RSEC).indexOf("__")===0)document.documentElement.classList.add("ro");
+ var lk=el("div","lk adm"),inp=el("input");inp.type="text";inp.id="link";inp.placeholder="UDisc link";inp.setAttribute("inputmode","url");inp.setAttribute("autocomplete","off");inp.setAttribute("autocapitalize","off");inp.setAttribute("autocorrect","off");
  var st=el("button","t primary","Start");st.id="start";lk.appendChild(inp);lk.appendChild(st);live.appendChild(lk);
  var lst=el("div","lst");lst.id="lst";lst.setAttribute("data-lg-scroll-ok","");live.appendChild(lst);
  var rt=el("p","info","");rt.id="rtags";rt.hidden=true;live.appendChild(rt);
- var ap=el("button","t","Apply tags");ap.id="apply";ap.hidden=true;live.appendChild(ap);
- var row=el("div","lrow"),mx=el("button","t primary","Show on matrix"),tg=el("button","t","Tag round"),en=el("button","t","End round");
+ var ap=el("button","t adm","Apply tags");ap.id="apply";ap.hidden=true;live.appendChild(ap);
+ var row=el("div","lrow"),mx=el("button","t primary","Show on matrix"),tg=el("button","t adm","Tag round"),en=el("button","t adm","End round");
  mx.id="mxBtn";tg.id="tagRound";tg.setAttribute("aria-pressed","false");en.id="end";en.hidden=true;
  [mx,tg,en].forEach(function(b){row.appendChild(b)});live.appendChild(row);
  var q=el("section","card quick"),qr=el("div","qrow");q.appendChild(qr);

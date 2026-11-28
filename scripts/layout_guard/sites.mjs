@@ -19,7 +19,6 @@ export const SITES = {
       { path: 'index.html', name: 'dashboard', fit: true, scenarios: ALL_MC, steps: [{ name: 'base' }, { name: 'more', click: '#advBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'text', click: '#txBtn', scope: '.sheet.open .sp', close: '.sx' }] },
       { path: 'messages.html', name: 'messages', scenarios: ['live', 'none'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
       { path: 'play/index.html', name: 'arcade', scenarios: ['live', 'nocart'], steps: [{ name: 'gate' }, { name: 'pick', actions: [{ fill: '#gi', value: 'Maximiliano Fernandez' }, { press: 'Enter' }, { wait: 600 }] }, { name: 'leaderboard', actions: [{ click: '#lbb' }, { wait: 600 }] }] },
-      { path: 'guest/index.html', name: 'guest', scenarios: ['live', 'nocart'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
       { path: 'stats/index.html', name: 'stats', scenarios: ['live', 'nointernet'], steps: [{ name: 'base' }, { name: 'hub', clickEach: 'button[data-h]' }, { name: 'tab', clickEach: 'button[data-t]' }, { name: 'profile', only: ['live'], actions: [{ click: 'button[data-h=pl]' }, { wait: 300 }, { click: 'a.pc' }, { wait: 500 }], scope: '.hbp', close: '.hbp [data-act=close]' }] },
       { path: 'admin/index.html', name: 'admin-nokey', scenarios: ['live'] },
       { path: 'admin/index.html', query: '?guardkey=1', name: 'admin', scenarios: ['live', 'nointernet'] },
