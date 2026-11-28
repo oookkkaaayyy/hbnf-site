@@ -39,7 +39,7 @@ D.mount=function(root){var U=build(root);D.U=U;
  function paint(){var l=U.lst,es=D.entries,stale=D.online===false&&es.length;l.innerHTML="";l.classList.toggle("stale",!!stale);
   U.ttl.textContent="Round";
   var st=D.status,o="";
-  if(D.online===false)o=D.lastOk?"Offline":"Offline";
+  if(D.online===false&&es.length)o="Offline";
   else if(D.label==="GLOW"&&!(st&&st.active)){var hh=/^HOLE (\d+)/i.exec(es[0]||"");o=hh?"Hole "+hh[1]:"Final"}
   else if(D.label==="GLOW"&&st&&st.active)o=(st.min_holes<18?"Hole "+(st.min_holes+1):"Final")+(st.last_fetch_at?" · "+ago(st.last_fetch_at):"")+(st.tag_round?" · Tags":"");
   else if(es.length)o=D.label==="GLOW"?"":"";
@@ -47,7 +47,7 @@ D.mount=function(root){var U=build(root);D.U=U;
   if(st&&st.active&&st.last_error&&D.online!==false)U.out.textContent="UDisc problem";
   
   var dm=document.querySelector(".dash");if(dm){var rd=!!(st&&st.active)||es.length>0;dm.classList.toggle("rnd",rd);dm.classList.toggle("nr",!rd);dm.classList.toggle("big",es.length>8)}
-  if(!es.length){var mm=el("div","msg","No scores");l.appendChild(mm);U.out.textContent=D.online===false?"Offline":D.online===null?"Loading…":(D.status&&D.status.active?"Waiting for scores":"No round");U.out.classList.toggle("bad",D.online===false);l.classList.remove("two");l.classList.remove("three")}
+  if(!es.length){U.out.textContent=(D.status&&D.status.active)?(D.status.last_error?"UDisc problem":"Waiting for scores"):"";U.out.classList.toggle("bad",!!(D.status&&D.status.active&&D.status.last_error));l.classList.remove("two");l.classList.remove("three")}
   else{var ranked=D.label==="GLOW";l.classList.toggle("two",es.length>5);l.classList.toggle("three",es.length>8);var prev=null,rk=0;
    es.forEach(function(x,i){var p=parse(x);if(/^HOLE\b/i.test(x)&&i===0&&ranked){return}
     var e=el("div","e");if(ranked){rk++;var same=prev!==null&&prev===p.v;e.appendChild(el("span","r",same?"T":String(rk)));prev=p.v}else e.appendChild(el("span","r",""));

@@ -96,3 +96,10 @@ html.ro .adm{display:none!important}
  .dash{grid-template-rows:minmax(min-content,1.9fr) minmax(min-content,.9fr) minmax(min-content,.7fr) minmax(min-content,1.05fr) minmax(min-content,.5fr)}
 }
 @media (orientation:landscape) and (max-height:640px){.dash{overflow-y:auto;-webkit-overflow-scrolling:touch;grid-template-rows:auto auto auto minmax(min-content,auto)}.dash .light{overflow:visible;min-height:min-content}.dash .light .card.uvc{flex:0 0 auto}}
+
+@media (orientation:portrait){.dash.nr{grid-template-rows:minmax(min-content,auto) minmax(min-content,1.5fr) minmax(min-content,1.2fr) minmax(min-content,1.5fr) minmax(min-content,.8fr)}.dash.nr .live{min-height:0}}
+.dash.nr .live .lst{display:none}
+@media (orientation:landscape){.dash.nr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1.3fr) minmax(0,1fr) minmax(0,.7fr);grid-template-areas:"live live" "style light" "color light" "quick light"}
+.dash.nr .style .grid,.dash.nr .color .grid,.dash.nr .qrow{grid-auto-rows:minmax(var(--tap),1fr)}
+.dash.nr .light{justify-content:space-evenly}}
+@media (orientation:landscape){.dash.nr .color .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(var(--tap),1fr)}.dash.nr .qrow{grid-auto-rows:minmax(var(--tap),4em);align-content:center}}
