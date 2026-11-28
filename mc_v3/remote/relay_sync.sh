@@ -25,7 +25,7 @@ put /index.html "$S/index.relay.html"
 put /index.pub.html "$S/index.pub.html"
 put /play/qr.js "$S/play/qr.js"
 put /cart.js "$S/cart.remote.js"
-for f in dash.css family.css mc.css fit.js sheet.js controls.js dash.js holemap.js holemap.css holedata.js leaflet.js leaflet.css; do put /$f "$S/$f"; done
+for f in dash.css family.css mc.css fit.js sheet.js controls.js dash.js holemap.js mapx.js holemap.css holedata.js leaflet.js leaflet.css; do put /$f "$S/$f"; done
 python3 - "$S/stats/index.html" <<'P'
 import sys
 p=sys.argv[1];h=open(p).read();open(p,"w").write(h.replace('<a class="pill" href="../play/index.html">Arcade</a>',''))

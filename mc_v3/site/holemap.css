@@ -33,3 +33,20 @@
 .hmp-ex.hmp-ed{right:auto;left:.4em;display:inline-flex;align-items:center;text-decoration:none}
 .hmp-c.all{padding:0 .8em}
 .live.hm .lst{touch-action:pan-y;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:3.2em}
+
+.mx-loc{position:absolute;right:.5em;bottom:.5em;z-index:800;width:2.7em;height:2.7em;border-radius:50%;border:1px solid var(--line);background:rgba(20,22,20,.88);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
+.mx-loc.on{color:#5fd4c4;border-color:#5fd4c488}
+.mx-me{background:none;border:0}
+.mx-me b{position:absolute;left:7px;top:7px;width:20px;height:20px;border-radius:50%;background:#5fd4c4;border:3px solid #1d1812;box-shadow:0 0 0 2px #f4e9d6,0 0 8px #000a}
+.mx-me span{position:absolute;left:2px;top:2px;width:30px;height:30px;border-radius:50%;border:2px solid #5fd4c4;opacity:0;-webkit-animation:mxp 2.4s ease-out infinite;animation:mxp 2.4s ease-out infinite}
+.mx-me i{position:absolute;left:11px;top:-2px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #5fd4c4;-webkit-transform-origin:6px 19px;transform-origin:6px 19px}
+@-webkit-keyframes mxp{0%{opacity:.8;-webkit-transform:scale(.6)}100%{opacity:0;-webkit-transform:scale(1.5)}}
+@keyframes mxp{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.mx-menu{position:absolute;z-index:900;min-width:11em;background:rgba(24,22,18,.96);border:1px solid var(--line);border-radius:.8em;padding:.35em;box-shadow:0 4px 18px #000a}
+.mx-t{white-space:pre-line;text-align:center;font-size:.8em;color:var(--muted);padding:.3em .4em .4em;letter-spacing:.04em}
+.mx-b{display:block;width:100%;min-height:2.6em;margin:.2em 0 0;border-radius:.6em;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:600;font-size:.9em}
+.mx-b.go{background:#dccfb6;color:#1d1812;border-color:#dccfb6}
+.mx-b.mx-x{color:var(--muted)}
+.mx-pick{position:absolute;z-index:900;left:50%;top:.5em;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(24,22,18,.96);border:1px solid var(--line);border-radius:1.4em;padding:.3em .4em .3em 1em;font-size:.85em;white-space:nowrap}
+.mx-pick .mx-b{display:inline-block;width:auto;min-height:2em;margin:0 0 0 .6em;padding:0 .9em;border-radius:1em}
+.mx-toast{position:absolute;z-index:950;left:50%;bottom:3.4em;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(24,22,18,.96);border:1px solid var(--line);border-radius:1.2em;padding:.4em 1.1em;font-size:.9em}
