@@ -87,7 +87,7 @@ html.ro .adm{display:none!important}
  .dash .light{justify-content:flex-start;gap:.35em}
  .dash .light .card.sub{flex:0 0 auto}
  .dash .light .card.uvc{flex:1 1 auto;min-height:0}
- .dash .light .uvwrap{flex:0 0 auto;display:grid;grid-template-rows:none;grid-auto-rows:minmax(var(--tap),2.9em);gap:.4em;min-height:0}
+ .dash .light .uvwrap{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(var(--tap),2.9em);gap:.4em;min-height:0}
  .dash .light .uvrow{height:auto;min-height:var(--tap);overflow:visible}
  .dash .light .uvrow .t{height:auto;max-height:none;min-height:var(--tap)}
  .dash .light .card.uvc{flex:0 0 auto}
