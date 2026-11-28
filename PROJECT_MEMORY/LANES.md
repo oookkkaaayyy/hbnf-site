@@ -30,13 +30,13 @@ When a lane goes idle, it runs the close check:
 | Lane | Chat | Owns (files) | Owns (data) | Status | Open PR |
 |---|---|---|---|---|---|
 | B | Layout Builder | `local-roots/app/public/hbnf-holes/studio/*`; studio entries in `scripts/layout_guard/sites.mjs` and `studio_regress.mjs` | writes `hbnf_studio_state` row `layout-builder` | idle | none |
-| C | Mission Control, scorecard maps, matrix screensaver | `dash.js` and Mission Control pages; scorecard map; g102 firmware | reads `layout-builder`; owns its own keys in the data contract | working | hbnf-site #370 (Mission Control map) |
+| C | Mission Control, scorecard maps, matrix screensaver | `dash.js` and Mission Control pages; scorecard map; g102 firmware | reads `layout-builder`; owns its own keys in the data contract | working | none (#370 merged; HBNF scorecard map staged, awaiting owner approval to edit hbnf-edge) |
 
 Shared blocker: the pre-push failure on the hblive viewport-fit issue (glow, skins black-translucent without viewport-fit=cover) blocks pushes for every lane. Owner: lane C.
 
 ## DEPLOY LOCK
 
-lane C (mc v98, gate passed 2026-11-27)
+none
 
 ## Lane log files
 
