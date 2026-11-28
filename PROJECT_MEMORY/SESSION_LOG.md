@@ -369,3 +369,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 - 2026-11-27 14:50 PT | Layout Builder queue item 4 | PR local-roots #376 (branch lb-public-mando-tree): tap map to place marks and named points (same GPS path as drag), Mando mark kind, tree shape icon, history read-only. Static parse check only; guard not run. BLOCKED: Cloudflare Access app 'HBNF Layout Builder' (id abec4269-38da-4312-957c-56e033193c23) still gates localrootsdg.com/hbnf-holes/studio; removal was denied by the auto-mode classifier. Rollback for this PR: revert #376. next: owner or next session removes that Access app, then guard run and merge.
 
 - 2026-11-27 18:50 PT | Layout Builder item 4 closed: PR local-roots #376 merged, Access gate removed, guard 0 failures, tap-to-place verified. Lane closed.
+
+- 2026-11-27: MC v99 deployed (5a08500); g103 quiet-room ambient firmware flashed. See lanes/C.md.

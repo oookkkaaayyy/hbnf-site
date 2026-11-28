@@ -328,3 +328,5 @@ OPEN
 - 2026-11-27 14:50 PT | Layout Builder queue item 4 | PARTIAL: tap-to-place marks and points, mando, tree shape, read-only history in local-roots PR #376 (unmerged). OPEN: public access (Cloudflare Access app abec4269 still active, deletion denied), guard run, live verification.
 
 - DONE 2026-11-27 18:50 PT | Layout Builder queue item 4 | local-roots PR #376 merged (ef91632). Access app 'HBNF Layout Builder' deleted on owner approval (config saved in PROJECT_MEMORY/rollbacks); localrootsdg.com/hbnf-holes/studio/ returns 200 without sign-in. Evidence: studio_regress 51/51; guard --site studio (ipad-mini-l/p, iphone-390) 0 failures, 111 text-tight warnings (2px badge overshoot, not clipped); browser test: tap on map placed a Mando mark, no page errors. Rollback: revert ef91632, restore Access app from rollbacks JSON.
+
+- 2026-11-27: MC v99 deployed (5a08500); g103 quiet-room ambient firmware flashed. See lanes/C.md.

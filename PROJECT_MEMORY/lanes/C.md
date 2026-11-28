@@ -44,3 +44,8 @@ Supabase load: no new calls from the map. Polling now adapts: 10 s only while a 
 
 ## 2026-11-27 home page Round tab map
 - Owner's "Round" tab is the public home page (`hbnightflyers.com/`, `#main` with `#wk` week select), not /glow Scorecards. The served `/glowmap.js` (hbnf-edge, script tag now `?v=2`) rewrites the glue at serve time: when `#wk` and `#main` exist, the map attaches before the team-rows card and follows `#wk` changes. Verified live: map renders between the winner card and team rows, 18 chips, updates on week change. Rollback: previous hbnf-edge version (see Cloudflare versions list; v30 is the pre-glowmap version).
+
+## 2026-11-27 v99 Mission Control + g103 firmware
+- MC v99 deployed to Opal (commit 5a08500): Leaflet satellite hole map mirroring Layout Builder, details bar (par, ft after number, difficulty), plain "Round" title, uniform vibe fonts. Backup: Mac ~/local-roots/work/_mc/opal_backup_pre_v99.tgz. Runtime deps unchanged (no Mac/Opal at play time beyond MC itself).
+- g103 firmware flashed (env hbnf_elite_slim2): ambient drive floor 0.32 (clock ~0.37x) so quiet room flows steadily; music takes over within ~0.14 s. Rollback: ~/local-roots/work/g102_s57/fw_g102_s57.bin; cfg saved cfg_before_g103.json; um.AudioReactive re-posted.
+- Pending: HBNF /glow scorecard maps still old SVG map; upgrade to Leaflet bundle.
