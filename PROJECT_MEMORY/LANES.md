@@ -36,7 +36,7 @@ Shared blocker: the pre-push failure on the hblive viewport-fit issue (glow, ski
 
 ## DEPLOY LOCK
 
-none
+lane C (mc v98, gate passed 2026-11-27)
 
 ## Lane log files
 
