@@ -334,3 +334,5 @@ OPEN
 - 2026-11-27: MC v100 deployed (9183f41). See lanes/C.md.
 
 - 2026-11-27: MC v102 one-view/relay sync/worker patch deployed (63a3185). See lanes/C.md, PATHWAYS.md.
+- 2026-11-28 DONE: MC v103 (PR 383, 196ca59) deployed to Opal and relay: shared mapx.js (your-location marker with accuracy ring and heading, permission remembered via localStorage hbnf_geo + Permissions API, bull's-eye recenter, long-press menus for basket/pad/other, throw from/to with 9 m snap, distance in ft and Confirm, dots for pending suggestions). Supabase table hbnf_suggestions (anon insert/select/update). Layout Builder Suggestions chip (local-roots PR 378). Cloudflare short links /guest and /join verified 302 to Cart index.
+- 2026-11-28 OPEN: HBNF /glow and home Round-tab maps (hbnf-edge glowmap) still old SVG, no location/long-press; pathways audit of hbnightflyers.com pages not finished; physical test of geolocation/long-press on iPad/iPhone not done.

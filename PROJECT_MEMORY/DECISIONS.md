@@ -343,3 +343,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-11-27 14:50 PT | Andrew approved (chat): access to ~/local-roots and ~/HBNF, push access to local-roots and hbnf-site. Layout Builder placement must reuse the existing GPS path; owner taps or drags, no drafted lists. Approved best-recommendation default for the Access gate question.
 
 2026-11-27 | Guest and owner views merged into one Mission Control; relay open (rate limited), round admin gated by RSEC | Andrew approved, delegated design
+- 2026-11-28 DECISION: Map suggestions go to Supabase hbnf_suggestions (REST, publishable key, no edge function) and are reviewed in Layout Builder Locations > Suggestions. Location marker teal #5fd4c4 (distinct from line colors and the yellow current-hole ring). | owner message 2026-11-27 23:49

@@ -375,3 +375,4 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 - 2026-11-27: MC v100 deployed (9183f41). See lanes/C.md.
 
 - 2026-11-27: MC v102 one-view/relay sync/worker patch deployed (63a3185). See lanes/C.md, PATHWAYS.md.
+- 2026-11-28: v103 build/gate (840 runs, 0 failing)/deploy; relay_sync.sh now ships mapx.js; backups _mc/opal_backup_pre_v103.tgz; deploy script _mc/deploy196c.sh.
