@@ -344,3 +344,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 2026-11-27 | Guest and owner views merged into one Mission Control; relay open (rate limited), round admin gated by RSEC | Andrew approved, delegated design
 - 2026-11-28 DECISION: Map suggestions go to Supabase hbnf_suggestions (REST, publishable key, no edge function) and are reviewed in Layout Builder Locations > Suggestions. Location marker teal #5fd4c4 (distinct from line colors and the yellow current-hole ring). | owner message 2026-11-27 23:49
+- 2026-11-28 DECISION: owner approved issuing a public Let's Encrypt certificate and DNS TXT record for control.hbnightflyers.com so https on the cart Wi-Fi is trusted (owner message 2026-11-28 01:05, "I approve option 1"). Color list cut from 9 to 6 for distinctiveness (owner message 00:58).
