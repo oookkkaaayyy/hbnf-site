@@ -1,15 +1,29 @@
-.hmp{position:relative;flex:0 0 42%;min-height:8em;margin:0 0 .45em;border:1px solid var(--line);border-radius:calc(var(--r,12px) - 4px);background:rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
+.hmp{position:relative;flex:5 1 0;height:0;min-height:11em;margin:0 0 .4em;border:1px solid var(--line);border-radius:calc(var(--r,12px) - 4px);background:#1d1812;display:flex;flex-direction:column;overflow:hidden}
 .hmp[hidden]{display:none}
-.hmp-map{flex:1;min-height:0;min-width:0}.hmp-map svg{display:block}
-.hmp-ex{position:absolute;top:.35em;right:.35em;min-height:2.2em;padding:0 .8em;border-radius:1.2em;border:1px solid var(--line);background:rgba(20,22,20,.85);color:var(--text);font:inherit;font-weight:600;font-size:.85em}
-.hmp-ch{display:flex;gap:.25em;overflow-x:auto;padding:.3em .35em;flex:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line)}
-.hmp-c{flex:none;min-width:2.1em;min-height:2.1em;border-radius:1.1em;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:.85em;padding:0 .3em}
-.hmp-c.cur{color:#ffd400;border-color:#ffd40088}.hmp-c.sel{background:#dccfb6;color:#141614;border-color:#dccfb6}
-.hmp-dt{position:absolute;left:.35em;right:.35em;bottom:3em;background:rgba(20,22,20,.94);border:1px solid var(--line);border-radius:.7em;padding:.3em .5em;font-size:.8em;line-height:1.35}
-.hmp-dt[hidden]{display:none}
-.hmp-h{display:flex;gap:.6em;align-items:baseline;min-width:0}.hmp-h span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.hmp-g{display:flex;flex-wrap:wrap;gap:0 .8em}.hmp-k i{font-style:normal;color:var(--muted)}.hmp-k b{font-weight:700}
-.live.hm .lst{flex:1 1 0}
+.hmp-map{flex:1 1 0;min-height:0;min-width:0;position:relative;background:#1d1812}
+.hmp .leaflet-container{background:#1d1812;font:inherit;outline:0}
+.hmp .leaflet-control-zoom{border:1px solid var(--line);border-radius:.6em;overflow:hidden;margin:0 0 .5em .5em}
+.hmp .leaflet-control-zoom a{width:2.4em;height:2.4em;line-height:2.3em;background:rgba(20,22,20,.88);color:var(--text);border:0;border-bottom:1px solid var(--line);font-size:1.1em}
+.hmp .leaflet-control-zoom a:last-child{border-bottom:0}
+.hmp-ex{position:absolute;top:.4em;right:.4em;z-index:800;min-height:2.3em;padding:0 .9em;border-radius:1.2em;border:1px solid var(--line);background:rgba(20,22,20,.88);color:var(--text);font:inherit;font-weight:600;font-size:.85em}
+.hmp-ch{display:flex;gap:.25em;overflow-x:auto;padding:.3em .4em;flex:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line);background:rgba(20,22,20,.55)}
+.hmp-c{flex:none;min-width:2.2em;min-height:2.2em;border-radius:1.1em;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:.85em;padding:0 .3em}
+.hmp-c.cur{color:#ffd400;border-color:#ffd40088}.hmp-c.sel{background:#dccfb6;color:#1d1812;border-color:#dccfb6}
+.hmp-dt{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:rgba(20,22,20,.78)}
+.hmp-k{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05em;padding:.3em .2em;min-width:0;text-align:center;border-left:1px solid var(--line)}
+.hmp-k:first-child{border-left:0}
+.hmp-k span{font-size:.68em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hmp-k b{font-size:1.45em;line-height:1.1;font-weight:700;white-space:nowrap}
+.hmp-k b i{font-style:normal;font-size:.55em;font-weight:600;color:var(--muted);margin-left:.2em}
+.hmp-k em{font-style:normal;font-size:.72em;color:var(--muted);min-height:1.1em;white-space:nowrap}
+.hmp-pin{background:none;border:0}
+.hmp-pin span{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:5px;border:2px solid #1d1812;color:#1d1812;font:700 13px/1 Cabin,Arial,sans-serif;box-shadow:0 0 0 1px #0008}
+.hmp-pin.cup span{width:18px;height:18px;border-radius:50%;border-width:4px;background:#f4e9d6;font-size:0}
+.hmp-pin.cup.sel span{width:30px;height:30px;border-width:5px;font-size:13px;margin:-1px}
+.hmp-pin.pad.sel span{width:30px;height:30px;border-color:#f4e9d6;font-size:15px;margin:-3px}
+.hmp-pin.now span{box-shadow:0 0 0 3px #ffd400}
+.hmp-pin.dim{opacity:.4}
+.live.hm .lst{flex:3 1 0}
 .live.hm-exp .hmp{flex:1 1 auto}
-.live.hm-exp .lst{flex:0 0 5.2em;height:5.2em}
-@media (orientation:portrait){.hmp{flex-basis:36%}}
+.live.hm-exp .lst{flex:0 0 3.4em;height:3.4em}
+@media (orientation:portrait){.hmp{min-height:19em}.live.hm-exp .hmp{min-height:26em}}

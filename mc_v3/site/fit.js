@@ -13,7 +13,12 @@ function fitOne(e){
  var base=parseFloat(getComputedStyle(e).fontSize)||16,s=base;
  var floor=Math.max(base*MIN,11);while(w>a+.5&&s>floor){s=Math.max(s-.5,floor);e.style.fontSize=s+"px";w=textW(e)}
 }
-function run(){busy=true;try{var n=document.querySelectorAll(SEL);for(var i=0;i<n.length;i++)fitOne(n[i])}catch(x){}busy=false}
+/* sibling labels share one size: when any label in a group was shrunk, every text label in that group takes the smallest size */
+function equalize(n){var g=[],i,p;for(i=0;i<n.length;i++){p=n[i].parentNode;if(!p)continue;if(!p.__fg){p.__fg=[];g.push(p)}p.__fg.push(n[i])}
+ for(i=0;i<g.length;i++){var m=g[i].__fg,j,min=0,any=false;g[i].__fg=null;if(m.length<3)continue;
+  for(j=0;j<m.length;j++){if(m[j].style.fontSize){any=true;var f=parseFloat(m[j].style.fontSize);if(!min||f<min)min=f}}
+  if(any)for(j=0;j<m.length;j++){if(!(m[j].children.length&&m[j].querySelector("svg,img,canvas")))m[j].style.fontSize=min+"px"}}}
+function run(){busy=true;try{var n=document.querySelectorAll(SEL);for(var i=0;i<n.length;i++)fitOne(n[i]);equalize(n)}catch(x){}busy=false}
 function later(){if(busy)return;clearTimeout(timer);timer=setTimeout(run,60)}
 window.FitLabels={run:run};
 window.addEventListener("resize",later);window.addEventListener("orientationchange",later);
