@@ -50,3 +50,8 @@
 .mx-pick{position:absolute;z-index:900;left:50%;top:.5em;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(24,22,18,.96);border:1px solid var(--line);border-radius:1.4em;padding:.3em .4em .3em 1em;font-size:.85em;white-space:nowrap}
 .mx-pick .mx-b{display:inline-block;width:auto;min-height:2em;margin:0 0 0 .6em;padding:0 .9em;border-radius:1em}
 .mx-toast{position:absolute;z-index:950;left:50%;bottom:3.4em;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(24,22,18,.96);border:1px solid var(--line);border-radius:1.2em;padding:.4em 1.1em;font-size:.9em}
+
+.mx-pick{top:auto;bottom:3.6em}
+.hmp.full{position:fixed;left:0;top:0;right:0;bottom:0;z-index:3000;margin:0;border-radius:0;height:auto;min-height:0;padding-top:env(safe-area-inset-top);background:#1d1812}
+.hmp.full .hmp-ex:not(.hmp-ed){min-width:2.6em;font-size:1.1em;padding:0;top:calc(.4em + env(safe-area-inset-top))}
+.hmp.full .hmp-ed{top:calc(.4em + env(safe-area-inset-top))}

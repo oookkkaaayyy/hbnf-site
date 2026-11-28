@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><style>html{background:#150d07;color-scheme:dark}</style><script>try{if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode:standalone)").matches))document.documentElement.className+=" sa"}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#150d07"><title>HBNF Stats</title>
-<link rel="stylesheet" href="../family.css?v=103">
+<link rel="stylesheet" href="../family.css?v=104">
 <style>
 .app{gap:.6em}
 .main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:.8em;padding-bottom:1em}
@@ -30,10 +30,10 @@
 </style></head><body>
 <div class="app"><header class="bar"><h1 id="ttl">Stats</h1><div class="nav"><a class="pill" id="back" href="#">Players</a><a class="pill" href="../index.html">Cart</a><a class="pill" href="../play/index.html">Arcade</a></div></header>
 <main class="main" id="m"><div class="empty">Loading stats…</div></main></div>
-<script src="hbdata.js?v=103"></script><script src="hbstats.js?v=103"></script><script src="hbusers.js?v=103"></script><script src="hbprofile.js?v=103"></script>
+<script src="hbdata.js?v=104"></script><script src="hbstats.js?v=104"></script><script src="hbusers.js?v=104"></script><script src="hbprofile.js?v=104"></script>
 <script>
 (function(){
-var SITE=(location.protocol==="https:"&&/hbnf|nightflyers/i.test(location.host))?"":"https://hbnightflyers.com/",H=window.HBStats,M=null,m=document.getElementById("m"),ttl=document.getElementById("ttl"),back=document.getElementById("back"),tab=sessionStorage.getItem("st_tab")||"ov",hubTab="pl",sort="name",qtxt="";
+var SITE=(location.protocol==="https:"&&/hbnf|nightflyers/i.test(location.host))?"":"https://hbnightflyers.com/",H=window.HBStats,M=null,m=document.getElementById("m"),ttl=document.getElementById("ttl"),back=document.getElementById("back"),tab=sessionStorage.getItem("st_tab")||"ov",hubTab="pl",sort="wins",qtxt="";
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function route(){var h=(location.hash||"#").slice(1).split("/");return{k:h[0]||"",a:decodeURIComponent(h.slice(1).join("/")||"")}}
 function val(st,p){var v=st.get(p);return v==null||!isFinite(v)?null:v}
@@ -52,7 +52,7 @@ function hub(){
  var ps=Object.keys(M.profiles).map(function(k){return M.profiles[k]});
  var h='<div class="seg2"><button class="t" data-h="pl" aria-pressed="'+(hubTab==="pl")+'">Players</button><button class="t" data-h="lb" aria-pressed="'+(hubTab==="lb")+'">Leaderboards</button></div>';
  if(hubTab==="pl"){
-  var sorts={name:["Name",function(p){return p.name.toLowerCase()}],wins:["Glow wins",function(p){return-(p.glow.totalWins||0)}],rounds:["Glow rounds",function(p){return-(p.glow.totalRounds||0)}],money:["Winnings",function(p){return-((p.glow.totalMoney||0)+(p.skins.payout||0))}],skins:["Skins",function(p){return-(p.skins.skins||0)}],arc:["Arcade plays",function(p){return-(p.arcade?p.arcade.plays:0)}]};
+  var sorts={name:["Name",function(p){return p.name.toLowerCase()}],wins:["Most wins",function(p){return-(p.glow.totalWins||0)}],rounds:["Glow rounds",function(p){return-(p.glow.totalRounds||0)}],money:["Winnings",function(p){return-((p.glow.totalMoney||0)+(p.skins.payout||0))}],skins:["Skins",function(p){return-(p.skins.skins||0)}],arc:["Arcade plays",function(p){return-(p.arcade?p.arcade.plays:0)}]};
   h+='<div class="srch"><input type="text" id="q" placeholder="Search players" value="'+esc(qtxt)+'" autocomplete="off"><select id="so" aria-label="Sort">'+Object.keys(sorts).map(function(k){return '<option value="'+k+'"'+(k===sort?" selected":"")+'>'+sorts[k][0]+'</option>'}).join("")+'</select></div><div class="plist" id="pl"></div>';
   m.innerHTML=h;var f=sorts[sort][1];
   function paint(){var t=qtxt.toLowerCase();var l=ps.filter(function(p){return !t||p.name.toLowerCase().indexOf(t)>=0}).sort(function(a,b){var x=f(a),y=f(b);return x<y?-1:x>y?1:a.name.localeCompare(b.name)});
@@ -111,4 +111,4 @@ function refresh(first){H.load().then(function(x){var d=digest(x);var changed=d!
 window.addEventListener("hashchange",function(){render(false)});
 refresh(true);setInterval(function(){if(!document.hidden)refresh(false)},15000);document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh(false)});
 })();
-</script><script src="../fit.js?v=103"></script></body></html>
+</script><script src="../fit.js?v=104"></script></body></html>

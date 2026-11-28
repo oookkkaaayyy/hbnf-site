@@ -99,9 +99,9 @@ function drill(st,p){
  else if(/ace/.test(id)){L=glowRounds(p,function(x){return countIn(x,function(d,v){return v===1})>0},function(x){return"Hole-in-one"})}
  else if(/bogey|double/.test(id)){var dd=/double/.test(id);L=glowRounds(p,function(x){return countIn(x,function(d){return dd?d>=2:d===1})>0},function(x){return countIn(x,function(d){return dd?d>=2:d===1})+" holes"})}
  else if(/^glow_par/.test(id)||/par_rate|pars/.test(id)){L=glowRounds(p,function(x){return countIn(x,function(d){return d===0})>0},function(x){return countIn(x,function(d){return d===0})+" pars"})}
- else if(/best|low|score|rel|avg|raw/.test(id)){L=all.slice().sort(function(a,b){return a.h.rel-b.h.rel||(a.h.date<b.h.date?1:-1)});note="Ranked best to worst by score vs par."}
+ else if(/best|low|score|rel|avg|raw/.test(id)){L=all.slice().sort(function(a,b){return a.h.rel-b.h.rel||(a.h.date<b.h.date?1:-1)});note=""}
  else L=all;
- return{title:t,rows:L,note:note||"Every Glow round that counts toward this stat, newest first."}}
+ return{title:t,rows:L,note:note}}
 
 /* ---------- views ---------- */
 function frame(title,body,backable,extra){return'<div class="hbp-top">'+(backable?'<button class="hbp-btn" data-act="back" aria-label="Back">‹ Back</button>':'')+'<b>'+esc(title)+'</b>'+(extra||'')+'<button class="hbp-btn" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="hbp-body" id="hbp-b">'+body+'</div>'}
@@ -121,7 +121,7 @@ function viewCard(p){
   jm.push(["Glow league","hbp-s-glow"]);h+='<h3 id="hbp-s-glow">Glow league</h3><div class="hbp-tiles">'+gl.map(function(x){return tile(p,x.id)}).join("")+'</div>'}
  if(s.events){var sk=M.stats.filter(function(x){return x.group==="Skins"&&["skins_total","skins_pay"].indexOf(x.id)<0&&val(x,p)!=null}).slice(0,8);jm.push(["Skins","hbp-s-skins"]);h+='<h3 id="hbp-s-skins">Skins</h3><div class="hbp-tiles">'+sk.map(function(x){return tile(p,x.id)}).join("")+'</div>'}
  if(a&&(a.plays||a.practice)){jm.push(["Arcade","hbp-s-arc"]);h+='<h3 id="hbp-s-arc">Arcade</h3><div class="hbp-tiles">'+["arc_plays","arc_time","arc_wins","arc_practice"].map(function(i){return M.statById[i]?tile(p,i):""}).join("")+'</div>'}
- if(g.history&&g.history.length){jm.push(["Rounds","hbp-s-rounds"]);h+='<h3 id="hbp-s-rounds">Rounds · newest first</h3><div class="hbp-list">'+g.history.map(function(x,i){return rowH(x.date,placeS(x)+(x.partner?" · with "+x.partner:""),H.fmt.rel(x.rel),'data-r="g|'+i+'"')}).join("")+'</div>'}
+ if(g.history&&g.history.length){jm.push(["Rounds","hbp-s-rounds"]);h+='<h3 id="hbp-s-rounds">Rounds</h3><div class="hbp-list">'+g.history.map(function(x,i){return rowH(x.date,placeS(x)+(x.partner?" · with "+x.partner:""),H.fmt.rel(x.rel),'data-r="g|'+i+'"')}).join("")+'</div>'}
  if(s.history&&s.history.length){jm.push(["Skins events","hbp-s-sev"]);h+='<h3 id="hbp-s-sev">Skins events</h3><div class="hbp-list">'+s.history.map(function(x,i){return rowH(x.date,x.skins+" skin"+(x.skins===1?"":"s")+(x.payout?" · "+H.fmt.money(x.payout):""),x.skins,'data-r="s|'+i+'"')}).join("")+'</div>'}
  if(g.partnerList&&g.partnerList.length){jm.push(["Partners","hbp-s-par"]);h+='<h3 id="hbp-s-par">Partners</h3><table class="hbp-tb"><tr><th>Partner</th><th class="r">Rounds</th><th class="r">Wins</th><th class="r">Vs par</th></tr>'+g.partnerList.map(function(x){return'<tr><td>'+nameLink(x.name)+'</td><td class="r">'+x.rounds+'</td><td class="r">'+x.wins+'</td><td class="r">'+H.fmt.rel(x.rel)+'</td></tr>'}).join("")+'</table>'}
  if(!g.totalRounds&&!s.events&&!(a&&a.plays))h+='<div class="hbp-note">No rounds recorded yet.</div>';
@@ -132,7 +132,7 @@ function viewStat(p,sid){var st=M.statById[sid],d=drill(st,p),v=val(st,p),r=v==n
  var h='<div class="hbp-hero"><div><div class="hbp-note">'+esc(p.name)+'</div><h2>'+esc(st.label)+'</h2><div style="font-size:2em;font-weight:800">'+(v==null?"—":esc(st.fmt(v)))+'</div>'+(r?'<div class="hbp-tag">'+(r.tie?"T":"#")+r.place+' of '+r.of+(st.dir==="asc"?" · lower is better":"")+'</div>':'')+'</div></div>';
  if(st.hint)h+='<div class="hbp-note">'+esc(st.hint)+'</div>';
  if(!d){h+='<div class="hbp-note">Arcade stats come from the arcade scoreboard.</div>'}
- else{h+='<div class="hbp-note">'+esc(d.note)+'</div><div class="hbp-list">'+(d.rows.length?d.rows.map(function(x,i){var idx=x.kind==="g"?p.glow.history.indexOf(x.h):p.skins.history.indexOf(x.h);return rowH(x.date,x.kind==="g"?(x.h.partner?"with "+x.h.partner:"Glow round"):"Skins event",x.out,'data-r="'+x.kind+'|'+idx+'"')}).join(""):'<div class="hbp-note">No rounds contribute yet.</div>')+'</div>'}
+ else{h+=(d.note?'<div class="hbp-note">'+esc(d.note)+'</div>':'')+'<div class="hbp-list">'+(d.rows.length?d.rows.map(function(x,i){var idx=x.kind==="g"?p.glow.history.indexOf(x.h):p.skins.history.indexOf(x.h);return rowH(x.date,x.kind==="g"?(x.h.partner?"with "+x.h.partner:"Glow round"):"Skins event",x.out,'data-r="'+x.kind+'|'+idx+'"')}).join(""):'<div class="hbp-note">No rounds contribute yet.</div>')+'</div>'}
  h+='<div class="hbp-links"><button class="hbp-btn" data-board="'+sid+'">Leaderboard</button></div>';
  return frame(st.label,h,true)}
 function par3(par){return par}
