@@ -1,4 +1,4 @@
-(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="./leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="./holemap.css?v=7";h.appendChild(l2);var a=document.createElement("script");a.src="./holedata.js?v=4";a.onload=function(){var q=document.createElement("script");q.src="./holemap.js?v=7";h.appendChild(q)};h.appendChild(a)}catch(e){}})();
+(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="./leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="./holemap.css?v=8";h.appendChild(l2);var a=document.createElement("script");a.src="./holedata.js?v=4";a.onload=function(){var m=document.createElement("script");m.src="./mapx.js?v=1";m.onload=m.onerror=function(){var q=document.createElement("script");q.src="./holemap.js?v=8";h.appendChild(q)};h.appendChild(m)};h.appendChild(a)}catch(e){}})();
 /* Dashboard: live scores, quick actions, text and round sheets */
 (function(){
 var SBU="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/",SBK="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC";

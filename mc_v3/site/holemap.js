@@ -29,7 +29,8 @@ function inter(on){var m=M.map;if(!m)return;["dragging","touchZoom","doubleClick
  if(on){if(!M.zc)M.zc=L.control.zoom({position:"bottomleft"});M.zc.addTo(m)}else if(M.zc)M.zc.remove()}
 function initMap(){var P=M.P;if(M.map||!P||!window.L)return;
  M.map=L.map(P.map,{zoomControl:false,attributionControl:false,zoomSnap:.5,maxZoom:20,dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false});
- L.tileLayer(TILE,{maxNativeZoom:19,maxZoom:20}).addTo(M.map);M.g=L.layerGroup().addTo(M.map);M.map.setView([33.6985,-118.0075],17)}
+ L.tileLayer(TILE,{maxNativeZoom:19,maxZoom:20}).addTo(M.map);M.g=L.layerGroup().addTo(M.map);M.map.setView([33.6985,-118.0075],17);
+ if(window.MapX)M.mx=MapX.attach(M.map,P.map,{holes:function(){return rows().map(function(x){return{n:x.n,p:x.p,b:x.b}})},ctx:function(){return{event:M.ev,layout:M.glow?"glow":"oneoff"}}})}
 function pin(cls,html,sz,ll0,fn,z){var m=L.marker(ll0,{icon:L.divIcon({className:"hmp-pin "+cls,html:html,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),keyboard:false,zIndexOffset:z||0}).addTo(M.g);if(fn)m.on("click",fn);return m}
 function render(){var P=M.P;if(!P||!M.map||!M.L)return;var r=rows(),m=M.map;m.invalidateSize();M.g.clearLayers();
  r.forEach(function(x){var sel=x.i===M.sel,cur=x.i===M.cur,dim=!M.exp&&M.sel>=0&&!sel,col=x.col,pts=[ll(x.p)].concat(x.dog.map(ll)).concat([ll(x.b)]),f=function(e){if(e&&e.originalEvent)L.DomEvent.stopPropagation(e);pick(x.i)};
