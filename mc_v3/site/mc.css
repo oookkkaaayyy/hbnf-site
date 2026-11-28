@@ -93,7 +93,7 @@ html.ro .adm{display:none!important}
 @media (orientation:portrait){
  .dash{grid-template-rows:minmax(min-content,1.9fr) minmax(min-content,.9fr) minmax(min-content,.7fr) minmax(min-content,1.05fr) minmax(min-content,.5fr)}
 }
-@media (orientation:landscape) and (max-height:640px){.dash{overflow-y:auto;-webkit-overflow-scrolling:touch}}
+@media (orientation:landscape){.dash{overflow-y:auto;-webkit-overflow-scrolling:touch;gap:.55em}}
 
 @media (orientation:portrait){.dash.nr{grid-template-rows:minmax(min-content,auto) minmax(min-content,1.5fr) minmax(min-content,1.2fr) minmax(min-content,1.5fr) minmax(min-content,.8fr)}.dash.nr .live{min-height:0}}
 .dash.nr .live .lst{display:none}
