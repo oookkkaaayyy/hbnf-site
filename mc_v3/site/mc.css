@@ -59,9 +59,9 @@
 
 /* UV card: explicit grid rows so iOS Safari cannot grow the buttons past the card */
 @media (orientation:landscape){
-.dash .light{display:grid;grid-template-rows:minmax(var(--tap),auto) minmax(0,1fr);gap:.4em;min-height:0;overflow:hidden}
-.dash .light .card.sub:not(.uvc){flex:none;min-height:var(--tap)}
-.dash .light .card.uvc{flex:none;min-height:0;overflow:hidden}
+.dash .light{display:flex;flex-direction:column;gap:.4em;min-height:0;overflow:hidden}
+.dash .light .card.sub:not(.uvc){flex:0 0 auto;min-height:var(--tap)}
+.dash .light .card.uvc{flex:1 1 0;min-height:0;overflow:hidden}
 .dash .light .uvwrap{flex:1 1 0;min-height:0;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:.4em}
 .dash .light .uvrow{min-height:0;height:100%;overflow:hidden}
 .dash .light .uvrow .t{min-height:0;height:100%;max-height:100%;align-self:stretch}}
