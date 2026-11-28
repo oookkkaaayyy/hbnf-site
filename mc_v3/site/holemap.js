@@ -59,10 +59,10 @@ function getLayout(ev,cb){var k="hbnf_ul_"+ev,c=null;try{c=JSON.parse(localStora
  var x=new XMLHttpRequest();x.open("GET",API+encodeURIComponent(ev),true);x.timeout=15000;x.onload=function(){try{var d=JSON.parse(x.responseText);if(d&&d.holes){try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}if(!c||JSON.stringify(c)!==JSON.stringify(d))cb(d)}}catch(e){}};x.send()}
 M.attach=function(card,before){if(M.P)return;var w=el("div","hmp"),mp=el("div","hmp-map"),ex=el("button","hmp-ex","Expand"),ch=el("div","hmp-ch"),dt=el("div","hmp-dt");ex.type="button";w.hidden=true;
  var ed=el("a","hmp-ex hmp-ed","Layout");ed.href=M.edit;ed.target="_blank";ed.rel="noopener";w.appendChild(mp);w.appendChild(ed);w.appendChild(ex);w.appendChild(ch);w.appendChild(dt);card.insertBefore(w,before);M.P={w:w,map:mp,ch:ch,dt:dt,ex:ex,card:card};
- ex.onclick=function(){M.exp=!M.exp;M.zoomed=false;card.classList.toggle("hm-exp",M.exp);ex.textContent=M.exp?"Collapse":"Expand";inter(M.exp);M._fk="";setTimeout(render,60)};
+ ex.onclick=function(){M.exp=!M.exp;M.zoomed=false;w.classList.toggle("full",M.exp);ex.textContent=M.exp?"\u2715":"Expand";ex.setAttribute("aria-label",M.exp?"Close":"Expand");inter(M.exp);M._fk="";setTimeout(render,60)};
  if(window.ResizeObserver)new ResizeObserver(function(){if(!w.hidden&&M.map){M.map.invalidateSize()}}).observe(mp);
  need(function(){initMap();if(M.L&&!w.hidden)render()})};
-M.sync=function(i){var P=M.P;if(!P)return;M.glow=!!(i&&i.glow);M.glow=!!(i&&i.glow);if(!i||!i.active||!i.event){if(!P.w.hidden){P.w.hidden=true;P.card.classList.remove("hm","hm-exp");M.exp=false;P.ex.textContent="Expand";if(M.map)inter(false);M.L=null;M.ev="";M.sel=-1;M.man=false;M._fk=""}return}
+M.sync=function(i){var P=M.P;if(!P)return;M.glow=!!(i&&i.glow);M.glow=!!(i&&i.glow);if(!i||!i.active||!i.event){if(!P.w.hidden){P.w.hidden=true;P.card.classList.remove("hm","hm-exp");P.w.classList.remove("full");M.exp=false;P.ex.textContent="Expand";if(M.map)inter(false);M.L=null;M.ev="";M.sel=-1;M.man=false;M._fk=""}return}
  var cur=i.cur<0?-1:Math.max(0,Math.min(17,i.cur|0));
  function show(){P.w.hidden=false;P.card.classList.add("hm");if(M.cur!==cur){M.cur=cur;M.man=false}if(!M.man)M.sel=cur;need(function(){initMap();render()})}
  if(M.ev===i.event&&M.L){if(M.cur!==cur){M.cur=cur;M.man=false;if(!M.man)M.sel=cur;render()}return}
