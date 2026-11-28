@@ -93,5 +93,5 @@ html.ro .adm{display:none!important}
  .dash .light .card.uvc{flex:0 0 auto}
 }
 @media (orientation:portrait){
- .dash{grid-template-rows:minmax(min-content,1.9fr) auto auto auto auto}
+ .dash{grid-template-rows:minmax(min-content,1.9fr) minmax(min-content,.9fr) minmax(min-content,.7fr) minmax(min-content,1.05fr) minmax(min-content,.5fr)}
 }
