@@ -73,3 +73,15 @@
 #jnS .sp{align-items:center;text-align:center}#jnS .qrf{background:#dccfb6;padding:.8em;border-radius:var(--r,12px);width:min(15em,48vmin);aspect-ratio:1;margin:.3em auto}#jnS .qrf svg{width:100%;height:100%;display:block}.jt{display:flex;flex-direction:column;gap:.15em;align-items:center;margin-top:.4em}.jt b{font-size:1.15em}.jt span{color:var(--muted)}
 .wel{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:#150d07;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1em;text-align:center}.wel.hide{display:none}.wel h2{margin:0;font-size:1.6em}.wel .ok{color:var(--text)}.wel .go{min-width:60vmin;height:3.2em;font-size:1.15em}
 html.ro .adm{display:none!important}
+
+/* v109: compact color (six swatches), more room for Round and Light; Round widens while a round is on */
+@media (orientation:landscape){
+ .dash{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(min-content,auto);grid-template-areas:"live style light" "live style light" "live color quick"}
+ .dash.rnd{grid-template-columns:minmax(0,1.3fr) minmax(0,1.05fr) minmax(0,1.05fr)}
+ .dash .style .grid .t{padding:.1em;letter-spacing:0}
+ .dash .color .grid{gap:.35em}
+ .dash .color .grid .t{min-height:var(--tap);font-size:.9em}
+}
+@media (orientation:portrait){
+ .dash{grid-template-rows:minmax(min-content,1.9fr) minmax(min-content,.9fr) minmax(min-content,.7fr) minmax(min-content,1.05fr) minmax(min-content,.5fr)}
+}

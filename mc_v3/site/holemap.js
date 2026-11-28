@@ -4,7 +4,7 @@
 (function(){
 var API="https://hbnf-udisc-layout.azworker.workers.dev/?event=";
 var TILE="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
-var M=window.HoleMap={L:null,cur:-1,sel:-1,man:false,exp:false,ev:"",P:null,map:null,leaf:"./leaflet.js?v=1",edit:"https://hbnightflyers.com/hbnf-holes/studio/",zoomed:false};
+var M=window.HoleMap={L:null,cur:-1,sel:-1,man:false,exp:false,ev:"",P:null,map:null,leaf:"./leaflet.js?v=1",edit:"https://localrootsdg.com/hbnf-holes/studio/",zoomed:false};
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e}
 function sgn(x){return(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(1)}
 function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
