@@ -64,7 +64,7 @@ D.mount=function(root){var U=build(root);D.U=U;
    var g=norm(f);if(f&&f.active&&g){D.entries=g.entries.slice(0,20);D.label=f.label||"SCORES"}else{D.entries=[];D.label=""}
    paint()
   }).then(function(){if(!(D.status&&D.status.active))return sb("hbnf_glow_event_public").then(function(e){if(e&&e.event_id)D.evt=e}).catch(function(){})}).then(function(){paint()})}
- D.load=load;load();setInterval(function(){if(!document.hidden)load()},10000);document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});window.addEventListener("online",load);
+ D.load=load;load();(function tk(){setTimeout(function(){if(!document.hidden)load();tk()},(D.status&&D.status.active)||D.entries.length?10000:90000)})();document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});window.addEventListener("online",load);
  if(window.ResizeObserver)new ResizeObserver(function(){fit()}).observe(U.lst);window.addEventListener("resize",function(){setTimeout(fit,50)});window.addEventListener("orientationchange",function(){setTimeout(fit,300)});
  U.mx.onclick=function(){var e=D.entries.filter(function(x){return typeof x==="string"&&x.length<=63&&!/^HOLE\b/i.test(x)}).slice(0,12);if(!e.length)return Cart.toast("No scores to show",true);var lb=D.label==="GLOW"||D.label==="F9"||D.label==="B9"?D.label:"SCORES";board(e,22000,lb,"Showing scores")};
  /* gate */
@@ -98,6 +98,6 @@ D.mount=function(root){var U=build(root);D.U=U;
  U.tg.onclick=function(){var v=!tagOn;setTag(v);if(!active)return;sb("hbnf_oneoff_set_tag",{p_secret:window.RSEC,p_tag:v}).then(function(r){if(r.error)throw Error(r.error);Cart.toast(v?"Tag round on":"Tag round off");roundPaint();load()}).catch(function(){setTag(!v);Cart.toast("Tag setting not applied",true)})};
  $("apply").onclick=function(){var b=$("apply");if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Confirm: write to official tags";setTimeout(function(){delete b.dataset.arm;b.textContent="Apply tags"},8000);return}delete b.dataset.arm;sb("hbnf_oneoff_tag_apply",{p_secret:window.RSEC,p_confirm:true}).then(function(r){if(r.error)throw Error(r.error);Cart.toast("Tags applied");roundPaint()}).catch(function(){Cart.toast("Tags not applied",true)})};
  U.en.onclick=function(){sb("hbnf_oneoff_end",{p_secret:window.RSEC}).then(function(){Cart.toast("Round ended");roundPaint();load()}).catch(function(){Cart.toast("Round not ended",true)})};
- D.round=roundPaint;roundPaint();setInterval(function(){if(!document.hidden)roundPaint()},15000);
+ D.round=roundPaint;roundPaint();(function tr(){setTimeout(function(){if(!document.hidden&&(D.status&&D.status.active))roundPaint();tr()},20000)})();
  paint()};
 })();
