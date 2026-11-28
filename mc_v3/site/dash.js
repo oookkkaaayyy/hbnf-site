@@ -1,4 +1,4 @@
-(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="./leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="./holemap.css?v=10";h.appendChild(l2);var a=document.createElement("script");a.src="./holedata.js?v=4";a.onload=function(){var m=document.createElement("script");m.src="./mapx.js?v=3";m.onload=m.onerror=function(){var q=document.createElement("script");q.src="./holemap.js?v=10";h.appendChild(q)};h.appendChild(m)};h.appendChild(a)}catch(e){}})();
+(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="./leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="./holemap.css?v=10";h.appendChild(l2);var a=document.createElement("script");a.src="./holedata.js?v=4";a.onload=function(){var m=document.createElement("script");m.src="./mapx.js?v=3";m.onload=m.onerror=function(){var q=document.createElement("script");q.src="./holemap.js?v=11";h.appendChild(q)};h.appendChild(m)};h.appendChild(a)}catch(e){}})();
 /* Dashboard: live scores, quick actions, text and round sheets */
 (function(){
 var SBU="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/",SBK="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC";
@@ -46,6 +46,7 @@ D.mount=function(root){var U=build(root);D.U=U;
   U.out.textContent=o;U.out.classList.toggle("bad",D.online===false||!!(st&&st.last_error&&D.label==="GLOW"));
   if(st&&st.active&&st.last_error&&D.online!==false)U.out.textContent="UDisc problem";
   
+  var dm=document.querySelector(".dash");if(dm){dm.classList.toggle("rnd",!!(st&&st.active)||es.length>0);dm.classList.toggle("big",es.length>8)}
   if(!es.length){var mm=el("div","msg","No scores");l.appendChild(mm);U.out.textContent=D.online===false?"Offline":D.online===null?"Loading…":(D.status&&D.status.active?"Waiting for scores":"No round");U.out.classList.toggle("bad",D.online===false);l.classList.remove("two");l.classList.remove("three")}
   else{var ranked=D.label==="GLOW";l.classList.toggle("two",es.length>5);l.classList.toggle("three",es.length>8);var prev=null,rk=0;
    es.forEach(function(x,i){var p=parse(x);if(/^HOLE\b/i.test(x)&&i===0&&ranked){return}
