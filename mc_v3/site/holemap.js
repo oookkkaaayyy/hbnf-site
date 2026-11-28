@@ -52,7 +52,7 @@ function det(r){var P=M.P,x=r[M.sel>=0?M.sel:Math.max(M.cur,0)];P.dt.innerHTML="
  P.dt.appendChild(cell("Par",String(x.par),"",""));
  P.dt.appendChild(cell("Distance",String(x.ft),"ft",""));
  P.dt.appendChild(cell("Difficulty",x.rk?ord(x.rk):"-","",sub,x.ok?x.col:null));
- if(!M.glow)return;var nb=el("div","hmp-nm"),if(M.glow){var t=el("span","",x.label||"");nb.appendChild(t)}else nb.style.justifyContent="flex-end";P.dt.appendChild(nb)}
+ if(!M.glow||!x.label)return;var nb=el("div","hmp-nm"),t=el("span","",x.label);nb.appendChild(t);P.dt.appendChild(nb)}
 function pick(i){M.sel=i;M.man=true;M.zoomed=true;render()}
 function getLayout(ev,cb){var k="hbnf_ul_"+ev,c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(c)cb(c);
  var x=new XMLHttpRequest();x.open("GET",API+encodeURIComponent(ev),true);x.timeout=15000;x.onload=function(){try{var d=JSON.parse(x.responseText);if(d&&d.holes){try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}if(!c||JSON.stringify(c)!==JSON.stringify(d))cb(d)}}catch(e){}};x.send()}
