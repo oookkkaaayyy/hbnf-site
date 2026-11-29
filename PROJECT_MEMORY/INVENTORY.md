@@ -1,3 +1,6 @@
+D&U Edge Functions: good-work-daily-digest (v1), job-search-ingest-public (v1). D&U cron: job 14 good-work-daily-digest (*/5). D&U vault: good_work_digest_cron_secret. Resend: sender domain mail.goodworkgreatjob.com; keys Good Work SMTP and Good Work D&U. Site: goodworkgreatjob.com Site v53 (ChatGPT project), config VITE_SUPABASE_CONFIG points at D&U. HBNF: schema job_search_retired_20261128 (rollback data).
+Opal backups /root/hbnf_{relay.sh,agent.lua,telemetry.lua,cartbridge.lua}.bak_20261128 (patched copies in Mac ~/local-roots/work/opal_patch/usage_20261128/). Cloudflare redirect rule "cart page to control" in zone hbnightflyers.com ruleset default. Layout Builder studio.js v40 (local-roots main 44fde46).
+
 
 - Good Work existing Sites project appgprj_6b089e02a9f48191b46d5b0c4a314d4d. Production v52, commit a486fd84bcfab29d1ecb1ae8d7e686bd7511888f; canonical https://goodworkgreatjob.com, platform https://goodworkbecca.andrewzarnich.chatgpt.site. Supabase backend is D&U wtymjxscneufjlkkywyg; job-search-ingest-public v2 adds authenticated verify_posting (6.5-second VeritaHire timeout). Frontend Supabase config name: VITE_SUPABASE_CONFIG. Daily digest function and Auth/cron settings unchanged. Old Resend digest secrets remain on HBNF under explicit no-change boundary.
 # INVENTORY (where everything lives). No secrets here, only names and locations.

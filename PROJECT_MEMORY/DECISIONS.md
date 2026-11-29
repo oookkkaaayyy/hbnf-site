@@ -1,3 +1,11 @@
+2026-11-28 | Good Work moves to D&U with async email and search (Edge Function plus pg_cron/pg_net), no blocking HTTP inside the database, no Supabase Pro | Andrew delegated, Claude decided
+2026-11-28 | save_discovered_job_for_profile no longer calls VeritaHire synchronously (no http extension on D&U); openness checks belong to the Edge Function or front end | Claude
+2026-11-28 | Andrew's Good Work profile maps to existing D&U auth user df4c793f (same email) | Claude
+2026-11-28 | HBNF Good Work retired after cutover, data kept in renamed schema as rollback | Andrew approved
+2026-11-28 | Opal polling backed off only when idle; control latency unchanged; no Supabase Pro | Claude, per owner cost rule
+2026-11-28 | HBNF public SECURITY DEFINER RPCs (cart bridge, oneoff, arcade, player stats) stay anon-executable because the Opal and site use the publishable key | Claude
+2026-11-28 | Historical rounds need no layout name; name required only for new or edited layouts | Andrew, implemented by Claude
+
 
 2026-11-29 | Good Work D&U publication: released existing Site v52 to goodworkgreatjob.com against D&U. User authorized a real sign-in email. Delivery succeeded and link returned an authenticated session, exposing PKCE/template implicit-flow mismatch. Fixed client callback flow in v52. No second test email sent; fresh-link post-fix visual confirmation remains. No account created or Becca enrollment used. Explicit “Do not change HBNF project” preserved; old digest secrets therefore left untouched | Andrew’s current work order and release evidence
 # DECISIONS (append-only, newest last). Format: date | decision | source

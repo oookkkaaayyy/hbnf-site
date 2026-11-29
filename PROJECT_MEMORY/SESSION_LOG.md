@@ -1,3 +1,6 @@
+2026-11-28 | Claude | Good Work migrated to D&U, verified live, HBNF copy retired, old Resend keys deleted; Opal poll backoff and usage audit (USAGE_AUDIT_20261128.md). Next: observe first digest, measure request rate after 24 h, drop retired schema about 2026-12-28.
+2026-11-28 | Claude | Usage audit and Opal backoff, Cloudflare cart redirect, HBNF advisor search_path fix, Layout Builder v40 (historical rounds need no name), Good Work migration items folded into these files. Open: measure request rate after 24 h; first D&U digest send; PR 388 (MC v106) and PR 364 unmerged; drop job_search_retired_20261128 about 2026-12-28.
+
 2026-11-29 19:31 PT | Codex | Good Work Site v52 deployed against D&U; ingest function v2 verified; one-time Auth link diagnosed PKCE mismatch and frontend callback fixed; 27 tests + production build pass; canonical/platform HTTP 200; HBNF untouched. Next: fresh one-time email to verify final authenticated page and remove old HBNF digest keys only if boundary changes | Site deployment appgdep_6b0b9c2cb7848191a3bb19fa2e740541 | rollback Site v51
 
 # SESSION LOG (one entry per session)

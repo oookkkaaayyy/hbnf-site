@@ -2,11 +2,6 @@
 
 This folder is the single source of truth for Andrew's four connected projects: HB Night Flyers (HBNF league site, Glow/Skins scoring, tags), the HBNF Cart (Matrix, underglow, UV, Opal router), Local Roots (LR events calendar) and Dyed & Unattached (D&U: Stencil and Dye Studio). Repo: oookkkaaayyy/hbnf-site (private), folder PROJECT_MEMORY. A mirror pointer lives in Drive (folder 16Q4tghInjYsWIveQruPzR0bTU_6KYZLu, doc "START_HERE").
 
-## NEWEST NOTES NOT YET FOLDED INTO LEDGER, DECISIONS, SESSION_LOG, INVENTORY (read these too)
-- GOOD_WORK_MIGRATION_20261128.md: Good Work backend moved from HBNF to D&U (ledger, decisions, inventory and session lines inside).
-- USAGE_AUDIT_20261128.md: Supabase quota audit (log ingestion 95 percent; Opal bridge polling is the largest source) and the cron job 15 stagger.
-Fold both into the four canonical files at the next session-end ritual, then delete this section.
-
 ## MANDATORY PROTOCOL
 
 1. READ FIRST, BEFORE ANY PLAN, BUILD, STATUS CLAIM OR TOOL CALL THAT CHANGES ANYTHING, in this order: START_HERE.md, OWNER_RULES.md, LEDGER.md, DECISIONS.md (newest 40 entries), INVENTORY.md, BACKLOG.md, ROADMAP.md. Say in your first reply that you read them.
