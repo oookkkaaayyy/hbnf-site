@@ -183,10 +183,12 @@ Opal backups /root/hbnf_{relay.sh,agent.lua,telemetry.lua,cartbridge.lua}.bak_20
 - D&U `good-work-daily-digest` Edge Function v6, verify_jwt false; source `becca-site/supabase/functions/good-work-daily-digest/index.ts` and `search-budget.js`; shared free-provider search budget helper tested by `becca-site/daily-search-budget.test.js`. Prior v5 source remains available at Site source commit `30c44ef`.
 - D&U migration `good_work_revoke_unused_email_readiness_rpc` revokes authenticated execute on unused `public.good_work_daily_email_delivery_ready()`; source `becca-site/supabase/migrations/20261128123000_good_work_revoke_unused_email_readiness_rpc.sql`. Rollback: grant execute to authenticated. No secret value changed or recorded.
 
-- Good Work Site v67, source b767a2aaf61a4f29d4ff76b1e592439c52ef070f, deployment appgdep_6b0be6e1ed5c8191a002b40e1a2ff70e; rollback v66. Source `/becca-site`; backend project wtymjxscneufjlkkywyg. Migration `becca-site/supabase/migrations/20261129090600_good_work_reuse_staged_profile_invite.sql`, applied to D&U, source commit b8b0905c12ca9e28fa239a32d984c372497524e0. No secret values recorded.
+- Good Work Site v67, source b767a2aaf61a4f29d4ff76b1e592439c52ef070f, deployment appgdep_6b0be6e1ed5c8191a002b40e1a2ff70e; rollback v66. Source `/becca-site`; backend project wtymjxscneufjlkkywyg. Migration `becca-site/supabase/migrations/20261129090039_good_work_reuse_staged_profile_invite.sql`, applied to D&U, source commit b8b0905c12ca9e28fa239a32d984c372497524e0. No secret values recorded.
 
-- Good Work Site v67, source b767a2aaf61a4f29d4ff76b1e592439c52ef070f, deployment appgdep_6b0be6e1ed5c8191a002b40e1a2ff70e; rollback v66. Source checkout `/becca-site`; backend D&U project wtymjxscneufjlkkywyg. Migration `becca-site/supabase/migrations/20261129090600_good_work_reuse_staged_profile_invite.sql`, D&U applied, source commit b8b0905c12ca9e28fa239a32d984c372497524e0. No secret values.
+- Good Work Site v67, source b767a2aaf61a4f29d4ff76b1e592439c52ef070f, deployment appgdep_6b0be6e1ed5c8191a002b40e1a2ff70e; rollback v66. Source checkout `/becca-site`; backend D&U project wtymjxscneufjlkkywyg. Migration `becca-site/supabase/migrations/20261129090039_good_work_reuse_staged_profile_invite.sql`, D&U applied, source commit b8b0905c12ca9e28fa239a32d984c372497524e0. No secret values.
 
-- Good Work corrective D&U migration `good_work_fix_invite_email_regex`: `becca-site/supabase/migrations/20261129092000_good_work_fix_invite_email_regex.sql`, source commit `8418ced6d9ad58c58641b01ad3045275cef22f51`. No secret values.
+- Good Work corrective D&U migration `good_work_fix_invite_email_regex`: `becca-site/supabase/migrations/20261129091818_good_work_fix_invite_email_regex.sql`, source commit `8418ced6d9ad58c58641b01ad3045275cef22f51`. No secret values.
 
 - Good Work invite validator regression test `becca-site/invite-migration.test.js`, pushed in commit `d109c4cc99bebffb7639cf489d3b830820bec5db`.
+
+- Good Work migration source filenames now match D&U applied versions `20261129090039` and `20261129091818`; invite email validator test path updated. Source commit `45a1bdd4a4bf789ea31f134910c195de52042679`.
