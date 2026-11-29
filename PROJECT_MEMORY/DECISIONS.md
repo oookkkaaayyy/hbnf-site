@@ -369,3 +369,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 
 2026-11-28 PT | Good Work | Owner authorized an exhaustive pre-rollout review and appropriate fixes across the shared Site, including in-place publication. Preserve the D&U backend boundary. No Good Work HBNF database/config changes, private profile data writes, emails, account creation or cost-incurring searches were authorized or performed in this pass.
+
+2026-11-28 PT | Good Work | Andrew requested a true phone-sized review, correction of the profile selector padding, expanded job-search reach, and a defensible security answer for a small invite group. Phone-width review must include rendered Chrome viewport evidence; never promise zero risk. Preserve zero-cost provider use and do not send resumes/profile details to job search providers.
