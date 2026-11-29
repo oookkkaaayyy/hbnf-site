@@ -418,3 +418,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 
 2026-11-29 PT | Good Work | Re-audited Site v67 live, desktop/mobile, listing-status, profile isolation, security headers, and D&U owner RPCs. Applied and pushed owner-guarded staged-invite reuse migration as b8b0905c12ca9e28fa239a32d984c372497524e0. 43 tests/build and npm audit passed. Heather resume reviewed but not staged because provider SQL context lacked authenticated owner identity; attempted transaction rolled back with zero profile rows. No invitation, email, account or HBNF access.
 - 2026-11-29: PROJECT_MEMORY check workflow failed with no steps on PR 404 (runner never started); merged anyway. Pending: Opal deploy of v117 + live PR 364 test round once drift sha 39e96ac is reconciled and work/ freeze lifts.
+
+2026-11-29 PT | Good Work | Corrected over-escaped invite email validation in D&U via migration good_work_fix_invite_email_regex. Verified valid and malformed domain behavior, anon=false/authenticated=true with owner guard. Source pushed in commit 8418ced6d9ad58c58641b01ad3045275cef22f51. Site v67 unchanged; no profile/invite/email data touched; no HBNF access.
