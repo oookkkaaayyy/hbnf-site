@@ -397,3 +397,5 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 - Layout guard: round page states added (live, rounddone, map-full, map-hole; fixtures/udisc_layout.json, mocks/mc.mjs udisc worker mock). Leaflet map pane marked data-lg-ignore (owner-approved 2026-11-28: tiles and pins pan past the frame by design). guard.mjs ignores aborted image (tile) requests.
 - Round page guard: 0 failures. Full gate: dashboard map height tuning in progress (newly rendered by the udisc mock).
 - Branch fix/round-start-guard-v117. No Mac-only artifacts this pass.
+- Final popup polish: round zoom buttons, pill Layout button, All chip no longer double-highlights a hole. deploy_gate.sh 117: GATE PASSED (973 runs, 0 failures).
+- Dashboard map (now rendered by guard mock) tuned: location button hidden in collapsed dashboard map, compact chip/stat rows, height tuned per orientation; stats row hidden on short landscape screens.

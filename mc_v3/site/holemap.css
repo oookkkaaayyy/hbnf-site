@@ -133,4 +133,9 @@ html.hmfull,html.hmfull body{overflow:hidden}
 .dash:not(.rv) .hmp{min-height:10em}
 .hmp.full .hmp-ex:not(.hmp-ed){width:50px;min-width:50px;max-width:50px}
 .dash:not(.rv) .hmp{min-height:calc(5em + 104px)}
-@media (orientation:portrait){.dash:not(.rv) .hmp{min-height:calc(5em + 104px)}}
+@media (orientation:portrait){.dash:not(.rv) .hmp{min-height:calc(5em + 112px)}}
+@media (orientation:landscape) and (max-height:640px){.dash:not(.rv) .hmp:not(.full) .hmp-dt{display:none}}
+@media (orientation:landscape) and (max-height:640px){.dash:not(.rv) .hmp:not(.full){min-height:118px}}
+.hmp .leaflet-bar a,.hmp .leaflet-bar a:first-child,.hmp .leaflet-bar a:last-child{border:1px solid var(--line);border-radius:50%}
+.hmp .leaflet-touch .leaflet-bar,.hmp .leaflet-bar{border:0;box-shadow:none;background:none}
+.hmp-ex.hmp-ed{border-radius:25px;padding:0 1em}
