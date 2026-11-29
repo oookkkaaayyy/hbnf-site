@@ -384,3 +384,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-29 | Good Work final review: preserve public sign-in entry and enforce private user data through Supabase Auth and RLS; no extra-cost services. Search sources are finite and must not be described as whole-internet coverage. Reuse a staged résumé profile only when it is provisional, uninvited, and owned by the signed-in Good Work owner; never match Becca's separate enrollment. Heather's employer email is not to be used; no invite until her personal email is supplied. Owner authorized this review.
 
 2026-11-29 | Good Work invite email validation correction: user-facing owner invite creation must validate valid domains correctly. Applied a one-backslash domain separator; test accepts a@b.com and rejects missing/one-character TLD. Keep anonymous execute denied and authenticated calls protected by the owner assertion.
+
+2026-11-29 | Good Work | Heather profile and invitation remain on hold until Andrew obtains her personal email. Do not use her employer email. The corrected invite validator is covered by a 44-test suite; no Site redeployment required for backend-only changes.
