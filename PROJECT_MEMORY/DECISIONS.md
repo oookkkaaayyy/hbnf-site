@@ -362,6 +362,7 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 2026-11-29 DECISION: Owner authorized the existing Good Work Site release against D&U, supplied the single VITE_SUPABASE_CONFIG value, requested a real sign-in email test, and explicitly prohibited any HBNF project change. Preserve that boundary. Site v53 is the corrected live build. The old digest key cleanup remains outside scope until HBNF changes are permitted.
 
+- 2026-11-28: Owner approved a layout guard exception for the Leaflet map pane only (data-lg-ignore), because map tiles and pins are clipped by the map frame by design. All other popup elements stay checked.
 
 2026-11-28 21:46 PT | Good Work release | Andrew: “Done. Get it done.” Directed the final independent verification and publication pass. Site v59 is live on the existing Good Work Site against D&U. Preserve the HBNF boundary, keep email preferences unchanged, and do not send a digest while no profile is opted in.
 

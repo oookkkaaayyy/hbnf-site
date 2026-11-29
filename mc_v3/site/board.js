@@ -11,7 +11,7 @@ var B=window.Board={
 };
 
 (function(){var cs=document.currentScript,base=cs&&cs.src?cs.src.replace(/[^\/]*(\?.*)?$/,"")+"stats/":"stats/",st=0,mdl=null;
-function ld(a,cb){var i=0;(function n(){if(i>=a.length)return cb();var s=document.createElement("script");s.src=base+a[i++]+"?v=116";s.onload=n;s.onerror=function(){st=0};document.head.appendChild(s)})()}
+function ld(a,cb){var i=0;(function n(){if(i>=a.length)return cb();var s=document.createElement("script");s.src=base+a[i++]+"?v=117";s.onload=n;s.onerror=function(){st=0};document.head.appendChild(s)})()}
 function go(name){var f=function(){window.HBStats.load().then(function(m){mdl=m;window.HBProfile.open(m,name,{base:"",statsUrl:"",board:function(){}})}).catch(function(){})};
  if(window.HBProfile&&window.HBStats)return f();if(st)return;st=1;ld(["hbdata.js","hbstats.js","hbusers.js","hbprofile.js"],function(){st=0;f()})}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-pl]");if(t){e.preventDefault();go(t.getAttribute("data-pl"))}},false)})();

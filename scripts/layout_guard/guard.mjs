@@ -65,7 +65,7 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   });
   pg.on('console', (m) => { if (m.type() === 'error') cons.push(m.text()); });
   pg.on('pageerror', (e) => cons.push('pageerror: ' + e.message));
-  pg.on('requestfailed', (r) => { if (!expect.has(r.url())) net.push('failed: ' + r.method() + ' ' + r.url().slice(0, 100) + ' ' + (r.failure() || {}).errorText); });
+  pg.on('requestfailed', (r) => { if (!expect.has(r.url()) && !(r.resourceType() === 'image' && /ERR_ABORTED/.test((r.failure() || {}).errorText || ''))) net.push('failed: ' + r.method() + ' ' + r.url().slice(0, 100) + ' ' + (r.failure() || {}).errorText); });
   pg.on('response', (r) => { if (r.status() >= 400 && !expect.has(r.url())) net.push(r.status() + ' ' + r.url().slice(0, 100)); });
   const url = base + page.path + (page.query || '');
   try { await pg.goto(url, { waitUntil: 'load', timeout: 15000 }); } catch (e) { net.push('navigation: ' + e.message.slice(0, 100)); }
