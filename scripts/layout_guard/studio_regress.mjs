@@ -140,6 +140,15 @@ ok(Object.keys((await D1.state()).mg.m).length === 1 && (await D1.locator('.dupu
 await D1.click1('.dupu [data-um]'); ok(Object.keys((await D1.state()).mg.m).length === 0 && await left(D1) === nq, 'undo restores the pair');
 cloud.state = [{ id: 'layout-builder', data: { slots: st0.s.slots, base: st0.s.base, lock: {}, draft: [], customs: [], mg: { m: { 'bsk:a': 'bsk:b', 'bsk:b': 'bsk:a' }, no: [] }, ts: Date.now() + 5000 } }];
 const E = await device(); const em = (await E.state()).mg.m; ok(Object.keys(em).length === 1, 'merge cycle broken');
+// light placement guides: Back link, exact coverage, walking-graph leg total
+const LG = await device(); await LG.fill('#ptt', 'Regress layout');
+const lgDoc = async (a) => { const [pop] = await Promise.all([LG.context().waitForEvent('page'), LG.click1('[data-a=' + a + ']')]); await pop.waitForLoadState().catch(() => {}); await sleep(300); const r = await pop.evaluate(() => ({ back: document.querySelector('a.nb') ? document.querySelector('a.nb').getAttribute('href') : null, rows: [...document.querySelectorAll('table.g tr')].map((tr) => [...tr.children].map((c) => c.textContent.trim())) })); await pop.close(); return r; };
+const lgNames = (r) => r.rows.map((x) => x[2] || '').filter((x) => /^(PAD|BASKET) /.test(x));
+const g1 = await lgDoc('plg1'), g2 = await lgDoc('plg2');
+ok(g1.back === '/hbnf-holes/studio/' && g2.back === '/hbnf-holes/studio/', 'opened light guides link back to the builder');
+ok(lgNames(g1).length > 0 && JSON.stringify(lgNames(g1).sort()) === JSON.stringify(lgNames(g2).sort()), 'two-person light guide places every light exactly once');
+const lgFt = (r) => r.rows.reduce((t, x) => t + (/^[+]\d+ ft$/.test(x[3] || '') ? parseInt(x[3].slice(1), 10) : 0), 0);
+ok(lgFt(g1) > 0 && lgFt(g1) < 6000, 'one-person light route stays under 6000 ft of legs');
 ok(errors.length === 0, 'page errors ' + errors.slice(0, 3));
 console.log(`studio regressions: ${pass} passed, ${fail} failed`);
 await browser.close(); srv.close(); process.exit(fail ? 1 : 0);
