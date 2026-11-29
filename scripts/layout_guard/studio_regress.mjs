@@ -115,13 +115,13 @@ const newId = cloud.state[0].data.slots[6].id;
 await loc(B, f2); await B.fill('#rn', 'Later'); await B.click1('[data-a=rename]'); await synced();
 ok(cloud.state[0].data.mg.nm[f2] === 'Later', 'rename saved');
 ok(cloud.state[0].data.slots[6].id === newId || (await B.state()).s.slots[6].id === cloud.state[0].data.slots[6].id, 'devices agree on layout');
-// pair dismissal
-await A.reopen(); await A.click1('#pinsBtn'); await A.click1('[data-pf=dup]'); await A.click1('[data-tk=bsk]');
-const pk = await A.locator('[data-pn]').first().getAttribute('data-pn'); const n0 = await A.locator('[data-pn]').count();
-await A.click1('[data-pn]'); ok(await A.locator('[data-pn]').count() === n0 - 1, 'dismiss is pair specific'); await synced(); await A.reopen(); await B.reopen();
-for (const p of [A, B]) { await p.click1('#pinsBtn'); await p.click1('[data-pf=dup]'); await p.click1('[data-tk=bsk]'); ok(await p.locator(`[data-pn="${pk}"]`).count() === 0, 'dismissal persists'); }
-await A.click1('[data-a=dshow]'); await A.click1(`[data-pu="${pk}"]`); await A.click1('[data-a=dshow]'); ok(await A.locator(`[data-pn="${pk}"]`).count() === 1, 'dismissal reversible');
-await synced(); await B.reopen(); ok(!cloud.state[0].data.mg.no.includes(pk), 'reversal survives other device');
+// pair dismissal (one pair at a time: Keep A, Keep B, Not the same)
+const left = async (p) => Number((await p.textContent('#sheet .facts strong')).split(' ')[0]);
+await A.reopen(); await A.click1('#pinsBtn'); await A.click1('[data-pf=dup]');
+const pk = await A.locator('[data-pn]').first().getAttribute('data-pn'); const n0 = await left(A);
+await A.click1('[data-pn]'); ok(await left(A) === n0 - 1, 'dismiss is pair specific'); await synced(); await A.reopen(); await B.reopen();
+for (const p of [A, B]) { await p.click1('#pinsBtn'); await p.click1('[data-pf=dup]'); ok(await p.locator(`[data-pn="${pk}"]`).count() === 0, 'dismissal persists'); }
+ok(cloud.state[0].data.mg.no.includes(pk), 'dismissal synced');
 // offline then recovery
 await A.reopen(); cloud.down = true; await loc(A, f3); await A.fill('#rn', 'Offline name'); await A.click1('[data-a=rename]'); await synced();
 await A.reopen(); ok((await A.state()).mg.nm[f3] === 'Offline name', 'offline persists locally');
@@ -133,12 +133,11 @@ const C = await device(); m = await C.state(); ok(m.mg.m[f2] === f1 && m.mg.no.i
 cloud.state = []; cloud.pins = [{ id: 'bsk:new-unused', kind: 'point', lat: 33.6992, lon: -118.0086 }];
 const D1 = await device(); await D1.click1('#pinsBtn'); await D1.click1('[data-pf=all]'); await D1.click1('[data-tk=bsk]');
 ok((await D1.textContent('#sheet [data-t="bsk:new-unused"]')).includes('0 holes'), 'unused new point listed');
-await D1.click1('[data-pf=dup]'); await D1.click1('[data-tk=bsk]');
-const cards = await D1.$$eval('#sheet .card', (e) => e.map((x) => x.textContent.replace(/(Map|Merge|Not the same)/g, ' ')));
-console.log(cards.filter((t) => /practice|hanging near|tree above/i.test(t)).join('\n'));
-await D1.click1('#pinsBtn'); await D1.click1('[data-tk=pad]'); const nPad = await D1.locator('[data-pn]').count();
-const chain = await D1.$$eval('[data-pn]', (e) => e.map((x) => x.dataset.pn.split('|')));
-ok(chain.length === new Set(chain.map(String)).size && chain.every((x) => x.length === 2), 'pairwise only, no groups (' + nPad + ')');
+await D1.click1('[data-pf=dup]');
+ok(await D1.locator('[data-dk]').count() === 2 && await D1.locator('#sheet .dupq > div').count() === 2, 'one pair with two keep buttons');
+const nq = await left(D1); await D1.click1('[data-dk=a]');
+ok(Object.keys((await D1.state()).mg.m).length === 1 && (await D1.locator('.dupu').count()) === 1, 'keep merges one pair and offers undo');
+await D1.click1('.dupu [data-um]'); ok(Object.keys((await D1.state()).mg.m).length === 0 && await left(D1) === nq, 'undo restores the pair');
 cloud.state = [{ id: 'layout-builder', data: { slots: st0.s.slots, base: st0.s.base, lock: {}, draft: [], customs: [], mg: { m: { 'bsk:a': 'bsk:b', 'bsk:b': 'bsk:a' }, no: [] }, ts: Date.now() + 5000 } }];
 const E = await device(); const em = (await E.state()).mg.m; ok(Object.keys(em).length === 1, 'merge cycle broken');
 ok(errors.length === 0, 'page errors ' + errors.slice(0, 3));
