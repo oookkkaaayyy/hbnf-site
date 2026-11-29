@@ -1,3 +1,5 @@
+2026-11-29 19:31 PT | Codex | Good Work Site v52 deployed against D&U; ingest function v2 verified; one-time Auth link diagnosed PKCE mismatch and frontend callback fixed; 27 tests + production build pass; canonical/platform HTTP 200; HBNF untouched. Next: fresh one-time email to verify final authenticated page and remove old HBNF digest keys only if boundary changes | Site deployment appgdep_6b0b9c2cb7848191a3bb19fa2e740541 | rollback Site v51
+
 # SESSION LOG (one entry per session)
 2026-11-20 | Claude | Chat "HBNF Coordinator state and milestones" (859+ turns). Shipped LR/D&U PRs 292-295, security fixes, created PROJECT_MEMORY. Next: sprint per BACKLOG; backfill Nov 17-19 details into LEDGER from chat history by topic.
 
