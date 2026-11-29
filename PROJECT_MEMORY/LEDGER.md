@@ -411,3 +411,6 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - 2026-11-29 PT | Good Work | Added and pushed regression test `invite-migration.test.js` for the D&U email-validator correction. Full suite 44/44 passes. Source commit d109c4cc99bebffb7639cf489d3b830820bec5db. Heather profile remains on hold until personal email is available; no profile/invite created. No Site deployment needed; v67 remains live.
 
 - 2026-11-29 PT | Good Work | Aligned migration source filenames to D&U's exact applied versions `20261129090039` and `20261129091818`; updated regression-test path. Commit `45a1bdd4a4bf789ea31f134910c195de52042679` pushed. 44/44 tests pass. No Site deployment needed; backend unchanged.
+
+
+- 2026-11-29 PT | MC v117 Opal deploy (Claude): Opal /www/mission-control-local now equals repo fc3db59806d8e6b1458ce0f50c70d70738f90ec6, 10 files, /root/mc_repo_sha written, backup work/_mc/opal_backup_pre_v117_20261129093153.tgz, Matrix guard cron untouched. Drift from 39e96ac reconciled by blob hash, no Opal-only content lost. PR 364 live test round deleted (row 11), cart allOff set then reset by a cart restart. Layout guard on main e41d0c6: 0 failures on all mc pages. Guest URL is an intentional redirect to the unified Cart page. Details: MC_V117_OPAL_DEPLOY_20261129.md.
