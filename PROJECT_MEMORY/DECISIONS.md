@@ -386,3 +386,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-29 | Good Work invite email validation correction: user-facing owner invite creation must validate valid domains correctly. Applied a one-backslash domain separator; test accepts a@b.com and rejects missing/one-character TLD. Keep anonymous execute denied and authenticated calls protected by the owner assertion.
 
 2026-11-29 | Good Work | Heather profile and invitation remain on hold until Andrew obtains her personal email. Do not use her employer email. The corrected invite validator is covered by a 44-test suite; no Site redeployment required for backend-only changes.
+
+
+2026-11-29 | MC v117 Opal deploy: deploy repo main to the Opal only after reconciling drift by git blob hash (live RSEC mapped to __RSEC__); never remove /root/hbnf_matrix_guard.sh or its cron entry; take an Opal backup first. Disk cleanup limited to regenerable caches; Matrix build caches left for the Matrix chat. A cart restart clears allOff, so tests must re-set all off at the end and verify. GitHub Actions checks fail in 3 s with no steps (runner not starting), so the local layout guard is the gate until that is fixed. Owner approved all of this.
