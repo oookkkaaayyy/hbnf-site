@@ -13,6 +13,7 @@
 .hbnf-prominent-bag-tags>.hbnf-bag-tags-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .hbnf-prominent-bag-tags>.hbnf-bag-tags-heading h2,.hbnf-prominent-bag-tags>.hbnf-bag-tags-heading h3{margin:0;color:var(--bright)}
 .hbnf-prominent-bag-tags .hbnf-bag-tags-helper{margin:.15rem 0 .75rem;color:var(--muted)}
+html:root:root:root:root body .hbnf-prominent-bag-tags table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0!important}
 .hbnf-prominent-bag-tags [data-save-bag-tags]{border-color:var(--bright);background:linear-gradient(180deg,#24422a,#0d1b11)}
 @media(max-width:700px){.hbnf-prominent-bag-tags{scroll-margin-top:105px}.hbnf-prominent-bag-tags .responsive-table-wrap{max-height:62vh;overflow:auto}}
 `;
