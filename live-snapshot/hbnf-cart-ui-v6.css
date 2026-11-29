@@ -144,3 +144,5 @@ button,select,input,textarea{min-height:44px}
 @media(max-width:560px){.vibe-options{grid-template-columns:repeat(auto-fit,minmax(min(6.6em,100%),1fr))!important}}
 .vibe-option{overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
 .vibe-option strong{overflow-wrap:normal!important;word-break:normal!important}
+html:root:root:root:root body .vibe-option strong{font-size:max(.56rem,11px)!important;letter-spacing:0!important}
+html:root:root:root:root body button[data-command="AUTO"]{padding-left:.25em!important;padding-right:.25em!important;font-size:max(.62rem,11px)!important;letter-spacing:0!important}
