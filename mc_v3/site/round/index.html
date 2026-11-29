@@ -27,7 +27,7 @@ function paint(){var l=$("lst");l.innerHTML="";
  else{l.className="lst";$("out").textContent=""}
  sync()}
 function sync(){if(!window.HoleMap||!ev)return;if(!att&&HoleMap.attach){HoleMap.leaf="../leaflet.js?v=1";HoleMap.attach($("card"),$("lst"));att=true}
- var done=bd&&bd.done;HoleMap.sync({active:true,event:ev,glow:/glow/i.test(ev),cur:done?0:Math.max(0,Math.min(17,live?minH:(bd?bd.min:0)))})}
+ var done=bd&&bd.done;HoleMap.sync({active:true,done:!!done,event:ev,glow:/glow/i.test(ev),cur:done?0:Math.max(0,Math.min(17,live?minH:(bd?bd.min:0)))})}
 function board(){if(!ev)return;Board.get(ev,function(d){bd=d;if(d&&!live)minH=d.min;paint()})}
 function load(){rpc("hbnf_oneoff_status",function(s){
  if(s&&s.event_id&&s.active){ev=s.event_id;live=true;minH=s.min_holes|0;keep(ev);board();return}
@@ -37,5 +37,5 @@ load();(function tk(){setTimeout(function(){if(!document.hidden)load();tk()},liv
 document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
 })();
 </script>
-<script>(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="../leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="../holemap.css?v=12";h.appendChild(l2);var a=document.createElement("script");a.src="../holedata.js?v=4";a.onload=function(){var m=document.createElement("script");m.src="../mapx.js?v=3";m.onload=m.onerror=function(){var q=document.createElement("script");q.src="../holemap.js?v=13";h.appendChild(q)};h.appendChild(m)};h.appendChild(a)}catch(e){}})();</script>
+<script>(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="../leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="../holemap.css?v=13";h.appendChild(l2);var a=document.createElement("script");a.src="../holedata.js?v=4";a.onload=function(){var m=document.createElement("script");m.src="../mapx.js?v=4";m.onload=m.onerror=function(){var q=document.createElement("script");q.src="../holemap.js?v=14";h.appendChild(q)};h.appendChild(m)};h.appendChild(a)}catch(e){}})();</script>
 </body></html>
