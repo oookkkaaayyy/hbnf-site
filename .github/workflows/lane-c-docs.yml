@@ -1,0 +1,57 @@
+name: lane-c-docs
+on:
+  push:
+    branches: [lane-c-docs-20261129]
+    paths: ['.github/workflows/lane-c-docs.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: lane-c-docs-20261129
+      - name: Patch docs and regression
+        run: |
+          python3 - <<'EOF'
+          PM='PROJECT_MEMORY/'
+          def rd(p): return open(p).read()
+          def wr(p,s): open(p,'w').write(s)
+          ENTRY='2026-11-29 05:15 PT | lane C | Local Roots audit and Layout Builder light guide route rebuild | local-roots PRs 386-392 merged (386 d400c6c, 387 56a8208, 388 4af4028, 389 a695ab5, 390 8b534c2, 391 124e2b5, 392 11f7a85); hbnf-site studio_regress.mjs light guide checks | rollback: revert those squash commits | next: aspect-ratio, :has, :where iOS 12 fallbacks; owner review of guide routes'
+          # regression
+          p='scripts/layout_guard/studio_regress.mjs'; s=rd(p)
+          marker="ok(errors.length === 0, 'page errors ' + errors.slice(0, 3));"
+          assert s.count(marker)==1
+          add=("const LG = await device(); await LG.fill('#ptt', 'Regress layout');\n"
+          "const lgDoc = async (a) => { const [pop] = await Promise.all([LG.context().waitForEvent('page'), LG.locator('[data-a=' + a + ']').first().click({ timeout: 5000 })]); await pop.waitForLoadState().catch(() => {}); await sleep(300); const r = await pop.evaluate(() => ({ back: document.querySelector('a.nb') ? document.querySelector('a.nb').getAttribute('href') : null, rows: [...document.querySelectorAll('table.g tr')].map((tr) => [...tr.children].map((c) => c.textContent.trim())) })); await pop.close(); return r; };\n"
+          "const lgNames = (r) => r.rows.map((x) => x[2] || '').filter((x) => /^(PAD|BASKET) /.test(x));\n"
+          "const g1 = await lgDoc('plg1'), g2 = await lgDoc('plg2');\n"
+          "ok(g1.back === '/hbnf-holes/studio/' && g2.back === '/hbnf-holes/studio/', 'opened light guides link back to the builder');\n"
+          "ok(lgNames(g1).length > 0 && JSON.stringify(lgNames(g1).sort()) === JSON.stringify(lgNames(g2).sort()), 'two-person light guide places every light exactly once');\n"
+          "const lgFt = (r) => r.rows.reduce((t, x) => t + (parseInt(String(x[3] || '').replace(/[^0-9]/g, ''), 10) || 0), 0);\n"
+          "ok(lgFt(g1) > 0 && lgFt(g1) < 6000, 'one-person light route stays on the walking graph and under 6000 ft of legs');\n")
+          s=s.replace(marker,add+marker); wr(p,s)
+          # canonical rule
+          p=PM+'course_geometry/LAYOUT_PLANNING_PROTOCOL.md'; s=rd(p)
+          s=s.rstrip('\n')+'\n\n## Light route rule (Andrew 2026-11-29)\n\nTrigger: any light-placement guide. Rule: the recommended route is computed on the walking graph (not straight lines), starts and ends at the parking lot, treats the round\'s play order as the baseline, and replaces it with an optimized tour only when that tour is at least 15% faster; two-person splits use the same comparison. Pass condition: studio_regress.mjs light guide checks (Back link, exact one-time coverage, leg total bound). Superseded: straight-line open-path optimizer in studio.js lightPlan.\n'
+          wr(p,s)
+          # decisions, session log, ledger, inventory, lane file
+          p=PM+'DECISIONS.md'; wr(p,rd(p).rstrip('\n')+'\n\n- '+ENTRY.replace(' | next:',' | Andrew 2026-11-29 03:31 and 03:36 PT: light placement guide route was nonsense; no way back from guide files on iPhone | next:')+'\n')
+          p=PM+'SESSION_LOG.md'; wr(p,rd(p).rstrip('\n')+'\n\n- '+ENTRY+'\n')
+          p=PM+'INVENTORY.md'; wr(p,rd(p).rstrip('\n')+'\n\n- local-roots app/src/audit-fixes.css and app/src/ios12-fallbacks.css (imported in main.tsx, 2026-11-29); studio CSP hash for the inline flex-gap script in app/public/_headers; temporary Actions patch workflows are removed after use (a push-triggered workflow can patch large files on a branch, since the connector only writes whole files).\n')
+          p=PM+'LEDGER.md'; s=rd(p); i=s.index('\n## ')
+          blk='\n## 2026-11-29 Lane C Local Roots audit, Layout Builder light guide route (DONE)\n- Guard clean on all LR pages (production) and the Layout Builder (isolated data); studio_regress passes. iOS 12 fallbacks for clamp, min, max and inset in place; :has, :where and aspect-ratio on legacy pieces remain. Light guide routes now use walking-graph times, return to the lot, and keep play order unless an optimized tour is 15% faster; opened guides have a Back link. Detail: LANE_C_LR_20261129.md.\n'
+          wr(p,s[:i]+blk+s[i:])
+          p=PM+'LANE_C_LR_20261129.md'; s=rd(p)
+          s=s.replace('## Leftovers','## Later 2026-11-29\n- PR 391: weather text line-heights, .dd-img padding fallback when aspect-ratio is unsupported.\n- PR 392: Layout Builder light guide routes rebuilt (walking graph, loop to lot, play order baseline with 15% rule, two-person split compared the same way) and a Back link in opened guides (standalone iOS web app had no way back). Studio regressions extended in hbnf-site studio_regress.mjs.\n- Patch path: a temporary push-triggered Actions workflow applies scripted edits to big files on a branch; remove it before merge.\n\n## Leftovers')
+          wr(p,s)
+          EOF
+          git config user.name "oookkkaaayyy"
+          git config user.email "andrewzarnich@gmail.com"
+          git add -A PROJECT_MEMORY scripts
+          git commit -m "PROJECT_MEMORY and studio regression: Lane C light guide route and Back link
+
+          Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01VUXCiBC3zzUAtSzD81D7ip"
+          git push origin HEAD:lane-c-docs-20261129
