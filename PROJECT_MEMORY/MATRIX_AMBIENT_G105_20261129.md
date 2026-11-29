@@ -1,19 +1,17 @@
-# Cart quiet-room ambient mode (2026-11-29, ~02:55 PT) - CURRENT STATE: g116 (cart left ALL OFF)
+# Cart quiet-room ambient mode (2026-11-29) - CURRENT STATE: g120 (cart left ALL OFF, layout present)
 
-Owner requirement: with no music the Matrix shows the SAME 28 animations as with music, calm, smooth, slow-to-medium, followable subject, no white sparkle dots, not fast/flashy/intense, wide variety, similar speed across looks.
+Owner requirement: with no music the Matrix shows the same 28 animations as with music, calm and smooth, followable subject, no white dots, not fast/flashy/jittery, gentle look-to-look changes, and it must pick up when real music starts.
 
-Mechanism (usermod_hbnf_foundation_v1.cpp + hbnf_scene_engine.h, work/g102_s57 on the Mac): "virtual music" feeds the real audio pipeline after 1.5 s of exact mic silence (fft sum<24, volume<6); hands back to the mic 0.25 s after real sound.
-While virtual: clock drive fixed 0.32; treble zeroed; stage kick/snare/hat/hit zeroed, beat depth x0.25; lens shake/flash/duck/rings/sparkle zeroed (hbnfNoSparkRef); rounded bass/mid pulses (4.8 s / 6.4 s, softened in g115); per-look speed multipliers hbnfVirtSpd[28]; looks rotate every 24 s (own timer, g116; g114/g115 timer was blocked by a copied condition and only rotated on the 150 s dwell).
-Test switches (JSON POST /json/state {"HBNF":{...}}, not persisted): vforce=1 forces virtual mode, vspd=[28 floats] live speed table, pin=N pins a look (-1 off).
+Mechanism (usermod_hbnf_foundation_v1.cpp + hbnf_scene_engine.h, work/g102_s57 on the Mac): "virtual music" feeds the real audio pipeline after 1.5 s of real-mic silence (fft sum<40, volume<8); releases 0.25 s after real sound (fft sum>=60 or volume>=14); real mic reads 0 in a quiet room.
+While virtual: clock drive 0.32; treble zeroed; stage kick/snare/hat/hit zeroed, beat depth x0.25; lens shake/flash/duck/rings/sparkle zeroed; soft bass/mid pulses; per-look speed table hbnfVirtSpd[28]; looks rotate every 24 s (own timer); g117+: final-output temporal smoothing (0.3 s time constant, 0.7 s for look 21 Trip_Feedback) removes frame-to-frame jitter/flash; look crossfade uses smoothstep (was a fast ease-out); quick-reroll transitions 3 s.
+Music mode code paths are unchanged (every change is gated on hbnfVirt).
 
-Measured (silent room, 1 s mean abs change /255 at equal drive, 9 s samples): looks vary 2.5 to 30 (slow: 2,5,7,19,23 about 3; fast: 0,8,13,21,22,25,26 about 25-30). Speed multipliers only partly equalize this: most of the measured change is the brightness pulsing and look-specific color/contrast, not the clock. NOT equalized.
-Verified g116: rotation 15 -> 5 -> 19 -> 23 -> 2 at 24-26 s spacing; layout 32x16 present; heap ~26k; 0 white dots in g113 measurement.
-Cart crashed once while looks were pinned and I was streaming the live view repeatedly (heap ~29k); not reproducible when tested gently. Treat as measurement artifact, unproven.
+Verified on the cart: handoff state machine (test hook rfake simulates sound: virt True -> False within 1 s, back to True 1.5 s after silence); natural rotation 19 -> 11 -> 23 with no test switches; jitter per frame (looks 0/8/13) 2.2/1.95/2.1 -> 1.7/1.2/1.3; worst single-frame step in a look change 8.9 -> 7.1; layout 32x16 present; heap ~22-24k after the 3 KB smoothing buffer.
+NOT verified: real acoustic music pickup (no sound could be made); look-to-look speed evenness (speed multipliers only partly equalize; most measured change is pulse/contrast); owner's visual verdict.
+Test switches (non-persistent, JSON POST /json/state {"HBNF":{...}}): vforce, vspd, pin, rfake. State shows virt, rfs, rrv.
 
-Files (Mac ~/local-roots/work/g102_s57): fw_g116.bin (current), fw_g115, fw_g114, fw_g113, fw_g110, fw_g105, fw_g104 (pre-ambient, rollback), fw_g103, fw_g102_s57; sources with .pre_g105 .. .pre_g116 backups; cal.py (per-look measure); /tmp/cal2.py not kept.
-Mac disk was at ~100% full (120 MB free of 229 GB) during this work; recovered to 12 GB later. Deleted only my own superseded fw_g105b..g112 builds and previews. A delete of work/g84_s57/.pio (188 MB build cache) was refused by the safety check and left in place.
-
-UNVERIFIED: owner's visual verdict on g116; handoff to real music; look-to-look speed evenness.
+Files (Mac ~/local-roots/work/g102_s57): fw_g120.bin (current, sha256 c463b0024d2edeb7), fw_g119, fw_g118, fw_g117, fw_g116, fw_g115, fw_g114, fw_g113, fw_g110, fw_g105 (own flow renderer), fw_g104 (pre-ambient rollback), fw_g103, fw_g102_s57. Sources with .pre_g105 .. .pre_g120 backups.
+Crash note: one reboot happened while pinning looks and streaming the live view repeatedly; not reproduced.
 
 ## Opal footprint
 The Matrix chat made NO site deploy to the Opal and changed nothing under the web root. Only: /root/hbnf_matrix_guard.sh (cron every minute; re-applies the matrix layout if the cart reports none), its crontab entry, /root/hbnf_matrix_guard.log, /root/hbnf_matrix_cfg_lost_last.json, /root/crontab.pre_matrix_guard_20261129, /root/guard_test_logs/. A Mission Control deploy must not remove that cron entry or script.
