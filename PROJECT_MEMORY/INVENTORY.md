@@ -1,3 +1,5 @@
+
+- Good Work existing Sites project appgprj_6b089e02a9f48191b46d5b0c4a314d4d. Production v52, commit a486fd84bcfab29d1ecb1ae8d7e686bd7511888f; canonical https://goodworkgreatjob.com, platform https://goodworkbecca.andrewzarnich.chatgpt.site. Supabase backend is D&U wtymjxscneufjlkkywyg; job-search-ingest-public v2 adds authenticated verify_posting (6.5-second VeritaHire timeout). Frontend Supabase config name: VITE_SUPABASE_CONFIG. Daily digest function and Auth/cron settings unchanged. Old Resend digest secrets remain on HBNF under explicit no-change boundary.
 # INVENTORY (where everything lives). No secrets here, only names and locations.
 
 ## Repos (GitHub owner oookkkaaayyy)
