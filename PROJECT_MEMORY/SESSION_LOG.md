@@ -424,3 +424,6 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-11-29 PT | Good Work | Added invite migration regex regression test, 44/44 suite passes, pushed source commit d109c4cc99bebffb7639cf489d3b830820bec5db. Heather onboarding tabled until personal email is supplied. No profile/invite/email activity. Site remains v67.
 
 2026-11-29 PT | Good Work | Aligned local migration filenames with D&U applied version IDs and updated regression-test path. Commit 45a1bdd4a4bf789ea31f134910c195de52042679 pushed; 44/44 tests pass. No Site deployment or user data changes.
+
+
+2026-11-29 PT | MC v117 Opal deploy and audit (Claude): reconciled Opal drift (sha 39e96ac not in GitHub) by blob hash, deployed repo fc3db59 (10 files) with backup, kept the Matrix guard cron, ran and deleted the PR 364 live test round, set cart all off (later reset by a cart restart). Cleared about 18 GB on a full Mac disk (regenerable caches only) and got a clean main checkout via a Chrome archive download. Layout guard 0 failures on all mc pages. Opened and merged PR 409. Open items: none in this lane beyond lane B and C results. Record: MC_V117_OPAL_DEPLOY_20261129.md.
