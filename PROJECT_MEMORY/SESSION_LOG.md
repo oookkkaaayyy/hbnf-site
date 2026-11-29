@@ -380,3 +380,4 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 - 2026-11-28: v106-v108 build/gates (840 runs, 0 failing); deploys deploy9c50.sh, deploy5c82.sh; relay_sync.sh Arcade probe pill.
 - 2026-11-28: v110 gate 840 runs 0 failing; deploy deployaeec.sh.
 - 2026-11-28: v111 gate 840 runs 0 failing (landscape rows fixed at exact tap height, short landscape scrolls); deploy _mc/deploye8a9.sh; backup _mc/opal_backup_pre_v111.tgz.
+- 2026-11-28 (late): new map on home and /glow (hbnf-edge), profile loader resilience, Layout Builder v39 merged, MC v115 deployed (deploy9407.sh, backup _mc/opal_backup_pre_v115.tgz), v116 in gate. relay_sync.sh now also puts board.js and round/index.html.
