@@ -381,3 +381,4 @@ Research found disc-dyer tutorial and practitioner methods using center marks/op
 - 2026-11-28: v110 gate 840 runs 0 failing; deploy deployaeec.sh.
 - 2026-11-28: v111 gate 840 runs 0 failing (landscape rows fixed at exact tap height, short landscape scrolls); deploy _mc/deploye8a9.sh; backup _mc/opal_backup_pre_v111.tgz.
 - 2026-11-28 (late): new map on home and /glow (hbnf-edge), profile loader resilience, Layout Builder v39 merged, MC v115 deployed (deploy9407.sh, backup _mc/opal_backup_pre_v115.tgz), v116 in gate. relay_sync.sh now also puts board.js and round/index.html.
+- 2026-11-28 (evening): HBNF DB outage root-caused and restarted; Good Work migration to D&U started (schema and job_search functions applied via migrations good_work_job_search_schema, _functions_a, _functions_b_triggers).
