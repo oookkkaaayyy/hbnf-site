@@ -1,3 +1,5 @@
+
+2026-11-29 | Good Work D&U publication: released existing Site v52 to goodworkgreatjob.com against D&U. User authorized a real sign-in email. Delivery succeeded and link returned an authenticated session, exposing PKCE/template implicit-flow mismatch. Fixed client callback flow in v52. No second test email sent; fresh-link post-fix visual confirmation remains. No account created or Becca enrollment used. Explicit “Do not change HBNF project” preserved; old digest secrets therefore left untouched | Andrew’s current work order and release evidence
 # DECISIONS (append-only, newest last). Format: date | decision | source
 
 ## Glow and league
