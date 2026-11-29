@@ -55,6 +55,10 @@ The planner must block or downgrade the output when:
 - a safety claim lacks dated throw-corridor, walk-crossing, and night-condition evidence;
 - an active claim lacks a current Layout Manager status readback.
 
+## Light route rule (Andrew 2026-11-29)
+
+Trigger: any light-placement guide. Rule: the recommended route is computed on the walking graph (not straight lines), starts and ends at the parking lot, treats the round's play order as the baseline, and replaces it with an optimized tour only when that tour is at least 15% faster; two-person splits use the same comparison. Opened guides carry a Back link to the builder. Pass condition: studio_regress.mjs light guide checks (Back link, exact one-time coverage, leg total bound). Superseded: straight-line open-path optimizer in studio.js lightPlan.
+
 ## Rule changes
 
 When Andrew adds or corrects guidance, record the exact rule, its trigger, its observable pass condition, and any superseded wording. Add or update a regression check in the same change. A chat promise or memory entry alone does not count as an implemented safeguard. Keep the canonical rule in PROJECT_MEMORY and commit it with the checks.
