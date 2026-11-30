@@ -1,0 +1,4 @@
+# Lane B 2026-11-29 closeout
+
+- Cloudflare zone localrootsdg.com (id 392714b2c287ffedf041194ef6d3fcf9): setting browser_cache_ttl changed from 14400 to 0 (Respect Existing Headers) at 2026-11-30T00:17Z, with owner approval in chat. Effect verified: /hbnf-holes/shell.css now returns Cache-Control: no-cache, so the Layout Builder toolbar reflow (local-roots PR 393) reaches devices on their next load. Rollback: PATCH the same setting back to 14400.
+- Layout guard CI failures: the workflow header says the GitHub free minutes allowance ($12 per month) was exhausted on 2026-11-25; jobs fail in about a second with no steps. Per the owner rule of no added cost, nothing was changed. The guard is meant to run locally on the Mac (npm run guard:layout, pre-push hook). It was not run there this session (Chromium on the Mac VM is off limits); a live DOM overflow sweep of /, /standings, /live and /ace-ledger at 360, 396 and 768 widths found no issues.
