@@ -400,3 +400,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-29 | Good Work Site icon correction | Preserve the established Good Work navy and gold checkmark across browser favicon, iOS home screen, and Android install icons; use explicit platform metadata and a dedicated maskable asset. Andrew requested the correction before rollout.
 
 2026-11-29 | Good Work first-use onboarding | New and provisional member profiles launch guided preference setup; if no résumé is saved, Home makes résumé upload the next step while preserving a path to search without one. Andrew requested a clear guided setup before Becca's rollout.
+
+2026-11-29 | Good Work job results | Never show users counts or explanations for listings withheld by match filters. Find jobs from Home must route to visible results, and the shared flow must provide clear in-progress and completed-search feedback. Andrew reiterated both requirements apply to every profile.
