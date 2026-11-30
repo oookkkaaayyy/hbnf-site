@@ -410,3 +410,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 2026-11-29 PT | D&U build guidance | Follow Andrew’s instruction to inspect supplied hardware photos before writing a construction guide. Ask about any photo detail that affects the build instead of assuming. If the image cannot be opened, state that and request a viewable export.
 - 2026-11-29: Position store is worker hbnf-positions KV; Supabase tables dropped.
+- 2026-11-29: Positions worker is on-demand only (no cron). Round positions reconciled by timeline model, Claude owns reconciliation. Stats are position-weighted estimates.
