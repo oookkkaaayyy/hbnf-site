@@ -414,3 +414,7 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-11-29: Guard content-cut-off ignores scrolled-out text inside scrollers; studio pin steps optional. Owner approved.
 - 2026-11-29: Merged pads/baskets (modified, near-pad, sidewalk etc.) share one hole id at pipeline level via aliases.json; refresh aliases.json from Supabase hbnf_studio_state layout-builder data.mg.m whenever Andrew merges more.
 2026-11-30 | Scheduled reminder (trig_01PjTEaRph6q6vBD8581EDnK) re-verified five UDisc schedules and refreshed last_verified_at; missing Dog Haus Tuesday Dec 1 and Dec 8 added | system
+
+2026-11-29 22:46 PT | Matrix requirement: display must reflect all layers of the song (drums, bass, vocal melody and rhythm, texture, harmony) tightly, and song parts (verse/chorus) must each have a distinct feel that returns with the part; default behavior for all looks; quiet-room pickup acceptable for now | Andrew (plan MATRIX_LAYERS_PLAN_20261129.md)
+2026-11-30 | Cart JSON buffer reduced to 16 KB and heap guard raised to 11.5 KB; Opal guard restarts the cart over UDP after three 503 answers (max 3/h); layer analysis runs on the audio core; unused DMX input removed from the cart build | Claude, root-cause fix for the overnight 503 outage
+2026-11-30 | Flashing the Elite: pause AudioReactive during OTA (tools/fl.sh), otherwise the upload crashes the cart | Claude, measured

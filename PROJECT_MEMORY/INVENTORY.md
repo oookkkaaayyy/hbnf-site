@@ -207,3 +207,5 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 
 - Good Work Site v84 job-search UX is in `becca-site/src.jsx` and `becca-site/style.css`: shared exclusion notice removed; Home search routes to results with search progress/completion feedback. Source commit `d1bfb0f4b169e8f8ca2fd4a394dd66400dff29e4`.
 - 2026-11-29 Cloudflare worker hbnf-positions (workers.dev subdomain azworker), KV hbnf-positions id 1ad6af672f824a6ebc0c2408924bb279, cron */15, endpoints / /log POST /run; seed from localrootsdg.com/hbnf-holes/studio/positions.json
+
+- 2026-11-30 Matrix g122: mc_v3/firmware_g122/ (layer analysis, model, stage, usermod, AR patch, platformio_override, tools fl.sh/sw.sh/swm.sh/oplay.lua/replay.py, Opal guard copy). Mac work/g102_s57 fw_g122..g122g.bin; work/layers (rec, tmp, tools, src_g122*.tgz). Opal /root/hbnf_matrix_guard.sh (503 restart, backup .pre_g122), /tmp/fl.sh, /tmp/sw.sh, /tmp/swm.sh (tmp is lost on Opal reboot; copies in repo). Cart test switches: HBNF lay (stage), ldbg (1 skip FFT, 2 skip analysis), rfake, pin; state HBNF.audio.lay.pu = analysis microseconds per second.
