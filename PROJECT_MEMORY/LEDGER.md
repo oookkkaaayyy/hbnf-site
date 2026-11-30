@@ -440,3 +440,4 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 2026-11-29 | DONE | Builder v61 live; layout guard on lr studio page re-run (result in this session's final reply).
 2026-11-29 | DONE | hbnf-holes index and detail use position-weighted stats (local-roots PR 417, holes.js v=2). Builder v62 live; lr studio guard 0 failures. OPEN: per-player stats by position, page-by-page review of other sites.
 2026-11-29 | DONE | Position pipeline in hbnf-site (apply_positions.py, build_position_stats.py, refresh.py, CI); per-player position-weighted stats on holes page (local-roots holes.js v=3).
+2026-11-29 | DONE | Duplicate hole ids fixed: owner pad/basket merges (data/glow/geometry/aliases.json, from cloud mg.m) now applied in build_hole_stats.py; encyclopedia has merged_ids; builder v63 maps old saved ids. Short 15 to Basket 6 now 18 uses, last Nov 24. Opal holedata v=6. local-roots PR 419, hbnf-site PR 455.
