@@ -72,3 +72,8 @@ Read first: START_HERE.md, OWNER_RULES.md, sessions/2026-11-24_a3_a7_baseline_bl
 3. A4 lead alignment (channels within a frame; none applied).
 4. Superseded bins safe to delete: g82a..g, g82_pad*, g80*, g81a..d.
 5. PR 203 (g78) merge; PR 195 conflicts; PR 210 merge.
+
+## Target positions lane (closed 2026-11-29)
+- Done: active baskets everywhere, position history and alt layer in the builder, position-weighted hole and player stats (builder, holes page, Opal holedata v5), reconciled round positions (timeline model), pipeline integration (apply_positions.py, build_position_stats.py, refresh.py, CI). Details: LANE_B_TARGET_POSITIONS_20261129.md.
+- Owner rule: no polling. When Andrew says baskets moved, read UDisc Map Manager, update data/glow/geometry/udisc_positions.json (active flags), run scripts/glow/refresh.py --lr-dir, add the new round to round_positions.json after it is played, merge both repos, and redeploy Opal holedata.js via build_holedata.py if stats changed.
+- Not done: click-through of HBNF home and profile map views. 8 round holes are best estimates (status unclear).
