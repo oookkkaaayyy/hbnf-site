@@ -449,3 +449,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 - 2026-11-29: v56/v57 builder, guard run on studio; see LANE_B_TARGET_POSITIONS_20261129.md.
 - 2026-11-29 night: v58, cron removed, timeline recon, weighted stats.
 - 2026-11-29 22:40: Opal holedata deployed, guard fixed, v59.
+- 2026-11-29 23:00: builder v59 to v61, guard re-run.

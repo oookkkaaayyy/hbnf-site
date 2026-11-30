@@ -46,3 +46,7 @@ Revert local-roots PRs 407 and 408; hbnf-edge version 07868745-2b47-4bdd-abe1-3d
 - Layout guard changed (owner approved): content-cut-off ignores text that lies fully inside its clipping box when that box sits in a horizontal scroller (checks.js); studio steps pin and pinback are optional (the Locations list is empty after the owner reconciled all review items).
 - Builder v59 (local-roots): CSP connect-src now includes hbnf-positions.azworker.workers.dev (live detection was blocked by CSP before); swap cards wrap instead of ellipsis; undo icon centred; header column width at 400px or less.
 - Owner trigger rule: owner tells Claude when baskets change; Claude reads UDisc Map Manager and updates positions.json, geo.json, worker KV (POST /run).
+
+## Update 2026-11-29 (23:00)
+- Builder v59 to v61 live (local-roots PRs 413 to 415): CSP allows the positions worker, swap cards wrap, map control and legend spacing, pgeo null guard. Layout guard on lr studio page, default viewport set: see LEDGER for the final count.
+- Opal holedata.js v=5 verified served at round.hbnightflyers.com.
