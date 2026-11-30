@@ -204,3 +204,5 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 - Good Work Site icons: `becca-site/public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` (180x180), `icon-192.png`, `icon-512.png`, and `icon-maskable-512.png`; install metadata in `becca-site/index.html` and `becca-site/public/site.webmanifest`. Site v82 source commit `03164d18e8d0d883937459e09c8c8ca22dc40268`.
 
 - Good Work first-use experience: `becca-site/src.jsx` handles onboarding for provisional profiles and the Home résumé-upload next step. Production Site v83 source `7c3430c0417baddb388c0e98206305e1d5f89fea`.
+
+- Good Work Site v84 job-search UX is in `becca-site/src.jsx` and `becca-site/style.css`: shared exclusion notice removed; Home search routes to results with search progress/completion feedback. Source commit `d1bfb0f4b169e8f8ca2fd4a394dd66400dff29e4`.
