@@ -467,3 +467,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-11-30 PT | Cart Matrix | g144-g146 built, flashed. Spotify web player in Chrome needs the prev button twice to return to a track after autoplay moves on. Open: owner to confirm swells, comets, quiet-part pops.
 
 2026-11-30 PT | Cart Matrix | g147 built and flashed: overlay objects are bound one per music layer; open: kernel autonomous drift still untied from layers, section-level structure changes.
+- 2026-11-30 Matrix g147 rejected, g146 rollback, g148 built and flashed (aspect-based layer mapping). INVENTORY and NEXT_SESSION still to update after grading.
