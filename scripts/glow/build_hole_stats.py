@@ -27,11 +27,36 @@ def corr(a, b):
 def r(x, n=3): return None if x is None else round(x, n)
 
 
+def load_aliases():
+    f = os.path.join(ROOT, "data", "glow", "geometry", "aliases.json")
+    return json.load(open(f))["m"] if os.path.exists(f) else {}
+
+
 def build(layouts, scores):
     holes, positions = {}, {}
     layout_summ = {}
+    AL = load_aliases(); merged_ids = {}
+    def canon(i):
+        seen = set()
+        while i in AL and i not in seen:
+            seen.add(i); i = AL[i]
+        return i
+    allp = {}
+    for lay in layouts["layouts"].values():
+        for t in lay["holes"]:
+            q = parse_hole(t); allp[q["pad"]["id"]] = q["pad"]; allp[q["basket"]["id"]] = q["basket"]
+    def merge(p):
+        old = p["hole_id"]
+        for side in ("pad", "basket"):
+            q = p[side]; c = canon(q["id"])
+            if c != q["id"]:
+                p[side] = allp.get(c) or dict(q, id=c)
+        p["hole_id"] = "H:" + p["pad"]["id"][4:] + ">" + p["basket"]["id"][4:]
+        if p["hole_id"] != old:
+            merged_ids[old] = p["hole_id"]
+        return p
     for date, lay in layouts["layouts"].items():
-        parsed = [parse_hole(t) for t in lay["holes"]]
+        parsed = [merge(parse_hole(t)) for t in lay["holes"]]
         guide_par = sum(p["par"] for p in parsed)
         rnd = scores["rounds"].get(date)
         udisc_par = rnd["udisc_total_par"] if rnd else None
@@ -92,18 +117,18 @@ def build(layouts, scores):
     ranked = sorted([h for h in holes.values() if h["stats"]["team_holes"] >= 4], key=lambda h: -h["stats"]["vs_team_avg"])
     for i, h in enumerate(ranked, 1): h["stats"]["difficulty_rank"] = i; h["stats"]["difficulty_of"] = len(ranked)
     for h in holes.values(): h["stats"].setdefault("difficulty_rank", None)
-    return holes, positions, layout_summ
+    return holes, positions, layout_summ, merged_ids
 
 
 def main():
     layouts = json.load(open(os.path.join(D, "layouts.json")))
     scores = json.load(open(os.path.join(D, "scores.json")))
-    holes, positions, layout_summ = build(layouts, scores)
+    holes, positions, layout_summ, merged_ids = build(layouts, scores)
     hl = sorted(holes.values(), key=lambda h: (-h["stats"]["team_holes"], h["hole_id"]))
     enc = {"schema_version": 1, "owner": "claude", "contract": "data/glow/CONTRACT.md",
            "generated_from": ["layouts.json", "scores.json"],
            "scope": "Safari (custom Glow) holes. Skins rounds and standard Main-layout rounds excluded.",
-           "layouts": layout_summ, "unresolved_rounds": layouts.get("unresolved_rounds", {}),
+           "merged_ids": merged_ids, "layouts": layout_summ, "unresolved_rounds": layouts.get("unresolved_rounds", {}),
            "positions": sorted(positions.values(), key=lambda p: p["position_id"]), "holes": hl}
     json.dump(enc, open(os.path.join(D, "hole_encyclopedia.json"), "w"), indent=1, ensure_ascii=False)
     pub = {"v": 1, "rounds": sorted(d for d in scores["rounds"]),

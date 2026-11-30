@@ -151,14 +151,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -172,7 +172,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -207,14 +207,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -235,14 +235,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -256,21 +256,21 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 18,
-      "hole_id": "H:near-pad-10>practice-2",
+      "hole_id": "H:main-10>practice-2",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -561,14 +561,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -582,7 +582,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -617,14 +617,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -645,14 +645,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -666,14 +666,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -697,14 +697,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -718,7 +718,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -753,14 +753,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -781,14 +781,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -802,21 +802,21 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 18,
-      "hole_id": "H:near-pad-10>practice-2",
+      "hole_id": "H:main-10>practice-2",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -833,14 +833,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:near-pad-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -854,7 +854,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -889,14 +889,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:near-pad-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -917,14 +917,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:near-pad-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -938,14 +938,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-corner-practice",
+      "hole_id": "H:main-11>unresolved-corner-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -1977,7 +1977,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 5,
       "rel": 2
@@ -1998,7 +1998,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -2040,7 +2040,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -3749,7 +3749,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -3770,7 +3770,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -3812,7 +3812,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -4653,14 +4653,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -4674,7 +4674,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -4709,14 +4709,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -4737,14 +4737,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -4758,14 +4758,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -4789,14 +4789,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:near-pad-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -4810,7 +4810,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -4845,14 +4845,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:near-pad-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -4873,14 +4873,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:near-pad-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -4894,14 +4894,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-corner-practice",
+      "hole_id": "H:main-11>unresolved-corner-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -5883,14 +5883,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -5904,7 +5904,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -5939,14 +5939,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -5967,14 +5967,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -5988,14 +5988,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -6711,14 +6711,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -6732,7 +6732,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -6767,14 +6767,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -6795,14 +6795,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -6816,14 +6816,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7121,14 +7121,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7142,7 +7142,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7177,14 +7177,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7205,14 +7205,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7226,14 +7226,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -7395,14 +7395,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -7416,7 +7416,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7451,14 +7451,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7479,14 +7479,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7500,14 +7500,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -7531,14 +7531,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:near-pad-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7552,7 +7552,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7587,14 +7587,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:near-pad-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -7615,14 +7615,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:near-pad-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -7636,14 +7636,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-corner-practice",
+      "hole_id": "H:main-11>unresolved-corner-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -9029,14 +9029,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -9050,7 +9050,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -9085,14 +9085,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -9113,14 +9113,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -9134,21 +9134,21 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 18,
-      "hole_id": "H:near-pad-10>practice-2",
+      "hole_id": "H:main-10>practice-2",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -9847,14 +9847,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:near-pad-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -9868,7 +9868,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -9903,14 +9903,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:near-pad-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -9931,14 +9931,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:near-pad-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -9952,14 +9952,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-corner-practice",
+      "hole_id": "H:main-11>unresolved-corner-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -10991,7 +10991,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 4,
       "rel": 1
@@ -11012,7 +11012,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -11054,7 +11054,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -11617,14 +11617,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -11638,7 +11638,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -11673,14 +11673,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -11701,14 +11701,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -11722,14 +11722,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -11891,14 +11891,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -11912,7 +11912,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -11947,14 +11947,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -11975,14 +11975,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -11996,14 +11996,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -12027,14 +12027,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -12048,7 +12048,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -12083,14 +12083,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -12111,14 +12111,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -12132,21 +12132,21 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 18,
-      "hole_id": "H:near-pad-10>practice-2",
+      "hole_id": "H:main-10>practice-2",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -12491,7 +12491,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 5,
       "rel": 2
@@ -12512,7 +12512,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -12554,7 +12554,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -13395,14 +13395,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -13416,7 +13416,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -13451,14 +13451,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -13479,14 +13479,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 4,
       "rel": 1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -13500,14 +13500,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -13725,7 +13725,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 5,
       "rel": 2
@@ -13746,7 +13746,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -13788,7 +13788,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -15497,7 +15497,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -15518,7 +15518,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -15560,7 +15560,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -16729,7 +16729,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -16750,7 +16750,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -16792,7 +16792,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -17083,14 +17083,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:near-pad-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -17104,7 +17104,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -17139,14 +17139,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:near-pad-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -17167,14 +17167,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:near-pad-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -17188,14 +17188,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-corner-practice",
+      "hole_id": "H:main-11>unresolved-corner-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -17819,7 +17819,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 4,
       "rel": 1
@@ -17840,7 +17840,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -17882,7 +17882,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -18855,14 +18855,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -18876,7 +18876,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -18911,14 +18911,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -18939,14 +18939,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -18960,14 +18960,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -18991,14 +18991,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -19012,7 +19012,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -19047,14 +19047,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -19075,14 +19075,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -19096,21 +19096,21 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 18,
-      "hole_id": "H:near-pad-10>practice-2",
+      "hole_id": "H:main-10>practice-2",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -19127,14 +19127,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:near-pad-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -19148,7 +19148,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -19183,14 +19183,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:near-pad-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -19211,14 +19211,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:near-pad-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -19232,14 +19232,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-corner-practice",
+      "hole_id": "H:main-11>unresolved-corner-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -20219,14 +20219,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -20240,7 +20240,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -20275,14 +20275,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -20303,14 +20303,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -20324,14 +20324,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -21039,14 +21039,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -21060,7 +21060,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -21095,14 +21095,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -21123,14 +21123,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -21144,14 +21144,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -21175,14 +21175,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:near-pad-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -21196,7 +21196,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -21231,14 +21231,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:near-pad-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -21259,14 +21259,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:near-pad-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -21280,14 +21280,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-corner-practice",
+      "hole_id": "H:main-11>unresolved-corner-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -22183,7 +22183,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -22204,7 +22204,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -22246,7 +22246,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -22949,14 +22949,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -22970,7 +22970,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -23005,14 +23005,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -23033,14 +23033,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -23054,21 +23054,21 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 18,
-      "hole_id": "H:near-pad-10>practice-2",
+      "hole_id": "H:main-10>practice-2",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -23087,14 +23087,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:near-pad-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -23108,7 +23108,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -23143,14 +23143,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:near-pad-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -23171,14 +23171,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:near-pad-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -23192,14 +23192,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-corner-practice",
+      "hole_id": "H:main-11>unresolved-corner-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -23959,7 +23959,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -23980,7 +23980,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -24022,7 +24022,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -24723,14 +24723,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -24744,7 +24744,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -24779,14 +24779,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -24807,14 +24807,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 4,
       "rel": 1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -24828,14 +24828,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -26011,7 +26011,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 5,
       "rel": 2
@@ -26032,7 +26032,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -26074,7 +26074,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -26229,14 +26229,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -26250,7 +26250,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -26285,14 +26285,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -26313,14 +26313,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -26334,14 +26334,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -27735,14 +27735,14 @@
     "holes": [
      {
       "n": 1,
-      "hole_id": "H:parking-near-pad-10>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 2,
-      "hole_id": "H:main-mod-8>1",
+      "hole_id": "H:main-8>1",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -27756,7 +27756,7 @@
      },
      {
       "n": 4,
-      "hole_id": "H:near-pad-9>17",
+      "hole_id": "H:main-9>17",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -27791,14 +27791,14 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-mod-15>6",
+      "hole_id": "H:short-15>6",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 10,
-      "hole_id": "H:main-mod-18>8",
+      "hole_id": "H:main-18>8",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -27819,14 +27819,14 @@
      },
      {
       "n": 13,
-      "hole_id": "H:main-mod-8>16",
+      "hole_id": "H:main-8>16",
       "par": 3,
       "strokes": 2,
       "rel": -1
      },
      {
       "n": 14,
-      "hole_id": "H:short-mod-17>12",
+      "hole_id": "H:short-17>12",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -27840,14 +27840,14 @@
      },
      {
       "n": 16,
-      "hole_id": "H:short-mod-16>10",
+      "hole_id": "H:short-16>10",
       "par": 3,
       "strokes": 3,
       "rel": 0
      },
      {
       "n": 17,
-      "hole_id": "H:near-pad-11>unresolved-practice",
+      "hole_id": "H:main-11>unresolved-practice",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -28475,7 +28475,7 @@
      },
      {
       "n": 9,
-      "hole_id": "H:short-9>tree-above-9-pad",
+      "hole_id": "H:short-9>hanging-near-pad-9",
       "par": 3,
       "strokes": 3,
       "rel": 0
@@ -28496,7 +28496,7 @@
      },
      {
       "n": 12,
-      "hole_id": "H:sidewalk-by-memorial-basket>7",
+      "hole_id": "H:parking-lot>7",
       "par": 3,
       "strokes": 2,
       "rel": -1
@@ -28538,7 +28538,7 @@
      },
      {
       "n": 18,
-      "hole_id": "H:sidewalk-by-16-basket>practice-1",
+      "hole_id": "H:path-by-16>practice-1",
       "par": 3,
       "strokes": 3,
       "rel": 0

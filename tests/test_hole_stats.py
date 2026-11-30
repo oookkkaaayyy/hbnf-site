@@ -25,7 +25,7 @@ class T(unittest.TestCase):
             self.assertEqual(len({len(t["holes"]) for t in r["teams"]}), 1)
             self.assertEqual(len(r["teams"][0]["holes"]), 18)
     def test_stats_keyed_by_pairing_across_rounds(self):
-        holes, _, _ = build(L, S)
+        holes, _, _, _ = build(L, S)
         h = holes["H:main-1>practice-3"]
         self.assertEqual(h["stats"]["rounds_scored"], 15)
         self.assertEqual(h["stats"]["team_holes"], 88)
@@ -33,10 +33,10 @@ class T(unittest.TestCase):
         for d in S["rounds"]:
             if d not in L["layouts"]: self.assertIn(d, L["unresolved_rounds"])
     def test_par_mismatch_flagged(self):
-        _, _, ls = build(L, S)
+        _, _, ls, _ = build(L, S)
         self.assertFalse(ls["2026-03-03"]["par_reconciled"]); self.assertTrue(ls["2026-11-24"]["par_reconciled"])
     def test_ace_and_pct_bounds(self):
-        holes, _, _ = build(L, S)
+        holes, _, _, _ = build(L, S)
         for h in holes.values():
             s = h["stats"]
             if s["team_holes"]:
