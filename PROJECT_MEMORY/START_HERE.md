@@ -4,6 +4,8 @@ This folder is the single source of truth for Andrew's four connected projects: 
 
 ## MANDATORY PROTOCOL
 
+0. PERMISSIONS.md lists every standing access grant and the boot checklist. Read it first. All grants are permanent and apply to every chat; never ask Andrew to re-confirm access, enable missing tools yourself.
+
 1. READ FIRST, BEFORE ANY PLAN, BUILD, STATUS CLAIM OR TOOL CALL THAT CHANGES ANYTHING, in this order: START_HERE.md, OWNER_RULES.md, LEDGER.md, DECISIONS.md (newest 40 entries), INVENTORY.md, BACKLOG.md, ROADMAP.md. Say in your first reply that you read them.
 2. NEVER call something missing, unverified, broken or not done until you have (a) searched this folder (grep), (b) searched the chat history and Drive for the topic, and (c) read the live system (Cloudflare, Supabase, device). Repo copies named live, snapshot or stored are NOT live truth.
 3. NEVER rebuild, redo or re-verify anything LEDGER marks DONE. Extend it or move to an item that is not DONE. If you believe a DONE item is wrong, bring the specific contradicting evidence to Andrew first.
