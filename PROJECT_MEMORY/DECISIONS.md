@@ -402,3 +402,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-29 | Good Work first-use onboarding | New and provisional member profiles launch guided preference setup; if no résumé is saved, Home makes résumé upload the next step while preserving a path to search without one. Andrew requested a clear guided setup before Becca's rollout.
 
 2026-11-29 | Good Work job results | Never show users counts or explanations for listings withheld by match filters. Find jobs from Home must route to visible results, and the shared flow must provide clear in-progress and completed-search feedback. Andrew reiterated both requirements apply to every profile.
+
+2026-11-29 PT | D&U stencil registration | Owner will center each disc manually on the spindle before application by adjusting until it spins evenly. Any carrier-hole test based on marks made on the disc requires that centering and no disc slippage. Stencil center still needs its own fixed registration to the carrier. Earlier two-dot advice did not state the prerequisite or solve stencil-to-carrier registration; no physical method accepted yet.
