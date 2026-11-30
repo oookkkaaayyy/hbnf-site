@@ -1,13 +1,17 @@
 # Layout Builder map shell and print (2026-11-29)
 
-Repo: local-roots, app/public/hbnf-holes/studio (index.html, studio.js v49, vendor/mapx.js). PRs 396, 398, 399, 400, 401, 402 (397 closed unmerged, superseded).
+Repo: local-roots, app/public/hbnf-holes/studio (index.html, studio.js v52, vendor/mapx.js). PRs 396, 398 to 405 (397 closed unmerged, superseded).
 
-Phone map: collapses only by sheet scroll (compact at scrollTop>24, expands at <=4, debounced); selection no longer pins it small. Default 42/58 split, build 36/64, placement 60/40.
-Full screen: expand button on the map; bottom strip with prev/next arrows, Edit/Done button and 18 hole chips (route and build views). Edit opens the real panel as a bottom sheet above the strip (route view shows only the selected hole editor); map, controls and key offset by --bot. Key wraps inside its frame; chip strip padded so the selected ring is not clipped.
-Map controls match the shared map: round icon buttons, bullseye location, fit icon, Unused toggle inside the key, help "?" popover (pulse dot until first open, localStorage hbnf_maphelp).
+Phone map: slides between sizes (grid-template-rows transition .34s, Leaflet resized per frame); compact at sheet scrollTop>24 with room>280, expands at <=4. Default 42/58 split, build 36/64, placement 60/40.
+Full screen: expand button on the map; bottom strip with prev/next, Edit/Done and 18 hole chips. Edit opens the real panel as a bottom sheet above the strip; #map height:auto with bottom var(--bot) (v52 fix, earlier height:100% ignored the offset). fsFollow refits the map to the selected hole plus any previewed swap after edits, panel resize (ResizeObserver) and renderAll.
+Key: one row (Easier, 3 dots, Harder, Pad, Basket, Overlap; Swap option only while a swap is previewed). legendFit adds .tight/.tighter to hide labels if it would overflow.
+Layers button (stack icon, above fit): popover with Unused spots, Trees, Edit trees. Persisted in localStorage hbnf_layers. Trees drawn near-invisible (scale .5, opacity .4) unless editing. Edit trees: chip with Add (drops at map center), Delete, Done; trees draggable and tappable. Locations tab Trees and OB flow unchanged.
+Hole editor (inlineHtml): Pad/Basket selects, Par segmented, Undo/Earlier/Later/Lock row, Swap carousel (sort chips, search, Untested), stats grid. Card tap or tap a faint candidate line on the map previews the swap (st.ep, purple dashed ghost, one-line deltas) and sticky Apply/Cancel applies it. "Par, order, replace" toggle removed.
+Last used shown as a date (fmtD, e.g. Nov 24) in rows, cards and stats; "Latest" removed.
+Map controls match the shared map: round icon buttons, bullseye location, fit icon, help "?" popover (localStorage hbnf_maphelp).
 Long-press tools: shared MapX copied to vendor/mapx.js (v3, same origin because the pane blocked round.hbnightflyers.com). Drift risk: re-copy if round mapx.js changes.
-Top bar: one row (Cart, base select, Undo, overflow menu with Reset and Copy). Tabs: one row, no caret. Route toolbar: New layout, layout name, Print menu (players' sheet, lights 1 and 2 people).
+Top bar: one row (Cart, base select, Undo, overflow menu with Reset and Copy). Tabs: one row. Route toolbar: New layout, layout name, Print menu.
 Removed: pull and keep tags from the builder; keep class from map pins (hbnf-edge). Live pull tag only in Glow rounds (hbnf-edge 4baf3f5f).
-Print: in-app viewer (iframe) with Back and Print, safe-area top, readable on phone. Letter fit verified by measurement: one-person guide twice per page, two-person guide in two columns, 4-up players' sheet at 10.2in. No instruction text; no start row.
-QA 390x844 (v49): map 320 px expanded, 183 px compact, re-expands on scroll up; edit sheet 342 px; key two rows inside frame.
-Rollback: revert PR 396 to 402 in local-roots.
+Print: in-app viewer (iframe) with Back and Print, safe-area top. Letter fit verified by measurement. No instruction text; no start row.
+QA 390x844 (v52): map 320 px expanded, 183 px compact, animated; key 26 px one row; tree add and delete; full-screen edit sheet with selected hole and swap ghost both above the sheet.
+Rollback: revert PR 396 to 405 in local-roots.
