@@ -465,3 +465,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-11-30 PT | Cart Matrix | g131-g143 built in cloud, flashed via Opal fl.sh. Jump recorder found layer-stage pops at quiet-room toggles and kernel scene switches; fixed with fades and a governor. Never stream frames over websocket (hung cart web server). Spotify Remembrance test run in Chrome. Open: confirm swells by eye.
 
 2026-11-30 PT | Cart Matrix | g144-g146 built, flashed. Spotify web player in Chrome needs the prev button twice to return to a track after autoplay moves on. Open: owner to confirm swells, comets, quiet-part pops.
+
+2026-11-30 PT | Cart Matrix | g147 built and flashed: overlay objects are bound one per music layer; open: kernel autonomous drift still untied from layers, section-level structure changes.
