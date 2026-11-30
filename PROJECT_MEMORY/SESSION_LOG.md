@@ -433,3 +433,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-11-29 PT | Claude.ai | D&U iPhone Disc panel no-scroll fix (local-roots #395 live, verified in production CSS); created PERMISSIONS.md boot checklist; consolidated Claude memory preferences with a top BOOT RULE. Next: confirm on iPhone; check other phone pages for similar inner-scroll caps.
 
 2026-11-29 PT | D&U stencil station | Andrew reports the particle-board stencil carrier made and clamped into the screen-print hinges, hinges mounted to a wood block fixed to the back of the record player, and an approximate spindle-aligned hole drilled. Installed assembly is owner-reported. Hole size, closed height and registration repeatability are unmeasured.
+
+2026-11-29 19:15 PT | Good Work | Deployed Site v82 with brand-correct browser, iOS, and Android install icons. Build config checked against D&U and Vite build passed. Chrome production dashboard, favicon, 180px Apple icon, and web manifest verified. No profile, backend, or email changes. Next: none for this icon correction.
