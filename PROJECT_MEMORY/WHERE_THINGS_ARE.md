@@ -58,3 +58,11 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Opal netwatch patch | Opal 192.168.77.1 | /root/hbnf_netwatch.sh, backup .bak_20261124, health log /root/hbnf_health.log, syslog /root/syslog.persist | 2026-11-24 | ssh with work/opal_patch/keys/opal_id (ssh-rsa) | cp backup back, /etc/init.d/hbnf-netwatch restart |
 | Cart config backups | Mac | ~/local-roots/work/elite_cfg_pre_g75a.json, elite_cfg_pre_g75_ab.json | AGC0 gain20 squelch3 | file | POST /json/cfg |
 - Cart matrix g80/g81 work (2026-11-24): session note PROJECT_MEMORY/sessions/2026-11-24_a3_a7_baseline_blocked.md (PR 210); Mac sources and binaries under ~/local-roots/work/elite_618wl_prep/src_g27 and ~/local-roots/work/matrix_tuning/g75/g80_src; rollback matrix_elite_g79c.bin.
+
+## Target positions (2026-11-29)
+| what | host | location | version | retrieve | rollback |
+|---|---|---|---|---|---|
+| positions.json, round_positions.json, geo.json | local-roots (public) | app/public/hbnf-holes/studio/ | builder v54 | git | revert PRs 407, 408 |
+| Position sync worker | Cloudflare hbnf-positions | KV 1ad6af67...; https://hbnf-positions.azworker.workers.dev/ | cron */15 | GET /, /log | delete worker |
+| hbnf-edge holemap variant patch | Cloudflare hbnf-edge | patch_home.mjs pairs (VP) | b0167baa-6fd1-40c6-992d-51a81a3191ff | content/v2 | 07868745-2b47-4bdd-abe1-3dbf2b023511 |
+| Note | hbnf-site | PROJECT_MEMORY/LANE_B_TARGET_POSITIONS_20261129.md | | git | n/a |

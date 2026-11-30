@@ -1,0 +1,30 @@
+# TARGET POSITIONS (A/B/C... per hole) 2026-11-29
+
+Problem: every hole has several UDisc target positions (letters A to E, plus Glo temporaries) and the baskets move every few weeks. Layout Builder, geo.json and the hole encyclopedia kept one basket per number, so current maps and every historical map could show the wrong position.
+
+## Data
+- Source of truth for coordinates and Active flags: UDisc Map Manager (Advanced coordinates), read 2026-11-29, no edits made. Coordinates equal PROJECT_MEMORY/course_geometry/points_partial.csv (read 2026-11-24).
+- Active now: 1 C, 2 B, 3 C, 4 B, 5 A, 6 B, 7 B, 8 A, 9 D, 10 A, 11 A, 12 A, 13 B, 14 A, 15 B, 16 C, 17 C, 18 B. Cross-checked against the public Main and Short Tees layout hole distances (all 36 agree).
+- local-roots app/public/hbnf-holes/studio/positions.json: holes, tees, targets, active map, history per hole.
+- studio/round_positions.json: per round date and layout hole, the target position resolved by matching the UDisc event hole distance (event leaderboard view=scores) to tee-to-target distance. Status values: verified (one position within 6 ft), distance-best, inferred (ambiguous, chosen from neighbouring rounds), ambiguous, no-match (no current UDisc position matches; likely a position or tee that no longer exists or an approximate special pad), n/a (practice or non-numbered basket). Counts: verified 191, distance-best 16, inferred 11, ambiguous 5, no-match 28. Never guessed beyond these; unresolved rounds show no letter.
+- studio/geo.json: numbered baskets now point at the active node; 103 nodes; geo.active and geo.alts added. 57 pad>basket combos changed.
+- UDisc event ids for all past Glow rounds: league manage/events/all?status=past&page=N (page 1 to 2). Distances per hole come from /events/<id>/leaderboard?view=scores.
+
+## Builder (local-roots PR 407, 408; studio.js v54)
+- History detail shows UDisc length and Target letter per hole; the history ghost map draws each round's resolved basket (slot.bk, pgeo()).
+- Layers popover: Other basket positions (default off), small lettered rings.
+- liveAct(): on load fetches the sync worker and applies the live active map in place (geo b, d, pred, alts), 2.5 s timeout, static files as fallback.
+
+## Change detection (no login needed)
+- Cloudflare worker hbnf-positions (account e3bc6b78...), KV namespace hbnf-positions (1ad6af67...), cron every 15 min, https://hbnf-positions.azworker.workers.dev/ (positions, checked, unmatched), /log, POST /run.
+- Method: public course page udisc.com/courses/huntington-beach-central-park-A9Fe embeds the Main and Short Tees layouts with per-hole feet, which UDisc updates automatically from the active positions. Worker decodes the turbo-stream, matches each hole to the target whose tee distance is within 9 ft for both layouts, writes changes and a log. Unknown distances (a new or moved position) are logged once as unmatched; coordinates for a new position must then be read from UDisc Advanced options and added to positions.json.
+- Seed: localrootsdg.com/hbnf-holes/studio/positions.json (read on first run only).
+- Round pages: holemap already gets live layout coordinates from UDisc via hbnf-udisc-layout. hbnf-edge patchHolemap now also indexes every variant coordinate (VP) so library stats match whichever position is active. hbnf-edge version b0167baa-6fd1-40c6-992d-51a81a3191ff; previous 07868745-2b47-4bdd-abe1-3dbf2b023511.
+
+## Not done / limits
+- Hole statistics in the encyclopedia and holedata.js still pool all positions of one basket number (per pad>basket combo); per-position stats need a split of scores by resolved position.
+- holedata.js on round.hbnightflyers.com is served from Mission Control (Opal) and was not redeployed; the edge patch covers matching.
+- Supabase tables for positions were not created (the Supabase server asked for an approval nobody answered); KV is the store.
+
+## Rollback
+Revert local-roots PRs 407 and 408; hbnf-edge version 07868745-2b47-4bdd-abe1-3dbf2b023511; delete worker hbnf-positions.

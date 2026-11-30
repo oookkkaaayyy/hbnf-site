@@ -206,3 +206,4 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 - Good Work first-use experience: `becca-site/src.jsx` handles onboarding for provisional profiles and the Home résumé-upload next step. Production Site v83 source `7c3430c0417baddb388c0e98206305e1d5f89fea`.
 
 - Good Work Site v84 job-search UX is in `becca-site/src.jsx` and `becca-site/style.css`: shared exclusion notice removed; Home search routes to results with search progress/completion feedback. Source commit `d1bfb0f4b169e8f8ca2fd4a394dd66400dff29e4`.
+- 2026-11-29 Cloudflare worker hbnf-positions (workers.dev subdomain azworker), KV hbnf-positions id 1ad6af672f824a6ebc0c2408924bb279, cron */15, endpoints / /log POST /run; seed from localrootsdg.com/hbnf-holes/studio/positions.json
