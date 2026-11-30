@@ -9,6 +9,12 @@ Backend DONE on D&U: job_search schema and 12 job_search functions (anon and pub
 Rollback for HBNF cleanup: function definitions are recoverable from D&U (ported copies) and from HBNF supabase_migrations history; data from schema job_search_retired_20261128.
 PENDING: the first D&U digest send has not occurred because no profiles are opted in; latest read-only check showed 0 enabled profiles and 0 dispatches in 24 hours. Do not send a test digest.
 
+## 2026-11-30 Matrix layered response g122g (cart lane; details MATRIX_LAYERS_G122_20261130.md)
+- LIVE on the Elite: g122g (fw string "g122g"), cart left ALL OFF, matrix/aux brightness memory 255, layout 32x16, heap about 33 KB idle. Default behavior for all 28 looks in music mode: six-layer listening (kick, bass, snare, hats, vocal, harmony) with a learned model, per-layer visual roles, song-part memory (returning part gets its look back). Quiet-room ambient unchanged (layer stage off in virtual mode).
+- FIXED: overnight g121h heap starvation made the cart answer 503 to everything from about 01:48 PT (Mission Control dead). Root cause: 32 KB static JSON buffer plus new layer buffers left about 12 KB free. JSON buffer now 16 KB, heap guard at 11.5 KB, Opal guard restarts a deaf cart over UDP (port 21324 {"rb":true}), analysis moved to core 0, kernel 16 in IRAM, DMX input removed.
+- OPEN: music-mode fps 25 to 39 (looks 19 and 21 about 18, look 1 about 25) under the 33 fps rule; part churn in the first 20 s of a clip; vocal level saturates high (onsets and register carry the vocal motion); live acoustic pass not done (mic read silence at 17%: speakers likely not receiving audio); owner eyes-on.
+- Rollback: fw_g122e.bin or fw_g120.bin (Mac work/g102_s57) with mc_v3/firmware_g122/tools/fl.sh on the Opal.
+
 ## 2026-11-29 D&U iPhone Disc panel and boot/permissions fix (DONE)
 - local-roots PR #395 (merge fd0b0a2) live: skin.css .dscroll no longer capped at 30vh; Match from photo visible without scrolling at 430x790 mobile render; production CSS verified (index-CIEKAD0M.css has max-height:none). PR #394 edited dead ui.css, reverted. Not yet confirmed on Andrew's iPhone.
 - PERMISSIONS.md added (standing grants and boot checklist); START_HERE step 0; AGENTS.md pointer.

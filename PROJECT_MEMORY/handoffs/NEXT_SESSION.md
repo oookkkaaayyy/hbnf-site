@@ -1,3 +1,8 @@
+# NEXT SESSION HANDOFF (2026-11-30 07:50 PT, Matrix layers)
+Cart runs g122g, all off. Read MATRIX_LAYERS_G122_20261130.md. Open in order: (1) music-mode fps on looks 19, 21, 1 (stage and analysis each cost 3 to 5 fps; options: half-rate model features, cheaper stage on heavy looks); (2) live acoustic pass at course-like volume with the owner told the conditions first (check the JBL speakers actually play: mic read silence at 17% on 2026-11-30); (3) vocal level gating and part churn tuning on the 14-track capture; (4) owner eyes-on. Flash only with tools/fl.sh.
+
+----- earlier handoffs -----
+
 # NEXT SESSION HANDOFF (2026-11-28 20:45 PT)
 Done this session (do not rebuild): Good Work on D&U (live, HBNF copy retired), Opal poll backoff, Cloudflare cart redirect, HBNF search_path fix, Layout Builder v40. Notes: GOOD_WORK_MIGRATION_20261128.md, USAGE_AUDIT_20261128.md, OPEN_ITEMS_AUDIT_20261128.md, LAYOUT_BUILDER_V40_20261128.md.
 OPEN: measure HBNF request rate about 24 h after 2026-11-28 19:41 PT (target under 25,000/day), then decide on browser polling and worker udisc cron cuts after the Dec 1 round; first D&U digest send (daily_email_dispatches still 0); ChatGPT Good Work reconcile report; MC v106 PR 388 and PR 364 unmerged; Layout Builder #339 awaiting owner grading; owner phone test of map long-press and location; drop job_search_retired_20261128 about 2026-12-28; remove HBNF Edge Function job-search-ingest-public in dashboard.

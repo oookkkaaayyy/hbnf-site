@@ -4,7 +4,8 @@ Format: what | host | location | hash or version | how to retrieve | rollback. C
 ## Cart firmware (Mac, ~/local-roots/work/elite_618wl_prep/src_g27/ unless noted)
 | what | host | location | version | retrieve | rollback |
 |---|---|---|---|---|---|
-| Live matrix firmware | cart Elite | flashed g74e (reports fw "g73"); OTA limit 1,572,864 B, build 1,564,992 B | g74e | Mac: .pio build at ~/g28_build/W/.pio/build/hbnf_elite_slim2/firmware.bin | matrix_elite_g73_candidate.bin |
+| Live matrix firmware (2026-11-30) | cart Elite | g122g, fw string "g122g"; Mac work/g102_s57/fw_g122g.bin md5 2193e1d8 | g122g | Mac | fw_g122e.bin, fw_g120.bin via mc_v3/firmware_g122/tools/fl.sh |
+| Older live matrix firmware row | cart Elite | flashed g74e (reports fw "g73"); OTA limit 1,572,864 B, build 1,564,992 B | g74e | Mac: .pio build at ~/g28_build/W/.pio/build/hbnf_elite_slim2/firmware.bin | matrix_elite_g73_candidate.bin |
 | Candidate bins | Mac | matrix_elite_g74_candidate.bin, g74c, g74d, g74e | g74* | same folder | g73 bin above |
 | Firmware sources | GitHub | hbnf-site mc_v3/firmware_g60/ (audio_reactive_g74.patch.py, hbnf_structure.h, usermod_g60.cpp, hbnf_games.h, hbnf_subjects.h) | main | git | n/a |
 | Cart config backups | Mac ~/local-roots/work | elite_cfg_pre_g74.json, _g74_flash, _g74c, _g74d; elite_cfg_live_before_ddp_restore_20261121.json; aux_cfg_live_20261121.json | | Mac | POST /json/cfg |

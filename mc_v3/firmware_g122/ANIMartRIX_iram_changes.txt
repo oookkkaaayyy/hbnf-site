@@ -1,0 +1,3 @@
+751:IRAM_ATTR void Ripple_Interference() {
+1969:void Polar_Waves() { // nice one
+637:    #define JSON_BUFFER_SIZE 16384   // HBNF g122g: was 32767; largest doc here is about 9 KB; frees 16 KB of heap

@@ -1,0 +1,1 @@
+{"um": {"AudioReactive": {"enabled": true, "add-palettes": false, "analogmic": {"pin": -1}, "digitalmic": {"type": 5, "pin": [32, 15, -1, -1]}, "config": {"squelch": 12, "gain": 20, "AGC": 3}, "frequency": {"scale": 0}, "dynamics": {"limiter": true, "rise": 20, "fall": 150}, "sync": {"port": 11988, "mode": 0}}}}

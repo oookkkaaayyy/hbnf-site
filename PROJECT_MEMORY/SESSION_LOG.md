@@ -454,3 +454,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 - 2026-11-29 23:40: positions moved into pipeline; per-player weighted stats.
 - 2026-11-29 23:50: alias merge in pipeline, builder v63, holes page and Opal holedata v6 regenerated.
 - 2026-11-30 02:15 PT: LR re-verification of five UDisc schedules, two Dog Haus Tuesday events added; see LEDGER.
+
+2026-11-30 07:50 PT | Claude | Matrix layers: found cart deaf (503) after overnight g121h, restarted via UDP, built and flashed g122 to g122g (heap, guard, core-0 analysis, IRAM kernel 16, faster model/stage), quiet and music fps sweeps, Opal guard 503 restart, sources to mc_v3/firmware_g122. Open: music-mode fps on looks 1/19/21, part churn, lead gating, live acoustic pass and owner eyes-on. Cart all off.
