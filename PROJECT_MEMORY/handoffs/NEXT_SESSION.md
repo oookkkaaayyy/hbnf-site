@@ -83,3 +83,6 @@ Read first: START_HERE.md, OWNER_RULES.md, sessions/2026-11-24_a3_a7_baseline_bl
 - Owner rule: no polling. When Andrew says baskets moved, read UDisc Map Manager, update data/glow/geometry/udisc_positions.json (active flags), run scripts/glow/refresh.py --lr-dir, add the new round to round_positions.json after it is played, merge both repos, and redeploy Opal holedata.js via build_holedata.py if stats changed.
 - Alias rule: refresh data/glow/geometry/aliases.json from cloud mg.m after owner merges, then refresh.py.
 - Not done: click-through of HBNF home and profile map views. 8 round holes are best estimates (status unclear).
+
+## 2026-11-30 update
+Live fw g125. Next: tune per-look weights by ear/live, mood-driven palette/speed, build/drop anticipation, check second track part detection. Test method: Mac afplay work/layers/rec/test_live1.wav + Opal /tmp/lg.sh N (Mac runner mac_inbox).

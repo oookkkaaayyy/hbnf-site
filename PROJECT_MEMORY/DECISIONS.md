@@ -418,3 +418,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-29 22:46 PT | Matrix requirement: display must reflect all layers of the song (drums, bass, vocal melody and rhythm, texture, harmony) tightly, and song parts (verse/chorus) must each have a distinct feel that returns with the part; default behavior for all looks; quiet-room pickup acceptable for now | Andrew (plan MATRIX_LAYERS_PLAN_20261129.md)
 2026-11-30 | Cart JSON buffer reduced to 16 KB and heap guard raised to 11.5 KB; Opal guard restarts the cart over UDP after three 503 answers (max 3/h); layer analysis runs on the audio core; unused DMX input removed from the cart build | Claude, root-cause fix for the overnight 503 outage
 2026-11-30 | Flashing the Elite: pause AudioReactive during OTA (tools/fl.sh), otherwise the upload crashes the cart | Claude, measured
+
+2026-11-30 PT | Cart Matrix | Owner approved plan and told Claude to maximize nuance: chose kernel-cost cuts over frame-rate exceptions, vocal presence gate, per-look layer weights with part-index mood shifts; squelch 5 for 17-40% speaker volume.
