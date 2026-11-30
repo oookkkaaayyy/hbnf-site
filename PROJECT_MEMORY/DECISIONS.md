@@ -424,3 +424,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-30 PT | Cart Matrix | Part tuning is validated offline with hostsim on the capture before any flash; sweeps/replays only when owner is not watching the cart.
 
 2026-11-30 PT | Cart Matrix | Owner: layers modulate details within the continuous subject; never blasts. Applies to all layer-stage work (OWNER_RULES candidate).
+
+2026-11-30 PT | Cart Matrix | Owner: each layer needs its own identifiable visual object; motion over brightness; keep cart at full brightness while he watches; run tests only when he is not at the cart.
