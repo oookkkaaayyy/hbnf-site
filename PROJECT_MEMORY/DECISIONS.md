@@ -428,3 +428,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-30 PT | Cart Matrix | Owner: each layer needs its own identifiable visual object; motion over brightness; keep cart at full brightness while he watches; run tests only when he is not at the cart.
 
 2026-11-30 PT | Cart Matrix | Owner: one fast layer does not mean a fast song; tempo and intensity come from all layers together; build-ups get bigger, intense parts look more intense; no pops in quiet parts; fluid motion is the universal default. Implemented as LayerOut.inten plus continuity governor (g135-g143).
+- 2026-11-30 DECISION (owner): no permanently assigned visual subjects per music layer; layers drive ASPECTS of each look's own animation, never hit-driven flashes or jumps; intense moments may be intense but never glitchy. No ready-made stem-level system exists for WLED/ESP32; on-device layer analysis stays.
