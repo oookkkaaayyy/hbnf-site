@@ -451,3 +451,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 - 2026-11-29 22:40: Opal holedata deployed, guard fixed, v59.
 - 2026-11-29 23:00: builder v59 to v61, guard re-run.
 - 2026-11-29 23:10: holes page weighted stats, v62.
+- 2026-11-29 23:40: positions moved into pipeline; per-player weighted stats.
