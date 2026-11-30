@@ -202,3 +202,5 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 - 2026-11-29 PT | D&U stencil station | Record player with rear wood block, installed screen-print hinges, clamped particle-board carrier with approximate spindle access hole. Owner report in alignment conversation.
 
 - Good Work Site icons: `becca-site/public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` (180x180), `icon-192.png`, `icon-512.png`, and `icon-maskable-512.png`; install metadata in `becca-site/index.html` and `becca-site/public/site.webmanifest`. Site v82 source commit `03164d18e8d0d883937459e09c8c8ca22dc40268`.
+
+- Good Work first-use experience: `becca-site/src.jsx` handles onboarding for provisional profiles and the Home résumé-upload next step. Production Site v83 source `7c3430c0417baddb388c0e98206305e1d5f89fea`.
