@@ -394,3 +394,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 2026-11-29 | Process | Andrew: "when I start a new chat, you clearly do not, by default, get yourself up to speed... Any given chat should function as a natural continuation of any/all previous ones"; access grants are permanent and must not be re-negotiated. Added PERMISSIONS.md with boot checklist, START_HERE step 0, AGENTS.md pointer, memory BOOT RULE. Also: approved running the local-roots deploy himself (merge auto-deploys).
 2026-11-29 | D&U | Match from photo must be visible on iPhone without scrolling; fixed by removing skin.css 30vh cap on .dscroll (PR #395, merge fd0b0a2). PR #394 edited a dead file (ui.css) and was reverted in #395.
+
+2026-11-29 PT | D&U stencil station | Andrew reports the particle-board stencil carrier made and clamped into the screen-print hinges, hinges mounted to a wood block fixed to the back of the record player, and an approximate spindle-aligned hole drilled. Installed assembly is owner-reported. Hole size, closed height and registration repeatability are unmeasured.
