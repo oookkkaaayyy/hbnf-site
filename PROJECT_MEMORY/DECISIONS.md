@@ -412,3 +412,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-11-29: Position store is worker hbnf-positions KV; Supabase tables dropped.
 - 2026-11-29: Positions worker is on-demand only (no cron). Round positions reconciled by timeline model, Claude owns reconciliation. Stats are position-weighted estimates.
 - 2026-11-29: Guard content-cut-off ignores scrolled-out text inside scrollers; studio pin steps optional. Owner approved.
+- 2026-11-29: Merged pads/baskets (modified, near-pad, sidewalk etc.) share one hole id at pipeline level via aliases.json; refresh aliases.json from Supabase hbnf_studio_state layout-builder data.mg.m whenever Andrew merges more.
