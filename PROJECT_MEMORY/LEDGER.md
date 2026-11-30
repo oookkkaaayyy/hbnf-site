@@ -452,3 +452,10 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - Re-read the five UDisc schedules (Dog Haus Tuesday tags, Dog Haus Wednesday dubs, Solo Dubs, Tuesday Glow at Truxtun, Lake Forest). Dates and times match the database for Dec 2026 onward, except Dog Haus Tuesday tags Dec 1 and Dec 8, which UDisc lists as upcoming and the database lacked. Added both (published, with UDisc source rows), project wtymjxscneufjlkkywyg.
 - last_verified_at set to now for every upcoming row of the five series (29 rows plus the two new). Truxtun page also lists "Heritage DGC Weekly" entries marked Canceled on the same dates; not imported.
 - Not re-verified: the other LR events published 2026-11-17 outside these five series.
+
+## 2026-11-30 09:20 PT: evidence refresh run (scheduled)
+- lr_integrity_watch(true) on wtymjxscneufjlkkywyg dispatched (request_id 2924); result is async, not read back.
+- lr_review_queue open: 124 (112 event_field_verification: 64 low, 32 medium, 16 high; 5 event_completeness_gap incl. 2 high; 1 series_evidence_missing high; others low or medium singles). Not worked through.
+- Glow automation (project phcpbvuqibyarpfrftgx): week 2026-11-24 present, scoresLocked true, UDisc sync stored, event hb-glow-doubles-wHLqmp, 8 players; week 2026-12-01 created (event hb-glow-doubles-1ff5RM, 0 players, not locked). hbnf_consistency_log is empty (no incidents).
+- Field evidence: refreshed verified_at and 14-day expiry for start_date, start_time_local, course_name on upcoming rows of the five UDisc series, after re-reading their schedules today.
+- Still expiring within 72 h and NOT refreshed: hbnf-glow series (UDisc event page hb-glow-doubles-1ff5RM and hb-glow-doubles-wHLqmp, hbnightflyers.com) and oak-grove-howards-weekly (oakgrovediscgolf.com). Fetch tool hit the usage limit (resets 11:10 PT) before these pages could be re-read.
