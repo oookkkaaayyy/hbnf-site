@@ -171,6 +171,7 @@ export function collect(cfg) {
       if (cs.overflowX === 'hidden' || cs.overflowX === 'clip' || cs.overflowY === 'hidden' || cs.overflowY === 'clip') { hidden = true; break; }
       p = boxParent(p);
     }
+    if (hidden) { const pr = p.getBoundingClientRect(), tr = t.rect; if (tr.left >= pr.left - 1 && tr.right <= pr.right + 1 && tr.top >= pr.top - 1 && tr.bottom <= pr.bottom + 1 && hasScrollAncestorUntil(p, document.documentElement, 'x')) hidden = false; }
     if (hidden) add('content-cut-off', t.el, 'text "' + t.text + '" is entirely cut off by ' + sel(p), [t.rect, p.getBoundingClientRect()]);
   }
   // controls whose own scroll size exceeds their box
