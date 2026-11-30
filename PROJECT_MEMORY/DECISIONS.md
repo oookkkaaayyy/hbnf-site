@@ -420,3 +420,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-30 | Flashing the Elite: pause AudioReactive during OTA (tools/fl.sh), otherwise the upload crashes the cart | Claude, measured
 
 2026-11-30 PT | Cart Matrix | Owner approved plan and told Claude to maximize nuance: chose kernel-cost cuts over frame-rate exceptions, vocal presence gate, per-look layer weights with part-index mood shifts; squelch 5 for 17-40% speaker volume.
+
+2026-11-30 PT | Cart Matrix | Part tuning is validated offline with hostsim on the capture before any flash; sweeps/replays only when owner is not watching the cart.
