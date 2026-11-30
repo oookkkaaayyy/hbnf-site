@@ -1,0 +1,19 @@
+{
+ "note": "Owner merges from the Layout Builder cloud state (hbnf_studio_state layout-builder, data.mg.m), snapshot 2026-11-29. Merged pads and baskets count as one place in hole ids, usage and statistics. Refresh from the cloud state when the owner merges more.",
+ "m": {
+  "pad:main-mod-8": "pad:main-8",
+  "pad:near-pad-8": "pad:main-8",
+  "pad:near-pad-9": "pad:main-9",
+  "pad:main-mod-18": "pad:main-18",
+  "pad:near-pad-10": "pad:main-10",
+  "pad:near-pad-11": "pad:main-11",
+  "pad:near-pad-18": "pad:main-18",
+  "pad:short-mod-15": "pad:short-15",
+  "pad:short-mod-16": "pad:short-16",
+  "pad:short-mod-17": "pad:short-17",
+  "bsk:tree-above-9-pad": "bsk:hanging-near-pad-9",
+  "pad:parking-near-pad-10": "pad:parking-lot",
+  "pad:sidewalk-by-16-basket": "pad:path-by-16",
+  "pad:sidewalk-by-memorial-basket": "pad:parking-lot"
+ }
+}
