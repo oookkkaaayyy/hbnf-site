@@ -439,3 +439,4 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 2026-11-29 | DONE | Opal holedata.js position-weighted and deployed (v=5); guard cut-off check fixed; builder v59 (CSP fix for positions worker).
 2026-11-29 | DONE | Builder v61 live; layout guard on lr studio page re-run (result in this session's final reply).
 2026-11-29 | DONE | hbnf-holes index and detail use position-weighted stats (local-roots PR 417, holes.js v=2). Builder v62 live; lr studio guard 0 failures. OPEN: per-player stats by position, page-by-page review of other sites.
+2026-11-29 | DONE | Position pipeline in hbnf-site (apply_positions.py, build_position_stats.py, refresh.py, CI); per-player position-weighted stats on holes page (local-roots holes.js v=3).
