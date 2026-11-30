@@ -409,3 +409,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-29 | Target positions: UDisc active positions per hole are now the basket coordinates everywhere; historical rounds resolve the position by matching UDisc event hole distances; change detection via Cloudflare worker hbnf-positions (public course layouts, KV, 15 min cron), no login, no Claude usage; Supabase tables skipped because the server approval prompt went unanswered | Andrew delegated, Claude decided
 
 2026-11-29 PT | D&U build guidance | Follow Andrew’s instruction to inspect supplied hardware photos before writing a construction guide. Ask about any photo detail that affects the build instead of assuming. If the image cannot be opened, state that and request a viewable export.
+- 2026-11-29: Position store is worker hbnf-positions KV; Supabase tables dropped.

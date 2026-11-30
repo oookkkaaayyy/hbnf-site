@@ -28,3 +28,9 @@ Problem: every hole has several UDisc target positions (letters A to E, plus Glo
 
 ## Rollback
 Revert local-roots PRs 407 and 408; hbnf-edge version 07868745-2b47-4bdd-abe1-3dbf2b023511; delete worker hbnf-positions.
+
+## Update 2026-11-29 (late)
+- Correction: Supabase tables for positions were created then dropped. The store is the KV of worker hbnf-positions (cron every 15 min). No Supabase tables are used.
+- Builder v56: position_stats.json plus a by-target score row in hole detail. v57: legend fit order, swap card overflow (local-roots PR 411).
+- Layout guard (lr, studio page): remaining content-cut-off findings are swap-list cards scrolled out of view inside the horizontal scroller .swc. The guard treats them as cut off by the card or its span (overflow hidden for ellipsis). Not fixed: needs a guard heuristic change (shared) or a card layout change. Owner approval not yet requested.
+- Open: Opal holedata.js single-point baskets (edge patch covers matching), unresolved round holes pending owner reconciliation (6 ambiguous, 15 no-match, 23 nearest, 10 inferred).

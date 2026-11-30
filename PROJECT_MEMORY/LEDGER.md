@@ -434,3 +434,4 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 
 ## D&U photo-based build guidance
 - 2026-11-29 PT: For hardware/build guidance based on owner-supplied photos, inspect the actual images first. If a visually unclear detail could change the construction steps, ask Andrew to clarify before writing the guide. Do not fill gaps in photo evidence with assumed hardware geometry. Current uploaded IMG_3788.DNG, IMG_3789.DNG, and IMG_3790.DNG were located in Library, but the image reader returned no native pixels and the signed-file host could not resolve in this runtime. No visual inspection or hardware assessment was made; a JPEG/PNG/HEIC copy is needed before a complete guide can be grounded in the photos.
+- 2026-11-29: Builder v56/v57 (per-position stats, legend order). Positions store is worker KV, not Supabase. Guard findings on swap cards open.
