@@ -9,6 +9,10 @@ Backend DONE on D&U: job_search schema and 12 job_search functions (anon and pub
 Rollback for HBNF cleanup: function definitions are recoverable from D&U (ported copies) and from HBNF supabase_migrations history; data from schema job_search_retired_20261128.
 PENDING: the first D&U digest send has not occurred because no profiles are opted in; latest read-only check showed 0 enabled profiles and 0 dispatches in 24 hours. Do not send a test digest.
 
+## 2026-11-29 D&U iPhone Disc panel and boot/permissions fix (DONE)
+- local-roots PR #395 (merge fd0b0a2) live: skin.css .dscroll no longer capped at 30vh; Match from photo visible without scrolling at 430x790 mobile render; production CSS verified (index-CIEKAD0M.css has max-height:none). PR #394 edited dead ui.css, reverted. Not yet confirmed on Andrew's iPhone.
+- PERMISSIONS.md added (standing grants and boot checklist); START_HERE step 0; AGENTS.md pointer.
+
 ## 2026-11-28 Good Work Site v58/v59 release
 - DONE: v58 removed the stale Vault-based daily-email readiness gate from Preferences. The controls now read and save the existing preference without that extra RPC. v59 fixes the owner profile selector being clipped on mobile. Neither release changes backend settings.
 - VERIFIED: Site v59 deployed successfully to goodworkgreatjob.com. Source ee209f891e5d5012fd33f364f8c31085fdc65b8e; deployment appgdep_6b0bb812c6888191b2a388d226d972c4. Rollback: saved Site v57 appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_b30fc448f29c81918b14290c60fcba9c. npm test 32/32; production build passed; git diff --check passed. Production owner dashboard and Owner Console opened; console showed 28 listings. Existing owner sign-in email/link and resume upload were verified on v57 immediately before these UI-only releases. Feedback was set to Maybe and reset to no feedback on the owner's test profile; counts returned to 3 to review, 0 interested, 0 maybe, 0 passed. Daily email remained unchecked at 08:00. Desktop and 390px mobile views checked; mobile has zero horizontal overflow and the profile selector fits fully.
