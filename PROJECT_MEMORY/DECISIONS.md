@@ -398,3 +398,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-29 PT | D&U stencil station | Andrew reports the particle-board stencil carrier made and clamped into the screen-print hinges, hinges mounted to a wood block fixed to the back of the record player, and an approximate spindle-aligned hole drilled. Installed assembly is owner-reported. Hole size, closed height and registration repeatability are unmeasured.
 
 2026-11-29 | Good Work Site icon correction | Preserve the established Good Work navy and gold checkmark across browser favicon, iOS home screen, and Android install icons; use explicit platform metadata and a dedicated maskable asset. Andrew requested the correction before rollout.
+
+2026-11-29 | Good Work first-use onboarding | New and provisional member profiles launch guided preference setup; if no résumé is saved, Home makes résumé upload the next step while preserving a path to search without one. Andrew requested a clear guided setup before Becca's rollout.
