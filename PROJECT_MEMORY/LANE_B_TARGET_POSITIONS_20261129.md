@@ -50,3 +50,9 @@ Revert local-roots PRs 407 and 408; hbnf-edge version 07868745-2b47-4bdd-abe1-3d
 ## Update 2026-11-29 (23:00)
 - Builder v59 to v61 live (local-roots PRs 413 to 415): CSP allows the positions worker, swap cards wrap, map control and legend spacing, pgeo null guard. Layout guard on lr studio page, default viewport set: see LEDGER for the final count.
 - Opal holedata.js v=5 verified served at round.hbnightflyers.com.
+
+## Update 2026-11-29 (23:40) pipeline
+- The position work now lives in the stats pipeline so refresh.py cannot overwrite it. Inputs stored: data/glow/geometry/udisc_positions.json (UDisc tees, targets, active flags; update this when baskets move), data/glow/stats/round_positions.json (reconciled position per round hole; add new rounds via the recon method in PROJECT_MEMORY/tools_positions). Scripts: apply_positions.py (active baskets into studio_geo.json), build_position_stats.py (position_stats.json incl. per-player estimates, and history). refresh.py runs both and mirrors position_stats.json, round_positions.json, positions.json to local-roots studio/. CI step in glow-stats.yml checks the outputs are committed.
+- Before this, a refresh.py run would have reverted 57 baskets to the old single point in geo.json.
+- A round with no entry in round_positions.json counts at weight 0.5 until resolved.
+- Holes page shows position-weighted player to-par values.

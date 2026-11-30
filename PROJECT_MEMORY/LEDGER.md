@@ -438,3 +438,4 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 2026-11-29 | DONE | Builder v58 timeline-reconciled positions and position-weighted stats; cron removed from hbnf-positions (local-roots PR 412). OPEN: Opal holedata.js, guard swap-card findings.
 2026-11-29 | DONE | Opal holedata.js position-weighted and deployed (v=5); guard cut-off check fixed; builder v59 (CSP fix for positions worker).
 2026-11-29 | DONE | Builder v61 live; layout guard on lr studio page re-run (result in this session's final reply).
+2026-11-29 | DONE | Position pipeline in hbnf-site (apply_positions.py, build_position_stats.py, refresh.py, CI); per-player position-weighted stats on holes page (local-roots holes.js v=3).
