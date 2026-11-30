@@ -444,3 +444,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 
 2026-11-29 PT | D&U | Andrew asked what “pegs” meant and why two. Clarified they were proposed short locator pins matching stencil waste-margin holes. Retracted the recommendation for his existing solid carrier because it omitted sheet support and release and was not build-ready. Clarified two-point planar registration principle. No hardware changes advised or made.
 2026-11-29 | Lane B | Target positions reconcile (UDisc read, 21 rounds resolved by distance, worker deployed, builder v54, edge patch). Note LANE_B_TARGET_POSITIONS_20261129.md
+
+2026-11-29 PT | D&U | Owner instructed not to assume unclear details in build photos and to ask for clarification before writing a guide. Located three current DNG uploads. Library reader could not provide image pixels and signed-host DNS failed, so no photo-based build guide issued. Requested viewable exports.
