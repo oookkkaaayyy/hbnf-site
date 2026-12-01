@@ -90,6 +90,7 @@ local function sub(s, a, b) return (s:gsub(a:gsub("%p", "%%%0"), (b:gsub("%%", "
 html = html:gsub("<script[^>]-cloudflareinsights[^>]->%s*</script>", "")
 html = html:gsub('<script[^>]-src="/hbnf%-main%-cart%-shell[^>]->%s*</script>', "")
 html = html:gsub('<script[^>]-src="/glowmap[^>]->%s*</script>', "")
+html = html:gsub('<script[^>]-src="/arcade/me%.js"[^>]->%s*</script>', '<script src="../../me.js" defer></script>')
 html = html:gsub('<script[^>]-src="https://control%.hbnightflyers%.com/board%.js[^"]*"', '<script src="board.js"')
 for _, a in ipairs({ '"/profile/', '"/fonts/', "'/fonts/", "(/fonts/", '"/hbnf-bone-ink-logo' }) do html = sub(html, a, a:sub(1, 1) .. a:sub(3)) end
 local n

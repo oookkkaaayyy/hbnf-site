@@ -15,6 +15,7 @@ button:disabled,input:disabled{opacity:.4}
 .app{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;display:flex;flex-direction:column;gap:.8em;overflow:hidden;padding:max(.7em,env(safe-area-inset-top)) max(1em,env(safe-area-inset-right)) max(.7em,env(safe-area-inset-bottom)) max(1em,env(safe-area-inset-left))}
 @supports (height:100dvh){.app{bottom:auto;height:100dvh}}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5em .8em;flex:none}
+#hbme-slot:empty{display:none}#hbme-slot.hbme-line{min-width:0;flex:1 1 0;display:flex;justify-content:flex-start;overflow:hidden}@media (max-width:480px){#hbme-slot.hbme-line{display:none}}#hbme-slot.hbme-line .hbme{min-width:0;max-width:100%;flex-wrap:nowrap;padding:0 12px}#hbme-slot.hbme-line .hbme a{display:block;min-width:0;max-width:100%;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hbme-slot.hbme-line .hbme b,#hbme-slot.hbme-line .hbme i{display:inline;margin-right:.7em}
 .bar h1{margin:0;font-size:1.6em;font-weight:700;letter-spacing:-.02em}
 .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5em;align-items:center;min-width:0}
 .pill{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:max(2.3em,40px);padding:0 1.1em;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;color:var(--text);white-space:nowrap}

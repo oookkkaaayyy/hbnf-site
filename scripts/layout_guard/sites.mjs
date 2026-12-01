@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as mc from './mocks/mc.mjs';
+import * as arc from './mocks/arcade.mjs';
 import * as hb from './mocks/hbnf.mjs';
 import * as live from './mocks/live.mjs';
 import * as studio from './mocks/studio.mjs';
@@ -16,8 +17,8 @@ export const SITES = {
     mustBeDark: true,
     id: 'mc', root: path.join(REPO, 'mc_v3/site'), mount: '/mission-control-local/', handler: mc.handler, ready: mcReady,
     pages: [
-      { path: 'index.html', name: 'dashboard', fit: true, scenarios: ALL_MC, steps: [{ name: 'base' }, { name: 'more', click: '#advBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'text', click: '#txBtn', scope: '.sheet.open .sp', close: '.sx' }] },
-      { path: 'round/index.html', name: 'round', scenarios: ['live', 'rounddone'], steps: [{ name: 'base' }, { name: 'map-full', click: '.hmp-ex:not(.hmp-ed)', scope: '.hmp.full', close: '.hmp-ex:not(.hmp-ed)' }, { name: 'map-hole', scope: '.hmp.full', actions: [{ click: '.hmp-ex:not(.hmp-ed)' }, { wait: 900 }, { click: '.hmp-c:nth-child(4)' }, { wait: 500 }], close: '.hmp-ex:not(.hmp-ed)' }] },
+      { path: 'index.html', name: 'dashboard', fit: true, scenarios: [...ALL_MC, 'named'], steps: [{ name: 'base' }, { name: 'more', click: '#advBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'text', click: '#txBtn', scope: '.sheet.open .sp', close: '.sx' }] },
+      { path: 'round/index.html', name: 'round', scenarios: ['live', 'rounddone', 'named'], steps: [{ name: 'base' }, { name: 'map-full', click: '.hmp-ex:not(.hmp-ed)', scope: '.hmp.full', close: '.hmp-ex:not(.hmp-ed)' }, { name: 'map-hole', scope: '.hmp.full', actions: [{ click: '.hmp-ex:not(.hmp-ed)' }, { wait: 900 }, { click: '.hmp-c:nth-child(4)' }, { wait: 500 }], close: '.hmp-ex:not(.hmp-ed)' }] },
       { path: 'messages.html', name: 'messages', scenarios: ['live', 'none'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
       { path: 'play/index.html', name: 'arcade', scenarios: ['live', 'nocart'], steps: [{ name: 'gate' }, { name: 'pick', actions: [{ fill: '#gi', value: 'Maximiliano Fernandez' }, { press: 'Enter' }, { wait: 600 }] }, { name: 'leaderboard', actions: [{ click: '#lbb' }, { wait: 600 }] }] },
       { path: 'admin/index.html', name: 'admin-nokey', scenarios: ['live'] },
@@ -27,6 +28,16 @@ export const SITES = {
       { path: 'v2/index.html', name: 'v2-redirect', scenarios: ['live'], noLarge: true },
     ],
   },
+};
+
+// Phone arcade (worker hbnf-arcade). Build first: python3 mc_v3/games/worker.py
+const play = (k) => [{ click: `[data-m=${k}][data-pm=play]` }, { wait: 1200 }];
+SITES.arcade = {
+  id: 'arcade', optional: true, mustBeDark: true, root: path.join(REPO, 'mc_v3/games/dist/public'), mount: '/', handler: arc.handler, ready: "!!document.querySelector('.games')",
+  pages: [{ path: 'arcade/index.html', name: 'phone-arcade', scenarios: arc.scenarioNames, steps: [{ name: 'menu' },
+    { name: 'leaderboard', actions: [{ click: '#lbb' }, { wait: 900 }, { click: '#lbk' }] },
+    { name: 'countdown', actions: play('snake') }, { name: 'playing', actions: [{ wait: 2600 }] },
+    { name: 'over', actions: [{ wait: 100 }] }] }],
 };
 
 // HBNF public site (repo root pages). Served from the repo; league_state comes from fixtures/league_state.json.

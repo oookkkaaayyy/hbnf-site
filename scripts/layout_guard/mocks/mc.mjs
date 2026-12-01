@@ -22,6 +22,7 @@ export const SCENARIOS = {
   nocart: { cart: false },
   rounddone: { feed: { entries: [] }, status: false, done: true },
 };
+SCENARIOS.named = { ...SCENARIOS.live, me: true }; // a recognized device: name line in the header
 export const scenarioNames = Object.keys(SCENARIOS);
 export function handler(scn) {
   const S = SCENARIOS[scn] || SCENARIOS.live;
@@ -51,6 +52,8 @@ export function handler(scn) {
       if (fn === 'hbnf_glow_event_public') return { json: { event_id: 'xyz789' } };
       if (fn === 'hbnf_oneoff_tag_apply') return { json: { status: 'preview', changes: [{ name: 'Carlos', from: 12, to: 3 }, { name: 'Alejandro villa Maximiliano', from: 40, to: 7 }, { name: 'Quiotee', from: 3, to: 12 }] } };
       if (fn === 'hbnf_matrix_tags_v1') return { json: { entries: ['TAGS', 'Carlos 1', 'Quiotee 2'] } };
+      if (fn === 'arcade_card') return { json: { name: 'Maximiliano Fern', rank: 12, tag: 144, best: -14 } };
+      if (fn === 'arcade_me' && S.me) return { json: { player: { name: 'Maximiliano Fern', hbnf_name: 'Maximiliano Fern' } } };
       if (/^arcade_/.test(fn)) return arcade(fn, req);
       if (u.pathname.includes('league_state')) return { json: [{ state_json: { glow: { playerAliases: {} } }, updated_at: now() }] };
       if (u.pathname.includes('player_avatars')) return { json: [] };

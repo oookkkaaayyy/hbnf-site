@@ -1,0 +1,24 @@
+/* Phone arcade: matrix on top, the control pad directly below it. */
+#mxw{flex:none;display:flex;justify-content:center}
+#mx{display:block;width:100%;max-width:calc(52vh * 2);height:auto;background:#000;border-radius:8px;border:1px solid var(--line)}
+#stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:.6em}
+#stage .surf{position:absolute;top:0;left:0;right:0;bottom:0;z-index:5;border-radius:var(--r);border:1px solid var(--line)}
+.view{overflow:auto;-webkit-overflow-scrolling:touch}
+.games{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr)}
+.game{gap:.35em!important;padding:.5em!important}
+.gi{width:2.2em;height:2.2em}.gi svg{width:1.4em;height:1.4em}.gt{font-size:1.05em}
+.game .gh{gap:.5em}
+.trio.solo2{grid-template-columns:1fr 1fr}
+.trio .btn{min-height:var(--tap);font-size:.9em}
+.center{gap:.6em;justify-content:safe center}.big{font-size:3.6em}.res{font-size:1.8em}
+.pickn{flex:1;min-height:0;display:flex;flex-direction:column;gap:.4em}
+.names{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(7em,1fr));grid-auto-rows:minmax(var(--tap),auto);gap:.4em;align-content:start}
+.names .btn{height:auto;min-height:var(--tap);padding:.2em .4em;min-width:0;overflow-wrap:anywhere}
+@media (orientation:landscape){
+ .app{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:.8em}
+ .bar{grid-column:1/-1}#mxw{align-items:center;min-height:0}#mx{max-height:100%;max-width:100%}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr)}
+ .game{flex-direction:column}.trio{grid-template-columns:1fr 1fr!important}}
+.mh .wn{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.qx{color:#b8a488!important;width:5.6em!important;height:5.6em!important;font-size:.85em!important}.qx span{font-size:13px!important}
+.qx svg{top:0;left:0}

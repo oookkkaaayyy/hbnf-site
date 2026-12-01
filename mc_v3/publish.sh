@@ -30,7 +30,7 @@ open(s+'/index.relay.html','w').write(h)
 open(s+'/index.pub.html','w').write(h.replace(os.environ['RS'],''))
 P
 put(){ code=$(curl -s -m60 -o /dev/null -w "%{http_code}" -X POST -H "X-K: $KEY" --data-binary @"$2" "$H/admin/put?p=$1"); echo "$code $1"; [ "$code" = 200 ] || exit 1; }
-for f in board.js dash.css family.css mc.css fit.js sheet.js controls.js dash.js holemap.js mapx.js holemap.css holedata.js leaflet.js leaflet.css stats/hbdata.js stats/hbstats.js stats/hbusers.js stats/hbprofile.js stats/tagdigits.js play/qr.js; do put "/$f" "$S/$f"; done
+for f in board.js dash.css family.css mc.css fit.js sheet.js controls.js dash.js holemap.js mapx.js holemap.css holedata.js leaflet.js leaflet.css stats/hbdata.js stats/hbstats.js stats/hbusers.js stats/hbprofile.js stats/tagdigits.js play/qr.js me.js; do put "/$f" "$S/$f"; done
 put /cart.js "$S/cart.remote.js"
 put /stats/index.html "$T/relay/mc_v3/relay_stats_redirect.html"
 put /round/index.html "$S/round/index.html"
