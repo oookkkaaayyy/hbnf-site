@@ -465,3 +465,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-12-01 10:59 | Pads and baskets 2 through 5 are never auto-suggested for glow (basket 5 is used); they stay selectable | Andrew
 - 2026-12-01 10:59 | Pad and basket drop-downs in numerical order, named "[Pad number] main"; recommendations informed by what came before and after | Andrew
 
+- 2026-12-01 11:29 | Baskets may be reused in an auto layout, but never in quick succession: at least a few holes between | Andrew
+- 2026-12-01 11:31 | Auto and recommendations must avoid holes used in the last round (and repeats within the layout), except staples played in nearly every round (12 main to Basket 5, 15 short to Basket 6, 1 main to Practice 3, Path by 16 to Practice 1) | Andrew
