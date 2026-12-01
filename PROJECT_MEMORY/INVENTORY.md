@@ -211,3 +211,40 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 - 2026-11-30 Matrix g122: mc_v3/firmware_g122/ (layer analysis, model, stage, usermod, AR patch, platformio_override, tools fl.sh/sw.sh/swm.sh/oplay.lua/replay.py, Opal guard copy). Mac work/g102_s57 fw_g122..g122g.bin; work/layers (rec, tmp, tools, src_g122*.tgz). Opal /root/hbnf_matrix_guard.sh (503 restart, backup .pre_g122), /tmp/fl.sh, /tmp/sw.sh, /tmp/swm.sh (tmp is lost on Opal reboot; copies in repo). Cart test switches: HBNF lay (stage), ldbg (1 skip FFT, 2 skip analysis), rfake, pin; state HBNF.audio.lay.pu = analysis microseconds per second.
 
 - Mac work/layers: src_g123/124/125.tgz, fw_g123/124/125.bin (live g125); tools/fl.sh needs /tmp/ar.json (squelch 5) on Opal.
+
+## 2026-11-30 Matrix firmware g132 to g159 (Mac ~/local-roots/work/layers; verified by md5sum 2026-11-30 20:40 PT)
+- Live: g159. Rollback: g158. g152 has no binary; extra bins fw_g150b.bin, fw_g156c.bin.
+- Sources: src_g132..g151, g153..g155.tgz (g132-g147 are full trees, g148+ are changed files); g157.cpp, g157_layers.h, g158_layers.h, g159.cpp, g159_layers.h; repo mc_v3/firmware_g159/ (build recipe in README).
+- g132-g146 layer intensity and governor work; g147 rejected; g148-g155 aspects design and frame read-out (frm); g156-g157 taps tw/tq; g158 overlay gain clamp; g159 frame-rate fix. Details: notes/MATRIX_LAYERS_G13*, LEDGER, SESSION_LOG.
+- Flash: Mac runner job (work/agent/mac_inbox) copies layers/tools to Opal /tmp and runs fl.sh; ssh key work/opal_patch/keys/opal_id copied to /tmp/oid. Capture and analysis: layers/g158chk/ (cap.jsonl, an.py).
+- Mac Spotify desktop app is scriptable (osascript play, set player position, pause); output device Multi-Output.
+
+| fw | md5 | bytes |
+|---|---|---|
+| g132 | f2c2171a08d29c06bd5d4906b7df4f03 | 1430384 |
+| g133 | ce274218824c47166ae08c976356b73e | 1430320 |
+| g134 | 4d359d6c9ced756b8d41d49b64ec75b4 | 1431904 |
+| g135 | a33ad1dcc4eccdaf3d63ccd15f107262 | 1432560 |
+| g136 | 67945f4fbb2c8b0f75ec98cb4135f595 | 1432496 |
+| g137 | 451efb24403bbfb6339baef58af1919d | 1435168 |
+| g138 | 9f1b38413a8cdaa54283a281e991aff5 | 1435104 |
+| g139 | 123c2963a364d2a0eef5c61e4f7d6bb9 | 1435392 |
+| g140 | 1677a2797da94521612c1ca2c1ce7326 | 1435472 |
+| g141 | ba90044d1e58a6e4e5e867c6e49347e2 | 1435968 |
+| g142 | 0674a9e55741f871e33ca04fa18f11d7 | 1436208 |
+| g143 | 5540c0f1e4d2e75a04eb7b9563c3cfa7 | 1436224 |
+| g144 | 689f889b395df9638f4d58ea640362c7 | 1437232 |
+| g145 | b9487f2947612cb20288b16648e76697 | 1437552 |
+| g146 | a62be77f4904dd667e48884bb3850fb9 | 1437648 |
+| g147 | 7c9745f4a71379aad6e784fb9073cb1b | 1438432 |
+| g148 | db64a616aebd9698fd9cb7183ea7b41a | 1437264 |
+| g149 | 8aff33542b4a47cee70b4963dc7bec39 | 1437472 |
+| g150 | f02bef8bd045c93a9b879226fb11a876 | 1437600 |
+| g151 | 20520e8f72a89e2ab2ff1243fbfacda7 | 1437632 |
+| g153 | 77b08ad0bde703de14f3b0a834d54992 | 1437680 |
+| g154 | afa0bb9f36308b1027a6b922c255576c | 1438096 |
+| g155 | 6477e546cfeba6d293b8b6aabbfc561d | 1438320 |
+| g156 | 259854075c7302d6bc062b4f82b7bd19 | 1438512 |
+| g157 | 30f98e2b086e5a6befba47b72cabd6ba | 1438560 |
+| g158 | ec579fc47c3a8b38d2fd6befaf33cda4 | 1438624 |
+| g159 | 7b61e4995f6e5066f76a0d4c54c856c4 | 1439152 |
