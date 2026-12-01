@@ -12,6 +12,9 @@ for (const [w, h] of [[320, 568], [375, 667], [390, 753], [430, 932], [667, 375]
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1200, serviceWorkers: 'block' });
   await ctx.route('**/*', async (r) => {
     try {
+      // Before a publish the repo's shared map files stand in for the published ones; MAP_LIVE=1 tests what is published.
+      const own = !process.env.MAP_LIVE && new URL(r.request().url()).pathname.match(/^\/(hm2\.js|holemap\.(js|css))$/);
+      if (own) return await r.fulfill({ contentType: own[2] === 'css' ? 'text/css' : 'application/javascript', body: fs.readFileSync(new URL(`../mc_v3/site/holemap.${own[2] === 'css' ? 'css' : 'js'}`, import.meta.url)) });
       const q = r.request(), x = await fetch(q.url(), { method: q.method(), headers: q.headers(), body: q.postDataBuffer() || undefined });
       const headers = Object.fromEntries(x.headers); delete headers['content-encoding']; delete headers['content-length'];
       let body = Buffer.from(await x.arrayBuffer());
