@@ -244,6 +244,9 @@ function paintLB(){
  var fm=bd.stat.fmt||HBStats.fmt.int;
  el.innerHTML=bd.rows.slice(0,50).map(function(r){return '<a class="lr'+(r.key===myKey?' me':'')+'" href="'+(L?'https://hbnightflyers.com/?player='+encodeURIComponent(r.name):'../stats/index.html#p/'+encodeURIComponent(r.key))+'"><span class="pl">'+r.place+'</span><span class="nm">'+esc(r.name)+'</span><span class="vl">'+esc(fm(r.v))+'</span></a>'}).join('')+(L?'':'<a class="lk big2" href="../stats/index.html#b/'+b.id+'">Open full board</a>')}
 
+/* phone: the title returns to game selection from any screen */
+if(L){var HM=document.getElementById('home');if(HM)HM.onclick=function(e){e.preventDefault();afterGate=null;gated=true;if(SURF)quit();else{send('exit');pend=0;playStart=0;S.s=0;S.me=-1}PICK=false;PEND=null;view='games';mode='';sig='';draw()}}
+
 /* ---------- state machine ---------- */
 function draw(){
  if(PICK)return;

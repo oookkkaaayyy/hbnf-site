@@ -1,4 +1,5 @@
 # NEXT SESSION HANDOFF (2026-12-01 02:30 PT, phone arcade). Read this and the Stats section below.
+2026-12-01 02:55 PT | Arcade navigation | LIVE hbnf-arcade de9c7036-e6ab-4ba6-bab7-c24516a8ba01 (rollback worker_prev_2e2f2639.js): top buttons Mission Control, Round, Site; Glow and Skins removed; title returns to game selection. Guard 98 runs 0 failures. OPEN: public site menus (home, standings, live, admin) still link /glow and /skins; hbnf-edge edit to remove them was blocked by the permission check and not retried (live stays 9f47e4fb).
 Phone arcade and personalization are live (SPEC_20261201_phone_arcade_personalization.md). Mission Control on relay and Opal is 7b0e880 (includes 6c3c0c1); assets v120; publish me.js with it. me.js on the Opal is one small fit change behind main (public-header only, no effect there).
 Arcade address is now https://arcade.hbnightflyers.com (hbnf-arcade 2e2f2639).
 Open: owner grading on a real iPhone/iPad.

@@ -451,3 +451,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-12-01 01:56 | Owner: QA took too long and used too much; keep checks targeted (changed pages only, one final gate, minimal screenshots) | Andrew
 - 2026-12-01 | Live-round name tap asks once before assigning | Claude
 - 2026-12-01 02:28 | Phone arcade address is arcade.hbnightflyers.com, matching round. and layout. | Andrew
+- 2026-12-01 02:40 | Glow and Skins pages are old and unused: no links to them; arcade shows separate Mission Control and Round buttons; title returns to game selection | Andrew
