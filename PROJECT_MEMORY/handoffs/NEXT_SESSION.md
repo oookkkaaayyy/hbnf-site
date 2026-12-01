@@ -1,6 +1,6 @@
-# NEXT SESSION HANDOFF (2026-12-01 11:11 PT, Layout Builder auto build). Read this and the sections below.
-Auto build rewrite is live (v75, local-roots #423). Rules in OWNER_RULES (LAYOUT BUILDER AUTO BUILD AND SPOTS). Routing is in studio.js (SECT section anchors, avoid(), fit(), route()). Owner grading open: he judges real layout viability on the course.
-Regressions: node scripts/layout_guard/studio_regress.mjs (83 passed).
+# NEXT SESSION HANDOFF (2026-12-01 14:55 PT, Layout Builder lane CLOSED). Read this and the sections below.
+Layout Builder is DONE and LIVE at v84 (local-roots). Do not redo: UX overhaul, section-based auto build (short walks, spots 2-5 never suggested except basket 5, basket reuse only with 3+ holes between, last-round holes ranked down except staples), numeric order and "[n] main" naming, distinct hole-editing mode, flat lists, Details pop-up, repeated-hole prompt, plain colored hole numbers, one-tap Apply. Rules: OWNER_RULES (LAYOUT BUILDER entries). Regressions 87/0, guard 0 failures.
+Only open item: owner grading on the course; the one-tap Apply fix is from code analysis (not reproduced on his iPhone). Reopen only if he reports a defect.
 
 # NEXT SESSION HANDOFF (2026-12-01 05:00 PT, home Stats merge and map). Read this and the sections below.
 Done and live: /standings and /live merged into home Stats and redirected; tag numbers in icons; expanded map, menu layering, small map, small-phone fit; offline Stats saves arcade/me.js and hbmore.js. hbnf-edge 0720db82; relay and Opal 45f5fb2. Details in LEDGER. Do not redo.
