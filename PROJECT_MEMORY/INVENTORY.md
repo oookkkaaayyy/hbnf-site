@@ -249,3 +249,9 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 | g158 | ec579fc47c3a8b38d2fd6befaf33cda4 | 1438624 |
 | g159 | 7b61e4995f6e5066f76a0d4c54c856c4 | 1439152 |
 - 2026-11-30: mc_v3/publish.sh replaces mc_v3/deploy/deploy.sh and remote/relay_sync.sh (run on Mac via agent/mac_inbox; Opal backups ~/local-roots/work/_mc/opal_backup_pre_<sha>_*.tgz). hbnf-edge live c812a651, rollback 4efa8d0c.
+
+
+## Stencil application fixture recommendation (2026-11-30)
+- Drive authority: AKS — CANONICAL — Disc Dyeing Methods, Calibration & Prep Rig (1gA2kH7naxqfQ87bO3bQDwacxnEGRJQVtjFWfNG_EmOI); D&U STATE closeout at 1DNogsQ2Jliaa_r5Bixlfr-3HQAvpRIY5kn3Jw0Pfqmw.
+- Recommendation: existing screen hinges, stiffened open carrier with 11-in clear opening, three closed-height pads plus two lateral locators and one end stop; two 1/8-in dowel pins 11.5 in apart parallel to hinge axis, 1/8-in protrusion, registered through reinforced transfer-tape tabs. Carrier center calibrated to spindle with disc removed. Designed for 24.1 cm / 9.49-in Innova Condor diameter, leaving about 0.75 in radial opening clearance.
+- Status: recommendation only; no parts installed and no physical validation. Oracal microbubbles/edge lift remain an independent open risk. No purchases authorized.

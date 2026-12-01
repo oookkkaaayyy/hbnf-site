@@ -472,3 +472,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 - 2026-11-30 PT | g156-g158 session: taps tw/tq built (g157), bars localized to LayerStage, g158 flashed (clamp + sBP_ fix). Open: confirm bars gone on Joint 17 4:30-5:50, lag, INVENTORY entries for g132-g158.
 - 2026-11-30 20:45 PT Claude: bars check (clean), lag root cause found and g159 built, flashed, measured; INVENTORY g132-g159 added; source mc_v3/firmware_g159. Cart left on, bri 255, Spotify paused.
 - 2026-11-30 PT | Claude | HBNF unification finished (shared leaderboard and names, Layout Builder on shared map, publish.sh), iPhone fixes: Layout Builder name field above keyboard and plainer labels, Stats tag numbers, public page no longer jumps on refresh. Details UNIFY_MAP_PAN_PLAYERS_20261130.md.
+
+2026-11-30 23:18 PT | Codex | Completed spindle-referenced hinged stencil fixture recommendation; updated AKS disc-dyeing canonical and D&U STATE; recorded recommendation in LEDGER/DECISIONS/INVENTORY. No hardware changed; no purchases. Status: design only, physical fit and Oracal application validation remain open. Next: build and test on sacrificial disc.
