@@ -6,6 +6,7 @@
 .app{height:100vh;height:100dvh;display:flex;flex-direction:column}#cc{flex:1;min-height:0;display:flex}.dash.rv{flex:1;min-height:0;height:auto;overflow:hidden}
 @media (min-aspect-ratio:1/1){.rv .live.hm{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:.5em .8em}.rv .live.hm .hd{grid-column:1/-1}.rv .live.hm .hmp{grid-column:1;grid-row:2;height:auto;min-height:0;margin:0}.rv .live.hm .lst{grid-column:2;grid-row:2;height:auto;min-height:0}}
 .rv .lst{grid-template-columns:minmax(0,1fr)!important}
+.rv .lst:empty{display:none}.rv .live.hm.nolst .hmp{grid-column:1/-1}
 </style>
 </head><body>
 <div class="app">
@@ -25,14 +26,14 @@ var ev="",live=false,minH=0,bd=null,att=false;
 function paint(){var l=$("lst");l.innerHTML="";
  if(bd&&bd.rows.length){l.className="lst"+(bd.rows.length>8?" three":bd.rows.length>5?" two":"");Board.fill(l,bd.rows);$("out").textContent=bd.done?"Final":"Live";if(bd.event)$("ttl").textContent=bd.event}
  else{l.className="lst";$("out").textContent=""}
- sync()}
+ $("card").classList.toggle("nolst",!l.firstChild);sync()}
 function sync(){if(!window.HoleMap||!ev)return;if(!att&&HoleMap.attach){HoleMap.leaf="../leaflet.js?v=1";HoleMap.attach($("card"),$("lst"));att=true}
  var done=bd&&bd.done;HoleMap.sync({active:true,done:!!done,event:ev,glow:/glow/i.test(ev),cur:done?0:Math.max(0,Math.min(17,live?minH:(bd?bd.min:0)))})}
 function board(){if(!ev)return;Board.get(ev,function(d){bd=d;if(d&&!live)minH=d.min;paint()})}
 function load(){rpc("hbnf_oneoff_status",function(s){
  if(s&&s.event_id&&s.active){ev=s.event_id;live=true;minH=s.min_holes|0;keep(ev);board();return}
  live=false;rpc("hbnf_glow_event_public",function(e){ev=(e&&e.event_id)||last();if(ev)keep(ev);board()})})}
-(function w(){if(window.HoleMap&&HoleMap.attach){sync()}else setTimeout(w,300)})();
+(function w(){if(window.HoleMap&&HoleMap.attach){paint()}else setTimeout(w,300)})();
 load();(function tk(){setTimeout(function(){if(!document.hidden)load();tk()},live?10000:120000)})();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
 })();
