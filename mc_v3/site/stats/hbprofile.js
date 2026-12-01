@@ -52,7 +52,9 @@ function drawBrand(x,cx,cy,r,tag){var s=2*r*1.02/512,ox=cx-256*s,oy=cy-256*s;x.s
  x.fillStyle="#372c21";x.fillRect(ox+232*s,oy+168*s,110*s,126*s);if(tag)root.HBTagDigits.draw(x,tag,ox+287*s,oy+233*s,170*s,"#f6edde",104*s);
  x.restore();x.lineWidth=Math.max(1,r*.05);x.strokeStyle="#c9a45c";x.beginPath();x.arc(cx,cy,r-x.lineWidth/2,0,6.2832);x.stroke()}
 function drawIcon(x,cx,cy,r,key){if(brandReady())drawBrand(x,cx,cy,r,tagOf(key));else drawDisc(x,cx,cy,r,key)}
-function discURL(key){var k=avKey(key),t=tagOf(key),ck=k+"|"+t+"|"+(LGOK&&root.HBTagDigits?1:0);if(!DISC[ck]){var c=document.createElement("canvas");c.width=c.height=160;drawIcon(c.getContext("2d"),80,80,80,k);try{DISC[ck]=c.toDataURL("image/png")}catch(e){DISC[ck]=""}}return DISC[ck]}
+/* an icon never depends on the host having opened a profile first: with no model yet, load it and redraw (tag numbers) */
+var MP=null;function needModel(){if(M||MP||!root.HBStats||!root.HBStats.load)return;MP=root.HBStats.load().then(function(m){if(!M)M=m;DISC={};avRefresh(document)}).catch(function(){MP=null})}
+function discURL(key){needModel();var k=avKey(key),t=tagOf(key),ck=k+"|"+t+"|"+(LGOK&&root.HBTagDigits?1:0);if(!DISC[ck]){var c=document.createElement("canvas");c.width=c.height=160;drawIcon(c.getContext("2d"),80,80,80,k);try{DISC[ck]=c.toDataURL("image/png")}catch(e){DISC[ck]=""}}return DISC[ck]}
 function avSrc(key,big){var a=AVC[avKey(key)];var u=a&&(big?(a.img||a.thumb):(a.thumb||a.img));return u||discURL(key)}
 function avImg(key,big,cls){return'<img'+(cls?' class="'+cls+'"':'')+' data-av="'+esc(key)+'"'+(big?' data-big="1"':'')+' alt="" src="'+avSrc(key,big)+'">'}
 function avRefresh(scope){[].forEach.call((scope||document).querySelectorAll("img[data-av]"),function(im){var s=avSrc(im.getAttribute("data-av"),im.hasAttribute("data-big"));if(im.getAttribute("src")!==s)im.setAttribute("src",s)})}

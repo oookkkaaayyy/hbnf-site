@@ -21,7 +21,7 @@ local function get(url, name, extra)
   local s = read(p); if not s or #s == 0 then return nil end
   return s
 end
-sh("rm -rf " .. TMP .. "; mkdir -p " .. TMP .. "/profile " .. TMP .. "/fonts " .. TMP .. "/data")
+sh("rm -rf " .. TMP .. "; mkdir -p " .. TMP .. "/profile " .. TMP .. "/fonts " .. TMP .. "/data " .. TMP .. "/arcade")
 
 -- skip when nothing changed (full refresh at least every 6 hours)
 local st = get(SB .. "/rest/v1/league_state?id=eq.1&select=updated_at", "stamp", AUTH) or die("offline")
@@ -42,9 +42,10 @@ local function need(url, name, extra)
   if s:match("^%s*<") then die("not the expected file: " .. url) end
   return s
 end
-for _, f in ipairs({ "hbnf-profile.js", "hbdata.js", "hbstats.js", "hbusers.js", "hbprofile.js", "tagdigits.js" }) do
+for _, f in ipairs({ "hbnf-profile.js", "hbdata.js", "hbstats.js", "hbusers.js", "hbprofile.js", "tagdigits.js", "hbmore.js" }) do
   need(SITE .. "/profile/" .. f, "profile/" .. f)
 end
+need(SITE .. "/arcade/me.js", "arcade/me.js")
 need(SITE .. "/hbnf-bone-ink-logo.png", "hbnf-bone-ink-logo.png")
 get(SITE .. "/profile/hbnf-bone-ink-logo.png", "profile/hbnf-bone-ink-logo.png") -- optional
 for _, f in ipairs({ "cabin-latin-400.woff2", "cabin-latin-700.woff2" }) do need(SITE .. "/fonts/" .. f, "fonts/" .. f) end
@@ -91,7 +92,7 @@ local function sub(s, a, b) return (s:gsub(a:gsub("%p", "%%%0"), (b:gsub("%%", "
 html = html:gsub("<script[^>]-cloudflareinsights[^>]->%s*</script>", "")
 html = html:gsub('<script[^>]-src="/hbnf%-main%-cart%-shell[^>]->%s*</script>', "")
 html = html:gsub('<script[^>]-src="/glowmap[^>]->%s*</script>', "")
-html = html:gsub('<script[^>]-src="/arcade/me%.js"[^>]->%s*</script>', '<script src="../../me.js" defer></script>')
+html = html:gsub('<script[^>]-src="/arcade/me%.js"[^>]->%s*</script>', '<script src="arcade/me.js" defer></script>')
 html = html:gsub('<script[^>]-src="https://control%.hbnightflyers%.com/board%.js[^"]*"', '<script src="../../board.js"')
 for _, a in ipairs({ '"/profile/', '"/fonts/', "'/fonts/", "(/fonts/", '"/hbnf-bone-ink-logo' }) do html = sub(html, a, a:sub(1, 1) .. a:sub(3)) end
 local n
