@@ -468,3 +468,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-12-01 11:29 | Baskets may be reused in an auto layout, but never in quick succession: at least a few holes between | Andrew
 - 2026-12-01 11:31 | Auto and recommendations must avoid holes used in the last round (and repeats within the layout), except staples played in nearly every round (12 main to Basket 5, 15 short to Basket 6, 1 main to Practice 3, Path by 16 to Practice 1) | Andrew
 - 2026-12-01 11:53 | Layout Builder UI must guide visually: hole editing needs clear visual distinction from the layout screen (after Swap/Apply it looked like the regular screen); too many same-sized buttons and boxes cause overwhelm | Andrew
+- 2026-12-01 12:24 | Technical/backend details (unplayed pairing, playability, estimated stats, targets, weighted estimates) do not belong in main views; apply universally across the Layout Builder; brand-new users are the audience | Andrew
