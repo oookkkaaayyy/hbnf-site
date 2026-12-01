@@ -30,7 +30,7 @@
 </style></head><body>
 <div class="app"><header class="bar"><h1 id="ttl">Stats</h1><div class="nav"><a class="pill" id="back" href="#">Players</a><a class="pill" href="../index.html">Cart</a><a class="pill" href="../play/index.html">Arcade</a></div></header>
 <main class="main" id="m"><div class="empty">Loading stats…</div></main></div>
-<script src="hbdata.js?v=118"></script><script src="hbstats.js?v=118"></script><script src="hbusers.js?v=118"></script><script src="hbprofile.js?v=118"></script>
+<script src="hbdata.js?v=119"></script><script src="hbstats.js?v=119"></script><script src="hbusers.js?v=119"></script><script src="hbprofile.js?v=119"></script>
 <script>
 (function(){
 var SITE=(location.protocol==="https:"&&/hbnf|nightflyers/i.test(location.host))?"":"https://hbnightflyers.com/",H=window.HBStats,M=null,m=document.getElementById("m"),ttl=document.getElementById("ttl"),back=document.getElementById("back"),tab=sessionStorage.getItem("st_tab")||"ov",hubTab="pl",sort="wins",qtxt="";
@@ -107,7 +107,7 @@ function render(keep){if(!M)return;var r=route(),y=m.scrollTop;
  if(r.k==="p"){hub();if(!(window.HBProfile&&document.querySelector(".hbp")))HBProfile.open(M,r.a,{base:SITE,statsUrl:"",board:function(id){HBProfile.close();location.hash="#b/"+id},onClose:function(){if(route().k==="p")location.hash=""}})}else if(r.k==="b"){HBProfile.close();board(r.a)}else{HBProfile.close();hub()}
  if(keep)m.scrollTop=y;else m.scrollTop=0;var ae=document.activeElement}
 function digest(x){return JSON.stringify(Object.keys(x.profiles).map(function(k){var p=x.profiles[k];return[k,p.glow.totalRounds,p.glow.totalWins,p.glow.sumRel,p.skins.skins,p.arcade&&p.arcade.plays]}))}
-function refresh(first){H.load().then(function(x){var d=digest(x);var changed=d!==last,none=!M;M=x;if(first||none||changed){last=d;var typing=document.activeElement&&document.activeElement.id==="q";if(!typing)render(!first&&!none)}}).catch(function(){if(!M)m.innerHTML='<div class="empty">Stats unavailable. Retrying.</div>'})}
+function refresh(first){H.load().then(function(x){var d=digest(x);var changed=d!==last,none=!M;M=x;if(window.HBProfile&&HBProfile.setModel)HBProfile.setModel(x);if(first||none||changed){last=d;var typing=document.activeElement&&document.activeElement.id==="q";if(!typing)render(!first&&!none)}}).catch(function(){if(!M)m.innerHTML='<div class="empty">Stats unavailable. Retrying.</div>'})}
 window.addEventListener("hashchange",function(){render(false)});
 refresh(true);setInterval(function(){if(!document.hidden)refresh(false)},15000);document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh(false)});
 })();

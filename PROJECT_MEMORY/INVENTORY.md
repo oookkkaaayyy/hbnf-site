@@ -248,3 +248,4 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 | g157 | 30f98e2b086e5a6befba47b72cabd6ba | 1438560 |
 | g158 | ec579fc47c3a8b38d2fd6befaf33cda4 | 1438624 |
 | g159 | 7b61e4995f6e5066f76a0d4c54c856c4 | 1439152 |
+- 2026-11-30: mc_v3/publish.sh replaces mc_v3/deploy/deploy.sh and remote/relay_sync.sh (run on Mac via agent/mac_inbox; Opal backups ~/local-roots/work/_mc/opal_backup_pre_<sha>_*.tgz). hbnf-edge live c812a651, rollback 4efa8d0c.
