@@ -139,3 +139,18 @@ html.hmfull,html.hmfull body{overflow:hidden}
 .hmp .leaflet-bar a,.hmp .leaflet-bar a:first-child,.hmp .leaflet-bar a:last-child{border:1px solid var(--line);border-radius:50%}
 .hmp .leaflet-touch .leaflet-bar,.hmp .leaflet-bar{border:0;box-shadow:none;background:none}
 .hmp-ex.hmp-ed{border-radius:25px;padding:0 1em}
+
+/* v118: phone round view. One screen: map first, then hole numbers (two rows), hole facts, standings, three buttons. */
+.dash.ph>.live{min-height:0;gap:0;padding:.45em .5em}
+.dash.ph .live .hd{margin-bottom:.3em;flex:none}
+.dash.ph .live .hmp:not(.full){flex:1 1 0;height:0;min-height:240px;margin:0}
+.dash.ph .hmp:not(.full) .hmp-ch{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;padding:4px;overflow:visible}
+.dash.ph .hmp:not(.full) .hmp-ch .hmp-c{width:100%;min-width:0;height:32px;min-height:32px;border-radius:16px;font-size:13px}
+.dash.ph .hmp:not(.full) .hmp-k{padding:2px}
+.dash.ph .hmp:not(.full) .hmp-k b{font-size:1.15em}
+.dash.ph .hmp:not(.full) .hmp-k em{display:none}
+.dash.ph .hmp:not(.full) .mx-loc{display:flex}
+.dash.ph .live .lst{flex:0 0 auto;height:auto;min-height:0;max-height:27%;margin-top:.25em}
+.dash.ph .live .lst .e{padding:.2em .1em;font-size:1em}
+.dash.ph .live .lrow{margin-top:.4em;gap:.35em}
+.dash.ph .live .lrow .t{min-height:40px;height:40px;font-size:.85em}
