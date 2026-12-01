@@ -16,7 +16,7 @@
 <script src="../me.js?v=120"></script><script src="../fit.js?v=120"></script><script src="../board.js?v=120"></script>
 <script>
 (function(){
-var SB="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/",K="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",LK="hbnf_round_last";
+var SB="https://hbnightflyers.com/_sb/rest/v1/rpc/",K="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",LK="hbnf_round_last";
 function $(i){return document.getElementById(i)}
 function rpc(n,cb){var x=new XMLHttpRequest();x.open("POST",SB+n,true);x.timeout=12000;x.setRequestHeader("apikey",K);x.setRequestHeader("Content-Type","application/json");
  x.onload=function(){var d=null;try{d=JSON.parse(x.responseText)}catch(e){}cb(x.status<300?d:null)};x.onerror=x.ontimeout=function(){cb(null)};x.send("{}")}

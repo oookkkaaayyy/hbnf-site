@@ -13,7 +13,7 @@ export function handler() {
       const f = path.join(SHARED, path.basename(u.pathname)), t = TYPES[path.extname(f)];
       if (t && fs.existsSync(f)) return { type: t, body: fs.readFileSync(f) };
     }
-    if (!u.hostname.endsWith('supabase.co')) return null;
+    if (!(u.hostname.endsWith('supabase.co') || u.pathname.startsWith('/_sb/'))) return null;
     if (m === 'OPTIONS') return { status: 204, body: '' };
     const isState = u.pathname.includes('hbnf_studio_state');
     if (m === 'GET') return { json: isState ? state : pins };

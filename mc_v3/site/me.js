@@ -2,7 +2,7 @@
    Identity = the arcade device record. A featured player (never played) is local only and never used for scoring. */
 (function(){
 if(window.HBMe||document.documentElement.classList.contains('is-embedded'))return;
-var SBU='https://phcpbvuqibyarpfrftgx.supabase.co',SBK='sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC';
+var SBU='https://hbnightflyers.com/_sb',SBK='sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC';
 var web=/(^|\.)hbnightflyers\.com$/.test(location.hostname)&&!/^(control|round)\./.test(location.hostname),G=window.HBMeTest;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 function jget(k){try{return JSON.parse(ls(k)||'null')}catch(e){return null}}

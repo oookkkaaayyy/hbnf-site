@@ -4,7 +4,7 @@
 /* L: on-device engine (phone/local.js). Same client, same rules; only the transport and a few screens differ. */
 var L=window.__arcadeLocal||null,PEND=null,PICK=false;
 var EL=(location.protocol==='https:'?location.origin+'/hbnf-cart':'http://192.168.77.10');
-var SBU='https://phcpbvuqibyarpfrftgx.supabase.co',SBK='sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC';
+var SBU='https://hbnightflyers.com/_sb',SBK='sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC';
 var ICON={
 snake:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h14"/><circle cx="26" cy="9" r="1.5" fill="currentColor"/></svg>',
 pong:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 8v10M26 14v10"/><circle cx="16" cy="16" r="2" fill="currentColor" stroke="none"/></svg>',

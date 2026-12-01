@@ -6,7 +6,7 @@ export function handler() {
     const m = req.method();
     if (m === 'GET' || m === 'HEAD' || m === 'OPTIONS') return { passthrough: true };
     const u = new URL(url);
-    if (u.hostname.endsWith('supabase.co') && u.pathname.includes('/rpc/') && !WRITE.test(u.pathname.split('/').pop())) return { passthrough: true };
+    if ((u.hostname.endsWith('supabase.co') || u.pathname.startsWith('/_sb/')) && u.pathname.includes('/rpc/') && !WRITE.test(u.pathname.split('/').pop())) return { passthrough: true };
     return { json: {} };
   };
 }

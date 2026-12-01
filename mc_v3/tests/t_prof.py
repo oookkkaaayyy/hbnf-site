@@ -1,3 +1,4 @@
+import re
 import sys,time,json,base64
 sys.path.insert(0,'/tmp/mc')
 from h import *
@@ -12,7 +13,7 @@ def route(r):
 with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS); errs=[]
     for dn in ["phonePfull","ipadLfull"]:
-        c=b.new_context(**DEV[dn]); pg=c.new_page(); pg.on("pageerror",lambda e:errs.append(str(e))); pg.route("**/*supabase.co/**",route)
+        c=b.new_context(**DEV[dn]); pg=c.new_page(); pg.on("pageerror",lambda e:errs.append(str(e))); pg.route(re.compile(r".*(supabase\.co|/_sb/).*"),route)
         pg.goto(URL+"stats/index.html"); pg.wait_for_selector(".pc",timeout=8000)
         nm=pg.evaluate("""()=>{var m=null;return null}""")
         # pick a player with scored rounds via the module itself

@@ -6,7 +6,7 @@ export function handler(scn) {
   const name = scn === 'long' ? 'Maximiliano Fern' : 'Andrew';
   return async function (url, req) {
     const u = new URL(url);
-    if (!u.hostname.endsWith('supabase.co')) return null;
+    if (!(u.hostname.endsWith('supabase.co') || u.pathname.startsWith('/_sb/'))) return null;
     const fn = u.pathname.split('/').pop();
     if (fn === 'arcade_me') return { json: { player: named ? { id: 'p1', name, hbnf_name: name, status: 'matched' } : null } };
     if (fn === 'arcade_known_names') return { json: NAMES };

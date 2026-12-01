@@ -1,3 +1,4 @@
+import re
 import sys,time,json
 sys.path.insert(0,'/tmp/mc')
 from h import *
@@ -12,7 +13,7 @@ R="file:///home/claude/hbnf-site/"
 with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS); errs=[]
     for page_ in ["index.html","skins.html","glow.html?week=2026-03-03"]:
-        c=b.new_context(**DEV["phonePfull"]); pg=c.new_page(); pg.on("pageerror",lambda e:errs.append(page_+str(e))); pg.route("**/*supabase.co/**",route)
+        c=b.new_context(**DEV["phonePfull"]); pg=c.new_page(); pg.on("pageerror",lambda e:errs.append(page_+str(e))); pg.route(re.compile(r".*(supabase\.co|/_sb/).*"),route)
         pg.goto(R+page_); time.sleep(5)
         n=pg.locator(".hbp-n").count(); print(page_,"marked names",n,"entry",pg.locator("#hbp-entry").count())
         if n:
