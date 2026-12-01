@@ -37,6 +37,7 @@ function paint(){
   var href=web||G?'/?player='+encodeURIComponent(card.name):(/\/(round|play)\//.test(location.pathname)?'../':'')+'stats/index.html#p/'+encodeURIComponent(card.name);
   el.innerHTML='<a href="'+href+'" data-hbme="1"><b>'+esc(card.name)+'</b>'+p.join('')+'</a>'+x}
  if(slot&&/hbme-line/.test(slot.className)){el.style.display='';var l=el.querySelector('a'),it;while(l.scrollWidth>l.clientWidth&&(it=l.querySelectorAll('i')).length)l.removeChild(it[it.length-1]);if(l.scrollWidth>l.clientWidth)el.style.display='none'} /* keep only what fits */
+ if(sub){var si;while(el.scrollWidth>el.clientWidth+6&&(si=el.querySelectorAll('i')).length)el.removeChild(si[si.length-1])}
  var k=el.querySelector('button');if(k)k.onclick=function(e){e.preventDefault();e.stopPropagation();var f=jget('hbme_feat')||{};f.off=1;f.on=null;ls('hbme_feat',JSON.stringify(f));card=null;paint()};mark()}
 function mark(){var n=norm(shown()),a=document.querySelectorAll('[data-hbp-name]'),i;for(i=0;i<a.length;i++){var on=!!n&&norm(a[i].getAttribute('data-hbp-name'))===n;if(a[i].classList.contains('hbme-own')!==on)a[i].classList.toggle('hbme-own')}}
 function load(){var n=shown();if(!n){card=null;return paint()}var c=jget('hbme_card');if(c&&norm(c.q)===norm(n)){card=c.c;paint()}

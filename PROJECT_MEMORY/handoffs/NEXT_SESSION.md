@@ -1,3 +1,7 @@
+# NEXT SESSION HANDOFF (2026-12-01 02:30 PT, phone arcade). Read this and the Stats section below.
+Phone arcade and personalization are live (SPEC_20261201_phone_arcade_personalization.md). Mission Control on relay and Opal is 7b0e880 (includes 6c3c0c1); assets v120; publish me.js with it. me.js on the Opal is one small fit change behind main (public-header only, no effect there).
+Open: owner grading on a real iPhone/iPad.
+
 # NEXT SESSION HANDOFF (2026-12-01 01:40 PT). Read this section.
 ## State
 - bc0a99f (PR 486) published to relay and Opal at 01:25, then the OPAL was rolled back to opal_backup_pre_bc0a99f_20261201012536.tgz: offline Stats is the old local.html again; snapshot cron removed. Relay keeps bc0a99f (stats redirect unchanged). Next Opal publish needs FORCE=1 (manifest differs after rollback).

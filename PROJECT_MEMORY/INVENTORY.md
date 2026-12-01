@@ -257,3 +257,4 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 - Status: recommendation only; no parts installed and no physical validation. Oracal microbubbles/edge lift remain an independent open risk. No purchases authorized.
 
 - 2026-12-01: mc_v3/opal/hbnf_stats_snapshot.lua (Opal /root/, cron */15 after next publish), output /www/mission-control-local/stats/snap; mc_v3/site/stats/snap.js.
+- 2026-12-01: Cloudflare worker hbnf-arcade (phone arcade, route hbnightflyers.com/arcade*); source hbnf-site mc_v3/games, mc_v3/site/phone, mc_v3/site/me.js; Supabase table arcade_device_info, column arcade_scores.source.
