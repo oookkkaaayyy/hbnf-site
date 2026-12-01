@@ -42,7 +42,7 @@ const A = await device();
 ok(await A.locator('#sheet .cell').count() === 0 && await A.locator('#sheet .sline').count() === 1, 'layout screen carries one stats line, no data blocks');
 await A.click1('[data-a=more]'); ok(await A.locator('#popb .cell').count() === 12 && await A.evaluate(() => [...document.querySelectorAll('#popb .cell')].every((c) => getComputedStyle(c).borderLeftWidth === '0px')), 'stats pop over the layout as a plain list'); ok(await A.locator('#sheet [data-i]').count() === 18, 'layout stays under the pop-up'); await A.click1('#popb [data-a=back]'); ok(await A.locator('#pop').isHidden(), 'pop-up closes');
 await A.click1('[data-i="2"]');
-ok(await A.locator('.inl').count() === 1 && await A.locator('#sheet [data-i]').count() === 18, 'inline panel keeps 18 rows');
+ok(await A.locator('.inl').count() === 1 && await A.locator('#sheet [data-i]').count() === 1 && await A.evaluate(() => document.body.getAttribute('data-mode') === 'hole') && /Swap hole 3/.test(await A.textContent('#sheet .hd h2')), 'hole editing is its own mode with a Done header');
 ok(await A.evaluate(() => document.querySelector('[data-i="2"]').nextElementSibling.className === 'inl'), 'panel sits beneath its row');
 ok(await A.locator('#q').count() === 1 && await A.locator('[data-sw]').count() === 6, 'swap list opens first'); await A.click1('[data-a=swmore]'); ok(await A.locator('[data-sw]').count() > 6, 'show more');
 ok(await A.locator('.inl .cell').count() === 0 && /walk in/.test(await A.textContent('.inl .hmeta')) && /Used|Never played/.test(await A.textContent('.inl .hmeta')), 'hole details sit small under pad and basket');
@@ -65,8 +65,7 @@ await A.locator('[data-a=iapply]').scrollIntoViewIfNeeded(); const sc = await A.
 await A.click1('[data-a=iapply]'); let after = await A.state();
 const diff = ids(after).filter((x, i) => x !== ids(before)[i]);
 ok(diff.length === 1 && ids(after)[2] !== ids(before)[2] && after.s.slots[2].par === before.s.slots[2].par, 'apply changes only slot 3, par kept');
-ok(await A.inputValue('#ipad') === pad0 && await A.inputValue('#ibsk') === bo[0].v, 'applied ends shown, selection kept');
-ok(Math.abs(await A.$eval('#sheet', (e) => e.scrollTop) - sc) < 200, 'scroll kept');
+ok(await A.evaluate(() => document.body.getAttribute('data-mode')) === 'layout' && await A.locator('#sheet .note').count() === 1 && await A.locator('#sheet [data-i]').count() === 18 && await A.locator('#sheet .hr.flash').count() === 1, 'apply returns to the layout list and marks the changed hole');
 await A.click1('#undo'); ok(JSON.stringify(ids(await A.state())) === JSON.stringify(ids(before)), 'undo');
 if (await A.locator('.inl').count() === 0) await A.click1('[data-i="2"]');
 const po = (await A.opts('#ipad')).filter((o) => o.v !== pad0);
@@ -79,7 +78,7 @@ const B = await device(); ok((await B.state()).s.slots[2].id === after.s.slots[2
 await B.click1('[data-i="2"]'); ok(await B.inputValue('#ipad') === po[0].v, 'second device shows pairing');
 await B.click1('[data-i="2"]');
 // duplicate basket warning
-await B.click1('[data-i="4"]'); const other = await B.inputValue('#ibsk'); await B.click1('[data-i="2"]');
+await B.click1('[data-i="4"]'); const other = await B.inputValue('#ibsk'); await B.click1('[data-a=hback]'); await B.click1('[data-i="2"]');
 if (await B.inputValue('#ibsk') !== other) { await B.selectOption('#ibsk', other); await sleep(150); ok((await B.textContent('.inl')).includes('Basket also on hole 5'), 'duplicate basket warned'); await B.click1('[data-a=icancel]'); }
 // Locations
 async function loc(p, id, kind) { await p.click1('#pinsBtn'); if (await p.locator('#sheet [data-a=list]').count()) await p.click1('#sheet [data-a=list]'); await p.selectOption('#pfs', 'all'); await sleep(150); await p.click1(`[data-tk=${kind || 'bsk'}]`); await p.click1(`#sheet [data-t="${id}"]`); }
