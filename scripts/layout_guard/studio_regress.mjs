@@ -2,6 +2,8 @@
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { startStatic } from './server.mjs';
+import { handler as studioMock } from './mocks/studio.mjs';
+const shared = studioMock();
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = process.argv[2] || path.resolve(import.meta.dirname, '../../../local-roots/app/public');
 const srv = await startStatic({ root, mount: '/' });
@@ -16,6 +18,7 @@ async function device(init) {
   await ctx.route('**/*', async (route) => {
     const req = route.request(), u = new URL(req.url());
     if (u.hostname === '127.0.0.1') return route.continue();
+    if (u.hostname === 'round.hbnightflyers.com') { const r = await shared(u.href, req); if (r) return route.fulfill({ status: 200, contentType: r.type, body: r.body }); }
     if (!u.hostname.endsWith('supabase.co')) return route.fulfill({ status: 200, body: '' });
     const h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: h });
@@ -36,11 +39,15 @@ async function device(init) {
 const ids = (st) => st.s.slots.map((x) => x.id + ':' + x.par);
 const synced = () => sleep(2200);
 const A = await device();
+ok(await A.locator('#sheet .cell').count() === 0 && await A.locator('#sheet .sline').count() === 1, 'layout screen carries one stats line, no data blocks');
+await A.click1('[data-a=more]'); ok(await A.locator('#popb .cell').count() === 12 && await A.evaluate(() => [...document.querySelectorAll('#popb .cell')].every((c) => getComputedStyle(c).borderLeftWidth === '0px')), 'stats pop over the layout as a plain list'); ok(await A.locator('#sheet [data-i]').count() === 18, 'layout stays under the pop-up'); await A.click1('#popb [data-a=back]'); ok(await A.locator('#pop').isHidden(), 'pop-up closes');
 await A.click1('[data-i="2"]');
 ok(await A.locator('.inl').count() === 1 && await A.locator('#sheet [data-i]').count() === 18, 'inline panel keeps 18 rows');
 ok(await A.evaluate(() => document.querySelector('[data-i="2"]').nextElementSibling.className === 'inl'), 'panel sits beneath its row');
-await A.click1('[data-a=xp]');
-ok(await A.locator('[data-par]').count() === 3 && await A.locator('#q').count() === 1, 'par, order and replace reachable');
+ok(await A.locator('#q').count() === 1 && await A.locator('[data-sw]').count() === 6, 'swap list opens first'); await A.click1('[data-a=swmore]'); ok(await A.locator('[data-sw]').count() > 6, 'show more');
+ok(await A.locator('.inl .cell').count() === 0 && /walk in/.test(await A.textContent('.inl .hmeta')) && /Used|Never played/.test(await A.textContent('.inl .hmeta')), 'hole details sit small under pad and basket');
+await A.click1('[data-it=edit]'); ok(await A.locator('[data-par]').count() === 3 && await A.locator('[data-a=up]').count() === 1 && await A.locator('[data-a=lock]').count() === 1, 'par, order and lock reachable');
+ok(await A.evaluate(() => [...document.querySelectorAll('#sheet button, .tabs button')].every((b) => { const s = getComputedStyle(b).display; return !/grid/.test(s) && (!/flex/.test(s) || !b.querySelector('span,small,b')); })), 'no button carries grid or flex layout (iOS 12)');
 await A.click1('[data-i="2"]'); ok(await A.locator('.inl').count() === 0, 'second tap collapses');
 await A.click1('[data-a=newl], [data-i="2"]').catch(() => {}); await A.reopen();
 await A.click1('[data-i="2"]');
@@ -50,7 +57,7 @@ const bo = (await A.opts('#ibsk')).filter((o) => o.v !== bsk0);
 await A.selectOption('#ibsk', bo[bo.length - 1].v); await sleep(200);
 ok(await A.inputValue('#ipad') === pad0, 'basket change leaves pad');
 ok(await A.locator('[data-a=iapply]').count() === 1, 'preview offers apply');
-ok((await A.textContent('.inl')).includes('Unplayed pairing') && (await A.textContent('.inl')).includes('estimate'), 'unplayed pairing flagged estimated');
+ok((await A.textContent('.inl')).includes('Unplayed pairing') && (await A.textContent('.inl')).toLowerCase().includes('estimate'), 'unplayed pairing flagged estimated');
 ok(JSON.stringify(ids(await A.state())) === JSON.stringify(ids(before)), 'preview does not change layout');
 await A.click1('[data-a=icancel]'); ok(await A.inputValue('#ibsk') === bsk0 && await A.locator('[data-a=iapply]').count() === 0, 'cancel restores');
 await A.selectOption('#ibsk', bo[0].v); await sleep(150);
@@ -60,7 +67,7 @@ const diff = ids(after).filter((x, i) => x !== ids(before)[i]);
 ok(diff.length === 1 && ids(after)[2] !== ids(before)[2] && after.s.slots[2].par === before.s.slots[2].par, 'apply changes only slot 3, par kept');
 ok(await A.inputValue('#ipad') === pad0 && await A.inputValue('#ibsk') === bo[0].v, 'applied ends shown, selection kept');
 ok(Math.abs(await A.$eval('#sheet', (e) => e.scrollTop) - sc) < 200, 'scroll kept');
-await A.click1('.inl [data-a=undo]'); ok(JSON.stringify(ids(await A.state())) === JSON.stringify(ids(before)), 'undo');
+await A.click1('#undo'); ok(JSON.stringify(ids(await A.state())) === JSON.stringify(ids(before)), 'undo');
 if (await A.locator('.inl').count() === 0) await A.click1('[data-i="2"]');
 const po = (await A.opts('#ipad')).filter((o) => o.v !== pad0);
 await A.selectOption('#ipad', po[0].v); await sleep(150); ok(await A.inputValue('#ibsk') === bsk0, 'pad change leaves basket');
@@ -75,8 +82,8 @@ await B.click1('[data-i="2"]');
 await B.click1('[data-i="4"]'); const other = await B.inputValue('#ibsk'); await B.click1('[data-i="2"]');
 if (await B.inputValue('#ibsk') !== other) { await B.selectOption('#ibsk', other); await sleep(150); ok((await B.textContent('.inl')).includes('Basket also on hole 5'), 'duplicate basket warned'); await B.click1('[data-a=icancel]'); }
 // Locations
-async function loc(p, id, kind) { await p.click1('#pinsBtn'); if (await p.locator('#sheet [data-a=list]').count()) await p.click1('#sheet [data-a=list]'); await p.click1('[data-pf=all]'); await p.click1(`[data-tk=${kind || 'bsk'}]`); await p.click1(`#sheet [data-t="${id}"]`); }
-await A.reopen(); await A.click1('#pinsBtn'); await A.click1('[data-pf=all]'); await A.click1('[data-tk=bsk]');
+async function loc(p, id, kind) { await p.click1('#pinsBtn'); if (await p.locator('#sheet [data-a=list]').count()) await p.click1('#sheet [data-a=list]'); await p.selectOption('#pfs', 'all'); await sleep(150); await p.click1(`[data-tk=${kind || 'bsk'}]`); await p.click1(`#sheet [data-t="${id}"]`); }
+await A.reopen(); await A.click1('#pinsBtn'); await A.selectOption('#pfs', 'all'); await sleep(150); await A.click1('[data-tk=bsk]');
 const all = await A.$$eval('#sheet [data-t]', (e) => e.map((x) => x.dataset.t));
 await A.fill('#lq', 'practice'); await sleep(200); ok((await A.locator('#sheet [data-t]').count()) > 0 && (await A.locator('#sheet [data-t]').count()) < all.length, 'search');
 ok(Object.keys((await A.state()).mg.m || {}).length === 0, 'nothing auto merged');
@@ -93,7 +100,7 @@ const mw = await A.opts('#mw'); ok(!mw.some((o) => o.v === u1 || o.v.startsWith(
 await loc(A, f1); await A.fill('#rn', 'Test Rename'); await A.click1('[data-a=rename]'); ok((await A.state()).mg.nm[f1] === 'Test Rename', 'rename');
 await A.click1('[data-a=retire]'); ok((await A.state()).mg.rt[f1] === 1, 'retire');
 await A.click1('#layoutTab'); await A.click1('[data-i="2"]'); ok(!(await A.opts('#ibsk')).some((o) => o.v === f1), 'retired excluded from selection');
-await loc(A, u1).catch(() => {}); await A.click1('#sheet [data-a=list]'); await A.click1('[data-pf=ret]'); await A.click1(`#sheet [data-t="${f1}"]`); await A.click1('[data-a=restore]'); ok(!(await A.state()).mg.rt[f1], 'restore');
+await loc(A, u1).catch(() => {}); await A.click1('#pinsBtn'); await A.selectOption('#pfs', 'ret'); await sleep(150); await A.click1(`#sheet [data-t="${f1}"]`); await A.click1('[data-a=restore]'); ok(!(await A.state()).mg.rt[f1], 'restore');
 await loc(A, f2); await A.selectOption('#mw', u1); await sleep(150); ok((await A.textContent('#sheet')).includes('past rounds'), 'reference preview');
 await A.click1(`[data-kn="${u1}"]`); await A.click1(`[data-ks="${f2}"]`); await A.click1('[data-a=mgo]');
 let m = await A.state(); ok(m.mg.m[f2] === u1, 'manual merge, chosen name kept'); ok(!!m.mg.at[u1], 'chosen spot kept');
@@ -117,10 +124,10 @@ ok(cloud.state[0].data.mg.nm[f2] === 'Later', 'rename saved');
 ok(cloud.state[0].data.slots[6].id === newId || (await B.state()).s.slots[6].id === cloud.state[0].data.slots[6].id, 'devices agree on layout');
 // pair dismissal (one pair at a time: Keep A, Keep B, Not the same)
 const left = async (p) => Number((await p.textContent('#sheet .facts strong')).split(' ')[0]);
-await A.reopen(); await A.click1('#pinsBtn'); await A.click1('[data-pf=dup]');
+await A.reopen(); await A.click1('#pinsBtn'); await A.selectOption('#pfs', 'dup'); await sleep(150);
 const pk = await A.locator('[data-pn]').first().getAttribute('data-pn'); const n0 = await left(A);
 await A.click1('[data-pn]'); ok(await left(A) === n0 - 1, 'dismiss is pair specific'); await synced(); await A.reopen(); await B.reopen();
-for (const p of [A, B]) { await p.click1('#pinsBtn'); await p.click1('[data-pf=dup]'); ok(await p.locator(`[data-pn="${pk}"]`).count() === 0, 'dismissal persists'); }
+for (const p of [A, B]) { await p.click1('#pinsBtn'); await p.selectOption('#pfs', 'dup'); await sleep(150); ok(await p.locator(`[data-pn="${pk}"]`).count() === 0, 'dismissal persists'); }
 ok(cloud.state[0].data.mg.no.includes(pk), 'dismissal synced');
 // offline then recovery
 await A.reopen(); cloud.down = true; await loc(A, f3); await A.fill('#rn', 'Offline name'); await A.click1('[data-a=rename]'); await synced();
@@ -131,21 +138,29 @@ cloud.state = [{ id: 'layout-builder', data: { slots: st0.s.slots, base: st0.s.b
 const C = await device(); m = await C.state(); ok(m.mg.m[f2] === f1 && m.mg.no.includes(pk), 'legacy cloud state loads');
 // data fixtures
 cloud.state = []; cloud.pins = [{ id: 'bsk:new-unused', kind: 'point', lat: 33.6992, lon: -118.0086 }];
-const D1 = await device(); await D1.click1('#pinsBtn'); await D1.click1('[data-pf=all]'); await D1.click1('[data-tk=bsk]');
+const D1 = await device(); await D1.click1('#pinsBtn'); await D1.selectOption('#pfs', 'all'); await sleep(150); await D1.click1('[data-tk=bsk]');
 ok((await D1.textContent('#sheet [data-t="bsk:new-unused"]')).includes('0 holes'), 'unused new point listed');
-await D1.click1('[data-pf=dup]');
+await D1.click1('#pinsBtn'); await D1.selectOption('#pfs', 'dup'); await sleep(150);
 ok(await D1.locator('[data-dk]').count() === 2 && await D1.locator('#sheet .dupq > div').count() === 2, 'one pair with two keep buttons');
 const nq = await left(D1); await D1.click1('[data-dk=a]');
 ok(Object.keys((await D1.state()).mg.m).length === 1 && (await D1.locator('.dupu').count()) === 1, 'keep merges one pair and offers undo');
 await D1.click1('.dupu [data-um]'); ok(Object.keys((await D1.state()).mg.m).length === 0 && await left(D1) === nq, 'undo restores the pair');
 cloud.state = [{ id: 'layout-builder', data: { slots: st0.s.slots, base: st0.s.base, lock: {}, draft: [], customs: [], mg: { m: { 'bsk:a': 'bsk:b', 'bsk:b': 'bsk:a' }, no: [] }, ts: Date.now() + 5000 } }];
 const E = await device(); const em = (await E.state()).mg.m; ok(Object.keys(em).length === 1, 'merge cycle broken');
+// new layout, past round copy, start holes, auto build
+const N = await device();
+await N.click1('[data-a=newl]'); await N.click1('[data-base]:nth-child(2)'); ok((await N.state()).s.base !== null && await N.locator('#sheet [data-i]').count() === 18, 'copy a past round'); ok(!(await N.locator('#undo').isDisabled()), 'copy is undoable');
+await N.click1('[data-a=newl]'); await N.click1('[data-a=blank]'); ok(await N.locator('[data-sg]').count() > 0, 'blank layout opens suggestions without a name'); await N.click1('[data-sg]'); await N.click1('[data-bt=pick]'); ok(await N.locator('#bpad').count() === 1, 'pad and basket picker');
+await N.click1('#layoutTab'); await N.click1('[data-a=starts]'); await N.click1('[data-sn="3"]'); ok((await N.textContent('#popb')).includes('Start hole'), 'start holes'); await N.keyboard.press('Escape'); ok(await N.locator('#pop').isHidden(), 'escape closes pop-up');
+await N.click1('#layoutTab'); await N.click1('#auto'); await N.click1('[data-ag=easier]'); await sleep(2500); ok(await N.locator('#sheet [data-i]').count() === 18 && await N.locator('.note').count() === 1, 'auto build applies');
+await N.click1('#histBtn'); await N.click1('#sheet [data-h]'); ok(await N.locator('#sheet .inl [data-a=loadh]').count() === 1 && await N.locator('#sheet [data-h]').count() > 1, 'past layout opens beneath its date'); await N.click1('[data-a=loadh]'); ok(await N.locator('#sheet [data-i]').count() === 18, 'use a past layout');
 // light placement guides: Back link, exact coverage, walking-graph leg total
 const LG = await device(); await LG.fill('#ptt', 'Regress layout');
-const lgDoc = async (a) => { const [pop] = await Promise.all([LG.context().waitForEvent('page'), LG.click1('[data-a=' + a + ']')]); await pop.waitForLoadState().catch(() => {}); await sleep(300); const r = await pop.evaluate(() => ({ back: document.querySelector('a.nb') ? document.querySelector('a.nb').getAttribute('href') : null, rows: [...document.querySelectorAll('table.g tr')].map((tr) => [...tr.children].map((c) => c.textContent.trim())) })); await pop.close(); return r; };
+const lgDoc = async (a) => { await LG.click1('[data-a=pm]'); await LG.click1('[data-a=' + a + ']'); await sleep(500); const f = await (await LG.$('#docfr')).contentFrame(); const r = await f.evaluate(() => ({ back: !!document.getElementById('bk'), rows: [...document.querySelectorAll('table.g tr')].map((tr) => [...tr.children].map((c) => c.textContent.trim())) })); await f.click('#bk'); await sleep(200); return r; };
 const lgNames = (r) => r.rows.map((x) => x[2] || '').filter((x) => /^(PAD|BASKET) /.test(x));
 const g1 = await lgDoc('plg1'), g2 = await lgDoc('plg2');
-ok(g1.back === '/hbnf-holes/studio/' && g2.back === '/hbnf-holes/studio/', 'opened light guides link back to the builder');
+g1.rows = g1.rows.slice(0, g1.rows.length / 2); // one-person sheet prints two identical copies
+ok(g1.back && g2.back && await LG.locator('#docfr').count() === 0, 'light guides close back to the builder');
 ok(lgNames(g1).length > 0 && JSON.stringify(lgNames(g1).sort()) === JSON.stringify(lgNames(g2).sort()), 'two-person light guide places every light exactly once');
 const lgFt = (r) => r.rows.reduce((t, x) => t + (/^[+]\d+ ft$/.test(x[3] || '') ? parseInt(x[3].slice(1), 10) : 0), 0);
 ok(lgFt(g1) > 0 && lgFt(g1) < 6000, 'one-person light route stays under 6000 ft of legs');

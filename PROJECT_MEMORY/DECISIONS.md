@@ -453,3 +453,7 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-12-01 02:28 | Phone arcade address is arcade.hbnightflyers.com, matching round. and layout. | Andrew
 - 2026-12-01 02:40 | Glow and Skins pages are old and unused: no links to them; arcade shows separate Mission Control and Round buttons; title returns to game selection | Andrew
 - 2026-12-01 02:58 | Apply hbnf-edge edit removing old Glow/Skins links | Andrew
+- 2026-12-01 02:34 | Layout Builder only: overhaul for new users without reducing functionality; Mission Control and HBNF site design stay as they are | Andrew
+- 2026-12-01 03:06 | Data cards must not be bigger than or compete with the tools | Andrew
+- 2026-12-01 03:09 | Users need distance, difficulty, par etc, small and integrated with the current hole (pad and basket), not separate modules | Andrew
+- 2026-12-01 03:12 | Standing: no new pages; details pop up over the current display | Andrew

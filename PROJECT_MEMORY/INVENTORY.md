@@ -259,3 +259,4 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 - 2026-12-01: mc_v3/opal/hbnf_stats_snapshot.lua (Opal /root/, cron */15 after next publish), output /www/mission-control-local/stats/snap; mc_v3/site/stats/snap.js.
 - 2026-12-01: Cloudflare worker hbnf-arcade (phone arcade, route hbnightflyers.com/arcade*); source hbnf-site mc_v3/games, mc_v3/site/phone, mc_v3/site/me.js; Supabase table arcade_device_info, column arcade_scores.source.
 - 2026-12-01: custom domain arcade.hbnightflyers.com on worker hbnf-arcade (replaces hbnightflyers.com/arcade as the page address).
+- 2026-12-01: Layout Builder v74 live. Pop-up container #pop/#popb in studio index.html; guard steps and studio_regress cover it.

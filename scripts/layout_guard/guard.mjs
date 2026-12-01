@@ -111,7 +111,7 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
       await doStep(s.name, async () => { await pg.locator(s.click).first().click({ timeout: 12000 }); }, s.scope);
       if (s.close) { await pg.locator(s.close).first().click({ timeout: 1500 }).catch(async () => { await pg.keyboard.press('Escape').catch(() => {}); }); await sleep(150); }
     } else if (s.actions) {
-      await doStep(s.name, async () => { for (const a of s.actions) { if (a.select) await pg.locator(a.select).first().selectOption({ index: a.index }, { timeout: 12000 }); else if (a.fill) await pg.locator(a.fill).first().fill(a.value, { timeout: 12000 }); else if (a.click) await pg.locator(a.click).first().click({ timeout: 12000 }); else if (a.press) await pg.keyboard.press(a.press); else if (a.wait) await sleep(a.wait); } }, s.scope);
+      await doStep(s.name, async () => { for (const a of s.actions) { if (a.select) await pg.locator(a.select).first().selectOption(a.value !== undefined ? a.value : { index: a.index }, { timeout: 12000 }); else if (a.fill) await pg.locator(a.fill).first().fill(a.value, { timeout: 12000 }); else if (a.click) await pg.locator(a.click).first().click({ timeout: 12000 }); else if (a.press) await pg.keyboard.press(a.press); else if (a.wait) await sleep(a.wait); } }, s.scope);
       if (s.close) { await pg.locator(s.close).first().click({ timeout: 1500 }).catch(async () => { await pg.keyboard.press('Escape').catch(() => {}); }); await sleep(150); }
     } else await doStep(s.name, null);
   }
