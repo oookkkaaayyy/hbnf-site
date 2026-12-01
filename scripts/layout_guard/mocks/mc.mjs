@@ -43,7 +43,7 @@ export function handler(scn) {
       if (u.searchParams.get('board')) return { json: { rows: [{ name: 'Andrew', rk: 1, sc: -1, thru: 18 }, { name: 'Maximiliano Fernandez-Hernandez', rk: 2, tie: true, sc: 0, thru: 18 }], done: !!S.done, min: S.done ? 18 : 9, event: 'Test round' } };
       return { type: 'application/json', body: UDISC };
     }
-    if (u.hostname.endsWith('supabase.co')) {
+    if ((u.hostname.endsWith('supabase.co') || u.pathname.startsWith('/_sb/'))) {
       if (S.internet === false) return { abort: 'internetdisconnected', expectFail: true };
       const fn = u.pathname.split('/').pop();
       if (fn === 'hbnf_oneoff_feed') return { json: S.feed || SCENARIOS.live.feed };

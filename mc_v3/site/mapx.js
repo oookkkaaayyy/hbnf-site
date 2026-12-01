@@ -1,7 +1,7 @@
 /* Shared map extras: your location (remembered permission, bull's-eye recenter) and long-press suggestions. ES5 for iOS 12.
    MapX.attach(map, host, o) o: {holes:fn->[{n,p:[lat,lon],b:[lat,lon]}], ctx:fn->{event,layout}} */
 (function(){
-var SB="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/hbnf_suggestions",KEY="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC";
+var SB="https://hbnightflyers.com/_sb/rest/v1/hbnf_suggestions",KEY="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC";
 var X=window.MapX={},FT=3.28084,SNAP=9;
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e}
 function md(a,b){var k=Math.cos(a[0]*Math.PI/180);return Math.hypot((a[0]-b[0])*111320,(a[1]-b[1])*111320*k)}

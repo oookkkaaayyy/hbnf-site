@@ -1,3 +1,4 @@
+import re
 import sys,time,json
 sys.path.insert(0,'/tmp/mc')
 from h import *
@@ -18,7 +19,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS); errs=[]
     ctxs=[]
     for dev in ["Ann","Bob"]:
-        c=b.new_context(**DEV["phonePfull"]); pg=c.new_page(); pg.on("pageerror",lambda e:errs.append(str(e))); pg.route("**/*supabase.co/**",mk(dev)); pg.goto(URL+"play/index.html"); ctxs.append(pg)
+        c=b.new_context(**DEV["phonePfull"]); pg=c.new_page(); pg.on("pageerror",lambda e:errs.append(str(e))); pg.route(re.compile(r".*(supabase\.co|/_sb/).*"),mk(dev)); pg.goto(URL+"play/index.html"); ctxs.append(pg)
     A,B=ctxs
     for pg in ctxs: pg.wait_for_selector("#gc",timeout=6000); pg.click("#gc"); pg.wait_for_selector(".game")
     print("menu buttons per card:",A.locator(".game:nth-child(1) .trio .btn").all_inner_texts())

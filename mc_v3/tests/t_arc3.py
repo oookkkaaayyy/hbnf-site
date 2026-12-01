@@ -1,3 +1,4 @@
+import re
 import sys,time,json
 sys.path.insert(0,'/tmp/mc')
 from h import *
@@ -21,7 +22,7 @@ def ins(): return [dict(l[1]) for l in cart.log if l[0]=="IN"]
 with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS); c=b.new_context(**DEV["phonePfull"]); pg=c.new_page(); errs=[]
     pg.on("pageerror",lambda e:errs.append(str(e))); pg.on("console",lambda m: errs.append(m.text) if m.type=="error" else 0)
-    pg.route("**/*supabase.co/**",route)
+    pg.route(re.compile(r".*(supabase\.co|/_sb/).*"),route)
     cdp=c.new_cdp_session(pg)
     pg.goto(URL+"play/index.html"); pg.wait_for_selector("#gf",timeout=6000); pg.screenshot(path="/tmp/mc/a3_gate.png")
     print("gate:",pg.inner_text("#v")[:80].replace("\n"," "))

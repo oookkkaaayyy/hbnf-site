@@ -27,7 +27,7 @@ function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return
 function fmtDate(d){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d);if(!m)return d;var dt=new Date(+m[1],+m[2]-1,+m[3]);return dt.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
 function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
 /* ---------- avatars: generated flying-disc default + shared custom photos (anyone can change any photo, no login) ---------- */
-var AVU="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/player_avatars",AVK="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",AVC={},AVP=null,DISC={};
+var AVU="https://hbnightflyers.com/_sb/rest/v1/player_avatars",AVK="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",AVC={},AVP=null,DISC={};
 function avKey(k){return String(k).trim().toLowerCase()}
 function hash32(t){var h=2166136261;t=avKey(t);for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function mulb(a){return function(){a=(a+1831565813)>>>0;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}

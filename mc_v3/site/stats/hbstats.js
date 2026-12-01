@@ -5,7 +5,7 @@
 "use strict";
 var D=(root.HBDATA)||(typeof require!=="undefined"?require("./hbdata.js"):{});
 var LEG=D.legacy||{payouts:{},wins:{},events:[]},SEED=D.seed||{},REMOVED=new Set(D.removed||[]);
-var SB={url:"https://phcpbvuqibyarpfrftgx.supabase.co",key:"sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC"};
+var SB={url:"https://hbnightflyers.com/_sb",key:"sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC"};
 var GAMES=[["snake","Snake"],["pong","Pong"],["breakout","Breakout"],["tetris","Tetris"],["flappy","Flappy"]];
 var UNIT={snake:"apples",pong:"points",breakout:"bricks",tetris:"points",flappy:"pipes"};
 var ENTRY_POT=7; // per player: $10 entry less $3 to the ace pot

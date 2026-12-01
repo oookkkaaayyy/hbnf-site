@@ -2,7 +2,7 @@
    Names come only from the database function hbnf_league_names. Hosts add context through row options and their own CSS. ES5 for iOS 12. */
 (function(){
 if(window.HBBoard)return;
-var SB="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/hbnf_league_names",KEY="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",STORE="hbnf_names_v1",map={},seen={},seenAt=Date.now();
+var SB="https://hbnightflyers.com/_sb/rest/v1/rpc/hbnf_league_names",KEY="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",STORE="hbnf_names_v1",map={},seen={},seenAt=Date.now();
 try{map=JSON.parse(localStorage.getItem(STORE)||"{}")||{}}catch(e){}
 function clean(v){return String(v==null?"":v).replace(/\s+/g," ").replace(/^ | $/g,"")}
 function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
