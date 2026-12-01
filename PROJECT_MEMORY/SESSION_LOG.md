@@ -479,3 +479,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-01 01:15 PT | Stats one page offline: merged, not published; second-version audit in NEXT_SESSION.
 
 2026-12-01 01:40 PT | Stats publish, Opal rollback, fix pending.
+
+2026-12-01 02:30 PT | Offline Stats published and verified; merge handed off.
