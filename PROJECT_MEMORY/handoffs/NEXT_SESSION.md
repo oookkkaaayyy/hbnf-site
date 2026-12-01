@@ -1,6 +1,19 @@
 # NEXT SESSION HANDOFF (2026-12-01 02:30 PT, phone arcade). Read this and the Stats section below.
 Phone arcade and personalization are live (SPEC_20261201_phone_arcade_personalization.md). Mission Control on relay and Opal is 7b0e880 (includes 6c3c0c1); assets v120; publish me.js with it. me.js on the Opal is one small fit change behind main (public-header only, no effect there).
 Open: owner grading on a real iPhone/iPad.
+# NEXT SESSION HANDOFF (2026-12-01 02:30 PT). Read this section.
+## Done and live
+Offline Stats = saved copy of the public page. 6c3c0c1 on relay and Opal (rollback opal_backup_pre_6c3c0c1_20261201021957.tgz). Verified in Chrome on the Opal: renders, player popup, footer "Saved ...". Do not redo.
+CORRECTION: the 01:30 rollback was unnecessary evidence-wise: the public page has board.js inline and never loaded the saved file; failure was assumed, not observed.
+## Follow-up (small)
+Public page gained /arcade/me.js (01:29 PT, another session). The snapshot script does not save it or rewrite its src: add it to mc_v3/opal/hbnf_stats_snapshot.lua with the profile files.
+## Next: merge /standings and /live (owner approved 01:44), NOT started
+- Coordinate first: another session deployed hbnf-edge 9f47e4fb at 01:29 PT (branch claude/phone-arcade-20261201). Patch only from the live content, never from c812a651.
+- No function may be lost. Both pages only read league_state. Missing from home before redirecting: /live Awards, Finals field, trophy Gap and tonight columns, live holes-thru list; /standings Overall table, Skins, front, back, aces, Glow best/average/rounds boards.
+- Build these as Stats sections using HBStats.board and HBBoard.row, then 302 /standings and /live to /#stats and / (hash mapping), update menu links. No captions.
+- After that: cart Round page, Arcade leaderboards, ace-ledger.
+
+----- earlier handoffs -----
 
 # NEXT SESSION HANDOFF (2026-12-01 01:40 PT). Read this section.
 ## State

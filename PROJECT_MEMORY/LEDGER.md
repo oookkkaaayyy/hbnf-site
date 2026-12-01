@@ -483,4 +483,6 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - 2026-12-01 01:40 PT | HBNF Stats | bc0a99f published 01:25; saved page broken on the Opal (board.js 302); Opal rolled back, old offline page restored, cron removed. Fix pending push approval. See NEXT_SESSION.
 
 - 2026-12-01 01:46 PT | HBNF Stats | Owner approved (01:44) pushing the board.js fix with all checks on, publish and verify, then merge /standings and /live. Fix: saved page loads the Opal's own board.js; fetches that return HTML are rejected.
+
+- 2026-12-01 02:30 PT | HBNF Stats | DONE: 6c3c0c1 (PR 488) live on relay and Opal, gate 876 runs 0 failures, verified in Chrome on the Opal. Correction: earlier "page failed" was an unverified diagnosis. /standings and /live merge not started (see NEXT_SESSION).
 - 2026-12-01 02:30 PT | Arcade + personalization | LIVE: hbnightflyers.com/arcade (cart games on own device), view-only name line on HBNF home and Mission Control (7b0e880), score source tag and device record. Details, verification, rollbacks: SPEC_20261201_phone_arcade_personalization.md. PR #489.
