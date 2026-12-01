@@ -429,3 +429,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 2026-11-30 PT | Cart Matrix | Owner: one fast layer does not mean a fast song; tempo and intensity come from all layers together; build-ups get bigger, intense parts look more intense; no pops in quiet parts; fluid motion is the universal default. Implemented as LayerOut.inten plus continuity governor (g135-g143).
 - 2026-11-30 DECISION (owner): no permanently assigned visual subjects per music layer; layers drive ASPECTS of each look's own animation, never hit-driven flashes or jumps; intense moments may be intense but never glitchy. No ready-made stem-level system exists for WLED/ESP32; on-device layer analysis stays.
+- 2026-11-30 ROOT CAUSE white edge bars (owner report, video IMG_3795): hbnf subject mask path painted v<24 pixels with fr/fg/fb at full mask; lava/blob shapes touch rows 0/15. Fix g155. Method: on-device frm read-out beats guessing; subj:0 isolation test.
