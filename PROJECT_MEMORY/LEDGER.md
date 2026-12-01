@@ -481,3 +481,5 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - 2026-12-01 01:15 PT | HBNF Stats | Offline Stats rebuilt as saved copy of the public page (mc_v3/opal/hbnf_stats_snapshot.lua, stats/snap.js; local.html removed). Cloud test: identical to live with network blocked. NOT published to Opal (folder access refused by app approval check). Rollback: revert PR. Next: gate, publish, verify on Opal.
 
 - 2026-12-01 01:40 PT | HBNF Stats | bc0a99f published 01:25; saved page broken on the Opal (board.js 302); Opal rolled back, old offline page restored, cron removed. Fix pending push approval. See NEXT_SESSION.
+
+- 2026-12-01 01:46 PT | HBNF Stats | Owner approved (01:44) pushing the board.js fix with all checks on, publish and verify, then merge /standings and /live. Fix: saved page loads the Opal's own board.js; fetches that return HTML are rejected.

@@ -443,3 +443,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 | Offline Stats = automatic saved copy of the public page and its own files on the Opal; local.html removed; no second renderer | Claude, per owner order (one Stats page everywhere)
 
 2026-12-01 | Approved: merge duplicate views into shared views, /standings and /live first | Andrew 01:14
+
+2026-12-01 | Push Stats fix with all checks on, merge, publish, verify; then merge /standings and /live | Andrew 01:44
