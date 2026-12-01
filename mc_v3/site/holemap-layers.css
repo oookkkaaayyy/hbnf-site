@@ -1,0 +1,37 @@
+
+/* shared look, every host */
+html:root:root:root:root body .hmp-ch{display:flex;align-items:stretch;overflow:visible;padding:6px 8px}
+html:root:root:root:root body .hmp-cg{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+html:root:root:root:root body .hmp-ch>.hmp-c.all{flex:0 0 13%;width:auto;min-height:0;padding:0;margin-right:6px}
+html:root:root:root:root body .hmp-ch .hmp-c{min-width:0;width:100%;padding:0;min-height:34px}
+html:root:root:root:root body .hmp-dt .hmp-nm{order:-1;font-size:1.15em;font-weight:800;padding:.35em .8em;white-space:normal;border-top:0;border-bottom:1px solid var(--line)}
+html:root:root:root:root body .hmp-dt .hmp-nm span{white-space:normal;overflow:visible;text-overflow:clip}
+html:root:root:root:root body .hmp.full .hmp-ch .hmp-c{min-height:40px}
+html:root:root:root:root body .hmp-ed,html:root:root:root:root body .hmp-ex{top:10px}
+html:root:root:root:root body .hmp-ex.hmp-ed{left:10px}
+html:root:root:root:root body .hmp-ex:not(.hmp-ed){right:10px}
+html:root:root:root:root body .hmp .hmp-pin.keep span{outline:0}
+html:root:root:root:root body .hmp:not(.live) .hmp-pin.pull span{outline:0}
+html:root:root:root:root body .hmp .sel{margin:0;display:block}
+html:root:root:root:root body .hmp-c.sel{display:block;text-align:center;line-height:1}
+html:root:root:root:root body .hmp-pp.keep{border-color:#b8a888;color:#d9cfb8}
+html:root:root:root:root body .hmp.full .hmp-cg{gap:6px}
+html:root:root:root:root body .hmp.full .hmp-ch .hmp-c:not(.all){min-height:44px}
+html:root:root:root:root body .hmp-dt .hmp-k{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0}
+html:root:root:root:root body .hmp-dt .hmp-k *{text-align:center}
+html:root:root:root:root body .hmp-dt .hmp-k em{flex:none}
+html:root:root:root:root body .hmp-dt .hmp-nm{justify-content:center;text-align:center}
+html:root:root:root:root body .hmp-ex{min-height:40px!important}
+/* page layer: public site */
+html:root:root:root:root body .hmp.page{display:flex;flex-direction:column;flex:none;height:auto;min-height:0;margin:0 0 14px;border-radius:18px;overflow:hidden;background:#1d1812}
+html:root:root:root:root body .hmp.page .hmp-map{flex:none;height:clamp(260px,34vh,420px);min-height:260px}
+html:root:root:root:root body .hmp.page.full{margin:0;border-radius:0;height:auto}
+html:root:root:root:root body .hmp.page.full .hmp-map{flex:1 1 auto;height:auto;min-height:0}
+/* cart dashboard layer: wide screens keep all holes in one row so the map stays tall */
+@media (min-width:700px){html:root:root:root:root body .dash:not(.ph) .hmp .hmp-cg{grid-template-columns:repeat(18,minmax(0,1fr))}}
+html:root:root:root:root body .dash.ph .hmp:not(.full) .hmp-ch .hmp-c{min-height:32px}
+html:root:root:root:root body .dash:not(.ph) .hmp:not(.full) .hmp-dt .hmp-nm{padding:.1em .8em;font-size:1em}
+html:root:root:root:root body .dash:not(.rv):not(.ph) .live .lst{flex:0 1 auto;height:auto;min-height:0;max-height:30%}
+html:root:root:root:root body .dash:not(.rv):not(.ph) .live .hmp:not(.full){flex:1 1 0;height:0;min-height:58%}
+html:root:root:root:root body .dash:not(.rv):not(.ph) .live .lrow{margin-top:auto}
+@media (orientation:landscape) and (max-height:640px){html:root:root:root:root body .dash:not(.rv) .hmp:not(.full) .hmp-ch .hmp-c{min-height:28px;height:28px}html:root:root:root:root body .dash:not(.rv) .hmp:not(.full) .hmp-ch{padding:2px .4em}}

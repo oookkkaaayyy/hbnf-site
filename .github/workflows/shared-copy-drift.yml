@@ -1,0 +1,23 @@
+name: Shared copy drift
+on:
+  schedule:
+    - cron: '23 15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare live copies with main
+        run: |
+          bad=0
+          cd mc_v3/site
+          cat holemap.css holemap-layers.css > /tmp/holemap.css
+          check(){ if curl -fsS -m 30 "$1" -o /tmp/live && cmp -s /tmp/live "$2"; then echo "ok $1"; else echo "::error::differs from main: $1"; bad=1; fi; }
+          for f in holemap.js mapx.js holedata.js dash.js dash.css board.js controls.js fit.js sheet.js mc.css family.css; do check "https://round.hbnightflyers.com/$f" "$f"; done
+          check https://round.hbnightflyers.com/holemap.css /tmp/holemap.css
+          check "https://hbnightflyers.com/hm2.js?v=5" holemap.js
+          exit $bad
