@@ -5,4 +5,10 @@
 - iPhone Shortcut "Start on Cart": share sheet input, URL encode, open http://192.168.77.1/mission-control-local/start.html?link=...
 - Deploy: new file only (RSEC substituted on the Opal copy). Rollback: delete /www/mission-control-local/start.html.
 - Layout guard not run for this page (checked at 320x568 and 430x932 with mocked RPCs).
-- Status of deploy and phone test: see the follow-up entry below.
+
+## Status (PR #475 merged, f8d9d5bd)
+- Deployed to Opal: HTTP 200, content matches repo. /root/mc_repo_sha not changed.
+- Live test: active round 14 not restarted; ended; same link started round 15 and Mission Control showed Waiting for scores; round 15 ended. No one-off round active.
+- Shortcut signed (mode anyone) at iCloud Drive root "Start on Cart.shortcut". Build script: Mac ~/local-roots/work/_mc/start_on_cart/make.py.
+- Not added to Shortcuts yet (Mac import dialog did not appear). Owner step: iPhone Files > iCloud Drive > Start on Cart > Add Shortcut.
+- Unverified: UDisc iOS share sheet passing the round link to the Shortcut.
