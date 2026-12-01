@@ -1,0 +1,24 @@
+# HBNF Supabase (phcpbvuqibyarpfrftgx) outage runbook and permanent fix (2026-12-01)
+
+Plan: free tier, Nano compute. Owner rule: no paid upgrade, keep monthly cost flat.
+
+## Incident history (same weakness, different triggers)
+- 2026-11-26 13:10 PT to 11-27 14:00: disk IO budget exhausted by the cart bridge polling full state every second. Fix: cheap rev RPC, slower polls (LEDGER 2026-11-27).
+- 2026-11-28 14:30 UTC to 01:30 UTC: pg_cron job 15 (Good Work digests) made blocking http calls inside Postgres. Fix: job */5, statement_timeout, Good Work moving to D&U.
+- 2026-12-01 about 06:00 PT to 13:35 PT: instance wedged (REST 504/522, SQL connection timeout, metrics unavailable, auth endpoint still answered). Traffic was only about 2 req/s but ordinary reads averaged over 2 s. Owner pressed Restart project at 13:35; REST returned 200 about 13:37.
+
+## Root cause
+Every viewer and device read Supabase directly, so a tiny instance took all load. Restarts do not refund IO budget.
+
+## Permanent fix (live 2026-12-01)
+hbnf-edge serves a cached read proxy at https://hbnightflyers.com/_sb/* (CORS open). Anonymous reads only (apikey equals bearer); everything else passes straight through uncached. Per-route TTL seconds: league_state 6, hbnf_league_names 30, arcade_agg 15, arcade_live_names 15, hbnf_oneoff_status 5, hbnf_oneoff_active 5, hbnf_glow_event_public 10, hbnf_glow_tag_projection_v1 10, hbnf_udisc_glow_event_bindings 15, hbnf_suggestions 20, player_avatars 60. 4.5 s upstream timeout, stale copy served on any error or timeout (response header x-hb-cache: hit, miss, stale, bypass, error). Source of the additions: PROJECT_MEMORY/EDGE_PATCH_db_proxy_20261201.js. Clients using it: home and /glow HTML (rewritten by the edge), mc_v3/site board.js, dash.js, mapx.js, me.js, arcade.js, round/index.html, messages.html, stats/hbprofile.js, stats/hbstats.js, and local-roots /hbnf-season. RULE: new public reads go through /_sb/, never directly to supabase.co. Add the route to __SBC in hbnf-edge to cache it. Not cached on purpose: per-user calls (arcade_me), cart bridge polling and control RPCs (cart_*), hbnf_matrix_feed_v2 (time sensitive).
+
+## If it wedges again
+1. Symptom check: curl -H "apikey: <anon>" https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/league_state?select=updated_at&id=eq.1 ; 521/522/504 or timeouts means DB down. Via the proxy the site keeps showing the last cached copy.
+2. Supabase MCP get_issues (health) and query_logs with source edge_logs, group by status per 30 minutes, to find the start.
+3. Owner presses Restart project: Supabase dashboard, project phcpbvuqibyarpfrftgx, Settings, General, Restart project (the auto-mode classifier blocks Claude from clicking it). Takes about 2 minutes; REST can return 521 briefly after.
+4. After recovery check pg_stat_statements and cron.job for new heavy callers; do not add per-viewer direct reads.
+5. Egress and log ingestion are on the free plan (grace until 2026-12-09); watch both.
+
+## Rollback of the proxy
+Cloudflare Workers, hbnf-edge, Versions: previous content version before the proxy (era 0720db82 and e3aaa052 chain); or remove the route check by re-uploading the prior content.

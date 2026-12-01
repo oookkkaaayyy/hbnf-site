@@ -189,3 +189,9 @@ Live fw g125. Next: tune per-look weights by ear/live, mood-driven palette/speed
 
 ## Cart g158 (2026-11-30 PT)
 Live fw g158. Open owner complaints: white top/bottom bars on Joint 17 about 4:30-5:50 (g158 clamp is the attempted fix, unconfirmed), and slow/laggy animation. Tools: Mac runner jobs in ~/local-roots/work/agent/mac_inbox, taps in audio.tw/tq (R of pixels (16,0),(16,8),(16,15)), frm hex read-out, lay/subj toggles. See DECISIONS 2026-11-30 g158.
+
+## 2026-12-01 (HBNF standings and database permanence)
+- Season standings are ONE module: hbnf-site mc_v3/site/stats/hbseason.js (rule: average to par per round, qualify at max(3, ceil(0.4 x season rounds)), unqualified n/min unranked). Used by hbnightflyers.com (edge), stats/hbstats.js, localrootsdg.com/hbnf-season. Change the rule there, run mc_v3/publish.sh, refresh local-roots app/tests/fixtures/hbseason.js. Exceptions: DB function hbnf_season_standings_v1 (arcade_card) has its own SQL copy with the same min; the home Round tab still uses the origin worker's own round building (owner said leave as is).
+- Supabase outages: read DB_OUTAGE_RUNBOOK.md first. All public reads go through https://hbnightflyers.com/_sb/ (cached, stale on error); never add direct supabase.co reads. Owner will not pay for Pro. If DB wedges: owner presses Restart project (Claude is blocked from clicking it).
+- Layout guard does not run in the cloud sandbox (browser closes); owner said not to spend usage on it for data-only changes.
+- Open: nothing pending from this lane.

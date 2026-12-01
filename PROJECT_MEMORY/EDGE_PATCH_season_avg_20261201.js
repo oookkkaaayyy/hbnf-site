@@ -1,3 +1,4 @@
+/* SUPERSEDED 2026-12-01 15:00 PT for the season block: hbnf-edge now calls HBSeason (mc_v3/site/stats/hbseason.js); the computation below is only the live fallback. See EDGE_PATCH_db_proxy_20261201.js and DB_OUTAGE_RUNBOOK.md. */
 /* Season standings rank by average strokes to par per round, minimum rounds to qualify (decision 2026-11-21, confirmed 2026-12-01). All or nothing. */
 function __hbAvg(x){var s=x,ok=true;
 function rep(a,b){var i=s.indexOf(a);if(i<0||s.indexOf(a,i+a.length)>=0){ok=false;return}s=s.slice(0,i)+b+s.slice(i+a.length)}
