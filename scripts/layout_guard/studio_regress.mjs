@@ -154,6 +154,21 @@ await N.click1('[data-a=newl]'); await N.click1('[data-a=blank]'); ok(await N.lo
 await N.click1('#layoutTab'); await N.click1('[data-a=starts]'); await N.click1('[data-sn="3"]'); ok((await N.textContent('#popb')).includes('Start hole'), 'start holes'); await N.keyboard.press('Escape'); ok(await N.locator('#pop').isHidden(), 'escape closes pop-up');
 await N.click1('#layoutTab'); await N.click1('#auto'); await N.click1('[data-ag=easier]'); await sleep(2500); ok(await N.locator('#sheet [data-i]').count() === 18 && await N.locator('.note').count() === 1, 'auto build applies');
 await N.click1('#histBtn'); await N.click1('#sheet [data-h]'); ok(await N.locator('#sheet .inl [data-a=loadh]').count() === 1 && await N.locator('#sheet [data-h]').count() > 1, 'past layout opens beneath its date'); await N.click1('[data-a=loadh]'); ok(await N.locator('#sheet [data-i]').count() === 18, 'use a past layout');
+// auto build rules and picker order
+for (const g of ['harder', 'balance', 'walk']) {
+  await N.click1('#layoutTab'); await N.click1('#auto'); await N.click1(`[data-ag=${g}]`); await sleep(2500);
+  const rows = await N.$$eval('#sheet [data-i]', (e) => e.map((x) => x.innerText));
+  ok(rows.length === 18 && !rows.some((t) => /(^|\n|\s)[2-5] (main|short|long|tall)? ?to /.test(t.replace(/^\d+\s+/, '')) || /to (Basket )?[2-4]( tall)?(?!\d| main)\b\s*(\n|$)/.test(t)), `auto ${g} skips down-the-hill spots`);
+  const baskets = (await N.state()).s.slots.map((x) => x.id.split('|')[1]);
+  ok(new Set((await N.state()).s.slots.map((x) => x.id)).size === 18 && baskets.length === 18, `auto ${g} repeats no hole`);
+  const walkMin = Number((/(\d+) min walk/.exec(await N.textContent('#sheet .sline')) || [])[1]);
+  ok(walkMin > 0 && walkMin <= 16, `auto ${g} walk is ${walkMin} min`);
+}
+await N.click1('[data-i="2"]'); await N.click1('[data-it=edit]').catch(() => {});
+for (const s of ['#ipad', '#ibsk']) {
+  const names = (await N.opts(s)).map((o) => o.t), nums = names.map((t) => /^(\d+)\b/.exec(t)).filter(Boolean).map((m) => Number(m[1]));
+  ok(nums.length > 10 && !names.some((t) => /^(Main|Short|Long) \d/.test(t)) && nums.every((n, i) => !i || n >= nums[i - 1]), `${s} lists in numerical order`);
+}
 // light placement guides: Back link, exact coverage, walking-graph leg total
 const LG = await device(); await LG.fill('#ptt', 'Regress layout');
 const lgDoc = async (a) => { await LG.click1('[data-a=pm]'); await LG.click1('[data-a=' + a + ']'); await sleep(500); const f = await (await LG.$('#docfr')).contentFrame(); const r = await f.evaluate(() => ({ back: !!document.getElementById('bk'), rows: [...document.querySelectorAll('table.g tr')].map((tr) => [...tr.children].map((c) => c.textContent.trim())) })); await f.click('#bk'); await sleep(200); return r; };
