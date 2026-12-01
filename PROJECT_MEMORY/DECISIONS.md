@@ -457,3 +457,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-12-01 03:06 | Data cards must not be bigger than or compete with the tools | Andrew
 - 2026-12-01 03:09 | Users need distance, difficulty, par etc, small and integrated with the current hole (pad and basket), not separate modules | Andrew
 - 2026-12-01 03:12 | Standing: no new pages; details pop up over the current display | Andrew
+- 2026-12-01 01:44 | Merge /standings and /live into the home page Stats section, then redirect; remove no function | Andrew
+- 2026-12-01 02:40 | Player icons must show tag numbers everywhere; raised at least three times; fix permanently | Andrew
+- 2026-12-01 03:18 | Expanded home map broke on iPhone; fix permanently and reliably before invites; nothing like it may recur | Andrew

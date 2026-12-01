@@ -70,3 +70,4 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Live matrix firmware (2026-11-30 20:45 PT) | cart Elite | g159, md5 7b61e499; Mac work/layers/fw_g159.bin; repo mc_v3/firmware_g159 | g159 | Mac | fw_g158.bin |
 - Publish Mission Control: mc_v3/publish.sh. Shared map, leaderboard and name code: mc_v3/site (holemap.*, board.js, stats/). hbnf-edge source: Cloudflare only.
 - Phone arcade: https://arcade.hbnightflyers.com, worker hbnf-arcade; build `python3 mc_v3/games/build.py` then `python3 mc_v3/games/worker.py`; deploy dir Mac ~/local-roots/work/hbnf-arcade; spec and rollbacks in SPEC_20261201_phone_arcade_personalization.md. Latest game source now in mc_v3/games/src (from Mac g102_s57).
+| Mission Control and shared site code (2026-12-01 05:00) | relay, Opal | hbnf-site 45f5fb2; Mac work/_mc/mc_src_45f5fb2.tgz | 45f5fb2 | publish.sh | opal_backup_pre_45f5fb2_20261201045243.tgz |

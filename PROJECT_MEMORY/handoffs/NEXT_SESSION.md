@@ -1,3 +1,9 @@
+# NEXT SESSION HANDOFF (2026-12-01 05:00 PT, home Stats merge and map). Read this and the sections below.
+Done and live: /standings and /live merged into home Stats and redirected; tag numbers in icons; expanded map, menu layering, small map, small-phone fit; offline Stats saves arcade/me.js and hbmore.js. hbnf-edge 0720db82; relay and Opal 45f5fb2. Details in LEDGER. Do not redo.
+After any hbnf-edge home change run: MAP_LIVE=1 NODE_USE_ENV_PROXY=1 node scripts/test-live-map.mjs and node scripts/layout_guard/guard.mjs --site hbstats.
+Rule for map checks: elementFromPoint ignores Leaflet panes; check stacking and screenshots.
+Open: owner grading on a real iPhone. Earlier approved follow-ons: cart Round page, Arcade leaderboards, ace-ledger merges.
+
 # NEXT SESSION HANDOFF (2026-12-01 03:35 PT, Layout Builder). Read this and the sections below.
 Layout Builder overhaul is live (v74, local-roots #421/#422). Open item B is this and is done; owner grading open. Do not widen it to Mission Control or the HBNF site design.
 Standing rules from this chat are in OWNER_RULES: no new pages (pop up over the current display); data small and integrated, never boxed cards competing with tools.
