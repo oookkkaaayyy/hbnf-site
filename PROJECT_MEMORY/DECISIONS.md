@@ -445,3 +445,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 | Approved: merge duplicate views into shared views, /standings and /live first | Andrew 01:14
 
 2026-12-01 | Push Stats fix with all checks on, merge, publish, verify; then merge /standings and /live | Andrew 01:44
+
+2026-12-01 | Merge of /standings and /live moves to a new chat: needs features added to home Stats first and another session changed hbnf-edge at 01:29 | Claude
