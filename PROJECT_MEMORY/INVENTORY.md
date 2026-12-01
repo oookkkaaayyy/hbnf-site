@@ -255,3 +255,5 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 - Drive authority: AKS — CANONICAL — Disc Dyeing Methods, Calibration & Prep Rig (1gA2kH7naxqfQ87bO3bQDwacxnEGRJQVtjFWfNG_EmOI); D&U STATE closeout at 1DNogsQ2Jliaa_r5Bixlfr-3HQAvpRIY5kn3Jw0Pfqmw.
 - Recommendation: existing screen hinges, stiffened open carrier with 11-in clear opening, three closed-height pads plus two lateral locators and one end stop; two 1/8-in dowel pins 11.5 in apart parallel to hinge axis, 1/8-in protrusion, registered through reinforced transfer-tape tabs. Carrier center calibrated to spindle with disc removed. Designed for 24.1 cm / 9.49-in Innova Condor diameter, leaving about 0.75 in radial opening clearance.
 - Status: recommendation only; no parts installed and no physical validation. Oracal microbubbles/edge lift remain an independent open risk. No purchases authorized.
+
+- 2026-12-01: mc_v3/opal/hbnf_stats_snapshot.lua (Opal /root/, cron */15 after next publish), output /www/mission-control-local/stats/snap; mc_v3/site/stats/snap.js.

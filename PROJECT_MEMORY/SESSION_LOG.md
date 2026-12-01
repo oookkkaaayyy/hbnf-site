@@ -475,3 +475,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 
 2026-11-30 23:18 PT | Codex | Completed spindle-referenced hinged stencil fixture recommendation; updated AKS disc-dyeing canonical and D&U STATE; recorded recommendation in LEDGER/DECISIONS/INVENTORY. No hardware changed; no purchases. Status: design only, physical fit and Oracal application validation remain open. Next: build and test on sacrificial disc.
 - 2026-12-01 PT | Claude | Alejandro villa renamed to Alejandro in database (owner order), aliases removed, backup saved. Handoff written; open: single Stats page including offline, whole-site new-user pass.
+
+2026-12-01 01:15 PT | Stats one page offline: merged, not published; second-version audit in NEXT_SESSION.

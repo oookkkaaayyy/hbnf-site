@@ -439,3 +439,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 | All "Alejandro" variants are "Alejandro" | Andrew
 2026-12-01 | Offline Stats must match the regular Stats page; show one page, do not build second versions | Andrew
 2026-12-01 | Use new chats; keep usage low | Andrew
+
+2026-12-01 | Offline Stats = automatic saved copy of the public page and its own files on the Opal; local.html removed; no second renderer | Claude, per owner order (one Stats page everywhere)
