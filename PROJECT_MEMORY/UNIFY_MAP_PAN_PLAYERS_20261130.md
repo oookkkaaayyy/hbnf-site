@@ -28,8 +28,15 @@
 - Players tiles on public Stats; `/hm2.js` re-reads the relay every 60 s. Never pass `cache:` to fetch at compatibility date 2024-09-01.
 
 ## Open
-- Leaderboard view is still two renderers (public standings; Mission Control board.js/dash.js). Data names are shared; the view is not.
-- Layout Builder (local-roots hbnf-holes/studio) still has its own map.
-- Public site name canon (hbstats.js makeCanon) is a second implementation of the alias rules.
-- Single publish step covering Opal as well as relay.
-- Public phone tab reads "Season" while desktop reads "Stats".
+- Offline Stats (mc_v3/site/stats/local.html, shown when the phone has no internet) shares board rows, names, stats model and profile popup, but its page layout is separate from the public Stats page.
+- Plain-language, new-user pass covered Layout Builder only; owner asked about the whole site (2026-11-30 23:40).
+- DB alias data: league_state.state_json.glow.playerAliases holds "Alejandro"/"alejandro" -> "Alejandro villa", which loops against the opposite alias. Client resolver guards it (board.js). Removing the two entries was blocked by the permission classifier on 2026-11-30; needs the owner's yes.
+
+## Closed 2026-11-30 night (supersedes publish, leaderboard, map and name lines above)
+- One leaderboard view and name resolver: `mc_v3/site/board.js` used by Mission Control and, via hbnf-edge, by the public site. Public phone tab reads Stats.
+- Layout Builder uses holemap.js/holemap.css from the relay (local-roots PR #420, squash 4b86c45); editing is a layer; vendored map deleted. Name field stays above the phone keyboard; labels: My layout, Auto build, Spots, History, Layout title, Print.
+- holemap-layers.css merged into holemap.css. Phone: 3x6 hole chips only outside the public page layer.
+- One publish step: `mc_v3/publish.sh <tgz of git archive mc_v3> <sha>` (relay and Opal, manifest check). relay_sync.sh and deploy/deploy.sh removed. Opal stats/index.html redirector is now in the repo (online: public Stats; offline: stats/local.html).
+- hbnf-edge live c812a651-ce2f-4948-aa41-237360c19c1c (rollback 4efa8d0c, then 86c7d2c8): serves board.js and shared stats modules from the relay; refresh no longer rewrites an unchanged page (__hbStill), which fixed the jumping public Stats page. Worker source is only in Cloudflare (repo edge/ is stale).
+- Offline Stats icons show tag numbers (setModel); profile edit pencil no longer covers the number.
+- 2026-12-01: offline Stats leaderboard uses HBBoard.row (board.js). LR production guard 270 runs, 0 failures.

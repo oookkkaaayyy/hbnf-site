@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Mission Control deploy gate. Run this BEFORE writing the Mac agent deploy script; it exits non-zero (blocking the deploy) when the
 # layout guard fails, when a secret placeholder was replaced in the repo, or when asset ?v= values disagree.
+# Then publish with mc_v3/publish.sh (relay and Opal in one step).
 # Usage: mc_v3/deploy_gate.sh [version]   (version = the new asset ?v= number, e.g. 68)
 set -euo pipefail
 cd "$(dirname "$0")/.."

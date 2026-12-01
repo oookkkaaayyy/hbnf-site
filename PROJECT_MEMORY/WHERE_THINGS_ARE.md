@@ -68,3 +68,4 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | hbnf-edge holemap variant patch | Cloudflare hbnf-edge | patch_home.mjs pairs (VP) | b0167baa-6fd1-40c6-992d-51a81a3191ff | content/v2 | 07868745-2b47-4bdd-abe1-3dbf2b023511 |
 | Note | hbnf-site | PROJECT_MEMORY/LANE_B_TARGET_POSITIONS_20261129.md | | git | n/a |
 | Live matrix firmware (2026-11-30 20:45 PT) | cart Elite | g159, md5 7b61e499; Mac work/layers/fw_g159.bin; repo mc_v3/firmware_g159 | g159 | Mac | fw_g158.bin |
+- Publish Mission Control: mc_v3/publish.sh. Shared map, leaderboard and name code: mc_v3/site (holemap.*, board.js, stats/). hbnf-edge source: Cloudflare only.

@@ -34,18 +34,27 @@ function ll(a){return[a[0],a[1]]}
 function inter(on){var m=M.map;if(!m)return;["dragging","touchZoom","doubleClickZoom","scrollWheelZoom","boxZoom"].forEach(function(k){if(m[k])m[k].enable()});
  if(on){if(!M.zc)M.zc=L.control.zoom({position:"bottomleft"});M.zc.addTo(m)}else if(M.zc)M.zc.remove()}
 function initMap(){var P=M.P;if(M.map||!P||!window.L)return;
- M.map=L.map(P.map,{zoomControl:false,attributionControl:false,zoomSnap:.5,maxZoom:20,dragging:true,touchZoom:true,doubleClickZoom:true,scrollWheelZoom:true,boxZoom:true,keyboard:false});
- L.tileLayer(TILE,{maxNativeZoom:19,maxZoom:20}).addTo(M.map);M.g=L.layerGroup().addTo(M.map);/* deliberate guard exception: tiles and pins pan beyond the map frame by design */M.map.getPane("mapPane").setAttribute("data-lg-ignore","");M.map.setView([33.6985,-118.0075],17);if(window.ResizeObserver){var rt=0,hw="";new ResizeObserver(function(){var k=P.map.offsetWidth+"x"+P.map.offsetHeight;if(k===hw||!P.map.offsetHeight)return;hw=k;clearTimeout(rt);rt=setTimeout(function(){if(M.map){M.map.invalidateSize();M._fk="";render()}},150)}).observe(P.map)}
+ M.map=M.base(P.map,{zoomControl:false,attributionControl:false,dragging:true,touchZoom:true,doubleClickZoom:true,scrollWheelZoom:true,boxZoom:true,keyboard:false});
+ M.g=L.layerGroup().addTo(M.map);/* deliberate guard exception: tiles and pins pan beyond the map frame by design */M.map.getPane("mapPane").setAttribute("data-lg-ignore","");M.map.setView([33.6985,-118.0075],17);if(window.ResizeObserver){var rt=0,hw="";new ResizeObserver(function(){var k=P.map.offsetWidth+"x"+P.map.offsetHeight;if(k===hw||!P.map.offsetHeight)return;hw=k;clearTimeout(rt);rt=setTimeout(function(){if(M.map){M.map.invalidateSize();M._fk="";render()}},150)}).observe(P.map)}
  if(window.MapX)M.mx=MapX.attach(M.map,P.map,{holes:function(){return rows().map(function(x){return{n:x.n,p:x.p,b:x.b,pn:x.pn,bn:x.bn}})},ctx:function(){return{event:M.ev,layout:M.glow?"glow":"oneoff"}}})}
-function pin(cls,html,sz,ll0,fn,z){var m=L.marker(ll0,{icon:L.divIcon({className:"hmp-pin "+cls,html:html,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),keyboard:false,zIndexOffset:z||0}).addTo(M.g);if(fn)m.on("click",fn);return m}
+function pin(g,cls,html,sz,ll0,o){o=o||{};var m=L.marker(ll0,{icon:L.divIcon({className:"hmp-pin "+cls,html:html,iconSize:[sz,sz],iconAnchor:[sz/2-(o.dx||0),sz/2-(o.dy||0)]}),keyboard:false,draggable:!!o.drag,interactive:o.interactive!==false,zIndexOffset:o.z||0}).addTo(g);if(o.on)m.on("click",o.on);if(o.drag)m.on("dragend",function(e){var q=e.target.getLatLng();setTimeout(function(){o.drag(q.lat,q.lng)},0)});return m}
+/* Shared drawing kit: every hole map (Mission Control, public site, Layout Builder) builds its map and holes here; hosts add context layers and editing hooks only. */
+var COL=M.colors={easy:"#8fcf8f",mid:"#e9d39b",hard:"#e2a066",none:"#9a9a9a",ghost:"#c9b4f0"};
+M.relColor=function(r,ok){if(!ok)return COL.none;return r<-0.15?COL.easy:r<0.15?COL.mid:COL.hard};
+M.base=function(host,o){var opt={zoomSnap:.5,maxZoom:20},k;for(k in o||{})opt[k]=o[k];var m=L.map(host,opt);L.tileLayer(TILE,{maxNativeZoom:19,maxZoom:20,attribution:opt.attributionControl===false?"":"Esri"}).addTo(m);return m};
+M.pin=pin;
+/* h {p,b,dog,col,n}; o {sel,dim,ghost,pad,cup (extra classes),on (click),hit,dx,dy,dragPad,dragCup} */
+M.hole=function(g,h,o){var sel=!!o.sel,dim=!!o.dim,col=o.ghost?COL.ghost:h.col,pts=[ll(h.p)].concat((h.dog||[]).map(ll)).concat([ll(h.b)]),on=o.on?function(e){if(e&&e.originalEvent)L.DomEvent.stopPropagation(e);o.on()}:null;
+ if(!dim&&!o.ghost)L.polyline(pts,{color:sel?"#f4e9d6":"#1d1812",weight:sel?11:7,opacity:.9,lineCap:"round",interactive:false}).addTo(g);
+ L.polyline(pts,{color:col,weight:sel?6:4,opacity:dim?.3:.95,dashArray:o.ghost?"8 6":null,lineCap:"round",interactive:false}).addTo(g);
+ if(on&&o.hit!==false)L.polyline(pts,{color:"#000",weight:24,opacity:0,lineCap:"round",bubblingMouseEvents:false}).addTo(g).on("click",on);
+ var cs=(dim?" dim":"")+(sel?" sel":"")+(o.ghost?" gh":"");
+ var cup=pin(g,"cup"+cs+(o.cup||""),sel?"<span style=\"border-color:"+col+"\">"+h.n+"</span>":"<span style=\"border-color:"+col+"\"></span>",sel?30:18,ll(h.b),{on:on,z:sel?900:0,drag:o.dragCup,interactive:!o.ghost});
+ var pad=pin(g,"pad"+cs+(o.pad||""),"<span style=\"background:"+col+"\">"+h.n+"</span>",sel?30:24,ll(h.p),{on:on,z:sel?1000:100,drag:o.dragPad,dx:o.dx,dy:o.dy,interactive:!o.ghost});
+ return{pad:pad,cup:cup}};
 function render(){var P=M.P;if(!P||!M.map||!M.L)return;var r=rows(),m=M.map;m.invalidateSize();M.g.clearLayers();
- r.forEach(function(x){var sel=x.i===M.sel,cur=x.i===M.cur,dim=!M.exp&&M.sel>=0&&!sel,col=x.col,pts=[ll(x.p)].concat(x.dog.map(ll)).concat([ll(x.b)]),f=function(e){if(e&&e.originalEvent)L.DomEvent.stopPropagation(e);pick(x.i)};
-  if(!dim){L.polyline(pts,{color:sel?"#f4e9d6":"#1d1812",weight:sel?11:7,opacity:.9,lineCap:"round",interactive:false}).addTo(M.g)}
-  L.polyline(pts,{color:col,weight:sel?6:4,opacity:dim?.3:.95,lineCap:"round",interactive:false}).addTo(M.g);
-  L.polyline(pts,{color:"#000",weight:24,opacity:0,lineCap:"round"}).addTo(M.g).on("click",f);
-  var cs=(dim?" dim":"")+(sel?" sel":"")+(cur&&!M.done?" now":""),live=M.glow&&!M.done&&x.n===M.cur,pcs=cs+(live&&free(x,x.pk)?" pull":""),bcs=cs+(live&&free(x,x.bk)?" pull":"");
-  pin("cup"+bcs,sel?"<span style=\"border-color:"+col+"\">"+x.n+"</span>":"<span style=\"border-color:"+col+"\"></span>",sel?30:18,ll(x.b),f,sel?900:0);
-  pin("pad"+pcs,"<span style=\"background:"+col+"\">"+x.n+"</span>",sel?30:24,ll(x.p),f,sel?1000:100)});
+ r.forEach(function(x){var sel=x.i===M.sel,cur=x.i===M.cur,dim=!M.exp&&M.sel>=0&&!sel,live=M.glow&&!M.done&&x.n===M.cur,now=cur&&!M.done?" now":"";
+  M.hole(M.g,x,{sel:sel,dim:dim,on:function(){pick(x.i)},pad:now+(live&&free(x,x.pk)?" pull":""),cup:now+(live&&free(x,x.bk)?" pull":"")})});
  var key=((M.exp&&!M.zoomed)?"x":"c"+M.sel)+"|"+M.ev;
  if(M._fk!==key){M._fk=key;var pts2=[];if((M.exp&&!M.zoomed)||M.sel<0){r.forEach(function(x){pts2.push(ll(x.p),ll(x.b));x.dog.forEach(function(q){pts2.push(ll(q))})})}else{var x=r[M.sel];if(x){pts2.push(ll(x.p),ll(x.b));x.dog.forEach(function(q){pts2.push(ll(q))})}}
   if(pts2.length)m.fitBounds(L.latLngBounds(pts2),(M.exp&&!M.zoomed)?{padding:[30,30],maxZoom:19,animate:false}:{paddingTopLeft:[40,60],paddingBottomRight:[40,44],maxZoom:19,animate:false})}

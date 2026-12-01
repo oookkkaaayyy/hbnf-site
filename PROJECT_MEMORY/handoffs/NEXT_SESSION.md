@@ -1,3 +1,8 @@
+# NEXT SESSION HANDOFF (2026-12-01 early, HBNF unification and iPhone fixes)
+Done and live: read UNIFY_MAP_PAN_PLAYERS_20261130.md. Open: owner phone grading of Layout Builder name entry and Stats; Alejandro alias removal needs owner yes. Matrix thread: see the entry below.
+
+----- earlier handoffs -----
+
 # NEXT SESSION HANDOFF (2026-11-30 20:45 PT, Matrix g159)
 Live g159, cart on, bri 255; rollback g158. Read LEDGER top entry and INVENTORY "g132 to g159". Open: owner eyes-on for speed and bars; layer mode still costs 6-8 ms beyond the 2.5 ms stage (isolate kernel input vs governor vs analysis with pinned look); live musical judgement needs course-like volume (mic mostly read 0 at Mac 17 percent).
 
