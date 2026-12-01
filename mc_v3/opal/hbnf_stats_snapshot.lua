@@ -37,7 +37,11 @@ local html = get(SITE .. "/", "page", "") or die("page")
 os.remove(TMP .. "/page")
 if not html:find('id="t-season"', 1, true) then die("unexpected page") end
 
-local function need(url, name, extra) return get(url, name, extra) or die("fetch " .. url) end
+local function need(url, name, extra)
+  local s = get(url, name, extra) or die("fetch " .. url)
+  if s:match("^%s*<") then die("not the expected file: " .. url) end
+  return s
+end
 for _, f in ipairs({ "hbnf-profile.js", "hbdata.js", "hbstats.js", "hbusers.js", "hbprofile.js", "tagdigits.js" }) do
   need(SITE .. "/profile/" .. f, "profile/" .. f)
 end
@@ -82,16 +86,13 @@ end
 os.remove(TMP .. "/data/names.req"); os.remove(TMP .. "/data/names.res")
 write(TMP .. "/data/names.json", enc(map))
 
--- shared code served by the relay
-need("https://control.hbnightflyers.com/board.js", "board.js")
-
 -- the page itself, with only its addresses pointed at the saved copies
 local function sub(s, a, b) return (s:gsub(a:gsub("%p", "%%%0"), (b:gsub("%%", "%%%%")))) end
 html = html:gsub("<script[^>]-cloudflareinsights[^>]->%s*</script>", "")
 html = html:gsub('<script[^>]-src="/hbnf%-main%-cart%-shell[^>]->%s*</script>', "")
 html = html:gsub('<script[^>]-src="/glowmap[^>]->%s*</script>', "")
 html = html:gsub('<script[^>]-src="/arcade/me%.js"[^>]->%s*</script>', '<script src="../../me.js" defer></script>')
-html = html:gsub('<script[^>]-src="https://control%.hbnightflyers%.com/board%.js[^"]*"', '<script src="board.js"')
+html = html:gsub('<script[^>]-src="https://control%.hbnightflyers%.com/board%.js[^"]*"', '<script src="../../board.js"')
 for _, a in ipairs({ '"/profile/', '"/fonts/', "'/fonts/", "(/fonts/", '"/hbnf-bone-ink-logo' }) do html = sub(html, a, a:sub(1, 1) .. a:sub(3)) end
 local n
 html, n = html:gsub("<head>", '<head><script src="../snap.js"></script>', 1)
