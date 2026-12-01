@@ -1,4 +1,4 @@
-(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="./leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="./holemap.css?v=13";h.appendChild(l2);var a=document.createElement("script");a.src="./holedata.js?v=6";a.onload=function(){var m=document.createElement("script");m.src="./mapx.js?v=4";m.onload=m.onerror=function(){var q=document.createElement("script");q.src="./holemap.js?v=14";h.appendChild(q)};h.appendChild(m)};h.appendChild(a)}catch(e){}})();
+(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="./leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="./holemap.css?v=15";h.appendChild(l2);var a=document.createElement("script");a.src="./holedata.js?v=6";a.onload=function(){var m=document.createElement("script");m.src="./mapx.js?v=4";m.onload=m.onerror=function(){var q=document.createElement("script");q.src="./holemap.js?v=15";h.appendChild(q)};h.appendChild(m)};h.appendChild(a)}catch(e){}})();
 /* Dashboard: live scores, quick actions, text and round sheets */
 (function(){
 var SBU="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/",SBK="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC";
@@ -32,7 +32,7 @@ function text(t,c,ttl,label){return Cart.run(label,Cart.overlay({id:uid("txt"),k
 function board(entries,ttl,lbl,name){return Cart.run(name,Cart.overlay({id:uid("sb"),kind:"scoreboard",ttlMs:ttl,label:lbl,entries:entries}))}
 D.mount=function(root){var U=build(root);D.U=U;
  var lastH=-1,lastE="";function hmInfo(){var st=D.status;if(st&&st.active&&st.event_id)return{active:true,event:st.event_id,cur:Math.min(17,st.min_holes|0)};
-  if(D.label==="GLOW"&&D.entries.length&&D.evt&&D.evt.event_id){var m=/^HOLE (\d+)/i.exec(D.entries[0]||"");return{active:true,glow:true,event:D.evt.event_id,cur:m?Math.max(0,Math.min(17,(+m[1])-1)):0}}return{active:false}}
+  if(D.label==="GLOW"&&D.entries.length&&D.evt&&D.evt.event_id){var m=/^HOLE (\d+)/i.exec(D.entries[0]||"");return{active:true,glow:true,done:!(st&&st.active)&&!m,cards:D.bd&&D.bd.ev===D.evt.event_id?D.bd.rows.map(function(r){return r.thru==="F"?18:+r.thru||0}):null,event:D.evt.event_id,cur:m?Math.max(0,Math.min(17,(+m[1])-1)):0}}return{active:false}}
  function hmSync(){if(!window.HoleMap)return;var i=hmInfo();HoleMap.sync(i);if(!i.active){lastH=-1;lastE="";return}if(lastE!==i.event){lastE=i.event;lastH=i.cur;return}if(i.cur===lastH)return;lastH=i.cur;var n=HoleMap.next(i.cur);if(n&&Cart.ready)text("H"+n.n+" PAR "+n.par+" "+n.ft+"FT","#DCCFB6",7000,"Next hole")}
  (function hm(){if(window.HoleMap&&HoleMap.attach){HoleMap.attach(U.lst.parentNode,U.lst);hmSync()}else setTimeout(hm,300)})();
  function fit(){return 0}
@@ -54,9 +54,11 @@ D.mount=function(root){var U=build(root);D.U=U;
     var e=el("div","e");if(ranked){rk++;var same=prev!==null&&prev===p.v;e.appendChild(el("span","r",same?"T":String(rk)));prev=p.v}else e.appendChild(el("span","r",""));
     e.appendChild(el("span","n",p.n));var v=el("span","v"+(ranked&&/^-/.test(p.v)&&p.v!=="-"?" u":ranked&&/^\+/.test(p.v)?" o":""),p.v);e.appendChild(v);l.appendChild(e)});
    fit()}
-  var has=es.length>0;U.mx.disabled=!has||!Cart.ready;try{hmSync()}catch(e){}
+  var has=es.length>0;U.mx.disabled=!has||!Cart.ready;try{hmSync()}catch(e){}phone()
   }
  D.paint=paint;
+ /* phone during a round: the Round card fills exactly one screen (map takes the spare height) */
+ function phone(){var d=document.querySelector(".dash");if(!d)return;var c=U.lst.parentNode,on=d.classList.contains("rnd")&&window.matchMedia&&matchMedia("(orientation:portrait) and (max-width:520px)").matches&&d.clientHeight>0;d.classList.toggle("ph",!!on);c.style.height=on?Math.max(480,d.clientHeight)+"px":""}
  function norm(r){return r&&r.entries&&r.entries.length?r:null}
  function load(){
   var oof=sb("hbnf_matrix_feed_v2").catch(function(){return undefined}),oos=sb("hbnf_oneoff_status").catch(function(){return undefined});
@@ -68,7 +70,7 @@ D.mount=function(root){var U=build(root);D.U=U;
    paint()
   }).then(function(){if(!(D.status&&D.status.active))return sb("hbnf_glow_event_public").then(function(e){if(e&&e.event_id)D.evt=e}).catch(function(){})}).then(function(){paint()}).then(function(){var i=hmInfo();if(!i.active||!window.Board){D.bd=null;return}Board.get(i.event,function(d){D.bd=d?{ev:i.event,rows:d.rows}:null;paint()})})}
  D.load=load;load();(function tk(){setTimeout(function(){if(!document.hidden)load();tk()},(D.status&&D.status.active)||D.entries.length?10000:90000)})();document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});window.addEventListener("online",load);
- if(window.ResizeObserver)new ResizeObserver(function(){fit()}).observe(U.lst);window.addEventListener("resize",function(){setTimeout(fit,50)});window.addEventListener("orientationchange",function(){setTimeout(fit,300)});
+ if(window.ResizeObserver)new ResizeObserver(function(){fit()}).observe(U.lst);window.addEventListener("resize",function(){setTimeout(function(){fit();phone()},50)});window.addEventListener("orientationchange",function(){setTimeout(function(){fit();phone()},300)});
  U.mx.onclick=function(){var e=D.entries.filter(function(x){return typeof x==="string"&&x.length<=63&&!/^HOLE\b/i.test(x)}).slice(0,12);if(!e.length)return Cart.toast("No scores to show",true);var lb=D.label==="GLOW"||D.label==="F9"||D.label==="B9"?D.label:"SCORES";board(e,22000,lb,"Showing scores")};
  /* gate */
  Cart.subscribe(function(s,l){var on=l==="ok";[].forEach.call(document.querySelectorAll("[data-cele]"),function(b){b.disabled=!on});U.tb.disabled=!on;U.mx.disabled=!on||!D.entries.length;$("show").disabled=!on;$("tags").disabled=!on;$("allTags").disabled=!on});
