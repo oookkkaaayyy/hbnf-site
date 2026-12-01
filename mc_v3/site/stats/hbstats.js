@@ -170,14 +170,16 @@ function build(state,arc,opts){
  return model}
 
 function trophyRace(state,canon,rounds){
- var T={};function add(n,rel,raw){if(!T[n])T[n]={rel:0,raw:0,rounds:0};T[n].rel+=rel;T[n].raw+=raw;T[n].rounds++}
+ var T={},seen={};function add(n,rel,raw){if(!T[n])T[n]={rel:0,raw:0,rounds:0};T[n].rel+=rel;T[n].raw+=raw;T[n].rounds++}
  // seed dates (authoritative) and live-scored dates not in the seed; archived history for the rest.
  var weeks=(state&&state.glow&&state.glow.weeks)||{};
- rounds.forEach(function(r){if(String(r.date).slice(0,4)!=="2026"||REMOVED.has(r.date))return;r.rows.forEach(function(row){row.partners.forEach(function(n){add(n,row.rel,row.total)})})});
+ rounds.forEach(function(r){if(String(r.date).slice(0,4)!=="2026"||REMOVED.has(r.date))return;seen[r.date]=1;r.rows.forEach(function(row){row.partners.forEach(function(n){add(n,row.rel,row.total)})})});
+ /* season rule: average vs par per round; qualify at max(3, ceil(season rounds / 3)) rounds */
+ var mn=Math.max(3,Math.ceil(Object.keys(seen).length/3));Object.keys(T).forEach(function(n){var o=T[n];o.avg=o.rounds?o.rel/o.rounds:0;o.q=o.rounds>=mn;o.min=mn});
  return T}
 
 function finishGlow(g,tr){
- var o=g;o.trophyRel=tr?tr.rel:0;o.trophyRounds=tr?tr.rounds:0;
+ var o=g;o.trophyRel=tr?tr.rel:0;o.trophyRounds=tr?tr.rounds:0;o.trophyAvg=tr?tr.avg:null;o.trophyQ=!!(tr&&tr.q);o.trophyMin=tr?tr.min:null;
  o.totalRounds=o.rounds+(o.legacyEvents||0);
  o.avgPlace=o.places.length?mean(o.places):null;o.bestPlace=o.places.length?Math.min.apply(null,o.places):null;
  o.avgRel=o.rels.length?mean(o.rels):null;o.avgRaw=o.raws.length?mean(o.raws):null;o.sdRel=sd(o.rels);
@@ -203,6 +205,7 @@ function finishSkins(s){var o=s;o.skinsPerEvent=o.events?o.skins/o.events:null;o
 /* ---------- Stat registry: every stat links to a leaderboard ---------- */
 function fmtInt(v){return String(Math.round(v))}
 function fmtRel(v){v=Math.round(v*10)/10;return v===0?"E":(v>0?"+"+v:String(v))}
+function fmtRel2(v){v=Math.round(v*100)/100;return v===0?"E":(v>0?"+":"\u2212")+Math.abs(v).toFixed(2)}
 function fmtPct(v){return Math.round(v*100)+"%"}
 function fmt1(v){return (Math.round(v*10)/10).toFixed(1)}
 function fmt2(v){return (Math.round(v*100)/100).toFixed(2)}
@@ -224,7 +227,7 @@ function makeStats(model){
  add("glow_bestplace","Glow","Best finish",function(p){return p.glow.bestPlace},{dir:"asc",sub:"Results"});
  add("glow_money","Glow","Winnings",function(p){var g=p.glow;return g.totalMoney>0?g.totalMoney:null},{fmt:money,hint:"Prize money, 2025 and later",sub:"Results"});
  add("glow_aces","Glow","Aces",function(p){return p.glow.aces+p.glow.holeAces>0?p.glow.aces+p.glow.holeAces:null},{sub:"Results",hint:"Ace pot wins and holes in one"});
- add("glow_trophy","Glow","Trophy race",function(p){return p.glow.trophyRounds?p.glow.trophyRel:null},{fmt:fmtRel,dir:"asc",hint:"Total strokes under par this season",sub:"Results"});
+ add("glow_trophy","Glow","Trophy race",function(p){return p.glow.trophyRounds&&p.glow.trophyQ?p.glow.trophyAvg:null},{fmt:fmtRel2,dir:"asc",hint:"Average vs par per round this season. Minimum a third of the season's rounds (at least 3)",sub:"Results"});
  // scoring
  add("glow_avgrel","Glow","Average vs par",glr(3,function(g){return g.avgRel}),{fmt:fmtRel,dir:"asc",hint:"Per round, min 3 rounds",sub:"Scoring"});
  add("glow_bestrel","Glow","Best round vs par",function(p){return p.glow.bestRel},{fmt:fmtRel,dir:"asc",sub:"Scoring"});
