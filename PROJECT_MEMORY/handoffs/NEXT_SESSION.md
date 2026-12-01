@@ -1,3 +1,15 @@
+# NEXT SESSION HANDOFF (2026-12-01 01:15 PT, Stats one page). Read this section.
+## Open item A: code merged, NOT published to the Opal
+- Offline Stats is now the public page itself: mc_v3/opal/hbnf_stats_snapshot.lua saves page, its files and data to /www/mission-control-local/stats/snap (cron */15, installed by publish.sh); mc_v3/site/stats/snap.js feeds saved data, sets menu to Cart/Arcade and footer to "Saved <time>". local.html deleted. No change to hbnf-edge or the public site.
+- Tested in the cloud (lua5.1 + Chromium, all outside requests blocked): Stats text identical to live at 430 and 1024 widths, player popup opens, no page errors, #p/Name link works.
+- To publish: gate (bash mc_v3/deploy_gate.sh 119), then publish.sh per "How to work" below. Blocked 2026-12-01: the app's automatic approval check refused folder access to ~/local-roots; owner must add the folder (Claude desktop app, Add folder) or approve the prompt. After PUBLISHED: confirm snapshot saved (not SNAPSHOT_PENDING), curl version on Opal handles the fetches, /etc/init.d/cron running, open stats/snap/index.html#stats in Chrome.
+## Second versions found (audit, not changed)
+1. Opal/relay round/index.html vs public Round tab (two round views).
+2. Arcade leaderboards (arcade.js lbview) vs Stats leaderboards.
+3. Public /standings, /live and /ace-ledger (origin worker pages, not using board.js) vs Round/Stats/Ace on the home page; /glow and /skins editors carry their own views.
+4. Module copies: repo profile/{hbstats,hbprofile}.js differ from mc_v3/site/stats/ (profile/ is not what the Opal ships).
+## Open item B unchanged (see below).
+
 # NEXT SESSION HANDOFF (2026-12-01 01:00 PT). Read all of this section.
 
 ## Owner statements (newest)

@@ -47,5 +47,10 @@ COPYFILE_DISABLE=1 tar czf - -C "$P" . | "${O[@]}" "tar xzf - -C /www/mission-co
 "${O[@]}" 'cd /www/mission-control-local && while read -r f; do chown 0:0 "$f"; sha256sum "$f"; done > /root/mc_manifest.sha256' < "$T/files"
 (cd "$P" && while read -r f; do shasum -a 256 "$f"; done < "$T/files") > "$T/want"
 "${O[@]}" 'cat /root/mc_manifest.sha256' | diff <(awk '{print $1,$2}' "$T/want") <(awk '{print $1,$2}') && echo OPAL_VERIFIED
+# Offline Stats: saved copy of the public Stats page, refreshed by cron while the Opal has internet
+"${O[@]}" 'cat > /root/hbnf_stats_snapshot.lua' < "$T/opal/mc_v3/opal/hbnf_stats_snapshot.lua"
+"${O[@]}" 'chmod 755 /root/hbnf_stats_snapshot.lua; rm -f /www/mission-control-local/stats/local.html
+C=/etc/crontabs/root; grep -q hbnf_stats_snapshot "$C" 2>/dev/null || { echo "*/15 * * * * /usr/bin/lua /root/hbnf_stats_snapshot.lua >/dev/null 2>&1" >> "$C"; /etc/init.d/cron restart; }
+/usr/bin/lua /root/hbnf_stats_snapshot.lua /www/mission-control-local/stats/snap force || echo SNAPSHOT_PENDING'
 echo "$SHA" | "${O[@]}" 'cat > /root/mc_repo_sha'
 echo "PUBLISHED $SHA. Opal rollback: cat $B | ssh (same options) root@192.168.77.1 'tar xzf - -C /www'"
