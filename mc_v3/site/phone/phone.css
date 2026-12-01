@@ -22,3 +22,4 @@
 .mh .wn{white-space:normal;overflow-wrap:anywhere;min-width:0}
 .qx{color:#b8a488!important;width:5.6em!important;height:5.6em!important;font-size:.85em!important}.qx span{font-size:13px!important}
 .qx svg{top:0;left:0}
+.bar h1 a{display:inline-flex;align-items:center;min-height:var(--tap);color:inherit;text-decoration:none}
