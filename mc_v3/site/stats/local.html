@@ -22,7 +22,7 @@
 .go{display:inline-flex;align-items:center;gap:.4em;height:2.2em;padding:0 .8em;border-radius:999px;border:1px solid var(--line);background:var(--raised);font-size:.8em;font-weight:700;color:var(--text);white-space:nowrap}.go em{font-style:normal;color:var(--acc)}
 .tb{width:100%;border-collapse:collapse;font-size:.92em}.tb th{text-align:left;color:var(--muted);font-weight:600;padding:.4em .5em;font-size:.82em}.tb td{padding:.5em;border-top:1px solid var(--line)}.tb td.r,.tb th.r{text-align:right}
 .chips{display:flex;gap:.3em;flex-wrap:wrap}.chip{padding:.2em .6em;border-radius:999px;background:var(--raised);font-size:.82em;font-weight:700}.chip.g{background:var(--acc-bg);color:var(--text)}.chip.b{color:var(--clay)}
-.bd{display:flex;flex-direction:column;gap:.35em}.br{display:grid;grid-template-columns:2.2em 1fr auto;gap:.6em;align-items:center;padding:.65em .85em;border-radius:calc(var(--r) - 4px);background:var(--surface);border:1px solid var(--line);color:var(--text)}.br .pl{color:var(--muted);font-weight:700}.br .v{font-weight:700}.br.top .pl{color:var(--acc)}
+.bd{display:flex;flex-direction:column;gap:.35em}.bd .row{display:flex;align-items:center;gap:.6em;min-height:var(--tap);padding:.2em .85em;border-radius:calc(var(--r) - 4px);background:var(--surface);border:1px solid var(--line);font-weight:600}.bd .row>*+*{margin-left:0}.bd .row .rk{flex:none;width:2.2em;color:var(--muted);font-weight:700}.bd .row.top .rk{color:var(--acc)}.bd .row .nm{flex:1;min-width:0}.bd .row .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bd .row .nm b span{display:flex;align-items:center;min-height:var(--tap);cursor:pointer}.bd .row .sc{flex:none;font-weight:700}
 .empty{color:var(--muted);text-align:center;padding:2em 1em}
 .bht{display:grid;grid-template-columns:repeat(9,1fr);gap:.3em}.hc{padding:.45em .1em;border-radius:.6em;background:var(--surface);border:1px solid var(--line);text-align:center;font-size:.85em}.hc b{display:block}.hc small{color:var(--muted)}
 .hc.g{border-color:var(--acc)}.hc.b{border-color:var(--clay)}
@@ -30,7 +30,7 @@
 </style></head><body>
 <div class="app"><header class="bar"><h1 id="ttl">Stats</h1><div class="nav"><a class="pill" id="back" href="#">Players</a><a class="pill" href="../index.html">Cart</a><a class="pill" href="../play/index.html">Arcade</a></div></header>
 <main class="main" id="m"><div class="empty">Loading stats…</div></main></div>
-<script src="hbdata.js?v=119"></script><script src="hbstats.js?v=119"></script><script src="hbusers.js?v=119"></script><script src="hbprofile.js?v=119"></script>
+<script src="../board.js?v=119"></script><script src="hbdata.js?v=119"></script><script src="hbstats.js?v=119"></script><script src="hbusers.js?v=119"></script><script src="hbprofile.js?v=119"></script>
 <script>
 (function(){
 var SITE=(location.protocol==="https:"&&/hbnf|nightflyers/i.test(location.host))?"":"https://hbnightflyers.com/",H=window.HBStats,M=null,m=document.getElementById("m"),ttl=document.getElementById("ttl"),back=document.getElementById("back"),tab=sessionStorage.getItem("st_tab")||"ov",hubTab="pl",sort="wins",qtxt="";
@@ -70,7 +70,7 @@ function board(id){
  var b=H.board(M,id);if(!b){ttl.textContent="Stats";back.hidden=false;back.textContent="Players";back.href="#";m.innerHTML='<div class="empty">That board does not exist.</div>';return}
  var st=b.stat;ttl.textContent=st.label;back.hidden=false;back.textContent="Back";back.href="javascript:history.length>1?history.back():(location.hash='')";
  var h='<div class="lead">'+esc(st.group+(st.sub?" · "+st.sub:""))+(st.hint?" · "+esc(st.hint):"")+(st.dir==="asc"?" · lower is better":"")+'</div><div class="bd">';
- h+=b.rows.map(function(r){return '<a class="br'+(r.place<=3?" top":"")+'" href="#p/'+encodeURIComponent(r.key)+'"><span class="pl">'+(r.tie?"T":"")+r.place+'</span><span>'+esc(r.name)+'</span><span class="v">'+esc(st.fmt(r.v))+'</span></a>'}).join("")||'<div class="empty">No results yet.</div>';
+ h+=b.rows.map(function(r){var x=HBBoard.row({rank:r.place,tie:r.tie,names:[r.name],link:true,text:st.fmt(r.v),tone:""});return r.place<=3?x.replace('class="row"','class="row top"'):x}).join("")||'<div class="empty">No results yet.</div>';
  m.innerHTML=h+'</div>'}
 
 /* ---- profile ---- */
