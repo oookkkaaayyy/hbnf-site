@@ -174,8 +174,8 @@ function trophyRace(state,canon,rounds){
  // seed dates (authoritative) and live-scored dates not in the seed; archived history for the rest.
  var weeks=(state&&state.glow&&state.glow.weeks)||{};
  rounds.forEach(function(r){if(String(r.date).slice(0,4)!=="2026"||REMOVED.has(r.date))return;seen[r.date]=1;r.rows.forEach(function(row){row.partners.forEach(function(n){add(n,row.rel,row.total)})})});
- /* season rule: average vs par per round; qualify at max(3, ceil(season rounds / 3)) rounds */
- var mn=Math.max(3,Math.ceil(Object.keys(seen).length/3));Object.keys(T).forEach(function(n){var o=T[n];o.avg=o.rounds?o.rel/o.rounds:0;o.q=o.rounds>=mn;o.min=mn});
+ /* season rule: average vs par per round; qualify at max(3, ceil(40% of season rounds)) rounds */
+ var mn=Math.max(3,Math.ceil(Object.keys(seen).length*2/5));Object.keys(T).forEach(function(n){var o=T[n];o.avg=o.rounds?o.rel/o.rounds:0;o.q=o.rounds>=mn;o.min=mn});
  return T}
 
 function finishGlow(g,tr){
@@ -227,7 +227,7 @@ function makeStats(model){
  add("glow_bestplace","Glow","Best finish",function(p){return p.glow.bestPlace},{dir:"asc",sub:"Results"});
  add("glow_money","Glow","Winnings",function(p){var g=p.glow;return g.totalMoney>0?g.totalMoney:null},{fmt:money,hint:"Prize money, 2025 and later",sub:"Results"});
  add("glow_aces","Glow","Aces",function(p){return p.glow.aces+p.glow.holeAces>0?p.glow.aces+p.glow.holeAces:null},{sub:"Results",hint:"Ace pot wins and holes in one"});
- add("glow_trophy","Glow","Trophy race",function(p){return p.glow.trophyRounds&&p.glow.trophyQ?p.glow.trophyAvg:null},{fmt:fmtRel2,dir:"asc",hint:"Average vs par per round this season. Minimum a third of the season's rounds (at least 3)",sub:"Results"});
+ add("glow_trophy","Glow","Trophy race",function(p){return p.glow.trophyRounds&&p.glow.trophyQ?p.glow.trophyAvg:null},{fmt:fmtRel2,dir:"asc",hint:"Average vs par per round this season. Minimum 40% of the season's rounds (at least 3)",sub:"Results"});
  // scoring
  add("glow_avgrel","Glow","Average vs par",glr(3,function(g){return g.avgRel}),{fmt:fmtRel,dir:"asc",hint:"Per round, min 3 rounds",sub:"Scoring"});
  add("glow_bestrel","Glow","Best round vs par",function(p){return p.glow.bestRel},{fmt:fmtRel,dir:"asc",sub:"Scoring"});
