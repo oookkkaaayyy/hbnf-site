@@ -179,6 +179,15 @@ ok(g1.back && g2.back && await LG.locator('#docfr').count() === 0, 'light guides
 ok(lgNames(g1).length > 0 && JSON.stringify(lgNames(g1).sort()) === JSON.stringify(lgNames(g2).sort()), 'two-person light guide places every light exactly once');
 const lgFt = (r) => r.rows.reduce((t, x) => t + (/^[+]\d+ ft$/.test(x[3] || '') ? parseInt(x[3].slice(1), 10) : 0), 0);
 ok(lgFt(g1) > 0 && lgFt(g1) < 6000, 'one-person light route stays under 6000 ft of legs');
+// repeated hole: flagged, then the other copy is offered for change
+const R = await device(); await R.click1('[data-i="2"]'); await R.click1('[data-a=hprev]'); await R.click1('[data-a=hprev]');
+const rp = await R.inputValue('#ipad'), rb = await R.inputValue('#ibsk'); const r1 = (await R.textContent('#sheet .hd h2')).trim();
+await R.click1('[data-a=hnext]'); await R.click1('[data-a=hnext]'); await R.selectOption('#ipad', rp); await sleep(100); await R.selectOption('#ibsk', rb); await sleep(150);
+ok((await R.textContent('.pv')).includes('Same as hole 1'), 'preview flags a repeated hole');
+await R.click1('[data-a=iapply]');
+ok(/hole 1$/.test((await R.textContent('#sheet .hd h2')).trim()) && await R.locator('.dupb').count() === 1, 'the other copy opens with a prompt to change it');
+ok(await R.locator('[data-sw]').count() > 0 && !(await R.$$eval('[data-sw]', (e) => e.map((x) => x.innerText)).then((a) => a.some((t) => t.includes(t.split('\n')[0]) && false))), 'suggestions are offered');
+await R.click1('[data-a=hback]'); ok(await R.locator('#sheet .dupw').count() === 2, 'both copies are tagged in the layout');
 ok(errors.length === 0, 'page errors ' + errors.slice(0, 3));
 console.log(`studio regressions: ${pass} passed, ${fail} failed`);
 await browser.close(); srv.close(); process.exit(fail ? 1 : 0);

@@ -472,3 +472,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-12-01 12:38 | Details pop-up must be clean and scannable: pad and basket labels lead, short sections with visual hierarchy, no wordy technical lines | Andrew
 - 2026-12-01 13:00 | Main Glow standings (Stats Season board, mini Standings, Awards, Finals field, profile Trophy race stat) rank by AVERAGE strokes to par per round; qualify at rounds >= max(3, ceil(season rounds / 3)); unqualified listed below unranked with rounds/min; "Most rounds" stays a separate award. Total strokes no longer ranks (rewarded attendance). Applies the 2026-11-21 trophy rule to every shared view | Andrew approved Claude recommendation
 - 2026-12-01 13:10 | Qualification minimum for the Glow season average is 40% of season rounds (rounds >= max(3, ceil(rounds*2/5))), replacing one third; supersedes the 13:00 and 2026-11-21 one-third rule | Andrew
+- 2026-12-01 12:57 | A hole that appears twice in a layout must be flagged clearly with a prompt to change the other copy (with suggestions); recommendations never include holes already in the layout | Andrew
+- 2026-12-01 12:57 | Hole numbers are plain text colored by difficulty, not colored circles | Andrew
+- 2026-12-01 12:59 | Completing a swap must need one tap on Apply, not two | Andrew
