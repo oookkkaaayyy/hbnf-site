@@ -5,6 +5,7 @@ const drawn = [];
 const el = () => ({ style: {}, setAttribute() {}, appendChild() {} });
 const ctx = new Proxy({}, { get: (_, k) => (k.startsWith('create') ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
 globalThis.window = globalThis;
+globalThis.location = { hostname: 'example.test' };
 globalThis.document = { currentScript: null, head: el(), querySelectorAll: () => [], createElement: (t) => (t === 'canvas' ? { getContext: () => ctx, toDataURL: () => 'data:x' } : el()) };
 globalThis.Image = class { set src(v) { this._s = v; setTimeout(() => this.onload && this.onload()); } };
 globalThis.HBTagDigits = { draw: (x, tag) => drawn.push(tag) };

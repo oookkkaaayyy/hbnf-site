@@ -260,3 +260,4 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 - 2026-12-01: Cloudflare worker hbnf-arcade (phone arcade, route hbnightflyers.com/arcade*); source hbnf-site mc_v3/games, mc_v3/site/phone, mc_v3/site/me.js; Supabase table arcade_device_info, column arcade_scores.source.
 - 2026-12-01: custom domain arcade.hbnightflyers.com on worker hbnf-arcade (replaces hbnightflyers.com/arcade as the page address).
 - 2026-12-01: Layout Builder v74 live. Pop-up container #pop/#popb in studio index.html; guard steps and studio_regress cover it.
+- 2026-12-01: hbnf-edge 0720db82-ac17-4a87-8534-fd4212b70bb1 (chain: a35858b4, b51957ff map, 5c4a858e small phones, a2189ddc redirects+hbmore, f5e6cc47 and 0720db82 label sizes). Rollback the Stats merge: 5c4a858e. Edge patches recorded in mc_v3/edge/. Tests: scripts/test-live-map.mjs, scripts/test-avatar-tags.mjs (both in deploy_gate.sh); guard --site hbstats.
