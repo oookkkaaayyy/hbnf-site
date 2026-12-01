@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Start on Cart</title>
+<style>html,body{margin:0;height:100%;background:#150d07;color:#dccfb6;font:600 22px/1.3 Cabin,-apple-system,sans-serif}main{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:0 24px;text-align:center}a{display:none;margin-top:24px;padding:12px 20px;border:1px solid #dccfb6;border-radius:12px;color:#dccfb6;text-decoration:none}</style></head>
+<body><main><div id="s" role="status">Starting round</div><a id="mc" href="./index.html">Mission Control</a></main>
+<script>window.RSEC="__RSEC__";</script>
+<script>
+(function(){
+var API="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/",KEY="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC";
+function show(t,stay){document.getElementById("s").textContent=t;if(stay)document.getElementById("mc").style.display="inline-block"}
+function go(t){show(t);setTimeout(function(){location.replace("./index.html")},900)}
+function rpc(fn,body){return new Promise(function(ok,no){var x=new XMLHttpRequest();x.open("POST",API+fn);x.timeout=12000;x.setRequestHeader("apikey",KEY);x.setRequestHeader("Authorization","Bearer "+KEY);x.setRequestHeader("Content-Type","application/json");x.onload=function(){if(x.status<200||x.status>299)return no();try{ok(JSON.parse(x.responseText))}catch(e){no()}};x.onerror=x.ontimeout=no;x.send(JSON.stringify(body||{}))})}
+var q=/[?&]link=([^#]*)/.exec(location.search),v="";
+if(q){try{v=decodeURIComponent(q[1])}catch(e){}}
+var m=/https?:\/\/(?:www\.)?udisc\.com\/(?:[^\s?#]*\/)?(?:events\/([A-Za-z0-9_-]{4,})|scorecards\/(scorecard_[A-Za-z0-9]{16,80}))[^\s]*/i.exec(v);
+if(!m)return show("Not a UDisc round link",true);
+var url=m[0],id=m[1]||m[2];
+rpc("hbnf_oneoff_status").then(function(s){
+ if(s&&s.active&&s.event_id===id)return go("Round live");
+ return rpc("hbnf_oneoff_start",{p_secret:window.RSEC,p_event_id:id,p_url:url,p_label:"",p_tag:false}).then(function(r){if(!r||r.error)throw 0;go("Round started")});
+}).catch(function(){show("Round not started",true)});
+})();
+</script></body></html>
