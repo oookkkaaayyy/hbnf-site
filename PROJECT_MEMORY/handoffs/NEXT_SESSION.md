@@ -1,3 +1,8 @@
+# NEXT SESSION HANDOFF (2026-11-30 20:45 PT, Matrix g159)
+Live g159, cart on, bri 255; rollback g158. Read LEDGER top entry and INVENTORY "g132 to g159". Open: owner eyes-on for speed and bars; layer mode still costs 6-8 ms beyond the 2.5 ms stage (isolate kernel input vs governor vs analysis with pinned look); live musical judgement needs course-like volume (mic mostly read 0 at Mac 17 percent).
+
+----- earlier handoffs -----
+
 # NEXT SESSION HANDOFF (2026-11-30 07:50 PT, Matrix layers)
 Cart runs g122g, all off. Read MATRIX_LAYERS_G122_20261130.md. Open in order: (1) music-mode fps on looks 19, 21, 1 (stage and analysis each cost 3 to 5 fps; options: half-rate model features, cheaper stage on heavy looks); (2) live acoustic pass at course-like volume with the owner told the conditions first (check the JBL speakers actually play: mic read silence at 17% on 2026-11-30); (3) vocal level gating and part churn tuning on the 14-track capture; (4) owner eyes-on. Flash only with tools/fl.sh.
 
