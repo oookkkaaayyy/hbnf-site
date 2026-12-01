@@ -34,7 +34,7 @@ function paint(){
   if(sub.getAttribute('data-hbme-orig')===null)sub.setAttribute('data-hbme-orig',sub.textContent);sub.classList.add('hbme-sub');
   sub.innerHTML='<b data-hbme="1" data-hbp-name="'+esc(card.name)+'">'+esc(card.name)+'</b>'+p.join('')+x;el=sub}
  else{if(!el){el=document.createElement('div');el.className='hbme';slot.appendChild(el)}
-  var href=web||G?'/?player='+encodeURIComponent(card.name):(/\/(round|play)\//.test(location.pathname)?'../':'')+'stats/index.html#p/'+encodeURIComponent(card.name);
+  var href=web||G?(/^arcade\./.test(location.hostname)?'https://hbnightflyers.com':'')+'/?player='+encodeURIComponent(card.name):(/\/(round|play)\//.test(location.pathname)?'../':'')+'stats/index.html#p/'+encodeURIComponent(card.name);
   el.innerHTML='<a href="'+href+'" data-hbme="1"><b>'+esc(card.name)+'</b>'+p.join('')+'</a>'+x}
  if(slot&&/hbme-line/.test(slot.className)){el.style.display='';var l=el.querySelector('a'),it;while(l.scrollWidth>l.clientWidth&&(it=l.querySelectorAll('i')).length)l.removeChild(it[it.length-1]);if(l.scrollWidth>l.clientWidth)el.style.display='none'} /* keep only what fits */
  if(sub){var si;while(el.scrollWidth>el.clientWidth+6&&(si=el.querySelectorAll('i')).length)el.removeChild(si[si.length-1])}

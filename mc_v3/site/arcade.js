@@ -242,7 +242,7 @@ function paintLB(){
  if(P){var nm=String(P.hbnf_name||P.name).toLowerCase();myKey=Object.keys(LB.profiles).filter(function(x){return x.toLowerCase()===nm||String(LB.profiles[x].name||'').toLowerCase()===nm})[0]||null}
  if(!bd||!bd.rows.length){el.innerHTML='<p class="lead">'+(L?'No scores yet':'No scores yet. Be the first.')+'</p>';return}
  var fm=bd.stat.fmt||HBStats.fmt.int;
- el.innerHTML=bd.rows.slice(0,50).map(function(r){return '<a class="lr'+(r.key===myKey?' me':'')+'" href="'+(L?'/?player='+encodeURIComponent(r.name):'../stats/index.html#p/'+encodeURIComponent(r.key))+'"><span class="pl">'+r.place+'</span><span class="nm">'+esc(r.name)+'</span><span class="vl">'+esc(fm(r.v))+'</span></a>'}).join('')+(L?'':'<a class="lk big2" href="../stats/index.html#b/'+b.id+'">Open full board</a>')}
+ el.innerHTML=bd.rows.slice(0,50).map(function(r){return '<a class="lr'+(r.key===myKey?' me':'')+'" href="'+(L?'https://hbnightflyers.com/?player='+encodeURIComponent(r.name):'../stats/index.html#p/'+encodeURIComponent(r.key))+'"><span class="pl">'+r.place+'</span><span class="nm">'+esc(r.name)+'</span><span class="vl">'+esc(fm(r.v))+'</span></a>'}).join('')+(L?'':'<a class="lk big2" href="../stats/index.html#b/'+b.id+'">Open full board</a>')}
 
 /* ---------- state machine ---------- */
 function draw(){

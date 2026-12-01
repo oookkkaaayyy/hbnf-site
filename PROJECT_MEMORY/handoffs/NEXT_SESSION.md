@@ -1,5 +1,6 @@
 # NEXT SESSION HANDOFF (2026-12-01 02:30 PT, phone arcade). Read this and the Stats section below.
 Phone arcade and personalization are live (SPEC_20261201_phone_arcade_personalization.md). Mission Control on relay and Opal is 7b0e880 (includes 6c3c0c1); assets v120; publish me.js with it. me.js on the Opal is one small fit change behind main (public-header only, no effect there).
+Arcade address is now https://arcade.hbnightflyers.com (hbnf-arcade 2e2f2639).
 Open: owner grading on a real iPhone/iPad.
 # NEXT SESSION HANDOFF (2026-12-01 02:30 PT). Read this section.
 ## Done and live
