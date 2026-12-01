@@ -460,3 +460,8 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-12-01 01:44 | Merge /standings and /live into the home page Stats section, then redirect; remove no function | Andrew
 - 2026-12-01 02:40 | Player icons must show tag numbers everywhere; raised at least three times; fix permanently | Andrew
 - 2026-12-01 03:18 | Expanded home map broke on iPhone; fix permanently and reliably before invites; nothing like it may recur | Andrew
+- 2026-12-01 10:59 | Auto mode needs a lot of work; none of the auto builds were viable: walks from basket to next pad must be short and intuitive | Andrew
+- 2026-12-01 10:59 | The flow must be intuitive and work in sections of the course; no repeated end-to-end walks | Andrew
+- 2026-12-01 10:59 | Pads and baskets 2 through 5 are never auto-suggested for glow (basket 5 is used); they stay selectable | Andrew
+- 2026-12-01 10:59 | Pad and basket drop-downs in numerical order, named "[Pad number] main"; recommendations informed by what came before and after | Andrew
+
