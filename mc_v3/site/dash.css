@@ -10,8 +10,8 @@
 .live .hd .ttl{color:var(--text);font-size:1.05em}.live .hd output{font-weight:600;font-size:.9em;color:var(--muted);text-align:right;min-width:0}.live .hd output.bad{color:var(--clay)}
 .lst{flex:1 1 0;height:0;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(1.9em,max-content);align-content:start;gap:.25em .8em;position:relative}
 .lst.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.lst .e{display:flex;align-items:baseline;gap:.5em;padding:.15em .1em;border-bottom:1px solid var(--line);min-width:0;font-weight:600}
-.lst .e .r{width:1.4em;color:var(--muted);font-size:.85em;flex:none}.lst .e .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lst .e .v{flex:none;font-weight:700}.lst .e .v.u{color:var(--acc)}.lst .e .v.o{color:var(--clay)}
+.lst .row{display:flex;align-items:baseline;gap:.5em;padding:.15em .1em;border-bottom:1px solid var(--line);min-width:0;font-weight:600}
+.lst .row .rk{width:1.7em;color:var(--muted);font-size:.85em;flex:none}.lst .row .nm{flex:1;min-width:0;display:flex;align-items:baseline;gap:.5em}.lst .row .nm b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:inherit}.lst .row .nm b span{cursor:pointer}.lst .row .sc{flex:none;font-weight:700}.lst .row .sc.neg{color:var(--acc)}.lst .row .sc.pos{color:var(--clay)}
 .lst .msg{grid-column:1/-1;color:var(--muted);align-self:center;text-align:center;padding:1em .5em;line-height:1.35}
 .lst.stale{opacity:.55}
 .lrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(4.5em,100%),1fr));gap:.5em;margin-top:.55em;flex:none}
@@ -63,5 +63,5 @@
 
 /* ---- v73: phone portrait style grid 3x2, never 5+1; Celebrate and lrow labels one line ---- */
 @media (max-width:520px){.dash .style .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.lst .e .n{text-overflow:ellipsis}
-.lst .e .th{flex:none;color:var(--muted);font-size:.78em;font-weight:500}
+.lst .row .nm b{text-overflow:ellipsis}
+.lst .row .nm small{flex:none;color:var(--muted);font-size:.78em;font-weight:500}

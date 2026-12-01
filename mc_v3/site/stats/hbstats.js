@@ -17,23 +17,14 @@ function mean(a){return a.length?a.reduce(function(s,x){return s+x},0)/a.length:
 function sd(a){if(a.length<2)return null;var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/(a.length-1))}
 
 /* ---------- identity ---------- */
-function makeCanon(state,extra){
- var aliases=(state&&state.glow&&state.glow.playerAliases)||{};
- var known=new Set();
- Object.keys(LEG.payouts||{}).forEach(function(n){known.add(String(n||"").trim())});Object.keys(LEG.wins||{}).forEach(function(n){known.add(String(n||"").trim())});
- ["Carlos","Dylan","Matt","Andrew","Rusty","Quiotee","Karl","Kyle","Jayden","Marc","Jason","Fox","Erik","Zak","Bill","Keoki","Jim","Ben","Doug","JB","Harley","Scotty","Matt L.","Matt S.","Frank","Clark","Chance","Brandon","Jerry","Nolan"].forEach(function(n){known.add(n)});
- var weeks=(state&&state.glow&&state.glow.weeks)||{};
- Object.keys(weeks).forEach(function(k){var w=weeks[k]||{};(w.players||[]).forEach(function(p){[p.partner1,p.partner2].forEach(function(n){n=String(n||"").trim();if(n)known.add(n)});String(p.name||"").split("/").forEach(function(x){x=x.trim();if(x)known.add(x)})});(w.cards||[]).forEach(function(c){(c.players||[]).forEach(function(p){[p.partner1,p.partner2].forEach(function(n){n=String(n||"").trim();if(n)known.add(n)})})})});
- var list=Array.from(known);
- var cache={};
- function canon(name){
-  var clean=String(name||"").trim().replace(/\s+/g," ");if(!clean)return"";
-  if(cache[clean]!==undefined)return cache[clean];
-  var out=clean,m=aliases[ak(clean)]||aliases[clean];
-  if(m)out=String(m).trim().replace(/\s+/g," ");
-  else{var ex=list.filter(function(n){return ak(n)===ak(clean)})[0];if(ex)out=ex;else{var parts=clean.split(" ");if(parts.length>1){var f=parts[0].toLowerCase();var ms=list.filter(function(n){return ak(n).split(" ")[0]===f});if(ms.length===1)out=ms[0]}}}
-  cache[clean]=out;return out};
- return canon}
+/* names: the shared resolver (board.js, database function hbnf_league_names); identity in Node tests */
+function makeCanon(){var N=root.HBBoard&&root.HBBoard.names;return function(name){return N?N.get(name):String(name||"").trim().replace(/\s+/g," ")}}
+function resolved(state,arc){
+ if(typeof document==="undefined")return Promise.resolve();
+ return new Promise(function(ok){function go(){if(!root.HBBoard)return ok();var extra=Object.keys(LEG.payouts||{}).concat(Object.keys(LEG.wins||{}));
+  (LEG.events||[]).forEach(function(ev){(ev.winners||[]).forEach(function(w){extra.push(w.name)})});Object.keys(SEED).forEach(function(d){SEED[d].forEach(function(r){extra=extra.concat(r.partners)})});
+  ((arc&&arc.players)||[]).forEach(function(p){extra.push(p.hbnf_name)});root.HBBoard.names.prime(root.HBBoard.names.collect(state,extra),ok)}
+  if(root.HBBoard)return go();var s=document.createElement("script");s.src="https://hbnightflyers.com/hbboard.js";s.onload=s.onerror=go;document.head.appendChild(s)})}
 
 /* ---------- Glow ---------- */
 function scoreArr(p){if(!p)return[];var c=[p.scores,p.holeScores,p.scorecard,p.holes];for(var i=0;i<c.length;i++){var x=c[i];if(Array.isArray(x))return Array.from({length:18},function(_,k){return String(x[k]==null?"":x[k])});if(x&&typeof x==="object")return Array.from({length:18},function(_,k){var v=x[String(k+1)];if(v==null)v=x[k];return String(v==null?"":v)})}return[]}
@@ -43,7 +34,7 @@ function liveRows(w,canon){
  var byId={},ents=[];
  ((w&&w.players)||[]).forEach(function(p){if(hasScore(scoreArr(p))){ents.push(p);if(p&&p.id)byId[p.id]=1}});
  ((w&&w.cards)||[]).forEach(function(c){((c&&c.players)||[]).forEach(function(p){if(p&&p.id&&byId[p.id])return;if(hasScore(scoreArr(p)))ents.push(p)})});
- return ents.map(function(p){var sc=scoreArr(p);return{partners:partsOf(p,canon),scores:sc,total:sc.reduce(function(a,b){return a+(Number(b)||0)},0),removed:!!p.removed}}).filter(function(r){return r.partners.length&&hasScore(r.scores)&&!r.removed})}
+ return ents.map(function(p){var sc=scoreArr(p);return{id:p&&p.id,partners:partsOf(p,canon),scores:sc,total:sc.reduce(function(a,b){return a+(Number(b)||0)},0),removed:!!p.removed}}).filter(function(r){return r.partners.length&&hasScore(r.scores)&&!r.removed})}
 function parFor(w,i){var v=String(((w&&w.scorecardText&&w.scorecardText.holePars)||{})[String(i+1)]||"").trim();var n=Number(v);return v===""||!n?3:n}
 function ranksOf(rows,key){var s=rows.slice().sort(function(a,b){return a[key]-b[key]});rows.forEach(function(r){r.place=1+rows.filter(function(o){return o[key]<r[key]}).length});return rows}
 
@@ -54,7 +45,7 @@ function buildGlow(state,canon){
   var w=weeks[d]||null,rows=w?liveRows(w,canon):[];
   if(rows.length){
    var pars=[];for(var i=0;i<18;i++)pars.push(parFor(w,i));
-   rows.forEach(function(r){var played=0,par=0;r.scores.forEach(function(v,i){if(String(v||"").trim()!==""){played++;par+=pars[i]}});r.holes=played;r.rel=r.total-par});
+   rows.forEach(function(r){var played=0,par=0;r.scores.forEach(function(v,i){if(String(v||"").trim()!==""){played++;par+=pars[i]}});r.holes=played;r.rel=r.total-par;var __u=null;try{((((w.udiscSync||{}).latest||{}).rows)||[]).forEach(function(q){if(__u===null&&q.glowTeamId&&r.id&&q.glowTeamId===r.id&&typeof q.relativeScore==="number")__u=q.relativeScore})}catch(e){}if(__u!==null)r.rel=__u});
    if(SEED[d]){var sm={};SEED[d].forEach(function(r){sm[r.partners.map(canon).sort().join("|")]=r});var used={};rows.forEach(function(r){var k=r.partners.slice().sort().join("|"),q=sm[k];if(q){r.total=q.raw;r.rel=q.rel;used[k]=1}});Object.keys(sm).forEach(function(k){if(!used[k])rows.push({partners:sm[k].partners.map(canon),total:sm[k].raw,rel:sm[k].rel,scores:null,holes:0,extra:true})})}
    ranksOf(rows,"rel");
    var best=Math.min.apply(null,rows.filter(function(r){return !r.extra}).map(function(r){return r.total}));rows.forEach(function(r){r.win=!r.extra&&r.total===best});
@@ -309,7 +300,7 @@ var KEEP="hbstats_last";
 function saved(){try{return JSON.parse(localStorage.getItem(KEEP)||"null")}catch(e){return null}}
 function load(){
  return Promise.all([getState().then(function(r){cache.state=(r&&r.state_json)||cache.state;cache.rev=r&&r.updated_at;return cache.state}),rpc("arcade_agg").catch(function(){return null})]).then(function(a){
-  if(!a[0])throw Error("nostate");var old=saved(),ar=a[1]||(old&&old.a)||{players:[],agg:[]};try{localStorage.setItem(KEEP,JSON.stringify({s:a[0],a:ar}))}catch(e){}return build(a[0],ar)}).catch(function(e){var c=saved();if(c&&c.s)return build(c.s,c.a);throw e})}
+  if(!a[0])throw Error("nostate");var old=saved(),ar=a[1]||(old&&old.a)||{players:[],agg:[]};try{localStorage.setItem(KEEP,JSON.stringify({s:a[0],a:ar}))}catch(e){}return resolved(a[0],ar).then(function(){return build(a[0],ar)})}).catch(function(e){var c=saved();if(c&&c.s)return resolved(c.s,c.a).then(function(){return build(c.s,c.a)});throw e})}
 
 var H={build:build,board:board,rankOf:rankOf,load:load,rpc:rpc,GAMES:GAMES,MODES:MODES,UNIT:UNIT,fmt:{int:fmtInt,rel:fmtRel,pct:fmtPct,f1:fmt1,f2:fmt2,money:money,dur:dur},makeCanon:makeCanon};
 if(typeof module!=="undefined"&&module.exports)module.exports=H;else root.HBStats=H;

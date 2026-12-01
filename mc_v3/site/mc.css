@@ -6,7 +6,7 @@
 .dash .live{min-height:0}.dash .live .hd .ttl{color:var(--text);font-size:1.1em}
 .live .lk{display:flex;gap:.5em;flex:none;margin-bottom:.5em}.live .lk input{flex:1;min-width:0;height:var(--tap)}.live .lk .t{flex:none;min-width:4.5em;min-height:var(--tap)}
 .live .lst{flex:1 1 0;height:auto;min-height:0}
-.live .lst .e{padding:.3em .1em;font-size:1.08em}
+.live .lst .row{padding:.3em .1em;font-size:1.08em}
 .live .info{margin:.4em 0 0;flex:none}
 .live .lrow{display:flex;gap:.5em;flex:none;margin-top:.55em}.live .lrow .t{flex:1 1 0;min-height:var(--tap);font-size:.95em}.live .lrow .t.primary{flex:1.5 1 0}
 .live #apply{flex:none;margin-top:.5em}
