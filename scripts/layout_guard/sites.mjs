@@ -64,6 +64,9 @@ SITES.lr = {
 };
 
 // Layout Builder served from the local-roots checkout with isolated data (STUDIO_ROOT overrides the path).
+// Live public home Stats sections (former /standings and /live). Run after an hbnf-edge or hbmore.js change: --site hbstats
+SITES.hbstats = { id: 'hbstats', base: 'https://hbnightflyers.com/', handler: live.handler, optional: true, settle: 4000,
+  pages: [LRP('?v=standings', 'stats', { steps: [{ name: 'base' }, { name: 'section', clickEach: '[data-hbm]' }] })] };
 SITES.studio = { id: 'studio', optional: true, root: process.env.STUDIO_ROOT || path.join(SIB, 'local-roots/app/public'), mount: '/', handler: studio.handler, settle: 1500,
   pages: [{ ...SITES.lr.pages.find((p) => p.name === 'studio'), path: 'hbnf-holes/studio/index.html' }] };
 
