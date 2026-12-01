@@ -1,0 +1,6 @@
+# Mission Control phone round view v118 (2026-11-30 PT)
+- Owner: Mission Control iPhone round view looked like a regression from the 2026-11-29 work (large map, compact controls, one screen, no scroll, no wasted space; pull pad/basket tags only in Glow rounds and only when that light is not reused by cards still to come).
+- Finding: nothing lost or overwritten. The 2026-11-29 phone dashboard and Glow pull tags were built only into hbnightflyers.com (worker hbnf-edge). Mission Control never received them. Any shared round UI change must be applied to BOTH.
+- Change: holemap.js, holemap.css, dash.js. Phone portrait during a round fills one screen (map takes spare height, holes in two rows). Pull tags Glow only, from every card's holes completed, including later reuse of the pad or basket.
+- Deployed: Opal (Cart Wi-Fi) and relay (away from Cart Wi-Fi, via /admin/put). Opal index.html bumped to dash.js?v=118; repo index.html still says v=117 (bump to 118 on the next index change). Opal backup /root/mc_pre_v118_phone.tgz.
+- Tested: 430x832, 390x750, 375x667, iPad landscape unchanged; live Opal check at 430x832. Glow tags checked with mocked data only, reuse case not specifically; no real Glow yet. Layout guard not run. Other controls sit below the round card (scroll).
