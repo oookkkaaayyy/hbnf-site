@@ -86,3 +86,6 @@ Read first: START_HERE.md, OWNER_RULES.md, sessions/2026-11-24_a3_a7_baseline_bl
 
 ## 2026-11-30 update
 Live fw g125. Next: tune per-look weights by ear/live, mood-driven palette/speed, build/drop anticipation, check second track part detection. Test method: Mac afplay work/layers/rec/test_live1.wav + Opal /tmp/lg.sh N (Mac runner mac_inbox).
+
+## Cart g158 (2026-11-30 PT)
+Live fw g158. Open owner complaints: white top/bottom bars on Joint 17 about 4:30-5:50 (g158 clamp is the attempted fix, unconfirmed), and slow/laggy animation. Tools: Mac runner jobs in ~/local-roots/work/agent/mac_inbox, taps in audio.tw/tq (R of pixels (16,0),(16,8),(16,15)), frm hex read-out, lay/subj toggles. See DECISIONS 2026-11-30 g158.
