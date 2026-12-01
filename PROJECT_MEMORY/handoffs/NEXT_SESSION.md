@@ -1,3 +1,33 @@
+# NEXT SESSION HANDOFF (2026-12-01 01:00 PT). Read all of this section.
+
+## Owner statements (newest)
+- 2026-12-01 00:42: this work used far too much of his usage; there must be a better way.
+- 2026-12-01 00:54: "All of those "Alejandro"s should be "Alejandro" in the system." (DONE, below)
+- 00:54: "I DO need the two "still open" items to get done"; the offline Stats page must match the regular Stats page (format, most recent data, etc.). He asks: why can it not literally be a portal showing the actual Stats page? Why separate pages at all, here and elsewhere? Is there any reason to build new versions instead of displaying the same one in the other locations? ANSWER THIS FIRST.
+- 00:55: "We need to use a new chat (or multiple). Cannot continue here. Too expensive. New chats must be FULLY UP TO SPEED ON ALL RELEVANT DETAILS--NO EXCEPTIONS"
+- 2026-11-30 23:40 (iPhone): Layout Builder name field hidden by keyboard (fixed); "the interface on this page/whole site may come across as technical and intimidating... do NOT want to in any way reduce the functionality, but I DO want to make it more new-user friendly"; Mission Control Stats had no tag numbers in icons and was jumpy (fixed). He hoped these pages are one and the same, not parallel views.
+
+## Open item A: Stats is one page everywhere (offline included)
+Facts: public Stats (hbnightflyers.com/#stats) is rendered by Cloudflare worker hbnf-edge code (not in repo; repo edge/ is stale) on top of origin worker hbnf (never edit), using shared modules from the relay (mc_v3/site/board.js, stats/hb*.js). Online, Mission Control Stats already redirects to it (relay_stats_redirect.html; Opal stats/index.html, 8 s timeout then local.html). Offline, mc_v3/site/stats/local.html is a second hand-built view (shares data modules, board rows, profile popup only).
+Answer for owner: online, showing the real page is right and already happens. Offline the phone cannot fetch it, so the page must live on the Opal; it should be the SAME files, not a rebuild.
+Proposed fix (not started): move the public Stats renderer into one shared file under mc_v3/site/stats; edge and Opal both load it; publish.sh ships it; Opal serves a data snapshot saved at last connectivity (find what offline data source hbdata.js uses now and refresh it automatically on the Opal); delete local.html's own views. Offline data can only be as new as the last sync; say so plainly, no on-page helper text. Audit every other Mission Control/relay/Opal page for second versions and report the list.
+
+## Open item B: whole-site new-user friendliness
+Only Layout Builder done (local-roots #420: My layout, Auto build, Spots, Layout title, plain labels). Apply to public HBNF site, Mission Control, round page, Stats, profile popup, arcade: plainer labels, intuitive controls, no functionality removed, NO explanatory captions or helper text.
+
+## Done and live (do not redo)
+- Alejandro: 2026-12-01 league_state and hbnf_player_round_scores "Alejandro villa" -> "Alejandro", both alias entries removed; backup row in hbnf_state_backup_20261111 note 'pre Alejandro rename 2026-12-01'. Verified 0 left; hbnf_league_name returns Alejandro for Alejandro villa / alejandro / Alejandro V. Not yet checked in browser; client cycle guard in board.js is now unused but harmless. If a UDisc import brings the old name back, fix at the importer.
+- Unification: see UNIFY_MAP_PAN_PLAYERS_20261130.md. hbnf-site #484 and local-roots #420 merged. Published 506fc3a to relay and Opal (rollback ~/local-roots/work/_mc/opal_backup_pre_506fc3a_20261201004859.tgz). hbnf-edge c812a651-ce2f-4948-aa41-237360c19c1c (rollback 4efa8d0c-b902-4482-8b70-cb58c2e9b53f; account e3bc6b78f1104fa0c2a01245084594cf; patch via GET content/v2 and PUT content, 3 modules, never pass cache: to fetch).
+- Checks: MC gate 973 runs 0 failures; LR production guard 270 runs 0 failures. Untested: tapping a name on the new offline leaderboard rows.
+
+## How to work (and keep cost low)
+- One open item per chat. No polling loops; one long wait. Run the guard for the changed page only (--site mc --page X) while editing, full gate once at the end (bash mc_v3/deploy_gate.sh <assetver>, 13 min, assets now v119). Few screenshots. No extra scope.
+- Publish: git archive --format=tar.gz HEAD mc_v3 -> device_commit_files to ~/local-roots/work/_mc/mc_src_<sha7>.tgz, then a script in ~/local-roots/work/agent/mac_inbox/ that extracts mc_v3/publish.sh and runs it with <tgz> <full sha>; output in ../mac_outbox/<name>.sh.out, wait for PUBLISHED.
+- Check Opal pages with Claude in Chrome (built-in browser blocks subresources on 192.168.77.1). URL http://192.168.77.1/mission-control-local/stats/local.html
+- main is protected: branch, PR, squash merge. No cart control taps. No Claude Code sessions.
+
+----- earlier handoffs -----
+
 # NEXT SESSION HANDOFF (2026-12-01 early, HBNF unification and iPhone fixes)
 Done and live: read UNIFY_MAP_PAN_PLAYERS_20261130.md. Open: owner phone grading of Layout Builder name entry and Stats; Alejandro alias removal needs owner yes. Matrix thread: see the entry below.
 
