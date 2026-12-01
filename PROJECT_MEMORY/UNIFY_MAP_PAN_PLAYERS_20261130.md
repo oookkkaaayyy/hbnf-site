@@ -30,7 +30,7 @@
 ## Open
 - Offline Stats (mc_v3/site/stats/local.html, shown when the phone has no internet) shares board rows, names, stats model and profile popup, but its page layout is separate from the public Stats page.
 - Plain-language, new-user pass covered Layout Builder only; owner asked about the whole site (2026-11-30 23:40).
-- DB alias data: league_state.state_json.glow.playerAliases holds "Alejandro"/"alejandro" -> "Alejandro villa", which loops against the opposite alias. Client resolver guards it (board.js). Removing the two entries was blocked by the permission classifier on 2026-11-30; needs the owner's yes.
+- DB alias data: resolved 2026-12-01 (renamed to Alejandro).
 
 ## Closed 2026-11-30 night (supersedes publish, leaderboard, map and name lines above)
 - One leaderboard view and name resolver: `mc_v3/site/board.js` used by Mission Control and, via hbnf-edge, by the public site. Public phone tab reads Stats.

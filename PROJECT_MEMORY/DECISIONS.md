@@ -436,3 +436,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-11-30 | Publish Mission Control only with mc_v3/publish.sh (relay and Opal together) | Claude
 
 2026-11-30 | D&U mechanical design recommendation | Following Andrew’s instruction to finish the stencil-application fixture design, selected an 11-in open-frame hinged carrier sized for the 24.1 cm Innova Condor; spindle-calibrated stops and twin round pins parallel to the hinge axis. This is a documented design recommendation, not an owner-accepted or physically validated build. Sources: PDGA/Innova product dimensions, A.W.T. screen hinge setup, ORAFOL application guidance, AKS Oracal failure record | Andrew’s current work order; recommendation pending physical validation
+2026-12-01 | All "Alejandro" variants are "Alejandro" | Andrew
+2026-12-01 | Offline Stats must match the regular Stats page; show one page, do not build second versions | Andrew
+2026-12-01 | Use new chats; keep usage low | Andrew
