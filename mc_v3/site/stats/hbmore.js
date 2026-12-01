@@ -14,7 +14,9 @@ function liveNow(m){var r=m.rounds[m.rounds.length-1];return r&&r.date===today()
 function year(m){var r=m.rounds[m.rounds.length-1];return r?r.date.slice(0,4):String(new Date().getFullYear())}
 
 /* Trophy Race row: gap to the leader, and tonight's score while a round is open */
-function trophy(m,p){var gap=p.rel-m.season[0].rel,out=gap?" · gap "+gap:"",r=liveNow(m);
+function fa(v){v=Math.round(v*100)/100;return v===0?"E":(v<0?"\u2212":"+")+Math.abs(v).toFixed(2)}
+function isQ(p){return p.q!==false}
+function trophy(m,p){var l=null,out="",r=liveNow(m);m.season.forEach(function(x){if(isQ(x)&&(!l||x.avg<l.avg))l=x});if(l&&isQ(p)){var gap=Math.round((p.avg-l.avg)*100)/100;if(gap>0)out=" \u00b7 gap +"+gap.toFixed(2)}
  if(r)r.teams.forEach(function(t){if(t.names.indexOf(p.name)>=0)out+=" · tonight "+B().rel(t.rel)});return out}
 
 function card(title,head,rows){return '<div class="card"><h3>'+title+"</h3>"+head+(rows||'<p class="sub">–</p>')+"</div>"}
@@ -23,23 +25,22 @@ function own(h){return h.replace('class="sc2"','class="hbm-x"')}
 function head(a,b,c){return own(B().head(a,b,c))}
 function more(id,n){return n>10?'<button type="button" class="btn more" data-hbm-all="'+id+'">'+(all[id]?"Show top 10":"Show all "+n+" players")+"</button>":""}
 
-function awards(m){var s=m.season,y=year(m),h="";if(!s.length)return card("Awards","","");
+function awards(m){var s=m.season.filter(isQ).sort(function(a,b){return a.avg-b.avg||b.rds-a.rds||a.name.localeCompare(b.name)}),all=m.season,y=year(m),h="";if(!s.length)return card("Awards","","");
  function a(label,names,val){if(names.length)h+=line({rank:"",names:names.map(show),sub:label,text:val})}
  function who(f){return s.filter(f).map(function(p){return p.name})}
- var lo=s[0].rel;a("Trophy",who(function(p){return p.rel===lo}),B().rel(lo));
- var second=s.filter(function(p){return p.rel>lo})[0];if(second)a("Runner-up",who(function(p){return p.rel===second.rel}),B().rel(second.rel));
- var mx=Math.max.apply(null,s.map(function(p){return p.rds}));a("Most rounds",who(function(p){return p.rds===mx}),mx);
- var q=s.filter(function(p){return p.rds>=Math.ceil(mx/2)}),av=Math.min.apply(null,q.map(function(p){return p.avg}));
- a("Best average",q.filter(function(p){return Math.abs(p.avg-av)<1e-9}).map(function(p){return p.name}),B().rel(Math.round(av*10)/10));
- var wm=Math.max.apply(null,s.map(function(p){return p.wins}));if(wm)a("Round wins",who(function(p){return p.wins===wm}),wm);
+ function same(v){return function(p){return Math.abs(p.avg-v)<1e-9}}
+ var lo=s[0].avg;a("Trophy",who(same(lo)),fa(lo));
+ var second=s.filter(function(p){return p.avg-lo>1e-9})[0];if(second)a("Runner-up",who(same(second.avg)),fa(second.avg));
+ var mx=Math.max.apply(null,all.map(function(p){return p.rds}));a("Most rounds",all.filter(function(p){return p.rds===mx}).map(function(p){return p.name}),mx);
+ var wm=Math.max.apply(null,all.map(function(p){return p.wins}));if(wm)a("Round wins",all.filter(function(p){return p.wins===wm}).map(function(p){return p.name}),wm);
  var best=null,aces={},live=liveNow(m);
  m.rounds.forEach(function(r){if(r.date.slice(0,4)!==y)return;
   if(r!==live)r.teams.forEach(function(t){if(t.thru>=18&&(!best||t.rel<best.t.rel))best={t:t,d:r.date}});
   String(r.ace||"").split(/\s*[,\/&]\s*/).forEach(function(n){if(n){n=show(n);aces[n]=(aces[n]||0)+1}})});
  if(best)a("Best round · "+best.d,best.t.names,B().rel(best.t.rel));
  var am=0,n;for(n in aces)if(aces[n]>am)am=aces[n];if(am)a("Aces",Object.keys(aces).filter(function(k){return aces[k]===am}).sort(),am);
- var f="";s.slice(0,4).forEach(function(p,i){f+=line({rank:i+1,names:[show(p.name)],score:p.rel,extra:p.rds})});
- return card("Awards","",h)+card("Finals field",head("Player","Par","Rounds"),f)}
+ var f="";s.slice(0,4).forEach(function(p,i){f+=line({rank:i+1,names:[show(p.name)],text:fa(p.avg),tone:p.avg<0?"neg":"pos",extra:p.rds})});
+ return card("Awards","",h)+card("Finals field",head("Player","Avg","Rounds"),f)}
 
 /* one leaderboard from the shared stats engine */
 function aces(){var rows=[];Object.keys(S.profiles).forEach(function(k){var p=S.profiles[k],v=val(p,"glow_aces")+val(p,"skins_ace");if(v)rows.push({name:p.name,v:v})});rows.sort(function(a,b){return b.v-a.v||a.name.localeCompare(b.name)});var h="";rows.forEach(function(r){var place=1;rows.forEach(function(o){if(o.v>r.v)place++});h+=line({rank:place,names:[r.name],text:r.v,extra:""})});return card("Aces",head("Player","Aces",""),h)}
@@ -74,7 +75,7 @@ function html(m){if(!B())return"";
 window.HBMore={html:html,trophy:trophy};
 
 /* Gap and Tonight join the host's season tiles */
-function tiles(){var a=document.querySelectorAll("#main .row.hasmx:not([data-hbm-gap])"),i;for(i=0;i<a.length;i++){var r=a[i],sm=r.querySelector(".nm small"),mx=r.querySelector(".mx");if(!sm||!mx)continue;r.setAttribute("data-hbm-gap","1");var g=/gap (\d+)/.exec(sm.textContent),t=/tonight (\S+)/.exec(sm.textContent);add(mx,"Gap",g?"+"+g[1]:"–");if(t)add(mx,"Tonight",t[1]);mx.style.gridTemplateColumns="repeat(2,minmax(0,1fr))"}}
+function tiles(){var a=document.querySelectorAll("#main .row.hasmx:not([data-hbm-gap])"),i;for(i=0;i<a.length;i++){var r=a[i],sm=r.querySelector(".nm small"),mx=r.querySelector(".mx");if(!sm||!mx)continue;r.setAttribute("data-hbm-gap","1");var g=/gap (\+[\d.]+)/.exec(sm.textContent),t=/tonight (\S+)/.exec(sm.textContent);add(mx,"Gap",g?g[1]:"–");if(t)add(mx,"Tonight",t[1]);mx.style.gridTemplateColumns="repeat(2,minmax(0,1fr))"}}
 function add(mx,l,v){var c=document.createElement("div"),i=document.createElement("i"),b=document.createElement("b");i.textContent=l;b.textContent=v;c.appendChild(i);c.appendChild(b);mx.appendChild(c)}
 var css=document.createElement("style");css.textContent="#main .card.lb .row.hasmx .nm .av,#main .card.lb .row.hasmx .nm .av>*{width:60px!important;height:60px!important}#main .row .hbm-x,#main .head .hbm-x{flex:none;min-width:4.6em;margin-left:10px;text-align:right;font-variant-numeric:tabular-nums}.hbm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.hbm-tabs button{flex:1 1 56px;min-height:44px;padding:0 8px;font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid var(--line);border-radius:999px;cursor:pointer}.hbm-tabs button[aria-selected=true]{background:#b7c98f;border-color:#b7c98f;color:#292119}";
 document.head.appendChild(css);
