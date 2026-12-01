@@ -58,7 +58,7 @@ await A.selectOption('#ibsk', bo[bo.length - 1].v); await sleep(200);
 ok(await A.inputValue('#ipad') === pad0, 'basket change leaves pad');
 ok(await A.locator('[data-a=iapply]').count() === 1, 'preview offers apply');
 ok(!/Unplayed|playability|Estimated stats|Approximate position|weighted|Target [A-Z]/.test(await A.textContent('.inl')), 'no technical details in the main view');
-await A.click1('[data-a=detail]'); ok((await A.textContent('#popb')).includes('Unplayed pairing') && (await A.textContent('#popb')).toLowerCase().includes('estimate'), 'technical details sit in a pop-up'); await A.click1('#popb [data-a=back]');
+await A.click1('[data-a=detail]'); ok(await A.locator('#popb .dhero').count() === 2 && (await A.textContent('#popb')).includes('History') && !/Unplayed|playability|weighted/.test(await A.textContent('#popb')), 'details pop-up leads with pad and basket, short sections'); await A.click1('#popb [data-a=back]');
 ok(JSON.stringify(ids(await A.state())) === JSON.stringify(ids(before)), 'preview does not change layout');
 await A.click1('[data-a=icancel]'); ok(await A.inputValue('#ibsk') === bsk0 && await A.locator('[data-a=iapply]').count() === 0, 'cancel restores');
 await A.selectOption('#ibsk', bo[0].v); await sleep(150);
