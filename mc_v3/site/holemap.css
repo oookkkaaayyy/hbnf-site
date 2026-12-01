@@ -194,5 +194,5 @@ html:root:root:root:root body .dash:not(.rv):not(.ph) .live .lst{flex:0 1 auto;h
 html:root:root:root:root body .dash:not(.rv):not(.ph) .live .hmp:not(.full){flex:1 0 58%;height:auto;min-height:230px}
 html:root:root:root:root body .dash:not(.rv):not(.ph) .live .lrow{margin-top:auto}
 @media (orientation:landscape) and (max-height:640px){html:root:root:root:root body .dash:not(.rv) .hmp:not(.full) .hmp-ch .hmp-c{min-height:40px;height:40px}html:root:root:root:root body .dash:not(.rv) .hmp:not(.full) .hmp-ch{padding:2px .4em}}
-/* phone: three rows of six keep every hole chip at the 40px tap floor */
-@media (max-width:600px){html:root:root:root:root body .hmp.hmp.hmp .hmp-ch .hmp-cg{grid-template-columns:repeat(6,minmax(0,1fr))}html:root:root:root:root body .hmp.hmp.hmp .hmp-ch .hmp-cg .hmp-c.hmp-c{min-height:40px;height:40px}}
+/* phone, Mission Control: three rows of six keep every hole chip at the 40px tap floor; the map keeps its own height. The public page layer keeps two rows so its map is not shrunk. */
+@media (max-width:600px){html:root:root:root:root body .hmp.hmp.hmp:not(.page) .hmp-ch .hmp-cg{grid-template-columns:repeat(6,minmax(0,1fr))}html:root:root:root:root body .hmp.hmp.hmp:not(.page) .hmp-ch .hmp-cg .hmp-c.hmp-c{min-height:40px;height:40px}html:root:root:root:root body .dash.ph .live .hmp.hmp:not(.full):not(.page){min-height:400px}}

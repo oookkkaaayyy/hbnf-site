@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><style>html{background:#150d07;color-scheme:dark}</style><script>try{if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode:standalone)").matches))document.documentElement.className+=" sa"}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#150d07"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><title>Messages</title><link rel="stylesheet" href="./family.css?v=118">
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><style>html{background:#150d07;color-scheme:dark}</style><script>try{if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode:standalone)").matches))document.documentElement.className+=" sa"}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#150d07"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><title>Messages</title><link rel="stylesheet" href="./family.css?v=119">
 <style>
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;flex:none}.tabs .t{min-height:0;height:2.7em;font-size:1em}
 .panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:.8em}.hide{display:none!important}
@@ -25,7 +25,7 @@ textarea{flex:1;min-height:5em}
 <div class="card"><div class="hd">UDisc event</div><input id="link" type="text" inputmode="url" placeholder="Paste the UDisc event link" autocomplete="off"><div class="row"><button class="t" id="tagRound" aria-pressed="false">Tag round</button><button class="t primary" id="start">Start round</button></div><button class="t" id="end" hidden>Round concluded</button></div>
 <div class="card"><div class="hd">Status</div><p class="info" id="rinfo">Checking…</p><p class="info" id="rtags"></p><button class="t" id="apply" hidden>Apply tags</button></div></div></section>
 </div>
-<script src="./cart.js?v=118"></script>
+<script src="./cart.js?v=119"></script>
 <script>
 (function(){
 var SBU="https://phcpbvuqibyarpfrftgx.supabase.co/rest/v1/rpc/",SBK="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC",RSEC="__RSEC__";
@@ -74,4 +74,4 @@ var hh=(location.hash||"").replace("#","");show(["tx","sc","rd"].indexOf(hh)>=0?
 // overlays need the cart: gate buttons
 Cart.subscribe(function(s,l){var on=l==="ok";["show","showSc","tags","allTags"].forEach(function(i){$(i).disabled=!on});[].forEach.call($("cele").children,function(b){b.disabled=!on})});
 })();
-</script><script src="./fit.js?v=118"></script></body></html>
+</script><script src="./fit.js?v=119"></script></body></html>
