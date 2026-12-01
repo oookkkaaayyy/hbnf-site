@@ -45,7 +45,7 @@ function drawDisc(x,cx,cy,r,key){var R=mulb(hash32(key)),hue=Math.floor(R()*360)
 var SC=(document.currentScript&&document.currentScript.src||"").replace(/[^\/]*$/,""),LG=null,LGOK=0,LGI=0;
 function tagOf(key){var p=M&&M.profiles&&M.profiles[key];if(!p){var k=avKey(key);for(var n in (M&&M.profiles||{}))if(avKey(n)===k){p=M.profiles[n];break}}return p&&p.tag!=null?String(p.tag):""}
 function brandAssets(){if(!root.HBTagDigits&&!brandAssets.td){brandAssets.td=1;var s=document.createElement("script");s.src=SC+"tagdigits.js?v=1";s.onload=function(){DISC={};avRefresh(document)};s.onerror=function(){};document.head.appendChild(s)}
- if(!LG){var u=[SC+"hbnf-bone-ink-logo.png","/hbnf-bone-ink-logo.png"];LG=new Image();LG.onload=function(){LGOK=1;DISC={};avRefresh(document)};LG.onerror=function(){if(++LGI<u.length)LG.src=u[LGI]};LG.src=u[0]}}
+ if(!LG){var u=[SC+"hbnf-bone-ink-logo.png","/hbnf-bone-ink-logo.png"];if(location.hostname==="hbnightflyers.com")u.reverse();LG=new Image();LG.onload=function(){LGOK=1;DISC={};avRefresh(document)};LG.onerror=function(){if(++LGI<u.length)LG.src=u[LGI]};LG.src=u[0]}}
 function brandReady(){brandAssets();return LGOK&&root.HBTagDigits}
 /* default icon: HBNF logo (cream on bag-tag brown) with the player's tag number in place of the logo numeral, vector digits from tagdigits.js */
 function drawBrand(x,cx,cy,r,tag){var s=2*r*1.02/512,ox=cx-256*s,oy=cy-256*s;x.save();x.beginPath();x.arc(cx,cy,r,0,6.2832);x.clip();x.fillStyle="#372c21";x.fillRect(cx-r,cy-r,2*r,2*r);x.drawImage(LG,ox,oy,512*s,512*s);
