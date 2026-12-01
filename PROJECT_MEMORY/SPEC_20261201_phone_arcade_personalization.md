@@ -6,7 +6,7 @@ Source: Drive doc SPEC_20261201_phone_arcade_personalization_APPROVED, id 1rPv7L
 - Personalization is view only. No new editing rights. No phone numbers. Name never required; tapped once at first saved score; recognized afterwards. Live round: own name among active players. Repeated opens of one profile quietly feature that player (clear control, never used for scoring). Name already on another device: one "Playing as <Name>?" prompt. Short data-only line that pushes nothing down. Server-set cookie. Memory is per web domain.
 - Order: games, HBNF and Mission Control views, Local Roots and D&U where something personal exists.
 ## As built
-- Page https://hbnightflyers.com/arcade (worker hbnf-arcade, route hbnightflyers.com/arcade*). Source mc_v3/games (build.py compiles cart header + usermod game block from mc_v3/firmware_g159 to WebAssembly), mc_v3/site/phone, mc_v3/site/arcade.js, mc_v3/site/me.js.
+- Page https://arcade.hbnightflyers.com (moved 02:40 PT; worker hbnf-arcade: custom domain, plus route hbnightflyers.com/arcade* for redirect, me.js and id). Source mc_v3/games (build.py compiles cart header + usermod game block from mc_v3/firmware_g159 to WebAssembly), mc_v3/site/phone, mc_v3/site/arcade.js, mc_v3/site/me.js.
 - Live round tap shows one "Playing as <Name>?" prompt before assigning (Claude choice, prevents a stray tap assigning a name). Not exercised live: no open round.
 - Name line: HBNF home header subtitle (not Glow/Skins edit pages: no room); Mission Control dashboard and round headers, hidden under 480 px and whenever it cannot fit.
 - Local Roots and D&U: nothing identity-based exists; Dye Studio already restores the last design and Weather its preferences. No change.
@@ -22,3 +22,4 @@ Source: Drive doc SPEC_20261201_phone_arcade_personalization_APPROVED, id 1rPv7L
 - Supabase HBNF migrations arcade_phone_personalization_20261201, arcade_live_names_20261201 (mc_v3/sql/arcade_phone_20261201.sql, rollback noted there).
 ## Removing a bad score
 Find rows in arcade_scores (source, device_id) joined to arcade_device_info (ua, first_seen); delete by id.
+- 2026-12-01 02:40 PT | Arcade address | LIVE at https://arcade.hbnightflyers.com (hbnf-arcade 2e2f2639-c58a-4d5c-8c8d-c28367f587c3, custom domain). hbnightflyers.com/arcade redirects there; /arcade/me.js and /arcade/id stay on the main host; device cookie now Domain=hbnightflyers.com. Verified live; arcade guard 98 runs 0 failures. Rollback: deploy worker_prev_de3850ca.js without the custom_domain route.

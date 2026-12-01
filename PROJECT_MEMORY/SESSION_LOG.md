@@ -482,3 +482,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 
 2026-12-01 02:30 PT | Offline Stats published and verified; merge handed off.
 - 2026-12-01 02:30 PT | Arcade + personalization | LIVE: hbnightflyers.com/arcade (cart games on own device), view-only name line on HBNF home and Mission Control (7b0e880), score source tag and device record. Details, verification, rollbacks: SPEC_20261201_phone_arcade_personalization.md. PR #489.
+- 2026-12-01 02:40 PT | Arcade address | LIVE at https://arcade.hbnightflyers.com (hbnf-arcade 2e2f2639-c58a-4d5c-8c8d-c28367f587c3, custom domain). hbnightflyers.com/arcade redirects there; /arcade/me.js and /arcade/id stay on the main host; device cookie now Domain=hbnightflyers.com. Verified live; arcade guard 98 runs 0 failures. Rollback: deploy worker_prev_de3850ca.js without the custom_domain route.

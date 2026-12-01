@@ -450,3 +450,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 - 2026-12-01 00:44 | Phone arcade and view-only personalization approved (SPEC_20261201); games first, view only, no added cost, no external messages; supersedes DECISION_20261201/b/c | Andrew
 - 2026-12-01 01:56 | Owner: QA took too long and used too much; keep checks targeted (changed pages only, one final gate, minimal screenshots) | Andrew
 - 2026-12-01 | Live-round name tap asks once before assigning | Claude
+- 2026-12-01 02:28 | Phone arcade address is arcade.hbnightflyers.com, matching round. and layout. | Andrew
