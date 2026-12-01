@@ -96,7 +96,7 @@ function when(){var x=new XMLHttpRequest();x.open("GET",SB+"/rest/v1/league_stat
 function stats(){window.HBStats.load().then(function(m){S=m;failed=false;paint()}).catch(function(){failed=true;paint()})}
 var tries=0,base=(document.currentScript&&document.currentScript.src||"").replace(/[^\/]*$/,"")||"profile/";
 function ready(){if(window.HBStats)return stats();
- if(++tries===12){["hbdata.js","hbstats.js"].reduce(function(next,f){return function(){next();var s=document.createElement("script");s.src=base+f;s.async=false;document.head.appendChild(s)}},function(){})()}
+ if(++tries===12){["hbdata.js","hbseason.js","hbstats.js"].reduce(function(next,f){return function(){next();var s=document.createElement("script");s.src=base+f;s.async=false;document.head.appendChild(s)}},function(){})()}
  if(tries<80)setTimeout(ready,250);else{failed=true;paint()}}
 function start(){var q=0;new MutationObserver(function(){if(!q)q=setTimeout(function(){q=0;tiles()},60)}).observe(document.body,{childList:true,subtree:true});route();ready();when();setInterval(function(){if(document.visibilityState!=="hidden"){when();if(S)stats()}},60000)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();

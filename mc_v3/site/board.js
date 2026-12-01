@@ -41,7 +41,7 @@ window.Board={
 (function(){var cs=document.currentScript,base=cs&&cs.src?cs.src.replace(/[^\/]*(\?.*)?$/,"")+"stats/":"stats/",PUB="https://hbnightflyers.com/profile/",st=0;
 function ld(root,a,cb,fail){var i=0;(function n(){if(i>=a.length)return cb();var s=document.createElement("script");s.src=root+a[i++]+"?v=118";s.onload=n;s.onerror=fail;document.head.appendChild(s)})()}
 function go(name){var f=function(){window.HBStats.load().then(function(m){window.HBProfile.open(m,name,{base:"",statsUrl:"",board:function(){}})}).catch(function(){})};
- if(window.HBProfile&&window.HBStats)return f();if(st)return;st=1;var files=["hbdata.js","hbstats.js","hbusers.js","hbprofile.js"],ok=function(){st=0;f()};
+ if(window.HBProfile&&window.HBStats)return f();if(st)return;st=1;var files=["hbdata.js","hbseason.js","hbstats.js","hbusers.js","hbprofile.js"],ok=function(){st=0;f()};
  ld(PUB,files,ok,function(){ld(base,files,ok,function(){st=0})})}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-pl]");if(t){e.preventDefault();go(t.getAttribute("data-pl"))}},false)})();
 })();
