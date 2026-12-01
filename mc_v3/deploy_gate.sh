@@ -8,6 +8,8 @@ cd "$(dirname "$0")/.."
 VER="${1:-}"
 echo "== layout guard (Mission Control, full device matrix) =="
 node scripts/layout_guard/guard.mjs --site mc --full --max-shots 40
+echo "== player icons carry tag numbers =="
+node scripts/test-avatar-tags.mjs
 echo "== asset versions =="
 vs=$(grep -rhoE '(family|arcade|dash)\.css\?v=[0-9]+|(cart|controls|dash|sheet|arcade|fit)\.js\?v=[0-9]+' mc_v3/site --include=*.html --exclude-dir=admin | grep -oE '[0-9]+$' | sort -u)
 echo "versions in html: $vs"
