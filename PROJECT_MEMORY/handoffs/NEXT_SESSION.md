@@ -1,3 +1,8 @@
+# NEXT SESSION HANDOFF (2026-12-01 03:35 PT, Layout Builder). Read this and the sections below.
+Layout Builder overhaul is live (v74, local-roots #421/#422). Open item B is this and is done; owner grading open. Do not widen it to Mission Control or the HBNF site design.
+Standing rules from this chat are in OWNER_RULES: no new pages (pop up over the current display); data small and integrated, never boxed cards competing with tools.
+Still panel states inside the one page: build-a-layout editor and the selected pad or basket editor (both place things on the map).
+
 # NEXT SESSION HANDOFF (2026-12-01 02:30 PT, phone arcade). Read this and the Stats section below.
 2026-12-01 03:00 PT | Old Glow/Skins links | DONE (owner approved 02:58): hbnf-edge a35858b4-2a54-442b-9548-8348eadf4d9a strips links to /glow and /skins (.html too) from HTML pages; pages themselves kept. Verified home menu, standings, live, admin: 0 old links. Rollback: hbnf-edge 9f47e4fb-59b9-4e44-b16d-fb55da2db92d. Supersedes the OPEN note at 02:55.
 2026-12-01 02:55 PT | Arcade navigation | LIVE hbnf-arcade de9c7036-e6ab-4ba6-bab7-c24516a8ba01 (rollback worker_prev_2e2f2639.js): top buttons Mission Control, Round, Site; Glow and Skins removed; title returns to game selection. Guard 98 runs 0 failures. OPEN: public site menus (home, standings, live, admin) still link /glow and /skins; hbnf-edge edit to remove them was blocked by the permission check and not retried (live stays 9f47e4fb).

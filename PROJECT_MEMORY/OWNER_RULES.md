@@ -20,6 +20,8 @@
 - No explanatory sentences, summaries, taglines, how-it-works blurbs, helper captions or instructional filler on any public site, tool, page or brand material. Data and short factual labels only. Violation risks him cancelling.
 - Brand: Cabin font, desert/earth palette, no serif, no blue. D&U logo uses the LR dark ink color.
 - Default layouts fit one screen without scrolling (use width, columns, compact sizing); scroll only when genuinely too small. Works on iPhone, iPad Pro, iPad mini (iOS 12) and desktop.
+- NO NEW PAGES (Andrew 2026-12-01 03:12, standing): do not add pages or sub-screens. Additional details or tools pop up over the current display (or expand in place). The site must not accumulate standalone pages to maintain.
+- Data hierarchy (Andrew 2026-12-01 03:09, standing): show the core data (distance, difficulty, par) small, integrated with the item it describes; never as boxed cards or modules formatted like or competing with controls, and never larger than the tools.
 - Never overstate what the stencil tool or any feature can do in UI, previews or screenshots; show real output; label mocked content plainly.
 
 ## Engineering
