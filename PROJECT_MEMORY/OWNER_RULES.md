@@ -25,6 +25,7 @@
 - Never overstate what the stencil tool or any feature can do in UI, previews or screenshots; show real output; label mocked content plainly.
 
 - LAYOUT BUILDER AUTO BUILD AND SPOTS (Andrew 2026-12-01 10:59): short, intuitive basket-to-next-pad walks; play the course in sections, never crossing end to end repeatedly; recommendations judged against the holes before AND after; never suggest pads or baskets 2 to 5 for glow (down the hill, dangerous) except basket 5, which is used; all stay selectable; pickers in numerical order; names are "[number] main" (also short, long), never "Main [number]".
+- LAYOUT BUILDER UI HIERARCHY (Andrew 2026-12-01 11:53): guide the user visually; one primary action per screen, secondary actions quiet, no walls of same-sized buttons and boxes; a hole-editing state must look unmistakably different from the layout screen.
 
 ## Engineering
 - LAYOUT GUARD (Andrew 2026-11-23, nonnegotiable): text overlapping buttons, text clipped or overflowing its container, content leaving its panel or the screen, controls cut off at the bottom, tiny or touching tap targets recur on nearly every redesign and he must never have to report them. Every UI change on every site (Mission Control, hbnf-site pages, Local Roots, D&U, dye preview) must pass `npm run guard:layout` (hbnf-site scripts/layout_guard) BEFORE any UI claim, PR or deploy; deploys are blocked when it fails. Fix at the shared-CSS level. Report the guard result line in the first reply about any UI work.
