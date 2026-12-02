@@ -43,6 +43,11 @@ var COL=M.colors={easy:"#8fcf8f",mid:"#e9d39b",hard:"#e2a066",none:"#9a9a9a",gho
 M.relColor=function(r,ok){if(!ok)return COL.none;return r<-0.15?COL.easy:r<0.15?COL.mid:COL.hard};
 M.base=function(host,o){var opt={zoomSnap:.5,maxZoom:20},k;for(k in o||{})opt[k]=o[k];var m=L.map(host,opt);L.tileLayer(TILE,{maxNativeZoom:19,maxZoom:20,attribution:opt.attributionControl===false?"":"Esri"}).addTo(m);return m};
 M.pin=pin;
+/* Selected hole length, floating beside the middle of its line in the line's difficulty colour. h.ft (number or text) wins so the map matches the host's figure. */
+function len(g,h,pts,col){var k=Math.cos(pts[0][0]*Math.PI/180),d=[],T=0,i,e,n;for(i=1;i<pts.length;i++){e=(pts[i][1]-pts[i-1][1])*111320*k;n=(pts[i][0]-pts[i-1][0])*111320;d.push([e,n,Math.sqrt(e*e+n*n)]);T+=d[i-1][2]}
+ var ft=h.ft||Math.round(T*3.28084);if(!T||!ft)return;var at=T/2;for(i=0;i<d.length-1&&at>d[i][2];i++)at-=d[i][2];var s=d[i],f=s[2]?at/s[2]:0,a=pts[i],b=pts[i+1],txt=ft+" ft",
+ nx=s[1]/s[2],ny=s[0]/s[2];if(nx<0||(nx===0&&ny>0)){nx=-nx;ny=-ny}var off=9+nx*txt.length*3.8+Math.abs(ny)*9;
+ L.marker([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],{icon:L.divIcon({className:"hmp-ft",html:"<span style=\"position:absolute;left:"+Math.round(nx*off)+"px;top:"+Math.round(ny*off)+"px;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);white-space:nowrap;font-weight:700;font-size:14px;line-height:16px;color:"+col+";text-shadow:-1px -1px 2px #14100b,1px -1px 2px #14100b,-1px 1px 2px #14100b,1px 1px 2px #14100b,0 0 6px #14100b\">"+txt+"</span>",iconSize:[0,0]}),interactive:false,keyboard:false,zIndexOffset:500}).addTo(g)}
 /* h {p,b,dog,col,n}; o {sel,dim,ghost,pad,cup (extra classes),on (click),hit,dx,dy,dragPad,dragCup} */
 M.hole=function(g,h,o){var sel=!!o.sel,dim=!!o.dim,col=o.ghost?COL.ghost:h.col,pts=[ll(h.p)].concat((h.dog||[]).map(ll)).concat([ll(h.b)]),on=o.on?function(e){if(e&&e.originalEvent)L.DomEvent.stopPropagation(e);o.on()}:null;
  if(!dim&&!o.ghost)L.polyline(pts,{color:sel?"#f4e9d6":"#1d1812",weight:sel?11:7,opacity:.9,lineCap:"round",interactive:false}).addTo(g);
@@ -51,10 +56,11 @@ M.hole=function(g,h,o){var sel=!!o.sel,dim=!!o.dim,col=o.ghost?COL.ghost:h.col,p
  var cs=(dim?" dim":"")+(sel?" sel":"")+(o.ghost?" gh":"");
  var cup=pin(g,"cup"+cs+(o.cup||""),sel?"<span style=\"border-color:"+col+"\">"+h.n+"</span>":"<span style=\"border-color:"+col+"\"></span>",sel?30:18,ll(h.b),{on:on,z:sel?900:0,drag:o.dragCup,interactive:!o.ghost});
  var pad=pin(g,"pad"+cs+(o.pad||""),"<span style=\"background:"+col+"\">"+h.n+"</span>",sel?30:24,ll(h.p),{on:on,z:sel?1000:100,drag:o.dragPad,dx:o.dx,dy:o.dy,interactive:!o.ghost});
+ if(sel&&!dim&&!o.ghost&&!o.noft)len(g,h,pts,col);
  return{pad:pad,cup:cup}};
 function render(){var P=M.P;if(!P||!M.map||!M.L)return;var r=rows(),m=M.map;m.invalidateSize();M.g.clearLayers();
  r.forEach(function(x){var sel=x.i===M.sel,cur=x.i===M.cur,dim=!M.exp&&M.sel>=0&&!sel,live=M.glow&&!M.done&&x.n===M.cur,now=cur&&!M.done?" now":"";
-  M.hole(M.g,x,{sel:sel,dim:dim,on:function(){pick(x.i)},pad:now+(live&&free(x,x.pk)?" pull":""),cup:now+(live&&free(x,x.bk)?" pull":"")})});
+  M.hole(M.g,x,{sel:sel,dim:dim,noft:M.exp&&!M.zoomed,on:function(){pick(x.i)},pad:now+(live&&free(x,x.pk)?" pull":""),cup:now+(live&&free(x,x.bk)?" pull":"")})});
  var key=((M.exp&&!M.zoomed)?"x":"c"+M.sel)+"|"+M.ev;
  if(M._fk!==key){M._fk=key;var pts2=[];if((M.exp&&!M.zoomed)||M.sel<0){r.forEach(function(x){pts2.push(ll(x.p),ll(x.b));x.dog.forEach(function(q){pts2.push(ll(q))})})}else{var x=r[M.sel];if(x){pts2.push(ll(x.p),ll(x.b));x.dog.forEach(function(q){pts2.push(ll(q))})}}
   if(pts2.length)m.fitBounds(L.latLngBounds(pts2),(M.exp&&!M.zoomed)?{padding:[30,30],maxZoom:19,animate:false}:m.getSize().y<220?{paddingTopLeft:[96,18],paddingBottomRight:[96,14],maxZoom:19,animate:false}:{paddingTopLeft:[40,60],paddingBottomRight:[40,44],maxZoom:19,animate:false})}
