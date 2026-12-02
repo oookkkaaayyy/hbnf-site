@@ -533,3 +533,4 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - 2026-12-01 23:52 PT | DONE | Player Rounds tab is rows with 18-hole result strips and average/best/birdies summary (stats/hbprofile.js roundList); Best round (strokes) replaced (hbstats.js, hbmore.js); Cart handle hidden while a scroll-locking window is open.
 - 2026-12-02 00:15 PT | DONE | Home icon carries the chosen player's tag (me.js logo(), hbprofile.js tagIcon); player stats are readable rows instead of tall tiles; name nudge and Cart handle hidden while a window is open.
 2026-12-02 00:30 PT | DONE: PR 544 (right-edge Cart tray, no legacy scorecard links, home Layout button removed), hbnf-edge 9f5d1568 browser display, Start on Cart v2 installed in Shortcuts on Mac (iCloud)
+2026-12-02 00:45 PT | DONE: PR 546 full-width home + live casual round; Start on Cart opens HBNF; iPhone start confirmed (round 17)

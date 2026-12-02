@@ -520,3 +520,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 23:59 PT | Home icon | With a name selected, the top-left HBNF icon shows that player's current tag number (none if no tag), exactly like profile icons | Andrew
 2026-12-02 00:00 PT | UI rule | Never tiny text with giant boxes or buttons; text readable, controls compact, everywhere | Andrew
 2026-12-02 | Cart tray is never on the bottom edge; no home map Layout button (menu has it); menu destinations open as real pages, not an overlay browser; no links to legacy scorecard pages | Andrew
+2026-12-02 | No page column reserved for the Cart tray; Start on Cart opens HBNF and the live round shows on the home page | Andrew
