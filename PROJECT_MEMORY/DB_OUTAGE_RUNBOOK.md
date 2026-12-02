@@ -52,3 +52,5 @@ Wedged from about 01:35 PT (REST 522, SQL connection timeout, status still ACTIV
 - Since restart: cron jobs average under 0.1 s, no temp files, no replication slots, memory flat over the last hour. shared_buffers 224MB, work_mem, max_connections identical to healthy D&U.
 - So no query, job or write spike is shown as the trigger. Per-process memory is not visible. Free plan dashboard could not show the onset window this pass.
 - Proposed next step (not built): record the project metrics endpoint every 5 min off-database to see memory, swap, CPU and IO before the next freeze.
+
+- 2026-12-02: database recorder built (scripts/db_recorder/db_recorder.sh; Mac copy ~/local-roots/work/_mc/db_recorder.sh; output _mc/db_metrics/YYYYMMDD.prom, UTC). Owner pastes the secret key himself; key in ~/.hbnf-private/metrics_key. Starts once he runs it; restart after any Mac reboot. A session search of the Mac for existing keys was blocked by the permission check; do not retry.
