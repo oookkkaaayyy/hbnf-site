@@ -509,3 +509,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 23:11 PT | HBNF design | The established home design (colors, banner panels, leaderboard formatting) is the standard: make small tweaks only, never restyle or remove the color scheme without an explicit ask | Andrew
 2026-12-01 23:15 PT | Sites menu | Must look integrated with the site's visual language, cleanly presented, not a generic menu | Andrew
 2026-12-01 23:29 PT | Cart tray | A tap or click anywhere outside the open tray collapses it | Andrew
+2026-12-01 23:32 PT | Home nav | Stats and Tags are visible buttons on the home page again, integrated elegantly, and also stay in the menu (supersedes the 22:34 removal) | Andrew
+2026-12-01 23:32 PT | Menu | Do not call it "Sites"; use an intuitive design-aligned icon; menu must be tight like the rest of the site; applies everywhere the menu appears | Andrew
+2026-12-01 23:32 PT | Menu | Built: four-squares icon button; compact family strips with icons; header Stats/Tags toggle buttons | Claude
