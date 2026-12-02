@@ -1,3 +1,4 @@
+/* HBBoard companion. hbnf-edge serves this file only while it contains the word HBBoard: do not remove. */
 /* HBNF Stats screen (home Stats view): season first, then league, players and skins. Reads the shared HBStats model.
    Owns #hbx beside the host's #cols. Host still calls HBMore.html/trophy, which now return nothing. ES5 for iOS 12. */
 (function(){
