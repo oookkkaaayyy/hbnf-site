@@ -1,3 +1,9 @@
+# NEXT SESSION HANDOFF (2026-12-02 01:10 PT). Newest entry; supersedes 00:45.
+LIVE: hbnf-site 821d0d2 (PR 549) on relay and Opal; local-roots 7488051 (PR 439). Home has Live/Home tabs during a round (PR 548, a358504, arcade 09caf349); Live is default, same map and leaderboard, no cart controls. Cart tray is controls only (no map, hole chips, leaderboard). Selected hole shows its length on the map line everywhere (M.hole; Layout Builder passes its own figure).
+Owner only: delete "Start on Cart 2"; delete and re-add the HBNF home screen icon. Round 17 is the owner's; do not end it.
+Untested: Live tab on an official Glow night (Dec 8).
+Note: layout.hbnightflyers.com redirects to localrootsdg.com/hbnf-holes/studio/ (test there). studio_regress has 2 light-guide failures that predate this change.
+
 # NEXT SESSION HANDOFF (2026-12-02 00:45 PT). Newest entry; supersedes 00:30.
 LIVE: main 1c4b707 (PR 546). Home reserves no column for the Cart tray; slim right-edge handle. Home shows a live casual round (hbnf_oneoff_status + hbnf_matrix_feed_v2). Start on Cart updated (opens hbnightflyers.com after starting); owner's iPhone run at 00:31 PT created round 17 (confirmed). Old copy "Start on Cart 2" needs deleting by owner. Round 17 was left active; it is the owner's.
 
