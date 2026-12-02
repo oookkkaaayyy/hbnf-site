@@ -506,3 +506,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 22:34 PT | HBNF home design | Previous home looked generic, like a template (tiny text next to giant buttons); Round/Stats/Tags must not be in the banner, they live in the Sites menu | Andrew
 2026-12-01 22:34 PT | Cart drawer | Must feel like a tray: tap or drag to pull out, smooth motion, control the cart while staying on the current screen; never a full-screen cover | Andrew
 2026-12-01 23:02 PT | Effort | Owner objects to long runs; keep passes short, verification narrow | Andrew
+2026-12-01 23:11 PT | HBNF design | The established home design (colors, banner panels, leaderboard formatting) is the standard: make small tweaks only, never restyle or remove the color scheme without an explicit ask | Andrew
+2026-12-01 23:15 PT | Sites menu | Must look integrated with the site's visual language, cleanly presented, not a generic menu | Andrew
