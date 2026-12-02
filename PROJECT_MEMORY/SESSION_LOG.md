@@ -498,3 +498,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 - 2026-12-01 14:20 PT | Supabase restarted by owner 13:35; edge cache proxy built and live; LR standings aligned (local-roots #431 #432); DB function min aligned; open: DB function round definition, origin-mirrored round building.
 - 2026-12-01 14:55 PT | Layout Builder lane | CLOSED at v84 by owner request; handoff updated.
 - 2026-12-01 16:01 PT | Good Work Site v85 published: fresh Apple touch/manifest icon URLs and shared empty-state actions; Andrew's saved job scores are stale and search is manual. D&U read-only; no external job search or profile mutation. LinkedIn URL scraping not added.
+- 2026-12-01 16:40 PT | Good Work Site v87 deployed after the iPad still showed a generic icon on v85. Added iPad-specific touch sizes and a fresh manifest URL. Custom domain HTTP checks confirm each expected asset. Build passed. Physical iPad re-add not available to control in this session.
