@@ -513,3 +513,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-01 22:10 PT | HBNF | Sites menu regrouped into two families on HBNF and cart hosts (mc_v3/site/me.js); Cart drawer, guest-layer removal and map merge recorded in DECISIONS, not built. Guard: arcade 186 runs 0 failures; MC full 984 runs 0 failures.
 2026-12-01 22:25 PT | Cart drawer shipped; relay RSEC leak and open agent route closed | PR 530, 531 | next: home map merge, header padding
 2026-12-01 22:30 PT | Handoff; found drawer blocked by Opal X-Frame-Options | next: fix it, then home map merge
+2026-12-01 23:08 | HBNF | Opal framing fix, home redesign, Cart tray, map and leaderboard on home (PR 534) live | next: owner grading; test live board on the next round (Dec 8)

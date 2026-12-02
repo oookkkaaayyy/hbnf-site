@@ -503,3 +503,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 21:21 PT | HBNF header | Round/Stats/Tags buttons are crammed with no padding; relocate or fix | Andrew (OPEN)
 2026-12-01 22:13 PT | Cart access | Open cart controls to everyone; keep uploads and the Opal connection locked. Owner does not care who runs the lights ("maybe 30 people will EVER see ANY of this"); do not overstate that risk | Andrew
 2026-12-01 22:26 PT | RSEC | Not rotating unless trivial; Claude chose not to (needs database, Opal and republish steps). Residual risk: it was readable at /index.html until 22:15; daily league backup covers tag data | Andrew: "Nobody accessed anything"
+2026-12-01 22:34 PT | HBNF home design | Previous home looked generic, like a template (tiny text next to giant buttons); Round/Stats/Tags must not be in the banner, they live in the Sites menu | Andrew
+2026-12-01 22:34 PT | Cart drawer | Must feel like a tray: tap or drag to pull out, smooth motion, control the cart while staying on the current screen; never a full-screen cover | Andrew
+2026-12-01 23:02 PT | Effort | Owner objects to long runs; keep passes short, verification narrow | Andrew

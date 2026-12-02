@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-01 23:08 PT). Newest entry; supersedes 22:30.
+Framing fix, home redesign and Cart tray are LIVE (LEDGER 23:06). Do not redo. Next: act on Andrew's grading; check the home live board during the next round; watch Opal memory (about 13 MB free).
+
 # NEXT SESSION HANDOFF (2026-12-01 22:30 PT). Newest entry.
 1. FIX FIRST: Cart drawer blank on cart Wi-Fi (Opal X-Frame-Options: DENY), see LEDGER 22:30. Back up the Opal nginx config, allow only self and *.hbnightflyers.com, verify the drawer opens on cart Wi-Fi.
 2. Then merge Mission Control map/leaderboard into the HBNF home (keep banners) and fix home header Round/Stats/Tags padding.

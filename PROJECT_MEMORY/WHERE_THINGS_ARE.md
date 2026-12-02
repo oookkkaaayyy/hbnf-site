@@ -85,3 +85,5 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Publish script used | Mac | work/agent/mac_done/pub_46111d9.sh (write new scripts into agent/mac_inbox) | | | |
 | Relay worker | Cloudflare hbnf-cart-remote | deployed script is truth; mc_v3/remote/PATCH_20261201.md | e252ccb0 | content/v2 | a8337398 |
 | Early draft, superseded | Mac | ~/HBNF/cart_drawer_20261201 | not current | safe to delete | |
+| Home design and Cart tray (supersedes drawer rows) | GitHub, hbnf-arcade, relay, Opal | mc_v3/site/me.js home(), cartTab(); mc_v3/site/index.html tray block | ae65658, arcade ab92d142 | git | worker_prev_ae65658.js; opal_backup_pre_ae65658_20261201230415.tgz |
+| Opal framing rule | Opal | /etc/nginx/gl-conf.d/hbnf-frame.conf | 2026-12-01 | SSH from Mac | /root/nginx_pre_frame_20261201.tgz or remove file and reload |
