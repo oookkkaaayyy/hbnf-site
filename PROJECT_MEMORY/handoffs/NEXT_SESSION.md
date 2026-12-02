@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-01 22:05 PT). Newest entry.
+Grouped Sites menu is live (see LEDGER 22:00). Next, per DECISIONS 2026-12-01 21:30: (1) Cart drawer from a subtle edge tab over any screen, then drop Cart from the menu; (2) remove the guest-controls layer so everyone gets the same cart page (authorized); (3) merge the Mission Control map/leaderboard into the HBNF home, keeping its banners; (4) home header Round/Stats/Tags has no padding: resolve within the merge. Note: the home page is the origin worker plus hbnf-edge (not in repo); Mission Control is mc_v3/site. Keep verification narrow (usage).
+
 # NEXT SESSION HANDOFF (2026-12-01 21:00 PT). Newest entry.
 All 18:27, 18:33 and 19:39 PT requests are shipped and live (see LEDGER 21:00). Open: owner grading (printed guides and sheet, route on course, profile on his devices). Keep verification narrow; owner is concerned about usage.
 
