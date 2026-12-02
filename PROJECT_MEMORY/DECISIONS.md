@@ -494,3 +494,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 19:39 PT | HBNF Menu | Owner: Live Round, Standings, Ace Ledger entries are outdated (Stats and home cover them); question whether Admin and Backups are used.
 2026-12-01 19:39 PT | Light guides | Owner: efficient routes (practice baskets near parking first; adjacent items to one person; same pad pair not split); "Path by 16" is at basket 16 (his pins); no "+ft" column; basket vs pad rows clearly distinct without heavy ink; no dark header bars; padding at edges, use row width.
 2026-12-01 19:39 PT | Players sheet | Compact, several (3 or 4) copies per 8.5x11; Print must work; Back must work.
+
+2026-12-01 21:00 PT | Light-guide routing: no play-order preference; shortest walk from parking; two people split by one straight line (areas never interleave). Owner pin always overrides the mapped node for distances. Documents shown in a frame must not rely on inline script.
