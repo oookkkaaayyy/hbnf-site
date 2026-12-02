@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-01 23:22 PT). Newest entry; supersedes 23:08.
+Home design restored and Sites menu rebuilt (74e1452). Do NOT restyle the home page. Awaiting owner grading; live board still untested on a real round (Dec 8). Arcade and Opal rollbacks: worker_prev_74e1452.js and the latest opal_backup_pre_74e1452_* in Mac local-roots/work/_mc.
+
 # NEXT SESSION HANDOFF (2026-12-01 23:08 PT). Newest entry; supersedes 22:30.
 Framing fix, home redesign and Cart tray are LIVE (LEDGER 23:06). Do not redo. Next: act on Andrew's grading; check the home live board during the next round; watch Opal memory (about 13 MB free).
 
