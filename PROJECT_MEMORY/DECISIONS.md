@@ -524,3 +524,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 | A live round appears as a default Live tab on home (full map, scores, leaderboard), easy toggle back to Home, never cart controls | Andrew
 2026-12-02 | Cart tray is for controlling the cart only: no map, hole numbers or leaderboard | Andrew
 2026-12-02 | A selected hole shows its length on the map itself, beside the line, in the difficulty colour, without clutter | Andrew
+2026-12-02 | Player Rounds summary values must be visible at every window size | Andrew
