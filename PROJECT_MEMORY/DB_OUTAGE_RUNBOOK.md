@@ -45,3 +45,10 @@ Wedged from about 01:35 PT (REST 522, SQL connection timeout, status still ACTIV
 - Fix: hbnf-cart-remote cece3b1b (rollback e252ccb0): with a viewer but no command in the last 2 min the agent is held 10 s instead of 2.5 s; commands still go at once. Measured 5 state updates per 60 s (was about 20). Repo mc_v3/remote/worker.js lags the deployed script.
 - Migration of Supabase to Cloudflare PAUSED: it would spend the same capped request budget. Only stage done: hbnf-edge e9880b71 (rollback c36d806a) keeps a KV copy of league_state, glow bindings and avatars reads, used only when the database cannot answer (tested in a local harness, live success path unchanged; failure path not exercised live; KV keys appear after first uncached reads).
 - Before any new Cloudflare load: check Workers usage by script (GraphQL workersInvocationsAdaptive).
+
+## 2026-12-02 14:20 PT root cause attempt (not identified)
+- Dec 2 freeze began 01:38 PT: first failure "job startup timeout" (pg_cron could not start a job). Last checkpoint log 01:34 PT.
+- 00:34 to 01:34: checkpoints small (10 to 168 buffers); no out-of-memory, kill or fork errors in postgres_logs. Cron healthy before onset. Dec 1 freeze began about 06:00 PT with no daily job scheduled then.
+- Since restart: cron jobs average under 0.1 s, no temp files, no replication slots, memory flat over the last hour. shared_buffers 224MB, work_mem, max_connections identical to healthy D&U.
+- So no query, job or write spike is shown as the trigger. Per-process memory is not visible. Free plan dashboard could not show the onset window this pass.
+- Proposed next step (not built): record the project metrics endpoint every 5 min off-database to see memory, swap, CPU and IO before the next freeze.
