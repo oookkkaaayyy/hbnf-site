@@ -235,39 +235,68 @@ function home(){if(location.hostname!=='hbnightflyers.com'||location.pathname!==
  /* The established home design stays as it is: this only hides the banner tabs (they live in Sites),
     makes room for the Cart side tray, and swaps rows for the live board. */
  var s=document.createElement('style');s.id='hbhome';
- s.textContent=['| #tabs{display:none!important}','| main.wrap>#status{grid-column:1 / -1!important;margin-right:8px!important;width:auto!important;justify-self:stretch!important;flex-basis:100%!important}','| #main .hblv-hide{display:none!important}','| #main.rdm.hbcas-room{height:auto!important}','| #main.rdm.hbcas-room>.hmp{flex:none!important;min-height:360px!important}','| .hmp .hmp-ed{display:none!important}'].join('').replace(/\|/g,'html body:not(#_a):not(#_b)');document.head.appendChild(s);
+ s.textContent=['| #tabs{display:none!important}','| main.wrap>#status{grid-column:1 / -1!important;margin-right:8px!important;width:auto!important;justify-self:stretch!important;flex-basis:100%!important}','| .hmp .hmp-ed{display:none!important}'].join('').replace(/\|/g,'html body:not(#_a):not(#_b)');document.head.appendChild(s);
  function route(){var id={'#stats':'t-season','#tags':'t-tags'}[location.hash]||(/^#p\//.test(location.hash)?'':'t-round'),b=id&&document.getElementById(id);if(b&&b.getAttribute('aria-selected')!=='true')b.click()}
  window.addEventListener('hashchange',route);if(/^#(stats|tags)$/.test(location.hash))setTimeout(route,0);
- /* the Mission Control live board: today's round shows UDisc positions and holes played */
- var live=null,at=0,busy=false;
+ liveTab()}
+/* ---------- Live: while a round is being scored (Start on Cart, or league night) the home page gets a Live tab, opened by default.
+   Same parts as the home page and Mission Control: the one hole map (HoleMap), the one leaderboard row (HBBoard). No cart controls: those are in the tray. ---------- */
+var LCSS='#hbltabs{display:grid;grid-template-columns:1fr 1fr;grid-gap:4px;margin:8px 8px 0;padding:4px;border:1px solid rgba(140,149,106,.34);border-radius:14px;background:#292119}'
+ +'#hbltabs button{display:flex;align-items:center;justify-content:center;min-height:38px;margin:0;border:1px solid transparent;border-radius:10px;background:transparent;color:#cbbf9f;font:700 15px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif;cursor:pointer}'
+ +'#hbltabs button[aria-selected="true"]{background:#484c34;border-color:#aebb8b;color:#f4e9d6}'
+ +'#hbltabs i{width:8px;height:8px;margin-right:7px;border-radius:50%;background:#b9d08f}'
+ +'html body.hbl-on #cols{display:none!important}#hbl{display:none;margin:8px 8px 0}body.hbl-on #hbl{display:block}'
+ +'#hbl .card{width:auto;margin:0 0 8px}#hbl .hbl-tags{margin:0 4px 8px;color:#cbbf9f;font-size:14px}'
+ +'#hbltabs,#hbl{grid-column:1 / -1;flex-basis:100%;align-self:start}'
+ +'html:root:root:root:root:root:root body #hblmap .hmp:not(.full) .hmp-map{flex:none!important;height:clamp(260px,42vh,420px)!important;min-height:260px!important}'
+ +'@media(min-width:860px){html:root:root:root:root:root:root body #hblmap .hmp:not(.full) .hmp-map{height:clamp(320px,60vh,640px)!important}body.hbl-on #hbl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-gap:12px;align-items:start}}';
+function liveTab(){var info=null,tab='live',key='',busy=false,at=0,lastMap='',tabs,box,mapbox,card,mirrored=false;
+ var st=document.createElement('style');st.textContent=LCSS;document.head.appendChild(st);
  function today(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})}catch(e){return''}}
- function paint(){var w=document.getElementById('wk'),m=document.getElementById('main');if(!w||!m||!window.HBBoard)return;var card=w.closest('.card'),old=card.querySelector('.hblv'),on=live&&live.date===w.value&&live.rows.length&&w.value===today();
-  [].forEach.call(card.querySelectorAll(':scope>.row,:scope>.hl,:scope>.head'),function(r){if(r.classList.contains('hblv-hide')!==!!on)r.classList.toggle('hblv-hide',!!on)});
-  if(!on){if(old)card.removeChild(old);return}
-  var html=live.rows.map(function(r){return HBBoard.row({style:'cursor:default',rank:r.rk||'',tie:r.tie,names:String(r.name).split(/\s*&\s*/),score:r.sc,extra:r.done?'F':r.thru})}).join('');
-  if(!old){old=document.createElement('div');old.className='hblv';card.appendChild(old)}
-  if(old.__h!==html){old.__h=html;old.innerHTML=html;[].forEach.call(old.querySelectorAll('.nm b'),function(b){b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')})}}
- function poll(){var d=today(),ev=window.HBMapEV&&window.HBMapEV[d];paint();if(!ev||busy||document.hidden||Date.now()-at<20000)return;busy=true;at=Date.now();
-  var x=new XMLHttpRequest();x.open('GET','https://hbnf-udisc-layout.azworker.workers.dev/?board=1&event='+encodeURIComponent(ev));x.timeout=12000;
-  x.onloadend=function(){busy=false;var j=null;try{j=JSON.parse(x.responseText)}catch(e){}if(j&&j.rows){live={date:d,rows:j.rows};paint()}};x.send()}
- setInterval(poll,2000);casual()}
-/* a casual round started from UDisc (Start on Cart): the same board, above the page, while it is live */
-function casual(){var busy=false,at=0,on=false,html='';
  function rpc(fn,cb){var x=new XMLHttpRequest();x.open('POST',SBU+'/rest/v1/rpc/'+fn);x.timeout=10000;x.setRequestHeader('apikey',SBK);x.setRequestHeader('Authorization','Bearer '+SBK);x.setRequestHeader('Content-Type','application/json');
   x.onloadend=function(){var j=null;try{if(x.status===200)j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.send('{}')}
- function draw(){var m=document.querySelector('main.wrap'),st=document.getElementById('status');if(!m||!st||!window.HBBoard)return;var c=document.getElementById('hbcas'),mm=document.getElementById('main');if(mm){var room=!!html;if(mm.classList.contains('hbcas-room')!==room)mm.classList.toggle('hbcas-room',room)}
-  if(!html||/^#(stats|tags|p\/)/.test(location.hash)){if(c)c.parentNode.removeChild(c);return}
-  if(!c){c=document.createElement('div');c.id='hbcas';c.className='card';c.style.cssText='grid-column:1 / -1;width:auto;flex-basis:100%;margin:8px 8px 0';st.parentNode.insertBefore(c,st.nextSibling)}
-  if(c.__h!==html){c.__h=html;c.innerHTML=html}}
- function build(f){var hole='',list=[];(f.entries||[]).forEach(function(e){var h=/^HOLE (\d+)$/.exec(e),r=/^(.*) (\+\d+|-\d+|0|E)$/.exec(e);if(h)hole=h[1];else if(r)list.push({n:r[1],s:r[2]==='E'?0:+r[2]})});
-  if(!list.length)return '';list.sort(function(a,b){return a.s-b.s});
-  return '<div class="hblv">'+HBBoard.head(hole?'Live, hole '+hole:'Live','Par','')+list.map(function(p){var first=0,count=0;list.forEach(function(q,i){if(q.s===p.s){if(!count)first=i;count++}});
-   return HBBoard.row({style:'cursor:default',rank:first+1,tie:count>1,names:p.n.split(/\s*[&\/]\s*/),score:p.s,extra:hole||'F'})}).join('')+'</div>'}
- function named(){var c=document.getElementById('hbcas');if(c)[].forEach.call(c.querySelectorAll('.hblv .nm b'),function(b){if(!b.querySelector('.hbp-n'))b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')})}
- function poll(){draw();named();if(busy||document.hidden||Date.now()-at<(on?10000:30000))return;busy=true;at=Date.now();
-  rpc('hbnf_oneoff_status',function(s){on=!!(s&&s.active);if(!on){busy=false;if(s)html='';draw();return}
-   rpc('hbnf_matrix_feed_v2',function(f){busy=false;if(f)html=/^oneoff-/.test(f.revision||'')&&f.active?build(f):'';draw();named()})})}
- window.addEventListener('hashchange',function(){draw();named()});poll();setInterval(poll,2000)}
+ function board(ev,cb){if(/^scorecard_/.test(ev))return cb(null);var x=new XMLHttpRequest();x.open('GET','https://hbnf-udisc-layout.azworker.workers.dev/?board=1&event='+encodeURIComponent(ev));x.timeout=12000;
+  x.onloadend=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j&&j.rows&&j.rows.length?j.rows:null)};x.send()}
+ function parse(f){var o={hole:0,rows:[]};((f&&f.entries)||[]).forEach(function(e){var h=/^HOLE (\d+)$/.exec(e),r=/^(.*) (\+\d+|-\d+|0|E)$/.exec(e);if(h)o.hole=+h[1];else if(r)o.rows.push({name:r[1],sc:r[2]==='E'?0:+r[2]})});
+  o.rows.sort(function(a,b){return a.sc-b.sc});o.rows.forEach(function(p){var n=0,first=-1;o.rows.forEach(function(q,i){if(q.sc===p.sc){if(first<0)first=i;n++}});p.rk=first+1;p.tie=n>1});return o}
+ /* what is live right now; null means nothing, undefined means the request failed (keep what is shown) */
+ function fetchLive(done){rpc('hbnf_oneoff_status',function(s){if(!s)return done();rpc('hbnf_matrix_feed_v2',function(f){if(!f)return done();
+   var one=!!(s.active&&s.event_id),glow=!one&&f.active&&f.label==='GLOW'&&!/^oneoff-/.test(f.revision||''),ev=one?s.event_id:glow?window.HBMapEV&&window.HBMapEV[today()]:'';
+   if(!ev)return done(null);
+   var p=parse(one&&!/^oneoff-/.test(f.revision||'')?null:f);
+   board(ev,function(rows){var list=rows||p.rows.map(function(r){r.thru=one?s.min_holes|0:0;return r});
+    var cur=one?Math.min(17,s.min_holes|0):p.hole?p.hole-1:-1,fin=one?(s.min_holes|0)>=18:!p.hole;
+    var o={key:ev+(one?':'+s.id:''),ev:ev,glow:/glow/i.test(ev),cur:fin?-1:cur,fin:fin,rows:list,fetched:one?s.last_fetch_at:null,err:one&&s.last_error,
+     cards:rows&&/glow/i.test(ev)?rows.map(function(r){return r.thru==='F'?18:+r.thru||0}):null,tags:info&&info.key===ev+':'+s.id?info.tags:''};
+    if(one&&s.tag_round)return rpc('hbnf_oneoff_tag_projection',function(t){if(t&&t.length)o.tags='Tags: '+t.map(function(x){return x.name+' '+x.from+' to '+x.to}).join(', ');done(o)});
+    done(o)})})})}
+ /* the map gets the same rules as on the home page */
+ function mirror(){if(mirrored)return;var add=[];function walk(rules,media){[].forEach.call(rules,function(r){if(r.cssRules&&r.media)return walk(r.cssRules,r.media.mediaText);
+   if(r.selectorText&&r.selectorText.indexOf('#main')>=0&&r.selectorText.indexOf('.hmp')>=0){var sel=r.selectorText.split(',').filter(function(q){return q.indexOf('#main')>=0&&q.indexOf('.hmp')>=0}).join(',').replace(/#main(\.[\w-]+)*/g,'#hblmap');var t=sel+'{'+r.style.cssText+'}';add.push(media?'@media '+media+'{'+t+'}':t)}})}
+  [].forEach.call(document.styleSheets,function(h){try{walk(h.cssRules)}catch(e){}});if(!add.length)return;mirrored=true;var m=document.createElement('style');m.textContent=add.join('\n');document.head.appendChild(m)}
+ function build(){var m=document.querySelector('main.wrap'),sta=document.getElementById('status');if(!m||!sta)return false;if(tabs&&tabs.isConnected)return true;
+  tabs=document.createElement('div');tabs.id='hbltabs';tabs.setAttribute('role','tablist');
+  [['live','<i></i>Live'],['home','Home']].forEach(function(t){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('data-t',t[0]);b.innerHTML=t[1];b.onclick=function(){tab=t[0];draw();window.dispatchEvent(new Event('resize'))};tabs.appendChild(b)});
+  box=document.createElement('div');box.id='hbl';mapbox=document.createElement('div');mapbox.id='hblmap';card=document.createElement('div');card.className='card';box.appendChild(mapbox);box.appendChild(card);
+  sta.parentNode.insertBefore(tabs,sta.nextSibling);sta.parentNode.insertBefore(box,tabs.nextSibling);return true}
+ function own(){var M=window.HoleMap;return !!(M&&M.P&&M.P.card===mapbox)}
+ function mapOff(){lastMap='';if(!own())return;if(HoleMap.exp&&HoleMap.full)HoleMap.full(false);if(window.HBMapRelease)HBMapRelease()}
+ function mapOn(){var M=window.HoleMap;if(!M||!M.attach||!window.HBMapRelease)return;mirror();
+  if(!own()){if(document.querySelector('.hbp'))return;window.HBMapLock=1;if(M.P){try{M.P.w.remove()}catch(e){}M.P=null}M.ev='';M.L=null;M.sel=-1;M.exp=false;M.man=false;M.attach(mapbox,null);lastMap=''}
+  window.HBMapLock=1;var k=[info.ev,info.cur,info.fin,info.cards].join('|');if(k===lastMap)return;lastMap=k;M.sync({active:true,done:info.fin,event:info.ev,glow:info.glow,cur:info.cur,live:!!info.cards,cards:info.cards})}
+ function ago(t){var s=Math.max(0,Math.round((Date.now()-Date.parse(t))/1000));return s<90?'':Math.round(s/60)+' min ago'}
+ function list(){var head=info.err?'UDisc problem':info.fin?'Final':info.cur>=0?'Live, hole '+(info.cur+1):'Live';if(info.fetched&&ago(info.fetched))head+=', '+ago(info.fetched);
+  var h='<div class="hblv">'+HBBoard.head(head,'Par','')+(info.rows.length?info.rows.map(function(r){return HBBoard.row({style:'cursor:default',rank:r.rk||'',tie:r.tie,names:String(r.name).split(/\s*[&\/]\s*/),sub:r.thru==='F'||+r.thru>=18?'Final':'thru '+(r.thru||0),score:r.sc})}).join(''):HBBoard.row({style:'cursor:default',rank:'',names:['Waiting for scores'],text:''}))+'</div>'+(info.tags?'<p class="hbl-tags">'+esc(info.tags)+'</p>':'');
+  if(card.__h===h)return;card.__h=h;card.innerHTML=h;if(info.rows.length)[].forEach.call(card.querySelectorAll('.nm b'),function(b){b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')})}
+ function draw(){var away=/^#(stats|tags|p\/)/.test(location.hash);
+  if(!info||!window.HBBoard){if(tabs&&tabs.isConnected){mapOff();tabs.style.display='none';document.body.classList.remove('hbl-on')}return}
+  if(!build())return;var show=!away&&tab==='live';tabs.style.display=away?'none':'';
+  [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-t')===tab))});
+  if(document.body.classList.contains('hbl-on')!==show)document.body.classList.toggle('hbl-on',show);
+  if(show){list();mapOn()}else mapOff()}
+ function poll(){draw();if(busy||document.hidden||Date.now()-at<(info?10000:30000))return;busy=true;at=Date.now();
+  fetchLive(function(o){busy=false;if(o===undefined)return;if(o&&o.key!==key){key=o.key;tab='live'}info=o;draw()})}
+ window.addEventListener('hashchange',draw);document.addEventListener('visibilitychange',function(){if(!document.hidden){at=0;poll()}});poll();setInterval(poll,2000)}
 function start(){home();cartTab();refresh();tab();window.addEventListener('hashchange',tab);rpc('arcade_live_names',{}).then(function(a){live=a||[]}).catch(function(){});
  new MutationObserver(function(){nudge()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  sitesButton();var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;mark();sitesButton()},600)}).observe(document.body,{childList:true,subtree:true})}
