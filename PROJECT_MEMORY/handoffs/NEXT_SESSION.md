@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-02 01:18 PT). Newest entry; supersedes 01:10.
+Same as 01:10 below, plus PR 552 (fad322c, published): player window clipping fixed. Nothing in progress.
+
 # NEXT SESSION HANDOFF (2026-12-02 01:10 PT). Newest entry; supersedes 00:45.
 LIVE: hbnf-site 821d0d2 (PR 549) on relay and Opal; local-roots 7488051 (PR 439). Home has Live/Home tabs during a round (PR 548, a358504, arcade 09caf349); Live is default, same map and leaderboard, no cart controls. Cart tray is controls only (no map, hole chips, leaderboard). Selected hole shows its length on the map line everywhere (M.hole; Layout Builder passes its own figure).
 Owner only: delete "Start on Cart 2"; delete and re-add the HBNF home screen icon. Round 17 is the owner's; do not end it.
