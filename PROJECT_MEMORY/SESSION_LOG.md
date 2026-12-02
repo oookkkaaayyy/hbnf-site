@@ -525,3 +525,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-02 00:48-01:10 PT: Live tab, controls-only tray, hole length on maps; published and checked live.
 2026-12-02 01:12-01:18 PT: player Rounds summary clipping fixed, published, checked live.
 2026-12-02 01:29-01:45 PT: Home map duplicate fixed.
+2026-12-02 01:50-02:10 PT: Stats redesign and linking published and link-tested live on phone width.

@@ -525,3 +525,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 | Cart tray is for controlling the cart only: no map, hole numbers or leaderboard | Andrew
 2026-12-02 | A selected hole shows its length on the map itself, beside the line, in the difficulty colour, without clutter | Andrew
 2026-12-02 | Player Rounds summary values must be visible at every window size | Andrew
+2026-12-02 | Stats shows the key current-season stats first; deeper league stats stay, organised below or in tabs | Andrew
+2026-12-02 | Use visuals widely (as Winning score / Players), always with the numbers, including on player profiles | Andrew
+2026-12-02 | Any mention of a round, stat or player that has a formatted view is a link; a chart column opens that week | Andrew

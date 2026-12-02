@@ -538,3 +538,4 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - 2026-12-02 01:10 PT | DONE, LIVE | Selected hole length on the map line on all maps (PR 549 821d0d2, local-roots PR 439 7488051).
 - 2026-12-02 01:18 PT | DONE, LIVE | Player window sections no longer shrink: round summary values were clipped and older rounds cut off (PR 552 fad322c).
 - 2026-12-02 01:45 PT | DONE | Home tab after Live showed two broken maps: home re-adds any removed .hmp into #main; me.js sweep() drops dead copies.
+- 2026-12-02 02:08 PT | DONE, LIVE | Stats page redesign: tabs 2026 / League / Players / Skins with season first, podium, race and column charts, profile charts; every round, stat and player opens its view; taps in the player window no longer switch the page behind it (PR 555, 556; 6d80495 on relay and Opal; Opal rollback opal_backup_pre_6d80495_20261202020619.tgz). Do not rebuild.
