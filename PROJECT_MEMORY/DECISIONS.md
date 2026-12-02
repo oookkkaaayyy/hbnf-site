@@ -528,3 +528,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 | Stats shows the key current-season stats first; deeper league stats stay, organised below or in tabs | Andrew
 2026-12-02 | Use visuals widely (as Winning score / Players), always with the numbers, including on player profiles | Andrew
 2026-12-02 | Any mention of a round, stat or player that has a formatted view is a link; a chart column opens that week | Andrew
+2026-12-02 02:14 | Rejected the 02:08 Stats redesign as cluttered, random and unintuitive; whole page, all tabs, to follow design best practice with Claude making the recommended choice | Andrew
+2026-12-02 | Stats pattern: one sortable table per tab, little else on screen; no repeated rankings of the same data | Claude, delegated by Andrew

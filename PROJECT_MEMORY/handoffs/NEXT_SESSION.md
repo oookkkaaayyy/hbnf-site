@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-02 02:26 PT). Newest entry; supersedes 02:10.
+Stats rebuilt on all tabs and LIVE (b4de9e5, PR 558). Awaiting owner grading; do not add sections without his ask. Keep the 'HBBoard' word in hbmore.js. Layout guard hbstats still fails on host header spacing, closed Cart tray, 1.5px gaps in the winners list header and aborted live requests.
+
 # NEXT SESSION HANDOFF (2026-12-02 02:10 PT). Newest entry; supersedes 01:18.
 Stats redesign LIVE (6d80495, PR 555/556). Awaiting owner grading. hbnf-edge serves /profile/hbmore.js only if the file contains 'HBBoard'. Guard --site hbstats tests the LIVE page; chart findings are cleared, remaining findings are header spacing, closed Cart tray chrome and aborted live requests (not fixed). Some older rounds open without a scorecard or map because no per-hole data is held.
 
