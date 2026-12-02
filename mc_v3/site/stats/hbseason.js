@@ -44,6 +44,7 @@
    if(!teams.length)return;
    teams.sort(function(a,b){return a.rel-b.rel||a.raw-b.raw});
    var r=0,prev=null;teams.forEach(function(t,ix){if(prev===null||t.rel!==prev.rel)r=ix+1;t.rank=r;prev=t});
+   teams.forEach(function(t){t.tie=teams.some(function(u){return u!==t&&u.rank===t.rank})});
    out.push({date:d,teams:teams,useHist:!!useHist,live:!useHist&&d===g.activeWeek&&!(w&&w.scoresLocked)});
   });
   return out;
@@ -59,6 +60,7 @@
    .sort(function(a,b){return (b.q-a.q)||(a.avg-b.avg)||b.rds-a.rds||a.name.localeCompare(b.name)});
   var rk=0,pv=null;
   list.forEach(function(p,ix){if(!p.q){p.rank='';return}if(pv===null||Math.abs(p.avg-pv)>1e-9)rk=ix+1;p.rank=rk;pv=p.avg});
+  list.forEach(function(p){p.tie=!!p.q&&list.some(function(u){return u!==p&&u.q&&u.rank===p.rank})});
   return list;
  }
  /* Finals field: top 8 qualified, everyone tied at 8th included. */

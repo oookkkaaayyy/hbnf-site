@@ -39,7 +39,7 @@ function awards(m){var s=m.season.filter(isQ).sort(function(a,b){return a.avg-b.
   String(r.ace||"").split(/\s*[,\/&]\s*/).forEach(function(n){if(n){n=show(n);aces[n]=(aces[n]||0)+1}})});
  if(best)a("Best round · "+best.d,best.t.names,B().rel(best.t.rel));
  var am=0,n;for(n in aces)if(aces[n]>am)am=aces[n];if(am)a("Aces",Object.keys(aces).filter(function(k){return aces[k]===am}).sort(),am);
- var f="";s.slice(0,4).forEach(function(p,i){f+=line({rank:i+1,names:[show(p.name)],text:fa(p.avg),tone:p.avg<0?"neg":"pos",extra:p.rds})});
+ var f="";s.slice(0,4).forEach(function(p,i){f+=line({rank:p.rank,tie:p.tie,names:[show(p.name)],text:fa(p.avg),tone:p.avg<0?"neg":"pos",extra:p.rds})});
  return card("Awards","",h)+card("Finals field",head("Player","Avg","Rounds"),f)}
 
 /* one leaderboard from the shared stats engine */
@@ -53,7 +53,7 @@ function val(p,id){var v=S.statById[id].get(p);return v==null?0:v}
 function overall(){var rows=Object.keys(S.profiles).map(function(k){var p=S.profiles[k];return{p:p,w:val(p,"glow_wins"),s:val(p,"skins_total"),a:val(p,"glow_aces")+val(p,"skins_ace"),tag:p.tag}})
   .filter(function(r){return r.w||r.s||r.a||r.tag!=null||val(r.p,"glow_rounds")})
   .sort(function(a,b){return b.w-a.w||b.s-a.s||b.a-a.a||a.p.name.localeCompare(b.p.name)});
- var h="";(all.overall?rows:rows.slice(0,10)).forEach(function(r,i){h+=line({rank:i+1,names:[r.p.name],sub:(r.tag!=null?"Tag "+r.tag+" · ":"")+"Aces "+r.a,text:r.w,extra:r.s})});
+ var h="",rkk=0;rows.forEach(function(r,i){var o=i&&rows[i-1];if(!o||o.w!==r.w||o.s!==r.s||o.a!==r.a)rkk=i+1;r.rk=rkk;r.tie=rows.some(function(u){return u!==r&&u.w===r.w&&u.s===r.s&&u.a===r.a})});(all.overall?rows:rows.slice(0,10)).forEach(function(r,i){h+=line({rank:r.rk,tie:r.tie,names:[r.p.name],sub:(r.tag!=null?"Tag "+r.tag+" · ":"")+"Aces "+r.a,text:r.w,extra:r.s})});
  return card("Overall",head("Player","Wins","Skins"),h+more("overall",rows.length))}
 function live(m){var r=m.rounds[m.rounds.length-1];if(!r)return card("Live","","");
  var done=r.teams.every(function(t){return t.thru>=18}),state=r.locked?"Final":done?"Complete":r.date===today()?"Live":"Open";

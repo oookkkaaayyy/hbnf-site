@@ -171,7 +171,7 @@ function build(state,arc,opts){
 
 function trophyRace(state,canon,rounds){
  /* single source: HBSeason (stats/hbseason.js); the loop below is only a fallback if that file did not load */
- if(root.HBSeason){var HT={};root.HBSeason.season(root.HBSeason.rounds((state&&state.glow)||{},{canon:canon})).forEach(function(p){HT[p.name]={rel:p.rel,raw:p.raw,rounds:p.rds,avg:p.avg,q:p.q,min:p.min,rank:p.rank}});return HT}
+ if(root.HBSeason){var HT={};root.HBSeason.season(root.HBSeason.rounds((state&&state.glow)||{},{canon:canon})).forEach(function(p){HT[p.name]={rel:p.rel,raw:p.raw,rounds:p.rds,avg:p.avg,q:p.q,min:p.min,rank:p.rank,tie:p.tie}});return HT}
  var T={},seen={};function add(n,rel,raw){if(!T[n])T[n]={rel:0,raw:0,rounds:0};T[n].rel+=rel;T[n].raw+=raw;T[n].rounds++}
  // seed dates (authoritative) and live-scored dates not in the seed; archived history for the rest.
  var weeks=(state&&state.glow&&state.glow.weeks)||{};
