@@ -511,3 +511,5 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - 2026-12-01 14:55 PT | Layout Builder lane | CLOSED at v84 by owner request; handoff updated.
 
 2026-12-01 17:30 PT | HBNF | Tie labels (T1, T3) live in all ranked lists | PR 516, hbnf-edge 2d6bb0cb-f1a9 (etag 2d6bb0cb), relay+Opal f777bbc | rollback: previous hbnf-edge version, Opal backup above | scorecard positions are computed by our code from scores, not read from UDisc labels
+
+2026-12-01 17:50 PT | HBNF | One winner per round via tiebreakerWinner; others tied for 1st become 2nd | PR 518/519, hbnf-edge c5bfb11d, relay+Opal ef9a1d6 | rollback: prior hbnf-edge version, Opal backup pre_ef9a1d6 | open: winners for 1/20 and 3/3
