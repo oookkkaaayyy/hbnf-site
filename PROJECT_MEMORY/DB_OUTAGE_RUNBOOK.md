@@ -54,3 +54,5 @@ Wedged from about 01:35 PT (REST 522, SQL connection timeout, status still ACTIV
 - Proposed next step (not built): record the project metrics endpoint every 5 min off-database to see memory, swap, CPU and IO before the next freeze.
 
 - 2026-12-02: database recorder built (scripts/db_recorder/db_recorder.sh; Mac copy ~/local-roots/work/_mc/db_recorder.sh; output _mc/db_metrics/YYYYMMDD.prom, UTC). Owner pastes the secret key himself; key in ~/.hbnf-private/metrics_key. Starts once he runs it; restart after any Mac reboot. A session search of the Mac for existing keys was blocked by the permission check; do not retry.
+
+- 2026-12-02 14:28 PT: recorder confirmed live. Baseline about 2.7 h after restart: RAM 406 MiB, available 230 MiB, swap used 329 of 1024 MiB, load 0.09. Next: read ~/local-roots/work/_mc/db_metrics (lines starting "@" mark samples; FAIL = server not answering) over the next days and compare swap and available memory.

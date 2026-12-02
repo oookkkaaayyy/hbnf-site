@@ -268,3 +268,6 @@ Live fw g158. Open owner complaints: white top/bottom bars on Joint 17 about 4:3
 - Supabase outages: read DB_OUTAGE_RUNBOOK.md first. All public reads go through https://hbnightflyers.com/_sb/ (cached, stale on error); never add direct supabase.co reads. Owner will not pay for Pro. If DB wedges: owner presses Restart project (Claude is blocked from clicking it).
 - Layout guard does not run in the cloud sandbox (browser closes); owner said not to spend usage on it for data-only changes.
 - Open: nothing pending from this lane.
+
+## 2026-12-02 14:30 PT
+Database recorder running on the Mac (see DB_OUTAGE_RUNBOOK.md, last entries). At next session read its output and report swap/memory trend before any migration decision.
