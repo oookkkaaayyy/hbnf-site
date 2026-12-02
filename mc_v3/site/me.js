@@ -139,11 +139,11 @@ window.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.
 /* ---------- Sites: the same button, names, order and popup on every page of every site ---------- */
 var cartLan=location.hostname==='192.168.77.1';
 var SITES=[['HB Night Flyers','https://hbnightflyers.com/'],['Stats','https://hbnightflyers.com/#stats'],['Round','https://round.hbnightflyers.com/'],
- ['Cart',cartLan?'/mission-control-local/index.html':'https://control.hbnightflyers.com/'],['Arcade',cartLan?'/mission-control-local/play/index.html':'https://arcade.hbnightflyers.com/'],['Layout Builder','https://layout.hbnightflyers.com/'],
+ ['Arcade',cartLan?'/mission-control-local/play/index.html':'https://arcade.hbnightflyers.com/'],['Layout Builder','https://layout.hbnightflyers.com/'],
  ['Local Roots','https://localrootsdg.com/'],['Weather','https://localrootsdg.com/weather/'],['Dyed & Unattached','https://localrootsdg.com/dyed-and-unattached/']];
 /* HBNF and cart hosts: two families, parent link over its pages. Other domains keep the flat list above. */
-var GROUPS=[[SITES[0],[SITES[1],['Tags','https://hbnightflyers.com/#tags'],SITES[5],SITES[4],SITES[3]]],
- [SITES[6],[['Events','https://localrootsdg.com/'],SITES[7],SITES[8]]]];
+var GROUPS=[[SITES[0],[SITES[1],['Tags','https://hbnightflyers.com/#tags'],SITES[4],SITES[3]]],
+ [SITES[5],[['Events','https://localrootsdg.com/'],SITES[6],SITES[7]]]];
 function link(x,c){return '<a'+(c?' class="'+c+'"':'')+' href="'+x[1]+'"'+(here(x[1])?' aria-current="page"':'')+'>'+esc(x[0])+'</a>'}
 function menu(){if(!HB)return '<nav class="hbms-list">'+SITES.map(function(x){return link(x)}).join('')+'</nav>';
  return '<nav class="hbms-groups">'+GROUPS.map(function(g){return '<div class="hbms-g">'+link(g[0],'hbms-p')+'<div class="hbms-k">'+g[1].map(function(x){return link(x)}).join('')+'</div></div>'}).join('')+'</nav>'}
@@ -167,7 +167,19 @@ function sitesButton(){var b=document.querySelector('.hbms-b');
  /* the HBNF menu keeps its own pages; other sites live in Sites only */
  var cl=document.querySelector('.hbnf-mq-launch');if(cl&&cl.textContent==='Cart Control')cl.textContent='Cart';
  [].forEach.call(document.querySelectorAll('#msheet a[href*="localrootsdg"],#msheet a[href*="hbnf-cart"],.site-header .top-tools a[href*="localrootsdg"]'),function(a){a.parentNode.removeChild(a)})}
-function start(){refresh();tab();window.addEventListener('hashchange',tab);rpc('arcade_live_names',{}).then(function(a){live=a||[]}).catch(function(){});
+/* ---------- Cart: one drawer behind an edge tab, over whatever screen is open ---------- */
+var CARTURL=cartLan?'/mission-control-local/index.html':'https://control.hbnightflyers.com/';
+var DCSS='.hbcd-tab{position:fixed;right:0;top:50%;z-index:2147481500;width:40px;height:72px;margin-top:-36px;padding:0;border:0;background:transparent;cursor:pointer}.hbcd-tab span{position:absolute;right:0;top:0;width:20px;height:72px;border:1px solid #4a301f;border-right:0;border-radius:10px 0 0 10px;background:rgba(34,22,13,.82)}.hbcd-tab span:after{content:"";position:absolute;left:8px;top:24px;width:3px;height:24px;border-radius:2px;background:#dccfb6}.hbcd{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147481600;background:rgba(10,6,3,.6);display:none}.hbcd.on{display:block}.hbcd-p{position:absolute;top:0;right:0;bottom:0;width:100%;max-width:1024px;background:#150d07;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.hbcd-x{flex:none;align-self:flex-end;width:44px;height:44px;border:0;background:transparent;color:#dccfb6;font-size:24px;cursor:pointer}.hbcd iframe{flex:1;width:100%;min-height:0;border:0}';
+function cartTab(){var h=location.hostname;
+ if(window.top!==window||!(cartLan||/(^|\.)hbnightflyers\.com$/.test(h))||h==='control.hbnightflyers.com'||/^\/mission-control-local\/(index\.html)?$/.test(location.pathname)||document.querySelector('.hbcd-tab'))return;
+ var st=document.createElement('style');st.textContent=DCSS;document.head.appendChild(st);
+ var t=document.createElement('button'),d=null;t.type='button';t.className='hbcd-tab';t.setAttribute('aria-label','Cart');t.innerHTML='<span></span>';
+ t.onclick=function(e){e.stopPropagation();if(!d){d=document.createElement('div');d.className='hbcd';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cart');
+   d.innerHTML='<div class="hbcd-p"><button type="button" class="hbcd-x" aria-label="Close">×</button><iframe title="Cart" src="'+CARTURL+(DEV?'#hbme='+DEV:'')+'"></iframe></div>';
+   d.onclick=function(ev){ev.stopPropagation();if(ev.target===d||ev.target.className==='hbcd-x')d.classList.remove('on')};document.body.appendChild(d)}
+  d.classList.add('on')};
+ document.body.appendChild(t)}
+function start(){cartTab();refresh();tab();window.addEventListener('hashchange',tab);rpc('arcade_live_names',{}).then(function(a){live=a||[]}).catch(function(){});
  new MutationObserver(function(){nudge()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  sitesButton();var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;mark();sitesButton()},600)}).observe(document.body,{childList:true,subtree:true})}
 window.HBMe={sites:sites,device:device,refresh:function(){load()},profile:state,ready:function(f){if(resolved)f(state());else readyQ.push(f)},on:function(f){subs.push(f)},set:set,guest:setGuest,pick:pick,names:names,nudge:nudge};
