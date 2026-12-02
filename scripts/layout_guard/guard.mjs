@@ -42,6 +42,8 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   const pg = await ctx.newPage();
   const net = [], cons = [], expect = new Set();
   const handler = site.handler ? site.handler(scn) : null;
+  // Mocks must satisfy credentialed requests: a wildcard origin is refused by the browser there.
+  const cors = (r) => { const o = r.headers().origin; return o ? { 'access-control-allow-origin': o, 'access-control-allow-credentials': 'true' } : { 'access-control-allow-origin': '*' }; };
   await pg.route('**/*', async (route) => {
     const req = route.request(), url = req.url();
     if (url.startsWith(base) || (site.base && new URL(url).origin === new URL(base).origin) || url.startsWith('data:') || url.startsWith('blob:') || url.startsWith('http://127.0.0.1')) return route.continue();
@@ -51,17 +53,17 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
     if (r) {
       if (r.expectFail) expect.add(url);
       if (r.abort) return route.abort(r.abort);
-      if (r.json !== undefined) return route.fulfill({ status: r.status || 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(r.json) });
-      return route.fulfill({ status: r.status || 200, contentType: r.type || 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: r.body || '' });
+      if (r.json !== undefined) return route.fulfill({ status: r.status || 200, contentType: 'application/json', headers: cors(req), body: JSON.stringify(r.json) });
+      return route.fulfill({ status: r.status || 200, contentType: r.type || 'text/plain', headers: cors(req), body: r.body || '' });
     }
     const t = req.resourceType();
-    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { ...cors(req), 'access-control-allow-headers': 'content-type, authorization, apikey, prefer, x-client-info, range', 'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS' } });
     if (t === 'image') return route.fulfill({ status: 200, contentType: 'image/png', body: PNG1 });
     if (t === 'stylesheet') return route.fulfill({ status: 200, contentType: 'text/css', body: '' });
     if (t === 'font' || t === 'media') return route.fulfill({ status: 200, contentType: 'application/octet-stream', body: '' });
     if (t === 'script') return route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
     if (t === 'document') return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>x</title>' });
-    return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{}' });
+    return route.fulfill({ status: 200, contentType: 'application/json', headers: cors(req), body: '{}' });
   });
   pg.on('console', (m) => { if (m.type() === 'error') cons.push(m.text()); });
   pg.on('pageerror', (e) => cons.push('pageerror: ' + e.message));

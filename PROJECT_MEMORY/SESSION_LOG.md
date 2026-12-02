@@ -507,3 +507,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-01 18:10 PT | Claude | Historical tiebreak winners applied (1/20, 3/3), published, edge patched, verified live. Closes the open item from the one-winner rule.
 
 2026-12-01 19:50 PT | Claude | Built shared profile (named/guest/unknown), arcade picker, Sites popup, arcade icons; migration arcade_profile_20261201 applied; MC gate 984/0, arcade guard 186/0.
+
+2026-12-01 21:00 PT | Claude | Shipped profile, navigation, arcade and LR icons, menu removal, light guides, players' sheet, Print/Back. Owner at 20:43 questioned time and usage: keep verification scoped to changed pages. Layout guard mocks now answer credentialed requests (guard.mjs).

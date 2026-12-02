@@ -1,5 +1,5 @@
-# IN PROGRESS (2026-12-01 19:50 PT)
-Shipping: arcade profile, icons, Sites nav (this branch). Then OPEN from owner 19:39 PT: HBNF Menu cleanup, light guide routing and print design, players sheet, Print and Back (see DECISIONS). Mac home folder access granted.
+# NEXT SESSION HANDOFF (2026-12-01 21:00 PT). Newest entry.
+All 18:27, 18:33 and 19:39 PT requests are shipped and live (see LEDGER 21:00). Open: owner grading (printed guides and sheet, route on course, profile on his devices). Keep verification narrow; owner is concerned about usage.
 
 # NEXT SESSION HANDOFF (2026-12-01 18:30 PT). Newest entry.
 Tie and tiebreak work is CLOSED (owner confirmed 2026-12-01 18:25): T-labels everywhere, one winner per round, historical winners 1/20 Andrew+Matt and 3/3 Ben+Dylan (HISTWIN in hbseason.js, hbstats.js and hbnf-edge round builder). Do not reopen.

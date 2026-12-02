@@ -74,3 +74,5 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Season avg patch (2026-12-01 13:00) | Cloudflare hbnf-edge | e3aaa052-d622-4c55-af3b-cddb7392b79a; source PROJECT_MEMORY/EDGE_PATCH_season_avg_20261201.js | | content/v2 | 0720db82-ac17-4a87-8534-fd4212b70bb1 |
 | Season standings module (single source, 2026-12-01) | hbnf-site mc_v3/site/stats/hbseason.js | served at https://hbnightflyers.com/profile/hbseason.js and round.hbnightflyers.com/stats/hbseason.js; edge __hbAvg and __hbSeasonMod in hbnf-edge | |
 | DB read cache proxy (2026-12-01) | hbnf-edge /_sb/* | per-route TTL in __SBC; rollback = Cloudflare versions of hbnf-edge | |
+
+- Shared profile and Sites popup: mc_v3/site/me.js. Light guides, players' sheet, Print/Back: local-roots app/public/hbnf-holes/studio/studio.js (lightPlan, printDoc).
