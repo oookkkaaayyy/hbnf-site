@@ -521,3 +521,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 00:00 PT | UI rule | Never tiny text with giant boxes or buttons; text readable, controls compact, everywhere | Andrew
 2026-12-02 | Cart tray is never on the bottom edge; no home map Layout button (menu has it); menu destinations open as real pages, not an overlay browser; no links to legacy scorecard pages | Andrew
 2026-12-02 | No page column reserved for the Cart tray; Start on Cart opens HBNF and the live round shows on the home page | Andrew
+2026-12-02 | A live round appears as a default Live tab on home (full map, scores, leaderboard), easy toggle back to Home, never cart controls | Andrew
+2026-12-02 | Cart tray is for controlling the cart only: no map, hole numbers or leaderboard | Andrew
+2026-12-02 | A selected hole shows its length on the map itself, beside the line, in the difficulty colour, without clutter | Andrew

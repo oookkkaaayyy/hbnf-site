@@ -534,3 +534,5 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - 2026-12-02 00:15 PT | DONE | Home icon carries the chosen player's tag (me.js logo(), hbprofile.js tagIcon); player stats are readable rows instead of tall tiles; name nudge and Cart handle hidden while a window is open.
 2026-12-02 00:30 PT | DONE: PR 544 (right-edge Cart tray, no legacy scorecard links, home Layout button removed), hbnf-edge 9f5d1568 browser display, Start on Cart v2 installed in Shortcuts on Mac (iCloud)
 2026-12-02 00:45 PT | DONE: PR 546 full-width home + live casual round; Start on Cart opens HBNF; iPhone start confirmed (round 17)
+- 2026-12-02 00:48 PT | DONE, LIVE | Live tab on home during a round; Cart tray reduced to controls (PR 548, a358504, arcade 09caf349).
+- 2026-12-02 01:10 PT | DONE, LIVE | Selected hole length on the map line on all maps (PR 549 821d0d2, local-roots PR 439 7488051).
