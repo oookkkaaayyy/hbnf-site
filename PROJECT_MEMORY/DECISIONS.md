@@ -530,3 +530,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 | Any mention of a round, stat or player that has a formatted view is a link; a chart column opens that week | Andrew
 2026-12-02 02:14 | Rejected the 02:08 Stats redesign as cluttered, random and unintuitive; whole page, all tabs, to follow design best practice with Claude making the recommended choice | Andrew
 2026-12-02 | Stats pattern: one sortable table per tab, little else on screen; no repeated rankings of the same data | Claude, delegated by Andrew
+2026-12-02 02:56 | Printed players sheet is one page; light guides never trigger a print popup, use no more space than needed, and 2-person fits two copies filling the page | Andrew
+2026-12-02 | Printing runs from the page itself (shadow-root document), no print iframe; saved copies are served before waiting on the database | Claude
