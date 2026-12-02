@@ -517,3 +517,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 23:38 PT | Player Rounds | Show the actual rounds with a view of performance, natural to the existing design, good for 2 or 20 rounds; no sparse cards | Andrew
 2026-12-01 23:41 PT | Stats | Remove "Best round (strokes)"; it is not useful | Andrew
 2026-12-01 23:43 PT | Stats | Replaced with Birdies per round; Stats glow leaderboard shows Best round vs par | Claude
+2026-12-01 23:59 PT | Home icon | With a name selected, the top-left HBNF icon shows that player's current tag number (none if no tag), exactly like profile icons | Andrew
+2026-12-02 00:00 PT | UI rule | Never tiny text with giant boxes or buttons; text readable, controls compact, everywhere | Andrew
