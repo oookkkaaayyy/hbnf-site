@@ -178,11 +178,15 @@ function cartTab(){var h=location.hostname;
  var st=document.createElement('style');st.textContent=DCSS;document.head.appendChild(st);
  var d=document.createElement('div'),b=document.createElement('div'),t=document.createElement('button'),open=false,drag=null,hideT=0,moved=false;
  d.className='hbct';b.className='hbct-b';t.type='button';t.className='hbct-h';t.setAttribute('aria-label','Cart');t.setAttribute('aria-expanded','false');t.innerHTML='<i></i><span>Cart</span>';d.appendChild(t);d.appendChild(b);document.body.appendChild(d);
+ /* while the tray is out, a tap anywhere else puts it away (a clear layer, so the tap does nothing else; iOS 12 needs the cursor) */
+ var out=document.createElement('div');out.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;display:none;cursor:pointer;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:none';
+ document.body.insertBefore(out,d);out.style.zIndex=(parseInt(getComputedStyle(d).zIndex,10)||2147482000)-1;
+ out.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(false)});
  function side(){return window.innerWidth>=700&&window.innerWidth>window.innerHeight*.9||window.innerHeight<480}
  function shape(){var s=side();d.classList.toggle('side',s);d.classList.toggle('up',!s);document.body.classList.toggle('hbct-pad',!s);document.body.classList.toggle('hbct-edge',s)}
  shape();window.addEventListener('resize',shape);
  function load(){if(!b.firstChild){var f=document.createElement('iframe');f.title='Cart';f.src=CARTURL+(DEV?'#hbme='+DEV:'');b.appendChild(f)}clearTimeout(hideT);d.classList.add('show')}
- function set(v){open=v;d.style.transform=d.style.webkitTransform='';d.classList.toggle('on',v);t.setAttribute('aria-expanded',v?'true':'false');
+ function set(v){open=v;out.style.display=v?'block':'none';d.style.transform=d.style.webkitTransform='';d.classList.toggle('on',v);t.setAttribute('aria-expanded',v?'true':'false');
   if(v)load();else hideT=setTimeout(function(){d.classList.remove('show')},360)}
  function pt(e){var p=e.touches?e.touches[0]||e.changedTouches[0]:e;return{x:p.clientX,y:p.clientY}}
  function down(e){if(e.type==='mousedown'&&e.button)return;var p=pt(e),s=d.classList.contains('side'),size=s?d.offsetWidth:d.offsetHeight;drag={s:s,from:s?p.x:p.y,base:open?0:size,size:size,at:open?0:size,t:Date.now()};moved=false;
