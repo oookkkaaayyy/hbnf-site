@@ -514,3 +514,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 23:32 PT | Menu | Built: four-squares icon button; compact family strips with icons; header Stats/Tags toggle buttons | Claude
 2026-12-01 23:32 PT | Home nav | Stats and Tags are visible buttons on the home page again, integrated elegantly, and also stay in the menu (supersedes the 22:34 removal) | Andrew
 2026-12-01 23:32 PT | Menu | Do not call it "Sites"; use an intuitive design-aligned icon; menu must be tight like the rest of the site; applies everywhere the menu appears | Andrew
+2026-12-01 23:38 PT | Player Rounds | Show the actual rounds with a view of performance, natural to the existing design, good for 2 or 20 rounds; no sparse cards | Andrew
+2026-12-01 23:41 PT | Stats | Remove "Best round (strokes)"; it is not useful | Andrew
+2026-12-01 23:43 PT | Stats | Replaced with Birdies per round; Stats glow leaderboard shows Best round vs par | Claude

@@ -518,3 +518,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-01 23:35 | HBNF | Tray closes on outside tap | next: owner grading
 2026-12-01 23:42 | HBNF | Icon menu, compact menu, home Stats/Tags buttons | next: owner grading
 2026-12-01 23:45 | HBNF | Icon menu, compact menu, home Stats/Tags buttons | next: owner grading
+2026-12-01 23:52 | HBNF | Rounds rows, stat swap | next: owner grading
