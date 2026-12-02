@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-02 03:55 PT). Newest entry; supersedes 02:26.
+Tags, first-load, name picker and one-page printing fixes LIVE (hbnf-site 4a57693 PR 560; local-roots f65a613 PR 440; hbnf-edge 62086707). Awaiting grading; iPhone print unverified on device. Supabase still wedged at 03:50 PT: check first; owner must press Restart project (DB_OUTAGE_RUNBOOK). After recovery verify names and load time. studio_regress keeps 2 older light-guide failures.
+
 # NEXT SESSION HANDOFF (2026-12-02 02:26 PT). Newest entry; supersedes 02:10.
 Stats rebuilt on all tabs and LIVE (b4de9e5, PR 558). Awaiting owner grading; do not add sections without his ask. Keep the 'HBBoard' word in hbmore.js. Layout guard hbstats still fails on host header spacing, closed Cart tray, 1.5px gaps in the winners list header and aborted live requests.
 

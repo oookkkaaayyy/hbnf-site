@@ -527,3 +527,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-02 01:29-01:45 PT: Home map duplicate fixed.
 2026-12-02 01:50-02:10 PT: Stats redesign and linking published and link-tested live on phone width.
 2026-12-02 02:14-02:26 PT: Stats simplified on all tabs, published, checked live at 360, 390, 815 and 1024 wide.
+2026-12-02 02:56-03:55 PT: Tags button, first-load wait, name picker and one-page printing fixed and published; Supabase wedged since about 01:35 PT, restart pending (owner).

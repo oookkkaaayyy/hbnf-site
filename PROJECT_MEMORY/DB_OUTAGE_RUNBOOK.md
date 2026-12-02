@@ -22,3 +22,6 @@ hbnf-edge serves a cached read proxy at https://hbnightflyers.com/_sb/* (CORS op
 
 ## Rollback of the proxy
 Cloudflare Workers, hbnf-edge, Versions: previous content version before the proxy (era 0720db82 and e3aaa052 chain); or remove the route check by re-uploading the prior content.
+
+## 2026-12-02
+Wedged from about 01:35 PT (REST 522, SQL connection timeout, status still ACTIVE_HEALTHY). Still down at 03:50 PT. hbnf-edge now serves saved copies first (EDGE_PATCH_stale_first_20261202.js). hbnf_league_names has no saved copy until the database returns.
