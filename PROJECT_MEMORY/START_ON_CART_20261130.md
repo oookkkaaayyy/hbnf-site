@@ -14,3 +14,6 @@
 ## v1 (superseded, router address, unusable from the hotspot phone)
 - mc_v3/site/start.html?link=... (PR #475, #477) calls hbnf_oneoff_start and forwards to the control address. Unused by v2. Test rounds 14, 15; round 16 started by owner from the share sheet.
 - Open: Worker hbnf-cart-remote sends clients on the cart's public IP from "/" to http://192.168.77.1:8080/ (observed in Mac Chrome). A hotspot iPhone may share that IP; use "/?remote=1" there until corrected.
+
+## 2026-12-02
+v2 added to the Mac Shortcuts library (it had still been v1). Old copy is "Start on Cart 2". Test call with a non-link reached the RPC (BackgroundShortcutRunner, 200).

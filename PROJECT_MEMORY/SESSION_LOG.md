@@ -520,3 +520,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-01 23:45 | HBNF | Icon menu, compact menu, home Stats/Tags buttons | next: owner grading
 2026-12-01 23:52 | HBNF | Rounds rows, stat swap | next: owner grading
 2026-12-02 00:15 | HBNF | Tag on home icon, player stat rows | next: owner grading
+2026-12-02 00:15-00:30 PT: start-cart path checked, v2 shortcut installed, tray/scorecard/layout/menu fixes published and checked live.
