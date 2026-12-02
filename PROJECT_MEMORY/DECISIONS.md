@@ -496,3 +496,8 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 19:39 PT | Players sheet | Compact, several (3 or 4) copies per 8.5x11; Print must work; Back must work.
 
 2026-12-01 21:00 PT | Light-guide routing: no play-order preference; shortest walk from parking; two people split by one straight line (areas never interleave). Owner pin always overrides the mapped node for distances. Documents shown in a frame must not rely on inline script.
+
+2026-12-01 21:30 PT | HBNF Sites menu | Two families: HB Night Flyers (Stats, Tags, Layout Builder, Arcade, Cart) and Local Roots (Events, Weather, Dyed & Unattached); no Round or duplicate entries; no empty cells; matches page styling; stays the standard on HBNF sites; LR and D&U sites unchanged for now | Andrew
+2026-12-01 21:30 PT | Cart direction | Cart becomes a drawer opened by a subtle edge tab, layered over any screen; course map and live leaderboard (with Glow pull-light cues) are the default view; merge the Mission Control and HBNF home maps, keeping home banners (Next Round, Winning Team). Then remove Cart from the menu | Andrew (design; NOT BUILT)
+2026-12-01 21:30 PT | Cart access | Remove the separate guest-controls layer; anyone gets the same cart controls page. Explicitly authorized and instructed | Andrew (NOT BUILT)
+2026-12-01 21:21 PT | HBNF header | Round/Stats/Tags buttons are crammed with no padding; relocate or fix | Andrew (OPEN)
