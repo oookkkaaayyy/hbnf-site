@@ -515,3 +515,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-01 22:30 PT | Handoff; found drawer blocked by Opal X-Frame-Options | next: fix it, then home map merge
 2026-12-01 23:08 | HBNF | Opal framing fix, home redesign, Cart tray, map and leaderboard on home (PR 534) live | next: owner grading; test live board on the next round (Dec 8)
 2026-12-01 23:22 | HBNF | Restored home design, rebuilt Sites menu (PR 536, 537) | next: owner grading
+2026-12-01 23:35 | HBNF | Tray closes on outside tap | next: owner grading
