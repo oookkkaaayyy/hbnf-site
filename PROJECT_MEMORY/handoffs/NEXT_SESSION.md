@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-01 22:25 PT). Newest entry.
+Cart drawer, Sites-menu removal and one cart page are LIVE (LEDGER 22:25). Do not redo. Next: (1) merge Mission Control map/leaderboard into the HBNF home, keeping banners; (2) home header Round/Stats/Tags padding, resolve within the merge. Ask once: rotate RSEC (it was publicly readable until 22:15). Keep verification narrow.
+
 # NEXT SESSION HANDOFF (2026-12-01 22:05 PT). Newest entry.
 Grouped Sites menu is live (see LEDGER 22:00). Next, per DECISIONS 2026-12-01 21:30: (1) Cart drawer from a subtle edge tab over any screen, then drop Cart from the menu; (2) remove the guest-controls layer so everyone gets the same cart page (authorized); (3) merge the Mission Control map/leaderboard into the HBNF home, keeping its banners; (4) home header Round/Stats/Tags has no padding: resolve within the merge. Note: the home page is the origin worker plus hbnf-edge (not in repo); Mission Control is mc_v3/site. Keep verification narrow (usage).
 

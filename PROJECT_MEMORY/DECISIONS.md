@@ -501,3 +501,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 21:30 PT | Cart direction | Cart becomes a drawer opened by a subtle edge tab, layered over any screen; course map and live leaderboard (with Glow pull-light cues) are the default view; merge the Mission Control and HBNF home maps, keeping home banners (Next Round, Winning Team). Then remove Cart from the menu | Andrew (design; NOT BUILT)
 2026-12-01 21:30 PT | Cart access | Remove the separate guest-controls layer; anyone gets the same cart controls page. Explicitly authorized and instructed | Andrew (NOT BUILT)
 2026-12-01 21:21 PT | HBNF header | Round/Stats/Tags buttons are crammed with no padding; relocate or fix | Andrew (OPEN)
+2026-12-01 22:13 PT | Cart access | Open cart controls to everyone; keep uploads and the Opal connection locked. Owner does not care who runs the lights ("maybe 30 people will EVER see ANY of this"); do not overstate that risk | Andrew
