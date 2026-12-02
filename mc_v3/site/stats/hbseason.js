@@ -17,6 +17,8 @@
  }
  function minRounds(n){return Math.max(3,Math.ceil(n*2/5))}
  /* One entry per season date: teams with names, rel (to par), raw, rank. History wins up to BASE_AFTER or when a week has no scores; UDisc relative score preferred; any team with a hole scored counts. */
+ /* Tiebreak winners for rounds that predate recorded tiebreakerWinner (UDisc Pos 1 for 1/20; 3/3 reconciled from the April 6 win leaderboard, owner-confirmed 2026-12-01). */
+ var HISTWIN={'2026-01-20':['Andrew','Matt'],'2026-03-03':['Ben','Dylan']};
  function rounds(g,o){
   o=o||{};g=g||{};
   var canon=o.canon||aliasCanon(g),year=o.year||SEASON;
@@ -45,8 +47,8 @@
    teams.sort(function(a,b){return a.rel-b.rel||a.raw-b.raw});
    var r=0,prev=null;teams.forEach(function(t,ix){if(prev===null||t.rel!==prev.rel)r=ix+1;t.rank=r;prev=t});
    /* A recorded tiebreak winner takes 1st; the other teams tied for 1st become 2nd (tied). No standing tie for 1st once a winner is recorded. */
-   var tbw=w&&w.tiebreakerWinner;
-   if(tbw&&teams.filter(function(t){return t.rank===1}).length>1){var wi=-1;teams.forEach(function(t,ix){if(t.pid===tbw&&t.rank===1)wi=ix});if(wi>=0){if(wi>0)teams.unshift(teams.splice(wi,1)[0]);teams.forEach(function(t,ix){if(ix>0&&t.rank===1)t.rank=2})}}
+   var tbw=w&&w.tiebreakerWinner,hw=HISTWIN[d];
+   if((tbw||hw)&&teams.filter(function(t){return t.rank===1}).length>1){var wi=-1;teams.forEach(function(t,ix){if(t.rank===1&&((tbw&&t.pid===tbw)||(hw&&hw.every(function(n){return t.names.indexOf(n)>=0}))))wi=ix});if(wi>=0){if(wi>0)teams.unshift(teams.splice(wi,1)[0]);teams.forEach(function(t,ix){if(ix>0&&t.rank===1)t.rank=2})}}
    teams.forEach(function(t){t.tie=teams.some(function(u){return u!==t&&u.rank===t.rank})});
    out.push({date:d,teams:teams,useHist:!!useHist,live:!useHist&&d===g.activeWeek&&!(w&&w.scoresLocked)});
   });

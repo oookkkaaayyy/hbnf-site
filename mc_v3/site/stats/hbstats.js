@@ -38,6 +38,8 @@ function liveRows(w,canon){
 function parFor(w,i){var v=String(((w&&w.scorecardText&&w.scorecardText.holePars)||{})[String(i+1)]||"").trim();var n=Number(v);return v===""||!n?3:n}
 function ranksOf(rows,key){var s=rows.slice().sort(function(a,b){return a[key]-b[key]});rows.forEach(function(r){r.place=1+rows.filter(function(o){return o[key]<r[key]}).length});return rows}
 
+var HISTWIN={"2026-01-20":["Andrew","Matt"],"2026-03-03":["Ben","Dylan"]};
+function histWin(d,rows){var hw=HISTWIN[d];if(!hw)return;var tw=rows.filter(function(r){return r.win&&!r.extra});if(tw.length<2)return;var m=tw.filter(function(r){return hw.every(function(n){return r.partners.indexOf(n)>=0})});if(m.length!==1)return;tw.forEach(function(r){if(r!==m[0]){r.win=false;r.place=2}})}
 function buildGlow(state,canon){
  var weeks=(state&&state.glow&&state.glow.weeks)||{},rounds=[],hist=(state&&state.glow&&state.glow.trophyHistory)||{};
  var dates=new Set(Object.keys(weeks).concat(Object.keys(SEED)));
@@ -48,17 +50,17 @@ function buildGlow(state,canon){
    rows.forEach(function(r){var played=0,par=0;r.scores.forEach(function(v,i){if(String(v||"").trim()!==""){played++;par+=pars[i]}});r.holes=played;r.rel=r.total-par;var __u=null;try{((((w.udiscSync||{}).latest||{}).rows)||[]).forEach(function(q){if(__u===null&&q.glowTeamId&&r.id&&q.glowTeamId===r.id&&typeof q.relativeScore==="number")__u=q.relativeScore})}catch(e){}if(__u!==null)r.rel=__u});
    if(SEED[d]){var sm={};SEED[d].forEach(function(r){sm[r.partners.map(canon).sort().join("|")]=r});var used={};rows.forEach(function(r){var k=r.partners.slice().sort().join("|"),q=sm[k];if(q){r.total=q.raw;r.rel=q.rel;used[k]=1}});Object.keys(sm).forEach(function(k){if(!used[k])rows.push({partners:sm[k].partners.map(canon),total:sm[k].raw,rel:sm[k].rel,scores:null,holes:0,extra:true})})}
    ranksOf(rows,"rel");
-   var best=Math.min.apply(null,rows.filter(function(r){return !r.extra}).map(function(r){return r.total}));rows.forEach(function(r){r.win=!r.extra&&r.total===best});
+   var best=Math.min.apply(null,rows.filter(function(r){return !r.extra}).map(function(r){return r.total}));rows.forEach(function(r){r.win=!r.extra&&r.total===best});histWin(d,rows);
    var tbk=w.tiebreakerWinner;if(tbk){var tw=rows.filter(function(r){return r.win});if(tw.length>1&&tw.some(function(r){return r.id===tbk})){tw.forEach(function(r){if(r.id!==tbk){r.win=false;r.place=2}})}}
    var pc=rows.reduce(function(s,r){return s+r.partners.length},0);
    rounds.push({date:d,src:"live",legacy:d<="2026-03-03",rows:rows,pars:pars,players:pc,ace:String(w.aceWinner||"").split(",").map(canon).filter(Boolean),locked:!!w.scoresLocked,eventId:w.eventId||""});
   }else if(SEED[d]){
    var sr=SEED[d].map(function(r){return{partners:r.partners.map(canon),total:r.raw,rel:r.rel,scores:null}});
-   ranksOf(sr,"rel");var bt=Math.min.apply(null,sr.map(function(r){return r.total}));sr.forEach(function(r){r.win=r.total===bt});
+   ranksOf(sr,"rel");var bt=Math.min.apply(null,sr.map(function(r){return r.total}));sr.forEach(function(r){r.win=r.total===bt});histWin(d,sr);
    rounds.push({date:d,src:"seed",legacy:d<="2026-03-03",rows:sr,players:sr.reduce(function(s,r){return s+r.partners.length},0),ace:[]});
   }else if(hist[d]&&String(d).slice(0,4)==="2026"&&!REMOVED.has(d)){
    var hr=hist[d].map(function(r){return{partners:(r.partners||[]).map(canon),total:Number(r.raw)||0,rel:Number(r.rel)||0,scores:null}}).filter(function(r){return r.partners.length});
-   if(hr.length){ranksOf(hr,"rel");var b2=Math.min.apply(null,hr.map(function(r){return r.total}));hr.forEach(function(r){r.win=r.total===b2});rounds.push({date:d,src:"seed",rows:hr,players:hr.reduce(function(s,r){return s+r.partners.length},0),ace:[]})}}
+   if(hr.length){ranksOf(hr,"rel");var b2=Math.min.apply(null,hr.map(function(r){return r.total}));hr.forEach(function(r){r.win=r.total===b2});histWin(d,hr);rounds.push({date:d,src:"seed",rows:hr,players:hr.reduce(function(s,r){return s+r.partners.length},0),ace:[]})}}
  });
  return rounds}
 
