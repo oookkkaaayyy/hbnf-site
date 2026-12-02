@@ -58,7 +58,7 @@ D.mount=function(root){var U=build(root);D.U=U;
   }
  D.paint=paint;
  /* phone during a round: the Round card fills exactly one screen (map takes the spare height) */
- function phone(){var d=document.querySelector(".dash");if(!d)return;var c=U.lst.parentNode,on=d.classList.contains("rnd")&&window.matchMedia&&matchMedia("(orientation:portrait) and (max-width:520px)").matches&&d.clientHeight>0;d.classList.toggle("ph",!!on);c.style.height=on?Math.max(480,d.clientHeight)+"px":""}
+ function phone(){var d=document.querySelector(".dash");if(!d||window.top!==window)return;var c=U.lst.parentNode,on=d.classList.contains("rnd")&&window.matchMedia&&matchMedia("(orientation:portrait) and (max-width:520px)").matches&&d.clientHeight>0;d.classList.toggle("ph",!!on);c.style.height=on?Math.max(480,d.clientHeight)+"px":""}
  function norm(r){return r&&r.entries&&r.entries.length?r:null}
  function load(){
   var oof=sb("hbnf_matrix_feed_v2").catch(function(){return undefined}),oos=sb("hbnf_oneoff_status").catch(function(){return undefined});
