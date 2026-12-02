@@ -171,7 +171,7 @@ for (const s of ['#ipad', '#ibsk']) {
 }
 // light placement guides: Back link, exact coverage, walking-graph leg total
 const LG = await device(); await LG.fill('#ptt', 'Regress layout');
-const lgDoc = async (a) => { await LG.click1('[data-a=pm]'); await LG.click1('[data-a=' + a + ']'); await sleep(500); const f = await (await LG.$('#docfr')).contentFrame(); const r = await f.evaluate(() => ({ back: !!document.getElementById('bk'), rows: [...document.querySelectorAll('table.g tr')].map((tr) => [...tr.children].map((c) => c.textContent.trim())) })); await f.click('#bk'); await sleep(200); return r; };
+const lgDoc = async (a) => { await LG.click1('[data-a=pm]'); await LG.click1('[data-a=' + a + ']'); await sleep(500); const r = await LG.evaluate(() => ({ back: !!document.querySelector('#docfr').shadowRoot.getElementById('bk'), rows: [...(document.querySelector('#docfr').shadowRoot.querySelector('.pair') || document.querySelector('#docfr').shadowRoot).querySelectorAll('table.g tr')].map((tr) => [...tr.children].map((c) => c.textContent.trim())) })); await LG.click1('#bk'); await sleep(300); return r; };
 const lgNames = (r) => r.rows.map((x) => x[2] || '').filter((x) => /^(PAD|BASKET) /.test(x));
 const g1 = await lgDoc('plg1'), g2 = await lgDoc('plg2');
 g1.rows = g1.rows.slice(0, g1.rows.length / 2); // one-person sheet prints two identical copies
