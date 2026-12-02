@@ -497,3 +497,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 - 2026-12-01 13:30 PT | Found 3 parallel season-standings implementations; aligned LR page via local-roots #430; Supabase DB unresponsive at end of session; open: single-source consolidation, DB function, DB health.
 - 2026-12-01 14:20 PT | Supabase restarted by owner 13:35; edge cache proxy built and live; LR standings aligned (local-roots #431 #432); DB function min aligned; open: DB function round definition, origin-mirrored round building.
 - 2026-12-01 14:55 PT | Layout Builder lane | CLOSED at v84 by owner request; handoff updated.
+- 2026-12-01 16:01 PT | Good Work Site v85 published: fresh Apple touch/manifest icon URLs and shared empty-state actions; Andrew's saved job scores are stale and search is manual. D&U read-only; no external job search or profile mutation. LinkedIn URL scraping not added.
