@@ -134,6 +134,17 @@ function roundList(p){var hist=p.glow.history,sum=0,n=0,best=null,bt=0,bn=0;
  var head=n>1?'<div class="hbp-rsum"><span>Average<b>'+sgn(sum/n)+'</b></span><span>Best<b>'+H.fmt.rel(best)+'</b></span>'+(bn?'<span>Birdies a round<b>'+(bt/bn).toFixed(1)+'</b></span>':'')+'</div>':'';
  var more=p.glow.totalRounds-hist.length;
  return head+'<div class="hbp-rl">'+rows.join("")+(more>0?'<div class="hbp-rmore">+ '+more+' earlier, no scorecard</div>':'')+'</div>'}
+/* charts: the same bars as the Stats screen, always with the numbers on them */
+function chartBars(title,items,fmt){if(items.length<2)return"";var n=items.length,step=360/n,max=1,s="",every=Math.ceil(n/8);items.forEach(function(it){max=Math.max(max,Math.abs(it.v))});
+ items.forEach(function(it,i){var h=Math.max(3,Math.abs(it.v)/max*92),cx=(i*step+step/2).toFixed(1),y=114-h;s+=(it.r?'<g data-lg-ignore class="go" role="button" tabindex="0" aria-label="'+it.d+'" data-r="'+it.r+'"><rect x="'+(i*step).toFixed(1)+'" y="0" width="'+step.toFixed(1)+'" height="138" fill="transparent"/>':'<g>')+'<rect x="'+(i*step+step*.14).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(step*.72).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" fill="'+(it.hi?"#f0d58c":"#a9b985")+'"/>';
+  if(n<=24||it.hi)s+='<text class="v" x="'+cx+'" y="'+(y-4).toFixed(1)+'">'+fmt(it.v)+'</text>';if((n-1-i)%every===0)s+='<text x="'+cx+'" y="132">'+(+it.d.slice(5,7))+"/"+(+it.d.slice(8,10))+'</text>';s+='</g>'});
+ return'<h3>'+title+'</h3><div class="hbp-chart"><svg viewBox="-8 0 376 138" role="group" aria-label="'+title+'">'+s+'</svg></div>'}
+function charts(g){var hist=(g.history||[]).slice(0,20).reverse(),best=null;hist.forEach(function(x){if(best===null||x.rel<best)best=x.rel});
+ var h=chartBars("Score by round",hist.map(function(x){return{v:x.rel,d:x.date,hi:x.rel===best,r:"g|"+g.history.indexOf(x)}}),function(v){return v>0?"+"+v:v<0?"\u2212"+(-v):"E"});
+ var bg=g.bogeys+g.doubles,T=g.birdies+g.pars+bg;if(T){var q=[["Birdie or better",g.birdies,"#a9d18e"],["Par",g.pars,"#6f6552"],["Bogey or worse",bg,"#e08f72"]];
+  h+='<h3>Scoring mix</h3><div class="hbp-chart"><div class="hbp-mix">'+q.map(function(x){return'<u style="width:'+(x[1]/T*100)+'%;background:'+x[2]+'"></u>'}).join("")+'</div><div class="hbp-key">'+q.map(function(x){return'<span><u style="background:'+x[2]+'"></u>'+x[0]+' <b>'+Math.round(x[1]/T*100)+'%</b></span>'}).join("")+'</div></div>'}
+ return h}
+CSS+=".hbp-chart g.go{cursor:pointer}.hbp-chart g.go:hover rect+rect,.hbp-chart g.go:active rect+rect{filter:brightness(1.2)}.hbp-chart{border:1px solid var(--hbp-line,rgba(255,255,255,.12));border-radius:12px;padding:10px}.hbp-chart svg{display:block;width:100%;height:auto;max-height:220px}.hbp-chart text{font-size:11px;fill:#d9cdb8;text-anchor:middle;font-family:inherit}.hbp-chart text.v{font-weight:700;fill:#f4e9d6}.hbp-mix{display:flex;height:18px;border-radius:9px;overflow:hidden}.hbp-mix u{display:block;text-decoration:none}.hbp-key{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:4px;margin-top:8px;font-size:13px}.hbp-key span{display:inline-flex;align-items:center;gap:5px}.hbp-key u{width:10px;height:10px;border-radius:50%;text-decoration:none}";
 function viewCard(p){
  var g=p.glow,s=p.skins,a=p.arcade,tg=handle(p),t=stack[stack.length-1],tabs=[["ov","Overview"]];
  if(g.history&&g.history.length)tabs.push(["rd","Rounds"]);if(g.partnerList&&g.partnerList.length)tabs.push(["pt","Partners"]);if(s.events)tabs.push(["sk","Skins"]);
@@ -141,13 +152,13 @@ function viewCard(p){
  var h='<div class="hbp-hero"><button class="hbp-av" data-act="photo" aria-label="Change photo for '+esc(p.name)+'">'+avImg(p.key,true)+'<span class="ed">'+ICON_ED+'</span></button><div class="hbp-hm"><h2>'+esc(p.name)+'</h2><div class="hbp-chips">'+(tg?'<span class="hbp-chip">'+esc(tg)+'</span>':'')+(p.tag!=null?'<span class="hbp-chip">Bag tag #'+p.tag+'</span>':'')+(g.totalRounds?'<span class="hbp-chip">'+g.totalRounds+(g.totalRounds==1?' Glow round':' Glow rounds')+'</span>':'')+(g.totalWins?'<span class="hbp-chip">'+g.totalWins+(g.totalWins==1?' win':' wins')+'</span>':'')+'</div><div class="hbp-avs" id="hbp-avs"></div><button class="hbp-lnk" data-act="unphoto"'+(AVC[avKey(p.key)]?'':' hidden')+'>Use default icon</button></div></div>';
  if(tabs.length>1)h+='<div class="hbp-tabs" role="tablist">'+tabs.map(function(x){return'<button role="tab" data-tab="'+x[0]+'" class="'+(x[0]===tab?"on":"")+'" aria-selected="'+(x[0]===tab)+'">'+x[1]+'</button>'}).join("")+'</div>';
  if(tab==="ov"){
-  h+='<h3>Highlights</h3>'+tiles(p,["glow_rounds","glow_wins","glow_money","glow_avgplace","glow_avgrel","skins_total","skins_pay"]);
+  h+=charts(g)+'<h3>Highlights</h3>'+tiles(p,["glow_rounds","glow_wins","glow_money","glow_avgplace","glow_avgrel","skins_total","skins_pay"]);
   if(g.totalRounds){var gl=M.stats.filter(function(x){return x.group==="Glow"&&["glow_rounds","glow_wins","glow_money","glow_avgplace","glow_avgrel"].indexOf(x.id)<0&&val(x,p)!=null}).slice(0,12);h+='<h3>Glow</h3>'+tiles(p,gl.map(function(x){return x.id}))}
   if(a&&(a.plays||a.practice))h+='<h3>Arcade</h3>'+tiles(p,["arc_plays","arc_time","arc_wins","arc_practice"].filter(function(i){return M.statById[i]}));
   if(!g.totalRounds&&!s.events&&!(a&&a.plays))h+='<div class="hbp-note">No rounds recorded yet.</div>'}
  else if(tab==="rd")h+=roundList(p);
  else if(tab==="pt")h+='<h3>Avg vs par</h3>'+partnerCards(p);
- else{var sk=M.stats.filter(function(x){return x.group==="Skins"&&val(x,p)!=null}).slice(0,10);h+=tiles(p,sk.map(function(x){return x.id}));if(s.history&&s.history.length)h+='<h3>Events</h3><div class="hbp-cg">'+s.history.map(function(x,i){return rowH(x.date,x.skins+" skin"+(x.skins===1?"":"s"),x.payout?H.fmt.money(x.payout):String(x.skins),'data-r="s|'+i+'"')}).join("")+'</div>'}
+ else{var sk=M.stats.filter(function(x){return x.group==="Skins"&&val(x,p)!=null}).slice(0,10);h+=tiles(p,sk.map(function(x){return x.id}));h+=chartBars("Skins by week",(s.history||[]).slice(0,18).map(function(x,i){return{v:x.skins,d:x.date,hi:x.skins>0&&x.skins===s.bestWeek,r:"s|"+i}}).reverse(),String);if(s.history&&s.history.length)h+='<h3>Events</h3><div class="hbp-cg">'+s.history.map(function(x,i){return rowH(x.date,x.skins+" skin"+(x.skins===1?"":"s"),x.payout?H.fmt.money(x.payout):String(x.skins),'data-r="s|'+i+'"')}).join("")+'</div>'}
  MORE=null;
  return frame("Player",h,stack.length>1,'<button class="hbp-btn pri" data-act="share">Share</button>')}
 function viewStat(p,sid){var st=M.statById[sid],d=drill(st,p),v=val(st,p),r=v==null?null:H.rankOf(M,sid,p.key);
@@ -227,10 +238,10 @@ function paint(){if(!ov)return;var t=stack[stack.length-1];if(t.picker){picker(M
  if(window.HBMapRelease)HBMapRelease();box.innerHTML=t.field?viewField(p,t.field):t.stat?viewStat(p,t.stat):t.round?viewRound(p,t.round[0],t.round[1]):viewCard(p);if(t.round&&t.round[0]==="g"&&window.HBMapShow){var rx=p.glow.history[t.round[1]],mb=document.getElementById("hbp-map");if(rx&&mb)HBMapShow(mb,rx.date)}
  var b=document.getElementById("hbp-b");if(b)b.scrollTop=t.y||0;
  if(!t.stat&&!t.round){avSync(ov,p.key).then(function(){var l=ov&&ov.querySelector('[data-act=unphoto]');if(l)l.hidden=!AVC[avKey(p.key)]});moreHint(t)}else{var o=ov&&ov.querySelector(".hbp-more");if(o)o.remove()}}
-function bind(){ov.addEventListener("click",function(e){var el=e.target.closest("[data-act],[data-stat],[data-r],[data-p],[data-board],[data-rounds],[data-more],[data-jump],[data-tab],[data-field]");if(e.target===ov){close();return}if(!el)return;
+function bind(){ov.addEventListener("click",function(e){e.stopPropagation();/* the host page also acts on [data-tab]: a tap in this window must not switch the page behind it */var el=e.target.closest("[data-act],[data-stat],[data-r],[data-p],[data-board],[data-rounds],[data-more],[data-jump],[data-tab],[data-field]");if(e.target===ov){close();return}if(!el)return;
  var t=stack[stack.length-1],b=document.getElementById("hbp-b");if(b)t.y=b.scrollTop;
  var a=el.getAttribute("data-act");
- if(a==="close")close();else if(a==="back"){stack.pop();paint()}else if(a==="share")share(M.profiles[t.key]);
+ if(a==="close")close();else if(a==="back"){if(stack.length<2)close();else{stack.pop();paint()}}else if(a==="share")share(M.profiles[t.key]);
  else if(a==="photo")changePhoto(t.key);else if(a==="unphoto")removePhoto(t.key);
  else if(el.hasAttribute("data-tab")){t.tab=el.getAttribute("data-tab");t.y=0;paint()}else if(el.hasAttribute("data-field")){stack.push({key:t.key,field:el.getAttribute("data-field")});paint()}
  else if(el.hasAttribute("data-jump"))jump(el.getAttribute("data-jump"));
@@ -242,7 +253,11 @@ function bind(){ov.addEventListener("click",function(e){var el=e.target.closest(
  else if(el.hasAttribute("data-board")){var id=el.getAttribute("data-board");if(OPT.board)OPT.board(id);else location.href=OPT.statsUrl+"#b/"+id}})}
 function closeQ(){if(window.HBMapRelease)HBMapRelease();if(ov){ov.remove();ov=null;document.documentElement.style.overflow=""}stack=[]}
 function close(){var had=!!ov;closeQ();if(had&&OPT.onClose)OPT.onClose()}
-function show(key){css();if(!ov){ov=document.createElement("div");ov.className="hbp";ov.innerHTML='<div class="hbp-box" role="dialog" aria-modal="true"></div>';document.body.appendChild(ov);bind();document.documentElement.style.overflow="hidden"}stack.push({key:key});paint()}
+function show(key,extra){css();if(!ov){ov=document.createElement("div");ov.className="hbp";ov.innerHTML='<div class="hbp-box" role="dialog" aria-modal="true"></div>';document.body.appendChild(ov);bind();document.documentElement.style.overflow="hidden"}var st={key:key},k;for(k in (extra||{}))st[k]=extra[k];stack.push(st);paint()}
+/* open straight to a player's tab or one round (scorecard and map), from any chart or line anywhere */
+function openAt(model,key,extra){M=model;if(model.profiles[key])show(key,extra)}
+function openRound(model,date){var rd=model.rounds.filter(function(r){return r.date===date})[0];if(!rd)return;var rows=rd.rows.slice().sort(function(a,b){return (b.win?1:0)-(a.win?1:0)||a.place-b.place}),i,j,k,h;
+ for(i=0;i<rows.length;i++)for(j=0;j<rows[i].partners.length;j++){k=rows[i].partners[j];if(!model.profiles[k])continue;h=model.profiles[k].glow.history;for(var n=0;n<h.length;n++)if(h[n].date===date)return openAt(model,k,{round:["g",n]})}}
 function open(model,key,opt){M=model;for(var k in (opt||{}))OPT[k]=opt[k];if(!model.profiles[key]){var lk=Object.keys(model.profiles).find(function(n){return n.toLowerCase()===String(key).toLowerCase()});if(lk)key=lk}show(key)}
 
 function picker(model,opt){M=model;for(var k in (opt||{}))OPT[k]=opt[k];css();closeQ();
@@ -254,5 +269,5 @@ function picker(model,opt){M=model;for(var k in (opt||{}))OPT[k]=opt[k];css();cl
 
 /* the same default icon for any tag number (null: no number), once the logo and digits have loaded */
 function tagIcon(tag,cb){var n=0;(function go(){if(!brandReady()){if(++n<80)setTimeout(go,150);return}var c=document.createElement("canvas");c.width=c.height=160;drawBrand(c.getContext("2d"),80,80,80,tag==null?"":String(tag));try{cb(c.toDataURL("image/png"))}catch(e){}})()}
-root.HBProfile={tagIcon:tagIcon,shareLink:shareLink,picker:picker,open:open,close:close,share:share,handle:handle,setModel:function(m){M=m},shareCard:shareCard,avatar:function(k){return avImg(k,false)},syncAvatars:function(scope){return avSync(scope||document)},discURL:discURL};
+root.HBProfile={openAt:openAt,openRound:openRound,tagIcon:tagIcon,shareLink:shareLink,picker:picker,open:open,close:close,share:share,handle:handle,setModel:function(m){M=m},shareCard:shareCard,avatar:function(k){return avImg(k,false)},syncAvatars:function(scope){return avSync(scope||document)},discURL:discURL};
 })(window);
