@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-02 11:55 PT). Newest entry.
+DB restarted 11:45 PT. Disk IO drain NOT fixed (memory exhaustion) and log quotas over, restriction 2026-12-09: see DB_OUTAGE_RUNBOOK 2026-12-02. Awaiting owner decision on moving league data to Cloudflare. Avoid Supabase log queries. Loading fix live (hbnf-edge c36d806a).
+
 # NEXT SESSION HANDOFF (2026-12-02 03:55 PT). Newest entry; supersedes 02:26.
 Tags, first-load, name picker and one-page printing fixes LIVE (hbnf-site 4a57693 PR 560; local-roots f65a613 PR 440; hbnf-edge 62086707). Awaiting grading; iPhone print unverified on device. Supabase still wedged at 03:50 PT: check first; owner must press Restart project (DB_OUTAGE_RUNBOOK). After recovery verify names and load time. studio_regress keeps 2 older light-guide failures.
 

@@ -532,3 +532,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 | Stats pattern: one sortable table per tab, little else on screen; no repeated rankings of the same data | Claude, delegated by Andrew
 2026-12-02 02:56 | Printed players sheet is one page; light guides never trigger a print popup, use no more space than needed, and 2-person fits two copies filling the page | Andrew
 2026-12-02 | Printing runs from the page itself (shadow-root document), no print iframe; saved copies are served before waiting on the database | Claude
+2026-12-02 11:39 | Supabase disk IO exhaustion must be permanently corrected | Andrew
