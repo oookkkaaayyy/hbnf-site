@@ -33,3 +33,9 @@ Wedged from about 01:35 PT (REST 522, SQL connection timeout, status still ACTIV
 - Recommended permanent fix, awaiting owner: move league data and public reads off this Supabase project to Cloudflare free storage.
 - Unused data seen, not deleted: hbnf_internal.cart_telemetry 33 MB (11-26 debug), hbnf_temp_package_chunks 12 MB. Not an IO cause by itself.
 - Loading: hbnf-edge c36d806a (rollback 62086707) keeps a durable league copy in KV hbnf-snapshots (binding SNAP, refreshed at most every 15 min) and paints the device's saved copy before any network wait.
+
+## 2026-12-02 13:25 PT review: is Dyed & Unattached (also Good Work) the cause? No.
+- Each Supabase project has its own server (docs, Compute and Disk); memory and disk IO are not shared. Only usage quotas are organization-wide.
+- D&U: up since 2026-08-19 without restart, 32 MB, almost no disk block reads in top queries, memory flat over 24 h (commitment 1.17 GB, same range as HBNF, so that figure alone is not proof of exhaustion; HBNF differs by rising swap/used memory).
+- Current cycle share, HBNF vs D&U: egress 1.34 vs 0.10 GB; log ingestion 1.03 vs 0.05 GB; log query 120 vs 21 GB. Previous cycle HBNF egress 7.1 GB (over the 5 GB limit by itself): that is what started the grace period (banner says Egress Exceeded), not the log figures.
+- Dashboard shows log limits 100 GB query / 1 GB ingest; docs say 1,000 / 5 GB and enforcement not yet live. Unresolved conflict.
