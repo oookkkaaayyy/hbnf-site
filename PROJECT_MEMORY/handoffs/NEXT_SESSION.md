@@ -1,3 +1,8 @@
+# NEXT SESSION HANDOFF (2026-12-02 00:30 PT). Newest entry; supersedes 00:10.
+LIVE: main 2c319ff (PR 544), hbnf-edge 9f5d1568 (rollback b7ed170d). Cart tray is a right-edge tray on all sizes (never bottom). No legacy scorecard links in round popups. Home map Layout button hidden. Main manifest display=browser so menu destinations are real pages (owner must re-add the home screen icon once).
+Start on Cart: Mac/iCloud library had the old router-address version; v2 (internet RPC) now added and its call reached Supabase. Old copy remains as "Start on Cart 2" (computer control cannot delete in Shortcuts). Not yet run from the iPhone; confirm in edge logs (hbnf_oneoff_start_link, iPhone user agent) after his next round.
+Open: home live board covers official events only, not one-off rounds.
+
 # NEXT SESSION HANDOFF (2026-12-02 00:10 PT). Newest entry; supersedes all below.
 LIVE (hbnf-site main 61839fb, hbnf-arcade b195ed42, relay and Opal): established home design; Cart tray (outside tap closes); four-square menu button with compact menu; Stats and Tags header buttons; player Rounds rows with 18-hole strips; player stat rows; Birdies per round replaces Best round (strokes); tag number on home icon. Do not redo or restyle the home page.
 Owner standing feedback tonight: keep the established design language; no tiny text with giant boxes or buttons; menu never labelled Sites; keep runs short.
