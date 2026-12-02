@@ -500,3 +500,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 
 ## 2026-12-01 (late) layout builder v85
 Reopened the closed layouts lane for the early-round rule. Shipped v85. Verified by script: no flagged hole in positions 1-3 across all goals (birdies puts one lateral hole at position 4). No new UI regression added; behavior verified by dbg script.
+- 2026-12-01: v86 shipped (local-roots), corrected my misreading of normal layout.

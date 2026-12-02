@@ -481,3 +481,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 
 ## 2026-12-01 Early-round parking and lateral-crossing avoidance (layout builder v85)
 Andrew: "we generally should not have holes that throw over/near the parking lot until later in the round ... auto-generate should not suggest such pad/basket combos until at least hole 4 or 5. But users MAY still manually select them; they should not be BLOCKED." Also minimize lateral throws across multiple normal-layout fairways until hole 4 or 5. Implemented as costs (earlyRisk/earlyCost in studio.js: lot proximity under 40 m of segment, 2+ crossings of staple-range fairways, exemptions above), applied in route() and fit() (swap and next suggestions). Penalty only, no blocking.
+
+## 2026-12-01 Normal layout definition (v86)
+Andrew: "normal layout" = MAIN HB course layout (1 or 1 short to 1, 8 to 8, etc); safari rounds almost never include them; no suggestions except 9 short to 9. Implemented isNormal() in avoid(); lateral test crosses only these fairways.

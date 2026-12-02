@@ -506,3 +506,4 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - 2026-12-01 14:55 PT | Layout Builder lane | CLOSED at v84 by owner request; handoff updated.
 
 - 2026-12-01 DONE: Layout builder v85 live (local-roots PR 434): early-round parking-lot and lateral-crossing penalties in auto build and suggestions; manual selection unaffected. Regressions 87 passed; guard 0 failures.
+- 2026-12-01: DONE v86 normal-layout definition fix; normal holes excluded from suggestions except 9 short to 9.

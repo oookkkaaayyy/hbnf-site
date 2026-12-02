@@ -43,3 +43,5 @@ Before doing anything in this project, read the private GitHub repo oookkkaaayyy
 ```
 
 - Layout builder early-round safety (Andrew, 2026-12-01): auto build and suggestions avoid holes that throw over/near the parking lot, and holes that throw laterally across multiple normal-layout fairways, in holes 1-4 (mild at 5). Manual selection is never blocked. Exempt: 1 main to Practice 3, Path by 16 to Practice 1, 10 short to Basket 7, and holes that start at the lot.
+
+- Layout builder "normal layout" (Andrew, 2026-12-01) means the main HB course holes (N main/short to Basket N). Glow rounds almost never use them, so they are never auto-built or suggested, except 9 short to Basket 9. Manual search still finds them. The early-round lateral-crossing rule counts crossings of these fairways only.
