@@ -526,3 +526,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-02 01:12-01:18 PT: player Rounds summary clipping fixed, published, checked live.
 2026-12-02 01:29-01:45 PT: Home map duplicate fixed.
 2026-12-02 01:50-02:10 PT: Stats redesign and linking published and link-tested live on phone width.
+2026-12-02 02:14-02:26 PT: Stats simplified on all tabs, published, checked live at 360, 390, 815 and 1024 wide.
