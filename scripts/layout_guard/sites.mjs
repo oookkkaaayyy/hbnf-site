@@ -20,7 +20,7 @@ export const SITES = {
       { path: 'index.html', name: 'dashboard', fit: true, scenarios: [...ALL_MC, 'named'], steps: [{ name: 'base' }, { name: 'more', click: '#advBtn', scope: '.sheet.open .sp', close: '.sx' }, { name: 'text', click: '#txBtn', scope: '.sheet.open .sp', close: '.sx' }] },
       { path: 'round/index.html', name: 'round', scenarios: ['live', 'rounddone', 'named'], steps: [{ name: 'base' }, { name: 'map-full', click: '.hmp-ex:not(.hmp-ed)', scope: '.hmp.full', close: '.hmp-ex:not(.hmp-ed)' }, { name: 'map-hole', scope: '.hmp.full', actions: [{ click: '.hmp-ex:not(.hmp-ed)' }, { wait: 900 }, { click: '.hmp-c:nth-child(4)' }, { wait: 500 }], close: '.hmp-ex:not(.hmp-ed)' }] },
       { path: 'messages.html', name: 'messages', scenarios: ['live', 'none'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
-      { path: 'play/index.html', name: 'arcade', scenarios: ['live', 'nocart'], steps: [{ name: 'gate' }, { name: 'pick', actions: [{ fill: '#gi', value: 'Maximiliano Fernandez' }, { press: 'Enter' }, { wait: 600 }] }, { name: 'leaderboard', actions: [{ click: '#lbb' }, { wait: 600 }] }] },
+      { path: 'play/index.html', name: 'arcade', scenarios: ['live', 'nocart'], steps: [{ name: 'gate' }, { name: 'pick', actions: [{ click: '#wc' }, { wait: 600 }] }, { name: 'leaderboard', actions: [{ click: '.hbmp-x' }, { click: '#lbb' }, { wait: 600 }] }] },
       { path: 'admin/index.html', name: 'admin-nokey', scenarios: ['live'] },
       { path: 'admin/index.html', query: '?guardkey=1', name: 'admin', scenarios: ['live', 'nointernet'] },
       { path: 'classic.html', name: 'classic-redirect', scenarios: ['live'], noLarge: true },
@@ -37,7 +37,9 @@ SITES.arcade = {
   pages: [{ path: 'arcade/index.html', name: 'phone-arcade', scenarios: arc.scenarioNames, steps: [{ name: 'menu' },
     { name: 'leaderboard', actions: [{ click: '#lbb' }, { wait: 900 }, { click: '#lbk' }] },
     { name: 'countdown', actions: play('snake') }, { name: 'playing', actions: [{ wait: 2600 }] },
-    { name: 'over', actions: [{ wait: 100 }] }] }],
+    { name: 'over', actions: [{ wait: 100 }] }] },
+    { path: 'arcade/index.html', name: 'sites-popup', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'sites', actions: [{ click: '.hbms-b' }, { wait: 500 }] }] },
+    { path: 'arcade/index.html', name: 'picker', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'picker', actions: [{ eval: 'window.HBMe.pick()' }, { wait: 700 }] }] }],
 };
 
 // HBNF public site (repo root pages). Served from the repo; league_state comes from fixtures/league_state.json.
