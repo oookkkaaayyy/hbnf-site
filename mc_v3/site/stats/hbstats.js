@@ -49,6 +49,7 @@ function buildGlow(state,canon){
    if(SEED[d]){var sm={};SEED[d].forEach(function(r){sm[r.partners.map(canon).sort().join("|")]=r});var used={};rows.forEach(function(r){var k=r.partners.slice().sort().join("|"),q=sm[k];if(q){r.total=q.raw;r.rel=q.rel;used[k]=1}});Object.keys(sm).forEach(function(k){if(!used[k])rows.push({partners:sm[k].partners.map(canon),total:sm[k].raw,rel:sm[k].rel,scores:null,holes:0,extra:true})})}
    ranksOf(rows,"rel");
    var best=Math.min.apply(null,rows.filter(function(r){return !r.extra}).map(function(r){return r.total}));rows.forEach(function(r){r.win=!r.extra&&r.total===best});
+   var tbk=w.tiebreakerWinner;if(tbk){var tw=rows.filter(function(r){return r.win});if(tw.length>1&&tw.some(function(r){return r.id===tbk})){tw.forEach(function(r){if(r.id!==tbk){r.win=false;r.place=2}})}}
    var pc=rows.reduce(function(s,r){return s+r.partners.length},0);
    rounds.push({date:d,src:"live",legacy:d<="2026-03-03",rows:rows,pars:pars,players:pc,ace:String(w.aceWinner||"").split(",").map(canon).filter(Boolean),locked:!!w.scoresLocked,eventId:w.eventId||""});
   }else if(SEED[d]){
