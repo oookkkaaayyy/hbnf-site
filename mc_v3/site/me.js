@@ -202,6 +202,7 @@ var DCSS='.hbct{position:fixed;z-index:2147483200;background:#150d07;border:0 so
 +'.hbct.up{left:0;right:0;bottom:0;height:80vh;max-height:760px;border-top-width:1px;border-radius:18px 18px 0 0;-webkit-transform:translate3d(0,100%,0);transform:translate3d(0,100%,0)}.hbct.up .hbct-b{border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}.hbct.up .hbct-h{left:50%;margin-left:-64px;top:-34px;width:128px;height:34px;border-bottom:0;border-radius:14px 14px 0 0}.hbct.up .hbct-h i{width:28px;height:4px;margin-right:10px}'
 +'.hbct.side{top:0;right:0;bottom:0;width:400px;max-width:86vw;border-left-width:1px;-webkit-transform:translate3d(100%,0,0);transform:translate3d(100%,0,0)}.hbct.side .hbct-h{left:-36px;top:50%;margin-top:-56px;width:36px;height:112px;flex-direction:column;border-right:0;border-radius:14px 0 0 14px}.hbct.side .hbct-h i{width:4px;height:24px;margin-bottom:10px}.hbct.side .hbct-h span{-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl}'
 +'.hbct.on{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);box-shadow:0 0 40px rgba(0,0,0,.55)}body.hbct-pad{padding-bottom:34px!important}body.hbct-pad .hbme-nudge{bottom:calc(42px + env(safe-area-inset-bottom,0px))}@media (prefers-reduced-motion:reduce){.hbct{-webkit-transition:none;transition:none}}@media print{.hbct{display:none}}html[style*="overflow: hidden"] .hbct:not(.on),html[style*="overflow: hidden"] .hbme-nudge{display:none!important}';
+DCSS+='@media(max-width:600px){.hbct.side .hbct-h{left:-26px;width:26px}.hbct.side .hbct-h:before{content:"";position:absolute;top:0;bottom:0;left:-18px;right:0}}';
 function cartTab(){var h=location.hostname;
  if(window.top!==window||!(cartLan||/(^|\.)hbnightflyers\.com$/.test(h))||h==='control.hbnightflyers.com'||/^\/mission-control-local\/(index\.html)?$/.test(location.pathname)||document.querySelector('.hbct'))return;
  var st=document.createElement('style');st.textContent=DCSS;document.head.appendChild(st);
@@ -211,7 +212,8 @@ function cartTab(){var h=location.hostname;
  var out=document.createElement('div');out.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;display:none;cursor:pointer;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:none';
  document.body.insertBefore(out,d);out.style.zIndex=(parseInt(getComputedStyle(d).zIndex,10)||2147482000)-1;
  out.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(false)});
- function side(){return window.innerWidth>=700&&window.innerWidth>window.innerHeight*.9||window.innerHeight<480}
+ /* always a right-edge tray: phones and iPads use the bottom edge for system swipes */
+ function side(){return true}
  function shape(){var s=side();d.classList.toggle('side',s);d.classList.toggle('up',!s);document.body.classList.toggle('hbct-pad',!s);document.body.classList.toggle('hbct-edge',s)}
  shape();window.addEventListener('resize',shape);
  function load(){if(!b.firstChild){var f=document.createElement('iframe');f.title='Cart';f.src=CARTURL+(DEV?'#hbme='+DEV:'');b.appendChild(f)}clearTimeout(hideT);d.classList.add('show')}
@@ -232,7 +234,7 @@ function home(){if(location.hostname!=='hbnightflyers.com'||location.pathname!==
  /* The established home design stays as it is: this only hides the banner tabs (they live in Sites),
     makes room for the Cart side tray, and swaps rows for the live board. */
  var s=document.createElement('style');s.id='hbhome';
- s.textContent=['| #tabs{display:none!important}','| main.wrap>#status{grid-column:1 / -1!important;margin-right:0!important;width:auto!important;justify-self:stretch!important;flex-basis:100%!important}','| #main .hblv-hide{display:none!important}','html body.hbct-edge:not(#_a):not(#_b) main.wrap{padding-right:46px!important}'].join('').replace(/\|/g,'html body:not(#_a):not(#_b)');document.head.appendChild(s);
+ s.textContent=['| #tabs{display:none!important}','| main.wrap>#status{grid-column:1 / -1!important;margin-right:0!important;width:auto!important;justify-self:stretch!important;flex-basis:100%!important}','| #main .hblv-hide{display:none!important}','html body.hbct-edge:not(#_a):not(#_b) main.wrap{padding-right:46px!important}','| .hmp .hmp-ed{display:none!important}','@media(max-width:600px){html body.hbct-edge:not(#_a):not(#_b) main.wrap{padding-right:30px!important}}'].join('').replace(/\|/g,'html body:not(#_a):not(#_b)');document.head.appendChild(s);
  function route(){var id={'#stats':'t-season','#tags':'t-tags'}[location.hash]||(/^#p\//.test(location.hash)?'':'t-round'),b=id&&document.getElementById(id);if(b&&b.getAttribute('aria-selected')!=='true')b.click()}
  window.addEventListener('hashchange',route);if(/^#(stats|tags)$/.test(location.hash))setTimeout(route,0);
  /* the Mission Control live board: today's round shows UDisc positions and holes played */

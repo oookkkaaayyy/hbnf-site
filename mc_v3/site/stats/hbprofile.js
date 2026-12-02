@@ -167,12 +167,12 @@ function viewField(p,date){var rd=M.rounds.find(function(r){return r.date===date
 function viewRound(p,kind,idx){
  if(kind==="s"){var x=p.skins.history[idx];var h='<div class="hbp-sum"><b>'+esc(fmtDate(x.date))+'</b><span>'+x.skins+' skin'+(x.skins===1?"":"s")+' · '+H.fmt.money(x.payout)+(x.ace?' (incl. ace pot '+H.fmt.money(x.ace)+')':'')+'</span></div>';
   h+=(x.holes&&x.holes.length?'<div class="hbp-cg">'+x.holes.map(function(q){return'<div class="hbp-rc plain"><b>'+(q.n==="F"?"Front":"Back")+' '+esc(q.hole)+'</b><span class="v">'+H.fmt.money(q.v)+'</span><small>'+q.skins+' skin'+(q.skins===1?"":"s")+'</small></div>'}).join("")+'</div>':'<div class="hbp-note">No holes won.</div>');
-  h+='<div class="hbp-links"><a class="hbp-btn" href="'+esc(OPT.base+OPT.skinsCard(x.date))+'">Open skins scorecard</a></div>';return frame("Skins event",h,true)}
+  return frame("Skins event",h,true)}
  var x=p.glow.history[idx],mp=window.HBMapEV&&window.HBMapEV[x.date];
  var h='<div class="hbp-sum"><b>'+esc(fmtDate(x.date))+'</b><span>'+placeS(x)+'</span><span>'+x.total+' <b class="'+cl(x.rel)+'" style="font-size:1em">'+H.fmt.rel(x.rel)+'</b></span>'+(x.partner?'<span>with '+x.partner.split(" / ").map(nameLink).join(" / ")+'</span>':'')+(x.pay?'<span>Won '+H.fmt.money(x.pay)+'</span>':'')+'</div>';
  var sc9=x.scores&&x.pars?nine(x.scores,x.pars,0,9,"Front")+nine(x.scores,x.pars,9,18,"Back"):'<div class="hbp-note">No hole scores.</div>';
  h+='<div class="hbp-rv'+(mp?" m":"")+'"><div>'+sc9+'</div>'+(mp?'<div class="hbp-mapbox" id="hbp-map"></div>':'')+'</div>';
- h+='<div class="hbp-links"><button class="hbp-btn pri" data-field="'+esc(x.date)+'">All scores</button><a class="hbp-btn" href="'+esc(OPT.base+OPT.scorecard(x.date))+'">Open scorecard</a>'+(x.eventId?'<a class="hbp-btn" target="_blank" rel="noopener" href="https://udisc.com/events/'+esc(x.eventId)+'">UDisc</a>':'')+'</div>';
+ h+='<div class="hbp-links"><button class="hbp-btn pri" data-field="'+esc(x.date)+'">All scores</button>'+(x.eventId?'<a class="hbp-btn" target="_blank" rel="noopener" href="https://udisc.com/events/'+esc(x.eventId)+'">UDisc</a>':'')+'</div>';
  return frame("Round",h,true)}
 
 /* ---------- share card ---------- */
