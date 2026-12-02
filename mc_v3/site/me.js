@@ -279,6 +279,9 @@ function liveTab(){var info=null,tab='live',key='',busy=false,at=0,lastMap='',ta
   [['live','<i></i>Live'],['home','Home']].forEach(function(t){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('data-t',t[0]);b.innerHTML=t[1];b.onclick=function(){tab=t[0];draw();window.dispatchEvent(new Event('resize'))};tabs.appendChild(b)});
   box=document.createElement('div');box.id='hbl';mapbox=document.createElement('div');mapbox.id='hblmap';card=document.createElement('div');card.className='card';box.appendChild(mapbox);box.appendChild(card);
   sta.parentNode.insertBefore(tabs,sta.nextSibling);sta.parentNode.insertBefore(box,tabs.nextSibling);return true}
+ /* The home page puts any removed .hmp back into #main; only the map in use may stay (a dead copy squeezes the real one), so drop its class before removing it. */
+ function sweep(){var M=window.HoleMap;if(!M||!M.P)return;var a=document.querySelectorAll('.hmp');for(var i=a.length-1;i>=0;i--)if(a[i]!==M.P.w&&a[i].parentNode){a[i].className='hmp-dead';a[i].parentNode.removeChild(a[i])}}
+ new MutationObserver(sweep).observe(document.body,{childList:true,subtree:true});
  function own(){var M=window.HoleMap;return !!(M&&M.P&&M.P.card===mapbox)}
  function mapOff(){lastMap='';if(!own())return;if(HoleMap.exp&&HoleMap.full)HoleMap.full(false);if(window.HBMapRelease)HBMapRelease()}
  function mapOn(){var M=window.HoleMap;if(!M||!M.attach||!window.HBMapRelease)return;mirror();
