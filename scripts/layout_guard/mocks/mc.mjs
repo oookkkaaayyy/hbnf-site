@@ -53,6 +53,7 @@ export function handler(scn) {
       if (fn === 'hbnf_oneoff_tag_apply') return { json: { status: 'preview', changes: [{ name: 'Carlos', from: 12, to: 3 }, { name: 'Alejandro villa Maximiliano', from: 40, to: 7 }, { name: 'Quiotee', from: 3, to: 12 }] } };
       if (fn === 'hbnf_matrix_tags_v1') return { json: { entries: ['TAGS', 'Carlos 1', 'Quiotee 2'] } };
       if (fn === 'arcade_card') return { json: { name: 'Maximiliano Fern', rank: 12, tag: 144, best: -14 } };
+      if (fn === 'arcade_profile' && S.me) return { json: { player: { id: 'p1', name: 'Maximiliano Fern', hbnf_name: 'Maximiliano Fern' }, guest: false, at: 0 } };
       if (fn === 'arcade_me' && S.me) return { json: { player: { name: 'Maximiliano Fern', hbnf_name: 'Maximiliano Fern' } } };
       if (/^arcade_/.test(fn)) return arcade(fn, req);
       if (u.pathname.includes('league_state')) return { json: [{ state_json: { glow: { playerAliases: {} } }, updated_at: now() }] };
@@ -64,6 +65,7 @@ export function handler(scn) {
 }
 function arcade(fn, req) {
   if (fn === 'arcade_me') return { json: { player: null } };
+  if (fn === 'arcade_profile') return { json: { player: null, guest: false, at: 0 } };
   if (fn === 'arcade_register') { let n = 'Player'; try { n = JSON.parse(req.postData() || '{}').p_name || n; } catch (e) {} return { json: { player: { id: 'p1', name: n, hbnf_name: n } } }; }
   if (fn === 'arcade_agg') return { json: {} };
   if (fn === 'arcade_admin_list') return { json: { names: ['Andrew', 'Carlos', 'Maximiliano', 'Quiotee', 'Jason'], players: [

@@ -15,7 +15,7 @@ function tick(){requestAnimationFrame(tick);if(!X)return;var n=Date.now();if(n-l
 /* the device id lives in a server-set cookie so it survives Safari storage cleanup */
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
 var L=window.__arcadeLocal={device:null,
- send:function(o,id,q){cmd(o,id,q)},status:function(id){return cmd('st',id)},reset:function(d,cb){window.HBMe.reset(d,cb)},pad:function(){return document.getElementById('stage')},
+ send:function(o,id,q){cmd(o,id,q)},status:function(id){return cmd('st',id)},pad:function(){return document.getElementById('stage')},
  saved:function(){if(window.HBMe)window.HBMe.refresh()},debug:function(){return img.data}};
 window.addEventListener('resize',size);window.addEventListener('orientationchange',function(){setTimeout(size,250)});
 function boot(dev){L.device=dev;ls('hbnfd',dev);

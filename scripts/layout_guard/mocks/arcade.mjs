@@ -9,6 +9,8 @@ export function handler(scn) {
     if (!(u.hostname.endsWith('supabase.co') || u.pathname.startsWith('/_sb/'))) return null;
     const fn = u.pathname.split('/').pop();
     if (fn === 'arcade_me') return { json: { player: named ? { id: 'p1', name, hbnf_name: name, status: 'matched' } : null } };
+    if (fn === 'arcade_profile') return { json: { player: named ? { id: 'p1', name, hbnf_name: name } : null, guest: false, at: 0 } };
+    if (fn === 'arcade_set_profile') { named = true; return { json: { ok: true, player: { id: 'p1', name: 'Andrew', hbnf_name: 'Andrew' } } }; }
     if (fn === 'arcade_known_names') return { json: NAMES };
     if (fn === 'arcade_name_in_use') return { json: true };
     if (fn === 'arcade_register') { named = true; return { json: { ok: true, player: { id: 'p1', name: 'Andrew', hbnf_name: 'Andrew' } } }; }
