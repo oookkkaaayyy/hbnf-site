@@ -35,7 +35,7 @@
     var ur=null;
     try{((((w.udiscSync||{}).latest||{}).rows)||[]).forEach(function(q){if(ur===null&&q.glowTeamId&&q.glowTeamId===p.id&&typeof q.relativeScore==='number')ur=q.relativeScore})}catch(e){}
     var names=parts(p,canon);if(!names.length)return;
-    wt.push({names:names,raw:tot,rel:ur===null?tot-par:ur,thru:n});
+    wt.push({pid:p.id,names:names,raw:tot,rel:ur===null?tot-par:ur,thru:n});
    });
    var h=hist[d],useHist=h&&h.length&&(d<=BASE_AFTER||!wt.length),teams;
    if(useHist)teams=h.map(function(t){return{names:(t.partners||[]).map(canon).filter(function(n){return n&&!isTest(n)}),raw:Number(t.raw),rel:Number(t.rel),thru:18}});
@@ -44,6 +44,9 @@
    if(!teams.length)return;
    teams.sort(function(a,b){return a.rel-b.rel||a.raw-b.raw});
    var r=0,prev=null;teams.forEach(function(t,ix){if(prev===null||t.rel!==prev.rel)r=ix+1;t.rank=r;prev=t});
+   /* A recorded tiebreak winner takes 1st; the other teams tied for 1st become 2nd (tied). No standing tie for 1st once a winner is recorded. */
+   var tbw=w&&w.tiebreakerWinner;
+   if(tbw&&teams.filter(function(t){return t.rank===1}).length>1){var wi=-1;teams.forEach(function(t,ix){if(t.pid===tbw&&t.rank===1)wi=ix});if(wi>=0){if(wi>0)teams.unshift(teams.splice(wi,1)[0]);teams.forEach(function(t,ix){if(ix>0&&t.rank===1)t.rank=2})}}
    teams.forEach(function(t){t.tie=teams.some(function(u){return u!==t&&u.rank===t.rank})});
    out.push({date:d,teams:teams,useHist:!!useHist,live:!useHist&&d===g.activeWeek&&!(w&&w.scoresLocked)});
   });
