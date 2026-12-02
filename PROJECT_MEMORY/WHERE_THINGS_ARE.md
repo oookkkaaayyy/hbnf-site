@@ -76,3 +76,12 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | DB read cache proxy (2026-12-01) | hbnf-edge /_sb/* | per-route TTL in __SBC; rollback = Cloudflare versions of hbnf-edge | |
 
 - Shared profile and Sites popup: mc_v3/site/me.js. Light guides, players' sheet, Print/Back: local-roots app/public/hbnf-holes/studio/studio.js (lightPlan, printDoc).
+
+## Cart drawer (2026-12-01)
+| what | host | location | version | retrieve | rollback |
+|---|---|---|---|---|---|
+| Drawer code | GitHub | hbnf-site mc_v3/site/me.js cartTab() | 2874c1b | git | opal_backup_pre_2874c1b_20261201222047.tgz |
+| Public copy | Cloudflare hbnf-arcade | /arcade/me.js | 0d77a0e1 | build mc_v3/games/worker.py, wrangler deploy from Mac work/hbnf-arcade | worker_prev_46111d9.js |
+| Publish script used | Mac | work/agent/mac_done/pub_46111d9.sh (write new scripts into agent/mac_inbox) | | | |
+| Relay worker | Cloudflare hbnf-cart-remote | deployed script is truth; mc_v3/remote/PATCH_20261201.md | e252ccb0 | content/v2 | a8337398 |
+| Early draft, superseded | Mac | ~/HBNF/cart_drawer_20261201 | not current | safe to delete | |
