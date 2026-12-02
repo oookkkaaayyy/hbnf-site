@@ -25,3 +25,11 @@ Cloudflare Workers, hbnf-edge, Versions: previous content version before the pro
 
 ## 2026-12-02
 Wedged from about 01:35 PT (REST 522, SQL connection timeout, status still ACTIVE_HEALTHY). Still down at 03:50 PT. hbnf-edge now serves saved copies first (EDGE_PATCH_stale_first_20261202.js). hbnf_league_names has no saved copy until the database returns.
+
+## 2026-12-02 findings (owner restarted; back 11:45 PT)
+- Cause of disk IO drain: memory exhaustion on the free Nano (about 450 MB RAM). Dashboard, Observability, Database, Last 24 hours: memory commitment 1.27 GB marked SEVERE, swap climbing steadily until the wedge. DB is 81 MB; checkpoint writes tiny; healthy-hour cron runs take milliseconds. Which service grows is not visible. "Healthy" status is not reliable.
+- NOT permanently fixed. Restart clears it temporarily. No $0 setting proven to fix it.
+- Org over quota: Log Query 126%, Log Ingestion 107%; restrictions (HTTP 402) from 2026-12-09 if still over. Do not run log queries (query_logs) unless essential.
+- Recommended permanent fix, awaiting owner: move league data and public reads off this Supabase project to Cloudflare free storage.
+- Unused data seen, not deleted: hbnf_internal.cart_telemetry 33 MB (11-26 debug), hbnf_temp_package_chunks 12 MB. Not an IO cause by itself.
+- Loading: hbnf-edge c36d806a (rollback 62086707) keeps a durable league copy in KV hbnf-snapshots (binding SNAP, refreshed at most every 15 min) and paints the device's saved copy before any network wait.
