@@ -502,3 +502,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 
 2026-12-02 PT | Good Work | v88 deployed with inline Apple touch icon and stricter profile relevance rules. 55/55 tests; production build and live HTML icon validation passed. No backend or profile data changed. Rollback v87 saved version appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_259002c7df1c8191a629bad1452cdaca.
 2026-12-01 17:30 PT | tie labels | PR 516, hbnf-edge 2d6bb0cb, publish f777bbc | verified Best rounds popup T1 x4, T6, T12; Wins and Players popups tied | next: none
+2026-12-01 17:50 PT | tiebreak 1st-place rule | PR 518, 519, hbnf-edge c5bfb11d, publish ef9a1d6 | verified 4/18 Harley+Zak and 5/23 Dylan+Harley single winners | next: winners for 1/20 and 3/3
