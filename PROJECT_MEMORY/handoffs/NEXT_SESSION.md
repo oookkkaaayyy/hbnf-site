@@ -1,3 +1,9 @@
+# NEXT SESSION HANDOFF (2026-12-01 22:30 PT). Newest entry.
+1. FIX FIRST: Cart drawer blank on cart Wi-Fi (Opal X-Frame-Options: DENY), see LEDGER 22:30. Back up the Opal nginx config, allow only self and *.hbnightflyers.com, verify the drawer opens on cart Wi-Fi.
+2. Then merge Mission Control map/leaderboard into the HBNF home (keep banners) and fix home header Round/Stats/Tags padding.
+Do not redo the drawer, menu or relay fix. RSEC rotation declined. Keep verification narrow (usage).
+Tools used last session: add_repo (hbnf-site, push; first attempt was refused by the permission check until Andrew approved in chat), GitHub connector, Cloudflare connectors, Mac device bridge and agent mac_inbox runner, built-in browser, memory.
+
 # NEXT SESSION HANDOFF (2026-12-01 22:25 PT). Newest entry.
 Cart drawer, Sites-menu removal and one cart page are LIVE (LEDGER 22:25). Do not redo. Next: (1) merge Mission Control map/leaderboard into the HBNF home, keeping banners; (2) home header Round/Stats/Tags padding, resolve within the merge. Ask once: rotate RSEC (it was publicly readable until 22:15). Keep verification narrow.
 

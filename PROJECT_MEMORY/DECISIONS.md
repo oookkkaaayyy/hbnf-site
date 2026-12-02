@@ -502,3 +502,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-01 21:30 PT | Cart access | Remove the separate guest-controls layer; anyone gets the same cart controls page. Explicitly authorized and instructed | Andrew (NOT BUILT)
 2026-12-01 21:21 PT | HBNF header | Round/Stats/Tags buttons are crammed with no padding; relocate or fix | Andrew (OPEN)
 2026-12-01 22:13 PT | Cart access | Open cart controls to everyone; keep uploads and the Opal connection locked. Owner does not care who runs the lights ("maybe 30 people will EVER see ANY of this"); do not overstate that risk | Andrew
+2026-12-01 22:26 PT | RSEC | Not rotating unless trivial; Claude chose not to (needs database, Opal and republish steps). Residual risk: it was readable at /index.html until 22:15; daily league backup covers tag data | Andrew: "Nobody accessed anything"
