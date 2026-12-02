@@ -511,3 +511,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-01 21:00 PT | Claude | Shipped profile, navigation, arcade and LR icons, menu removal, light guides, players' sheet, Print/Back. Owner at 20:43 questioned time and usage: keep verification scoped to changed pages. Layout guard mocks now answer credentialed requests (guard.mjs).
 
 2026-12-01 22:10 PT | HBNF | Sites menu regrouped into two families on HBNF and cart hosts (mc_v3/site/me.js); Cart drawer, guest-layer removal and map merge recorded in DECISIONS, not built. Guard: arcade 186 runs 0 failures; MC full 984 runs 0 failures.
+2026-12-01 22:25 PT | Cart drawer shipped; relay RSEC leak and open agent route closed | PR 530, 531 | next: home map merge, header padding
