@@ -202,7 +202,8 @@ var DCSS='.hbct{position:fixed;z-index:2147483200;background:#150d07;border:0 so
 +'.hbct.up{left:0;right:0;bottom:0;height:80vh;max-height:760px;border-top-width:1px;border-radius:18px 18px 0 0;-webkit-transform:translate3d(0,100%,0);transform:translate3d(0,100%,0)}.hbct.up .hbct-b{border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}.hbct.up .hbct-h{left:50%;margin-left:-64px;top:-34px;width:128px;height:34px;border-bottom:0;border-radius:14px 14px 0 0}.hbct.up .hbct-h i{width:28px;height:4px;margin-right:10px}'
 +'.hbct.side{top:0;right:0;bottom:0;width:400px;max-width:86vw;border-left-width:1px;-webkit-transform:translate3d(100%,0,0);transform:translate3d(100%,0,0)}.hbct.side .hbct-h{left:-36px;top:50%;margin-top:-56px;width:36px;height:112px;flex-direction:column;border-right:0;border-radius:14px 0 0 14px}.hbct.side .hbct-h i{width:4px;height:24px;margin-bottom:10px}.hbct.side .hbct-h span{-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl}'
 +'.hbct.on{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);box-shadow:0 0 40px rgba(0,0,0,.55)}body.hbct-pad{padding-bottom:34px!important}body.hbct-pad .hbme-nudge{bottom:calc(42px + env(safe-area-inset-bottom,0px))}@media (prefers-reduced-motion:reduce){.hbct{-webkit-transition:none;transition:none}}@media print{.hbct{display:none}}html[style*="overflow: hidden"] .hbct:not(.on),html[style*="overflow: hidden"] .hbme-nudge{display:none!important}';
-DCSS+='@media(max-width:600px){.hbct.side .hbct-h{left:-26px;width:26px}.hbct.side .hbct-h:before{content:"";position:absolute;top:0;bottom:0;left:-18px;right:0}}';
+/* the tray reserves no page space: a slim handle sits over the page margin */
+DCSS+='.hbct.side .hbct-h{left:-20px;width:20px;margin-top:-48px;height:96px;font-size:12px}.hbct.side .hbct-h:before{content:"";position:absolute;top:0;bottom:0;left:-8px;right:0}.hbct.side .hbct-h i{width:3px;height:18px;margin-bottom:8px}';
 function cartTab(){var h=location.hostname;
  if(window.top!==window||!(cartLan||/(^|\.)hbnightflyers\.com$/.test(h))||h==='control.hbnightflyers.com'||/^\/mission-control-local\/(index\.html)?$/.test(location.pathname)||document.querySelector('.hbct'))return;
  var st=document.createElement('style');st.textContent=DCSS;document.head.appendChild(st);
@@ -234,7 +235,7 @@ function home(){if(location.hostname!=='hbnightflyers.com'||location.pathname!==
  /* The established home design stays as it is: this only hides the banner tabs (they live in Sites),
     makes room for the Cart side tray, and swaps rows for the live board. */
  var s=document.createElement('style');s.id='hbhome';
- s.textContent=['| #tabs{display:none!important}','| main.wrap>#status{grid-column:1 / -1!important;margin-right:0!important;width:auto!important;justify-self:stretch!important;flex-basis:100%!important}','| #main .hblv-hide{display:none!important}','html body.hbct-edge:not(#_a):not(#_b) main.wrap{padding-right:46px!important}','| .hmp .hmp-ed{display:none!important}','@media(max-width:600px){html body.hbct-edge:not(#_a):not(#_b) main.wrap{padding-right:30px!important}}'].join('').replace(/\|/g,'html body:not(#_a):not(#_b)');document.head.appendChild(s);
+ s.textContent=['| #tabs{display:none!important}','| main.wrap>#status{grid-column:1 / -1!important;margin-right:8px!important;width:auto!important;justify-self:stretch!important;flex-basis:100%!important}','| #main .hblv-hide{display:none!important}','| #main.rdm.hbcas-room{height:auto!important}','| #main.rdm.hbcas-room>.hmp{flex:none!important;min-height:360px!important}','| .hmp .hmp-ed{display:none!important}'].join('').replace(/\|/g,'html body:not(#_a):not(#_b)');document.head.appendChild(s);
  function route(){var id={'#stats':'t-season','#tags':'t-tags'}[location.hash]||(/^#p\//.test(location.hash)?'':'t-round'),b=id&&document.getElementById(id);if(b&&b.getAttribute('aria-selected')!=='true')b.click()}
  window.addEventListener('hashchange',route);if(/^#(stats|tags)$/.test(location.hash))setTimeout(route,0);
  /* the Mission Control live board: today's round shows UDisc positions and holes played */
@@ -249,7 +250,24 @@ function home(){if(location.hostname!=='hbnightflyers.com'||location.pathname!==
  function poll(){var d=today(),ev=window.HBMapEV&&window.HBMapEV[d];paint();if(!ev||busy||document.hidden||Date.now()-at<20000)return;busy=true;at=Date.now();
   var x=new XMLHttpRequest();x.open('GET','https://hbnf-udisc-layout.azworker.workers.dev/?board=1&event='+encodeURIComponent(ev));x.timeout=12000;
   x.onloadend=function(){busy=false;var j=null;try{j=JSON.parse(x.responseText)}catch(e){}if(j&&j.rows){live={date:d,rows:j.rows};paint()}};x.send()}
- setInterval(poll,2000)}
+ setInterval(poll,2000);casual()}
+/* a casual round started from UDisc (Start on Cart): the same board, above the page, while it is live */
+function casual(){var busy=false,at=0,on=false,html='';
+ function rpc(fn,cb){var x=new XMLHttpRequest();x.open('POST',SBU+'/rest/v1/rpc/'+fn);x.timeout=10000;x.setRequestHeader('apikey',SBK);x.setRequestHeader('Authorization','Bearer '+SBK);x.setRequestHeader('Content-Type','application/json');
+  x.onloadend=function(){var j=null;try{if(x.status===200)j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.send('{}')}
+ function draw(){var m=document.querySelector('main.wrap'),st=document.getElementById('status');if(!m||!st||!window.HBBoard)return;var c=document.getElementById('hbcas'),mm=document.getElementById('main');if(mm){var room=!!html;if(mm.classList.contains('hbcas-room')!==room)mm.classList.toggle('hbcas-room',room)}
+  if(!html||/^#(stats|tags|p\/)/.test(location.hash)){if(c)c.parentNode.removeChild(c);return}
+  if(!c){c=document.createElement('div');c.id='hbcas';c.className='card';c.style.cssText='grid-column:1 / -1;width:auto;flex-basis:100%;margin:8px 8px 0';st.parentNode.insertBefore(c,st.nextSibling)}
+  if(c.__h!==html){c.__h=html;c.innerHTML=html}}
+ function build(f){var hole='',list=[];(f.entries||[]).forEach(function(e){var h=/^HOLE (\d+)$/.exec(e),r=/^(.*) (\+\d+|-\d+|0|E)$/.exec(e);if(h)hole=h[1];else if(r)list.push({n:r[1],s:r[2]==='E'?0:+r[2]})});
+  if(!list.length)return '';list.sort(function(a,b){return a.s-b.s});
+  return '<div class="hblv">'+HBBoard.head(hole?'Live, hole '+hole:'Live','Par','')+list.map(function(p){var first=0,count=0;list.forEach(function(q,i){if(q.s===p.s){if(!count)first=i;count++}});
+   return HBBoard.row({style:'cursor:default',rank:first+1,tie:count>1,names:p.n.split(/\s*[&\/]\s*/),score:p.s,extra:hole||'F'})}).join('')+'</div>'}
+ function named(){var c=document.getElementById('hbcas');if(c)[].forEach.call(c.querySelectorAll('.hblv .nm b'),function(b){if(!b.querySelector('.hbp-n'))b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')})}
+ function poll(){draw();named();if(busy||document.hidden||Date.now()-at<(on?10000:30000))return;busy=true;at=Date.now();
+  rpc('hbnf_oneoff_status',function(s){on=!!(s&&s.active);if(!on){busy=false;if(s)html='';draw();return}
+   rpc('hbnf_matrix_feed_v2',function(f){busy=false;if(f)html=/^oneoff-/.test(f.revision||'')&&f.active?build(f):'';draw();named()})})}
+ window.addEventListener('hashchange',function(){draw();named()});poll();setInterval(poll,2000)}
 function start(){home();cartTab();refresh();tab();window.addEventListener('hashchange',tab);rpc('arcade_live_names',{}).then(function(a){live=a||[]}).catch(function(){});
  new MutationObserver(function(){nudge()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  sitesButton();var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;mark();sitesButton()},600)}).observe(document.body,{childList:true,subtree:true})}
