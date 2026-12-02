@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-02 00:45 PT). Newest entry; supersedes 00:30.
+LIVE: main 1c4b707 (PR 546). Home reserves no column for the Cart tray; slim right-edge handle. Home shows a live casual round (hbnf_oneoff_status + hbnf_matrix_feed_v2). Start on Cart updated (opens hbnightflyers.com after starting); owner's iPhone run at 00:31 PT created round 17 (confirmed). Old copy "Start on Cart 2" needs deleting by owner. Round 17 was left active; it is the owner's.
+
 # NEXT SESSION HANDOFF (2026-12-02 00:30 PT). Newest entry; supersedes 00:10.
 LIVE: main 2c319ff (PR 544), hbnf-edge 9f5d1568 (rollback b7ed170d). Cart tray is a right-edge tray on all sizes (never bottom). No legacy scorecard links in round popups. Home map Layout button hidden. Main manifest display=browser so menu destinations are real pages (owner must re-add the home screen icon once).
 Start on Cart: Mac/iCloud library had the old router-address version; v2 (internet RPC) now added and its call reached Supabase. Old copy remains as "Start on Cart 2" (computer control cannot delete in Shortcuts). Not yet run from the iPhone; confirm in edge logs (hbnf_oneoff_start_link, iPhone user agent) after his next round.
