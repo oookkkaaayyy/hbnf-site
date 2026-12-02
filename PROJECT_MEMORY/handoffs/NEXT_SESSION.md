@@ -1,3 +1,13 @@
+# NEXT SESSION HANDOFF (2026-12-01 18:30 PT). Newest entry.
+Tie and tiebreak work is CLOSED (owner confirmed 2026-12-01 18:25): T-labels everywhere, one winner per round, historical winners 1/20 Andrew+Matt and 3/3 Ben+Dylan (HISTWIN in hbseason.js, hbstats.js and hbnf-edge round builder). Do not reopen.
+Owner's new task list for the next chat (do all, no questions beyond what is truly blocking):
+1. Put the arcade games on arcade.hbnightflyers.com. Create and install a favicon and home screen icon that reflects arcade content and matches the theme of the other sites' icons.
+2. Fix the Local Roots home screen icon and favicon to the established color scheme (as the D&U one does).
+3. Make "profile" behavior robust and consistent across all sites and pages. Owner has used the sites since the profile function shipped (2026-11-30) and was never prompted. Add an unobtrusive nudge to pick a profile on first visit (no wall, minimal friction), then persist the profile across all sites and skip the arcade name prompt.
+4. Arcade identity: replace the free-text name box with pick-your-name (as on other pages), type a new name, or continue as guest. Design the logic so it is reliable and error-free (duplicates, new users, guest scores, shared devices); ease of use is top priority. See memory area hbnf-web-arcade-identity and arcade_players, arcade_devices, arcade_scores tables.
+Standing rules: single source across sites, no new pages (popups), no explanatory copy on public pages, document as you go, no em dashes.
+Not fully reconciled (low priority): Wins popup counts for Carlos and Dylan moved after the single-winner fix; they now follow HISTWIN and tiebreakerWinner.
+
 # NEXT SESSION HANDOFF (2026-12-01 17:30 PT, tie labels)
 Owner rule: every ranked list shows ties as T1, T3 etc. (tied for that place). DONE: hbseason.js now sets t.tie (round teams) and p.tie (season players); hbmore.js finals/overall, dash.js live list pass tie; hbnf-edge etag 2d6bb0cb (patch_home.mjs: __rk helper for Players, Best rounds, Wins popups; index.js rep adds tie to the Season top-5 strip). Rollback: previous hbnf-edge version before 2026-12-02T01:14Z. Needs mc_v3/publish.sh for relay and Opal. New ranked lists must pass tie to HBBoard.row.
 Position source: round positions are computed by our code from UDisc scores (UDisc relativeScore; see hbseason.js rounds), not read from UDisc labels.
