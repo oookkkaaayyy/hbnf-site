@@ -236,7 +236,7 @@ function makeStats(model){
  // scoring
  add("glow_avgrel","Glow","Average vs par",glr(3,function(g){return g.avgRel}),{fmt:fmtRel,dir:"asc",hint:"Per round, min 3 rounds",sub:"Scoring"});
  add("glow_bestrel","Glow","Best round vs par",function(p){return p.glow.bestRel},{fmt:fmtRel,dir:"asc",sub:"Scoring"});
- add("glow_bestraw","Glow","Best round (strokes)",function(p){return p.glow.bestRaw},{dir:"asc",sub:"Scoring"});
+ add("glow_birdiesround","Glow","Birdies per round",gh(36,function(g){return g.birdies*18/g.holes}),{fmt:fmt1,hint:"Min 2 scored rounds",sub:"Scoring"});
  add("glow_avgraw","Glow","Average strokes",glr(3,function(g){return g.avgRaw}),{fmt:fmt1,dir:"asc",sub:"Scoring"});
  add("glow_consistency","Glow","Consistency",glr(4,function(g){return g.sdRel}),{fmt:fmt2,dir:"asc",hint:"Spread of round scores. Lower is steadier. Min 4 rounds",sub:"Scoring"});
  add("glow_form","Glow","Recent form",glr(4,function(g){return g.formRel}),{fmt:fmtRel,dir:"asc",hint:"Average vs par, last 4 rounds",sub:"Scoring"});

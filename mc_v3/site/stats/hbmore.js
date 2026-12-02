@@ -70,7 +70,7 @@ function html(m){if(!B())return"";
  if(view==="live")return h+live(m);
  if(!S)return h+'<div class="card"><p class="sub">'+(failed?"Offline":"Loading")+"</p></div>";
  if(view==="overall")return h+overall();
- if(view==="glow")return h+stat("Wins","glow_wins","Wins")+stat("Best round","glow_bestraw","Strokes")+stat("Average round","glow_avgraw","Avg",["Rounds","glow_rounds"])+stat("Rounds played","glow_rounds","Rounds");
+ if(view==="glow")return h+stat("Wins","glow_wins","Wins")+stat("Best round","glow_bestrel","Vs par")+stat("Average round","glow_avgraw","Avg",["Rounds","glow_rounds"])+stat("Rounds played","glow_rounds","Rounds");
  return h+stat("Skins","skins_total","Skins")+stat("Front nine","skins_front","Skins")+stat("Back nine","skins_back","Skins")+aces()}
 window.HBMore={html:html,trophy:trophy};
 
