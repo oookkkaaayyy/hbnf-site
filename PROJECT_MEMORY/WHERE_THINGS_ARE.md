@@ -87,3 +87,5 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Early draft, superseded | Mac | ~/HBNF/cart_drawer_20261201 | not current | safe to delete | |
 | Home design and Cart tray (supersedes drawer rows) | GitHub, hbnf-arcade, relay, Opal | mc_v3/site/me.js home(), cartTab(); mc_v3/site/index.html tray block | ae65658, arcade ab92d142 | git | worker_prev_ae65658.js; opal_backup_pre_ae65658_20261201230415.tgz |
 | Opal framing rule | Opal | /etc/nginx/gl-conf.d/hbnf-frame.conf | 2026-12-01 | SSH from Mac | /root/nginx_pre_frame_20261201.tgz or remove file and reload |
+| Menu, home Stats/Tags, tray, home icon tag | GitHub, arcade, relay, Opal | mc_v3/site/me.js ico(), menu(), sites(), views(), cartTab(), logo() | 61839fb | git | worker_prev_61839fb.js |
+| Player rounds and stat rows | same | mc_v3/site/stats/hbprofile.js roundList(), last CSS+= block | 61839fb | git | opal_backup_pre_61839fb_20261202000319.tgz |

@@ -1,3 +1,9 @@
+# NEXT SESSION HANDOFF (2026-12-02 00:10 PT). Newest entry; supersedes all below.
+LIVE (hbnf-site main 61839fb, hbnf-arcade b195ed42, relay and Opal): established home design; Cart tray (outside tap closes); four-square menu button with compact menu; Stats and Tags header buttons; player Rounds rows with 18-hole strips; player stat rows; Birdies per round replaces Best round (strokes); tag number on home icon. Do not redo or restyle the home page.
+Owner standing feedback tonight: keep the established design language; no tiny text with giant boxes or buttons; menu never labelled Sites; keep runs short.
+OPEN: owner grading; full mc layout guard has not completed (times out in cloud); live home leaderboard untested until the Dec 8 round; Opal memory tight (OOM killed nginx 3x on 12-01 22:45); RSEC rotation declined.
+Publish: build mc_v3/games (build.py, worker.py), git archive mc_v3, copy to Mac work/_mc and work/hbnf-arcade, run a copy of work/agent/mac_done/pub_61839fb.sh via agent/mac_inbox. Rollbacks: worker_prev_61839fb.js, opal_backup_pre_61839fb_20261202000319.tgz. Guard reads built dist: build before running it.
+
 # NEXT SESSION HANDOFF (2026-12-01 23:22 PT). Newest entry; supersedes 23:08.
 Home design restored and Sites menu rebuilt (74e1452). Do NOT restyle the home page. Awaiting owner grading; live board still untested on a real round (Dec 8). Arcade and Opal rollbacks: worker_prev_74e1452.js and the latest opal_backup_pre_74e1452_* in Mac local-roots/work/_mc.
 
