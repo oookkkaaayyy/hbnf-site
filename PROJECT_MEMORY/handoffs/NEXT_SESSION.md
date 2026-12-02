@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-02 02:10 PT). Newest entry; supersedes 01:18.
+Stats redesign LIVE (6d80495, PR 555/556). Awaiting owner grading. hbnf-edge serves /profile/hbmore.js only if the file contains 'HBBoard'. Guard --site hbstats tests the LIVE page; chart findings are cleared, remaining findings are header spacing, closed Cart tray chrome and aborted live requests (not fixed). Some older rounds open without a scorecard or map because no per-hole data is held.
+
 # NEXT SESSION HANDOFF (2026-12-02 01:18 PT). Newest entry; supersedes 01:10.
 Same as 01:10 below, plus PR 552 (fad322c, published): player window clipping fixed. Nothing in progress.
 
