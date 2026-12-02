@@ -49,10 +49,10 @@ D.mount=function(root){var U=build(root);D.U=U;
   var dm=document.querySelector(".dash");if(dm){var rd=!!(st&&st.active)||es.length>0;dm.classList.toggle("rnd",rd);dm.classList.toggle("nr",!rd);dm.classList.toggle("big",es.length>8)}
   if(!es.length){U.out.textContent=(D.status&&D.status.active)?(D.status.last_error?"UDisc problem":"Waiting for scores"):"";U.out.classList.toggle("bad",!!(D.status&&D.status.active&&D.status.last_error));l.classList.remove("two");l.classList.remove("three")}
   else if(D.bd&&D.bd.rows.length&&(D.label==="GLOW"||D.label==="SCORES")&&hmInfo().event===D.bd.ev){l.classList.remove("two");l.classList.remove("three");Board.fill(l,D.bd.rows);fit()}
-  else{var ranked=D.label==="GLOW";l.classList.toggle("two",es.length>5);l.classList.toggle("three",es.length>8);var prev=null,rk=0,out="";
+  else{var ranked=D.label==="GLOW";l.classList.toggle("two",es.length>5);l.classList.toggle("three",es.length>8);var prev=null,rk=0,i0=0,out="";
    es.forEach(function(x,i){var p=parse(x);if(/^HOLE\b/i.test(x)&&i===0&&ranked){return}
-    var r="",tie=false;if(ranked){rk++;tie=prev!==null&&prev===p.v;r=tie?"T":rk;prev=p.v}
-    out+=HBBoard.row({rank:r,names:p.n.split(/\s*&\s*/),link:ranked,text:p.v,tone:ranked&&/^[-−]\d/.test(p.v)?"neg":ranked&&/^\+/.test(p.v)?"pos":""})});
+    var r="",tie=false;if(ranked){if(prev!==p.v)rk=i0+1;i0++;tie=es.some(function(y,j){var q=parse(y);return j!==i&&!/^HOLE\b/i.test(y)&&q.v===p.v});r=rk;prev=p.v}
+    out+=HBBoard.row({rank:r,tie:tie,names:p.n.split(/\s*&\s*/),link:ranked,text:p.v,tone:ranked&&/^[-−]\d/.test(p.v)?"neg":ranked&&/^\+/.test(p.v)?"pos":""})});
    l.innerHTML=out;fit()}
   var has=es.length>0;U.mx.disabled=!has||!Cart.ready;try{hmSync()}catch(e){}phone()
   }

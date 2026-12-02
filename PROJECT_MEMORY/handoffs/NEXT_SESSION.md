@@ -1,3 +1,7 @@
+# NEXT SESSION HANDOFF (2026-12-01 17:30 PT, tie labels)
+Owner rule: every ranked list shows ties as T1, T3 etc. (tied for that place). DONE: hbseason.js now sets t.tie (round teams) and p.tie (season players); hbmore.js finals/overall, dash.js live list pass tie; hbnf-edge etag 2d6bb0cb (patch_home.mjs: __rk helper for Players, Best rounds, Wins popups; index.js rep adds tie to the Season top-5 strip). Rollback: previous hbnf-edge version before 2026-12-02T01:14Z. Needs mc_v3/publish.sh for relay and Opal. New ranked lists must pass tie to HBBoard.row.
+Position source: round positions are computed by our code from UDisc scores (UDisc relativeScore; see hbseason.js rounds), not read from UDisc labels.
+
 # NEXT SESSION HANDOFF (2026-12-01 14:55 PT, Layout Builder lane CLOSED). Read this and the sections below.
 Layout Builder is DONE and LIVE at v84 (local-roots). Do not redo: UX overhaul, section-based auto build (short walks, spots 2-5 never suggested except basket 5, basket reuse only with 3+ holes between, last-round holes ranked down except staples), numeric order and "[n] main" naming, distinct hole-editing mode, flat lists, Details pop-up, repeated-hole prompt, plain colored hole numbers, one-tap Apply. Rules: OWNER_RULES (LAYOUT BUILDER entries). Regressions 87/0, guard 0 failures.
 Only open item: owner grading on the course; the one-tap Apply fix is from code analysis (not reproduced on his iPhone). Reopen only if he reports a defect.
