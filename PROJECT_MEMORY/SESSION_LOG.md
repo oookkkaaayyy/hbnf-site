@@ -530,3 +530,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-02 02:56-03:55 PT: Tags button, first-load wait, name picker and one-page printing fixed and published; Supabase wedged since about 01:35 PT, restart pending (owner).
 2026-12-02 11:38-11:55 PT: durable load fix; disk IO traced to memory exhaustion; log quota overage found; migration decision pending.
 2026-12-02 13:21-13:30 PT: reviewed both Supabase projects; HBNF is the source; D&U healthy.
+2026-12-02 13:25-13:35 PT: Cloudflare request overrun traced and reduced; migration paused.

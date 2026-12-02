@@ -39,3 +39,9 @@ Wedged from about 01:35 PT (REST 522, SQL connection timeout, status still ACTIV
 - D&U: up since 2026-08-19 without restart, 32 MB, almost no disk block reads in top queries, memory flat over 24 h (commitment 1.17 GB, same range as HBNF, so that figure alone is not proof of exhaustion; HBNF differs by rising swap/used memory).
 - Current cycle share, HBNF vs D&U: egress 1.34 vs 0.10 GB; log ingestion 1.03 vs 0.05 GB; log query 120 vs 21 GB. Previous cycle HBNF egress 7.1 GB (over the 5 GB limit by itself): that is what started the grace period (banner says Egress Exceeded), not the log figures.
 - Dashboard shows log limits 100 GB query / 1 GB ingest; docs say 1,000 / 5 GB and enforcement not yet live. Unresolved conflict.
+
+## 2026-12-02 13:26 PT: Cloudflare Workers free limit (100,000 requests/day, account-wide, resets 00:00 UTC) EXCEEDED
+- Today at about 13:25 PT: hbnf-cart-remote 58k, hbnf-edge 35k, hbnf 10k, others 5k. Main driver: a Mission Control tab left open in Chrome on the Mac while the cart was powered: /api/watch plus Opal /api/agent every ~3 s each. Sites stayed up (checked 13:27 to 13:35).
+- Fix: hbnf-cart-remote cece3b1b (rollback e252ccb0): with a viewer but no command in the last 2 min the agent is held 10 s instead of 2.5 s; commands still go at once. Measured 5 state updates per 60 s (was about 20). Repo mc_v3/remote/worker.js lags the deployed script.
+- Migration of Supabase to Cloudflare PAUSED: it would spend the same capped request budget. Only stage done: hbnf-edge e9880b71 (rollback c36d806a) keeps a KV copy of league_state, glow bindings and avatars reads, used only when the database cannot answer (tested in a local harness, live success path unchanged; failure path not exercised live; KV keys appear after first uncached reads).
+- Before any new Cloudflare load: check Workers usage by script (GraphQL workersInvocationsAdaptive).

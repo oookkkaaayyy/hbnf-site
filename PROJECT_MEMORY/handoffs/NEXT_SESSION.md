@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-02 13:35 PT). Newest entry.
+Supabase migration PAUSED after Cloudflare 100k/day Workers overrun (DB_OUTAGE_RUNBOOK 2026-12-02 13:26). Live: hbnf-edge e9880b71, hbnf-cart-remote cece3b1b. Next: after 2026-12-03 00:00 UTC check Workers requests by script for a full day (target well under 100k) and HBNF database memory chart (is it climbing again); then recommend. Supabase restriction date 2026-12-09 (previous-cycle egress); Glow round 12-08. Awaiting grading: print, Tags, name picker, Stats. Avoid Supabase log queries.
+
 # NEXT SESSION HANDOFF (2026-12-02 11:55 PT). Newest entry.
 DB restarted 11:45 PT. Disk IO drain NOT fixed (memory exhaustion) and log quotas over, restriction 2026-12-09: see DB_OUTAGE_RUNBOOK 2026-12-02. Awaiting owner decision on moving league data to Cloudflare. Avoid Supabase log queries. Loading fix live (hbnf-edge c36d806a).
 

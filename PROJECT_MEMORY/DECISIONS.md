@@ -534,3 +534,6 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 | Printing runs from the page itself (shadow-root document), no print iframe; saved copies are served before waiting on the database | Claude
 2026-12-02 11:39 | Supabase disk IO exhaustion must be permanently corrected | Andrew
 2026-12-02 13:21 | Supports the Cloudflare migration; first wants proof whether Dyed & Unattached / Good Work causes the usage; migration not started pending his go | Andrew
+2026-12-02 13:25 | Approved the Cloudflare migration only if it harms no user experience | Andrew
+2026-12-02 13:26 | Questioned the migration after Cloudflare daily request limit email | Andrew
+2026-12-02 13:35 | Migration paused; reduce polling first; recheck usage and database memory | Claude
