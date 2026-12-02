@@ -537,3 +537,4 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - 2026-12-02 00:48 PT | DONE, LIVE | Live tab on home during a round; Cart tray reduced to controls (PR 548, a358504, arcade 09caf349).
 - 2026-12-02 01:10 PT | DONE, LIVE | Selected hole length on the map line on all maps (PR 549 821d0d2, local-roots PR 439 7488051).
 - 2026-12-02 01:18 PT | DONE, LIVE | Player window sections no longer shrink: round summary values were clipped and older rounds cut off (PR 552 fad322c).
+- 2026-12-02 01:45 PT | DONE | Home tab after Live showed two broken maps: home re-adds any removed .hmp into #main; me.js sweep() drops dead copies.
