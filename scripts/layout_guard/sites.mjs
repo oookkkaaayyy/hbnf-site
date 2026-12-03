@@ -51,6 +51,9 @@ SITES.arcade = {
     { path: 'arcade/index.html', name: 'pad-four', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'playing', actions: [...play('four'), { wait: 3200 }] }] },
     { path: 'arcade/index.html', name: 'pad-dino', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'playing', actions: [...play('dino'), { wait: 3200 }] }] },
     { path: 'arcade/index.html', name: 'pad-tron', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'playing', actions: [...play('tron'), { wait: 3200 }] }] },
+    { path: 'arcade/index.html', name: 'pad-hockey', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'playing', actions: [...play('hockey'), { wait: 3200 }] }] },
+    { path: 'arcade/index.html', name: 'pad-putt', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'playing', actions: [...play('putt'), { wait: 3200 }] }] },
+    { path: 'arcade/index.html', name: 'pad-lander', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'playing', actions: [...play('lander'), { wait: 3200 }] }] },
     { path: 'arcade/index.html', name: 'picker', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'picker', actions: [{ eval: 'window.HBMe.pick()' }, { wait: 700 }] }] }],
 };
 
