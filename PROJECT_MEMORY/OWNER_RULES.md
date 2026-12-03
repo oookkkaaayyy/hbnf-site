@@ -50,3 +50,6 @@ Before doing anything in this project, read the private GitHub repo oookkkaaayyy
 ## Cleanup and speed (Andrew, 2026-12-03, standing)
 - Every run ends by deleting what it finds is truly no longer useful, everywhere it lives (Mac, Drive, repo branches, other stores). Truly no longer useful means nothing unique: it is reproducible or held elsewhere, and is not a current rollback, secret, or the only copy. Log what was deleted. No automated step may erase data except where deletion is the intent.
 - Verification must be fast. Do not repeat full test matrices while iterating; test what changed.
+- Judge technical matters yourself (Andrew is a layman, 2026-12-03): state what you recommend or did; do not hand him technical choices.
+- Before any destructive script: dry run, read the output, and confirm the copy being run matches the reviewed file (sha256). On 2026-12-03 a stale copy deleted files that were meant to be kept.
+- Keep one current entry in handoffs/NEXT_SESSION.md; move older ones to an archive, checking that the entry kept is the newest by content.

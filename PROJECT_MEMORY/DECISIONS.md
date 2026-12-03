@@ -72,3 +72,4 @@ Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
 2026-12-03 | Layout guard | Runs every page run independently, caches a green whole-site pass by content, --fast for iteration. Coverage unchanged | Andrew asked for a permanent speed fix; Claude chose the method
 2026-12-03 | Cleanup | scripts/cleanup/run_cleanup.py runs at the end of every run on the Mac; deletes only rebuildable material | Andrew 00:36 standing rule
 2026-12-03 | Good Work UX | Keep job discovery and preparation as one clear workspace: one primary action per job, Job / Prepare / Track controls before long employer text, and expandable details. Home should show one contextual next step and avoid duplicated routes or actions. No backend or user-data changes.
+2026-12-03 02:09 PT | All projects | "Set everything up to work perfectly for all future chats/tasks: retrievable, up to date, etc. no exceptions." Also: he is a layman and expects Claude to judge technical matters itself | Andrew
