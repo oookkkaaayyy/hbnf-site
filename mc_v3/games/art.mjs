@@ -5,7 +5,7 @@ const here = new URL('.', import.meta.url);
 const src = fs.readFileSync(new URL('../site/phone/engine.js', here), 'utf8');
 const b64 = /b64:'([^']+)'/.exec(src)[1], tag = /src:'([^']+)'/.exec(src)[1];
 const mod = await WebAssembly.compile(Buffer.from(b64, 'base64'));
-const KEYS = ['o', 'g', 'd', 'p', 't', 's', 'e', 'h'];
+const KEYS = ['o', 'g', 'd', 'p', 't', 's', 'e', 'h', 'v'];
 async function run(game, plan) {
   const X = (await WebAssembly.instantiate(mod, {})).exports; X.__wasm_call_ctors();
   const mem = () => new Uint8Array(X.memory.buffer);
@@ -55,6 +55,9 @@ const PLANS = {
   four: { solo: 1, from: 6500, n: 20, step: 150, in: [[100, { t: '3' }], [400, { d: 'x' }], [1400, { t: '2' }], [1900, { d: 'x' }], [2900, { t: '4' }], [3400, { d: 'x' }], [4400, { t: '1' }], [4900, { d: 'x' }], [6600, { t: '5' }], [7400, { d: 'x' }]] },
   dino: { solo: 1, from: 1300, n: 20, step: 90, in: seq([[100, 'u'], [2350, 'u'], [3500, 'u']]) },
   tron: { solo: 1, from: 1200, n: 20, step: 130, in: seq([[900, 'd'], [1700, 'r'], [2500, 'u'], [3300, 'r']]) },
+  hockey: { solo: 1, from: 1200, n: 20, step: 110, in: [[100, { v: String(11 * 16 + 7) }], [1500, { v: String(3 * 16 + 4) }], [2400, { v: String(12 * 16 + 9) }]] },
+  putt: { solo: 1, from: 200, n: 20, step: 110, in: [[500, { d: 'x', v: String(20 * 64 + 22) }]] },
+  lander: { from: 300, n: 20, step: 120, hold: (ms) => (ms % 900 < 600 ? 16 : 4) },
   flappy: { from: 500, n: 20, step: 90, in: taps(2900, 470, { d: 'u' }) },
 };
 const art = {};

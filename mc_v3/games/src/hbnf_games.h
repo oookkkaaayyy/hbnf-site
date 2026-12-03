@@ -7,7 +7,7 @@ constexpr uint8_t GW=32, GH=16;
 struct Px { uint8_t r,g,b; };
 struct Frame { Px p[GH][GW]; void clear(){ memset(p,0,sizeof(p)); } void set(int x,int y,Px c){ if(x>=0&&x<GW&&y>=0&&y<GH)p[y][x]=c; } };
 enum Dir : uint8_t { UP=0, RIGHT=1, DOWN=2, LEFT=3, DROP=4 };  // DROP: Tetris hard drop only
-struct Input { int8_t p1=0, p2=0; bool start=false; Dir dir=RIGHT; bool dirSet=false; Dir dir2=RIGHT; bool dir2Set=false; bool p2human=false; uint8_t held=0; };
+struct Input { int8_t p1=0, p2=0; bool start=false; Dir dir=RIGHT; bool dirSet=false; Dir dir2=RIGHT; bool dir2Set=false; bool p2human=false; uint8_t held=0; int16_t v1=-1,v2=-1; };  // v: packed analog value (air hockey, putting)
 enum Held : uint8_t { H_UP=1, H_DOWN=2, H_LEFT=4, H_RIGHT=8, H_A=16, H_B=32 };  // press-and-hold buttons (racing games)
 struct Rng { uint32_t s=0x12345678u; uint32_t next(){ s^=s<<13; s^=s>>17; s^=s<<5; return s; } };
 inline int numWidth(unsigned n,int s);
@@ -852,5 +852,127 @@ class Tron : public Game {
   uint16_t score() const override { return sc_[0]; }
   uint16_t score2() const override { return sc_[1]; }
   uint8_t winner() const override { return over_?win_:0; }
+};
+// ---- Air Hockey: sideways table, goals in the end walls, first to 7. Each player's finger moves a 2x2 mallet around their own half
+// (Input.v = x*16+y, the wanted mallet corner). A faster mallet hits harder. P2 is the computer unless a second player joined.
+class Hockey : public Game {
+  static constexpr float GT=5.0f, GB=11.0f, VMAX=34.0f;
+  float mx_[2],my_[2],tx_[2],ty_[2],mvx_[2],mvy_[2]; float px_,py_,vx_,vy_; uint16_t sc_[2]; bool over_,h2_; uint8_t win_,last_; uint32_t acc_; int32_t wait_,stuck_,pin_; Rng rng_; float aim_;
+  void face(int to){ px_=to<0?11.0f:21.0f; py_=8.0f; vx_=vy_=0; wait_=900; stuck_=0; pin_=0; }
+  static float clampf(float v,float lo,float hi){ return v<lo?lo:(v>hi?hi:v); }
+  void want(int p,int v){ if(v<0) return; const float x=(float)(v/16),y=(float)(v%16); tx_[p]=p?clampf(x,16,30):clampf(x,0,14); ty_[p]=clampf(y,0,14); }
+  void cpu(){ const bool mine=px_>15.5f; float x=27.0f,y=py_-1.0f+aim_; if(mine&&vx_<9.0f){ x=px_-0.6f; if(fabsf(py_-(my_[1]+1))>1.6f) x=px_+1.2f; } else y=clampf(y,4.0f,10.0f); tx_[1]=clampf(x,16,30); ty_[1]=clampf(y,0,14); }
+ public:
+  void reset(uint32_t seed) override { rng_.s=seed?seed:1; for(int p=0;p<2;p++){ mx_[p]=tx_[p]=p?27.0f:3.0f; my_[p]=ty_[p]=7.0f; mvx_[p]=mvy_[p]=0; sc_[p]=0; } over_=false; h2_=false; win_=0; last_=0; acc_=0; aim_=0; face(-1); }
+  void input(const Input& in) override { h2_=in.p2human; want(0,in.v1); if(h2_) want(1,in.v2); }
+  void step(uint32_t dt) override { if(over_) return; acc_+=dt;
+    while(acc_>=8&&!over_){ acc_-=8; const float d=0.008f; if(!h2_) cpu();
+      for(int p=0;p<2;p++){ const float sp=(p==1&&!h2_)?11.0f:VMAX; float dx=tx_[p]-mx_[p],dy=ty_[p]-my_[p]; const float len=sqrtf(dx*dx+dy*dy),m=sp*d; if(len>m){ dx*=m/len; dy*=m/len; } mx_[p]+=dx; my_[p]+=dy; mvx_[p]=mvx_[p]*0.7f+0.3f*dx/d; mvy_[p]=mvy_[p]*0.7f+0.3f*dy/d; }
+      if(wait_>0) wait_-=8;
+      else { px_+=vx_*d; py_+=vy_*d; const float f=1.0f-0.35f*d; vx_*=f; vy_*=f;
+        if(py_<0.5f){ py_=0.5f; vy_=fabsf(vy_); } if(py_>15.5f){ py_=15.5f; vy_=-fabsf(vy_); }
+        const bool mouth=py_>GT&&py_<GB;
+        if(px_<0.5f){ if(mouth){ sc_[1]++; last_=2; if(sc_[1]>=7){ over_=true; win_=2; } else face(-1); continue; } px_=0.5f; vx_=fabsf(vx_); }
+        if(px_>31.5f){ if(mouth){ sc_[0]++; last_=1; if(sc_[0]>=7){ over_=true; win_=1; } else face(1); continue; } px_=31.5f; vx_=-fabsf(vx_); }
+        // a puck that dies out of reach is put back in play
+        if(vx_*vx_+vy_*vy_<2.0f) stuck_+=8; else stuck_=0; if(stuck_>4000) face(px_<16?-1:1); }
+      for(int p=0;p<2;p++){ const float cx=mx_[p]+1.0f,cy=my_[p]+1.0f; float dx=px_-cx,dy=py_-cy; float len=sqrtf(dx*dx+dy*dy); const float R=1.7f; if(len>=R) continue;
+        if(len<0.01f){ dx=p?-1.0f:1.0f; dy=0; len=1.0f; } const float nx=dx/len,ny=dy/len; px_=cx+nx*R; py_=cy+ny*R; wait_=0;
+        const float rel=(vx_-mvx_[p])*nx+(vy_-mvy_[p])*ny; if(rel<0){ vx_-=1.9f*rel*nx; vy_-=1.9f*rel*ny; }
+        const float s=sqrtf(vx_*vx_+vy_*vy_); if(s<7.0f){ vx_+=nx*(7.0f-s); vy_+=ny*(7.0f-s); } if(s>30.0f){ vx_*=30.0f/s; vy_*=30.0f/s; }
+        if(p==1) aim_=((int)(rng_.next()%7)-3)*0.35f; }
+      px_=clampf(px_,0.4f,31.6f); py_=clampf(py_,0.4f,15.6f);
+      // a mallet cannot pin the puck against the boards: squeeze it out toward open ice
+      bool held=false; if(py_<1.3f||py_>14.7f||px_<1.3f||px_>30.7f) for(int p=0;p<2;p++){ const float dx=px_-mx_[p]-1.0f,dy=py_-my_[p]-1.0f; if(dx*dx+dy*dy<4.4f) held=true; }
+      pin_=held?pin_+8:0; if(pin_>200){ pin_=0; const float sx=px_<16?1.0f:-1.0f,sy=py_<8?1.0f:-1.0f; px_+=sx*3.2f; py_+=sy*2.4f; vx_=sx*12.0f; vy_=sy*7.0f; } } }
+  void render(Frame& f) const override { f.clear();
+    for(int y=0;y<GH;y+=2) f.set(15,y,{24,24,34});
+    for(int y=0;y<GH;y++){ const bool m=y>=(int)GT&&y<(int)GB; f.set(0,y,m?Px{0,0,0}:Px{0,34,70}); f.set(GW-1,y,m?Px{0,0,0}:Px{70,32,0}); }
+    for(int p=0;p<2;p++){ const int x=(int)(mx_[p]+0.5f),y=(int)(my_[p]+0.5f); const Px c=p?Px{255,125,0}:Px{0,150,255}; for(int i=0;i<4;i++) f.set(x+(i&1),y+(i>>1),c); }
+    if(!over_&&(wait_<=0||((wait_/150)&1))) aaDot(f,px_,py_,{255,255,255},1.1f);
+    if(wait_>0&&last_){ drawNum(f,10,1,sc_[0],1,{80,150,230},true); drawNum(f,19,1,sc_[1],1,{230,140,70},true); } }
+  bool over() const override { return over_; }
+  uint16_t score() const override { return sc_[0]; }
+  uint16_t score2() const override { return sc_[1]; }
+  uint8_t winner() const override { return over_?win_:0; }
+};
+
+// ---- Disc golf putting, seen from behind the player: swipe up to putt. Swipe speed sets power, swipe slant sets aim, wind drifts the disc.
+// DROP with Input.v = aim(0..40, 20 straight)*64 + power(0..63). 10 putts each; two players alternate.
+class Putt : public Game {
+  uint8_t turn_,n_[2]; uint16_t made_[2]; bool two_,over_,h2_; int8_t wind_,result_; uint8_t dist_; float aim_,pow_; int32_t fly_,show_; Rng rng_; uint8_t win_; int16_t last_=-1; int8_t pa_=0; uint8_t pp_=0;
+  float need() const { return 0.34f+0.13f*(float)dist_; }     // power that reaches the chains from this range
+  int halfW() const { return dist_==0?4:(dist_==1?3:2); }
+  int topY() const { return dist_==0?4:(dist_==1?4:5); }
+  void setup(){ const int k=n_[turn_]; dist_=(uint8_t)(k<3?0:(k<6?1:(2+(k>=8?1:0)))); const int w=k<2?0:(k<5?2:(k<8?3:4)); wind_=(int8_t)(w?(int)(1+rng_.next()%(uint32_t)w)*((rng_.next()&1)?1:-1):0); fly_=0; show_=0; result_=0; last_=-1; pa_=0; pp_=0; }
+  float landX() const { return 16.0f+aim_*0.55f+(float)wind_*(0.55f+0.3f*(float)dist_); }
+  void judge(){ const float dx=landX()-16.0f,dp=pow_-need(); const float tol=0.115f-0.012f*(float)dist_;
+    if(dp<-tol) result_=-1; else if(dp>tol*1.25f) result_=-2; else if(fabsf(dx)>(float)halfW()-0.4f) result_=-3; else { result_=1; made_[turn_]++; } n_[turn_]++; show_=1300; }
+ public:
+  void reset(uint32_t seed) override { rng_.s=seed?seed:1; turn_=0; n_[0]=n_[1]=0; made_[0]=made_[1]=0; two_=false; over_=false; h2_=false; win_=0; aim_=0; pow_=0; setup(); }
+  void input(const Input& in) override { h2_=in.p2human; if(h2_) two_=true; if(over_||fly_||show_) return;
+    const bool set=turn_?in.dir2Set:in.dirSet; const Dir d=turn_?in.dir2:in.dir; const int v=turn_?in.v2:in.v1;
+    if(v>=0){ last_=(int16_t)v; pa_=(int8_t)(v/64-20); pp_=(uint8_t)(v%64); }   // while the finger moves: preview only
+    if(!set||d!=DROP||last_<0) return;
+    aim_=(float)(last_/64-20); pow_=(float)(last_%64)/63.0f; fly_=1; last_=-1; pp_=0; }
+  void step(uint32_t dt) override { if(over_) return;
+    if(fly_){ fly_+=(int32_t)dt; if(fly_>=800){ fly_=0; judge(); } return; }
+    if(show_){ show_-=(int32_t)dt; if(show_<=0){ show_=0; if(two_) turn_^=1; if(n_[turn_]>=10){ over_=true; win_=!two_?0:(made_[0]>made_[1]?1:(made_[1]>made_[0]?2:0)); } else setup(); } } }
+  void basket(Frame& f) const { const int w=halfW(),y=topY(),h=dist_==0?6:(dist_==1?5:4); const bool hit=result_==1;
+    for(int x=-w;x<=w;x++){ f.set(16+x,y,{255,205,0}); if(x>-w&&x<w){ f.set(16+x,y+h-1,{150,150,160}); f.set(16+x,y+h,{150,150,160}); } }
+    for(int j=1;j<h-1;j++) for(int x=-w+1;x<w;x++) if(((x+j)&1)==0) f.set(16+x,y+j,hit&&((show_/120)&1)?Px{0,255,90}:Px{95,105,125});
+    for(int j=y+h+1;j<13;j++) f.set(16,j,{90,90,100}); for(int x=4;x<28;x++) f.set(x,13,{0,38,14}); }
+  void render(Frame& f) const override { f.clear(); basket(f);
+    const Px disc=turn_?Px{255,125,0}:Px{0,160,255};
+    // wind: an arrow along the top, longer when stronger
+    if(wind_){ const int s=wind_>0?1:-1,L=wind_*s*2+1; const int x0=16-s*(L/2); for(int i=0;i<L;i++) f.set(x0+s*i,0,{150,220,255}); f.set(x0+s*(L-2),1,{150,220,255}); }
+    for(int i=0;i<10;i++){ const int y=2+i; if(i<n_[turn_]) f.set(0,y,{70,70,70}); if(i<made_[turn_]) f.set(31,11-i,{0,220,80}); }
+    if(fly_){ const float t=(float)fly_/800.0f,reach=pow_/need(); const float x=16.0f+(landX()-16.0f)*t*t+aim_*0.1f*t*(1.0f-t); const float endY=(float)topY()+2.0f; float y=14.5f+(endY-14.5f)*t*(reach>1.4f?1.4f:reach)-4.5f*t*(1.0f-t)*reach; if(reach<0.88f) y+=t*t*(0.9f-reach)*12.0f;
+      aaSpan(f,true,(int)(y<0?0:(y>15?15:y)),x-1.5f+t*0.7f,x+1.5f-t*0.7f,disc); }
+    else if(show_){ if(result_==1) aaSpan(f,true,topY()+(dist_==0?4:(dist_==1?3:2)),15.0f,17.0f,disc);
+      else { const float x=landX(); const int y=result_==-1?14:(result_==-2?2:topY()+2); aaSpan(f,true,y,x-1.0f,x+1.0f,disc); if((show_/150)&1) for(int i=-1;i<=1;i+=2){ f.set(1+0,15,{255,30,30}); f.set(30,15,{255,30,30}); } } }
+    else if(!over_){ aaSpan(f,true,15,14.5f,17.5f,disc);
+      if(pp_){ const int bar=1+pp_*11/63; for(int i=0;i<bar;i++){ f.set(2,15-i,disc); f.set(3,15-i,disc); } aaDot(f,16.5f+(float)pa_*0.55f*0.5f,13.5f,{255,255,255},0.8f); aaDot(f,16.5f+(float)pa_*0.55f,12.0f,{255,255,255},0.5f); } } }
+  bool over() const override { return over_; }
+  uint16_t score() const override { return made_[0]; }
+  uint16_t score2() const override { return made_[1]; }
+  uint8_t winner() const override { return over_?win_:0; }
+  uint16_t extra() const override { return (uint16_t)(n_[turn_]); }
+  uint8_t livesLeft() const override { return (uint8_t)(turn_+1); }
+  int need64() const { return (int)(need()*63.0f+0.5f); } int wind() const { return wind_; } bool ready() const { return !fly_&&!show_&&!over_; }
+};
+
+// ---- Lunar Lander: hold to thrust, slide to push sideways. Land gently on the lit pad. The ship is green when slow enough, red when not.
+class Lander : public Game {
+  uint8_t h_[GW]; float x_,y_,vx_,vy_,fuel_; uint8_t pad_,pw_,lives_,lvl_,held_; uint16_t score_; bool over_,started_; int32_t show_; int8_t result_; uint32_t acc_,t_; Rng rng_;
+  void terrain(){ pw_=(uint8_t)(lvl_<2?7:(lvl_<4?5:4)); pad_=(uint8_t)(2+rng_.next()%(uint32_t)(GW-4-pw_)); int h=2; for(int x=0;x<GW;x++){ h+=(int)(rng_.next()%3)-1; if(h<1)h=1; if(h>(lvl_<2?3:5))h=lvl_<2?3:5; h_[x]=(uint8_t)h; } for(int x=pad_;x<pad_+pw_;x++) h_[x]=2; }
+  void ship(){ x_=pad_<14?26.0f:4.0f; y_=1.0f; vx_=(x_<16?1.0f:-1.0f)*(1.0f+0.3f*(float)(lvl_<5?lvl_:5)); vy_=0; fuel_=100.0f; started_=false; held_=0; show_=0; result_=0; }
+ public:
+  bool safe() const { return vy_<=3.2f&&fabsf(vx_)<=2.0f; }
+  void reset(uint32_t seed) override { rng_.s=seed?seed:1; lives_=3; lvl_=0; score_=0; over_=false; acc_=0; t_=0; terrain(); ship(); }
+  void input(const Input& in) override { held_=in.held; if(!show_&&held_) started_=true; }
+  void step(uint32_t dt) override { if(over_) return; acc_+=dt;
+    while(acc_>=16&&!over_){ acc_-=16; const float d=0.016f; t_+=16;
+      if(show_){ show_-=16; if(show_<=0){ if(result_<0){ if(!lives_){ over_=true; break; } } else { lvl_++; terrain(); } ship(); } continue; }
+      if(!started_) continue;
+      const bool up=(held_&H_A)&&fuel_>0, l=(held_&H_LEFT)&&fuel_>0, r=(held_&H_RIGHT)&&fuel_>0;
+      vy_+=3.6f*d; if(up){ vy_-=8.5f*d; fuel_-=9.0f*d; } if(l){ vx_-=3.5f*d; fuel_-=3.0f*d; } if(r){ vx_+=3.5f*d; fuel_-=3.0f*d; } if(fuel_<0) fuel_=0;
+      x_+=vx_*d; y_+=vy_*d; if(x_<1){ x_=1; vx_=0; } if(x_>30.9f){ x_=30.9f; vx_=0; } if(y_<0){ y_=0; vy_=0; }
+      const int cx=(int)x_; bool touch=false; for(int k=-1;k<=1;k++){ const int c=cx+k; if(c>=0&&c<GW&&y_+3.0f>=(float)(GH-h_[c])) touch=true; }
+      if(touch){ const bool on=cx-1>=pad_&&cx+1<pad_+pw_; if(on&&safe()){ result_=1; score_=(uint16_t)(score_+100+(int)fuel_); y_=(float)(GH-h_[cx]-3); } else { result_=-1; lives_--; } show_=1500; } } }
+  void render(Frame& f) const override { f.clear();
+    for(int x=0;x<GW;x++){ const bool pd=x>=pad_&&x<pad_+pw_; for(int k=0;k<h_[x];k++){ const bool top=k==h_[x]-1; f.set(x,GH-1-k,pd&&top?(((t_/400u)&1u)?Px{255,230,60}:Px{190,160,20}):(top?Px{120,110,100}:Px{50,44,40})); } }
+    const int fw=(int)(fuel_*0.14f+0.99f); for(int i=0;i<fw;i++) f.set(i,0,fuel_>25?Px{60,120,200}:Px{200,40,40});
+    for(int i=0;i<lives_;i++) f.set(31-i*2,0,{230,230,230});
+    const int cx=(int)x_,cy=(int)y_;
+    if(show_&&result_<0){ const int r=1+(1500-show_)/180; if(r<6) for(int k=0;k<8;k++){ static const int8_t D[8][2]={{1,0},{-1,0},{0,1},{0,-1},{1,1},{-1,-1},{1,-1},{-1,1}}; f.set(cx+D[k][0]*r,cy+1+D[k][1]*r,{255,(uint8_t)(180-r*24),0}); } return; }
+    const Px c=safe()?Px{60,255,120}:Px{255,80,60};
+    f.set(cx,cy,c); f.set(cx-1,cy+1,c); f.set(cx,cy+1,c); f.set(cx+1,cy+1,c); f.set(cx-1,cy+2,{170,170,180}); f.set(cx+1,cy+2,{170,170,180});
+    if(!show_&&started_&&fuel_>0){ if(held_&H_A) f.set(cx,cy+2+(int)((t_/60u)&1u),{255,170,0}); if(held_&H_LEFT) f.set(cx+2,cy+1,{255,170,0}); if(held_&H_RIGHT) f.set(cx-2,cy+1,{255,170,0}); } }
+  bool over() const override { return over_; }
+  uint16_t score() const override { return score_; }
+  uint8_t livesLeft() const override { return lives_; }
+  uint16_t extra() const override { return lvl_; }
+  float shipX() const { return x_; } float vx() const { return vx_; } float vy() const { return vy_; } float shipY() const { return y_; } int padMid() const { return pad_+pw_/2; } int floorAt() const { return GH-h_[(int)x_]; } bool flying() const { return !show_&&!over_; }
 };
 } // namespace hbnf

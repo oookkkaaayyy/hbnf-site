@@ -17,6 +17,9 @@ frogger:'<svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="18" r=
 maze:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v22H4zM11 12v8M11 12h10M21 20h-4"/></svg>',
 racer:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4L4 28M19 4l9 24M16 8v3M16 16v4M16 25v3"/></svg>',
 four:'<svg viewBox="0 0 32 32" fill="currentColor"><circle cx="8" cy="24" r="3.5"/><circle cx="16" cy="24" r="3.5"/><circle cx="16" cy="16" r="3.5"/><circle cx="24" cy="24" r="3.5"/></svg>',
+hockey:'<svg viewBox="0 0 32 32" fill="currentColor"><circle cx="9" cy="22" r="6"/><circle cx="23" cy="9" r="3"/></svg>',
+putt:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 8h18M10 8l4 12M22 8l-4 12M9 20h14M16 20v8"/></svg>',
+lander:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 4l6 11H10zM11 15l-4 9M21 15l4 9M4 28h24"/></svg>',
 dino:'<svg viewBox="0 0 32 32" fill="currentColor"><path d="M17 5h9v7h-6v4h-3v10h-3v-5h-3v5H8V16h9z"/></svg>',
 tron:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 9h12v8M28 23H17v-3"/></svg>',
 flappy:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="13" cy="16" r="4"/><path d="M24 4v7M24 21v7"/></svg>'};
@@ -32,9 +35,12 @@ var GAMES=[
 {k:'flappy',n:'Flappy',d:'Tap to fly through the gaps.',a:['Solo',0],b:['2 players','flappy2'],how:'Tap anywhere',g1:'Each pipe is one point.',g2:'First bird to crash loses.'},
 {k:'four',n:'Connect Four',d:'',a:['Vs CPU',0,1],b:['2 players',0],how:'Slide to a column, lift to drop',g1:'Four in a row wins.',g2:'Four in a row wins.'},
 {k:'dino',n:'Dino Run',d:'',a:['Solo',0],b:['Solo','dino'],solo:1,how:'Tap to jump, swipe down to duck',g1:'',g2:''},
-{k:'tron',n:'Tron',d:'',a:['Vs CPU',0,1],b:['2 players',0],how:'Swipe to turn',g1:'First to 3 rounds wins.',g2:'First to 3 rounds wins.'}];
-var DUEL={pong:1,four:1,tron:1}; /* one player here means playing the computer */
-var NAMES=['','snake','pong','breakout','tetris','flappy','snake2','tetris2','breakout2','flappy2','invaders','invaders2','frogger','maze','moto','racer','four','dino','tron'];
+{k:'tron',n:'Tron',d:'',a:['Vs CPU',0,1],b:['2 players',0],how:'Swipe to turn',g1:'First to 3 rounds wins.',g2:'First to 3 rounds wins.'},
+{k:'hockey',n:'Air Hockey',d:'',a:['Vs CPU',0,1],b:['2 players',0],how:'Drag anywhere to move your mallet',g1:'First to 7 wins.',g2:'First to 7 wins.'},
+{k:'putt',n:'Putting',d:'',a:['Solo',0,1],b:['2 players',0],how:'Swipe up to putt. Longer is harder',g1:'10 putts. Watch the wind.',g2:'10 putts each. Watch the wind.'},
+{k:'lander',n:'Lunar Lander',d:'',a:['Solo',0],b:['Solo','lander'],solo:1,how:'Hold to thrust, slide to steer',g1:'',g2:''}];
+var DUEL={pong:1,four:1,tron:1,hockey:1}; /* one player here means playing the computer */
+var NAMES=['','snake','pong','breakout','tetris','flappy','snake2','tetris2','breakout2','flappy2','invaders','invaders2','frogger','maze','moto','racer','four','dino','tron','hockey','putt','lander'];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 function newDev(){return'd'+Math.random().toString(36).slice(2,12)+Date.now().toString(36)}
 var ID=+ls('hbnfg')||0;if(!ID){ID=1+Math.floor(Math.random()*2147483000);ls('hbnfg',ID)}
@@ -173,11 +179,14 @@ function surface(){
  qx.addEventListener('mousedown',qdown);qx.addEventListener('mouseup',qup);qx.addEventListener('mouseleave',qup);qx.addEventListener('click',function(e){e.preventDefault();e.stopPropagation()});
  /* no buttons: tap and slide anywhere. Faint marks show which gestures a game takes. */
  var base=g.replace('2',''),max=base==='pong'?15:31;
- var marks={snake:'udlr',maze:'udlr',frogger:'udlro',tetris:'dlrt',pong:'ud',breakout:'lr',invaders:'lr',flappy:'o',racer:'dlro',four:'lro',dino:'do',tron:'udlr'}[base]||'';
+ var marks={snake:'udlr',maze:'udlr',frogger:'udlro',tetris:'dlrt',pong:'ud',breakout:'lr',invaders:'lr',flappy:'o',racer:'dlro',four:'lro',dino:'do',tron:'udlr',hockey:'udlr',putt:'u',lander:'lor'}[base]||'';
  var gm=document.createElement('div');gm.className='gm';gm.setAttribute('aria-hidden','true');
  gm.innerHTML=marks.split('').map(function(m){return '<i class="g-'+m+'">'+{u:'▲',d:base==='tetris'?'⤓':'▼',l:'◀',r:'▶',o:'●',t:'⟳'}[m]+'</i>'}).join('');el.appendChild(gm);
  if(g==='four'){dropper(el,on);return}
  if(g==='dino'){runner(el,on);return}
+ if(g==='hockey'){mallet(el,on);return}
+ if(g==='putt'){putter(el,on);return}
+ if(g==='lander'){drive(el,on,true);return}
  if(g==='racer'){drive(el,on);if(L){document.body.classList.add('hpon');window.dispatchEvent(new Event('resize'))}return}
  /* gestures */
  var sx=0,sy=0,lx=0,ly=0,fy0=0,t0=0,moved=0,acc=0,dropped=0,pos=(g==='pong')?7.5:15.5,lastT=-1,lastSend=0;
@@ -231,15 +240,31 @@ function runner(el,on){
  finger(el,on,down,function(x,y){if(y-sy>18)crouch()},function(){if(jump){clearTimeout(jump);jump=0;send('in','d=u')}clearInterval(duck);duck=0});
  on(window,'keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();send('in','d=d')}else if(e.key===' '||e.key==='ArrowUp'){e.preventDefault();if(!e.repeat)send('in','d=u')}});
  var c=SURF.cleanup;SURF.cleanup=function(){stop();c()}}
+/* Air Hockey: the mallet moves with the finger from wherever it is, so there is nothing to find or look at */
+function mallet(el,on){
+ var two=(S.me===1),x=two?27:3,y=7,lx=0,ly=0,last=0,wait=0,sent=-1;
+ function push(){wait=0;var v=Math.round(x)*16+Math.round(y);if(v===sent)return;sent=v;last=Date.now();send('in','v='+v)}
+ function soon(){if(wait)return;var d=Date.now()-last;if(d<40)wait=setTimeout(push,40-d);else push()}
+ function move(dx,dy){var k=42/(window.innerWidth||390);two=(S.me===1);x=Math.max(two?16:0,Math.min(two?30:14,x+dx*k));y=Math.max(0,Math.min(14,y+dy*k));soon()}
+ finger(el,on,function(a,b){lx=a;ly=b},function(a,b){move(a-lx,b-ly);lx=a;ly=b},function(){});
+ on(window,'keydown',function(e){var m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m)return;e.preventDefault();var k=(window.innerWidth||390)/42*2;move(m[0]*k,m[1]*k)});
+ var c=SURF.cleanup;SURF.cleanup=function(){clearTimeout(wait);c()}}
+/* Putting: swipe up from anywhere. How far sets power, how slanted sets aim; lift to throw, slide back down to cancel */
+function putter(el,on){
+ var sx=0,sy=0,v=0,up=0,last=0,aim=20,pw=40;
+ function calc(x,y){var W=window.innerWidth||390,H=window.innerHeight||700;up=sy-y;pw=Math.max(0,Math.min(63,Math.round(up/(H*0.42)*63)));aim=Math.max(0,Math.min(40,20+Math.round((x-sx)/(W*0.36)*20)));v=aim*64+pw}
+ function mine(){return S.s===3&&(S.n<2||S.l===Math.max(0,S.me)+1)}
+ finger(el,on,function(x,y){sx=x;sy=y;up=0},function(x,y){calc(x,y);if(mine()&&Date.now()-last>70){last=Date.now();send('in','v='+(up>0?v:aim*64))}},function(x,y,ok){if(!ok)return;calc(x,y);if(!mine())return;if(up>30)send('in','d=x&v='+v);else send('in','v='+(20*64))});
+ on(window,'keydown',function(e){var k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'){aim=Math.max(0,Math.min(40,aim+(k==='ArrowLeft'?-1:1)))}else if(k==='ArrowUp'||k==='ArrowDown'){pw=Math.max(1,Math.min(63,pw+(k==='ArrowUp'?2:-2)))}else if(k!==' ')return;e.preventDefault();if(mine())send('in',(k===' '?'d=x&':'')+'v='+(aim*64+pw))})}
 /* Grand Prix, one thumb anywhere: touching is the gas, sliding sideways steers, pulling down brakes. The car shifts itself.
    The held mask is repeated while anything is down so a dropped packet on the cart cannot stick or release a pedal. */
-function drive(el,on){
- el.classList.add('hp');
+function drive(el,on,craft){
+ if(!craft)el.classList.add('hp');
  var id=null,ax=0,ay=0,touch=0,mouse=false,keys={},mask=0,offT=0,gearAt=0;
  function push(){send('in','h='+mask)}
  function set(){var m=touch,k;for(k in keys)m|=keys[k];if(m===mask)return;mask=m;push();clearTimeout(offT);if(!m)offT=setTimeout(push,120)}
  function down(x,y){ax=x;ay=y;touch=16;set()}
- function slide(x,y){var dx=x-ax,dy=y-ay,m=dy>55&&dy>Math.abs(dx)?32:16;if(dx<-16)m|=4;else if(dx>16)m|=8;
+ function slide(x,y){var dx=x-ax,dy=y-ay,m=!craft&&dy>55&&dy>Math.abs(dx)?32:16;if(dx<-16)m|=4;else if(dx>16)m|=8;
   if(dx>48)ax=x-48;else if(dx<-48)ax=x+48; /* the centre follows the thumb, so reversing is immediate */
   touch=m;set()}
  function up(){id=null;mouse=false;touch=0;set()}
@@ -256,7 +281,7 @@ function drive(el,on){
  on(window,'keydown',kb);on(window,'keyup',kb);on(window,'blur',function(){keys={};up()});
  var rep=setInterval(function(){if(mask)push()},300),c=SURF.cleanup;SURF.cleanup=function(){clearInterval(rep);clearTimeout(offT);c()};
  /* two gears, shifted for the player: up past 145 km/h, back down under 120 */
- SURF.tick=function(){if(S.s!==3||Date.now()-gearAt<250)return;var v=S.p2|0,d=v>=145?'u':v<120?'d':null;if(d){gearAt=Date.now();send('in','d='+d)}}}
+ SURF.tick=craft?null:function(){if(S.s!==3||Date.now()-gearAt<250)return;var v=S.p2|0,d=v>=145?'u':v<120?'d':null;if(d){gearAt=Date.now();send('in','d='+d)}}}
 
 /* ---------- challenges: same seed, one attempt each, seven days; everything is a popup over the current screen ---------- */
 var SHARE='https://arcade.hbnightflyers.com/?c=';
@@ -381,7 +406,7 @@ function over(){
  var base=gname(),n=S.n,me=Math.max(0,S.me),cpu=!!DUEL[base]&&n===1,prac=PM==='practice',head,sub='',two=n>1;lastTwo=two;
  if(two||cpu){var win=S.w===0?0:(cpu?(S.w===1?1:-1):(S.w===me+1?1:-1));head=win===0?'Draw':win>0?'You win':'You lose';
   sub=base==='four'?'':'<div class="vs"><span class="d1">'+(cpu?S.p1:(me===0?S.p1:S.p2))+'</span><i>'+(cpu?'you vs CPU':'final')+'</i><span class="d2">'+(cpu?S.p2:(me===0?S.p2:S.p1))+'</span></div>'}
- else{head='Score '+S.p1;sub='<div class="small">'+({snake:'apples',breakout:'bricks',tetris:'points',flappy:'pipes',dino:'cacti'}[base]||'points')+'</div>'}
+ else{head='Score '+S.p1;sub='<div class="small">'+({snake:'apples',breakout:'bricks',tetris:'points',flappy:'pipes',dino:'cacti',putt:'putts made'}[base]||'points')+'</div>'}
  var r=S.r|0,mine=(r>>me)&1,theirs=(r>>(1-me))&1,oth=me===0?'Player 2':'Player 1';
  var again=two?(mine?'<button class="btn primary" id="ag" disabled>Waiting for '+oth+'…</button>':'<button class="btn primary" id="ag">'+(theirs?'Rematch: '+oth+' is ready':'Play again')+'</button>'):'<button class="btn primary" id="ag">Play again</button>';
  var chal=!!CH&&!two,can=!chal&&canChallenge(CR);
@@ -453,10 +478,11 @@ if(L){var HM=document.getElementById('home');if(HM)HM.onclick=function(e){e.prev
 function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hud');if(!el||(S.s!==3&&S.s!==2))return;var g=gname(),b=g.replace('2',''),t;
  if(S.s===2){if(!held_())return;t='<span>Start '+Math.max(1,Math.ceil(S.cd/1000))+'</span>';if(el.innerHTML!==t)el.innerHTML=t;return}
  if(b==='four')t=(S.l===Math.max(0,S.me)+1?'<span class="d'+(S.l|0)+'">Your turn</span>':'<span class="d'+(S.l|0)+'">'+(S.n>1?'Player '+(S.l|0):'CPU')+'</span>');
+ else if(b==='putt')t=S.n>1?'<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">P2 '+(S.p2|0)+'</span><span class="d'+(S.l|0)+'">'+(S.l===Math.max(0,S.me)+1?'Your putt':'Waiting')+'</span>':'<span>Putt '+Math.min(10,(S.x|0)+1)+' of 10</span><span>Made '+(S.p1|0)+'</span>';
  else if(S.n>1||DUEL[b])t='<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>';
  else if(b==='racer')t='<span>'+(S.l?'Lap '+S.l+'/4':'Qualify')+'</span><span>Time '+(S.x|0)+'</span><span>'+(S.p2|0)+' km/h</span><span>Score '+(S.p1|0)+'</span>';
  else if(b==='maze')t='<span>Score '+(S.p1|0)+'</span><span>Level '+(S.x|0)+'</span><span>Lives '+(S.l|0)+'</span>';
- else t='<span>Score '+(S.p1|0)+'</span>'+(b==='tetris'?'<span>Lines '+(S.x|0)+'</span>':b==='frogger'||b==='invaders'||b==='breakout'?'<span>Lives '+(S.l|0)+'</span>':'');
+ else t='<span>Score '+(S.p1|0)+'</span>'+(b==='tetris'?'<span>Lines '+(S.x|0)+'</span>':b==='frogger'||b==='invaders'||b==='breakout'||b==='lander'?'<span>Lives '+(S.l|0)+'</span>':'');
  if(el.innerHTML!==t)el.innerHTML=t}
 function draw(){
  hud();

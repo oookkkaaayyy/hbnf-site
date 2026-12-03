@@ -5,7 +5,7 @@ var bx=buf.getContext('2d'),img=bx.createImageData(32,16),X=null,last=0,T0=Date.
 function clock(){return(Date.now()-T0+1000)>>>0}
 function bytes(b){var s=atob(b),a=new Uint8Array(s.length),i;for(i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
 function cmd(o,id,q){if(!X)return null;X.clear();var m=new Uint8Array(X.memory.buffer),a={o:o};(q||'').split('&').forEach(function(p){var k=p.split('=');if(k[0])a[k[0]]=k[1]||''});
- ['o','g','d','p','t','s','e','h'].forEach(function(k,i){if(a[k]===undefined)return;var at=X.arg(i),v=String(a[k]).slice(0,15),j;for(j=0;j<v.length;j++)m[at+j]=v.charCodeAt(j)});
+ ['o','g','d','p','t','s','e','h','v'].forEach(function(k,i){if(a[k]===undefined)return;var at=X.arg(i),v=String(a[k]).slice(0,15),j;for(j=0;j<v.length;j++)m[at+j]=v.charCodeAt(j)});
  var p=X.cmd(id>>>0,clock()),s='';m=new Uint8Array(X.memory.buffer);while(m[p])s+=String.fromCharCode(m[p++]);return JSON.parse(s)}
 function paint(){var W=cv.width,H=cv.height,c=W/32,x,y,d=img.data;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
  for(y=0;y<16;y++)for(x=0;x<32;x++){var i=(y*32+x)*4;if(!(d[i]|d[i+1]|d[i+2]))continue;ctx.fillStyle='rgb('+d[i]+','+d[i+1]+','+d[i+2]+')';ctx.beginPath();ctx.arc((x+.5)*c,(y+.5)*c,c*.42,0,6.2832);ctx.fill()}}
