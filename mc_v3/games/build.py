@@ -3,7 +3,7 @@
 Usage: build.py [usermod.cpp]  -> writes ../site/phone/engine.js"""
 import base64,hashlib,pathlib,re,subprocess,sys,tempfile
 H=pathlib.Path(__file__).resolve().parent
-U=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else H.parent/'firmware_g161/usermod_hbnf_foundation_v1.cpp'
+U=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else H.parent/'firmware_g162/usermod_hbnf_foundation_v1.cpp'
 src=U.read_text()
 block=src[src.index('// ---- Matrix games (1 or 2 players'):src.index('// ---- Native audio visualizers')]
 # The legacy JSON command path needs ArduinoJson and is not used by the pages.

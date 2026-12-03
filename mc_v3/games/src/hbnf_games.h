@@ -736,4 +736,121 @@ class Racer : public Game {
   float curveAhead() const { return curveAt(pos_+30.0f); }
 };
 
+// ---- Connect Four: 7x6 board, discs are 2x2 dots (lower pair shaded so stacked discs stay distinct), one blank column between.
+// P1 blue moves first. Move with LEFT/RIGHT or the absolute target (paddle), DROP releases once the cursor has arrived.
+class Four : public Game {
+  static constexpr int C=7, R=6, X0=6, Y0=4;
+  uint8_t b_[R][C]; int8_t cur_[2]; uint8_t turn_,win_,n_; bool over_,drop_,h2_; int8_t ax_; int32_t think_,fall_,end_; int8_t fc_,fr_; uint8_t line_[4][2]; Rng rng_; uint32_t blink_;
+  int rowFor(int c) const { for(int r=R-1;r>=0;r--) if(!b_[r][c]) return r; return -1; }
+  bool four(int r,int c,uint8_t who,uint8_t out[4][2]) const { static const int8_t D[4][2]={{0,1},{1,0},{1,1},{1,-1}};
+    for(int d=0;d<4;d++){ int k=0; while(true){ const int y=r-(k+1)*D[d][0],x=c-(k+1)*D[d][1]; if(y<0||y>=R||x<0||x>=C||b_[y][x]!=who) break; k++; }
+      const int sy=r-k*D[d][0],sx=c-k*D[d][1]; int len=0; while(true){ const int y=sy+len*D[d][0],x=sx+len*D[d][1]; if(y<0||y>=R||x<0||x>=C) break; if(!(y==r&&x==c)&&b_[y][x]!=who) break; len++; }
+      if(len>=4){ if(out) for(int i=0;i<4;i++){ out[i][0]=(uint8_t)(sy+i*D[d][0]); out[i][1]=(uint8_t)(sx+i*D[d][1]); } return true; } }
+    return false; }
+  int choose(){ // win, block, never hand over the cell above, otherwise favour the centre with some chance
+    for(uint8_t who=2;who>=1;who--) for(int c=0;c<C;c++){ const int r=rowFor(c); if(r>=0&&four(r,c,who,nullptr)) return c; }
+    static const uint8_t W[C]={2,4,7,10,7,4,2}; int tot=0,w[C];
+    for(int c=0;c<C;c++){ const int r=rowFor(c); w[c]=r<0?0:W[c]; if(r>0&&four(r-1,c,1,nullptr)) w[c]=0; tot+=w[c]; }
+    if(!tot){ for(int c=0;c<C;c++) if(rowFor(c)>=0) return c; return 0; }
+    int k=(int)(rng_.next()%(uint32_t)tot); for(int c=0;c<C;c++){ k-=w[c]; if(k<0) return c; } return 3; }
+  void play(int c){ const int r=rowFor(c); if(r<0||over_) return; fc_=(int8_t)c; fr_=(int8_t)r; fall_=1; }
+  void land(){ const uint8_t who=turn_+1; b_[fr_][fc_]=who; n_++; fall_=0;
+    if(four(fr_,fc_,who,line_)){ win_=who; end_=1; } else if(n_>=R*C){ win_=0; end_=1; } else { turn_^=1; think_=650; } }
+  static Px col(uint8_t who){ return who==1?Px{0,150,255}:Px{255,120,0}; }
+  static void disc(Frame& f,int x,int y,Px c){ const Px d={(uint8_t)(c.r*2/5),(uint8_t)(c.g*2/5),(uint8_t)(c.b*2/5)}; f.set(x,y,c); f.set(x+1,y,c); f.set(x,y+1,d); f.set(x+1,y+1,d); }
+ public:
+  void reset(uint32_t seed) override { rng_.s=seed?seed:1; memset(b_,0,sizeof(b_)); cur_[0]=cur_[1]=3; turn_=0; win_=0; n_=0; over_=false; drop_=false; h2_=false; ax_=0; think_=0; fall_=0; end_=0; blink_=0; fc_=fr_=0; }
+  void input(const Input& in) override { h2_=in.p2human; if(over_||end_) return;
+    for(int s=0;s<(h2_?2:1);s++){ const bool set=s?in.dir2Set:in.dirSet; const Dir d=s?in.dir2:in.dir; const int8_t ax=s?in.p2:in.p1;
+      int m=ax; if(set&&d==LEFT) m=-1; if(set&&d==RIGHT) m=1;
+      if(m){ int v=cur_[s]+m; cur_[s]=(int8_t)(v<0?0:(v>=C?C-1:v)); }
+      if(s==turn_){ ax_=ax; if(set&&(d==DROP||d==DOWN)&&!fall_) drop_=true; } } }
+  void step(uint32_t dt) override { if(over_) return; blink_+=dt;
+    if(end_){ end_+=(int32_t)dt; if(end_>2200) over_=true; return; }
+    if(fall_){ fall_+=(int32_t)dt; if(fall_>=60+45*fr_) land(); return; }
+    if(turn_==1&&!h2_){ think_-=(int32_t)dt; if(think_<=0){ cur_[1]=(int8_t)choose(); play(cur_[1]); } return; }
+    if(drop_&&!ax_){ drop_=false; play(cur_[turn_]); } }
+  void render(Frame& f) const override { f.clear();
+    for(int r=0;r<R;r++)for(int c=0;c<C;c++){ const int x=X0+c*3,y=Y0+r*2; if(b_[r][c]) disc(f,x,y,col(b_[r][c])); else { f.set(x,y,{22,22,40}); f.set(x+1,y,{22,22,40}); } }
+    if(end_&&win_&&((end_/220)&1)) for(int i=0;i<4;i++) disc(f,X0+line_[i][1]*3,Y0+line_[i][0]*2,{255,255,255});
+    if(fall_){ int r=(fall_*(fr_+1))/(60+45*fr_); if(r>fr_) r=fr_; disc(f,X0+fc_*3,Y0+r*2,col(turn_+1)); }
+    else if(!end_&&!over_) disc(f,X0+cur_[turn_]*3,1,col(turn_+1));
+    for(int y=Y0;y<GH;y++){ f.set(X0-2,y,{0,0,70}); f.set(X0+C*3,y,{0,0,70}); } }
+  bool over() const override { return over_; }
+  uint16_t score() const override { return win_==1?1:0; }
+  uint16_t score2() const override { return win_==2?1:0; }
+  uint8_t winner() const override { return over_?win_:0; }
+  int8_t paddle(uint8_t s) const override { return cur_[s&1]; }
+  uint16_t extra() const override { return n_; }
+  uint8_t turn() const { return turn_; }
+  uint8_t livesLeft() const override { return (uint8_t)(turn_+1); }
+};
+
+// ---- Dino Run (the offline browser runner): tap to jump, DOWN ducks (and drops out of a jump). Cacti, then low birds from 15 points.
+class Dino : public Game {
+  struct Ob { float x; uint8_t w,h; bool bird; };
+  Ob o_[3]; float y_,vy_,speed_,dist_; int32_t duck_; uint32_t acc_,t_; bool over_,started_; uint16_t score_; Rng rng_;
+  void place(Ob& o,float x){ o.x=x; o.bird=score_>=15&&(rng_.next()%4)==0; if(o.bird){ o.w=3; o.h=2; } else { o.w=(uint8_t)(1+rng_.next()%2); o.h=(uint8_t)(2+rng_.next()%2); } }
+  float farthest() const { float m=0; for(int i=0;i<3;i++) if(o_[i].x>m) m=o_[i].x; return m; }
+  bool ducking() const { return duck_>0&&y_<=0.01f; }
+ public:
+  void reset(uint32_t seed) override { rng_.s=seed?seed:1; y_=vy_=0; speed_=11.0f; dist_=0; duck_=0; acc_=0; t_=0; over_=false; started_=false; score_=0; float x=40; for(int i=0;i<3;i++){ place(o_[i],x); x+=17+(float)(rng_.next()%9); } }
+  void input(const Input& in) override { if(over_||!in.dirSet) return; started_=true;
+    if(in.dir==DOWN){ duck_=650; if(y_>0.01f&&vy_>-22.0f) vy_=-22.0f; }
+    else if(y_<=0.01f){ vy_=23.0f; duck_=0; y_=0.02f; } }
+  void step(uint32_t dt) override { if(over_) return; acc_+=dt;
+    while(acc_>=16){ acc_-=16; if(!started_) continue; const float d=0.016f; t_+=16;
+      if(duck_>0) duck_-=16;
+      if(y_>0.0f){ y_+=vy_*d; vy_-=60.0f*d; if(y_<=0){ y_=0; vy_=0; } }
+      speed_+=0.22f*d; if(speed_>20.0f) speed_=20.0f; dist_+=speed_*d;
+      for(int i=0;i<3;i++){ Ob& o=o_[i]; o.x-=speed_*d; if(o.x+o.w<0){ const float f=farthest(); place(o,(f>31?f:31)+speed_*0.9f+(float)(rng_.next()%12)); score_++; } }
+      // body: columns 4..5; standing rows above ground 0..3, ducking 0..1
+      const int feet=(int)(y_+0.5f), top=feet+(ducking()?1:3);
+      for(int i=0;i<3;i++){ const Ob& o=o_[i]; const int ox=(int)floorf(o.x); if(ox>5||ox+o.w-1<4) continue; const int lo=o.bird?2:0, hi=o.bird?3:o.h-1; if(feet<=hi&&top>=lo){ over_=true; return; } } } }
+  void render(Frame& f) const override { f.clear();
+    const int G=14; for(int x=0;x<GW;x++) f.set(x,15,((x+(int)dist_)%7)==0?Px{40,28,14}:Px{110,76,34});
+    for(int i=0;i<3;i++){ const Ob& o=o_[i]; const int ox=(int)floorf(o.x);
+      if(o.bird){ const bool up=((t_/180u)&1u)!=0; for(int k=0;k<3;k++) f.set(ox+k,G-2,{255,70,70}); f.set(ox+1,up?G-3:G-1,{255,150,150}); }
+      else for(int k=0;k<o.w;k++) for(int j=0;j<o.h-(k?1:0);j++) f.set(ox+k,G-j,{0,200,60}); }
+    const int feet=(int)(y_+0.5f); const Px c={235,235,235};
+    if(ducking()){ for(int x=3;x<=6;x++) f.set(x,G,c); for(int x=5;x<=7;x++) f.set(x,G-1,c); f.set(7,G-1,{40,40,40}); }
+    else { const bool leg=((t_/110u)&1u)!=0; const int b=G-feet; if(y_>0.01f){ f.set(4,b,c); f.set(5,b,c); } else f.set(leg?4:5,b,c);
+      f.set(3,b-2,c); f.set(4,b-1,c); f.set(5,b-1,c); f.set(4,b-2,c); f.set(5,b-2,c); f.set(5,b-3,c); f.set(6,b-3,c); } }
+  bool over() const override { return over_; }
+  uint16_t score() const override { return score_; }
+  uint16_t extra() const override { return score_; }
+};
+
+// ---- Tron light cycles: walls and every trail are fatal; first to 3 rounds. P2 is the computer unless a second player joined.
+class Tron : public Game {
+  uint8_t g_[GH][GW]; int8_t x_[2],y_[2]; Dir d_[2],pe_[2]; uint16_t sc_[2]; uint8_t win_,crash_; bool over_,h2_; uint32_t acc_; int32_t pause_,ready_; Rng rng_; uint16_t seen_[GH*GW]; uint16_t stamp_;
+  static void ahead(Dir d,int& x,int& y){ if(d==UP)y--; else if(d==DOWN)y++; else if(d==LEFT)x--; else x++; }
+  bool free_(int x,int y) const { return x>=0&&x<GW&&y>=0&&y<GH&&!g_[y][x]; }
+  int room(int x,int y){ if(!free_(x,y)) return 0; static uint16_t q[GH*GW]; if(!++stamp_){ memset(seen_,0,sizeof(seen_)); stamp_=1; } int h=0,t=0; q[t++]=(uint16_t)(y*GW+x); seen_[y*GW+x]=stamp_;
+    while(h<t){ const int cx=q[h]%GW,cy=q[h]/GW; h++; for(int k=0;k<4;k++){ int nx=cx,ny=cy; ahead((Dir)k,nx,ny); if(free_(nx,ny)&&seen_[ny*GW+nx]!=stamp_){ seen_[ny*GW+nx]=stamp_; q[t++]=(uint16_t)(ny*GW+nx); } } } return t; }
+  void think(){ int best=-1; Dir pick=d_[1];
+    for(int k=0;k<4;k++){ const Dir d=(Dir)k; if(((d+2)&3)==d_[1]) continue; int nx=x_[1],ny=y_[1]; ahead(d,nx,ny); if(!free_(nx,ny)) continue;
+      int v=room(nx,ny)*8+(d==d_[1]?5:0)+(int)(rng_.next()%7); if((rng_.next()%14)==0) v+=40; if(v>best){ best=v; pick=d; } }
+    pe_[1]=pick; }
+  void round(){ memset(g_,0,sizeof(g_)); for(int p=0;p<2;p++){ x_[p]=p?25:6; y_[p]=(int8_t)(p?10:5); d_[p]=pe_[p]=p?LEFT:RIGHT; g_[y_[p]][x_[p]]=(uint8_t)(p+1); } crash_=0; pause_=0; ready_=700; acc_=0; }
+ public:
+  void reset(uint32_t seed) override { rng_.s=seed?seed:1; sc_[0]=sc_[1]=0; win_=0; over_=false; h2_=false; stamp_=0; memset(seen_,0,sizeof(seen_)); round(); }
+  void input(const Input& in) override { h2_=in.p2human; if(in.dirSet&&in.dir<=LEFT&&((in.dir+2)&3)!=d_[0]) pe_[0]=in.dir; if(h2_&&in.dir2Set&&in.dir2<=LEFT&&((in.dir2+2)&3)!=d_[1]) pe_[1]=in.dir2; }
+  void step(uint32_t dt) override { if(over_) return;
+    if(pause_>0){ pause_-=(int32_t)dt; if(pause_<=0){ if(sc_[0]>=3||sc_[1]>=3){ over_=true; win_=sc_[0]>sc_[1]?1:2; } else round(); } return; }
+    if(ready_>0){ ready_-=(int32_t)dt; return; }
+    acc_+=dt; while(acc_>=110&&!pause_){ acc_-=110; if(!h2_) think(); int nx[2],ny[2]; bool dead[2];
+      for(int p=0;p<2;p++){ d_[p]=pe_[p]; nx[p]=x_[p]; ny[p]=y_[p]; ahead(d_[p],nx[p],ny[p]); dead[p]=!free_(nx[p],ny[p]); }
+      if(nx[0]==nx[1]&&ny[0]==ny[1]) dead[0]=dead[1]=true;
+      for(int p=0;p<2;p++) if(!dead[p]){ x_[p]=(int8_t)nx[p]; y_[p]=(int8_t)ny[p]; g_[y_[p]][x_[p]]=(uint8_t)(p+1); }
+      if(dead[0]||dead[1]){ crash_=(uint8_t)((dead[0]?1:0)|(dead[1]?2:0)); if(crash_==1) sc_[1]++; else if(crash_==2) sc_[0]++; pause_=1600; } } }
+  void render(Frame& f) const override { f.clear();
+    for(int y=0;y<GH;y++)for(int x=0;x<GW;x++) if(g_[y][x]) f.set(x,y,g_[y][x]==1?Px{0,110,230}:Px{220,90,0});
+    for(int p=0;p<2;p++){ const bool hit=(crash_>>p)&1; f.set(x_[p],y_[p],hit?(((pause_/150)&1)?Px{255,0,0}:Px{255,255,255}):(p?Px{255,220,150}:Px{170,230,255})); }
+    if(pause_>0){ drawNum(f,9,5,sc_[0],1,{120,200,255},false); drawNum(f,20,5,sc_[1],1,{255,190,110},false); } }
+  bool over() const override { return over_; }
+  uint16_t score() const override { return sc_[0]; }
+  uint16_t score2() const override { return sc_[1]; }
+  uint8_t winner() const override { return over_?win_:0; }
+};
 } // namespace hbnf

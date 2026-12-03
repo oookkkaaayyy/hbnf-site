@@ -1,9 +1,9 @@
 #!/bin/bash
-# Rebuild cart firmware g161 from the saved copies on the Mac. Builds only, never flashes.
+# Rebuild cart firmware g162 from the saved copies on the Mac. Builds only, never flashes.
 # Usage: bash rebuild_cart_fw.sh [output_dir]   (default ~/local-roots/work/rebuild_check)
 # Needs ~/pio_venv, internet on first run, about 2 GB free. Next version: change V and TREE.
 set -euo pipefail
-V=g161
+V=g162
 W=$HOME/local-roots/work
 TREE=$W/layers/b160_tree_20261202.tgz
 OUT=${1:-$W/rebuild_check}
