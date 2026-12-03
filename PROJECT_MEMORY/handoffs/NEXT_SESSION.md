@@ -1,7 +1,7 @@
-# NEXT SESSION HANDOFF (2026-12-03 14:15, three games). The only current entry. Older: NEXT_SESSION_ARCHIVE_20261203.md.
-LIVE: hbnf-arcade 62c35d5e (7a16598, asset v126): Connect Four, Dino Run, Tron added. Rollback work/hbnf-arcade/worker_prev_7a16598.js.
-PENDING (needs Mac on cart Wi-Fi, cart powered): bash ~/local-roots/work/cart_update_g162.sh (flashes g162, publishes relay and Opal 7a16598). Rollback fw_g161.bin; Opal backup is made by publish.sh. Cart now g161, relay and Opal 9920589.
-Owner asked to hear other viable games after this.
+# NEXT SESSION HANDOFF (2026-12-03 15:05, air hockey, putting, lander). The only current entry. Older: NEXT_SESSION_ARCHIVE_20261203.md.
+LIVE: hbnf-arcade 09737e0a (b14a7ec, asset v127): adds Air Hockey, Putting, Lunar Lander. Rollback work/hbnf-arcade/worker_prev_b14a7ec.js.
+PENDING (owner will do when cart is home; Mac on cart Wi-Fi, cart powered): bash ~/local-roots/work/cart_update_g163.sh (flashes g163, publishes relay and Opal b14a7ec). Rollback fw_g161.bin. Cart now g161, relay and Opal 9920589. Do not run the old g162 script.
+Owner skipped all other game ideas.
 Guard speed, cleanup and records tasks: done. Do not redo.
 Open:
 1. Owner grading of the new arcade controls, overhaul and challenges.

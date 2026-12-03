@@ -309,5 +309,6 @@ Good Work additions 2026-12-03: source commit d6d48f81476da98505db67d6fa2ac1901e
 
 - Arcade games (2026-12-03): 12 phone cabinets incl. Connect Four, Dino Run, Tron. Source mc_v3/games/src/hbnf_games.h, cart usermod mc_v3/firmware_g162. Mac: work/layers/fw_g162.bin, g162.cpp, g162_games.h, work/cart_update_g162.sh, work/_mc/mc_src_7a16598.tgz.
 
+- Arcade games (2026-12-03 15:05): 15 phone cabinets; cart source mc_v3/firmware_g163. Mac: work/layers/fw_g163.bin, work/cart_update_g163.sh, work/rebuild_cart_fw.sh (g163).
 
 - Good Work Site v122 (2026-12-03): checkout `/Users/andrew/.codex/.chatgpt-projects/g-p-6aa4656e6420819185a9a4110f030be6/becca-site`; source commit `e7c2040b765d78677bba989a66aa51f4bf295154`; deployment `appgdep_6b11f0ef4e38819199b9be99274e9453`; saved version `appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_1bee643d1880819185af290972727d46`; rollback v121 saved version `appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_9444cd6f3a88819193cff732e224689c`. Frontend files: `src.jsx`, `style.css`, `content-engine.js`, `content-engine.test.js`. No secrets or new backend objects.

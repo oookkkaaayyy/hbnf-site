@@ -581,5 +581,6 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 
 2026-12-03 Three new games built, published to phone arcade, cart update staged (see LEDGER).
 
+2026-12-03 15:05 PT DONE: Air Hockey, Putting, Lunar Lander LIVE on phone arcade (PR 603, b14a7ec, worker 09737e0a-c317-4a87-becb-29addf0a11bf, asset v127, rollback work/hbnf-arcade/worker_prev_b14a7ec.js). Cart firmware g163 BUILT, NOT FLASHED (work/layers/fw_g163.bin md5 eee184fccc8e55f1f7e739e20b51223a; install work/cart_update_g163.sh, which supersedes cart_update_g162.sh; rollback fw_g161). Owner skipped Missile Command and all other game ideas. Tested by emulated touch only; computer difficulty and cart 2-player not human-verified.
 
 2026-12-03 PT | Good Work | Completed document UX pass and deployed Site v122, source e7c2040b765d78677bba989a66aa51f4bf295154, deployment appgdep_6b11f0ef4e38819199b9be99274e9453. Updated legacy résumé experience parsing/formatting and document editor/export presentation. `npm test`: 110 passed; D&U-configured build passed; Word/PDF synthetic export and phone layout reviewed. Production custom domain loaded in Chrome and live Job / Prepare workspace opened. No user/account data or backend changes. Rollback v121 saved version appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_9444cd6f3a88819193cff732e224689c.
