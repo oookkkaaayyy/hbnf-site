@@ -539,3 +539,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 13:35 | Migration paused; reduce polling first; recheck usage and database memory | Claude
 2026-12-02 PT | Good Work sign-in recovery | An authenticated confirmed-email account without a Good Work profile receives a separate self-service profile; do not attach it to a staged or seeded profile | Andrew: "Fix now"
 2026-12-02 17:30 PT | Owner: white bars still on the Matrix, fix now (at course) | Andrew
+2026-12-02 PT | Good Work admin activity | Andrew requested an owner view of any account’s sign-in and setup status; show account-level status, never private résumé/document contents | Andrew: "Rebuild the site such that I CAN, as admin, check in on the status/activity of any account"
