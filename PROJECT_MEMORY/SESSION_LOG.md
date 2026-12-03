@@ -559,3 +559,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-02 23:30 PT | Codex | Evaluated 14-in lid and 18-in transport limit against loaded 9-12-disc pouch. Dual serial forward/back folding risks pouch collision. Short lower post + single pinned midmast fold is current tradeoff candidate for ruggedness and speed; compact 9x6x9 MVP Cell 10-14-disc bag and reinforced support researched. Grip pointing up no longer disqualifies alternatives. No physical fit or mount interface verified, no spending/fabrication.
 
 2026-12-03 | Claude | Arcade lobby overhaul built and guarded; publish pending Mac folder access.
+
+2026-12-03 | Claude | Published arcade lobby 9920589 (arcade, relay, Opal) via Mac runner; recorded owner rules on cleanup and test speed; next chat: guard speed and cleanup.

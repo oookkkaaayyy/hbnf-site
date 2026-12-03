@@ -1,3 +1,7 @@
+# NEXT SESSION HANDOFF (2026-12-03 00:40 PT). Newest entry; supersedes all below.
+Arcade lobby overhaul LIVE (9920589, hbnf-arcade 4526a1a4), awaiting owner grading. The earlier 'not published' entry below is closed.
+OPEN FIRST: handoffs/TASK_guard_speed_and_cleanup.md. Still open from before: iPhone push unverified; Cloudflare request count and Supabase memory check; Supabase restriction 12-09; Glow round 12-08.
+
 # NEXT SESSION HANDOFF (2026-12-03 01:30 PT). Newest entry; supersedes arcade items below.
 Arcade lobby overhaul: branch arcade-lobby / its PR. NOT published (live still be052e0, hbnf-arcade fb6b55e5). To publish: with Mac ~/local-roots connected, run python3 mc_v3/games/worker.py on the merge commit, wrangler deploy from work/hbnf-arcade, then mc_v3/publish.sh for relay and Opal (pattern agent/mac_done/pub_be052e0.sh, asset version 124). Verify live, then record versions.
 

@@ -46,3 +46,7 @@ Before doing anything in this project, read the private GitHub repo oookkkaaayyy
 - Player names (repeated, nonnegotiable): every internal system (HBNF, Matrix, Mission Control, any) shows the established league name for a known player, never a UDisc username or handle. A new player shows their real first name, plus last initial if that first name is taken. Resolve only through hbnf_league_name(s) and playerAliases.
 - Live casual round: the map defaults to the hole after the hole most recently scored for that viewer.
 - Arcade: menu button only in the header (no Cart or Round pills); no empty panels; games must match their originals in difficulty, progression and scoring and be intuitive on every control surface.
+
+## Cleanup and speed (Andrew, 2026-12-03, standing)
+- Every run ends by deleting what it finds is truly no longer useful, everywhere it lives (Mac, Drive, repo branches, other stores). Truly no longer useful means nothing unique: it is reproducible or held elsewhere, and is not a current rollback, secret, or the only copy. Log what was deleted. No automated step may erase data except where deletion is the intent.
+- Verification must be fast. Do not repeat full test matrices while iterating; test what changed.
