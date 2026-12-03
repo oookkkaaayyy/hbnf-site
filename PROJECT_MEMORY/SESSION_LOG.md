@@ -561,3 +561,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-03 | Claude | Arcade lobby overhaul built and guarded; publish pending Mac folder access.
 
 2026-12-03 | Claude | Published arcade lobby 9920589 (arcade, relay, Opal) via Mac runner; recorded owner rules on cleanup and test speed; next chat: guard speed and cleanup.
+
+2026-12-03 | Good Work | Published Site v113 (source 3ce1b3fe38d0d4b03f0bd7c1cd2394fbe9ea2fa3) and deployed job-search-ingest-public v10 on D&U, verify_jwt=true. Greenhouse public-board reader verified against Oula role 5499238008, including complete description and headings/lists on mobile-width live page. npm tests and D&U build passed; layout guard: 27 runs, 0 failures, 27 warnings. No account/profile/job data, messages, or applications changed. Rollback: Site v112 saved version appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_60fddec7472c8191a704634a11423254; Edge v9.
