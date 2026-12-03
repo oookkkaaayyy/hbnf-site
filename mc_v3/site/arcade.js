@@ -19,7 +19,7 @@ var GAMES=[
 {k:'snake',n:'Snake',d:'Eat the dots. Don’t hit a wall or yourself.',a:['Solo',0],b:['2 players','snake2'],how:'Swipe to steer',g1:'Eat the dots. A wall or your own tail ends the game.',g2:'Eat the dots. Hit a wall or a snake and you lose.'},
 {k:'pong',n:'Pong',d:'Bounce the ball past your opponent.',a:['Vs CPU',0,1],b:['2 players',0],how:'Slide up and down',g1:'First to 11 wins.',g2:'First to 11 wins.'},
 {k:'breakout',n:'Breakout',d:'Clear the bricks with the ball.',a:['Solo',0],b:['2 players','breakout2'],how:'Slide left and right',g1:'Clear two walls. You get 3 balls.',g2:'Most points wins. 3 balls.'},
-{k:'tetris',n:'Tetris',d:'Stack the pieces to clear rows.',a:['Solo',0],b:['2 players','tetris2'],how:'Swipe to move, tap to rotate, flick down to drop',g1:'Clear rows. The game ends when the stack tops out.',g2:'First to top out loses.'},
+{k:'tetris',n:'Tetris',d:'Stack the pieces to clear rows.',a:['Solo',0],b:['2 players','tetris2'],how:'Swipe to move or lower, tap to rotate',g1:'Clear rows. The game ends when the stack tops out.',g2:'First to top out loses.'},
 {k:'invaders',n:'Invaders',d:'Shoot the invaders before they land.',a:['Solo',0],b:['2 players','invaders2'],how:'Slide left and right. Your cannon fires by itself',g1:'Clear every wave. 3 lives.',g2:'Most points wins. 3 lives shared.'},
 {k:'frogger',n:'Frogger',d:'Cross the road and the river to reach home.',a:['Solo',0],b:['Solo','frogger'],solo:1,how:'Swipe to hop',g1:'Fill all five homes. 3 lives, 30 seconds each.',g2:''},
 {k:'flappy',n:'Flappy',d:'Tap to fly through the gaps.',a:['Solo',0],b:['2 players','flappy2'],how:'Tap anywhere',g1:'Each pipe is one point.',g2:'First bird to crash loses.'}];
@@ -112,7 +112,7 @@ function surface(){
  h('<div class="center"></div>');
  if(SURF)return;
  var el=document.createElement('div');el.className='surf';
- el.innerHTML='<div class="sg" id="sg">'+(gi&&!L?gi.how+' · '+(S.n>1?gi.g2:gi.g1):'')+'</div><button class="qx" id="qx" aria-label="'+(L?'Quit':'Hold to quit')+'"><svg viewBox="0 0 36 36"><circle class="qb" cx="18" cy="18" r="15"/><circle class="qp" id="qp" cx="18" cy="18" r="15"/></svg><span>'+(L?'Quit':'Hold to quit')+'</span></button>';
+ el.innerHTML='<div class="sg" id="sg">'+(gi?(L?gi.how:gi.how+' · '+(S.n>1?gi.g2:gi.g1)):'')+'</div><button class="qx" id="qx" aria-label="'+(L?'Quit':'Hold to quit')+'"><svg viewBox="0 0 36 36"><circle class="qb" cx="18" cy="18" r="15"/><circle class="qp" id="qp" cx="18" cy="18" r="15"/></svg><span>'+(L?'Quit':'Hold to quit')+'</span></button>';
  (L?L.pad():document.body).appendChild(el);document.documentElement.classList.add('playing');
  var obj={el:el},fadeT=setTimeout(function(){var s=document.getElementById('sg');if(s)s.classList.add('off')},3500),offs=[];SURF=obj;
  function on(t,e,f,o){t.addEventListener(e,f,o);offs.push(function(){t.removeEventListener(e,f,o)})}
@@ -125,22 +125,25 @@ function surface(){
  function qup(e){if(e){e.preventDefault();e.stopPropagation()}if(qraf)qend()}
  qx.addEventListener('touchstart',qdown,{passive:false});qx.addEventListener('touchend',qup,{passive:false});qx.addEventListener('touchcancel',qup,{passive:false});
  qx.addEventListener('mousedown',qdown);qx.addEventListener('mouseup',qup);qx.addEventListener('mouseleave',qup);qx.addEventListener('click',function(e){e.preventDefault();e.stopPropagation()});
+ if(g==='tetris'||g==='tetris2'){var qd=document.createElement('button');qd.className='qd';qd.id='qd';qd.textContent='Drop';el.appendChild(qd);var qdt=0;
+  var hard=function(e){e.preventDefault();e.stopPropagation();if(e.type==='mousedown'&&Date.now()-qdt<800)return;if(e.type==='touchstart')qdt=Date.now();send('in','d=x')};
+  qd.addEventListener('touchstart',hard,{passive:false});qd.addEventListener('mousedown',hard);['touchmove','touchend','click'].forEach(function(n){qd.addEventListener(n,function(e){e.preventDefault();e.stopPropagation()},{passive:false})})}
  /* gestures */
  var sx=0,sy=0,lx=0,ly=0,t0=0,moved=0,acc=0,dropped=0,pos=(g==='pong')?7.5:15.5,lastT=-1,lastSend=0;
  var trail=0;function sendT(){var v=Math.round(pos);if(v===lastT)return;var n=Date.now();if(n-lastSend<35){if(!trail)trail=setTimeout(function(){trail=0;sendT()},40);return}lastSend=n;lastT=v;send('in','t='+v)}
  function pt(e){return e.touches?e.touches[0]:(e.changedTouches?e.changedTouches[0]:e)}
- function start(e){if(e.target.closest&&e.target.closest('#qx'))return;var t=pt(e);if(!t)return;sx=lx=t.clientX;sy=ly=t.clientY;t0=Date.now();moved=0;acc=0;dropped=0;if(g==='flappy'||g==='flappy2')send('in','d=u')}
+ function start(e){if(e.target.closest&&e.target.closest('#qx,#qd'))return;var t=pt(e);if(!t)return;sx=lx=t.clientX;sy=ly=t.clientY;t0=Date.now();moved=0;acc=0;dropped=0;if(g==='flappy'||g==='flappy2')send('in','d=u')}
  function move(e){if(e.cancelable)e.preventDefault();if(!t0)return;var t=pt(e);if(!t)return;var dx=t.clientX-lx,dy=t.clientY-ly,W=(L?window.innerWidth:el.clientWidth)||360,H=(L?window.innerHeight:el.clientHeight)||640;moved=Math.max(moved,Math.abs(t.clientX-sx)+Math.abs(t.clientY-sy));
-  if(g==='snake'||g==='snake2'||g==='frogger'){var ax=t.clientX-sx,ay=t.clientY-sy;if(Math.max(Math.abs(ax),Math.abs(ay))>=22){send('in','d='+(Math.abs(ax)>Math.abs(ay)?(ax>0?'r':'l'):(ay>0?'d':'u')));sx=t.clientX;sy=t.clientY}}
+  if(g==='snake'||g==='snake2'||g==='frogger'){var ax=t.clientX-sx,ay=t.clientY-sy;if(Math.max(Math.abs(ax),Math.abs(ay))>=22&&!(g==='frogger'&&dropped)){if(g==='frogger')dropped=1;send('in','d='+(Math.abs(ax)>Math.abs(ay)?(ax>0?'r':'l'):(ay>0?'d':'u')));sx=t.clientX;sy=t.clientY}}
   else if(g==='pong'){pos=Math.max(0,Math.min(15,pos+dy*15/(H*0.42)));sendT()}
   else if(g==='breakout'||g==='breakout2'||g==='invaders'||g==='invaders2'){pos=Math.max(0,Math.min(31,pos+dx*31/(W*0.62)));sendT()}
   else if(g==='tetris'||g==='tetris2'){acc+=dx;var step=Math.max(26,W/11);while(acc>=step){send('in','d=r');acc-=step}while(acc<=-step){send('in','d=l');acc+=step}
-   if(t.clientY-sy>Math.max(70,H*0.12)&&!dropped){dropped=1;send('in','d=d')}}
+   var row=Math.max(28,H/22);while(t.clientY-sy>=row){send('in','d=d');sy+=row}if(t.clientY<sy)sy=t.clientY}
   lx=t.clientX;ly=t.clientY}
- function end(){if(!t0)return;var tap=Date.now()-t0<260&&moved<12;t0=0;dropped=0;if(tap&&(g==='tetris'||g==='tetris2'||g==='frogger'))send('in','d=u')}
+ function end(){if(!t0)return;var tap=Date.now()-t0<300&&moved<22;t0=0;dropped=0;if(tap&&(g==='tetris'||g==='tetris2'||g==='frogger'))send('in','d=u')}
  on(el,'touchstart',start,{passive:true});on(el,'touchmove',move,{passive:false});on(el,'touchend',end,{passive:true});on(el,'touchcancel',end,{passive:true});
  var md=0,tt=0;on(el,'touchstart',function(){tt=Date.now()},{passive:true});on(el,'mousedown',function(e){if(Date.now()-tt<800)return;md=1;start(e)});on(window,'mousemove',function(e){if(md)move(e)});on(window,'mouseup',function(){if(md){md=0;end()}});
- on(window,'keydown',function(e){var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',' ':'u'}[e.key];if(!m)return;e.preventDefault();send('in','d='+m)})}
+ on(window,'keydown',function(e){var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',' ':(g==='tetris'||g==='tetris2')?'x':'u'}[e.key];if(!m)return;e.preventDefault();send('in','d='+m)})}
 function mkres(quit){
  var base=gname(),n=S.n,me=Math.max(0,S.me),mine=me===1?S.p2:S.p1,opp=me===1?S.p1:S.p2,dur=Math.max(3,Math.round((Date.now()-playStart)/1000)),m='solo',r='solo';
  if(base==='pong'&&n===1){m='cpu';mine=S.p1;opp=S.p2;r=S.w===1?'win':S.w===2?'loss':'draw'}
@@ -231,6 +234,7 @@ function draw(){
  if(m==='c'||m==='l'||m==='r')playStart=0;
  if(m==='o'&&playStart){var r=mkres(false);CR=r;playStart=0;if(P)submit(r,P.name)}
  if(m==='m')playStart=0;
+ var on_=m==='c'||m==='p'||m==='o';if(document.body.classList.contains('mxon')!==on_){document.body.classList.toggle('mxon',on_);window.dispatchEvent(new Event('resize'))}
  var k=m+(m==='m'?S.s+':'+S.g+':'+S.me+':'+view+':'+(P?P.name:'-'):m==='l'?S.b:m==='r'?(S.r|0):m==='c'?Math.ceil(S.cd/1000):m==='p'?S.g+':'+playId:S.w+':'+S.p1+':'+playId+':'+(S.r|0));
  var md=m==='m'&&view==='lb'?'lb':m;
  if(sig===k&&mode===md)return;

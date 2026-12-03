@@ -1,5 +1,6 @@
 /* Phone arcade: matrix on top, the control pad directly below it. */
-#mxw{flex:none;display:flex;justify-content:center}
+#mxw{flex:none;display:none;justify-content:center}
+body.mxon #mxw{display:flex}
 #mx{display:block;width:100%;max-width:calc(52vh * 2);height:auto;background:#000;border-radius:8px;border:1px solid var(--line)}
 #stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:.6em}
 #stage .surf{position:absolute;top:0;left:0;right:0;bottom:0;z-index:5;border-radius:var(--r);border:1px solid var(--line)}
@@ -15,11 +16,14 @@
 .names{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(7em,1fr));grid-auto-rows:minmax(var(--tap),auto);gap:.4em;align-content:start}
 .names .btn{height:auto;min-height:var(--tap);padding:.2em .4em;min-width:0;overflow-wrap:anywhere}
 @media (orientation:landscape){
- .app{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:.8em}
+ body.mxon .app{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:.8em}
  .bar{grid-column:1/-1}#mxw{align-items:center;min-height:0}#mx{max-height:100%;max-width:100%}
- .games{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr)}
+ .games{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr)}
  .game{flex-direction:column}.trio{grid-template-columns:1fr 1fr!important}}
 .mh .wn{white-space:normal;overflow-wrap:anywhere;min-width:0}
 .qx{color:#b8a488!important;width:5.6em!important;height:5.6em!important;font-size:.85em!important}.qx span{font-size:13px!important}
 .qx svg{top:0;left:0}
 .bar h1 a{display:inline-flex;align-items:center;min-height:var(--tap);color:inherit;text-decoration:none}
+.mh{flex-wrap:wrap}.mh .who{flex:1 1 11em;flex-wrap:wrap}.mh .wn{flex:0 0 auto;max-width:100%;overflow-wrap:normal}
+.games .btn{min-width:0;padding-left:.25em;padding-right:.25em;font-size:.92em}
+.games{grid-auto-rows:minmax(min-content,11.5em);align-content:start}
