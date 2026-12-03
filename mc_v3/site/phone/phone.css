@@ -32,3 +32,11 @@ body.mxon #mxw{display:flex}
 @media (orientation:landscape){.games{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (orientation:landscape) and (max-height:520px){.game .gi{display:none}.gt{font-size:.9em}}
 body.mxon .hud{font-size:1.1em}
+#mxw{touch-action:none}
+/* landscape racing controls: one thumb on each edge, the picture between them */
+@media (orientation:landscape) and (pointer:coarse){
+ body.hpon #mxw{position:fixed;left:27vw;right:27vw;top:0;bottom:0;z-index:90;align-items:center;pointer-events:none}
+ body.hpon #stage .surf.hp{position:fixed;inset:0;border:0;border-radius:0;z-index:85}
+ body.hpon #stage .hpad{top:5.1em}
+ body.hpon .hl,body.hpon .hr{flex:none;width:calc(27vw - .9em - env(safe-area-inset-left))}
+}

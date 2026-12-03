@@ -2128,7 +2128,7 @@ static void hbnfGameApply(uint32_t cid,char d,bool hasAxis,int8_t axis,uint32_t 
 static void hbnfGameStatus(uint32_t cid,char* out,size_t n){
   portENTER_CRITICAL(&hbnfGameMux);
   const uint8_t st=hbnfGSt,gid=hbnfGameId,need=hbnfGNeed; const int sl=hbnfGameSlotOf(cid); const bool a=hbnfGSlot[0]!=0||hbnfGLegacy,b=hbnfGSlot[1]!=0;
-  hbnf::Game* g=hbnfGame; const uint32_t cd=hbnfGCdMs; portEXIT_CRITICAL(&hbnfGameMux);
+  hbnf::Game* g=st>=3?hbnfGame:nullptr; const uint32_t cd=hbnfGCdMs;  // before reset() a game object holds no valid score portEXIT_CRITICAL(&hbnfGameMux);
   const uint32_t now=millis(); const int rem=(st==2)?(int)(HBNF_GAME_CD_MS>now-cd?HBNF_GAME_CD_MS-(now-cd):0):0;
   snprintf(out,n,"{\"s\":%u,\"g\":%u,\"n\":%u,\"a\":%u,\"b\":%u,\"me\":%d,\"p1\":%u,\"p2\":%u,\"w\":%u,\"cd\":%d,\"l\":%u,\"x\":%u,\"r\":%u,\"e\":%u}",st,gid,need,a?1:0,b?1:0,sl,g?(unsigned)g->points():0,g?(unsigned)g->score2():0,g?(unsigned)g->winner():0,rem,g?(unsigned)g->livesLeft():0,g?(unsigned)g->extra():0,(unsigned)hbnfGRdy,(unsigned)hbnfGSeed); }
 static bool hbnfGameCommand(JsonObjectConst g,uint32_t now){ // legacy JSON path (single unlabeled client)
@@ -2670,7 +2670,7 @@ class HbnfFoundationV1Usermod : public Usermod {
     h["transport"]="wled-native-ddp-unicast";
     h["effectId"]=foundationEffectId;
     h["scene"]=(uint8_t)c.scene;
-    h["vibe"]=(uint8_t)c.vibe;h["fw"]="g160";h["atime"]=hbnfAudioTime;h["virt"]=hbnfVirt;h["rfs"]=hbnfRealFs;h["rrv"]=(int)hbnfRealRv;h["subj"]=hbnfSubjectsOn;h["bpm"]=(int)(hbnf::beat().bpm+0.5f);h["beatConf"]=(int)(hbnf::beat().conf*100.0f);
+    h["vibe"]=(uint8_t)c.vibe;h["fw"]="g161";h["atime"]=hbnfAudioTime;h["virt"]=hbnfVirt;h["rfs"]=hbnfRealFs;h["rrv"]=(int)hbnfRealRv;h["subj"]=hbnfSubjectsOn;h["bpm"]=(int)(hbnf::beat().bpm+0.5f);h["beatConf"]=(int)(hbnf::beat().conf*100.0f);
     h["activeVibe"]=(uint8_t)runtime.resolvedVibe();
     h["motion"]=c.motion;
     h["audioResponse"]=c.audioResponse;
