@@ -246,3 +246,4 @@ DONE: g161 rebuilds from saved copies (build succeeds, not flashed; 1469440 vs 1
 
 ## 2026-12-03 arcade controls
 DONE: Dirt Track removed from arcade, stats and challenges UI (the code remains unused in cart g161; do not re-add). All nine games are gesture only; Grand Prix: hold = gas, slide = steer, pull down = brake, auto gears. Do not reintroduce button pads.
+2026-12-03 11:00 PT | Arcade | LIVE: hbnf-arcade 77ced2bd-fc5f-4308-831b-8bd8695c8fbc (source 9fe6d42, asset v125), verified: 9 cabinets, gesture play. Rollback work/hbnf-arcade/worker_prev_9fe6d42.js. NOT published: relay and Opal (Opal unreachable, Mac off the cart Wi-Fi); both still 9920589. Next: mc_v3/publish.sh work/_mc/mc_src_9fe6d42.tgz 9fe6d42cc... when on the cart Wi-Fi (gate already passed). Owner has not graded; gestures verified by emulated touch only.
