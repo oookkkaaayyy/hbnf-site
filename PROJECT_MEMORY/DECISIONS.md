@@ -77,3 +77,5 @@ Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
 2026-12-03 | Good Work search quality | A match is not considered fully vetted from its search title alone when the actual posting description cannot be read. Keep this limitation visible in project truth; do not claim verified relevance. Andrew authorized authenticated read-only search for QA; no job decisions or profile data may be changed.
 
 2026-12-03 | Good Work | Preserve v119 as current Site release and deploy Ashby/Lever public posting readers as D&U Edge v12 with JWT verification. Authenticated search is authorized only for read-only QA; no job decisions or profile data changes. Live search shows the reader works for Rula, but relevance/compensation accuracy remains unresolved; do not claim final rollout readiness.
+2026-12-03 10:21 PT | Arcade | Excitebike (Dirt Track) "comically terrible": fix or remove. Removed from the phone/web arcade: not reproducible legibly on 32x16 | Andrew / Claude judgment
+2026-12-03 10:30 PT | Arcade controls | Tap and slide anywhere, not on-screen buttons; all games | Andrew

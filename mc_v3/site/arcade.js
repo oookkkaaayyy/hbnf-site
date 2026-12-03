@@ -15,7 +15,6 @@ tetris:'<svg viewBox="0 0 32 32" fill="currentColor"><rect x="11" y="4" width="7
 invaders:'<svg viewBox="0 0 32 32" fill="currentColor"><rect x="6" y="6" width="6" height="4" rx="1"/><rect x="14" y="6" width="6" height="4" rx="1"/><rect x="22" y="6" width="4" height="4" rx="1"/><rect x="12" y="22" width="8" height="4" rx="1"/><rect x="15" y="18" width="2" height="3"/></svg>',
 frogger:'<svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="18" r="6"/><circle cx="12" cy="11" r="2.6"/><circle cx="20" cy="11" r="2.6"/><rect x="4" y="24" width="8" height="3" rx="1.5" opacity=".5"/><rect x="20" y="24" width="8" height="3" rx="1.5" opacity=".5"/></svg>',
 maze:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v22H4zM11 12v8M11 12h10M21 20h-4"/></svg>',
-moto:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="22" r="4"/><circle cx="24" cy="22" r="4"/><path d="M8 22l6-8h7l3 8M17 14l-2-5h-4"/></svg>',
 racer:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4L4 28M19 4l9 24M16 8v3M16 16v4M16 25v3"/></svg>',
 flappy:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="13" cy="16" r="4"/><path d="M24 4v7M24 21v7"/></svg>'};
 var GAMES=[
@@ -26,7 +25,6 @@ var GAMES=[
 {k:'invaders',n:'Invaders',d:'Shoot the invaders before they land.',a:['Solo',0],b:['2 players','invaders2'],how:'Slide left and right. Your cannon fires by itself',g1:'Clear every wave. 3 lives.',g2:'Most points wins. 3 lives shared.'},
 {k:'frogger',n:'Frogger',d:'Cross the road and the river to reach home.',a:['Solo',0],b:['Solo','frogger'],solo:1,how:'Swipe to hop',g1:'Fill all five homes. 3 lives, 30 seconds each.',g2:''},
 {k:'maze',n:'Night Maze',d:'',a:['Solo',0],b:['Solo','maze'],solo:1,how:'Swipe to steer',g1:'',g2:''},
-{k:'moto',n:'Dirt Track',d:'',a:['Solo',0],b:['Solo','moto'],solo:1,how:'',g1:'',g2:''},
 {k:'racer',n:'Grand Prix',d:'',a:['Solo',0],b:['Solo','racer'],solo:1,how:'',g1:'',g2:''},
 {k:'flappy',n:'Flappy',d:'Tap to fly through the gaps.',a:['Solo',0],b:['2 players','flappy2'],how:'Tap anywhere',g1:'Each pipe is one point.',g2:'First bird to crash loses.'}];
 var NAMES=['','snake','pong','breakout','tetris','flappy','snake2','tetris2','breakout2','flappy2','invaders','invaders2','frogger','maze','moto','racer'];
@@ -146,18 +144,18 @@ function cd(){var me=Math.max(0,S.me);hint('');h('<div class="center"><p class="
 
 /* ---------- play surface: full-screen touch pad, nothing to read, hold-to-quit ---------- */
 var SURF=null;
-function held_(){var g=gname();return g==='moto'||g==='racer'}
+function held_(){var g=gname();return g==='racer'}
 function killSurf(){document.body.classList.remove('hpon');if(SURF){if(SURF.cleanup)SURF.cleanup();if(SURF.el.parentNode)SURF.el.parentNode.removeChild(SURF.el);SURF=null}document.documentElement.classList.remove('playing')}
 function surface(){
  var g=gname(),gi=ginfo();hint('');
  h('<div class="center"></div>');
  if(SURF)return;
  var el=document.createElement('div');el.className='surf';
- el.innerHTML='<div class="hud" id="hud"></div><div class="sg" id="sg">'+(gi?(L?gi.how:gi.how+' · '+(S.n>1?gi.g2:gi.g1)):'')+'</div><button class="qx" id="qx" aria-label="'+(L?'Quit':'Hold to quit')+'"><svg viewBox="0 0 36 36"><circle class="qb" cx="18" cy="18" r="15"/><circle class="qp" id="qp" cx="18" cy="18" r="15"/></svg><span>'+(L?'Quit':'Hold to quit')+'</span></button>';
+ el.innerHTML='<div class="hud" id="hud"></div><button class="qx" id="qx" aria-label="'+(L?'Quit':'Hold to quit')+'"><svg viewBox="0 0 36 36"><circle class="qb" cx="18" cy="18" r="15"/><circle class="qp" id="qp" cx="18" cy="18" r="15"/></svg><span>'+(L?'Quit':'Hold to quit')+'</span></button>';
  (L?L.pad():document.body).appendChild(el);document.documentElement.classList.add('playing');
- var obj={el:el},fadeT=setTimeout(function(){var s=document.getElementById('sg');if(s)s.classList.add('off')},3500),offs=[];SURF=obj;
+ var obj={el:el},offs=[];SURF=obj;
  function on(t,e,f,o){t.addEventListener(e,f,o);offs.push(function(){t.removeEventListener(e,f,o)})}
- obj.cleanup=function(){clearTimeout(fadeT);clearTimeout(trail);offs.forEach(function(f){f()})};
+ obj.cleanup=function(){clearTimeout(trail);offs.forEach(function(f){f()})};
  /* hold to quit: a 1.6 s press on a small corner target; releasing cancels */
  var qx=el.querySelector('#qx'),qp=el.querySelector('#qp'),qs=0,qraf=0,CIRC=94.25;
  function qstep(){var p=Math.min(1,(Date.now()-qs)/1600);qp.style.strokeDashoffset=String(CIRC*(1-p));if(p>=1){qend();quit();return}qraf=requestAnimationFrame(qstep)}
@@ -166,15 +164,17 @@ function surface(){
  function qup(e){if(e){e.preventDefault();e.stopPropagation()}if(qraf)qend()}
  qx.addEventListener('touchstart',qdown,{passive:false});qx.addEventListener('touchend',qup,{passive:false});qx.addEventListener('touchcancel',qup,{passive:false});
  qx.addEventListener('mousedown',qdown);qx.addEventListener('mouseup',qup);qx.addEventListener('mouseleave',qup);qx.addEventListener('click',function(e){e.preventDefault();e.stopPropagation()});
- if(g==='tetris'||g==='tetris2'){var qd=document.createElement('button');qd.className='qd';qd.id='qd';qd.textContent='Drop';el.appendChild(qd);var qdt=0;
-  var hard=function(e){e.preventDefault();e.stopPropagation();if(e.type==='mousedown'&&Date.now()-qdt<800)return;if(e.type==='touchstart')qdt=Date.now();send('in','d=x')};
-  qd.addEventListener('touchstart',hard,{passive:false});qd.addEventListener('mousedown',hard);['touchmove','touchend','click'].forEach(function(n){qd.addEventListener(n,function(e){e.preventDefault();e.stopPropagation()},{passive:false})})}
- if(g==='moto'||g==='racer'){holdPad(el,g,on);if(L){document.body.classList.add('hpon');window.dispatchEvent(new Event('resize'))}return}
+ /* no buttons: tap and slide anywhere. Faint marks show which gestures a game takes. */
+ var base=g.replace('2',''),max=base==='pong'?15:31;
+ var marks={snake:'udlr',maze:'udlr',frogger:'udlro',tetris:'dlrt',pong:'ud',breakout:'lr',invaders:'lr',flappy:'o',racer:'dlro'}[base]||'';
+ var gm=document.createElement('div');gm.className='gm';gm.setAttribute('aria-hidden','true');
+ gm.innerHTML=marks.split('').map(function(m){return '<i class="g-'+m+'">'+{u:'▲',d:base==='tetris'?'⤓':'▼',l:'◀',r:'▶',o:'●',t:'⟳'}[m]+'</i>'}).join('');el.appendChild(gm);
+ if(g==='racer'){drive(el,on);if(L){document.body.classList.add('hpon');window.dispatchEvent(new Event('resize'))}return}
  /* gestures */
- var sx=0,sy=0,lx=0,ly=0,t0=0,moved=0,acc=0,dropped=0,pos=(g==='pong')?7.5:15.5,lastT=-1,lastSend=0;
+ var sx=0,sy=0,lx=0,ly=0,fy0=0,t0=0,moved=0,acc=0,dropped=0,pos=(g==='pong')?7.5:15.5,lastT=-1,lastSend=0;
  var trail=0;function sendT(){var v=Math.round(pos);if(v===lastT)return;var n=Date.now();if(n-lastSend<35){if(!trail)trail=setTimeout(function(){trail=0;sendT()},40);return}lastSend=n;lastT=v;send('in','t='+v)}
  function pt(e){return e.touches?e.touches[0]:(e.changedTouches?e.changedTouches[0]:e)}
- function start(e){if(e.target.closest&&e.target.closest('#qx,#qd'))return;var t=pt(e);if(!t)return;sx=lx=t.clientX;sy=ly=t.clientY;t0=Date.now();moved=0;acc=0;dropped=0;if(g==='flappy'||g==='flappy2')send('in','d=u')}
+ function start(e){if(e.target.closest&&e.target.closest('#qx'))return;var t=pt(e);if(!t)return;sx=lx=t.clientX;sy=ly=fy0=t.clientY;t0=Date.now();moved=0;acc=0;dropped=0;if(g==='flappy'||g==='flappy2')send('in','d=u')}
  function move(e){if(e.cancelable)e.preventDefault();if(!t0)return;var t=pt(e);if(!t)return;var dx=t.clientX-lx,dy=t.clientY-ly,W=(L?window.innerWidth:el.clientWidth)||360,H=(L?window.innerHeight:el.clientHeight)||640;moved=Math.max(moved,Math.abs(t.clientX-sx)+Math.abs(t.clientY-sy));
   if(g==='snake'||g==='snake2'||g==='frogger'||g==='maze'){var ax=t.clientX-sx,ay=t.clientY-sy;if(Math.max(Math.abs(ax),Math.abs(ay))>=22&&!(g==='frogger'&&dropped)){if(g==='frogger')dropped=1;send('in','d='+(Math.abs(ax)>Math.abs(ay)?(ax>0?'r':'l'):(ay>0?'d':'u')));sx=t.clientX;sy=t.clientY}}
   else if(g==='pong'){pos=Math.max(0,Math.min(15,pos+dy*15/(H*0.42)));sendT()}
@@ -182,7 +182,7 @@ function surface(){
   else if(g==='tetris'||g==='tetris2'){acc+=dx;var step=Math.max(26,W/11);while(acc>=step){send('in','d=r');acc-=step}while(acc<=-step){send('in','d=l');acc+=step}
    var row=Math.max(28,H/22);while(t.clientY-sy>=row){send('in','d=d');sy+=row}if(t.clientY<sy)sy=t.clientY}
   lx=t.clientX;ly=t.clientY}
- function end(){if(!t0)return;var tap=Date.now()-t0<300&&moved<22;t0=0;dropped=0;if(tap&&(g==='tetris'||g==='tetris2'||g==='frogger'))send('in','d=u')}
+ function end(e){if(!t0)return;var tap=Date.now()-t0<300&&moved<22;var t=e&&(e.changedTouches?e.changedTouches[0]:e.clientY!==undefined?e:null);if(t&&(g==='tetris'||g==='tetris2')&&Date.now()-t0<320){var fy=t.clientY-fy0,fx=Math.abs(t.clientX-sx);if(fy>70&&fy>2*fx)send('in','d=x')}t0=0;dropped=0;if(tap&&(g==='tetris'||g==='tetris2'||g==='frogger'))send('in','d=u')}
  on(el,'touchstart',start,{passive:true});on(el,'touchmove',move,{passive:false});on(el,'touchend',end,{passive:true});on(el,'touchcancel',end,{passive:true});
  var md=0,tt=0;on(el,'touchstart',function(){tt=Date.now()},{passive:true});on(el,'mousedown',function(e){if(Date.now()-tt<800)return;md=1;start(e)});on(window,'mousemove',function(e){if(md)move(e)});on(window,'mouseup',function(){if(md){md=0;end()}});
  if(L){var mw=document.getElementById('mxw');on(mw,'touchstart',start,{passive:true});on(mw,'touchmove',move,{passive:false});on(mw,'touchend',end,{passive:true});on(mw,'touchcancel',end,{passive:true})} /* the picture is part of the touch pad */
@@ -191,38 +191,32 @@ function surface(){
   on(window,'keydown',function(e){var v=ax[e.key];if(!v)return;e.preventDefault();if(kd===v)return;stop();kd=v;var go=function(){pos=Math.max(0,Math.min(g.indexOf('pong')===0?15:31,pos+v*(g.indexOf('pong')===0?.8:1.4)));sendT()};go();kt=setInterval(go,45)});
   on(window,'keyup',function(e){if(ax[e.key]===kd)stop()});on(window,'blur',stop);return}
  on(window,'keydown',function(e){var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',' ':(g==='tetris'||g==='tetris2')?'x':'u'}[e.key];if(!m)return;e.preventDefault();send('in','d='+m)})}
-/* press-and-hold controls: thumb d-pad left, pedals right; same buttons for touch, mouse and keys.
+/* Grand Prix, one thumb anywhere: touching is the gas, sliding sideways steers, pulling down brakes. The car shifts itself.
    The held mask is repeated while anything is down so a dropped packet on the cart cannot stick or release a pedal. */
-function holdPad(el,g,on){
- el.classList.add('hp');var moto=g==='moto';
- var L_=moto?[['l','◀ Lean','Lean back',4],['r','Lean ▶','Lean forward',8],['u','▲ Lane','Lane up',1],['d','▼ Lane','Lane down',2]]:[['l','◀','Steer left',4],['r','▶','Steer right',8]];
- var R_=moto?[['b','Turbo','Turbo',32],['a','Gas','Gas',16]]:[['x','Gear Lo','Shift gear',0],['b','Brake','Brake',32],['a','Gas','Gas',16]];
- function btns(a){return a.map(function(b){return '<button class="hb h-'+b[0]+'" data-bit="'+b[3]+'" data-k="'+b[0]+'" aria-label="'+b[2]+'">'+b[1]+'</button>'}).join('')}
- var w=document.createElement('div');w.className='hpad '+g;w.innerHTML='<div class="hl">'+btns(L_)+'</div><div class="hr">'+btns(R_)+'</div>';el.appendChild(w);
- var touches={},keys={},mouse=0,mask=0,rep_=0,offT=0;
+function drive(el,on){
+ el.classList.add('hp');
+ var id=null,ax=0,ay=0,touch=0,mouse=false,keys={},mask=0,offT=0,gearAt=0;
  function push(){send('in','h='+mask)}
- function update(){var m=0,k;for(k in touches)m|=touches[k];for(k in keys)m|=keys[k];m|=mouse;
-  [].forEach.call(w.querySelectorAll('.hb'),function(b){var bit=+b.getAttribute('data-bit');if(bit)b.classList.toggle('dn',!!(m&bit))});
-  if(m===mask)return;var pressed=m&~mask;mask=m;
-  if(moto){if(pressed&1)send('in','d=u');if(pressed&2)send('in','d=d')}
-  push();clearTimeout(offT);if(!m)offT=setTimeout(push,120)}
- rep_=setInterval(function(){if(mask)push()},300);offs_(function(){clearInterval(rep_);clearTimeout(offT)});
- function offs_(f){var c=SURF.cleanup;SURF.cleanup=function(){f();c()}}
- function bitAt(t){var e=document.elementFromPoint(t.clientX,t.clientY),b=e&&e.closest&&e.closest('.hb');return b?+b.getAttribute('data-bit'):0}
- /* the gear label always shows the gear you are in; the car starts the race lap back in low */
- var hi=false,lap=S.l|0,gx=w.querySelector('.h-x');
- function paintGear(){if(gx){gx.textContent=hi?'Gear Hi':'Gear Lo';gx.classList.toggle('hi',hi)}}
- function shift(){if((S.l|0)!==lap){if(!lap)hi=false;lap=S.l|0}if(S.s!==3)return;hi=!hi;send('in','d=x');paintGear()}
- SURF.tick=function(){if((S.l|0)!==lap){if(!lap){hi=false;paintGear()}lap=S.l|0}};
- function gear(t){var e=document.elementFromPoint(t.clientX,t.clientY);if(e&&e.closest&&e.closest('.h-x'))shift()}
- function tm(e){if(e.target.closest&&e.target.closest('#qx'))return;if(e.cancelable)e.preventDefault();var i,t;for(i=0;i<e.changedTouches.length;i++){t=e.changedTouches[i];
-   if(e.type==='touchend'||e.type==='touchcancel')delete touches[t.identifier];else{touches[t.identifier]=bitAt(t);if(e.type==='touchstart')gear(t)}}update()}
- ['touchstart','touchmove','touchend','touchcancel'].forEach(function(n){on(w,n,tm,{passive:false})});
- on(w,'mousedown',function(e){e.preventDefault();mouse=bitAt(e);gear(e);update()});on(window,'mouseup',function(){if(mouse){mouse=0;update()}});
- function kb(e){var k=e.key.length===1?e.key.toLowerCase():e.key,bit={ArrowUp:moto?1:16,ArrowDown:moto?2:32,ArrowLeft:4,ArrowRight:8,w:moto?1:16,s:moto?2:32,a:4,d:8,z:16,' ':16,x:32}[k];
-  if(k==='Shift'&&!moto){if(e.type==='keydown'&&!e.repeat)shift();return}
-  if(!bit)return;e.preventDefault();if(e.type==='keydown')keys[k]=bit;else delete keys[k];update()}
- on(window,'keydown',kb);on(window,'keyup',kb);on(window,'blur',function(){touches={};keys={};mouse=0;update()})}
+ function set(){var m=touch,k;for(k in keys)m|=keys[k];if(m===mask)return;mask=m;push();clearTimeout(offT);if(!m)offT=setTimeout(push,120)}
+ function down(x,y){ax=x;ay=y;touch=16;set()}
+ function slide(x,y){var dx=x-ax,dy=y-ay,m=dy>55&&dy>Math.abs(dx)?32:16;if(dx<-16)m|=4;else if(dx>16)m|=8;
+  if(dx>48)ax=x-48;else if(dx<-48)ax=x+48; /* the centre follows the thumb, so reversing is immediate */
+  touch=m;set()}
+ function up(){id=null;mouse=false;touch=0;set()}
+ function find(e){for(var i=0;i<e.changedTouches.length;i++)if(e.changedTouches[i].identifier===id)return e.changedTouches[i]}
+ var areas=[el];if(L)areas.push(document.getElementById('mxw'));
+ areas.forEach(function(a){
+  on(a,'touchstart',function(e){if(e.target.closest&&e.target.closest('#qx'))return;if(e.cancelable)e.preventDefault();var t=e.changedTouches[0];id=t.identifier;down(t.clientX,t.clientY)},{passive:false});
+  on(a,'touchmove',function(e){if(e.cancelable)e.preventDefault();var t=find(e);if(t)slide(t.clientX,t.clientY)},{passive:false});
+  on(a,'touchend',function(e){if(find(e))up()},{passive:true});on(a,'touchcancel',function(e){if(find(e))up()},{passive:true})});
+ on(el,'mousedown',function(e){if(e.target.closest&&e.target.closest('#qx'))return;e.preventDefault();mouse=true;down(e.clientX,e.clientY)});
+ on(window,'mousemove',function(e){if(mouse)slide(e.clientX,e.clientY)});on(window,'mouseup',function(){if(mouse)up()});
+ var K={ArrowUp:16,ArrowDown:32,ArrowLeft:4,ArrowRight:8,w:16,s:32,a:4,d:8,z:16,' ':16,x:32};
+ function kb(e){var k=e.key.length===1?e.key.toLowerCase():e.key,bit=K[k];if(!bit)return;e.preventDefault();if(e.type==='keydown')keys[k]=bit;else delete keys[k];set()}
+ on(window,'keydown',kb);on(window,'keyup',kb);on(window,'blur',function(){keys={};up()});
+ var rep=setInterval(function(){if(mask)push()},300),c=SURF.cleanup;SURF.cleanup=function(){clearInterval(rep);clearTimeout(offT);c()};
+ /* two gears, shifted for the player: up past 145 km/h, back down under 120 */
+ SURF.tick=function(){if(S.s!==3||Date.now()-gearAt<250)return;var v=S.p2|0,d=v>=145?'u':v<120?'d':null;if(d){gearAt=Date.now();send('in','d='+d)}}}
 
 /* ---------- challenges: same seed, one attempt each, seven days; everything is a popup over the current screen ---------- */
 var SHARE='https://arcade.hbnightflyers.com/?c=';
@@ -256,7 +250,7 @@ function chCard(c){var st=stateOf(c),btn='';
  var tag=st==='result'?outcome(c):st==='ended'?'Ended':days(c);
  return '<div class="chc"><div class="mh"><span><b>'+chGame(c.game)+'</b> · '+esc(c.by)+(c.to?' to '+esc(c.to):'')+'</span><span class="small">'+tag+'</span></div>'+chRows(c)+(btn?'<div class="chbtns">'+btn+'</div>':'')+'</div>'}
 function chTally(){var t={turn:0,waiting:0,open:0,result:0,ended:0};(CHL||[]).forEach(function(c){t[stateOf(c)]++});return t}
-function chFetch(code,cb){chFlush();rpc('arcade_ch_list',{p_name:P?P.name:null,p_code:code||null},6000).then(function(j){CHL=j.list||[];CHREC=j.record||[];paintLobby();cb&&cb(j)}).catch(function(){cb&&cb(null)})}
+function chFetch(code,cb){chFlush();rpc('arcade_ch_list',{p_name:P?P.name:null,p_code:code||null},6000).then(function(j){CHL=(j.list=(j.list||[]).filter(function(c){return !!ginfo(c.game)}));CHREC=j.record||[];paintLobby();cb&&cb(j)}).catch(function(){cb&&cb(null)})}
 function chRefresh(){if(!document.hidden&&mode==='m'&&view==='games'&&!document.getElementById('pop'))chFetch()}
 setInterval(chRefresh,60000);document.addEventListener('visibilitychange',chRefresh);
 function byCode(list,code){return list.filter(function(x){return x.code===code})[0]}
@@ -419,8 +413,7 @@ if(L){var HM=document.getElementById('home');if(HM)HM.onclick=function(e){e.prev
 function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hud');if(!el||(S.s!==3&&S.s!==2))return;var g=gname(),b=g.replace('2',''),t;
  if(S.s===2){if(!held_())return;t='<span>Start '+Math.max(1,Math.ceil(S.cd/1000))+'</span>';if(el.innerHTML!==t)el.innerHTML=t;return}
  if(S.n>1||b==='pong')t='<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>';
- else if(b==='moto')t='<span>Race '+(S.l|0)+'</span><span>Time '+(S.x|0)+'</span><span class="heat'+((S.p2|0)>=75?' hot':'')+'">Heat<i><b style="width:'+Math.min(100,S.p2|0)+'%"></b></i></span>';
- else if(b==='racer')t='<span>'+(S.l?'Lap '+S.l+'/4':'Qualify')+'</span><span>Time '+(S.x|0)+'</span><span>'+(S.p2|0)+' km/h</span><span>'+(S.p1|0)+'</span>';
+ else if(b==='racer')t='<span>'+(S.l?'Lap '+S.l+'/4':'Qualify')+'</span><span>Time '+(S.x|0)+'</span><span>'+(S.p2|0)+' km/h</span><span>Score '+(S.p1|0)+'</span>';
  else if(b==='maze')t='<span>Score '+(S.p1|0)+'</span><span>Level '+(S.x|0)+'</span><span>Lives '+(S.l|0)+'</span>';
  else t='<span>Score '+(S.p1|0)+'</span>'+(b==='tetris'?'<span>Lines '+(S.x|0)+'</span>':b==='frogger'||b==='invaders'||b==='breakout'?'<span>Lives '+(S.l|0)+'</span>':'');
  if(el.innerHTML!==t)el.innerHTML=t}
