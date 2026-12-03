@@ -1,0 +1,89 @@
+Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
+
+2026-12-01 23:38 PT | Player Rounds | Show the actual rounds with a view of performance, natural to the existing design, good for 2 or 20 rounds; no sparse cards | Andrew
+2026-12-01 23:41 PT | Stats | Remove "Best round (strokes)"; it is not useful | Andrew
+2026-12-01 23:43 PT | Stats | Replaced with Birdies per round; Stats glow leaderboard shows Best round vs par | Claude
+2026-12-01 23:59 PT | Home icon | With a name selected, the top-left HBNF icon shows that player's current tag number (none if no tag), exactly like profile icons | Andrew
+2026-12-02 00:00 PT | UI rule | Never tiny text with giant boxes or buttons; text readable, controls compact, everywhere | Andrew
+2026-12-02 | Cart tray is never on the bottom edge; no home map Layout button (menu has it); menu destinations open as real pages, not an overlay browser; no links to legacy scorecard pages | Andrew
+2026-12-02 | No page column reserved for the Cart tray; Start on Cart opens HBNF and the live round shows on the home page | Andrew
+2026-12-02 | A live round appears as a default Live tab on home (full map, scores, leaderboard), easy toggle back to Home, never cart controls | Andrew
+2026-12-02 | Cart tray is for controlling the cart only: no map, hole numbers or leaderboard | Andrew
+2026-12-02 | A selected hole shows its length on the map itself, beside the line, in the difficulty colour, without clutter | Andrew
+2026-12-02 | Player Rounds summary values must be visible at every window size | Andrew
+2026-12-02 | Stats shows the key current-season stats first; deeper league stats stay, organised below or in tabs | Andrew
+2026-12-02 | Use visuals widely (as Winning score / Players), always with the numbers, including on player profiles | Andrew
+2026-12-02 | Any mention of a round, stat or player that has a formatted view is a link; a chart column opens that week | Andrew
+2026-12-02 02:14 | Rejected the 02:08 Stats redesign as cluttered, random and unintuitive; whole page, all tabs, to follow design best practice with Claude making the recommended choice | Andrew
+2026-12-02 | Stats pattern: one sortable table per tab, little else on screen; no repeated rankings of the same data | Claude, delegated by Andrew
+2026-12-02 02:56 | Printed players sheet is one page; light guides never trigger a print popup, use no more space than needed, and 2-person fits two copies filling the page | Andrew
+2026-12-02 | Printing runs from the page itself (shadow-root document), no print iframe; saved copies are served before waiting on the database | Claude
+2026-12-02 11:39 | Supabase disk IO exhaustion must be permanently corrected | Andrew
+2026-12-02 13:21 | Supports the Cloudflare migration; first wants proof whether Dyed & Unattached / Good Work causes the usage; migration not started pending his go | Andrew
+2026-12-02 13:25 | Approved the Cloudflare migration only if it harms no user experience | Andrew
+2026-12-02 13:26 | Questioned the migration after Cloudflare daily request limit email | Andrew
+2026-12-02 13:35 | Migration paused; reduce polling first; recheck usage and database memory | Claude
+2026-12-02 PT | Good Work sign-in recovery | An authenticated confirmed-email account without a Good Work profile receives a separate self-service profile; do not attach it to a staged or seeded profile | Andrew: "Fix now"
+2026-12-02 17:30 PT | Owner: white bars still on the Matrix, fix now (at course) | Andrew
+2026-12-02 PT | Good Work admin activity | Andrew requested an owner view of any account’s sign-in and setup status; show account-level status, never private résumé/document contents | Andrew: "Rebuild the site such that I CAN, as admin, check in on the status/activity of any account"
+2026-12-02 | Good Work resilience | Prevent transient sign-in/profile loading failures from leaving a newly registered person at a dead end; preserve strict owner checks and avoid changing profile data | Andrew requested further UX optimization for all users
+2026-12-02 | Good Work owner dashboard | Andrew approved the recommended admin console improvements, rooted in UX best practice, while retaining the standing requirements for clean UX, useful functionality, and no unnecessary language | Site v105 published
+2026-12-02 | Names | UDisc handle then display name resolved to league names at ingest; handles never stored. Public UDisc data has no real name for new players, so the first word of the display name is used | Owner 18:41 PT
+2026-12-02 | Arcade | Phone shows score and lives as text; the in-matrix live score is suppressed on phones except Pong, dimmed on the cart, removed for Frogger | Owner 19:58 PT screenshot
+2026-12-02 | Arcade next | Add Pac-Man and Excitebike (mirrors of the originals) and a racing game (selected: Pole Position, Namco 1982) on web and cart; NOT started, next chat | Owner 19:38 PT
+2026-12-02 | g160 IRAM | writePixel, calculate_oscillators, Distance_Experiment, Scaledemo1 moved out of IRAM; IRAM has little to no headroom | build overflow
+2026-12-02 | Arcade challenges | Recommended link-based asynchronous challenges over a native iMessage app; queued after the new games, not built | Owner question 20:20 PT
+2026-12-02 | Next chat order | Site challenges first, then the three games, all in one pass, best practice at every decision point; iMessage out of scope | Owner 20:24 PT
+2026-12-02 20:40 PT | Good Work job-link documents | Added the option to paste a public job posting link and prepare the selected profile's résumé, cover letter, and interview guide through the existing document flow. Only verified posting details are used; unsupported or closed listings are rejected. Andrew: “can we make it so that users can paste a URL for a job description, and the tool will generate a resume and cover letter based on their profile/resume/etc (exactly as it does for positions it surfaces)?”
+
+2026-12-02 21:13 PT | D&U | Owner wants four additional low-cost lamps matching Pepe's existing lamps; no purchase authorized or made. Recommend matching 75W ceramic emitters, rather than 250W red bulbs.
+2026-12-02 | Good Work account management | Setup progress must list each required step as done, not done, or explicitly skipped. Users can skip optional setup steps and revisit them; owner view displays the same progress. Account pause/restore is reversible. Permanent removal is scoped to Good Work profile data and must retain the shared Supabase Auth identity used by D&U | Andrew
+2026-12-02 | Good Work custom job links | Andrew clarified that a pasted URL is only for reading job details and preparing tailored documents inside Good Work. No résumé, profile, application content, or generated document may be transmitted to the employer. Keep authentication and profile-scoped saving; do not add a third-party writing service. | Andrew
+
+2026-12-02 22:00 PT | Cart physical handle | Andrew requests a handle/post that remains attached and folds quickly for transport, with sturdy course feel and an integrated cleaner putter organizer replacing the large Infinite Discs pouch. Reuse or modify existing components as useful. Design review recommended a mechanically locked metal pivot and retained discs; no final hardware choice or purchase authorized. | Andrew
+
+2026-12-02 22:05 PT | Cart physical handle correction | Andrew: the failed lower handle part was replaced; the cart is stock Rogue Iron V1 or V2. He expects the lower mount need not change. Design recommendation moves the pivot above the sound stock fixed shaft and preserves the lower bracket; exact revision and geometry require direct cart check. Supersedes preceding V3-family assumption. | Andrew
+
+2026-12-02 22:20 PT | Cart folding handle | Andrew: stock removable upper handle/grip is not telescoping; previous forward fold leaves grip protruding upward. Discard previous build and start a new one, with a real replacement putter pouch design. Root final design in affordable parts actually purchasable from Amazon or nearby hardware retailers. Prior telescoping and single-joint proposals withdrawn. | Andrew
+2026-12-02 22:25 PT | Cart design recommendation | Ground-up candidate uses a new straight left-to-right crossbar grip on a replacement square-tube mast; during forward folding around a left-to-right base axis, the crossbar remains horizontal and does not stick upward. One positively locked base pivot, no grip hinge or telescoping section. Exact cut lengths and receiver fit still depend on the physical cart. This is an advisor recommendation, not owner acceptance or a build. | Codex
+2026-12-02 22:53 PT | Cart physical handle | Andrew supplied three photos of fully equipped cart and confirms lid top to highest handle point is 33 inches; accept this measurement. Many attached items complicate folding. He explicitly requires asking when the photos do not establish a premise. Prior one-pivot straight-crossbar recommendation withdrawn until attachments and stowed constraints are identified. | Andrew
+2026-12-02 23:00 PT | Challenges | Both players get the same seed; one attempt, claimed at start; 7 day expiry; a claim unfinished after 24 h is a forfeit ranked below every score; direct challenges can be played only by the two named players, link challenges by anyone; head to head record computed per pair from finished shared-seed challenges; Pong ranked by margin. Basis: asynchronous score-challenge practice (equal conditions, single attempt, expiry). | Claude, owner delegated
+2026-12-02 23:00 PT | Challenge UX | Full-width Challenges bar above the games (Your turn, Waiting, Open) and a popup, no new page; header keeps only the menu button; rematch and share link; league names through the existing resolver. | Claude, per owner rules
+2026-12-02 23:00 PT | Touch controls | Large adjoining thumb zones labelled by direction, visible during countdown, one thumb per screen edge in landscape, swipe on the picture, held buttons resent every 300 ms (basis: Apple HIG game controls). | Claude
+2026-12-02 23:00 PT | Games | Night Maze, Dirt Track, Grand Prix follow the originals' rules, levels, difficulty and scoring with our own names, characters, mazes and art; no original branding. Where sources conflicted on Excitebike track times, one set was chosen; Dirt Track scoring is our definition. | Claude
+2026-12-02 23:00 PT | Web push | Only in the installed web app after a tap; payload-free VAPID so no content passes through push services; private key and secret only on the Mac and as hbnf-arcade worker secrets; database holds the secret's hash; endpoint host allowlist. No cost. | Claude
+2026-12-02 23:00 PT | Firmware check | After every flash, game status responses must be non-empty and uptime must rise across repeated calls before the flash counts as good. | Claude, from the g161 lockup
+ 
+2026-12-02 late PT | Cart post scope | Entire post apparatus to be replaced while preserving attachability of existing grip, Resonator, phone, iPad, cup holder and other mounted equipment. Replace Power Pocket function with more elegant putter organizer. Do not infer that the stock upper grip telescopes. 33-inch rise above lid is owner-confirmed. Fold orientation remains a clearance question until rear view and transport conditions are known. | Andrew
+
+2026-12-02 23:10 PT | Cart folded state and pouch capacity | Andrew says folded post and loaded disc holder may cover lid; lid opens after unfolding. Current pouch routinely carries 9-12 discs. Rear photo shows gray components-box door open at lower left; do not treat that open door as stowed clearance obstruction. | Andrew
+
+2026-12-02 23:30 PT | Cart transport envelope and suggestion status | Andrew measures black lid depth front to rear at 14 in. Folded total above lid ideally <=12 in; 18 in is hard upper limit and more than 12 is acceptable if genuinely needed. A stock angled grip pointing up in folded state is acceptable if it scarcely exceeds iPad/Resonator. Owner's forward-lower/backward-upper two-fold sketch is nonbinding, to be used only if sound. | Andrew
+
+2026-12-02 23:24 PT | Arcade grading: separate 'challenges / head to head' row reads as separate things; interface feels like emulator buttons, not an arcade. Overhaul the UI within the HBNF design language | Andrew
+
+2026-12-03 00:30 PT | Layout-guard runtime is unacceptable and has hindered work for over a week; permanently fix it so the same coverage takes far less time | Andrew
+2026-12-03 00:36 PT | Every run must clean up after itself: automatically delete, from the Mac, Drive and everywhere else, anything it identifies as truly no longer useful (example: an old build with nothing not available elsewhere). Goal: no wasted storage | Andrew
+2026-12-03 00:36 PT | Explicit permission to manage and edit any files and folders, including local-roots | Andrew
+
+2026-12-03 | Good Work | Andrew authorized a comprehensive repair after reporting that listings were inaccessible until saved and the Jobs view showed only saved work. Keep discovery and saved jobs distinct, allow full posting review before saving, and never send résumé or profile content to employers. Preserve employer-provided facts and structure; do not invent missing listing details. | Andrew
+2026-12-03 | Good Work interface | Reduce visual clutter and repeated actions: one job-level preparation action, a unified Job / Prepare / Track workspace, and one selector for the available preparation tools. Preserve direct access to the full listing and private profile boundaries. | Andrew
+2026-12-03 | Good Work discovery results | Apply the concise job-workspace pattern to search results: show only core job facts, keep full employer text expandable in Good Work, and open preparation directly from the result action. Avoid repeated search-scope metadata and external links for reading. | Andrew
+2026-12-03 | Layout guard | Runs every page run independently, caches a green whole-site pass by content, --fast for iteration. Coverage unchanged | Andrew asked for a permanent speed fix; Claude chose the method
+2026-12-03 | Cleanup | scripts/cleanup/run_cleanup.py runs at the end of every run on the Mac; deletes only rebuildable material | Andrew 00:36 standing rule
+2026-12-03 | Good Work UX | Keep job discovery and preparation as one clear workspace: one primary action per job, Job / Prepare / Track controls before long employer text, and expandable details. Home should show one contextual next step and avoid duplicated routes or actions. No backend or user-data changes.
+2026-12-03 02:09 PT | All projects | "Set everything up to work perfectly for all future chats/tasks: retrievable, up to date, etc. no exceptions." Also: he is a layman and expects Claude to judge technical matters itself | Andrew
+
+2026-12-03 | Good Work search quality | A match is not considered fully vetted from its search title alone when the actual posting description cannot be read. Keep this limitation visible in project truth; do not claim verified relevance. Andrew authorized authenticated read-only search for QA; no job decisions or profile data may be changed.
+
+2026-12-03 | Good Work | Preserve v119 as current Site release and deploy Ashby/Lever public posting readers as D&U Edge v12 with JWT verification. Authenticated search is authorized only for read-only QA; no job decisions or profile data changes. Live search shows the reader works for Rula, but relevance/compensation accuracy remains unresolved; do not claim final rollout readiness.
+2026-12-03 10:21 PT | Arcade | Excitebike (Dirt Track) "comically terrible": fix or remove. Removed from the phone/web arcade: not reproducible legibly on 32x16 | Andrew / Claude judgment
+2026-12-03 10:30 PT | Arcade controls | Tap and slide anywhere, not on-screen buttons; all games | Andrew
+
+2026-12-03 12:14 PT | Good Work documents | Andrew requested a complete overhaul of résumé and cover-letter templates and editing. Use structured paragraphs, headings and bullets, distinct polished document layouts, and preserve legacy saved content. No unverified claims or fabricated personal details; keep the change frontend-only.
+
+2026-12-03 13:37 PT | Arcade | "Ok I approve the three you recommended" (Connect Four, Dino Run, Tron). Wants to hear other viable games afterwards | Andrew
+
+2026-12-03 Owner: build Air Hockey, disc golf Putting, Lunar Lander; skip Missile Command (cannot aim with eyes on the matrix) and all other ideas. ANIMartRIX Spiralus2/Caleido3 call render_value through a volatile pointer to fit fast memory.
+
+2026-12-03 PT | Good Work documents | Keep résumé experience entries clearly structured as role headings, employer/location paragraphs, and achievement bullets, including when upgrading legacy text. Keep cover letters conventional and uncluttered; place document actions where users can reach them before scrolling. Preserve user-edited structure and avoid invented claims. Andrew requested a tidy, visually compelling, share-ready result.
