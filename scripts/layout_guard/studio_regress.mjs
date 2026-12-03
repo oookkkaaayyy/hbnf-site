@@ -15,6 +15,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL ' + m); }
 const sleep = (n) => new Promise((r) => setTimeout(r, n));
 async function device(init) {
   const ctx = await browser.newContext({ viewport: { width: 1024, height: 768 } });
+  await ctx.routeWebSocket(/supabase\.co\//, () => {});
   await ctx.route('**/*', async (route) => {
     const req = route.request(), u = new URL(req.url());
     if (u.hostname === '127.0.0.1') return route.continue();
