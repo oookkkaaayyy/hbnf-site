@@ -40,6 +40,7 @@ SITES.arcade = {
     { name: 'over', actions: [{ wait: 100 }] }] },
     { path: 'arcade/index.html', name: 'sites-popup', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'sites', actions: [{ click: '.hbms-b' }, { wait: 500 }] }] },
     { path: 'arcade/index.html', name: 'challenges', scenarios: arc.scenarioNames, steps: [{ name: 'list', actions: [{ click: '#chb' }, { wait: 900 }] }] },
+    { path: 'arcade/index.html', name: 'challenge-new', scenarios: arc.scenarioNames.filter((n) => n !== 'guest'), steps: [{ name: 'opponent', actions: [{ click: '#chb' }, { wait: 900 }, { click: '#chnew' }, { wait: 900 }] }, { name: 'game', actions: [{ click: '#oany' }, { wait: 500 }] }] },
     { path: 'arcade/index.html', name: 'pad-moto', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'playing', actions: [...play('moto'), { wait: 3200 }] }] },
     { path: 'arcade/index.html', name: 'pad-racer', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'playing', actions: [...play('racer'), { wait: 3200 }] }] },
     { path: 'arcade/index.html', name: 'pad-maze', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'playing', actions: [...play('maze'), { wait: 3200 }] }] },

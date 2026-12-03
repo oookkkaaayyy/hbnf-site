@@ -18,7 +18,7 @@ export function handler(scn) {
     if (fn === 'arcade_live_names') return { json: [] };
     if (fn === 'arcade_agg') return { json: { players: [{ id: 'p1', name }], agg: [{ pid: 'p1', game: 'snake', mode: 'solo', best: 31, wins: 0 }] } };
     const ch = { code: 'K7M2QP', game: 'maze', seed: 12345, by: 'Maximiliano Fern', mine: false, exp: Date.now() + 5 * 864e5, open: true, runs: [{ name: 'Maximiliano Fern', score: 12480, done: true, me: false }, { name: 'Bartholomew W', score: 12480, done: true, me: false }] };
-    if (fn === 'arcade_ch_list') return { json: { list: [ch, { ...ch, code: 'ABCD23', game: 'racer' }], link: null } };
+    if (fn === 'arcade_ch_list') return { json: { list: [ch, { ...ch, code: 'ABCD23', game: 'racer', to: 'Andrew', toMe: true }], record: [{ name: 'Maximiliano Fern', w: 3, l: 1, t: 1 }], link: null } };
     if (fn === 'arcade_ch_create' || fn === 'arcade_ch_start' || fn === 'arcade_ch_finish') return { json: { ok: true, ch } };
     if (/^arcade_submit/.test(fn)) return { json: { ok: true, best: true, rank: 1, id: 1 } };
     if (u.pathname.includes('league_state')) return { json: [{ state_json: { glow: { playerAliases: {} } } }] };
