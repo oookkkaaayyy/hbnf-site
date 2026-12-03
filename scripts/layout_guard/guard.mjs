@@ -46,6 +46,8 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   const handler = site.handler ? site.handler(scn) : null;
   // Mocks must satisfy credentialed requests: a wildcard origin is refused by the browser there.
   const cors = (r) => { const o = r.headers().origin; return o ? { 'access-control-allow-origin': o, 'access-control-allow-credentials': 'true' } : { 'access-control-allow-origin': '*' }; };
+  /* page.route does not cover WebSockets: keep test runs off the live database */
+  await pg.routeWebSocket(/supabase\.co\//, () => {});
   await pg.route('**/*', async (route) => {
     const req = route.request(), url = req.url();
     if (url.startsWith(base) || (site.base && new URL(url).origin === new URL(base).origin) || url.startsWith('data:') || url.startsWith('blob:') || url.startsWith('http://127.0.0.1')) return route.continue();
