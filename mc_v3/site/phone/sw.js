@@ -1,7 +1,7 @@
 /* Arcade service worker: notifications only. No fetch handler, so nothing is cached or intercepted.
    Pushes carry no data; the worker asks what is newest for this subscription. */
 var SB='https://phcpbvuqibyarpfrftgx.supabase.co',KEY='sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC';
-var GAME={snake:'Snake',pong:'Pong',breakout:'Breakout',tetris:'Tetris',flappy:'Flappy',invaders:'Invaders',frogger:'Frogger',maze:'Night Maze',racer:'Grand Prix'};
+var GAME={snake:'Snake',pong:'Pong',breakout:'Breakout',tetris:'Tetris',flappy:'Flappy',invaders:'Invaders',frogger:'Frogger',maze:'Night Maze',racer:'Grand Prix',four:'Connect Four',dino:'Dino Run',tron:'Tron'};
 self.addEventListener('install',function(){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
 function show(j){var body=j&&j.code?(j.kind==='new'?j.name+' challenged you':j.name+' played')+' · '+(GAME[j.game]||j.game):'Challenge update';

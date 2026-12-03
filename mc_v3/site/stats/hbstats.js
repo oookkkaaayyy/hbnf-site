@@ -6,8 +6,8 @@
 var D=(root.HBDATA)||(typeof require!=="undefined"?require("./hbdata.js"):{});
 var LEG=D.legacy||{payouts:{},wins:{},events:[]},SEED=D.seed||{},REMOVED=new Set(D.removed||[]);
 var SB={url:"https://hbnightflyers.com/_sb",key:"sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC"};
-var GAMES=[["snake","Snake"],["pong","Pong"],["breakout","Breakout"],["tetris","Tetris"],["flappy","Flappy"],["invaders","Invaders"],["frogger","Frogger"],["maze","Night Maze"],["racer","Grand Prix"]];
-var UNIT={snake:"apples",pong:"points",breakout:"bricks",tetris:"points",flappy:"pipes",invaders:"points",frogger:"points",maze:"points",racer:"points"};
+var GAMES=[["snake","Snake"],["pong","Pong"],["breakout","Breakout"],["tetris","Tetris"],["flappy","Flappy"],["invaders","Invaders"],["frogger","Frogger"],["maze","Night Maze"],["racer","Grand Prix"],["four","Connect Four"],["dino","Dino Run"],["tron","Tron"]];
+var UNIT={snake:"apples",pong:"points",breakout:"bricks",tetris:"points",flappy:"pipes",invaders:"points",frogger:"points",maze:"points",racer:"points",four:"wins",dino:"cacti",tron:"rounds"};
 var ENTRY_POT=7; // per player: $10 entry less $3 to the ace pot
 
 function ak(n){return String(n||"").trim().toLowerCase().replace(/\s+/g," ")}
@@ -140,7 +140,7 @@ function skinsStats(state,canon){
  return{players:S,acePot:acePot}}
 
 /* ---------- Arcade ---------- */
-var MODES={snake:{solo:"Solo",vs:"2 players"},pong:{cpu:"Vs CPU",vs:"2 players"},breakout:{solo:"Solo",vs:"Duo"},tetris:{solo:"Solo",vs:"2 players"},flappy:{solo:"Solo",vs:"2 players"},invaders:{solo:"Solo",vs:"2 players"},frogger:{solo:"Solo"},maze:{solo:"Solo"},racer:{solo:"Solo"}};
+var MODES={snake:{solo:"Solo",vs:"2 players"},pong:{cpu:"Vs CPU",vs:"2 players"},breakout:{solo:"Solo",vs:"Duo"},tetris:{solo:"Solo",vs:"2 players"},flappy:{solo:"Solo",vs:"2 players"},invaders:{solo:"Solo",vs:"2 players"},frogger:{solo:"Solo"},maze:{solo:"Solo"},racer:{solo:"Solo"},four:{cpu:"Vs CPU",vs:"2 players"},dino:{solo:"Solo"},tron:{cpu:"Vs CPU",vs:"2 players"}};
 function arcadeStats(arc,canon){
  var out={},byId={};
  (arc&&arc.players||[]).forEach(function(p){var key=p.hbnf_name?canon(p.hbnf_name):("arc:"+p.name);byId[p.id]={key:key,name:p.name,status:p.status,hbnf:p.hbnf_name};});

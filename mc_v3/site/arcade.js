@@ -16,6 +16,9 @@ invaders:'<svg viewBox="0 0 32 32" fill="currentColor"><rect x="6" y="6" width="
 frogger:'<svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="18" r="6"/><circle cx="12" cy="11" r="2.6"/><circle cx="20" cy="11" r="2.6"/><rect x="4" y="24" width="8" height="3" rx="1.5" opacity=".5"/><rect x="20" y="24" width="8" height="3" rx="1.5" opacity=".5"/></svg>',
 maze:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v22H4zM11 12v8M11 12h10M21 20h-4"/></svg>',
 racer:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4L4 28M19 4l9 24M16 8v3M16 16v4M16 25v3"/></svg>',
+four:'<svg viewBox="0 0 32 32" fill="currentColor"><circle cx="8" cy="24" r="3.5"/><circle cx="16" cy="24" r="3.5"/><circle cx="16" cy="16" r="3.5"/><circle cx="24" cy="24" r="3.5"/></svg>',
+dino:'<svg viewBox="0 0 32 32" fill="currentColor"><path d="M17 5h9v7h-6v4h-3v10h-3v-5h-3v5H8V16h9z"/></svg>',
+tron:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 9h12v8M28 23H17v-3"/></svg>',
 flappy:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="13" cy="16" r="4"/><path d="M24 4v7M24 21v7"/></svg>'};
 var GAMES=[
 {k:'snake',n:'Snake',d:'Eat the dots. Don’t hit a wall or yourself.',a:['Solo',0],b:['2 players','snake2'],how:'Swipe to steer',g1:'Eat the dots. A wall or your own tail ends the game.',g2:'Eat the dots. Hit a wall or a snake and you lose.'},
@@ -26,8 +29,12 @@ var GAMES=[
 {k:'frogger',n:'Frogger',d:'Cross the road and the river to reach home.',a:['Solo',0],b:['Solo','frogger'],solo:1,how:'Swipe to hop',g1:'Fill all five homes. 3 lives, 30 seconds each.',g2:''},
 {k:'maze',n:'Night Maze',d:'',a:['Solo',0],b:['Solo','maze'],solo:1,how:'Swipe to steer',g1:'',g2:''},
 {k:'racer',n:'Grand Prix',d:'',a:['Solo',0],b:['Solo','racer'],solo:1,how:'',g1:'',g2:''},
-{k:'flappy',n:'Flappy',d:'Tap to fly through the gaps.',a:['Solo',0],b:['2 players','flappy2'],how:'Tap anywhere',g1:'Each pipe is one point.',g2:'First bird to crash loses.'}];
-var NAMES=['','snake','pong','breakout','tetris','flappy','snake2','tetris2','breakout2','flappy2','invaders','invaders2','frogger','maze','moto','racer'];
+{k:'flappy',n:'Flappy',d:'Tap to fly through the gaps.',a:['Solo',0],b:['2 players','flappy2'],how:'Tap anywhere',g1:'Each pipe is one point.',g2:'First bird to crash loses.'},
+{k:'four',n:'Connect Four',d:'',a:['Vs CPU',0,1],b:['2 players',0],how:'Slide to a column, lift to drop',g1:'Four in a row wins.',g2:'Four in a row wins.'},
+{k:'dino',n:'Dino Run',d:'',a:['Solo',0],b:['Solo','dino'],solo:1,how:'Tap to jump, swipe down to duck',g1:'',g2:''},
+{k:'tron',n:'Tron',d:'',a:['Vs CPU',0,1],b:['2 players',0],how:'Swipe to turn',g1:'First to 3 rounds wins.',g2:'First to 3 rounds wins.'}];
+var DUEL={pong:1,four:1,tron:1}; /* one player here means playing the computer */
+var NAMES=['','snake','pong','breakout','tetris','flappy','snake2','tetris2','breakout2','flappy2','invaders','invaders2','frogger','maze','moto','racer','four','dino','tron'];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 function newDev(){return'd'+Math.random().toString(36).slice(2,12)+Date.now().toString(36)}
 var ID=+ls('hbnfg')||0;if(!ID){ID=1+Math.floor(Math.random()*2147483000);ls('hbnfg',ID)}
@@ -94,7 +101,7 @@ function paintArt(){if(document.hidden)return;var t=STILL?0:Math.floor(Date.now(
   var n=STILL?8%a.f.length:(t+i*3)%a.f.length,id=k+n;if(cv._f===id)return;cv._f=id;cv.getContext('2d').drawImage(artFrame(k,n),0,0)})}
 setInterval(paintArt,130);
 function screen(k){return '<canvas data-art="'+k+'" width="192" height="96" aria-hidden="true"></canvas>'}
-function boardMode(k){return k==='pong'?'cpu':'solo'}
+function boardMode(k){return DUEL[k]?'cpu':'solo'}
 function myBest(k){if(!P||!MINE)return'';var m=boardMode(k),r=topRows(MINE,k,m).filter(mine)[0];return r?(m==='solo'?'Best '+r.v:r.v+(r.v===1?' win':' wins')):''}
 function waiting(k){return(CHL||[]).filter(function(c){return c.game===k&&stateOf(c)==='turn'})}
 function paintLobby(){var t=chTally(),b=document.getElementById('chn');if(b){b.textContent=t.turn||'';b.hidden=!t.turn}
@@ -119,7 +126,7 @@ function menu(){
 function launch(k){var g=ginfo(k),A=g.a[1]||g.k,sl=!!g.a[2],two=!L&&!g.solo,w=waiting(k);
  var o=pop(phead(g.n)+'<div class="mq">'+screen(k)+'</div><div class="popl" id="ltop"></div>'
   +w.slice(0,1).map(function(c){return '<button class="btn primary big3" data-play="'+c.code+'">Play challenge</button>'}).join('')
-  +'<button class="btn big3'+(w.length?'':' primary')+'" data-pm="play">'+(k==='pong'?'Play the CPU':'Play')+'</button>'
+  +'<button class="btn big3'+(w.length?'':' primary')+'" data-pm="play">'+(DUEL[k]?'Play the CPU':'Play')+'</button>'
   +(two?'<button class="btn" data-pm="two">2 players</button>':'')
   +'<div class="duo"><button class="btn" data-pm="practice">Practice</button><button class="btn" data-pm="ch">Challenge</button></div>');
  o.firstChild.classList.add('cabpop');chWire(o,w);paintArt();
@@ -166,9 +173,11 @@ function surface(){
  qx.addEventListener('mousedown',qdown);qx.addEventListener('mouseup',qup);qx.addEventListener('mouseleave',qup);qx.addEventListener('click',function(e){e.preventDefault();e.stopPropagation()});
  /* no buttons: tap and slide anywhere. Faint marks show which gestures a game takes. */
  var base=g.replace('2',''),max=base==='pong'?15:31;
- var marks={snake:'udlr',maze:'udlr',frogger:'udlro',tetris:'dlrt',pong:'ud',breakout:'lr',invaders:'lr',flappy:'o',racer:'dlro'}[base]||'';
+ var marks={snake:'udlr',maze:'udlr',frogger:'udlro',tetris:'dlrt',pong:'ud',breakout:'lr',invaders:'lr',flappy:'o',racer:'dlro',four:'lro',dino:'do',tron:'udlr'}[base]||'';
  var gm=document.createElement('div');gm.className='gm';gm.setAttribute('aria-hidden','true');
  gm.innerHTML=marks.split('').map(function(m){return '<i class="g-'+m+'">'+{u:'▲',d:base==='tetris'?'⤓':'▼',l:'◀',r:'▶',o:'●',t:'⟳'}[m]+'</i>'}).join('');el.appendChild(gm);
+ if(g==='four'){dropper(el,on);return}
+ if(g==='dino'){runner(el,on);return}
  if(g==='racer'){drive(el,on);if(L){document.body.classList.add('hpon');window.dispatchEvent(new Event('resize'))}return}
  /* gestures */
  var sx=0,sy=0,lx=0,ly=0,fy0=0,t0=0,moved=0,acc=0,dropped=0,pos=(g==='pong')?7.5:15.5,lastT=-1,lastSend=0;
@@ -176,7 +185,7 @@ function surface(){
  function pt(e){return e.touches?e.touches[0]:(e.changedTouches?e.changedTouches[0]:e)}
  function start(e){if(e.target.closest&&e.target.closest('#qx'))return;var t=pt(e);if(!t)return;sx=lx=t.clientX;sy=ly=fy0=t.clientY;t0=Date.now();moved=0;acc=0;dropped=0;if(g==='flappy'||g==='flappy2')send('in','d=u')}
  function move(e){if(e.cancelable)e.preventDefault();if(!t0)return;var t=pt(e);if(!t)return;var dx=t.clientX-lx,dy=t.clientY-ly,W=(L?window.innerWidth:el.clientWidth)||360,H=(L?window.innerHeight:el.clientHeight)||640;moved=Math.max(moved,Math.abs(t.clientX-sx)+Math.abs(t.clientY-sy));
-  if(g==='snake'||g==='snake2'||g==='frogger'||g==='maze'){var ax=t.clientX-sx,ay=t.clientY-sy;if(Math.max(Math.abs(ax),Math.abs(ay))>=22&&!(g==='frogger'&&dropped)){if(g==='frogger')dropped=1;send('in','d='+(Math.abs(ax)>Math.abs(ay)?(ax>0?'r':'l'):(ay>0?'d':'u')));sx=t.clientX;sy=t.clientY}}
+  if(g==='snake'||g==='snake2'||g==='frogger'||g==='maze'||g==='tron'){var ax=t.clientX-sx,ay=t.clientY-sy;if(Math.max(Math.abs(ax),Math.abs(ay))>=22&&!(g==='frogger'&&dropped)){if(g==='frogger')dropped=1;send('in','d='+(Math.abs(ax)>Math.abs(ay)?(ax>0?'r':'l'):(ay>0?'d':'u')));sx=t.clientX;sy=t.clientY}}
   else if(g==='pong'){pos=Math.max(0,Math.min(15,pos+dy*15/(H*0.42)));sendT()}
   else if(g==='breakout'||g==='breakout2'||g==='invaders'||g==='invaders2'){pos=Math.max(0,Math.min(31,pos+dx*31/(W*0.62)));sendT()}
   else if(g==='tetris'||g==='tetris2'){acc+=dx;var step=Math.max(26,W/11);while(acc>=step){send('in','d=r');acc-=step}while(acc<=-step){send('in','d=l');acc+=step}
@@ -191,6 +200,37 @@ function surface(){
   on(window,'keydown',function(e){var v=ax[e.key];if(!v)return;e.preventDefault();if(kd===v)return;stop();kd=v;var go=function(){pos=Math.max(0,Math.min(g.indexOf('pong')===0?15:31,pos+v*(g.indexOf('pong')===0?.8:1.4)));sendT()};go();kt=setInterval(go,45)});
   on(window,'keyup',function(e){if(ax[e.key]===kd)stop()});on(window,'blur',stop);return}
  on(window,'keydown',function(e){var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',' ':(g==='tetris'||g==='tetris2')?'x':'u'}[e.key];if(!m)return;e.preventDefault();send('in','d='+m)})}
+/* touch and mouse on the pad and the picture, one finger at a time */
+function finger(el,on,down,slide,up){
+ var id=null,mouse=false,areas=[el];if(L)areas.push(document.getElementById('mxw'));
+ function quitHit(e){return e.target.closest&&e.target.closest('#qx')}
+ function find(e){for(var i=0;i<e.changedTouches.length;i++)if(e.changedTouches[i].identifier===id)return e.changedTouches[i]}
+ areas.forEach(function(a){
+  on(a,'touchstart',function(e){if(quitHit(e))return;if(e.cancelable)e.preventDefault();var t=e.changedTouches[0];id=t.identifier;down(t.clientX,t.clientY)},{passive:false});
+  on(a,'touchmove',function(e){if(e.cancelable)e.preventDefault();var t=find(e);if(t)slide(t.clientX,t.clientY)},{passive:false});
+  on(a,'touchend',function(e){var t=find(e);if(t){id=null;up(t.clientX,t.clientY,true)}},{passive:true});
+  on(a,'touchcancel',function(e){if(find(e)){id=null;up(0,0,false)}},{passive:true})});
+ on(el,'mousedown',function(e){if(quitHit(e))return;e.preventDefault();mouse=true;down(e.clientX,e.clientY)});
+ on(window,'mousemove',function(e){if(mouse)slide(e.clientX,e.clientY)});on(window,'mouseup',function(e){if(mouse){mouse=false;up(e.clientX,e.clientY,true)}})}
+/* Connect Four: the disc follows the finger across the columns and drops on lift */
+function dropper(el,on){
+ var col=3,last=0,wait=0;
+ function at(x){var m=L&&document.getElementById('mx'),r=m&&m.getBoundingClientRect(),f=r&&r.width?(x-r.left)/r.width:x/(window.innerWidth||360);return Math.max(0,Math.min(6,Math.floor((f*32-5.5)/3)))}
+ function mine(){return S.s===3&&S.l===Math.max(0,S.me)+1}
+ function aim(c){col=c;clearTimeout(wait);var go=function(){last=Date.now();send('in','t='+col)};if(Date.now()-last<60)wait=setTimeout(go,60);else go()}
+ function drop(){clearTimeout(wait);if(!mine())return;send('in','t='+col);send('in','d=x')}
+ finger(el,on,function(x){aim(at(x))},function(x){var c=at(x);if(c!==col)aim(c)},function(x,y,ok){if(ok){col=at(x);drop()}});
+ on(window,'keydown',function(e){var k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();aim(Math.max(0,Math.min(6,col+(k==='ArrowLeft'?-1:1))))}else if(k===' '||k==='ArrowDown'||k==='Enter'){e.preventDefault();drop()}});
+ var c=SURF.cleanup;SURF.cleanup=function(){clearTimeout(wait);c()}}
+/* Dino Run: tap jumps; a downward swipe ducks for as long as the finger stays */
+function runner(el,on){
+ var sy=0,jump=0,duck=0;
+ function stop(){clearTimeout(jump);jump=0;clearInterval(duck);duck=0}
+ function down(x,y){stop();sy=y;jump=setTimeout(function(){jump=0;send('in','d=u')},70)}
+ function crouch(){if(duck)return;clearTimeout(jump);jump=0;send('in','d=d');duck=setInterval(function(){send('in','d=d')},300)}
+ finger(el,on,down,function(x,y){if(y-sy>18)crouch()},function(){if(jump){clearTimeout(jump);jump=0;send('in','d=u')}clearInterval(duck);duck=0});
+ on(window,'keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();send('in','d=d')}else if(e.key===' '||e.key==='ArrowUp'){e.preventDefault();if(!e.repeat)send('in','d=u')}});
+ var c=SURF.cleanup;SURF.cleanup=function(){stop();c()}}
 /* Grand Prix, one thumb anywhere: touching is the gas, sliding sideways steers, pulling down brakes. The car shifts itself.
    The held mask is repeated while anything is down so a dropped packet on the cart cannot stick or release a pedal. */
 function drive(el,on){
@@ -225,12 +265,12 @@ function pop(inner){closePop();var o=document.createElement('div');o.className='
  o.addEventListener('click',function(e){if(e.target===o||(e.target.closest&&e.target.closest('[data-x]')))closePop()});return o}
 function closePop(){var o=document.getElementById('pop');if(o)o.parentNode.removeChild(o)}
 function phead(t){return '<div class="mh"><strong class="lbt">'+t+'</strong><button class="btn sm" data-x>Close</button></div>'}
-function rankKey(c,r){return c.game==='pong'?r.score-(r.opp||0):r.score}
+function rankKey(c,r){return DUEL[c.game]?r.score-(r.opp||0):r.score}
 function counted(r){return r.done||r.forfeit}
 function key(c,r){return r.done?rankKey(c,r):-2e6}
 function plink(n){return 'https://hbnightflyers.com/?player='+encodeURIComponent(n)}
 function chRows(c){var done=c.runs.filter(counted),out='';
- c.runs.forEach(function(r){var pl='·',v='Playing';if(counted(r)){var k=key(c,r),above=done.filter(function(x){return key(c,x)>k}).length,tie=done.filter(function(x){return key(c,x)===k}).length>1;pl=(tie?'T':'')+(above+1);v=r.forfeit?'Forfeit':c.game==='pong'?r.score+'-'+(r.opp||0):String(r.score)}
+ c.runs.forEach(function(r){var pl='·',v='Playing';if(counted(r)){var k=key(c,r),above=done.filter(function(x){return key(c,x)>k}).length,tie=done.filter(function(x){return key(c,x)===k}).length>1;pl=(tie?'T':'')+(above+1);v=r.forfeit?'Forfeit':DUEL[c.game]?r.score+'-'+(r.opp||0):String(r.score)}
   out+='<a class="lr'+(r.me?' me':'')+'" href="'+plink(r.name)+'"><span class="pl">'+pl+'</span><span class="nm">'+esc(r.name)+'</span><span class="vl">'+v+'</span></a>'});
  if(c.to&&!c.runs.some(function(r){return r.name===c.to}))out+='<a class="lr" href="'+plink(c.to)+'"><span class="pl">·</span><span class="nm">'+esc(c.to)+'</span><span class="vl">'+(c.open?'To play':'No play')+'</span></a>';
  return out}
@@ -324,7 +364,7 @@ function canChallenge(r){return !!r&&r.pm!=='practice'&&r.mode!=='vs'&&SEED&&S.e
 
 function mkres(quit){
  var base=gname(),n=S.n,me=Math.max(0,S.me),mine=me===1?S.p2:S.p1,opp=me===1?S.p1:S.p2,dur=Math.max(3,Math.round((Date.now()-playStart)/1000)),m='solo',r='solo';
- if(base==='pong'&&n===1){m='cpu';mine=S.p1;opp=S.p2;r=S.w===1?'win':S.w===2?'loss':'draw'}
+ if(DUEL[base]&&n===1){m='cpu';mine=S.p1;opp=S.p2;r=S.w===1?'win':S.w===2?'loss':'draw'}
  else if(n>1){m='vs';r=S.w===0?'draw':(S.w===me+1?'win':'loss')}
  if(quit&&m!=='solo'&&PM!=='practice')return null;
  return{pm:PM,game:base,mode:m,score:Math.max(0,mine|0),opp:m==='solo'?null:Math.max(0,opp|0),result:r,extra:S.x|0,dur:dur}}
@@ -338,10 +378,10 @@ function quit(){ // finish the round now: a solo score still counts, then the ma
 var CR=null;
 function over(){
  killSurf();hint('');
- var base=gname(),n=S.n,me=Math.max(0,S.me),cpu=base==='pong'&&n===1,prac=PM==='practice',head,sub='',two=n>1;lastTwo=two;
+ var base=gname(),n=S.n,me=Math.max(0,S.me),cpu=!!DUEL[base]&&n===1,prac=PM==='practice',head,sub='',two=n>1;lastTwo=two;
  if(two||cpu){var win=S.w===0?0:(cpu?(S.w===1?1:-1):(S.w===me+1?1:-1));head=win===0?'Draw':win>0?'You win':'You lose';
-  sub='<div class="vs"><span class="d1">'+(cpu?S.p1:(me===0?S.p1:S.p2))+'</span><i>'+(cpu?'you vs CPU':'final')+'</i><span class="d2">'+(cpu?S.p2:(me===0?S.p2:S.p1))+'</span></div>'}
- else{head='Score '+S.p1;sub='<div class="small">'+({snake:'apples',breakout:'bricks',tetris:'points',flappy:'pipes'}[base]||'points')+'</div>'}
+  sub=base==='four'?'':'<div class="vs"><span class="d1">'+(cpu?S.p1:(me===0?S.p1:S.p2))+'</span><i>'+(cpu?'you vs CPU':'final')+'</i><span class="d2">'+(cpu?S.p2:(me===0?S.p2:S.p1))+'</span></div>'}
+ else{head='Score '+S.p1;sub='<div class="small">'+({snake:'apples',breakout:'bricks',tetris:'points',flappy:'pipes',dino:'cacti'}[base]||'points')+'</div>'}
  var r=S.r|0,mine=(r>>me)&1,theirs=(r>>(1-me))&1,oth=me===0?'Player 2':'Player 1';
  var again=two?(mine?'<button class="btn primary" id="ag" disabled>Waiting for '+oth+'…</button>':'<button class="btn primary" id="ag">'+(theirs?'Rematch: '+oth+' is ready':'Play again')+'</button>'):'<button class="btn primary" id="ag">Play again</button>';
  var chal=!!CH&&!two,can=!chal&&canChallenge(CR);
@@ -412,7 +452,8 @@ if(L){var HM=document.getElementById('home');if(HM)HM.onclick=function(e){e.prev
 /* ---------- state machine ---------- */
 function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hud');if(!el||(S.s!==3&&S.s!==2))return;var g=gname(),b=g.replace('2',''),t;
  if(S.s===2){if(!held_())return;t='<span>Start '+Math.max(1,Math.ceil(S.cd/1000))+'</span>';if(el.innerHTML!==t)el.innerHTML=t;return}
- if(S.n>1||b==='pong')t='<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>';
+ if(b==='four')t=(S.l===Math.max(0,S.me)+1?'<span class="d'+(S.l|0)+'">Your turn</span>':'<span class="d'+(S.l|0)+'">'+(S.n>1?'Player '+(S.l|0):'CPU')+'</span>');
+ else if(S.n>1||DUEL[b])t='<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>';
  else if(b==='racer')t='<span>'+(S.l?'Lap '+S.l+'/4':'Qualify')+'</span><span>Time '+(S.x|0)+'</span><span>'+(S.p2|0)+' km/h</span><span>Score '+(S.p1|0)+'</span>';
  else if(b==='maze')t='<span>Score '+(S.p1|0)+'</span><span>Level '+(S.x|0)+'</span><span>Lives '+(S.l|0)+'</span>';
  else t='<span>Score '+(S.p1|0)+'</span>'+(b==='tetris'?'<span>Lines '+(S.x|0)+'</span>':b==='frogger'||b==='invaders'||b==='breakout'?'<span>Lives '+(S.l|0)+'</span>':'');
