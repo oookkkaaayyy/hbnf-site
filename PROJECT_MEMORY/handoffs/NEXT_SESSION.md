@@ -1,5 +1,6 @@
 # NEXT SESSION HANDOFF (2026-12-03 15:05, air hockey, putting, lander). The only current entry. Older: NEXT_SESSION_ARCHIVE_20261203.md.
 LIVE: hbnf-arcade 09737e0a (b14a7ec, asset v127): adds Air Hockey, Putting, Lunar Lander. Rollback work/hbnf-arcade/worker_prev_b14a7ec.js.
+ALSO PENDING with the cart: bash ~/local-roots/work/cart_router_usage.sh (see LEDGER 2026-12-03 15:58).
 PENDING (owner will do when cart is home; Mac on cart Wi-Fi, cart powered): bash ~/local-roots/work/cart_update_g163.sh (flashes g163, publishes relay and Opal b14a7ec). Rollback fw_g161.bin. Cart now g161, relay and Opal 9920589. Do not run the old g162 script.
 Owner skipped all other game ideas.
 Guard speed, cleanup and records tasks: done. Do not redo.
