@@ -9,6 +9,9 @@ block=src[src.index('// ---- Matrix games (1 or 2 players'):src.index('// ---- N
 # The legacy JSON command path needs ArduinoJson and is not used by the pages.
 a=block.index('static bool hbnfGameCommand(');b=block.index('static void hbnfGameFlood(')
 block=block[:a]+block[b:]
+# On phones the score is real text above the pad, so the live in-matrix digits are drawn for Pong only (its classic centre score).
+assert 'if(!over) hbnfGameHud(f,g,gid);' in block
+block=block.replace('if(!over) hbnfGameHud(f,g,gid);','if(!over){ if(gid==2) hbnfGameHud(f,g,gid); }')
 h=src.index('server.on("/hbnf/g",HTTP_GET');h=src.index('if(o=="open")',h);e=src.index('char buf[200]; hbnfGameStatus',h)
 handler=src[h:e]
 inc=(block+'static void handle(uint32_t cid,uint32_t now){ const String& o=qo;\n'

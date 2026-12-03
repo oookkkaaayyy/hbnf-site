@@ -3,3 +3,6 @@ Full build tree: Mac ~/local-roots/work/layers/src_g147.tgz (tree g102_s57), the
 Build: pio run -e hbnf_elite_slim2 (PlatformIO 6.2.0). The same recipe with the g158 files reproduced fw_g158.bin at identical size (65 differing bytes).
 IRAM is full (build overflowed by 16 bytes when code was added to an IRAM function); keep new helpers noinline and out of IRAM.
 stage_compare.cpp: g++ -O1 -ffp-contract=off -DHDR='"hbnf_layers.h"' for old and new headers, compare raw output.
+
+## g160 build notes
+IRAM: g160 overflowed iram0 by 264 bytes. Fix: writePixel is __attribute__((noinline)) (not IRAM_ATTR) in the usermod, and in the vendored vendor/pio-libs/animartrix/ANIMartRIX.h line 405 IRAM_ATTR on calculate_oscillators is replaced by __attribute__((noinline)) (called once per frame). Binary 1440496 B class; rollback fw_g159.bin.

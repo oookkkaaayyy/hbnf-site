@@ -112,7 +112,7 @@ function surface(){
  h('<div class="center"></div>');
  if(SURF)return;
  var el=document.createElement('div');el.className='surf';
- el.innerHTML='<div class="sg" id="sg">'+(gi?(L?gi.how:gi.how+' · '+(S.n>1?gi.g2:gi.g1)):'')+'</div><button class="qx" id="qx" aria-label="'+(L?'Quit':'Hold to quit')+'"><svg viewBox="0 0 36 36"><circle class="qb" cx="18" cy="18" r="15"/><circle class="qp" id="qp" cx="18" cy="18" r="15"/></svg><span>'+(L?'Quit':'Hold to quit')+'</span></button>';
+ el.innerHTML='<div class="hud" id="hud"></div><div class="sg" id="sg">'+(gi?(L?gi.how:gi.how+' · '+(S.n>1?gi.g2:gi.g1)):'')+'</div><button class="qx" id="qx" aria-label="'+(L?'Quit':'Hold to quit')+'"><svg viewBox="0 0 36 36"><circle class="qb" cx="18" cy="18" r="15"/><circle class="qp" id="qp" cx="18" cy="18" r="15"/></svg><span>'+(L?'Quit':'Hold to quit')+'</span></button>';
  (L?L.pad():document.body).appendChild(el);document.documentElement.classList.add('playing');
  var obj={el:el},fadeT=setTimeout(function(){var s=document.getElementById('sg');if(s)s.classList.add('off')},3500),offs=[];SURF=obj;
  function on(t,e,f,o){t.addEventListener(e,f,o);offs.push(function(){t.removeEventListener(e,f,o)})}
@@ -225,7 +225,12 @@ function paintLB(){
 if(L){var HM=document.getElementById('home');if(HM)HM.onclick=function(e){e.preventDefault();if(SURF)quit();else{send('exit');pend=0;playStart=0;S.s=0;S.me=-1}view='games';mode='';sig='';draw()}}
 
 /* ---------- state machine ---------- */
+function hud(){var el=document.getElementById('hud');if(!el||S.s!==3)return;var g=gname(),b=g.replace('2',''),t;
+ if(S.n>1||b==='pong')t='<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>';
+ else t='<span>Score '+(S.p1|0)+'</span>'+(b==='tetris'?'<span>Lines '+(S.x|0)+'</span>':b==='frogger'||b==='invaders'||b==='breakout'?'<span>Lives '+(S.l|0)+'</span>':'');
+ if(el.innerHTML!==t)el.innerHTML=t}
 function draw(){
+ hud();
  if(pend){if(S.s===0&&Date.now()-pend<4000)return;pend=0}
  var m=S.s===0||S.me<0?'m':S.s===1?(S.b?'r':'l'):S.s===2?'c':S.s===3?'p':'o';
  if(m==='m'&&mode==='o'&&lastTwo&&!pend){hint('The other player left the game.')}
