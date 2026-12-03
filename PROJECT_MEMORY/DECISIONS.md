@@ -83,3 +83,5 @@ Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
 2026-12-03 12:14 PT | Good Work documents | Andrew requested a complete overhaul of résumé and cover-letter templates and editing. Use structured paragraphs, headings and bullets, distinct polished document layouts, and preserve legacy saved content. No unverified claims or fabricated personal details; keep the change frontend-only.
 
 2026-12-03 13:37 PT | Arcade | "Ok I approve the three you recommended" (Connect Four, Dino Run, Tron). Wants to hear other viable games afterwards | Andrew
+
+2026-12-03 Owner: build Air Hockey, disc golf Putting, Lunar Lander; skip Missile Command (cannot aim with eyes on the matrix) and all other ideas. ANIMartRIX Spiralus2/Caleido3 call render_value through a volatile pointer to fit fast memory.

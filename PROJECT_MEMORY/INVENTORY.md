@@ -308,3 +308,5 @@ Good Work additions 2026-12-03: source commit d6d48f81476da98505db67d6fa2ac1901e
 - Good Work Site v120 source `/private/tmp/goodwork-signin-profile`; commit `0f3c6ded8de77e0e5d0279bd969fa9cce09ef1a6`; deployment `appgdep_6b11cd398658819192b68f53f9a2f417`; saved version `appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_a4c8039d2e048191924ee7a522430f61`; rollback v119 `appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_4c2ed021d50881919900044804c40aab`. Structured document UI/format helpers in `src.jsx`, `style.css`, `content-engine.js`; tests in `content-engine.test.js`. No backend or secrets added.
 
 - Arcade games (2026-12-03): 12 phone cabinets incl. Connect Four, Dino Run, Tron. Source mc_v3/games/src/hbnf_games.h, cart usermod mc_v3/firmware_g162. Mac: work/layers/fw_g162.bin, g162.cpp, g162_games.h, work/cart_update_g162.sh, work/_mc/mc_src_7a16598.tgz.
+
+- Arcade games (2026-12-03 15:05): 15 phone cabinets; cart source mc_v3/firmware_g163. Mac: work/layers/fw_g163.bin, work/cart_update_g163.sh, work/rebuild_cart_fw.sh (g163).
