@@ -581,3 +581,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-03 00:36 PT | Explicit permission to manage and edit any files and folders, including local-roots | Andrew
 
 2026-12-03 | Good Work | Andrew authorized a comprehensive repair after reporting that listings were inaccessible until saved and the Jobs view showed only saved work. Keep discovery and saved jobs distinct, allow full posting review before saving, and never send résumé or profile content to employers. Preserve employer-provided facts and structure; do not invent missing listing details. | Andrew
+2026-12-03 | Good Work interface | Reduce visual clutter and repeated actions: one job-level preparation action, a unified Job / Prepare / Track workspace, and one selector for the available preparation tools. Preserve direct access to the full listing and private profile boundaries. | Andrew
