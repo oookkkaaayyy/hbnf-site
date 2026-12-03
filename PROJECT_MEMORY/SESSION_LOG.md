@@ -580,3 +580,6 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-03 12:14 PT | Codex | Rebuilt structured résumé and cover-letter editors and distinct native document layouts in src.jsx, style.css, content-engine.js; added structure and legacy compatibility tests. 104 tests pass, D&U Vite build passes, generated DOCX package verified (11 paragraphs, 3 native bullets, 7 heading styles), mobile edit and PDF preview visually reviewed. Pushed 0f3c6ded8de77e0e5d0279bd969fa9cce09ef1a6, deployed Site v120 (appgdep_6b11cd398658819192b68f53f9a2f417); rollback v119. No backend/account data changes.
 
 2026-12-03 Three new games built, published to phone arcade, cart update staged (see LEDGER).
+
+
+2026-12-03 PT | Good Work | Completed document UX pass and deployed Site v122, source e7c2040b765d78677bba989a66aa51f4bf295154, deployment appgdep_6b11f0ef4e38819199b9be99274e9453. Updated legacy résumé experience parsing/formatting and document editor/export presentation. `npm test`: 110 passed; D&U-configured build passed; Word/PDF synthetic export and phone layout reviewed. Production custom domain loaded in Chrome and live Job / Prepare workspace opened. No user/account data or backend changes. Rollback v121 saved version appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_9444cd6f3a88819193cff732e224689c.
