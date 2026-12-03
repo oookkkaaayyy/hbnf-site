@@ -1,14 +1,33 @@
-# BACKLOG (re-derived 2026-11-24 from LEDGER; verify against live systems)
-1. HBNF: capture remaining 14 Glo tee coordinates; reconcile Hanging by 15 point ID and current UDisc pairings/basket state; re-read the owner/live hole 2/3 discrepancy.
-2. HBNF: validate walking connectors/crossings, throw corridors, and night conditions before safety certification; owner weights remain unset, so compare transparent profiles.
-3. Existing unrelated backlog below, subject to current LEDGER state.
+# BACKLOG (re-derived 2026-12-02 16:50 PT from PROJECT_MEMORY plus spot checks; older items not re-verified live; verify before acting)
 
-# BACKLOG (re-derived 2026-11-22 from LEDGER; ordered by impact; verify against LEDGER and live first)
-Owner-physical or owner-decision items are marked OWNER. Items DONE in LEDGER are not listed.
-1. OWNER: A4 hotspot field test (#116); real-device iPhone/iPad checks of Mission Control, stencil gestures, Stencil to Dye push; RSEC key rotation decision; D&U laser mount.
-2. HBNF: finals format is built as a recommended default (Andrew may change); wire hbnf_buy_tag_v1 to an admin caller; durable unsent-draft queue on /glow.
-3. D&U dye accuracy: only optional controlled photos (#62) to replace tagged estimates; stencil gallery-standard quality from production generations.
-4. LR data (other agent): evidence-gap verification items, integrity staging health, La Mirada series, event completeness system.
-5. Cart: eyes-on of half-resolution and new kernels; P3 real-audio tuning; Look/Color/Feel UI polish on real devices.
-7. Business items awaiting Andrew's go: merch shop, chapters, TechDisc net.
-Weather: LEAD_ONLY census rows beyond Kit Carson need verified sources.
+## Time-bound
+1. Supabase restriction date 12-09 (previous-cycle egress). Glow round 12-08.
+2. Database freeze cause unknown; Mac recorder running (16:45 PT: 28 samples, 0 FAIL, swap and available memory flat). Migration paused.
+3. Cloudflare Workers: check first full day under 100k after 12-03 00:00 UTC.
+
+## Built, awaiting owner grading or real-device/live check
+Stats tabs; one-page printing and light guides (iPhone print, on-course routes); Tags button; name picker; first load; Live tab and home live board in an official round; Layout Builder (one-tap Apply on iPhone); phone arcade and profile on real devices; Start on Cart (delete old "Start on Cart 2"); Cart underglow/UV after recent changes.
+
+## HBNF not built or open
+- Approved view merges: cart Round page, Arcade leaderboards, ace-ledger.
+- New-user friendliness pass beyond Layout Builder and Stats.
+- Admin caller for hbnf_buy_tag_v1; durable unsent-draft queue on /glow.
+- Offline Stats snapshot does not include /arcade/me.js (unverified now).
+- DB function hbnf_season_standings_v1 keeps its own round definition.
+- Layout guard: full mc run does not complete; hbstats findings; 2 studio light-guide failures.
+- PR 233 (draft, historical geometry), PR 347, PR 197; issue 339 (likely superseded by Layout Builder work).
+
+## Cart
+- Matrix: white bars fix unconfirmed; animation lag undiagnosed; music-mode fps under 33 on some looks; live musical judgement.
+- Hotspot/WAN field test (issue 116). UV bar adapter board dead (hardware, owner deferred). Opal memory tight.
+
+## Local Roots
+- Review queue 139 open (live 12-02). Issues 10, 162. PRs 397, 373, 201, 123.
+- 8 sources disabled pending organizer permission.
+
+## D&U / Good Work
+- Dye accuracy calibration (issue 62); stencil gallery quality; jig not built.
+- Digest never sent as of 11-26 (not re-checked). Good Work reconcile report; remove old HBNF digest keys and job-search function; drop job_search_retired_20261128 about 12-28.
+
+## Owner-gated (needs money or outside contact)
+Merch, chapters, TechDisc, organizer outreach, Cart Companion purchase.
