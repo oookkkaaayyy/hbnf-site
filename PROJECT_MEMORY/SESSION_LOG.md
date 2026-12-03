@@ -531,3 +531,4 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-02 11:38-11:55 PT: durable load fix; disk IO traced to memory exhaustion; log quota overage found; migration decision pending.
 2026-12-02 13:21-13:30 PT: reviewed both Supabase projects; HBNF is the source; D&U healthy.
 2026-12-02 13:25-13:35 PT: Cloudflare request overrun traced and reduced; migration paused.
+2026-12-02 17:10 PT | Codex | Good Work sign-in recovery deployed as Site v102; D&U authenticated-only profile recovery RPC applied. 75 tests/build passed; live production page opened in Chrome. Becca-specific session retry remains untested. No emails or user profile data changed.
