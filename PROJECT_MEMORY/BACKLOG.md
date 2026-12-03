@@ -31,3 +31,6 @@ Stats tabs; one-page printing and light guides (iPhone print, on-course routes);
 
 ## Owner-gated (needs money or outside contact)
 Merch, chapters, TechDisc, organizer outreach, Cart Companion purchase.
+
+## 2026-12-02 arcade: next build (owner)
+Pac-Man, Excitebike, Pole Position (see handoffs/NEXT_SESSION.md). Also: mc_v3/tests t_arcade.py, t_arc2.py, t_arc3.py fail on unchanged main too (stale selectors #st.good, #gf).

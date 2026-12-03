@@ -89,3 +89,10 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Opal framing rule | Opal | /etc/nginx/gl-conf.d/hbnf-frame.conf | 2026-12-01 | SSH from Mac | /root/nginx_pre_frame_20261201.tgz or remove file and reload |
 | Menu, home Stats/Tags, tray, home icon tag | GitHub, arcade, relay, Opal | mc_v3/site/me.js ico(), menu(), sites(), views(), cartTab(), logo() | 61839fb | git | worker_prev_61839fb.js |
 | Player rounds and stat rows | same | mc_v3/site/stats/hbprofile.js roundList(), last CSS+= block | 61839fb | git | opal_backup_pre_61839fb_20261202000319.tgz |
+
+## 2026-12-02 g160 and arcade
+| what | host | location | version | retrieve | rollback |
+|---|---|---|---|---|---|
+| Matrix firmware live | cart Elite 192.168.77.10 | Mac ~/local-roots/work/layers/fw_g160.bin, md5 e36a6d2562c95393739b462a822c2899 | g160 | Mac | layers/fw_g159.bin (7b61e499...) |
+| Build inputs | Mac work/layers | src_g147.tgz, g160.cpp, g159_layers.h (as hbnf_layers.h), g160_subjects.h (as hbnf_subjects.h), g160_games.h, g160_ANIMartRIX.h, build_g160.sh | g160 | unpack to /tmp/b160/g102_s57, copy files in | n/a |
+| Arcade worker, MC source | Mac | work/hbnf-arcade/arcade_worker_67a3b2a.js; work/_mc/mc_src_67a3b2a.tgz | 67a3b2a | agent/mac_done/pub_67a3b2a.sh | hbnf-arcade 5321b803 |
