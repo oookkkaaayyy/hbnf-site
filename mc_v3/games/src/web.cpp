@@ -40,17 +40,18 @@ static struct { uint16_t virtualWidth(){return 32;} uint16_t virtualHeight(){ret
 struct String{ char s[16]; String(){s[0]=0;} int length() const{int n=0;while(s[n])n++;return n;} char operator[](int i) const{return s[i];}
   long toInt() const{ int i=0,sg=1; long v=0; if(s[0]=='-'){sg=-1;i=1;} while(s[i]>='0'&&s[i]<='9') v=v*10+(s[i++]-'0'); return sg*v; }
   const char* c_str() const{return s;} bool operator==(const char* o) const{return strcmp(s,o)==0;} };
-static char statusBuf[200];
+static uint32_t strtoul(const char* s,char**,int){ uint32_t v=0; while(*s>='0'&&*s<='9') v=v*10u+(uint32_t)(*s++-'0'); return v; }
+static char statusBuf[240];
 static int snprintf(char* out,size_t n,const char* f,...){ __builtin_va_list ap; __builtin_va_start(ap,f); size_t k=0;
-  for(;*f&&k+1<n;f++){ if(*f!='%'){ out[k++]=*f; continue; } ++f; long v=(*f=='d')?(long)__builtin_va_arg(ap,int):(long)__builtin_va_arg(ap,unsigned);
-    char t[12]; int l=0; bool neg=v<0; unsigned long u=neg?-v:v; do{ t[l++]='0'+u%10; u/=10; }while(u); if(neg&&k+1<n) out[k++]='-'; while(l&&k+1<n) out[k++]=t[--l]; }
+  for(;*f&&k+1<n;f++){ if(*f!='%'){ out[k++]=*f; continue; } ++f; const bool sg=*f=='d'; const long v=sg?(long)__builtin_va_arg(ap,int):(long)__builtin_va_arg(ap,unsigned);
+    char t[12]; int l=0; bool neg=sg&&v<0; unsigned long u=neg?-v:(unsigned long)v; do{ t[l++]='0'+u%10; u/=10; }while(u); if(neg&&k+1<n) out[k++]='-'; while(l&&k+1<n) out[k++]=t[--l]; }
   out[k]=0; __builtin_va_end(ap); return (int)k; }
-static String qo,qg,qd,qp,qt,qs;
+static String qo,qg,qd,qp,qt,qs,qe,qh;
 #include "session.inc"
-static String* const Q[6]={&qo,&qg,&qd,&qp,&qt,&qs};
+static String* const Q[8]={&qo,&qg,&qd,&qp,&qt,&qs,&qe,&qh};
 extern "C" {
 __attribute__((export_name("arg"))) char* arg(int i){ return Q[i]->s; }
-__attribute__((export_name("clear"))) void clearArgs(){ for(int i=0;i<6;i++) memset(Q[i]->s,0,sizeof(Q[i]->s)); }
+__attribute__((export_name("clear"))) void clearArgs(){ for(int i=0;i<8;i++) memset(Q[i]->s,0,sizeof(Q[i]->s)); }
 __attribute__((export_name("cmd"))) const char* cmd(uint32_t cid,uint32_t now){ nowMs=now; handle(cid,now); hbnfGameStatus(cid,statusBuf,sizeof(statusBuf)); return statusBuf; }
 __attribute__((export_name("frame"))) uint8_t* frame(uint32_t now){ nowMs=now; if(!hbnfGameWanted()||!hbnfGameCompose(255)) for(int i=0;i<32*16;i++){ fb[i*4]=fb[i*4+1]=fb[i*4+2]=0; fb[i*4+3]=255; } return fb; }
 }

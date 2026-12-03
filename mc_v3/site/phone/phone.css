@@ -27,3 +27,8 @@ body.mxon #mxw{display:flex}
 .mh{flex-wrap:wrap}.mh .who{flex:1 1 11em;flex-wrap:wrap}.mh .wn{flex:0 0 auto;max-width:100%;overflow-wrap:normal}
 .games .btn{min-width:0;padding-left:.25em;padding-right:.25em;font-size:.92em}
 .games{grid-auto-rows:minmax(min-content,11.5em);align-content:start}
+/* ten games: tighter cards so the default layouts stay on one screen */
+@media (orientation:portrait){.games{gap:.4em}.game{gap:.25em!important;padding:.35em!important}.gi{width:1.7em;height:1.7em;border-radius:.5em}.gi svg{width:1.15em;height:1.15em}.gt{font-size:.98em;line-height:1.1}.trio .btn{min-height:2.35em}}
+@media (orientation:landscape){.games{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (orientation:landscape) and (max-height:520px){.game .gi{display:none}.gt{font-size:.9em}}
+body.mxon .hud{font-size:1.1em}
