@@ -1633,8 +1633,8 @@ class FoundationAnimartrix : public ANIMartRIX {
     canonicalMatrixValid=true;
   }
 
-  IRAM_ATTR void setPixelColor(int x,int y,rgb pixel) { writePixel(x,y,pixel); }
-  IRAM_ATTR void setPixelColor(int index,rgb pixel) {
+  void setPixelColor(int x,int y,rgb pixel) { writePixel(x,y,pixel); }
+  void setPixelColor(int index,rgb pixel) {
     const int width=SEGMENT.virtualWidth();
     writePixel(width?index%width:0,width?index/width:0,pixel);
   }
@@ -1677,7 +1677,7 @@ class FoundationAnimartrix : public ANIMartRIX {
   uint16_t lastWidth_=0,lastHeight_=0;
   bool deferOutput_=false;
 
-  IRAM_ATTR void writePixel(int x,int y,rgb pixel) {
+  __attribute__((noinline)) void writePixel(int x,int y,rgb pixel) {
     uint8_t r=pixel.red,g=pixel.green,b=pixel.blue;
     uint16_t tx=(uint16_t)x,ty=(uint16_t)y;
     if(frame_->variant.transform&1u) tx=(uint16_t)(31u-tx);
@@ -2150,7 +2150,7 @@ static void hbnfGameFlood(hbnf::Frame& f,hbnf::Px c){ for(int x=0;x<hbnf::GW;x++
 static hbnf::Frame* hbnfGF=nullptr; static uint16_t hbnfGAlpha=0; static uint32_t hbnfGFxMs=0;
 static bool hbnfGameWanted(){ return hbnfGSt!=0||hbnfGAlpha>0; }
 static void hbnfGameHud(hbnf::Frame& f,hbnf::Game* g,uint8_t gid){
-  const hbnf::Px W{150,150,160},B{0,120,210},O{220,105,0};
+  const hbnf::Px W{70,70,80},B{0,70,125},O{130,62,0};
   const unsigned s1=g->score(),s2=g->score2();
   switch(gid){
     case 1: case 5: hbnf::drawNum(f,1,1,s1,1,W,true); break;
@@ -2159,7 +2159,6 @@ static void hbnfGameHud(hbnf::Frame& f,hbnf::Game* g,uint8_t gid){
     case 4: hbnf::drawNum(f,1,1,g->extra(),1,W,true); break;
     case 6: case 9: hbnf::drawNum(f,1,1,s1,1,B,true); hbnf::drawNum(f,31-hbnf::numWidth(s2,1),1,s2,1,O,true); break;
     case 10: hbnf::drawNum(f,1,10,s1,1,W,true); break;
-    case 12: hbnf::drawNum(f,1,0,s1,1,W,true); break;
     case 11: hbnf::drawNum(f,1,10,s1,1,B,true); hbnf::drawNum(f,31-hbnf::numWidth(s2,1),10,s2,1,O,true); break;
     case 8: hbnf::drawNum(f,1,10,s1,1,B,true); hbnf::drawNum(f,31-hbnf::numWidth(s2,1),10,s2,1,O,true); break;
     default: break; } }

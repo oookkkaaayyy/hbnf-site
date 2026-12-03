@@ -412,12 +412,12 @@ class Frogger : public Game {
       if(l){ if(l->river){ if(occ(*l,fx_+0.15f)||occ(*l,fx_+0.85f)){ fx_+=l->spd*d; if(fx_<-0.4f||fx_>GW-0.6f){ die(); break; } } else { die(); break; } }
         else { if(occ(*l,fx_+0.3f)||occ(*l,fx_+0.7f)){ die(); break; } } } } }
   void render(Frame& f) const override { f.clear();
-    for(int x=0;x<GW;x++){ for(int y=5;y<=8;y++) f.set(x,y,{0,10,40}); for(int y=10;y<=14;y++) f.set(x,y,{14,14,14}); f.set(x,9,{0,24,0}); f.set(x,15,{0,24,0}); f.set(x,4,{0,34,0}); }
-    for(int i=0;i<5;i++){ const float cx=3.0f+6.0f*i; for(int dx=-1;dx<=1;dx++) f.set((int)cx+dx,4,home_[i]?Px{60,255,90}:Px{0,70,10}); }
+    for(int x=0;x<GW;x++){ for(int y=5;y<=8;y++) f.set(x,y,{0,10,40}); for(int y=10;y<=14;y++) f.set(x,y,{14,14,14}); f.set(x,9,{0,24,0}); f.set(x,15,{0,24,0}); f.set(x,4,{0,110,20}); }
+    for(int i=0;i<5;i++){ const float cx=3.0f+6.0f*i; for(int dx=-1;dx<=1;dx++) f.set((int)cx+dx,4,home_[i]?(dx?Px{0,0,0}:Px{80,255,60}):Px{255,190,0}); }   // gold = open bay, green hedge = deadly, lit frog = filled
     for(int i=0;i<9;i++){ const Lane& l=L_[i]; for(int x=0;x<GW;x++){ int n=0; for(int s=0;s<4;s++) if(occ(l,(float)x+0.125f+0.25f*s)) n++; if(n) mixPx(f,x,l.row,l.col,n/4.0f); } }
     if(!over_){ const bool blink=dead_>0&&((dead_/60u)&1u)!=0; if(!blink){ const Px fc=dead_?Px{255,60,60}:Px{80,255,60}; aaSpan(f,true,fy_,fx_,fx_+1.0f,fc); } }
     const uint32_t tw=(uint32_t)GW*timeMs_/30000u; for(uint32_t x=0;x<tw;x++) f.set(GW-1-x,0,timeMs_<8000u?Px{200,40,0}:Px{40,90,40});
-    for(int i=0;i<lives_&&i<5;i++) f.set(1+i*2,3,{255,40,40}); }
+    for(int i=0;i<lives_&&i<5;i++) f.set(1+i*2,2,{255,40,40}); }
   bool over() const override { return over_; }
   uint16_t score() const override { return score_; }
   uint8_t livesLeft() const override { return lives_; }
