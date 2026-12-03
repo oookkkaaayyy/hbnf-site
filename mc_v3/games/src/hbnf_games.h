@@ -6,7 +6,7 @@ namespace hbnf {
 constexpr uint8_t GW=32, GH=16;
 struct Px { uint8_t r,g,b; };
 struct Frame { Px p[GH][GW]; void clear(){ memset(p,0,sizeof(p)); } void set(int x,int y,Px c){ if(x>=0&&x<GW&&y>=0&&y<GH)p[y][x]=c; } };
-enum Dir : uint8_t { UP=0, RIGHT=1, DOWN=2, LEFT=3 };
+enum Dir : uint8_t { UP=0, RIGHT=1, DOWN=2, LEFT=3, DROP=4 };  // DROP: Tetris hard drop only
 struct Input { int8_t p1=0, p2=0; bool start=false; Dir dir=RIGHT; bool dirSet=false; Dir dir2=RIGHT; bool dir2Set=false; bool p2human=false; };
 struct Rng { uint32_t s=0x12345678u; uint32_t next(){ s^=s<<13; s^=s>>17; s^=s<<5; return s; } };
 inline int numWidth(unsigned n,int s);
@@ -34,16 +34,16 @@ class Game { public:
 };
 
 class Snake : public Game {
-  uint8_t sx_[GW*GH], sy_[GW*GH]; uint16_t len_; Dir d_, pending_; uint8_t fx_, fy_;
+  uint8_t sx_[GW*GH], sy_[GW*GH]; uint16_t len_; Dir d_, pending_, queued_; bool turn_=false, q_=false; uint8_t fx_, fy_;
   uint32_t acc_; bool over_; uint16_t score_; Rng rng_;
   void food(){ for(int t=0;t<512;t++){ uint8_t x=rng_.next()%GW, y=rng_.next()%GH; bool hit=false; for(uint16_t i=0;i<len_;i++) if(sx_[i]==x&&sy_[i]==y){hit=true;break;} if(!hit){fx_=x;fy_=y;return;} } fx_=0;fy_=0; }
-  uint32_t period() const { return 150; }
+  uint32_t period() const { return score_>=35?85u:190u-3u*score_; }
  public:
-  void reset(uint32_t seed) override { rng_.s=seed?seed:1; len_=3; for(int i=0;i<3;i++){sx_[i]=10-i; sy_[i]=8;} d_=pending_=RIGHT; acc_=0; over_=false; score_=0; food(); }
-  void input(const Input& in) override { if(in.dirSet && ((in.dir+2)&3)!=d_) pending_=in.dir; }
+  void reset(uint32_t seed) override { turn_=q_=false; rng_.s=seed?seed:1; len_=3; for(int i=0;i<3;i++){sx_[i]=10-i; sy_[i]=8;} d_=pending_=RIGHT; acc_=0; over_=false; score_=0; food(); }
+  void input(const Input& in) override { if(!in.dirSet) return; const Dir from=turn_?pending_:d_; if(in.dir==from||((in.dir+2)&3)==from) return; if(!turn_){ pending_=in.dir; turn_=true; } else { queued_=in.dir; q_=true; } }
   void step(uint32_t dt) override {
     if(over_) return; acc_+=dt;
-    while(acc_>=period() && !over_){ acc_-=period(); d_=pending_;
+    while(acc_>=period() && !over_){ acc_-=period(); d_=pending_; if(q_){ pending_=queued_; q_=false; turn_=true; } else turn_=false;
       int nx=sx_[0], ny=sy_[0]; if(d_==UP)ny--; else if(d_==DOWN)ny++; else if(d_==LEFT)nx--; else nx++;
       if(nx<0)nx=GW-1; if(nx>=GW)nx=0; if(ny<0)ny=GH-1; if(ny>=GH)ny=0;
       bool eat=(nx==fx_&&ny==fy_);
@@ -84,16 +84,16 @@ class Pong : public Game {
       if(flash_>0) flash_-=16;
       y1_=clampY(y1_+in1_*PADSPD*d);
       if(h2_||in2_!=0) y2_=clampY(y2_+in2_*PADSPD*d);
-      else { const float tgt=(dir_>0?by_:(GH/2.0f))-PH/2.0f+0.5f+aiErr_; const float diff=tgt-y2_; const float sp=PADSPD*0.75f*d; y2_=clampY(y2_+(diff>0.6f?sp:(diff<-0.6f?-sp:0.0f))); }
+      else { const float tgt=((dir_>0&&bx_>GW*0.4f)?by_:(GH/2.0f))-PH/2.0f+0.5f+aiErr_; const float diff=tgt-y2_; const float sp=PADSPD*0.5f*d; y2_=clampY(y2_+(diff>0.6f?sp:(diff<-0.6f?-sp:0.0f))); }
       if(wait_>0){ wait_-=16; if(wait_<=0) pointPause_=false; continue; }
       tacc_+=16; if(tacc_>=24){ tacc_=0; for(int i=4;i>0;i--){ tx_[i]=tx_[i-1]; ty_[i]=ty_[i-1]; } tx_[0]=bx_; ty_[0]=by_; if(tn_<5) tn_++; }
       bx_+=dir_*13.5f*speedMul()*d; by_+=vy_*d;
       if(by_<0){ by_=-by_; vy_=-vy_; } if(by_>GH-0.01f){ by_=2*(GH-0.01f)-by_; vy_=-vy_; }
       if(dir_<0 && bx_<1.0f){
-        if(by_>=y1_-0.5f && by_<y1_+PH+0.5f){ vy_=seg((by_-y1_)/PH); dir_=1; hits_++; bx_=1.0f; aiErr_=((int)(rng_.next()%5)-2)*0.45f; }
+        if(by_>=y1_-0.5f && by_<y1_+PH+0.5f){ vy_=seg((by_-y1_)/PH); dir_=1; hits_++; bx_=1.0f; aiErr_=((int)(rng_.next()%7)-3)*0.55f; }
         else if(bx_<0){ point(2); if(over_){ acc_=0; return; } } }
       else if(dir_>0 && bx_>=GW-1.0f){
-        if(by_>=y2_-0.5f && by_<y2_+PH+0.5f){ vy_=seg((by_-y2_)/PH); dir_=-1; hits_++; bx_=GW-1.0f-0.001f; aiErr_=((int)(rng_.next()%5)-2)*0.45f; }
+        if(by_>=y2_-0.5f && by_<y2_+PH+0.5f){ vy_=seg((by_-y2_)/PH); dir_=-1; hits_++; bx_=GW-1.0f-0.001f; aiErr_=((int)(rng_.next()%7)-3)*0.55f; }
         else if(bx_>=GW){ point(1); if(over_){ acc_=0; return; } } } } }
   void render(Frame& f) const override { f.clear();
     if(pointPause_ || over_){ const Px sc={46,46,56}; drawNum(f,(int)(1+(s1_<10?4:0)),3,s1_,2,sc,false); drawNum(f,17+(s2_<10?4:0),3,s2_,2,sc,false); }
@@ -116,8 +116,8 @@ class Pong : public Game {
 template<int NP> class BreakoutT : public Game {
   static constexpr int BROWS=8, BCOLS=14, BX0=2; static constexpr float PADSPD=30.0f;
   uint8_t br_[BROWS][BCOLS]; float px_[2]; float bx_,by_,vx_,vy_; uint8_t lives_,wall_,lvl_,win_,last_; uint16_t hitsN_; bool shrunk_,held_,over_; uint16_t sc_[2]; uint32_t acc_; Rng rng_; int8_t in_[2]; uint8_t left_; uint8_t broken_;
-  int pw() const { return shrunk_?2:4; }
-  static float spd(uint8_t l){ static const float V[4]={11.0f,14.0f,18.0f,23.0f}; return V[l>3?3:l]; }
+  int pw() const { return shrunk_?3:5; }
+  static float spd(uint8_t l){ static const float V[4]={8.0f,10.0f,12.0f,14.0f}; return V[l>3?3:l]; }
   void fill(){ for(int r=0;r<BROWS;r++)for(int c=0;c<BCOLS;c++)br_[r][c]=1; left_=BROWS*BCOLS; broken_=0; }
   void serve(){ lvl_=0; hitsN_=0; shrunk_=false; held_=true; vx_=0; vy_=0; for(int p=0;p<NP;p++) px_[p]=NP==1?(GW-4)/2.0f:(p==0?4.0f:GW-8.0f); place(); }
   void place(){ const int p=last_<NP?last_:0; bx_=px_[p]+pw()/2.0f; by_=GH-1.0f-0.001f; }
@@ -191,7 +191,8 @@ class Tetris : public Game {
   void input(const Input& in) override { if(over_||!active_||!in.dirSet) return;
     if(in.dir==LEFT && fits(px_-1,py_,rot_)) px_--; else if(in.dir==RIGHT && fits(px_+1,py_,rot_)) px_++;
     else if(in.dir==UP){ uint8_t r=(uint8_t)((rot_+1)%NRS_N[type_]); if(fits(px_,py_,r)) rot_=r; }
-    else if(in.dir==DOWN){ if(fits(px_,py_+1,rot_)){ py_++; addScore(1); } else lock(); } }
+    else if(in.dir==DOWN){ if(fits(px_,py_+1,rot_)){ py_++; addScore(1); } else lock(); }
+    else if(in.dir==DROP){ while(fits(px_,py_+1,rot_)){ py_++; addScore(2); } lock(); } }
   void step(uint32_t dt) override { if(over_) return;
     if(!active_){ are_-=(int32_t)dt; if(are_<=0){ spawn(); acc_=0; } return; }
     acc_+=dt; while(acc_>=period()&&!over_&&active_){ acc_-=period(); if(fits(px_,py_+1,rot_)) py_++; else lock(); } }
@@ -213,7 +214,7 @@ class Tetris : public Game {
 // fraction: gravity 1.76 screen-heights/s^2, flap 0.53 H/s, terminal 0.59 H/s, scroll 0.417 W/s, pipe spacing 0.5 W, gap 0.195 H (4 of 16 rows here, bird is 1 row).
 class Flappy : public Game {
   float y_,vy_; float px_[3]; uint8_t gap_[3]; uint16_t score_; bool over_; bool started_; Rng rng_; uint32_t acc_;
-  static constexpr float G=28.0f, FLAP=-8.6f, TERM=9.4f, SCROLL=13.3f; static constexpr int GAP=4;
+  static constexpr float G=24.0f, FLAP=-7.6f, TERM=8.5f, SCROLL=10.5f; static constexpr int GAP=5;
  public:
   void reset(uint32_t seed) override { rng_.s=seed?seed:1; y_=7; vy_=0; started_=false; over_=false; score_=0; acc_=0; for(int i=0;i<3;i++){ px_[i]=34.0f+i*16.0f; gap_[i]=(uint8_t)(1+rng_.next()%6); } }
   void input(const Input& in) override { if(over_) return; if(in.dirSet){ started_=true; vy_=FLAP; } }
@@ -244,7 +245,7 @@ class Snake2 : public Game {
   uint8_t sx_[2][96], sy_[2][96]; uint8_t len_[2]; Dir d_[2], pe_[2]; uint8_t fx_,fy_; uint32_t acc_; bool over_; uint16_t sc_[2]; uint8_t win_; Rng rng_;
   bool occ(int x,int y) const { for(int p=0;p<2;p++)for(int i=0;i<len_[p];i++) if(sx_[p][i]==x&&sy_[p][i]==y) return true; return false; }
   void food(){ for(int t=0;t<400;t++){ int x=rng_.next()%GW,y=rng_.next()%GH; if(!occ(x,y)){fx_=x;fy_=y;return;} } fx_=16;fy_=8; }
-  uint32_t period() const { return 150; }
+  uint32_t period() const { const unsigned t=sc_[0]+sc_[1]; return t>=35?85u:190u-3u*t; }
  public:
   void reset(uint32_t seed) override { rng_.s=seed?seed:1; for(int p=0;p<2;p++){ len_[p]=3; for(int i=0;i<3;i++){ sx_[p][i]=p==0?(8-i):(23+i); sy_[p][i]=p==0?4:11; } d_[p]=pe_[p]=p==0?RIGHT:LEFT; sc_[p]=0; } acc_=0; over_=false; win_=0; food(); }
   void input(const Input& in) override { if(in.dirSet&&((in.dir+2)&3)!=d_[0]) pe_[0]=in.dir; if(in.dir2Set&&((in.dir2+2)&3)!=d_[1]) pe_[1]=in.dir2; }
@@ -283,7 +284,8 @@ class Tetris2 : public Game {
   void key(int pi,bool set,Dir d){ if(!set) return; TB& k=p_[pi]; if(k.dead||over_) return;
     if(d==LEFT&&fits(k,k.px-1,k.py,k.r)) k.px--; else if(d==RIGHT&&fits(k,k.px+1,k.py,k.r)) k.px++;
     else if(d==UP){ uint8_t r=(uint8_t)((k.r+1)%NRS_N[k.t]); if(fits(k,k.px,k.py,r)) k.r=r; }
-    else if(d==DOWN){ if(fits(k,k.px,k.py+1,k.r)) k.py++; else lockp(pi); } }
+    else if(d==DOWN){ if(fits(k,k.px,k.py+1,k.r)) k.py++; else lockp(pi); }
+    else if(d==DROP){ while(fits(k,k.px,k.py+1,k.r)) k.py++; lockp(pi); } }
   void chk(){ if(p_[0].dead||p_[1].dead){ over_=true; win_=p_[0].dead&&p_[1].dead?(p_[0].lines>p_[1].lines?1:(p_[1].lines>p_[0].lines?2:0)):(p_[0].dead?2:1); } }
  public:
   void reset(uint32_t seed) override { rng_.s=seed?seed:1; prev2_=7; over_=false; win_=0; for(int i=0;i<2;i++){ memset(p_[i].b,0,sizeof(p_[i].b)); p_[i].dead=false; p_[i].lines=0; p_[i].garb=0; p_[i].acc=0; p_[i].nx=nesRoll(rng_,prev2_); spawn(p_[i]); } }
@@ -305,7 +307,7 @@ class Tetris2 : public Game {
 
 class Flappy2 : public Game {
   float y_[2],vy_[2]; float pxp_[3]; uint8_t gap_[3]; uint16_t sc_[2]; bool dead_[2]; bool over_; bool st_[2]; Rng rng_; uint32_t acc_; uint8_t win_;
-  static constexpr int BX0=5,BX1=9; static constexpr float G=28.0f, FLAP=-8.6f, TERM=9.4f, SCROLL=13.3f; static constexpr int GAP=4;
+  static constexpr int BX0=5,BX1=9; static constexpr float G=24.0f, FLAP=-7.6f, TERM=8.5f, SCROLL=10.5f; static constexpr int GAP=5;
  public:
   void reset(uint32_t seed) override { rng_.s=seed?seed:1; for(int p=0;p<2;p++){ y_[p]=7; vy_[p]=0; dead_[p]=false; sc_[p]=0; st_[p]=false; } over_=false; acc_=0; win_=0; for(int i=0;i<3;i++){ pxp_[i]=34.0f+i*16.0f; gap_[i]=(uint8_t)(1+rng_.next()%6); } }
   void input(const Input& in) override { if(over_) return; if(in.dirSet&&!dead_[0]){ st_[0]=true; vy_[0]=FLAP; } if(in.dir2Set&&!dead_[1]){ st_[1]=true; vy_[1]=FLAP; } }
@@ -334,7 +336,7 @@ template<int NP> class InvadersT : public Game {
   struct B{ float x,y; bool on; }; B pb_[NP*2]; B eb_[4];
   static int rowY(int gy,int r){ return gy+r*2; }
   int wid() const { return NP; }
-  uint32_t stepMs() const { uint32_t m=34u+(uint32_t)left_*11u; const uint32_t k=wave_>6?6u:wave_; m=m*(10u-k)/10u; return m<28u?28u:m; }
+  uint32_t stepMs() const { uint32_t m=60u+(uint32_t)left_*20u; const uint32_t k=wave_>6?6u:wave_; m=m*(100u-6u*k)/100u; return m<45u?45u:m; }
   void fillWave(){ for(int r=0;r<ROWS;r++)for(int c=0;c<COLS;c++)alive_[r][c]=1; left_=ROWS*COLS; gx_=2; gy_=wave_>3?3:1+(wave_>0?1:0); dir_=1; stepAcc_=0; for(auto& b:pb_)b.on=false; for(auto& b:eb_)b.on=false; }
   int lowestY() const { for(int r=ROWS-1;r>=0;r--)for(int c=0;c<COLS;c++) if(alive_[r][c]) return rowY(gy_,r); return -1; }
   void edges(int& lo,int& hi) const { lo=COLS;hi=-1; for(int c=0;c<COLS;c++)for(int r=0;r<ROWS;r++) if(alive_[r][c]){ if(c<lo)lo=c; if(c>hi)hi=c; } }
@@ -382,33 +384,33 @@ class Frogger : public Game {
   Lane L_[9]; float fx_; int fy_; int best_; uint8_t lives_; bool over_; uint16_t score_; bool home_[5]; uint32_t timeMs_; uint8_t lvl_; uint32_t acc_; uint32_t dead_; Rng rng_;
   static bool occ(const Lane& l,float x){ float u=fmodf(x-l.off,l.P); if(u<0)u+=l.P; return u<l.len; }
   const Lane* laneAt(int row) const { for(int i=0;i<9;i++) if(L_[i].row==row) return &L_[i]; return nullptr; }
-  void setupLanes(){ const float k=1.0f+0.18f*lvl_;
-    static const float rs[5]={-7.0f,9.0f,-12.0f,6.0f,-9.5f}, rp[5]={11.0f,9.0f,15.0f,12.0f,10.0f}, rl[5]={2.0f,2.0f,3.0f,2.0f,2.0f};
-    static const float vs[4]={5.5f,-7.0f,4.5f,-6.0f}, vp[4]={11.0f,10.0f,13.0f,9.0f}, vl[4]={5.0f,4.0f,6.0f,4.0f};
+  void setupLanes(){ const float k=1.0f+0.12f*lvl_; const float cut=(float)(lvl_>4?2:lvl_/2);
+    static const float rs[5]={-3.0f,3.6f,-4.2f,2.6f,-3.4f}, rp[5]={16.0f,14.0f,18.0f,16.0f,15.0f}, rl[5]={2.0f,2.0f,2.0f,3.0f,2.0f};
+    static const float vs[4]={2.6f,-3.2f,2.2f,-2.8f}, vp[4]={12.0f,12.0f,14.0f,11.0f}, vl[4]={7.0f,6.0f,9.0f,6.0f};
     static const Px cc[5]={{230,60,60},{240,200,40},{200,90,240},{60,200,230},{240,130,40}};
     for(int i=0;i<5;i++){ L_[i]={14-i,rs[i]*k,rp[i],rl[i],(float)(i*3),false,cc[i]}; }
-    for(int i=0;i<4;i++){ L_[5+i]={8-i,vs[i]*(1.0f+0.1f*lvl_),vp[i],vl[i],(float)(i*4),true,{150,95,45}}; } }
+    for(int i=0;i<4;i++){ L_[5+i]={8-i,vs[i]*k,vp[i],vl[i]-cut,(float)(i*4),true,{150,95,45}}; } }
   void respawn(){ fx_=15.0f; fy_=15; best_=15; timeMs_=30000; }
   void die(){ if(dead_) return; dead_=380; }
   void finishDie(){ if(lives_>1){ lives_--; respawn(); } else { lives_=0; over_=true; } }
   void addScore(uint32_t v){ uint32_t s=score_+v; score_=s>65535u?65535u:(uint16_t)s; }
  public:
   void reset(uint32_t seed) override { rng_.s=seed?seed:1; lvl_=0; lives_=3; over_=false; score_=0; acc_=0; dead_=0; for(int i=0;i<5;i++)home_[i]=false; setupLanes(); respawn(); }
-  void input(const Input& in) override { if(over_||dead_||!in.dirSet) return; int nx=(int)roundf(fx_), ny=fy_;
-    if(in.dir==LEFT) nx--; else if(in.dir==RIGHT) nx++; else if(in.dir==UP) ny--; else ny++;
-    if(nx<0||nx>=GW||ny>15||ny<4) return; fx_=(float)nx; fy_=ny;
+  void input(const Input& in) override { if(over_||dead_||!in.dirSet) return; float nx=fx_; int ny=fy_;
+    if(in.dir==LEFT) nx-=1.0f; else if(in.dir==RIGHT) nx+=1.0f; else if(in.dir==UP) ny--; else ny++;
+    if(nx<-0.4f||nx>GW-0.6f||ny>15||ny<4) return; if(ny<5||ny>8) nx=roundf(nx); fx_=nx; fy_=ny;   // on the river the frog keeps its place on the log
     if(fy_<best_){ best_=fy_; addScore(10); }
-    if(fy_==4){ int slot=-1; for(int i=0;i<5;i++){ const float cx=3.0f+6.0f*i; if(fabsf(fx_-cx)<=1.0f){ slot=i; break; } }
-      if(slot>=0&&!home_[slot]){ home_[slot]=true; addScore(50+timeMs_/1000u); bool all=true; for(int i=0;i<5;i++) if(!home_[i]) all=false;
-        if(all){ addScore(200); for(int i=0;i<5;i++)home_[i]=false; if(lvl_<8) lvl_++; setupLanes(); } respawn(); } else die(); } }
+    if(fy_==4){ int slot=-1; for(int i=0;i<5;i++){ const float cx=3.0f+6.0f*i; if(fabsf(fx_-cx)<=2.0f){ slot=i; break; } }
+      if(slot>=0&&!home_[slot]){ home_[slot]=true; addScore(50+10u*(timeMs_/500u)); bool all=true; for(int i=0;i<5;i++) if(!home_[i]) all=false;
+        if(all){ addScore(1000); for(int i=0;i<5;i++)home_[i]=false; if(lvl_<8) lvl_++; setupLanes(); } respawn(); } else die(); } }
   void step(uint32_t dt) override { if(over_) return;
     if(dead_){ if(dt>=dead_){ dead_=0; finishDie(); } else dead_-=dt; return; }
     acc_+=dt; while(acc_>=16&&!over_&&!dead_){ acc_-=16; const float d=0.016f;
       for(int i=0;i<9;i++) L_[i].off+=L_[i].spd*d;
       if(timeMs_>16) timeMs_-=16; else { timeMs_=0; die(); break; }
       const Lane* l=laneAt(fy_);
-      if(l){ if(l->river){ if(occ(*l,fx_+0.5f)){ fx_+=l->spd*d; if(fx_<-0.4f||fx_>GW-0.6f){ die(); break; } } else { die(); break; } }
-        else { if(occ(*l,fx_+0.15f)||occ(*l,fx_+0.85f)){ die(); break; } } } } }
+      if(l){ if(l->river){ if(occ(*l,fx_+0.15f)||occ(*l,fx_+0.85f)){ fx_+=l->spd*d; if(fx_<-0.4f||fx_>GW-0.6f){ die(); break; } } else { die(); break; } }
+        else { if(occ(*l,fx_+0.3f)||occ(*l,fx_+0.7f)){ die(); break; } } } } }
   void render(Frame& f) const override { f.clear();
     for(int x=0;x<GW;x++){ for(int y=5;y<=8;y++) f.set(x,y,{0,10,40}); for(int y=10;y<=14;y++) f.set(x,y,{14,14,14}); f.set(x,9,{0,24,0}); f.set(x,15,{0,24,0}); f.set(x,4,{0,34,0}); }
     for(int i=0;i<5;i++){ const float cx=3.0f+6.0f*i; for(int dx=-1;dx<=1;dx++) f.set((int)cx+dx,4,home_[i]?Px{60,255,90}:Px{0,70,10}); }

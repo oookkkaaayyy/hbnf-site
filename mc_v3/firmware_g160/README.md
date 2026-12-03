@@ -1,0 +1,5 @@
+# Matrix g159 source (2026-11-30)
+Full build tree: Mac ~/local-roots/work/layers/src_g147.tgz (tree g102_s57), then overlay hbnf_subjects.h, usermod and hbnf_layers.h from this folder into usermods/hbnf_foundation_v1/.
+Build: pio run -e hbnf_elite_slim2 (PlatformIO 6.2.0). The same recipe with the g158 files reproduced fw_g158.bin at identical size (65 differing bytes).
+IRAM is full (build overflowed by 16 bytes when code was added to an IRAM function); keep new helpers noinline and out of IRAM.
+stage_compare.cpp: g++ -O1 -ffp-contract=off -DHDR='"hbnf_layers.h"' for old and new headers, compare raw output.
