@@ -89,3 +89,5 @@ Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
 2026-12-03 PT | Good Work documents | Keep résumé experience entries clearly structured as role headings, employer/location paragraphs, and achievement bullets, including when upgrading legacy text. Keep cover letters conventional and uncluttered; place document actions where users can reach them before scrolling. Preserve user-edited structure and avoid invented claims. Andrew requested a tidy, visually compelling, share-ready result.
 
 2026-12-03 PT | Good Work release | Andrew authorized a one-instance override of the phone-review-before-publish instruction and directed direct publication of the two focused visual fixes. Preserve the existing public Site audience; no backend or account data changes | Andrew
+
+2026-12-03 Owner: online 2-player only if certain of no usage-limit risk on any platform. Result: not built.
