@@ -31,7 +31,8 @@ function build(root){
 function text(t,c,ttl,label){return Cart.run(label,Cart.overlay({id:uid("txt"),kind:"text",ttlMs:ttl,text:t,color:c.toUpperCase()}))}
 function board(entries,ttl,lbl,name){return Cart.run(name,Cart.overlay({id:uid("sb"),kind:"scoreboard",ttlMs:ttl,label:lbl,entries:entries}))}
 D.mount=function(root){var U=build(root);D.U=U;
- var lastH=-1,lastE="";function hmInfo(){var st=D.status;if(st&&st.active&&st.event_id)return{active:true,event:st.event_id,cur:Math.min(17,st.min_holes|0)};
+ function nextHole(s){var me="";try{me=String(localStorage.getItem("hbme_name")||"").toLowerCase()}catch(e){}var p=s.players||[],q=p.filter(function(x){return(x.names||[]).some(function(n){return String(n).toLowerCase()===me})&&x.next})[0]||p.filter(function(x){return x.next})[0];return q?{cur:Math.min(17,q.next-1),fin:q.completed>=18}:{cur:Math.min(17,s.min_holes|0),fin:(s.min_holes|0)>=18}}
+ var lastH=-1,lastE="";function hmInfo(){var st=D.status;if(st&&st.active&&st.event_id)return{active:true,event:st.event_id,cur:nextHole(st).cur};
   if(D.label==="GLOW"&&D.entries.length&&D.evt&&D.evt.event_id){var m=/^HOLE (\d+)/i.exec(D.entries[0]||"");return{active:true,glow:true,done:!(st&&st.active)&&!m,cards:D.bd&&D.bd.ev===D.evt.event_id?D.bd.rows.map(function(r){return r.thru==="F"?18:+r.thru||0}):null,event:D.evt.event_id,cur:m?Math.max(0,Math.min(17,(+m[1])-1)):0}}return{active:false}}
  function hmSync(){if(!window.HoleMap)return;var i=hmInfo();HoleMap.sync(i);if(!i.active){lastH=-1;lastE="";return}if(lastE!==i.event){lastE=i.event;lastH=i.cur;return}if(i.cur===lastH)return;lastH=i.cur;var n=HoleMap.next(i.cur);if(n&&Cart.ready)text("H"+n.n+" PAR "+n.par+" "+n.ft+"FT","#DCCFB6",7000,"Next hole")}
  (function hm(){if(window.HoleMap&&HoleMap.attach){HoleMap.attach(U.lst.parentNode,U.lst);hmSync()}else setTimeout(hm,300)})();
@@ -41,7 +42,7 @@ D.mount=function(root){var U=build(root);D.U=U;
   var st=D.status,o="";
   if(D.online===false&&es.length)o="Offline";
   else if(D.label==="GLOW"&&!(st&&st.active)){var hh=/^HOLE (\d+)/i.exec(es[0]||"");o=hh?"Hole "+hh[1]:"Final"}
-  else if(D.label==="GLOW"&&st&&st.active)o=(st.min_holes<18?"Hole "+(st.min_holes+1):"Final")+(st.last_fetch_at?" · "+ago(st.last_fetch_at):"")+(st.tag_round?" · Tags":"");
+  else if(D.label==="GLOW"&&st&&st.active)o=(nextHole(st).fin?"Final":"Hole "+(nextHole(st).cur+1))+(st.last_fetch_at?" · "+ago(st.last_fetch_at):"")+(st.tag_round?" · Tags":"");
   else if(es.length)o=D.label==="GLOW"?"":"";
   U.out.textContent=o;U.out.classList.toggle("bad",D.online===false||!!(st&&st.last_error&&D.label==="GLOW"));
   if(st&&st.active&&st.last_error&&D.online!==false)U.out.textContent="UDisc problem";
