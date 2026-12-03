@@ -24,7 +24,7 @@ body.mxon #mxw{display:flex}
 body.mxon .hud{font-size:1.1em}
 #mxw{touch-action:none}
 /* landscape racing controls: one thumb on each edge, the picture between them */
-@media (orientation:landscape) and (pointer:coarse){body.hpon #mxw{position:fixed;left:27vw;right:27vw;top:0;bottom:0;z-index:90;align-items:center;pointer-events:none}body.hpon #stage .surf.hp{position:fixed;inset:0;border:0;border-radius:0;z-index:85}body.hpon #stage .hpad{top:5.1em}body.hpon .hl,body.hpon .hr{flex:none;width:calc(27vw - .9em - env(safe-area-inset-left))}}
+@media (orientation:landscape) and (pointer:coarse){body.hpon #mxw{position:fixed;left:27vw;right:27vw;top:0;bottom:0;z-index:90;align-items:center;pointer-events:none}body.hpon #stage .surf.hp{position:fixed;inset:0;border:0;border-radius:0;z-index:85}}
 
 /* the play screen is the front of a cabinet */
 #mx{border:6px solid var(--raised);border-radius:12px;box-shadow:0 0 0 1px var(--line),0 6px 0 #0a0603}
