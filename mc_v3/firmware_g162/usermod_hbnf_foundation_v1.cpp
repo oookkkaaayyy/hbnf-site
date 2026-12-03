@@ -2673,7 +2673,7 @@ class HbnfFoundationV1Usermod : public Usermod {
     h["transport"]="wled-native-ddp-unicast";
     h["effectId"]=foundationEffectId;
     h["scene"]=(uint8_t)c.scene;
-    h["vibe"]=(uint8_t)c.vibe;h["fw"]="g161";h["atime"]=hbnfAudioTime;h["virt"]=hbnfVirt;h["rfs"]=hbnfRealFs;h["rrv"]=(int)hbnfRealRv;h["subj"]=hbnfSubjectsOn;h["bpm"]=(int)(hbnf::beat().bpm+0.5f);h["beatConf"]=(int)(hbnf::beat().conf*100.0f);
+    h["vibe"]=(uint8_t)c.vibe;h["fw"]="g162";h["atime"]=hbnfAudioTime;h["virt"]=hbnfVirt;h["rfs"]=hbnfRealFs;h["rrv"]=(int)hbnfRealRv;h["subj"]=hbnfSubjectsOn;h["bpm"]=(int)(hbnf::beat().bpm+0.5f);h["beatConf"]=(int)(hbnf::beat().conf*100.0f);
     h["activeVibe"]=(uint8_t)runtime.resolvedVibe();
     h["motion"]=c.motion;
     h["audioResponse"]=c.audioResponse;
