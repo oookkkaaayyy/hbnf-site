@@ -3,7 +3,7 @@
 Usage: build.py [usermod.cpp]  -> writes ../site/phone/engine.js"""
 import base64,hashlib,pathlib,re,subprocess,sys,tempfile
 H=pathlib.Path(__file__).resolve().parent
-U=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else H.parent/'firmware_g160/usermod_hbnf_foundation_v1.cpp'
+U=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else H.parent/'firmware_g161/usermod_hbnf_foundation_v1.cpp'
 src=U.read_text()
 block=src[src.index('// ---- Matrix games (1 or 2 players'):src.index('// ---- Native audio visualizers')]
 # The legacy JSON command path needs ArduinoJson and is not used by the pages.
@@ -12,10 +12,10 @@ block=block[:a]+block[b:]
 # On phones the score is real text above the pad, so the live in-matrix digits are drawn for Pong only (its classic centre score).
 assert 'if(!over) hbnfGameHud(f,g,gid);' in block
 block=block.replace('if(!over) hbnfGameHud(f,g,gid);','if(!over){ if(gid==2) hbnfGameHud(f,g,gid); }')
-h=src.index('server.on("/hbnf/g",HTTP_GET');h=src.index('if(o=="open")',h);e=src.index('char buf[200]; hbnfGameStatus',h)
+h=src.index('server.on("/hbnf/g",HTTP_GET');h=src.index('if(o=="open"||',h);e=src.index('char buf[240]; hbnfGameStatus',h)
 handler=src[h:e]
 inc=(block+'static void handle(uint32_t cid,uint32_t now){ const String& o=qo;\n'
-     '      auto GQ=[&](const char* k)->String{ return !strcmp(k,"g")?qg:!strcmp(k,"d")?qd:!strcmp(k,"p")?qp:!strcmp(k,"t")?qt:qs; };\n'
+     '      auto GQ=[&](const char* k)->String{ return !strcmp(k,"g")?qg:!strcmp(k,"e")?qe:!strcmp(k,"h")?qh:!strcmp(k,"d")?qd:!strcmp(k,"p")?qp:!strcmp(k,"t")?qt:qs; };\n'
      '      '+handler+'}\n')
 with tempfile.TemporaryDirectory() as t:
     t=pathlib.Path(t)

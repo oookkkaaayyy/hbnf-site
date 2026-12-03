@@ -7,7 +7,8 @@ constexpr uint8_t GW=32, GH=16;
 struct Px { uint8_t r,g,b; };
 struct Frame { Px p[GH][GW]; void clear(){ memset(p,0,sizeof(p)); } void set(int x,int y,Px c){ if(x>=0&&x<GW&&y>=0&&y<GH)p[y][x]=c; } };
 enum Dir : uint8_t { UP=0, RIGHT=1, DOWN=2, LEFT=3, DROP=4 };  // DROP: Tetris hard drop only
-struct Input { int8_t p1=0, p2=0; bool start=false; Dir dir=RIGHT; bool dirSet=false; Dir dir2=RIGHT; bool dir2Set=false; bool p2human=false; };
+struct Input { int8_t p1=0, p2=0; bool start=false; Dir dir=RIGHT; bool dirSet=false; Dir dir2=RIGHT; bool dir2Set=false; bool p2human=false; uint8_t held=0; };
+enum Held : uint8_t { H_UP=1, H_DOWN=2, H_LEFT=4, H_RIGHT=8, H_A=16, H_B=32 };  // press-and-hold buttons (racing games)
 struct Rng { uint32_t s=0x12345678u; uint32_t next(){ s^=s<<13; s^=s>>17; s^=s<<5; return s; } };
 inline int numWidth(unsigned n,int s);
 inline void drawNum(Frame& f,int x,int y,unsigned n,int s,Px c,bool onlyEmpty);
@@ -26,6 +27,7 @@ class Game { public:
   virtual void render(Frame& f) const =0;
   virtual bool over() const =0;
   virtual uint16_t score() const =0;
+  virtual uint32_t points() const { return score(); }   // full score; score() clamps at 65535
   virtual uint16_t score2() const { return 0; }
   virtual uint8_t winner() const { return 0; }
   virtual int8_t paddle(uint8_t) const { return -1; }
@@ -422,6 +424,316 @@ class Frogger : public Game {
   uint16_t score() const override { return score_; }
   uint8_t livesLeft() const override { return lives_; }
   uint16_t extra() const override { return lvl_+1; }
+};
+
+// Maze chase. Rules, speeds, mode timing, house release, targeting and scoring follow the published 1980 maze-arcade behaviour
+// (see DECISIONS 12-02); maze, names, colours and art are original. 28x31 tiles at one pixel each, camera follows vertically.
+class Maze : public Game {
+  struct Mob { int8_t x,y; uint8_t d; float t; uint8_t st; uint32_t wait; bool scared; };   // st: 0 house 1 leaving 2 out 3 eyes
+  static const char* row(int y){ static const char* const M[31]={
+    "############################",
+    "#............##............#",
+    "#.####.#####.##.#####.####.#",
+    "#o####.#####.##.#####.####o#",
+    "#.####.#####.##.#####.####.#",
+    "#..........................#",
+    "#.####.##.########.##.####.#",
+    "#.####.##.########.##.####.#",
+    "#......##....##....##......#",
+    "######.#####.##.#####.######",
+    "######.##### ## #####.######",
+    "######.##          ##.######",
+    "######.## ###--### ##.######",
+    "######.## #hhhhhh# ##.######",
+    "      .   #hhhhhh#   .      ",
+    "######.## #hhhhhh# ##.######",
+    "######.## ######## ##.######",
+    "######.##          ##.######",
+    "######.## ######## ##.######",
+    "######.##.########.##.######",
+    "#............##............#",
+    "#.####.#####.##.#####.####.#",
+    "#.####.#####.##.#####.####.#",
+    "#o..##.......  .......##..o#",
+    "###.##.##.########.##.##.###",
+    "###.##.##.########.##.##.###",
+    "#......##....##....##......#",
+    "#.##########.##.##########.#",
+    "#.##########.##.##########.#",
+    "#..........................#",
+    "############################"
+    }; return M[y]; }
+  Mob me_, g_[4]; uint8_t want_; uint32_t dots_[31]; uint16_t left_, eaten_; uint32_t score_; uint8_t lives_, lvl_, chain_, phase_, gcount_[4], glob_;
+  bool over_, died_, extra_, useGlobal_; uint32_t acc_, phaseMs_, frightMs_, freeze_, pause_, idleDot_, fruitMs_, popMs_; Rng rng_;
+  static int dx(uint8_t d){ return d==RIGHT?1:(d==LEFT?-1:0); }
+  static int dy(uint8_t d){ return d==DOWN?1:(d==UP?-1:0); }
+  static bool open(int x,int y){ x=(x+28)%28; if(y<0||y>30) return false; const char c=row(y)[x]; return c!='#'&&c!='-'&&c!='h'; }
+  bool dot(int x,int y) const { return (dots_[y]>>x)&1u; }
+  // per-level table: bonus value, then percentages of full speed
+  struct Lv { uint16_t bonus; uint8_t pm, gh, tun, e1d, e1s, e2d, e2s, fpm, fgh, fs, fl; };
+  static Lv lv(int n){
+    static const uint16_t bonus[13]={100,300,500,500,700,700,1000,1000,2000,2000,3000,3000,5000};
+    static const uint8_t e1[21]={20,30,40,40,40,50,50,50,60,60,60,80,80,80,100,100,100,100,120,120,120};
+    static const uint8_t fs[18]={6,5,4,3,2,5,2,2,1,5,2,1,1,3,1,1,0,1};
+    static const uint8_t fl[18]={5,5,5,5,5,5,5,5,3,5,5,3,3,5,3,3,0,3};
+    Lv v; v.bonus=bonus[n>12?12:n-1<0?0:n-1];
+    v.pm=n==1?80:(n<5?90:(n<21?100:90)); v.gh=n==1?75:(n<5?85:95); v.tun=n==1?40:(n<5?45:50);
+    v.e1d=e1[n>21?20:n-1]; v.e2d=v.e1d/2; v.e1s=n==1?80:(n<5?90:100); v.e2s=n==1?85:(n<5?95:105);
+    v.fpm=n==1?90:(n<5?95:100); v.fgh=n==1?50:(n<5?55:60); v.fs=n<=18?fs[n-1]:0; v.fl=n<=18?fl[n-1]:0; return v; }
+  bool scatter() const { return phase_<7&&!(phase_&1); }
+  uint32_t phaseLen() const { static const uint32_t a[7]={7000,20000,7000,20000,5000,20000,5000}, b[7]={7000,20000,7000,20000,5000,1033000,17}, c[7]={5000,20000,5000,20000,5000,1037000,17};
+    return lvl_==1?a[phase_]:(lvl_<5?b[phase_]:c[phase_]); }
+  void fill(){ left_=0; eaten_=0; for(int y=0;y<31;y++){ dots_[y]=0; const char* r=row(y); for(int x=0;x<28;x++) if(r[x]=='.'||r[x]=='o'){ dots_[y]|=1u<<x; left_++; } } }
+  void place(){ me_={13,23,LEFT,0.5f,2,0,false}; want_=LEFT;
+    g_[0]={13,11,LEFT,0.5f,2,0,false}; g_[1]={13,14,UP,0,0,0,false}; g_[2]={11,14,UP,0,0,0,false}; g_[3]={16,14,UP,0,0,0,false};
+    phase_=0; phaseMs_=0; frightMs_=0; freeze_=0; idleDot_=0; fruitMs_=0; chain_=0; }
+  void newLevel(){ fill(); place(); useGlobal_=false; glob_=0; for(int i=0;i<4;i++) gcount_[i]=0; pause_=2000; }
+  void add(uint32_t v){ score_+=v; if(score_>999990u) score_=999990u; if(!extra_&&score_>=10000u){ extra_=true; lives_++; } }
+  void release(){ for(int i=1;i<4;i++){ if(g_[i].st!=0) continue; bool go=false;
+        if(useGlobal_){ const int lim=i==1?7:(i==2?17:32); if(glob_>=lim) go=true; if(i==3&&glob_>=32){ useGlobal_=false; go=false; } }
+        else { const int lim=i==1?0:(i==2?(lvl_==1?30:0):(lvl_==1?60:(lvl_==2?50:0))); if(gcount_[i]>=lim) go=true; }
+        if(!go&&idleDot_>=(lvl_<5?4000u:3000u)){ go=true; idleDot_=0; }
+        if(go){ g_[i].st=1; g_[i].wait=700; } return; } }
+  void reverse(Mob& m){ if(m.st!=2) return; if(m.t>0){ m.x=(int8_t)((m.x+dx(m.d)+28)%28); m.y=(int8_t)(m.y+dy(m.d)); m.t=1.0f-m.t; } m.d=(m.d+2)&3; }
+  void target(int i,int& tx,int& ty) const {
+    if(g_[i].st==3){ tx=13; ty=11; return; }
+    const bool elroy=i==0&&left_<=lv(lvl_).e1d;
+    if(scatter()&&!elroy){ static const int8_t c[4][2]={{25,-3},{2,-3},{27,32},{0,32}}; tx=c[i][0]; ty=c[i][1]; return; }
+    tx=me_.x; ty=me_.y; const uint8_t d=me_.d;
+    if(i==1){ tx+=4*dx(d); ty+=4*dy(d); if(d==UP) tx-=4; }
+    else if(i==2){ int ax=me_.x+2*dx(d), ay=me_.y+2*dy(d); if(d==UP) ax-=2; tx=2*ax-g_[0].x; ty=2*ay-g_[0].y; }
+    else if(i==3){ const int ex=g_[3].x-me_.x, ey=g_[3].y-me_.y; if(ex*ex+ey*ey<64){ tx=0; ty=32; } } }
+  // at a tile centre: pick the exit (never back; up, left, down, right on ties; random then clockwise when frightened)
+  void choose(int i){ Mob& m=g_[i]; const uint8_t back=(m.d+2)&3; static const uint8_t ord[4]={UP,LEFT,DOWN,RIGHT};
+    if(m.scared&&m.st==2){ uint8_t d=rng_.next()&3; for(int k=0;k<4;k++){ const uint8_t c=(d+k)&3; if(c!=back&&open(m.x+dx(c),m.y+dy(c))){ m.d=c; return; } } m.d=back; return; }
+    int tx,ty; target(i,tx,ty); long best=0x7fffffff; uint8_t bd=back;
+    for(int k=0;k<4;k++){ const uint8_t c=ord[k]; if(c==back) continue; const int nx=m.x+dx(c), ny=m.y+dy(c); if(!open(nx,ny)) continue;
+      if(c==UP&&m.st==2&&(m.y==11||m.y==23)&&(m.x==12||m.x==15)) continue;
+      const long ex=nx-tx, ey=ny-ty, q=ex*ex+ey*ey; if(q<best){ best=q; bd=c; } }
+    m.d=bd; }
+  float gspeed(int i) const { const Lv v=lv(lvl_); const Mob& m=g_[i]; float p=v.gh;
+    if(m.st==3) p=160; else if(m.y==14&&(m.x<6||m.x>21)) p=v.tun; else if(m.scared) p=v.fgh; else if(i==0&&left_<=v.e2d) p=v.e2s; else if(i==0&&left_<=v.e1d) p=v.e1s;
+    return p*0.0947f; }
+  void moveGhost(int i,float d){ Mob& m=g_[i];
+    if(m.st==0) return;
+    if(m.st==1){ if(m.wait>16) m.wait-=16; else { m={13,11,LEFT,0,2,0,m.scared}; choose(i); } return; }
+    if(m.t==0.0f) choose(i);
+    m.t+=gspeed(i)*d; if(m.t>=1.0f){ m.x=(int8_t)((m.x+dx(m.d)+28)%28); m.y=(int8_t)(m.y+dy(m.d)); m.t-=1.0f;
+      if(m.st==3&&m.y==11&&(m.x==13||m.x==14)){ m={13,14,UP,0,1,900,false}; return; } choose(i); } }
+  void eatAt(){ const int x=me_.x,y=me_.y;
+    if(dot(x,y)){ dots_[y]&=~(1u<<x); left_--; eaten_++; idleDot_=0;
+      if(useGlobal_) glob_++; else for(int i=1;i<4;i++) if(g_[i].st==0){ gcount_[i]++; break; }
+      if(row(y)[x]=='o'){ add(50); freeze_=50; chain_=0; const uint32_t ms=lv(lvl_).fs*1000u; frightMs_=ms; for(int i=0;i<4;i++){ reverse(g_[i]); if(ms&&g_[i].st!=3) g_[i].scared=true; } }
+      else { add(10); freeze_=16; }
+      if(eaten_==70||eaten_==170) fruitMs_=9500; }
+    if(fruitMs_&&y==17&&(x==13||x==14)){ add(lv(lvl_).bonus); fruitMs_=0; popMs_=600; } }
+  void movePlayer(float d){
+    if(freeze_){ freeze_=freeze_>16?freeze_-16:0; return; }
+    if(want_==((me_.d+2)&3)&&me_.t>0){ me_.x=(int8_t)((me_.x+dx(me_.d)+28)%28); me_.y=(int8_t)(me_.y+dy(me_.d)); me_.t=1.0f-me_.t; me_.d=want_; }
+    if(me_.t==0.0f){ if(open(me_.x+dx(want_),me_.y+dy(want_))) me_.d=want_; if(!open(me_.x+dx(me_.d),me_.y+dy(me_.d))) return; }
+    const Lv v=lv(lvl_); me_.t+=(frightMs_?v.fpm:v.pm)*0.0947f*d;
+    if(me_.t>=1.0f){ me_.x=(int8_t)((me_.x+dx(me_.d)+28)%28); me_.y=(int8_t)(me_.y+dy(me_.d)); me_.t-=1.0f; eatAt();
+      if(open(me_.x+dx(want_),me_.y+dy(want_))) me_.d=want_; else if(!open(me_.x+dx(me_.d),me_.y+dy(me_.d))) me_.t=0; } }
+  static float fx(const Mob& m){ return m.x+dx(m.d)*m.t; }
+  static float fy(const Mob& m){ return m.y+dy(m.d)*m.t; }
+  void collide(){ for(int i=0;i<4;i++){ Mob& m=g_[i]; if(m.st!=2) continue; if(fabsf(fx(m)-fx(me_))+fabsf(fy(m)-fy(me_))>0.8f) continue;
+      if(m.scared){ chain_++; add(100u<<(chain_>4?4:chain_)); m.scared=false; m.st=3; popMs_=500; }
+      else { died_=true; pause_=1500; return; } } }
+ public:
+  void reset(uint32_t seed) override { rng_.s=seed?seed:1; score_=0; lives_=3; lvl_=1; over_=false; died_=false; extra_=false; acc_=0; popMs_=0; newLevel(); pause_=4000; }
+  void input(const Input& in) override { if(in.dirSet&&in.dir<=LEFT) want_=in.dir; }
+  void step(uint32_t dt) override { if(over_) return; acc_+=dt;
+    while(acc_>=16&&!over_){ acc_-=16; const float d=0.016f;
+      if(popMs_) popMs_=popMs_>16?popMs_-16:0;
+      if(pause_){ pause_=pause_>16?pause_-16:0; if(!pause_){
+          if(died_){ died_=false; if(--lives_==0){ over_=true; break; } place(); useGlobal_=true; glob_=0; pause_=2000; }
+          else if(!left_){ lvl_++; newLevel(); } }
+        continue; }
+      if(frightMs_){ frightMs_=frightMs_>16?frightMs_-16:0; if(!frightMs_) for(int i=0;i<4;i++) g_[i].scared=false; }
+      else if(phase_<7){ phaseMs_+=16; if(phaseMs_>=phaseLen()){ phaseMs_=0; phase_++; for(int i=0;i<4;i++) reverse(g_[i]); } }
+      if(fruitMs_) fruitMs_=fruitMs_>16?fruitMs_-16:0;
+      idleDot_+=16; release(); movePlayer(d); collide(); if(!died_) for(int i=0;i<4;i++) moveGhost(i,d); if(!died_) collide();
+      if(!left_&&!died_) pause_=1800; } }
+  void render(Frame& f) const override { f.clear();
+    float cam=fy(me_)-7.5f; if(cam<0) cam=0; if(cam>15) cam=15; const int c=(int)(cam+0.5f);
+    const bool flash=!left_&&((pause_/220u)&1u); const Px wall=flash?Px{200,200,200}:Px{70,16,0};
+    for(int sy=0;sy<16;sy++){ const int y=sy+c; const char* r=row(y); for(int x=0;x<28;x++){ const char ch=r[x];
+        if(ch=='#'){ bool edge=false; for(int ny=y-1;ny<=y+1;ny++) for(int nx=x-1;nx<=x+1;nx++) if(ny>=0&&ny<31&&nx>=0&&nx<28&&row(ny)[nx]!='#') edge=true; if(edge) f.set(x,sy,wall); } else if(ch=='-') f.set(x,sy,{90,60,90});
+        else if(dot(x,y)){ if(ch=='o'){ if((acc_+eaten_+pause_/200u+(uint32_t)(me_.t*4))&2u) f.set(x,sy,{255,255,255}); else f.set(x,sy,{255,200,120}); } else f.set(x,sy,{105,95,65}); } } }
+    if(fruitMs_){ f.set(13,17-c,{255,0,90}); f.set(14,17-c,{255,0,90}); }
+    static const Px col[4]={{255,20,20},{170,40,255},{20,255,40},{255,100,0}};
+    for(int i=0;i<4;i++){ const Mob& m=g_[i]; Px k=col[i];
+      if(m.st==3) k={120,120,120}; else if(m.scared) k=(frightMs_<2000u&&((frightMs_/200u)&1u))?Px{255,255,255}:Px{0,30,255};
+      if(!died_) aaDot(f,fx(m)+0.5f,fy(m)-c+0.5f,k,0.9f); }
+    const bool blink=died_&&((pause_/120u)&1u); if(!blink&&!over_) aaDot(f,fx(me_)+0.5f,fy(me_)-c+0.5f,died_?Px{255,60,60}:Px{200,255,40});
+    for(int i=0;i<lives_&&i<5;i++) f.set(30,15-i*2,{200,255,40});
+    for(int i=0;i<lvl_&&i<7;i++) f.set(30,i,{255,0,90}); }
+  bool over() const override { return over_; }
+  uint16_t score() const override { return score_>65535u?65535u:(uint16_t)score_; }
+  uint32_t points() const override { return score_; }
+  uint8_t livesLeft() const override { return lives_; }
+  uint16_t extra() const override { return lvl_; }
+  // test hooks
+  uint16_t dotsLeft() const { return left_; }
+  void cell(int& x,int& y) const { x=me_.x; y=me_.y; }
+};
+
+// Dirt-bike race (side view, four lanes). Gas, turbo with engine heat and cooling arrows, lane changes, wheelie and air tilt, ramps,
+// mud, hay bales, rivals; each track is a preliminary then a championship race of two laps, third place or better advances.
+class Moto : public Game {
+  struct Ob { uint16_t pos; uint8_t type, lanes; };   // type 0 ramp S,1 ramp M,2 ramp L,3 cool arrow,4 mud,5 hay bale
+  static constexpr int NOB=40, NR=3;
+  struct Rival { float pos, v; uint8_t lane; uint32_t down; };
+  Ob ob_[NOB]; Rival r_[NR]; float pos_, v_, lane_, heat_, alt_, vz_, ang_; uint8_t want_, track_, held_, prevHeld_; bool final_, over_, air_;
+  uint32_t acc_, time_, crash_, stall_, banner_, score_; uint16_t lapLen_; uint8_t place_; Rng rng_;
+  static uint32_t third(int t){ static const uint32_t s[5]={76000,76000,76000,72000,66000}; return s[t]; }
+  void build(){ Rng k; k.s=0x51C3A7u+track_*977u; lapLen_=(uint16_t)(745+track_*20-(track_>=3?(track_-2)*60:0));
+    const int step=(lapLen_-60)/NOB;
+    for(int i=0;i<NOB;i++){ Ob& o=ob_[i]; o.pos=(uint16_t)(40+i*step+(k.next()%(step/3+1))); const uint32_t r=k.next()%100;
+      if(i%7==5){ o.type=3; o.lanes=(uint8_t)(1u<<(k.next()%4)); }
+      else if(r<18+track_*2){ o.type=0; o.lanes=15; } else if(r<30+track_*3){ o.type=1; o.lanes=15; } else if(r<36+track_*4){ o.type=2; o.lanes=15; }
+      else if(r<58+track_*3){ o.type=4; o.lanes=(uint8_t)(3u<<(k.next()%3)); } else if(r<66+track_*4){ o.type=5; o.lanes=(uint8_t)(1u<<(k.next()%4)); }
+      else { o.type=255; o.lanes=0; } } }
+  void start(){ build(); pos_=0; v_=0; lane_=1; want_=1; heat_=0; alt_=0; vz_=0; ang_=0; air_=false; time_=0; crash_=0; stall_=0; banner_=1500;
+    for(int i=0;i<NR;i++){ r_[i]={4.0f+6.0f*i,0,(uint8_t)((i*2+(int)(rng_.next()%2))%4),0}; } }
+  void crash(){ crash_=2600; v_=0; air_=false; alt_=0; vz_=0; ang_=0; }
+  void finish(){ const uint32_t lim=third(track_); place_=time_<=lim-8000?1:(time_<=lim-4000?2:(time_<=lim?3:4));
+    if(place_>3){ over_=true; return; }
+    score_+=(place_==1?3000u:(place_==2?2000u:1500u))+(lim-time_)/10u+(final_?500u:0u); if(score_>999990u) score_=999990u;
+    if(final_){ final_=false; if(track_<4) track_++; } else final_=true; start(); }
+ public:
+  void reset(uint32_t seed) override { rng_.s=seed?seed:1; track_=0; final_=false; over_=false; score_=0; acc_=0; held_=prevHeld_=0; place_=0; start(); }
+  void input(const Input& in) override { held_=in.held; if(in.dirSet){ if(in.dir==UP&&want_>0) want_--; else if(in.dir==DOWN&&want_<3) want_++; } }
+  void step(uint32_t dt) override { if(over_) return; acc_+=dt;
+    while(acc_>=16&&!over_){ acc_-=16; const float d=0.016f;
+      const uint8_t press=held_&~prevHeld_; prevHeld_=held_;
+      if(banner_){ banner_=banner_>16?banner_-16:0; continue; }
+      time_+=16; if(time_>third(track_)+20000u){ over_=true; break; }
+      for(int i=0;i<NR;i++){ Rival& r=r_[i]; if(r.down){ r.down=r.down>16?r.down-16:0; r.v=0; continue; }
+        const float top=17.5f+track_*0.9f+(final_?1.0f:0.0f)+i*0.8f; r.v+=(top-r.v)*d*1.4f; r.pos+=r.v*d; if((rng_.next()%400)==0) r.lane=(uint8_t)(rng_.next()%4); }
+      if(crash_){ if((press&(H_A|H_B))&&crash_>200) crash_-=160; crash_=crash_>16?crash_-16:0; continue; }
+      const bool gas=held_&H_A, turbo=held_&H_B;
+      if(stall_){ stall_=stall_>16?stall_-16:0; v_=0; heat_=stall_?heat_:0.0f; continue; }
+      if(!air_){
+        const float top=turbo?27.0f:(gas?20.0f:0.0f);
+        v_+= (top>v_? (turbo?16.0f:11.0f) : -14.0f)*d; if(v_<0) v_=0; if((gas||turbo)&&v_>top) v_=top;
+        if(turbo) heat_+=d*0.16f; else if(gas){ heat_+=(heat_<0.45f?d*0.03f:-d*0.05f); } else heat_-=d*0.12f;
+        if(heat_<0) heat_=0; if(heat_>=1.0f){ heat_=1.0f; stall_=5000; continue; }
+        if(held_&H_LEFT) ang_+=d*4.0f; else if(held_&H_RIGHT) ang_-=d*5.0f; else ang_-=d*3.0f; if(ang_<0) ang_=0; if(ang_>=2.8f){ crash(); continue; }
+      } else {
+        if(held_&H_LEFT) ang_+=d*3.2f; if(held_&H_RIGHT) ang_-=d*3.2f; if(ang_>3) ang_=3; if(ang_<-3) ang_=-3;
+        vz_-=22.0f*d; alt_+=vz_*d; if(alt_<=0){ alt_=0; air_=false; if(ang_>1.6f||ang_<-0.9f){ crash(); continue; } v_*=ang_<0.9f&&ang_>-0.4f?1.0f:0.7f; if(ang_<0) ang_=0; } }
+      const float step=d*7.0f; if(lane_<want_){ lane_+=step; if(lane_>want_) lane_=want_; } else if(lane_>want_){ lane_-=step; if(lane_<want_) lane_=want_; }
+      const float before=pos_; pos_+=v_*d;
+      const int ln=(int)(lane_+0.5f); const float lapA=fmodf(before,(float)lapLen_), lapB=lapA+(pos_-before);
+      for(int i=0;i<NOB;i++){ const Ob& o=ob_[i]; if(o.type==255||!(o.lanes&(1u<<ln))) continue; const float p=o.pos;
+        if(o.type==4){ if(!air_&&lapB>=p&&lapB<p+7) { if(v_>11.0f&&ang_<1.0f) v_-=30.0f*d; } continue; }
+        if(!(lapA<p&&lapB>=p)||air_) continue;
+        if(o.type==3) heat_=0; else if(o.type==5){ if(ang_<0.7f) crash(); }
+        else if(v_>8.0f){ air_=true; alt_=0.05f; vz_=v_*(0.28f+0.11f*o.type)*(ang_>0.5f?1.2f:1.0f); } else v_*=0.6f; }
+      for(int i=0;i<NR&&!crash_;i++){ Rival& r=r_[i]; if(r.down||air_||r.lane!=ln) continue; const float rel=r.pos-pos_;
+        if(rel>0&&rel<2.0f&&v_>r.v){ crash(); } else if(rel<0&&rel>-2.0f&&r.v>v_){ r.down=2500; } }
+      if(pos_>=2.0f*lapLen_) finish(); } }
+  void render(Frame& f) const override { f.clear();
+    static const int LY[4]={9,11,13,15};
+    for(int x=0;x<32;x++){ for(int i=0;i<4;i++){ f.set(x,LY[i],{22,10,0}); } f.set(x,7,((x+(int)pos_)%4)<2?Px{0,40,8}:Px{0,22,4}); }
+    const float cam=pos_-6.0f;
+    for(int sx=0;sx<32;sx++){ float w=fmodf(cam+sx,(float)lapLen_); if(w<0) w+=lapLen_;
+      for(int i=0;i<NOB;i++){ const Ob& o=ob_[i]; if(o.type==255) continue; const float rel=w-o.pos; if(rel<-0.5f) break; const float len=o.type<3?(float)(3+o.type*2):(o.type==4?7.0f:(o.type==3?3.0f:1.4f)); if(rel>=len) continue;
+        for(int l=0;l<4;l++){ if(!(o.lanes&(1u<<l))) continue; const int y=LY[l];
+          if(o.type<3){ const int h=1+(int)((o.type+1)*(1.0f-fabsf(rel-len/2)/(len/2))*0.7f); for(int k=0;k<h&&k<2;k++) f.set(sx,y-k,{130,70,15}); }
+          else if(o.type==3) f.set(sx,y,{0,220,255}); else if(o.type==4) f.set(sx,y,{50,20,30}); else { f.set(sx,y,{255,210,0}); f.set(sx,y-1,{200,150,0}); } } } }
+    for(int i=0;i<NR;i++){ const Rival& r=r_[i]; const int sx=(int)(r.pos-cam); if(sx<-2||sx>31) continue; const int y=LY[r.lane]; const Px c=i==0?Px{255,40,40}:(i==1?Px{180,50,255}:Px{40,200,60});
+      if(r.down){ f.set(sx,y,c); f.set(sx+2,y,c); } else { f.set(sx,y,{90,90,90}); f.set(sx+2,y,{90,90,90}); f.set(sx+1,y-1,c); f.set(sx+1,y-2,c); } }
+    { const float ly=LY[(int)lane_]+(lane_-(int)lane_)*2.0f; const int y=(int)(ly+0.5f)-(int)(alt_*0.8f>7?7:alt_*0.8f+0.5f);
+      const bool blink=(crash_||stall_)&&(((crash_+stall_)/150u)&1u);
+      if(!blink){ if(crash_){ f.set(5,y,{255,255,255}); f.set(8,y,{90,90,90}); f.set(7,y-1,{255,120,0}); }
+        else { const int up=ang_>1.8f?2:(ang_>0.7f?1:(ang_<-0.7f?-1:0)); f.set(6,y,{150,150,150}); f.set(8,y-up,{150,150,150}); f.set(7,y-1-(up>0?1:0),{255,255,255}); f.set(7,y-(up>0?1:0),{255,120,0}); f.set(6,y-1,{255,120,0}); } }
+      if(alt_>0.3f) f.set(7,(int)(ly+0.5f),{60,60,60}); }
+    const int hw=(int)(heat_*14.0f+0.5f); for(int x=0;x<14;x++) f.set(x,0,x<hw?(x>10?Px{255,0,0}:(x>7?Px{255,120,0}:Px{0,160,60})):Px{12,12,12});
+    const int pw=(int)(pos_/(2.0f*lapLen_)*15.0f); for(int x=0;x<15;x++) f.set(17+x,0,x<pw?Px{200,200,200}:Px{12,12,12});
+    const uint32_t lim=third(track_), rem=time_<lim?lim-time_:0; const uint32_t tw=32u*rem/lim; for(uint32_t x=0;x<tw;x++) f.set((int)x,1,rem<10000u?Px{200,40,0}:Px{120,100,30});
+    if(banner_) drawNum(f,12,2,track_+1,1,final_?Px{255,200,0}:Px{200,200,200},false); }
+  bool over() const override { return over_; }
+  uint16_t score() const override { return score_>65535u?65535u:(uint16_t)score_; }
+  uint32_t points() const override { return score_; }
+  uint16_t score2() const override { return (uint16_t)(heat_*100.0f); }
+  uint8_t livesLeft() const override { return (uint8_t)(track_*2+(final_?2:1)); }   // race number 1..10
+  uint16_t extra() const override { return (uint16_t)(time_/1000u); }
+};
+
+// Grand-prix racer (pseudo-3D). Qualifying lap sets the grid (seven rivals, bonus by lap time), then a four-lap race against the clock
+// with extended time each lap; two gears, grass, puddles, rival cars and roadside signs; points for distance, passes and time left.
+class Racer : public Game {
+  static constexpr int NC=6; static constexpr float LAP=4400.0f;
+  struct Car { float z, x, v; bool passed; };
+  Car c_[NC]; float pos_, v_, x_, skid_; uint8_t held_, lap_, grid_, stage_; bool high_, over_; uint32_t acc_, timeLeft_, lapMs_, crash_, banner_, score_; float meters_; Rng rng_;
+  static float curveAt(float p){ static const struct { uint16_t len; int8_t c; } S[12]={{600,0},{300,3},{250,0},{350,-4},{200,0},{300,5},{500,0},{250,-2},{300,0},{400,-5},{350,2},{600,0}};
+    float w=fmodf(p,LAP); for(int i=0;i<12;i++){ if(w<S[i].len) return S[i].c*0.2f; w-=S[i].len; } return 0.0f; }
+  static bool puddle(float p,float& px){ const float w=fmodf(p,LAP); if(w>1500&&w<1520){ px=-0.45f; return true; } if(w>3300&&w<3320){ px=0.45f; return true; } return false; }
+  static int sign(float p){ const int k=(int)(p/220.0f); const float at=p-k*220.0f; if(at>8.0f) return 0; return (k&1)?1:-1; }
+  void spawn(Car& c,float ahead){ c.z=pos_+ahead; c.x=((int)(rng_.next()%3)-1)*0.55f; c.v=48.0f+(float)(rng_.next()%22); c.passed=false; }
+  void startLap(uint8_t stage){ stage_=stage; pos_=0; v_=0; x_=0; skid_=0; high_=false; lap_=1; lapMs_=0; crash_=0; banner_=2000; meters_=0;
+    for(int i=0;i<NC;i++) spawn(c_[i],120.0f+i*150.0f); }
+  void add(uint32_t v){ score_+=v; if(score_>999990u) score_=999990u; }
+  void lapDone(){
+    if(stage_==0){ static const uint32_t lim[8]={58500,60000,62000,64000,66000,68000,70000,73000}; static const uint16_t bonus[8]={4000,2000,1400,1000,800,600,400,200};
+      grid_=0; for(int i=0;i<8;i++) if(lapMs_<=lim[i]){ grid_=(uint8_t)(i+1); add(bonus[i]); break; }
+      if(!grid_){ over_=true; return; }
+      const float p=pos_; startLap(1); (void)p; timeLeft_=90000; for(int i=0;i<NC;i++) spawn(c_[i],i<grid_-1?14.0f+i*14.0f:150.0f+i*160.0f); return; }
+    lapMs_=0; if(lap_>=4){ add(200u*(timeLeft_/1000u)); stage_=2; over_=true; return; }
+    lap_++; timeLeft_+=65000; }
+ public:
+  void reset(uint32_t seed) override { rng_.s=seed?seed:1; score_=0; over_=false; acc_=0; held_=0; grid_=0; startLap(0); timeLeft_=90000; }
+  void input(const Input& in) override { held_=in.held; if(in.dirSet){ if(in.dir==DROP) high_=!high_; else if(in.dir==UP) high_=true; else if(in.dir==DOWN) high_=false; } }
+  void step(uint32_t dt) override { if(over_) return; acc_+=dt;
+    while(acc_>=16&&!over_){ acc_-=16; const float d=0.016f;
+      if(banner_){ banner_=banner_>16?banner_-16:0; continue; }
+      lapMs_+=16; if(timeLeft_>16) timeLeft_-=16; else { timeLeft_=0; over_=true; break; }
+      for(int i=0;i<NC;i++){ Car& c=c_[i]; c.z+=c.v*d; }
+      if(crash_){ crash_=crash_>16?crash_-16:0; v_=0; if(!crash_) x_=0; continue; }
+      const float top=high_?90.0f:50.0f; const bool gas=held_&H_A, brake=held_&H_B;
+      if(brake) v_-=45.0f*d; else if(gas&&v_<top){ const float a=high_?(v_<35.0f?6.0f:16.0f):(v_<40.0f?24.0f:12.0f); v_+=a*d; } else v_-=(v_>top?30.0f:9.0f)*d;
+      if(v_<0) v_=0;
+      const bool grass=fabsf(x_)>1.05f; if(grass&&v_>28.0f) v_-=55.0f*d;
+      float steer=((held_&H_RIGHT)?1.0f:0.0f)-((held_&H_LEFT)?1.0f:0.0f); if(skid_>0){ skid_-=d; steer=steer*0.2f+((acc_+lapMs_)&256?0.7f:-0.7f); }
+      const float cv=curveAt(pos_); const float k=v_/90.0f;
+      x_+=steer*1.9f*(v_>30.0f?1.0f:v_/30.0f)*d - cv*k*k*1.55f*d; if(x_>1.9f) x_=1.9f; if(x_<-1.9f) x_=-1.9f;
+      const float before=pos_; pos_+=v_*d; meters_+=v_*d; while(meters_>=5.0f){ meters_-=5.0f; add(50); }
+      float px; if(puddle(pos_,px)&&fabsf(x_-px)<0.4f&&v_>30.0f&&skid_<=0) skid_=0.7f;
+      const int s=sign(pos_); if(s&&((s>0&&x_>1.45f)||(s<0&&x_<-1.45f))){ crash_=2200; continue; }
+      for(int i=0;i<NC;i++){ Car& c=c_[i]; const float rel=c.z-pos_;
+        if(rel<3.0f&&rel>-2.0f&&fabsf(c.x-x_)<0.42f){ if(v_-c.v>18.0f){ crash_=2200; c.z=pos_+60.0f; } else if(v_>c.v){ v_=c.v*0.8f; } }
+        if(!c.passed&&c.z<before){ c.passed=true; add(50); }
+        if(rel<-25.0f) spawn(c,260.0f+(float)(rng_.next()%300)); }
+      if(pos_>=LAP*lap_) lapDone(); } }
+  void render(Frame& f) const override { f.clear();
+    const float cv=curveAt(pos_+60.0f);
+    for(int y=0;y<6;y++) for(int x=0;x<32;x++) f.set(x,y,{0,(uint8_t)(4+y*3),(uint8_t)(16+y*7)});
+    for(int y=6;y<16;y++){ const float t=(y-5)/10.0f; const float z=11.0f/(y-5.0f); const float mid=16.0f+cv*(1.0f-t)*(1.0f-t)*13.0f - x_*t*13.0f; const float half=1.0f+t*13.0f;
+      const bool band=fmodf(pos_+z*14.0f,12.0f)<6.0f;
+      for(int x=0;x<32;x++){ const float r=(x+0.5f-mid)/half; Px c;
+        if(r<-1.0f||r>1.0f) c=band?Px{0,48,0}:Px{0,28,0}; else if(r<-0.82f||r>0.82f) c=band?Px{190,30,0}:Px{150,150,150}; else c=(band&&r>-0.08f&&r<0.08f&&half>3)?Px{120,120,120}:Px{18,18,18}; f.set(x,y,c); }
+      float px; if(puddle(pos_+z*14.0f,px)){ const int sx=(int)(mid+px*half); f.set(sx,y,{0,80,200}); f.set(sx+1,y,{0,80,200}); }
+      const int s=sign(pos_+z*14.0f); if(s){ const int sx=(int)(mid+s*half*1.55f); for(int k=0;k<1+(int)(t*3);k++){ f.set(sx,y-k,{255,200,40}); f.set(sx+1,y-k,{255,200,40}); } } }
+    for(int pass=0;pass<NC;pass++){ int pick=-1; float far=-1; for(int i=0;i<NC;i++){ const float rel=c_[i].z-pos_; if(rel<0||rel>150.0f) continue; int rank=0; for(int j=0;j<NC;j++){ const float o=c_[j].z-pos_; if(o>=0&&o<=150.0f&&(o>rel||(o==rel&&j<i))) rank++; } if(rank==pass){ pick=i; far=rel; break; } }
+      if(pick<0) continue; const float t=1.0f/(1.0f+far/14.0f); const int y=5+(int)(t*9.0f+0.5f); const float mid=16.0f+cv*(1.0f-t)*(1.0f-t)*13.0f - x_*t*13.0f; const int w=1+(int)(t*4.0f); const int sx=(int)(mid+c_[pick].x*(1.0f+t*13.0f)-w/2.0f);
+      const Px col=pick&1?Px{255,60,200}:Px{255,140,0}; for(int i=0;i<w;i++){ f.set(sx+i,y,col); if(w>2) f.set(sx+i,y-1,(i==0||i==w-1)?Px{0,0,0}:col); } }
+    if(crash_){ const int r=1+(int)((2200-crash_)/250u)%4; for(int a=-r;a<=r;a++){ f.set(16+a,13,{255,(uint8_t)(120+a*20),0}); f.set(16,13+a/2,{255,220,0}); f.set(16+a,13+a/2,{255,60,0}); f.set(16+a,13-a/2,{255,60,0}); } }
+    else { for(int i=13;i<=18;i++) f.set(i,14,{230,230,230}); f.set(15,13,{255,255,255}); f.set(16,13,{255,255,255}); f.set(12,14,{60,60,60}); f.set(19,14,{60,60,60}); f.set(12,15,{90,90,90}); f.set(13,15,{90,90,90}); f.set(18,15,{90,90,90}); f.set(19,15,{90,90,90}); }
+    drawNum(f,1,0,timeLeft_/1000u,1,timeLeft_<10000u?Px{255,60,0}:Px{255,220,120},false);
+    const int sw=(int)(v_/90.0f*12.0f+0.5f); for(int i=0;i<12;i++) f.set(19+i,0,i<sw?(high_?Px{255,120,0}:Px{0,200,90}):Px{10,10,10});
+    if(stage_==1) for(int i=0;i<lap_;i++) f.set(19+i*2,2,{255,255,255}); }
+  bool over() const override { return over_; }
+  uint16_t score() const override { return score_>65535u?65535u:(uint16_t)score_; }
+  uint32_t points() const override { return score_; }
+  uint16_t score2() const override { return (uint16_t)(v_*3.6f); }
+  uint8_t livesLeft() const override { return stage_==0?0:lap_; }
+  uint16_t extra() const override { return (uint16_t)(timeLeft_/1000u); }
+  bool highGear() const { return high_; }
+  // test hooks
+  float x() const { return x_; }
+  float curveAhead() const { return curveAt(pos_+30.0f); }
 };
 
 } // namespace hbnf
