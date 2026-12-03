@@ -41,3 +41,8 @@
 ```
 Before doing anything in this project, read the private GitHub repo oookkkaaayyy/hbnf-site folder PROJECT_MEMORY in this order: START_HERE.md, OWNER_RULES.md, LEDGER.md, DECISIONS.md, INVENTORY.md, BACKLOG.md. Follow the protocol in START_HERE.md exactly. Never call anything missing or not done without searching that folder and the live systems first. Never rebuild anything the LEDGER marks done. Before ending any session, update LEDGER.md, DECISIONS.md and SESSION_LOG.md and commit.
 ```
+
+## 2026-12-02 player names and arcade (owner)
+- Player names (repeated, nonnegotiable): every internal system (HBNF, Matrix, Mission Control, any) shows the established league name for a known player, never a UDisc username or handle. A new player shows their real first name, plus last initial if that first name is taken. Resolve only through hbnf_league_name(s) and playerAliases.
+- Live casual round: the map defaults to the hole after the hole most recently scored for that viewer.
+- Arcade: menu button only in the header (no Cart or Round pills); no empty panels; games must match their originals in difficulty, progression and scoring and be intuitive on every control surface.

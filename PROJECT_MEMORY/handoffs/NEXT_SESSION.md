@@ -1,3 +1,17 @@
+# NEXT SESSION HANDOFF (2026-12-02 20:20 PT). Newest entry; supersedes all below.
+LIVE: hbnf-site 67a3b2a (relay, Opal, hbnf-arcade), cart g160 (all off), hbnf-cart-remote a3043a30. Awaiting grading: names, next hole, arcade fixes, white bars (owner to confirm at the course).
+
+## Next task (owner 2026-12-02 19:38 PT): three new games, web/phone and cart
+1. Pac-Man (Namco 1980) and 2. Excitebike (Nintendo 1984): fan favorites, must mirror the originals (rules, difficulty, levels, ghost behavior, scoring, overheating, ramps). 3. Racing game: Pole Position (Namco 1982), selected as the most familiar option.
+Controls natural on touch, mouse, keyboard and cart play. Same arcade pattern as existing games.
+Constraints: Matrix is 32x16, so Pac-Man's 28x31 maze needs a scrolling camera (keep the true maze and rules). Research the original specs from sources before coding.
+Where to add: mc_v3/games/src/hbnf_games.h (class), mc_v3/firmware_g160 usermod (ids, NAMES list, create, HUD), mc_v3/site/arcade.js (GAMES, NAMES, gestures, hud()), build mc_v3/games/build.py then worker.py. Leaderboard backend must accept new game names (check). Guard: npm run guard:layout --site arcade.
+Firmware: copy to a new firmware_g161; build per WHERE_THINGS_ARE (PlatformIO packages: set PLATFORMIO_PACKAGES_DIR=/tmp/pio_pkgs, ~1 GB re-download; the runner cannot read the T7 drive). IRAM is full: if iram0 overflows, remove IRAM_ATTR from another once-per-frame or rarely used function. App partition 1,572,864 B, g160 1,447,984 B (about 124 KB free; RAM heap about 31 KB). Publish per INVENTORY; flash with a copy of agent/mac_done/c160_flash.sh.
+Gotcha: do not git merge -s ours onto main; others commit to main concurrently.
+
+## Still open (earlier)
+Cloudflare request count full-day check and Supabase memory chart (DB_OUTAGE_RUNBOOK); restriction date 12-09; Glow round 12-08. Avoid Supabase log queries.
+
 # NEXT SESSION HANDOFF (2026-12-02 13:35 PT). Newest entry.
 Supabase migration PAUSED after Cloudflare 100k/day Workers overrun (DB_OUTAGE_RUNBOOK 2026-12-02 13:26). Live: hbnf-edge e9880b71, hbnf-cart-remote cece3b1b. Next: after 2026-12-03 00:00 UTC check Workers requests by script for a full day (target well under 100k) and HBNF database memory chart (is it climbing again); then recommend. Supabase restriction date 2026-12-09 (previous-cycle egress); Glow round 12-08. Awaiting grading: print, Tags, name picker, Stats. Avoid Supabase log queries.
 
