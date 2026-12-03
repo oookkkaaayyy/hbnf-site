@@ -569,3 +569,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 23:00 PT | Firmware check | After every flash, game status responses must be non-empty and uptime must rise across repeated calls before the flash counts as good. | Claude, from the g161 lockup
  
 2026-12-02 late PT | Cart post scope | Entire post apparatus to be replaced while preserving attachability of existing grip, Resonator, phone, iPad, cup holder and other mounted equipment. Replace Power Pocket function with more elegant putter organizer. Do not infer that the stock upper grip telescopes. 33-inch rise above lid is owner-confirmed. Fold orientation remains a clearance question until rear view and transport conditions are known. | Andrew
+
+2026-12-02 23:10 PT | Cart folded state and pouch capacity | Andrew says folded post and loaded disc holder may cover lid; lid opens after unfolding. Current pouch routinely carries 9-12 discs. Rear photo shows gray components-box door open at lower left; do not treat that open door as stowed clearance obstruction. | Andrew
