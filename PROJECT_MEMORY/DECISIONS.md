@@ -79,3 +79,5 @@ Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
 2026-12-03 | Good Work | Preserve v119 as current Site release and deploy Ashby/Lever public posting readers as D&U Edge v12 with JWT verification. Authenticated search is authorized only for read-only QA; no job decisions or profile data changes. Live search shows the reader works for Rula, but relevance/compensation accuracy remains unresolved; do not claim final rollout readiness.
 2026-12-03 10:21 PT | Arcade | Excitebike (Dirt Track) "comically terrible": fix or remove. Removed from the phone/web arcade: not reproducible legibly on 32x16 | Andrew / Claude judgment
 2026-12-03 10:30 PT | Arcade controls | Tap and slide anywhere, not on-screen buttons; all games | Andrew
+
+2026-12-03 12:14 PT | Good Work documents | Andrew requested a complete overhaul of résumé and cover-letter templates and editing. Use structured paragraphs, headings and bullets, distinct polished document layouts, and preserve legacy saved content. No unverified claims or fabricated personal details; keep the change frontend-only.
