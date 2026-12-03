@@ -83,3 +83,6 @@ Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
 2026-12-03 12:14 PT | Good Work documents | Andrew requested a complete overhaul of résumé and cover-letter templates and editing. Use structured paragraphs, headings and bullets, distinct polished document layouts, and preserve legacy saved content. No unverified claims or fabricated personal details; keep the change frontend-only.
 
 2026-12-03 13:37 PT | Arcade | "Ok I approve the three you recommended" (Connect Four, Dino Run, Tron). Wants to hear other viable games afterwards | Andrew
+
+
+2026-12-03 PT | Good Work documents | Keep résumé experience entries clearly structured as role headings, employer/location paragraphs, and achievement bullets, including when upgrading legacy text. Keep cover letters conventional and uncluttered; place document actions where users can reach them before scrolling. Preserve user-edited structure and avoid invented claims. Andrew requested a tidy, visually compelling, share-ready result.
