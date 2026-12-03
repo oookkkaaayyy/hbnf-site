@@ -573,3 +573,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 23:10 PT | Cart folded state and pouch capacity | Andrew says folded post and loaded disc holder may cover lid; lid opens after unfolding. Current pouch routinely carries 9-12 discs. Rear photo shows gray components-box door open at lower left; do not treat that open door as stowed clearance obstruction. | Andrew
 
 2026-12-02 23:30 PT | Cart transport envelope and suggestion status | Andrew measures black lid depth front to rear at 14 in. Folded total above lid ideally <=12 in; 18 in is hard upper limit and more than 12 is acceptable if genuinely needed. A stock angled grip pointing up in folded state is acceptable if it scarcely exceeds iPad/Resonator. Owner's forward-lower/backward-upper two-fold sketch is nonbinding, to be used only if sound. | Andrew
+
+2026-12-02 23:24 PT | Arcade grading: separate 'challenges / head to head' row reads as separate things; interface feels like emulator buttons, not an arcade. Overhaul the UI within the HBNF design language | Andrew

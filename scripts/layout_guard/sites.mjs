@@ -31,14 +31,15 @@ export const SITES = {
 };
 
 // Phone arcade (worker hbnf-arcade). Build first: python3 mc_v3/games/worker.py
-const play = (k) => [{ click: `[data-m=${k}][data-pm=play]` }, { wait: 1200 }];
+const play = (k) => [{ click: `.cab[data-k="${k}"]` }, { wait: 400 }, { click: '.cabpop [data-pm=play]' }, { wait: 1200 }];
 SITES.arcade = {
-  id: 'arcade', optional: true, mustBeDark: true, root: path.join(REPO, 'mc_v3/games/dist/public'), mount: '/', handler: arc.handler, ready: "!!document.querySelector('.games')",
+  id: 'arcade', optional: true, mustBeDark: true, root: path.join(REPO, 'mc_v3/games/dist/public'), mount: '/', handler: arc.handler, ready: "!!document.querySelector('.cabs')",
   pages: [{ path: 'arcade/index.html', name: 'phone-arcade', scenarios: arc.scenarioNames, steps: [{ name: 'menu' },
     { name: 'leaderboard', actions: [{ click: '#lbb' }, { wait: 900 }, { click: '#lbk' }] },
     { name: 'countdown', actions: play('snake') }, { name: 'playing', actions: [{ wait: 2600 }] },
     { name: 'over', actions: [{ wait: 100 }] }] },
     { path: 'arcade/index.html', name: 'sites-popup', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'sites', actions: [{ click: '.hbms-b' }, { wait: 500 }] }] },
+    { path: 'arcade/index.html', name: 'cabinet', scenarios: arc.scenarioNames, steps: [{ name: 'launch', actions: [{ click: '.cab[data-k="racer"]' }, { wait: 900 }] }] },
     { path: 'arcade/index.html', name: 'challenges', scenarios: arc.scenarioNames, steps: [{ name: 'list', actions: [{ click: '#chb' }, { wait: 900 }] }] },
     { path: 'arcade/index.html', name: 'challenge-new', scenarios: arc.scenarioNames.filter((n) => n !== 'guest'), steps: [{ name: 'opponent', actions: [{ click: '#chb' }, { wait: 900 }, { click: '#chnew' }, { wait: 900 }] }, { name: 'game', actions: [{ click: '#oany' }, { wait: 500 }] }] },
     { path: 'arcade/index.html', name: 'pad-moto', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'playing', actions: [...play('moto'), { wait: 3200 }] }] },

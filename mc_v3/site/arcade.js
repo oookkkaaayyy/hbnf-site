@@ -85,21 +85,53 @@ function open(k,solo,pm,seed){PM=pm||'play';lastTwo=false;SEED=seed||newSeed();i
  h('<div class="center"><p class="lead">Starting '+nm+'</p><div class="spin"></div></div>');
  clearTimeout(pendT);pendT=setTimeout(function(){if(pend&&S.s===0){pend=0;mode='';sig='';draw();hint('Couldn’t start. Try again.')}},4000)}
 function chip(){return '<div class="who"><span class="wn">'+(P?esc(P.name):'Guest')+'</span><button class="lk" id="wc"'+(P?'':' data-hbme-nudge style="box-shadow:inset 0 0 0 2px #8e9b6c"')+'>'+(P?'Switch':'Pick your name')+'</button></div>'}
+/* ---------- lobby: ten cabinets, each playing real frames of its own game (arcade_art.js) ---------- */
+var ART=window.HBArt||{},ARTC={},STILL=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,MINE=null,mineAt=0;
+function artFrame(k,n){var a=ART[k];if(!a)return null;var c=ARTC[k]||(ARTC[k]=[]);if(c[n])return c[n];
+ var cv=document.createElement('canvas');cv.width=192;cv.height=96;var x=cv.getContext('2d'),r=a.f[n],i,j,p=0;x.fillStyle='#000';x.fillRect(0,0,192,96);
+ for(i=0;i<r.length;i+=2)for(j=0;j<r[i];j++,p++){if(!r[i+1])continue;x.fillStyle='#'+a.p[r[i+1]];x.beginPath();x.arc((p%32)*6+3,((p/32)|0)*6+3,2.6,0,6.2832);x.fill()}
+ return c[n]=cv}
+function paintArt(){if(document.hidden)return;var t=STILL?0:Math.floor(Date.now()/130);
+ [].forEach.call(document.querySelectorAll('canvas[data-art]'),function(cv,i){var k=cv.getAttribute('data-art'),a=ART[k];if(!a)return;
+  var n=STILL?8%a.f.length:(t+i*3)%a.f.length,id=k+n;if(cv._f===id)return;cv._f=id;cv.getContext('2d').drawImage(artFrame(k,n),0,0)})}
+setInterval(paintArt,130);
+function screen(k){return '<canvas data-art="'+k+'" width="192" height="96" aria-hidden="true"></canvas>'}
+function boardMode(k){return k==='pong'?'cpu':'solo'}
+function myBest(k){if(!P||!MINE)return'';var m=boardMode(k),r=topRows(MINE,k,m).filter(mine)[0];return r?(m==='solo'?'Best '+r.v:r.v+(r.v===1?' win':' wins')):''}
+function waiting(k){return(CHL||[]).filter(function(c){return c.game===k&&stateOf(c)==='turn'})}
+function paintLobby(){var t=chTally(),b=document.getElementById('chn');if(b){b.textContent=t.turn||'';b.hidden=!t.turn}
+ [].forEach.call(V.querySelectorAll('.cab'),function(c){var k=c.getAttribute('data-k'),w=waiting(k).length,e=c.querySelector('.cs');c.classList.toggle('hot',w>0);e.textContent=w?'Your turn':myBest(k)})}
+function loadMine(){if(Date.now()-mineAt<30000)return;mineAt=Date.now();rpc('arcade_agg',{},6000).then(function(a){MINE=a;paintLobby()}).catch(function(){mineAt=0})}
 function menu(){
  hint('');
- var s='<div class="mh">'+chip()+'<button class="btn sm" id="lbb">Leaderboards</button></div><button class="chbar'+(chTally().turn?' hot':'')+'" id="chb"><b>Challenges</b><span>'+barText()+'</span></button>';
+ var s='<div class="mh">'+chip()+'</div>';
  if(S.s===1&&S.me<0&&!S.b)s+='<div class="ban"><span><span class="dot d1 f"></span>'+title()+': Player 1 is waiting</span><button class="btn primary" id="jn">Join</button></div>';
  if(S.s===1&&S.me<0&&S.b)s+='<div class="ban"><span>'+title()+': two players are getting ready</span></div>';
  if(S.s>=2&&S.me<0)s+='<div class="ban"><span>'+title()+' in progress</span><span>'+S.p1+(S.n>1?' : '+S.p2:'')+'</span></div>';
- s+='<div class="games">';
- GAMES.forEach(function(g){var A=g.a[1]||g.k,sl=g.a[2]?1:0;s+='<div class="card game" role="group" aria-label="'+g.n+'"><div class="gh"><div class="gi">'+ICON[g.k]+'</div><div><div class="gt">'+g.n+'</div><div class="gd">'+g.d+'</div></div></div><div class="trio'+(g.solo||L?' solo2':'')+'"><button class="btn m" data-m="'+A+'" data-s="'+sl+'" data-pm="practice">Practice</button><button class="btn primary m" data-m="'+A+'" data-s="'+sl+'" data-pm="play">'+(g.k==='pong'?'Vs CPU':'Play')+'</button>'+(g.solo||L?'':'<button class="btn m" data-m="'+(g.b[1]||g.k)+'" data-s="0" data-pm="two">2 players</button>')+'</div></div>'});
- s+='</div>';h('<div class="pick">'+s+'</div>');
+ s+='<div class="cabs">'+GAMES.map(function(g){return '<button class="cab" data-k="'+g.k+'"><span class="scr">'+screen(g.k)+'</span><span class="plate"><b class="cn">'+g.n+'</b><span class="cs"></span></span></button>'}).join('')+'</div>';
+ s+='<div class="dock"><button class="btn" id="chb">Challenges<i class="chn" id="chn" hidden></i></button><button class="btn" id="lbb">Leaderboards</button></div>';
+ h('<div class="pick">'+s+'</div>');
  var j=document.getElementById('jn');if(j)j.onclick=function(){send('join')};
  document.getElementById('lbb').onclick=function(){view='lb';sig='';draw()};
  document.getElementById('chb').onclick=function(){chList()};
  document.getElementById('wc').onclick=function(){ME.pick()};
- [].forEach.call(V.querySelectorAll('.m'),function(b){b.onclick=function(){var k=b.getAttribute('data-m'),sl=b.getAttribute('data-s')==='1',pm=b.getAttribute('data-pm');
-  open(k,sl,pm==='two'?'vs':pm)}})}
+ [].forEach.call(V.querySelectorAll('.cab'),function(b){b.onclick=function(){launch(b.getAttribute('data-k'))}});
+ paintLobby();paintArt();loadMine()}
+/* stepping up to a cabinet: its screen, who leads it, and every way to play it */
+function launch(k){var g=ginfo(k),A=g.a[1]||g.k,sl=!!g.a[2],two=!L&&!g.solo,w=waiting(k);
+ var o=pop(phead(g.n)+'<div class="mq">'+screen(k)+'</div><div class="popl" id="ltop"></div>'
+  +w.slice(0,1).map(function(c){return '<button class="btn primary big3" data-play="'+c.code+'">Play challenge</button>'}).join('')
+  +'<button class="btn big3'+(w.length?'':' primary')+'" data-pm="play">'+(k==='pong'?'Play the CPU':'Play')+'</button>'
+  +(two?'<button class="btn" data-pm="two">2 players</button>':'')
+  +'<div class="duo"><button class="btn" data-pm="practice">Practice</button><button class="btn" data-pm="ch">Challenge</button></div>');
+ o.firstChild.classList.add('cabpop');chWire(o,w);paintArt();
+ [].forEach.call(o.querySelectorAll('[data-pm]'),function(b){b.onclick=function(){var pm=b.getAttribute('data-pm');
+  if(pm==='ch'){needName(function(){pickOpp(function(to){startNew(k,to)})});return}
+  closePop();if(pm==='two')open(g.b[1]||g.k,false,'vs');else open(A,sl,pm)}});
+ function top(a){var el=document.getElementById('ltop');if(!el||!document.body.contains(o))return;var m=boardMode(k),rows=topRows(a,k,m);
+  el.innerHTML=rows.slice(0,3).map(function(r){var place=rows.filter(function(x){return x.v>r.v}).length+1,tie=rows.filter(function(x){return x.v===r.v}).length>1;
+   return '<a class="lr'+(mine(r)?' me':'')+'" href="'+plink(r.name)+'"><span class="pl">'+(tie?'T':'')+place+'</span><span class="nm">'+esc(r.name)+'</span><span class="vl">'+r.v+(m==='solo'?'':' wins')+'</span></a>'}).join('')}
+ if(MINE)top(MINE);rpc('arcade_agg',{},6000).then(function(a){MINE=a;top(a);paintLobby()}).catch(function(){})}
 function lobby(){
  hint('');
  h('<div class="center"><div><h2 class="h2">'+title()+': waiting for Player 2</h2><p class="lead">Player 2: scan this code, or tap Join on the Guest page.</p><p class="lead">'+goal()+'</p></div><div class="qrf" id="qr"></div><button class="btn wide" id="x">Cancel</button></div>');
@@ -224,9 +256,7 @@ function chCard(c){var st=stateOf(c),btn='';
  var tag=st==='result'?outcome(c):st==='ended'?'Ended':days(c);
  return '<div class="chc"><div class="mh"><span><b>'+chGame(c.game)+'</b> · '+esc(c.by)+(c.to?' to '+esc(c.to):'')+'</span><span class="small">'+tag+'</span></div>'+chRows(c)+(btn?'<div class="chbtns">'+btn+'</div>':'')+'</div>'}
 function chTally(){var t={turn:0,waiting:0,open:0,result:0,ended:0};(CHL||[]).forEach(function(c){t[stateOf(c)]++});return t}
-function barText(){var t=chTally(),a=[];if(t.turn)a.push('Your turn '+t.turn);if(t.waiting)a.push('Waiting '+t.waiting);if(t.open)a.push('Open '+t.open);return a.join(' · ')||'Head to head'}
-function paintBar(){var b=document.getElementById('chb');if(!b)return;b.querySelector('span').textContent=barText();b.classList.toggle('hot',chTally().turn>0)}
-function chFetch(code,cb){chFlush();rpc('arcade_ch_list',{p_name:P?P.name:null,p_code:code||null},6000).then(function(j){CHL=j.list||[];CHREC=j.record||[];paintBar();cb&&cb(j)}).catch(function(){cb&&cb(null)})}
+function chFetch(code,cb){chFlush();rpc('arcade_ch_list',{p_name:P?P.name:null,p_code:code||null},6000).then(function(j){CHL=j.list||[];CHREC=j.record||[];paintLobby();cb&&cb(j)}).catch(function(){cb&&cb(null)})}
 function chRefresh(){if(!document.hidden&&mode==='m'&&view==='games'&&!document.getElementById('pop'))chFetch()}
 setInterval(chRefresh,60000);document.addEventListener('visibilitychange',chRefresh);
 function byCode(list,code){return list.filter(function(x){return x.code===code})[0]}

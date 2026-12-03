@@ -1,3 +1,6 @@
+# NEXT SESSION HANDOFF (2026-12-03 01:30 PT). Newest entry; supersedes arcade items below.
+Arcade lobby overhaul: branch arcade-lobby / its PR. NOT published (live still be052e0, hbnf-arcade fb6b55e5). To publish: with Mac ~/local-roots connected, run python3 mc_v3/games/worker.py on the merge commit, wrangler deploy from work/hbnf-arcade, then mc_v3/publish.sh for relay and Opal (pattern agent/mac_done/pub_be052e0.sh, asset version 124). Verify live, then record versions.
+
 # NEXT SESSION HANDOFF (2026-12-02 23:00 PT). Newest entry; supersedes all below.
 LIVE: hbnf-site code be052e0 (relay, Opal, hbnf-arcade fb6b55e5-15a6-4466-ab3c-4cf051c0e4f8); firmware source fix b4d4cd7 (#586); cart g161 md5 b1a80fe4d449b2355d574ddada9ecf5b, left all off; Supabase challenge/push migration applied. Arcade challenge order (20:24 PT) and three games are COMPLETE; the older entries below that list them as next are done. Do not rebuild.
 
