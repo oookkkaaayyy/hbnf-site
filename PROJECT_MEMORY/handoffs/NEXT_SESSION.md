@@ -9,8 +9,8 @@ Where to add: mc_v3/games/src/hbnf_games.h (class), mc_v3/firmware_g160 usermod 
 Firmware: copy to a new firmware_g161; build per WHERE_THINGS_ARE (PlatformIO packages: set PLATFORMIO_PACKAGES_DIR=/tmp/pio_pkgs, ~1 GB re-download; the runner cannot read the T7 drive). IRAM is full: if iram0 overflows, remove IRAM_ATTR from another once-per-frame or rarely used function. App partition 1,572,864 B, g160 1,447,984 B (about 124 KB free; RAM heap about 31 KB). Publish per INVENTORY; flash with a copy of agent/mac_done/c160_flash.sh.
 Gotcha: on 12-02 19:22 PT another client's commits truncated DECISIONS, SESSION_LOG and INVENTORY (restored): always append, never rewrite. Names rule and rollback ids are in OWNER_RULES and WHERE_THINGS_ARE. Gotcha: do not git merge -s ours onto main; others commit to main concurrently.
 
-## After the three games (owner asked 20:20 PT about iMessage): Arcade challenges
-Recommended and told to him: Challenge button after a game, navigator.share link (he sends it), per-challenge link preview card, same engine seed for both, browser play, Send result back and Rematch, open challenges in a popup (no new pages), free. A native iMessage extension is not recommended (Apple developer fee is a new cost, App Store review, install required). Not built; he may reorder.
+## For the next chat to consider (owner 20:20-20:21 PT, iMessage question): Arcade challenges
+Recommended and told to him: Challenge button after a game, navigator.share link (he sends it), per-challenge link preview card, same engine seed for both, browser play, Send result back and Rematch, open challenges in a popup (no new pages), free. A native iMessage extension is not recommended (Apple developer fee is a new cost, App Store review, install required). Not built. Owner 20:21 PT: this is for the next chat to consider, with expert judgment and what is realistically feasible.
 
 ## Still open (earlier)
 Cloudflare request count full-day check and Supabase memory chart (DB_OUTAGE_RUNBOOK); restriction date 12-09; Glow round 12-08. Avoid Supabase log queries.
