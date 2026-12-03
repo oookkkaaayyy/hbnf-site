@@ -538,3 +538,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 13:26 | Questioned the migration after Cloudflare daily request limit email | Andrew
 2026-12-02 13:35 | Migration paused; reduce polling first; recheck usage and database memory | Claude
 2026-12-02 PT | Good Work sign-in recovery | An authenticated confirmed-email account without a Good Work profile receives a separate self-service profile; do not attach it to a staged or seeded profile | Andrew: "Fix now"
+2026-12-02 17:30 PT | Owner: white bars still on the Matrix, fix now (at course) | Andrew

@@ -544,3 +544,8 @@ VERIFIED: 34/34 tests pass; production build passes with the existing large-chun
 - 2026-12-02 03:55 PT | DONE, LIVE, awaiting grading | Tags button opens the Tags tab; name picker lists league names with the database down (PR 560, 4a57693, relay and Opal; Opal rollback opal_backup_pre_4a57693_20261202034818.tgz). First load serves the saved league copy at once (hbnf-edge 62086707, rollback 9f5d1568). Layout Builder: players sheet and light guides each one page, no automatic-print popup, 2-person guide twice per page (local-roots PR 440, f65a613, studio.js v91). iPhone printing not verified on a device.
 - 2026-12-02 11:55 PT | DONE | First load no longer depends on the database: durable KV copy plus saved-copy-first render (hbnf-edge c36d806a). Disk IO drain NOT fixed; cause is memory exhaustion (DB_OUTAGE_RUNBOOK).
 - 2026-12-02 13:35 PT | DONE | Cloudflare daily request overrun: idle cart relay slowed (hbnf-cart-remote cece3b1b). Public read fallback copies (hbnf-edge e9880b71). Supabase migration paused.
+
+## 2026-12-02 17:40 PT white Matrix bars (owner at course)
+- Owner: top and bottom white bars still appear on g159. Mitigation live: hbnf-cart-remote d8f6ad7a (rollback cece3b1b) answers /api/agent with {lay:0} whenever the cart reports the music-layer stage on, so it also reapplies after a power cycle (remote path only). Confirmed lay=false in live state. Bars gone: NOT yet confirmed by owner.
+- The Durable Object part of the relay did not pick up code changes made by content PUT during this session (ALLOW additions lay, subj, frm still rejected); the front worker did.
+- Permanent fix still needed in firmware (LayerStage in hbnf_layers.h); remove the relay injection then.
