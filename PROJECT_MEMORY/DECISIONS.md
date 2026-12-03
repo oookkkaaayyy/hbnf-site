@@ -81,3 +81,5 @@ Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
 2026-12-03 10:30 PT | Arcade controls | Tap and slide anywhere, not on-screen buttons; all games | Andrew
 
 2026-12-03 12:14 PT | Good Work documents | Andrew requested a complete overhaul of résumé and cover-letter templates and editing. Use structured paragraphs, headings and bullets, distinct polished document layouts, and preserve legacy saved content. No unverified claims or fabricated personal details; keep the change frontend-only.
+
+2026-12-03 13:37 PT | Arcade | "Ok I approve the three you recommended" (Connect Four, Dino Run, Tron). Wants to hear other viable games afterwards | Andrew
