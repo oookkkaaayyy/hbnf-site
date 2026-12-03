@@ -547,3 +547,4 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 | Arcade next | Add Pac-Man and Excitebike (mirrors of the originals) and a racing game (selected: Pole Position, Namco 1982) on web and cart; NOT started, next chat | Owner 19:38 PT
 2026-12-02 | g160 IRAM | writePixel, calculate_oscillators, Distance_Experiment, Scaledemo1 moved out of IRAM; IRAM has little to no headroom | build overflow
 2026-12-02 | Arcade challenges | Recommended link-based asynchronous challenges over a native iMessage app; queued after the new games, not built | Owner question 20:20 PT
+2026-12-02 | Next chat order | Site challenges first, then the three games, all in one pass, best practice at every decision point; iMessage out of scope | Owner 20:24 PT

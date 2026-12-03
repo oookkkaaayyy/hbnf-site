@@ -1,6 +1,10 @@
 # NEXT SESSION HANDOFF (2026-12-02 20:20 PT). Newest entry; supersedes all below.
 LIVE: hbnf-site 67a3b2a (relay, Opal, hbnf-arcade), cart g160 (all off), hbnf-cart-remote a3043a30. Awaiting grading: names, next hole, arcade fixes, white bars (owner to confirm at the course).
 
+## ORDER (owner 20:24 PT, supersedes any other order below): one pass, no stopping between items
+1. FIRST: Arcade challenges in the site. Not iMessage (out of scope). Research documented best practice for asynchronous game challenges and follow the best-practice option at every decision point without asking. Starting recommendation: Challenge button after a game, in-site open challenges in a popup (no new pages), share link via navigator.share (the user sends it), same engine seed for both players, browser play, result plus rematch, free.
+2. THEN, same pass: Pac-Man, Excitebike, Pole Position (below). New games support challenges too.
+
 ## Next task (owner 2026-12-02 19:38 PT): three new games, web/phone and cart
 1. Pac-Man (Namco 1980) and 2. Excitebike (Nintendo 1984): fan favorites, must mirror the originals (rules, difficulty, levels, ghost behavior, scoring, overheating, ramps). 3. Racing game: Pole Position (Namco 1982), selected as the most familiar option.
 Controls natural on touch, mouse, keyboard and cart play. Same arcade pattern as existing games.
@@ -8,9 +12,6 @@ Constraints: Matrix is 32x16, so Pac-Man's 28x31 maze needs a scrolling camera (
 Where to add: mc_v3/games/src/hbnf_games.h (class), mc_v3/firmware_g160 usermod (ids, NAMES list, create, HUD), mc_v3/site/arcade.js (GAMES, NAMES, gestures, hud()), build mc_v3/games/build.py then worker.py. Leaderboard backend must accept new game names (check). Guard: npm run guard:layout --site arcade.
 Firmware: copy to a new firmware_g161; build per WHERE_THINGS_ARE (PlatformIO packages: set PLATFORMIO_PACKAGES_DIR=/tmp/pio_pkgs, ~1 GB re-download; the runner cannot read the T7 drive). IRAM is full: if iram0 overflows, remove IRAM_ATTR from another once-per-frame or rarely used function. App partition 1,572,864 B, g160 1,447,984 B (about 124 KB free; RAM heap about 31 KB). Publish per INVENTORY; flash with a copy of agent/mac_done/c160_flash.sh.
 Gotcha: on 12-02 19:22 PT another client's commits truncated DECISIONS, SESSION_LOG and INVENTORY (restored): always append, never rewrite. Names rule and rollback ids are in OWNER_RULES and WHERE_THINGS_ARE. Gotcha: do not git merge -s ours onto main; others commit to main concurrently.
-
-## For the next chat to consider (owner 20:20-20:21 PT, iMessage question): Arcade challenges
-Recommended and told to him: Challenge button after a game, navigator.share link (he sends it), per-challenge link preview card, same engine seed for both, browser play, Send result back and Rematch, open challenges in a popup (no new pages), free. A native iMessage extension is not recommended (Apple developer fee is a new cost, App Store review, install required). Not built. Owner 20:21 PT: this is for the next chat to consider, with expert judgment and what is realistically feasible.
 
 ## Still open (earlier)
 Cloudflare request count full-day check and Supabase memory chart (DB_OUTAGE_RUNBOOK); restriction date 12-09; Glow round 12-08. Avoid Supabase log queries.
