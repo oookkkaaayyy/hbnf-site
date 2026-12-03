@@ -5,3 +5,4 @@ dist/
 release-manifest.json
 
 layout-guard-report/
+.layout-guard-cache.json

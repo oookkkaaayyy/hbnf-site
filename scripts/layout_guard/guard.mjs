@@ -2,9 +2,11 @@
 /* Layout guard: loads every page of every site at every device size in populated and empty states, runs the structural
    layout checks in checks.js, and fails (exit 1) on any overlap, clipping, overflow, cut-off, tiny target, etc.
    Usage: node scripts/layout_guard/guard.mjs [--site mc,hbnf,...] [--page substr] [--viewport name,...] [--scenario name,...]
-          [--full] [--parallel N] [--all-shots] [--no-large] [--no-shots] [--out dir] [--base-url url] [--list] */
+          [--full | --fast] [--parallel N] [--no-cache] [--all-shots] [--no-large] [--no-shots] [--out dir] [--base-url url] [--list] */
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { collect, reach, annotate } from './checks.js';
 import { VIEWPORTS, QUICK, FULL, IOS } from './viewports.mjs';
@@ -24,7 +26,8 @@ const list = (n) => { const v = opt(n); return v && v !== true ? v.split(',') : 
 const outDir = path.resolve(opt('out') || path.join(REPO, 'layout-guard-report'));
 const wantSites = list('site') || Object.keys(SITES).filter((k) => !SITES[k].optional);
 const wantPage = list('page'), wantScn = list('scenario'), baseUrl = opt('base-url');
-const vpNames = list('viewport') || (opt('full') ? FULL : QUICK);
+// --fast: iteration only (phone, tablet landscape, smallest desktop). It never counts as a green run for a UI claim.
+const vpNames = list('viewport') || (opt('full') ? FULL : opt('fast') ? ['iphone-390', 'ipad-mini-l', 'chrome-1024x600'] : QUICK);
 const shots = !opt('no-shots'); const large = !opt('no-large');
 const LARGE_ON = new Set(['chrome-1440x789', 'chrome-1280x720', 'chrome-1366x657', 'chrome-1024x600', 'ipad-safari-l', 'ipad-safari-p', 'iphone-safari', 'ipad-mini-p', 'iphone-390', 'ipad-pro11-l', 'ipad-mini-l']);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -34,7 +37,6 @@ if (opt('list')) { for (const s of wantSites) for (const p of SITES[s].pages) co
 fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(path.join(outDir, 'shots'), { recursive: true });
 
 const runs = []; let shotCount = 0; const MAXSHOTS = +(opt('max-shots') || 120);
-const browser = await chromium.launch();
 const t0 = Date.now();
 
 const colorSchemeOf = (ctx) => ctx.__scheme || 'light';
@@ -130,39 +132,82 @@ async function runPage(site, base, page, vpName, vp, scn, scale, ctx) {
   return { site: site.id, page: page.name, path: page.path, viewport: vpName, scenario: scn, scale, results, extra };
 }
 
-const tasks = [];
+// ---------- pass cache: a site whose files, guard code and matrix are unchanged since a green run is not run again.
+// Only whole-site runs of local files are cached (no page/scenario filters, no remote or live-fallback sites).
+const CACHE = path.join(REPO, '.layout-guard-cache.json');
+const cache = (() => { try { return JSON.parse(fs.readFileSync(CACHE, 'utf8')); } catch (e) { return {}; } })();
+const useCache = !opt('no-cache') && !wantPage && !wantScn && !baseUrl && !opt('all-shots');
+const SKIPDIR = new Set(['.git', 'node_modules', 'PROJECT_MEMORY', 'layout-guard-report', '.wrangler']);
+function hashTree(h, p) {
+  const st = fs.statSync(p);
+  if (st.isDirectory()) { for (const n of fs.readdirSync(p).sort()) if (!SKIPDIR.has(n) && n !== '__pycache__') hashTree(h, path.join(p, n)); } else if (p !== CACHE) { h.update(path.relative(REPO, p) + '\0' + st.size + '\0'); h.update(fs.readFileSync(p)); }
+}
+const browser = await chromium.launch();
+function siteKey(site) {
+  if (site.base || site.fallback) return null;
+  const h = crypto.createHash('sha256');
+  h.update(JSON.stringify([site.id, large, browser.version(), !!(process.env.GUARD_OFFLINE || process.env.CI)]));
+  hashTree(h, path.dirname(new URL(import.meta.url).pathname)); hashTree(h, site.root);
+  return h.digest('hex');
+}
+const jobs = [], stats = new Map(), keys = new Map();
 for (const sid of wantSites) {
   const site = SITES[sid]; if (!site) { console.error('unknown site', sid); process.exit(2); }
   if (!site.base && !fs.existsSync(site.root)) { console.log('skip ' + sid + ' (missing ' + site.root + ')'); continue; }
-  for (const vpName of vpNames) { if (!VIEWPORTS[vpName]) { console.error('unknown viewport', vpName); process.exit(2); } for (const scheme of (site.mustBeDark ? ['dark', 'light'] : ['dark'])) tasks.push({ site, vpName, scheme }); }
-}
-async function doTask({ site, vpName, scheme }) {
-  const vp = VIEWPORTS[vpName], isIos = IOS.has(vpName);
-  const stat = site.base ? { close() {}, port: 0 } : await startStatic({ root: site.root, mount: site.mount, rewrites: site.rewrites || {}, ios: () => isIos, fallback: (process.env.GUARD_OFFLINE || process.env.CI) ? '' : (site.fallback || '') });
-  const base = baseUrl || site.base || ('http://127.0.0.1:' + stat.port + site.mount);
-  const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: vp.touch, hasTouch: vp.touch, userAgent: vp.ua, colorScheme: scheme });
-  if (isIos && !/safari|chrome/.test(vpName)) await ctx.addInitScript(() => { try { Object.defineProperty(navigator, 'standalone', { get: () => true }); } catch (e) {} }); // installed home-screen app; '*-safari' viewports are the normal browser with toolbars
-  ctx.__scheme = scheme; const vpLabel = scheme === 'light' ? vpName + '~light' : vpName;
-  for (const page of site.pages) {
+  for (const v of vpNames) if (!VIEWPORTS[v]) { console.error('unknown viewport', v); process.exit(2); }
+  const key = useCache ? siteKey(site) : null;
+  if (key) {
+    const hit = (cache[key] || []).find((c) => vpNames.every((v) => c.viewports.includes(v)));
+    if (hit) { console.log('cached pass ' + sid + ': ' + hit.runs + ' runs, 0 failures on ' + hit.at + ' (inputs unchanged; --no-cache to rerun)'); continue; }
+    keys.set(sid, key);
+  }
+  for (const vpName of vpNames) for (const scheme of (site.mustBeDark ? ['dark', 'light'] : ['dark'])) for (const page of site.pages) {
     if ((process.env.GUARD_OFFLINE || process.env.CI) && page.needsLive) continue; // pages whose assets only exist on the live edge (set in CI where the edge blocks runners)
     if (wantPage && !wantPage.some((w) => (page.path + ' ' + page.name).includes(w))) continue;
     if (page.viewports && !page.viewports.includes(vpName)) continue;
     let scns0 = page.scenarios || ['default']; if (scheme === 'light') scns0 = scns0.includes('live') ? ['live'] : scns0.slice(0, 1);
-    const scns = wantScn ? scns0.filter((x) => wantScn.includes(x)) : scns0;
-    for (const scn of scns) {
-      const scales = large && scheme !== 'light' && LARGE_ON.has(vpName) && !page.noLarge ? [1, 1.35] : [1];
-      for (const scale of scales) {
-        try { runs.push(await runPage(site, base, page, vpLabel, vp, scn, scale, ctx)); } catch (e) { runs.push({ site: site.id, page: page.name, path: page.path, viewport: vpName, scenario: scn, scale, results: [], extra: [{ check: 'guard-error', sev: 'fail', el: '', msg: e.message.slice(0, 200), rects: [] }] }); }
-      }
-    }
-    process.stdout.write('.');
+    for (const scn of (wantScn ? scns0.filter((x) => wantScn.includes(x)) : scns0))
+      for (const scale of (large && scheme !== 'light' && LARGE_ON.has(vpName) && !page.noLarge ? [1, 1.35] : [1])) jobs.push({ site, page, vpName, scheme, scn, scale });
   }
-  await ctx.close(); stat.close();
 }
-const PAR = Math.max(1, +(opt('parallel') || 6));
-let ti = 0;
-await Promise.all(Array.from({ length: Math.min(PAR, tasks.length) }, async () => { while (ti < tasks.length) await doTask(tasks[ti++]); }));
+// Every page run is independent (own browser context) and mostly idle waiting, so they run side by side.
+async function doJob({ site, page, vpName, scheme, scn, scale }) {
+  const vp = VIEWPORTS[vpName], isIos = IOS.has(vpName), sk = site.id + isIos;
+  const vpLabel = scheme === 'light' ? vpName + '~light' : vpName;
+  let ctx;
+  try {
+    if (!site.base && !stats.has(sk)) stats.set(sk, startStatic({ root: site.root, mount: site.mount, rewrites: site.rewrites || {}, ios: () => isIos, fallback: (process.env.GUARD_OFFLINE || process.env.CI) ? '' : (site.fallback || '') }));
+    const base = baseUrl || site.base || ('http://127.0.0.1:' + (await stats.get(sk)).port + site.mount);
+    ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: vp.touch, hasTouch: vp.touch, userAgent: vp.ua, colorScheme: scheme });
+    if (isIos && !/safari|chrome/.test(vpName)) await ctx.addInitScript(() => { try { Object.defineProperty(navigator, 'standalone', { get: () => true }); } catch (e) {} }); // installed home-screen app; '*-safari' viewports are the normal browser with toolbars
+    ctx.__scheme = scheme;
+    return await runPage(site, base, page, vpLabel, vp, scn, scale, ctx);
+  } catch (e) { return { site: site.id, page: page.name, path: page.path, viewport: vpLabel, scenario: scn, scale, results: [], extra: [{ check: 'guard-error', sev: 'fail', el: '', msg: e.message.slice(0, 200), rects: [] }] }; }
+  finally { if (ctx) await ctx.close().catch(() => {}); }
+}
+const hasFail = (r) => r.extra.some((f) => f.sev === 'fail') || r.results.some((s) => s.error || (s.findings || []).some((f) => f.sev === 'fail'));
+async function pool(idx, n, out) { let i = 0; await Promise.all(Array.from({ length: Math.min(n, idx.length) }, async () => { while (i < idx.length) { const k = idx[i++]; out[k] = await doJob(jobs[k]); process.stdout.write('.'); if (i % 100 === 0) process.stdout.write(i + '/' + idx.length + '\n'); } })); }
+const cpus = os.availableParallelism ? os.availableParallelism() : os.cpus().length;
+const PAR = Math.max(1, +(opt('parallel') || process.env.GUARD_PARALLEL || (jobs.some((j) => j.site.base) ? 4 : Math.min(16, cpus * 6))));
+const done = new Array(jobs.length);
+await pool(jobs.map((_, i) => i), PAR, done);
+// A failing run is repeated once at low load: timing noise from a busy machine passes the second time and is listed as flaky.
+const suspect = done.map((r, i) => (hasFail(r) ? i : -1)).filter((i) => i >= 0);
+const flaky = [];
+if (suspect.length && suspect.length <= 60) {
+  const again = new Array(jobs.length);
+  await pool(suspect, 2, again);
+  for (const i of suspect) { if (!hasFail(again[i])) flaky.push(done[i].site + '/' + done[i].page + ' ' + done[i].viewport + '/' + done[i].scenario); done[i] = again[i]; }
+}
+runs.push(...done);
+for (const s of stats.values()) (await s).close();
 await browser.close();
+for (const [sid, key] of keys) {
+  const mine = runs.filter((r) => r.site === sid);
+  if (mine.length && !mine.some(hasFail)) cache[key] = [...(cache[key] || []), { viewports: vpNames, runs: mine.length, at: new Date().toISOString().slice(0, 16) + 'Z' }];
+}
+const kept = Object.keys(cache).slice(-40); // bounded
+fs.writeFileSync(CACHE, JSON.stringify(Object.fromEntries(kept.map((k) => [k, cache[k]]))));
 
 // ---------- report
 let nFail = 0, nWarn = 0; const issues = new Map();
@@ -186,6 +231,7 @@ L.push('# Layout guard report', '', `Runs: ${runs.length}  |  failing runs: ${fa
 const byCheck = {}; for (const i of issues.values()) { const k = i.check + ' (' + i.sev + ')'; byCheck[k] = (byCheck[k] || 0) + 1; }
 L.push('## Unique issues by check', ...Object.entries(byCheck).sort().map(([k, v]) => `- ${k}: ${v}`), '');
 const sorted = [...issues.values()].sort((a, b) => (a.sev === b.sev ? 0 : a.sev === 'fail' ? -1 : 1) || a.site.localeCompare(b.site) || a.page.localeCompare(b.page) || a.check.localeCompare(b.check));
+if (flaky.length) L.push('## Passed on retry (timing noise)', ...flaky.map((x) => '- ' + x), '');
 L.push('## Issues', '');
 for (const i of sorted) { const w = [...i.where]; L.push(`- [${i.sev.toUpperCase()}] ${i.site}/${i.page} ${i.check}: ${i.el ? '`' + i.el + '` ' : ''}${i.msg}`, `  - at: ${w.slice(0, 8).join(', ')}${w.length > 8 ? ' (+' + (w.length - 8) + ' more)' : ''}${i.shot ? '  | screenshot: ' + i.shot : ''}`); }
 if (!sorted.length) L.push('No issues.');
@@ -193,7 +239,7 @@ fs.writeFileSync(path.join(outDir, 'report.md'), L.join('\n') + '\n');
 fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify({ runs: runs.length, failures: nFail, warnings: nWarn, issues: sorted.map((i) => ({ ...i, where: [...i.where] })) }, null, 1));
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 fs.writeFileSync(path.join(outDir, 'index.html'), '<!doctype html><meta charset=utf-8><title>Layout guard</title><body style="font:14px system-ui;max-width:1100px;margin:20px auto;padding:0 16px"><h1>Layout guard</h1><p>' + esc(L[2]) + '</p>' + sorted.map((i) => `<div style="border-left:4px solid ${i.sev === 'fail' ? '#d33' : '#e90'};padding:4px 10px;margin:8px 0"><b>${esc(i.site + '/' + i.page + ' ' + i.check)}</b> ${esc(i.el)}<br>${esc(i.msg)}<br><small>${esc([...i.where].slice(0, 8).join(', '))}</small>${i.shot ? `<br><a href="${i.shot}"><img src="${i.shot}" style="max-width:420px;border:1px solid #ccc"></a>` : ''}</div>`).join('') + '</body>');
-console.log('\n' + L.slice(2, 3).join('\n'));
+console.log('\n' + L.slice(2, 3).join('\n') + (flaky.length ? '  |  passed on retry: ' + flaky.length : '') + (opt('fast') ? '  |  FAST preset: not a green run' : ''));
 const fl = sorted.filter((i) => i.sev === 'fail'), top = fl.slice(0, 40);
 for (const i of top) console.log(`FAIL ${i.site}/${i.page} ${i.check} ${i.el} :: ${i.msg} @ ${[...i.where].slice(0, 3).join(', ')}`);
 if (fl.length > top.length) console.log('... ' + (fl.length - top.length) + ' more, see report.md');

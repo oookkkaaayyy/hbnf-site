@@ -106,3 +106,4 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Mission Control bundle | relay, Opal | Mac work/_mc/mc_src_be052e0.tgz | be052e0 | Mac | work/_mc/opal_backup_pre_be052e0_20261202224814.tgz |
 | Push keys (secret) | Mac, worker secrets | work/hbnf-arcade/.push_secrets.json | 2026-12-02 | Mac only, never commit | regenerate keys, re-put secrets, update arcade_private hash |
 | Challenge and push SQL | GitHub, Supabase | mc_v3/sql/arcade_h2h_push_20261203.sql (applied) | 2026-12-02 | git | rollback block at file end |
+| End-of-run cleanup (2026-12-03) | GitHub, Mac | scripts/cleanup/run_cleanup.py; ~/local-roots/work/run_cleanup.py; log ~/local-roots/work/cleanup.log | git | `python3 run_cleanup.py $HOME [--apply]` | n/a (deletes only rebuildable files) |
