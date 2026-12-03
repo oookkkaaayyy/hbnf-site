@@ -75,3 +75,5 @@ Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
 2026-12-03 02:09 PT | All projects | "Set everything up to work perfectly for all future chats/tasks: retrievable, up to date, etc. no exceptions." Also: he is a layman and expects Claude to judge technical matters itself | Andrew
 
 2026-12-03 | Good Work search quality | A match is not considered fully vetted from its search title alone when the actual posting description cannot be read. Keep this limitation visible in project truth; do not claim verified relevance. Andrew authorized authenticated read-only search for QA; no job decisions or profile data may be changed.
+
+2026-12-03 | Good Work | Preserve v119 as current Site release and deploy Ashby/Lever public posting readers as D&U Edge v12 with JWT verification. Authenticated search is authorized only for read-only QA; no job decisions or profile data changes. Live search shows the reader works for Rula, but relevance/compensation accuracy remains unresolved; do not claim final rollout readiness.
