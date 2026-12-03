@@ -96,3 +96,13 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Matrix firmware live | cart Elite 192.168.77.10 | Mac ~/local-roots/work/layers/fw_g160.bin, md5 e36a6d2562c95393739b462a822c2899 | g160 | Mac | layers/fw_g159.bin (7b61e499...) |
 | Build inputs | Mac work/layers | src_g147.tgz, g160.cpp, g159_layers.h (as hbnf_layers.h), g160_subjects.h (as hbnf_subjects.h), g160_games.h, g160_ANIMartRIX.h, build_g160.sh | g160 | unpack to /tmp/b160/g102_s57, copy files in | n/a |
 | Arcade worker, MC source | Mac | work/hbnf-arcade/arcade_worker_67a3b2a.js; work/_mc/mc_src_67a3b2a.tgz | 67a3b2a | agent/mac_done/pub_67a3b2a.sh | hbnf-arcade 5321b803 |
+## 2026-12-02 arcade challenges and cart g161
+| what | host | location | version | retrieve | rollback |
+|---|---|---|---|---|---|
+| Matrix firmware live | cart Elite 192.168.77.10 | Mac work/layers/fw_g161.bin md5 b1a80fe4d449b2355d574ddada9ecf5b | g161 | Mac; flash agent/mac_done/c161c_flash.sh, test c161c_games.sh | work/layers/fw_g160.bin md5 e36a6d2562c95393739b462a822c2899 |
+| Firmware source and build | GitHub, Mac | mc_v3/firmware_g161; work/layers/g161.cpp, g161_games.h, build_g161.log | b4d4cd7 | git; env hbnf_elite_slim2 | firmware_g160 |
+| Cart config backup | Mac | work/cart_backups/g161_20261202/ (cfg f3e396b2be7b20093ba1c07a636ec646, presets 38bcd646a69f4da7fce8921d4cf762ad, state 9bc152f7d7f3f64ae889150222e9f2b1) | g161 | Mac | n/a |
+| Arcade worker | Cloudflare hbnf-arcade | fb6b55e5-15a6-4466-ab3c-4cf051c0e4f8; Mac work/hbnf-arcade/arcade_worker_be052e0.js | be052e0 | agent/mac_done/pub_be052e0.sh | e069d48a-13bc-401a-abd0-75922a08d761, work/hbnf-arcade/worker_prev_be052e0.js |
+| Mission Control bundle | relay, Opal | Mac work/_mc/mc_src_be052e0.tgz | be052e0 | Mac | work/_mc/opal_backup_pre_be052e0_20261202224814.tgz |
+| Push keys (secret) | Mac, worker secrets | work/hbnf-arcade/.push_secrets.json | 2026-12-02 | Mac only, never commit | regenerate keys, re-put secrets, update arcade_private hash |
+| Challenge and push SQL | GitHub, Supabase | mc_v3/sql/arcade_h2h_push_20261203.sql (applied) | 2026-12-02 | git | rollback block at file end |
