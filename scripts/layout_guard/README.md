@@ -12,6 +12,13 @@ node scripts/layout_guard/guard.mjs --list
 ```
 Needs Playwright with Chromium (`npm i --no-save playwright && npx playwright install chromium`, or `NODE_PATH=/path/to/node_modules`). Output: `layout-guard-report/report.md`, `report.json`, `index.html` and annotated screenshots in `shots/` (red box = offender, dashed = the thing it collides with or escapes). Exit code 1 on any failure. Flags: `--site a,b`, `--page substr,substr`, `--viewport a,b`, `--scenario a,b`, `--full`, `--no-large`, `--no-shots`, `--all-shots`, `--out dir`, `--base-url URL` (run against a deployed copy; mocks still apply).
 
+## Speed (2026-12-03)
+- Page runs execute side by side, each in its own browser context (default 6 per CPU, max 16; `--parallel N`). A failing run repeats once at low load; a pass on retry is listed as flaky.
+- A green whole-site run is cached by content of the site, the guard and the matrix (`.layout-guard-cache.json`). Unchanged input is not rerun, so the deploy gate reuses it. A `--full` pass covers quick: run one, not both. `--no-cache` forces a run.
+- While fixing: `--page name` or `--fast` (3 devices, not a green run). Do one full run at the end.
+- After editing the guard or checks: `node scripts/layout_guard/selftest.mjs`.
+- Measured on 2 cores: arcade 498 s to 282 s; mc --full 745 s to 461 s.
+
 ## What fails the run
 | check | meaning |
 |---|---|

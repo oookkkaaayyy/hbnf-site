@@ -109,3 +109,6 @@ SITES.hblive = {
     { path: 'hbnf-cart.html', name: 'cart', scenarios: ['live'], needsLive: true },
   ],
 };
+
+// Seeded-defect fixture used only by selftest.mjs.
+if (process.env.GUARD_SELFTEST_ROOT) SITES.selftest = { id: 'selftest', optional: true, root: process.env.GUARD_SELFTEST_ROOT, mount: '/', pages: [{ path: 'index.html', name: 'defects' }] };

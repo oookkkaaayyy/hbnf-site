@@ -41,3 +41,6 @@ You are continuing Andrew's HBNF / Cart / Local Roots / D&U work. First read ooo
 - Other agents (Codex, ChatGPT) deliver only through GitHub PRs or issues, never through chat paste; a PR title names the lane. Claude reviews and merges.
 - Andrew is never the courier between agents.
 - A new chat never relies on the old chat's memory; if a fact is needed, it is in a file or it is re-derived from live systems.
+
+## 6. Cleanup (every run, before the closing reply)
+With the Mac connected: `python3 ~/local-roots/work/run_cleanup.py $HOME` (dry run), then add `--apply` (needs delete permission in the device shell). Delete your own scratch files there and in Drive. Log anything else removed. Never delete firmware .bin files, secrets, rollbacks, uncommitted work or session history.
