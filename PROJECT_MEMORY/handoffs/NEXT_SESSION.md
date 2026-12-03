@@ -1,3 +1,18 @@
+# NEXT SESSION HANDOFF (2026-12-02 23:00 PT). Newest entry; supersedes all below.
+LIVE: hbnf-site code be052e0 (relay, Opal, hbnf-arcade fb6b55e5-15a6-4466-ab3c-4cf051c0e4f8); firmware source fix b4d4cd7 (#586); cart g161 md5 b1a80fe4d449b2355d574ddada9ecf5b, left all off; Supabase challenge/push migration applied. Arcade challenge order (20:24 PT) and three games are COMPLETE; the older entries below that list them as next are done. Do not rebuild.
+
+## Open, in order
+1. Owner grading of challenges, Night Maze, Dirt Track, Grand Prix and the new controls. Fix what he reports (30 to 90 min each).
+2. Push on his installed iPhone is unverified: Add arcade to Home Screen, open it, Challenges, "Turn on notifications", receive one challenge (5 min, his device). iOS share links open in Safari, not the installed app. Player names are self-claimed (no sign-in).
+3. Cloudflare request count full-day check and Supabase memory chart (DB_OUTAGE_RUNBOOK), 30 min; Supabase restriction date 2026-12-09; Glow round 12-08. Avoid Supabase log queries.
+4. mc layout guard: mc/round "Best -14" clip appeared once and passed on rerun; t_arcade.py, t_arc2.py, t_arc3.py have stale selectors.
+
+## State not in git
+Cart g161 config backup in Mac work/cart_backups/g161_20261202. Push keys on Mac and worker secrets only. No scheduled tasks, agents or open PRs were created by this chat. Codex works on main concurrently (Good Work, cart handle).
+
+## Gotchas
+A // comment before portEXIT_CRITICAL locked up the cart: after any flash check game status bodies and uptime. Append to logs, never rewrite. Never git merge -s ours onto main.
+
 # NEXT SESSION HANDOFF (2026-12-02 20:20 PT). Newest entry; supersedes all below.
 LIVE: hbnf-site 67a3b2a (relay, Opal, hbnf-arcade), cart g160 (all off), hbnf-cart-remote a3043a30. Awaiting grading: names, next hole, arcade fixes, white bars (owner to confirm at the course).
 
