@@ -107,3 +107,14 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Push keys (secret) | Mac, worker secrets | work/hbnf-arcade/.push_secrets.json | 2026-12-02 | Mac only, never commit | regenerate keys, re-put secrets, update arcade_private hash |
 | Challenge and push SQL | GitHub, Supabase | mc_v3/sql/arcade_h2h_push_20261203.sql (applied) | 2026-12-02 | git | rollback block at file end |
 | End-of-run cleanup (2026-12-03) | GitHub, Mac | scripts/cleanup/run_cleanup.py; ~/local-roots/work/run_cleanup.py; log ~/local-roots/work/cleanup.log | git | `python3 run_cleanup.py $HOME [--apply]` | n/a (deletes only rebuildable files) |
+
+## Current rollbacks and rebuild (2026-12-03)
+| What | Where |
+|---|---|
+| Cart firmware live g161 | Mac ~/local-roots/work/layers/fw_g161.bin md5 b1a80fe4d449b2355d574ddada9ecf5b; rollback fw_g160.bin md5 e36a6d2562c95393739b462a822c2899 |
+| Rebuild g161 (build only) | scripts/firmware/rebuild_cart_fw.sh; Mac ~/local-roots/work/rebuild_cart_fw.sh; notes scripts/firmware/README.md |
+| Build inputs | Mac work/layers/b160_tree_20261202.tgz (only copy of the full tree), g161.cpp, g161_games.h. In git: mc_v3/firmware_g161 and mc_v3/games/src/hbnf_games.h |
+| Web rollback | Mac work/hbnf-arcade/worker_prev_9920589.js; work/_mc/opal_backup_pre_9920589_20261203003704.tgz |
+| Full record archives | LEDGER_ARCHIVE_20261203.md, DECISIONS_ARCHIVE_20261203.md, handoffs/NEXT_SESSION_ARCHIVE_20261203.md. Search these before calling anything missing |
+| External drive dependency | ~/.buildcache on the Mac links to the T7 drive; builds fail with LockTimeoutError when unplugged unless PLATFORMIO_BUILD_CACHE_DIR is set |
+| Not restored after 2026-12-03 deletion | .codex cart2-skins-readable-20261014 libdeps (no platformio.ini), libdeps.incomplete (partial download) |
