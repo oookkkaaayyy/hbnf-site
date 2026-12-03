@@ -1,1 +1,2 @@
 2026-12-02 | Good Work resilience | Prevent transient sign-in/profile loading failures from leaving a newly registered person at a dead end; preserve strict owner checks and avoid changing profile data | Andrew requested further UX optimization for all users
+2026-12-02 | Good Work owner dashboard | Andrew approved the recommended admin console improvements, rooted in UX best practice, while retaining the standing requirements for clean UX, useful functionality, and no unnecessary language | Site v105 published
