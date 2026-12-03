@@ -68,24 +68,24 @@ for p in glob.glob(os.path.join(home, 'local-roots/work/guardbench*')):
         note('scratch', p, size(p))
         if apply: os.remove(p)
 
-# 4. firmware source snapshots: remove the bundled build output and libraries, keep every source file (verified by hash).
-# src_g147.tgz stays whole: it is the documented build input and keeps one copy of the libraries.
+# 4. firmware source snapshots: remove the bundled build output, keep sources and libraries (verified by hash).
+# src_g147.tgz (build input) and src_g122.tgz (the only archived copy of the firmware libraries) stay whole.
 def digest(path):
     out = {}
     with tarfile.open(path) as t:
         for m in t:
-            if m.isfile() and '/.pio/' not in '/' + m.name and '/build_output/' not in '/' + m.name:
+            if m.isfile() and '/.pio/build/' not in '/' + m.name and '/build_output/' not in '/' + m.name:
                 out[m.name] = hashlib.sha256(t.extractfile(m).read()).hexdigest()
     return out
 
 for p in sorted(glob.glob(os.path.join(home, 'local-roots/work/layers/src_g*.tgz'))):
-    if p.endswith('src_g147.tgz') or os.lstat(p).st_mtime > cut or os.lstat(p).st_size < 20e6: continue
+    if p.endswith(('src_g147.tgz', 'src_g122.tgz')) or os.lstat(p).st_mtime > cut or os.lstat(p).st_size < 20e6: continue
     tmp = p + '.slim'
     try:
         with tarfile.open(p) as src, tarfile.open(tmp, 'w:gz', compresslevel=6) as dst:
             for m in src:
-                if '/.pio/' in '/' + m.name + '/' or '/build_output/' in '/' + m.name + '/': continue
-                if m.islnk() and '.pio/' in m.linkname: raise ValueError('hard link into .pio')
+                if '/.pio/build/' in '/' + m.name + '/' or '/build_output/' in '/' + m.name + '/': continue
+                if m.islnk() and '.pio/build/' in m.linkname: raise ValueError('hard link into .pio')
                 dst.addfile(m, src.extractfile(m) if m.isfile() else None)
         if digest(p) != digest(tmp): raise ValueError('content mismatch')
         saved = os.lstat(p).st_size - os.lstat(tmp).st_size
