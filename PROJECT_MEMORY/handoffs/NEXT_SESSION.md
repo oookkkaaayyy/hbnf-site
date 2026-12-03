@@ -7,7 +7,7 @@ Controls natural on touch, mouse, keyboard and cart play. Same arcade pattern as
 Constraints: Matrix is 32x16, so Pac-Man's 28x31 maze needs a scrolling camera (keep the true maze and rules). Research the original specs from sources before coding.
 Where to add: mc_v3/games/src/hbnf_games.h (class), mc_v3/firmware_g160 usermod (ids, NAMES list, create, HUD), mc_v3/site/arcade.js (GAMES, NAMES, gestures, hud()), build mc_v3/games/build.py then worker.py. Leaderboard backend must accept new game names (check). Guard: npm run guard:layout --site arcade.
 Firmware: copy to a new firmware_g161; build per WHERE_THINGS_ARE (PlatformIO packages: set PLATFORMIO_PACKAGES_DIR=/tmp/pio_pkgs, ~1 GB re-download; the runner cannot read the T7 drive). IRAM is full: if iram0 overflows, remove IRAM_ATTR from another once-per-frame or rarely used function. App partition 1,572,864 B, g160 1,447,984 B (about 124 KB free; RAM heap about 31 KB). Publish per INVENTORY; flash with a copy of agent/mac_done/c160_flash.sh.
-Gotcha: do not git merge -s ours onto main; others commit to main concurrently.
+Gotcha: on 12-02 19:22 PT another client's commits truncated DECISIONS, SESSION_LOG and INVENTORY (restored): always append, never rewrite. Names rule and rollback ids are in OWNER_RULES and WHERE_THINGS_ARE. Gotcha: do not git merge -s ours onto main; others commit to main concurrently.
 
 ## Still open (earlier)
 Cloudflare request count full-day check and Supabase memory chart (DB_OUTAGE_RUNBOOK); restriction date 12-09; Glow round 12-08. Avoid Supabase log queries.
