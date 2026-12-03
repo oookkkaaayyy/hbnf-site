@@ -5,38 +5,27 @@ body.mxon #mxw{display:flex}
 #stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:.6em}
 #stage .surf{position:absolute;top:0;left:0;right:0;bottom:0;z-index:5;border-radius:var(--r);border:1px solid var(--line)}
 .view{overflow:auto;-webkit-overflow-scrolling:touch}
-.games{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr)}
-.game{gap:.35em!important;padding:.5em!important}
-.gi{width:2.2em;height:2.2em}.gi svg{width:1.4em;height:1.4em}.gt{font-size:1.05em}
-.game .gh{gap:.5em}
-.trio.solo2{grid-template-columns:1fr 1fr}
-.trio .btn{min-height:var(--tap);font-size:.9em}
-.center{gap:.6em;justify-content:safe center}.big{font-size:3.6em}.res{font-size:1.8em}
+.center{gap:.6em;justify-content:safe center}
+.big{font-size:3.6em}
+.res{font-size:1.8em}
 .pickn{flex:1;min-height:0;display:flex;flex-direction:column;gap:.4em}
 .names{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(7em,1fr));grid-auto-rows:minmax(var(--tap),auto);gap:.4em;align-content:start}
 .names .btn{height:auto;min-height:var(--tap);padding:.2em .4em;min-width:0;overflow-wrap:anywhere}
-@media (orientation:landscape){
- body.mxon .app{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:.8em}
- .bar{grid-column:1/-1}#mxw{align-items:center;min-height:0}#mx{max-height:100%;max-width:100%}
- .games{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr)}
- .game{flex-direction:column}.trio{grid-template-columns:1fr 1fr!important}}
+@media (orientation:landscape){body.mxon .app{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:.8em}.bar{grid-column:1/-1}#mxw{align-items:center;min-height:0}#mx{max-height:100%;max-width:100%}}
 .mh .wn{white-space:normal;overflow-wrap:anywhere;min-width:0}
-.qx{color:#b8a488!important;width:5.6em!important;height:5.6em!important;font-size:.85em!important}.qx span{font-size:13px!important}
+.qx{color:#b8a488!important;width:5.6em!important;height:5.6em!important;font-size:.85em!important}
+.qx span{font-size:13px!important}
 .qx svg{top:0;left:0}
 .bar h1 a{display:inline-flex;align-items:center;min-height:var(--tap);color:inherit;text-decoration:none}
-.mh{flex-wrap:wrap}.mh .who{flex:1 1 11em;flex-wrap:wrap}.mh .wn{flex:0 0 auto;max-width:100%;overflow-wrap:normal}
-.games .btn{min-width:0;padding-left:.25em;padding-right:.25em;font-size:.92em}
-.games{grid-auto-rows:minmax(min-content,11.5em);align-content:start}
+.mh{flex-wrap:wrap}
+.mh .who{flex:1 1 11em;flex-wrap:wrap}
+.mh .wn{flex:0 0 auto;max-width:100%;overflow-wrap:normal}
 /* ten games: tighter cards so the default layouts stay on one screen */
-@media (orientation:portrait){.games{gap:.4em}.game{gap:.25em!important;padding:.35em!important}.gi{width:1.7em;height:1.7em;border-radius:.5em}.gi svg{width:1.15em;height:1.15em}.gt{font-size:.98em;line-height:1.1}.trio .btn{min-height:2.35em}}
-@media (orientation:landscape){.games{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media (orientation:landscape) and (max-height:520px){.game .gi{display:none}.gt{font-size:.9em}}
 body.mxon .hud{font-size:1.1em}
 #mxw{touch-action:none}
 /* landscape racing controls: one thumb on each edge, the picture between them */
-@media (orientation:landscape) and (pointer:coarse){
- body.hpon #mxw{position:fixed;left:27vw;right:27vw;top:0;bottom:0;z-index:90;align-items:center;pointer-events:none}
- body.hpon #stage .surf.hp{position:fixed;inset:0;border:0;border-radius:0;z-index:85}
- body.hpon #stage .hpad{top:5.1em}
- body.hpon .hl,body.hpon .hr{flex:none;width:calc(27vw - .9em - env(safe-area-inset-left))}
-}
+@media (orientation:landscape) and (pointer:coarse){body.hpon #mxw{position:fixed;left:27vw;right:27vw;top:0;bottom:0;z-index:90;align-items:center;pointer-events:none}body.hpon #stage .surf.hp{position:fixed;inset:0;border:0;border-radius:0;z-index:85}body.hpon #stage .hpad{top:5.1em}body.hpon .hl,body.hpon .hr{flex:none;width:calc(27vw - .9em - env(safe-area-inset-left))}}
+
+/* the play screen is the front of a cabinet */
+#mx{border:6px solid var(--raised);border-radius:12px;box-shadow:0 0 0 1px var(--line),0 6px 0 #0a0603}
+.over .res{font-size:3em;line-height:1}
