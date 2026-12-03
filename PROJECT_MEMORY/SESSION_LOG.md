@@ -557,3 +557,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-02 23:10 PT | Codex | Inspected rear photo and accepted lid-cover transport and 9-12-disc working capacity. Researched stronger 3/4-in square steel tube (Grainger 0.12 wall) and local positive-lock hinge stock/pins, plus 12-disc pouch precedent. Forward two-joint fold and low-profile retainer remain candidate pending physical envelope. No purchase or fabrication; fit not claimed.
 
 2026-12-02 23:30 PT | Codex | Evaluated 14-in lid and 18-in transport limit against loaded 9-12-disc pouch. Dual serial forward/back folding risks pouch collision. Short lower post + single pinned midmast fold is current tradeoff candidate for ruggedness and speed; compact 9x6x9 MVP Cell 10-14-disc bag and reinforced support researched. Grip pointing up no longer disqualifies alternatives. No physical fit or mount interface verified, no spending/fabrication.
+
+2026-12-03 | Claude | Arcade lobby overhaul built and guarded; publish pending Mac folder access.
