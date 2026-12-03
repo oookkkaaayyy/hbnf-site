@@ -538,3 +538,5 @@ Limit: available Chrome controls did not provide a phone-sized viewport, so the 
 2026-12-02 19:35 PT | Codex | Good Work v105 live; admin People dashboard adds setup metrics, search, and status filters. 81 tests and production build pass. Desktop filters verified; phone-size layout reviewed, mobile filter tap unverified after Chrome debugging disconnected. No backend writes or user data changes.
 2026-12-02 20:20 PT | Claude | Names and next hole, arcade overhaul (PRs 570-572), g160 flashed, relay mitigation removed, records and handoff.
 2026-12-02 20:40 PT | Codex | Good Work v106 published. Added a posting-link sheet and D&U-backed preparation path using the existing profile-specific document generator. 86 tests/build pass; CORS 200, unauthenticated call 401; desktop/mobile UI reviewed. No test posting or profile data saved. Signed-in posting submission not exercised to avoid persistent test data.
+
+2026-12-02 21:13 PT | D&U | Recovered historical 75W HANJION emitter specification and compared replacement options; no hardware or live system changes. Next: owner selects purchase and compares temperatures at equal geometry.

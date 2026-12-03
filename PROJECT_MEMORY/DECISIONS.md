@@ -549,3 +549,5 @@ Andrew (browser view): no page scroll on the dashboard, labels never wrap, X cen
 2026-12-02 | Arcade challenges | Recommended link-based asynchronous challenges over a native iMessage app; queued after the new games, not built | Owner question 20:20 PT
 2026-12-02 | Next chat order | Site challenges first, then the three games, all in one pass, best practice at every decision point; iMessage out of scope | Owner 20:24 PT
 2026-12-02 20:40 PT | Good Work job-link documents | Added the option to paste a public job posting link and prepare the selected profile's résumé, cover letter, and interview guide through the existing document flow. Only verified posting details are used; unsupported or closed listings are rejected. Andrew: “can we make it so that users can paste a URL for a job description, and the tool will generate a resume and cover letter based on their profile/resume/etc (exactly as it does for positions it surfaces)?”
+
+2026-12-02 21:13 PT | D&U | Owner wants four additional low-cost lamps matching Pepe's existing lamps; no purchase authorized or made. Recommend matching 75W ceramic emitters, rather than 250W red bulbs.
