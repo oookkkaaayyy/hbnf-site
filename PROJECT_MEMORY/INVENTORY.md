@@ -280,3 +280,6 @@ Good Work Site v76 (2026-11-29): https://goodworkgreatjob.com; commit 1426d6a697
 ## 2026-12-02 20:20 PT
 - Matrix firmware g160: source mc_v3/firmware_g160 (+ games mc_v3/games/src/hbnf_games.h). Mac ~/local-roots/work/layers: fw_g160.bin, g160.cpp, g160_games.h, g160_ANIMartRIX.h (patched vendor header), build_g160.sh. Flash script agent/mac_done/c160_flash.sh.
 - hbnf-arcade 67a3b2a; hbnf-cart-remote a3043a30; Opal backup opal_backup_pre_67a3b2a_20261202200549.tgz.
+
+- Good Work v106: source checkout /tmp/goodwork-signin-profile; source commit e5f0303706808b7d7044ece6086154feb606cc1e; deployment appgdep_6b10f2445c988191b35aa23b97021215; rollback Site v105 saved version appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_f59060979d1c8191a6acbc305f8576f5.
+- Good Work user-posted job flow: frontend src.jsx, style.css; D&U Edge job-search-ingest-public v5, verify_jwt=true, operation prepare_user_job, source becca-site/supabase/functions/job-search-ingest-public/index.ts and job-posting.js; D&U migration 20261203041653_good_work_save_user_link_job.sql, source becca-site/supabase/migrations/20261203190000_good_work_save_user_link_job.sql, RPC public.good_work_save_user_link_job executable only by service_role. 86 tests include job-posting.test.js. No secret values recorded.
