@@ -108,4 +108,5 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 
 - 2026-12-03 19:30 PT: hbnf latest version repaired (v441 5d2dc545, not deployed, identical to live). Arcade requests recorded: game guides, starred players, challenge from game select. See ONEOFF_WAKE_20261203.md.
 
+- 2026-12-03 19:34 PT: hbnf v441 (5d2dc545) deployed by Andrew and verified live. Rollback 1fedce2a (v438). Source worker/hbnf-v441/.
 - 2026-12-03 19:28 PT: Andrew: build arcade visual guides on selection (Putting wind unclear), star players for quick challenges, Challenge option on game selection. Starred list is per device (Claude choice).

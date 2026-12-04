@@ -6,7 +6,7 @@ Tested: /wake returns 200 idle; trigger enqueues one request (rolled back test);
 Rollback: deploy f3d6a38f; drop trigger hbnf_oneoff_wake on public.hbnf_oneoff_rounds.
 
 # HAZARD: main worker hbnf
-Latest uploaded version bdcc46b1 (the regressed 11-20 wrangler upload, missing vars) differs from deployed 1fedce2a. Never PUT content, PATCH settings or upload a version on hbnf: any of these builds on bdcc46b1. Cron schedule changes are safe.
+(Superseded, see v441 below) Latest uploaded version was bdcc46b1 (the regressed 11-20 wrangler upload, missing vars) differs from deployed 1fedce2a. Never PUT content, PATCH settings or upload a version on hbnf: any of these builds on bdcc46b1. Cron schedule changes are safe.
 
 ## 2026-12-03 evening: hbnf timer limited to Glow days (APPLIED)
 - hbnf crons (UTC) now: "* 0-7 * * WED", "* 23 * * TUE", "0 18 * * *". Replaces "* 0-7,23 * * *" + "*/5 8-22 * * *" (rollback). Cron change only; deployed version unchanged (1fedce2a).
@@ -20,8 +20,8 @@ Latest uploaded version bdcc46b1 (the regressed 11-20 wrangler upload, missing v
 - live-snapshot/ compared with live 12-03: 39 files, 20 identical, 19 differ, at least 4 live files absent (cart.html, matrix.html, hbnf-live-season.html, hbnf-main-icon-180.png). Do NOT rebuild hbnf from it. The hazard rule stays: never upload to hbnf.
 
 ## 2026-12-03 night: stored-copy hazard FIXED (supersedes "Step 2 NOT done")
-- hbnf latest uploaded version is now v441 5d2dc545-2c46-42c8-ac4b-7808602f9340, identical to deployed v438. Source: worker/hbnf-v441/. Future uploads that inherit from "latest" start from the good copy.
-- NOT deployed: live traffic still on 1fedce2a (identical). The deploy call was refused by the permission classifier; only deploy if Andrew asks. Until deployed, secret/setting edits in the dashboard or API may be refused.
+- hbnf latest uploaded version is now v441 5d2dc545-2c46-42c8-ac4b-7808602f9340, identical to v438. Source: worker/hbnf-v441/. Future uploads that inherit from "latest" start from the good copy.
+- DEPLOYED by Andrew 2026-12-03 19:34 PT: 5d2dc545 at 100%. Verified: crons, subdomain, previews and bindings intact; main pages byte-identical to the v438 preview. Rollback 1fedce2a.
 - Technique: on a version preview URL, HEAD returns the asset fingerprint as ETag (blake3(base64(file)+ext)[:32]).
 - Do not rebuild from live-snapshot/. Never upload anything else to hbnf without comparing its preview first.
 
