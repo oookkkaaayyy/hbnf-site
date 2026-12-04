@@ -26,3 +26,21 @@ Other chats are running: a multi-site admin dashboard and Opal updates. Fetch ma
 
 ## State verified 2026-12-03 20:25 PT (also in unmerged PR 618)
 Cart g163 (rollback fw_g161.bin); Mission Control 21563ab; router usage cuts installed; the cart-script hold is lifted. Do not re-run cart_update_g163.sh or cart_router_usage.sh.
+
+## Result (2026-12-04, PR 627)
+Format for every game, in the originals' order: objective line, controls (gesture + action), point table (dot-matrix sprite + value + label), 2-player line on the cart only. Code: mc_v3/site/arcade.js GUIDE/dm()/guide(); styles .gob .gctl .gc .gtab .gr .g2p in arcade.css. Every value checked against mc_v3/games/src/hbnf_games.h and the gesture code in arcade.js (Breakout serves on the first paddle move via the t= target; Lander side jets only while holding; Putt steps back at putts 4, 7, 9 and wind starts at putt 3).
+Sources per game (format mirrored, wording our own):
+- Snake: Nokia phone manuals, Snake section (manualslib, e.g. Nokia 6185 / 8260 user guides): objective "feed the snake, longer tail, higher score".
+- Pong: Atari 1972 cabinet instruction plate (serve automatically, avoid missing ball).
+- Breakout: Atari 1976 instruction card and colour scoring (yellow 1, green 3, orange 5, red 7; paddle shrinks at the back wall; speed-ups).
+- Tetris: NES manual and tetris.wiki NES page (40/100/300/1200 x (level+1), level every 10 lines), engine header cites the same.
+- Invaders: Space Invaders attract-screen Score Advance Table (= 30 / 20 / 10 points).
+- Frogger: Konami attract-screen Point Table (10 per step, 50 home, 10 per time unit left, 1000 for five homes).
+- Night Maze: Pac-Man cabinet card and attract screen (dot 10, energizer 50, 200-1600 chain, bonus fruit, bonus life 10,000).
+- Grand Prix: Pole Position instruction card (qualify, grid bonus, extended time per lap, signs crash, puddles skid).
+- Flappy: Flappy Bird Get Ready screen (tap icon), one point per pipe.
+- Connect Four: Hasbro rules (four in a row across, down or diagonally).
+- Dino Run: Chrome Dinosaur Game (Wikipedia; tap to jump, duck under birds).
+- Tron: Bally Midway 1982 light-cycle instructions (avoid walls and trails).
+- Air Hockey: USAA rules (puck in goal = point, conceding player gets the puck); first to 7 is ours.
+- Putting: our game; formatted like the others. Lunar Lander: Atari 1979 instruction card (land slowly on a pad, fuel, pads of differing size).

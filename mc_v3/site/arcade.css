@@ -171,11 +171,18 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 @media (orientation:landscape) and (min-width:700px){.cabs{grid-auto-rows:minmax(5.4em,13em);align-content:center}}
 @media (max-width:480px){.lbg{grid-template-columns:repeat(4,1fr)}}
 /* game guide and starred opponents */
-.guide{display:grid;grid-template-columns:1fr 1fr;gap:.35em}
-.gt{display:flex;align-items:center;gap:.45em;min-width:0;padding:.3em .45em;background:var(--raised);border:1px solid var(--line);border-radius:10px;text-align:left;font-size:max(.82em,12px);font-weight:700;line-height:1.15}
-.gt svg{flex:none;width:2.7em;height:1.9em;background:#000;border-radius:5px;padding:2px}.gt span{min-width:0}
-.gwide{grid-column:1/-1;display:flex;align-items:center;gap:.6em;min-width:0}
-.gwide svg{flex:0 1 44%;min-width:0;height:auto;max-height:6.5em}
+.guide{display:flex;flex-direction:column;gap:.35em;min-width:0;text-align:left}
+.gob{margin:0;font-size:max(.9em,13px);font-weight:700;line-height:1.25;color:var(--text)}
+.gctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:.3em}
+.gc{display:flex;align-items:center;gap:.45em;min-width:0;padding:.25em .4em;background:var(--raised);border:1px solid var(--line);border-radius:10px;font-size:max(.82em,12px);line-height:1.15}
+.gc svg{flex:none;width:2.5em;height:1.75em;background:#000;border-radius:5px;padding:2px}.gc span{min-width:0;color:var(--text)}.gc b{color:var(--text);font-weight:800}
+.gtab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15em .6em;padding:.35em .5em;background:#000;border:1px solid var(--line);border-radius:10px}
+.gr{display:flex;align-items:center;gap:.45em;min-width:0;min-height:1.6em;font-size:max(.8em,12px);line-height:1.15;color:#b9ad99}
+.gr i{flex:none;display:flex;align-items:center;justify-content:center;width:3.4em}.gr .dm{width:auto;max-width:3.4em}
+.gr span{min-width:0}.gr b{color:#f2ead8;font-weight:700}
+.g2p{margin:0;font-size:max(.8em,12px);line-height:1.25;color:var(--muted)}.g2p b{color:var(--text)}
+.gwide{display:flex;align-items:center;gap:.6em;min-width:0}
+.gwide svg{flex:0 1 40%;min-width:0;height:auto;max-height:5.5em}
 .gwide ul{flex:1;min-width:0;margin:0;padding:0;list-style:none;font-size:max(.8em,12px);line-height:1.35;color:var(--muted)}.gwide b{color:var(--text)}.gwide b.cy{color:#4fd8ff}
 .acts{display:flex;flex-direction:column;gap:.5em;min-width:0}.acts>.btn{min-height:max(3.2em,var(--tap))}
 .acts .duo .btn{height:auto;min-height:max(2.9em,var(--tap));padding:.2em .4em;line-height:1.15}.acts .one{display:grid}
@@ -183,9 +190,9 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 .popc .pn{display:flex;gap:8px;min-width:0}.popc .names:has(.pn){gap:8px}.popc .pn .btn{border-radius:10px}.popc .pn [data-n]{flex:1}.popc .pn .st_{flex:none;width:var(--tap);padding:0;font-size:1.15em;color:var(--acc)}
 .cabpop.launch .mq canvas{max-height:17vh}
 @media (orientation:landscape) and (min-width:700px){
-.popc.launch{max-width:56em;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:.8em;align-content:start}
-.launch>.mh{grid-column:1/-1}.launch>.mq{grid-column:1;grid-row:2}.launch>.guide{grid-column:1;grid-row:3/5;align-self:start}.launch>.acts{grid-column:2;grid-row:2/4}.launch>.popl{grid-column:2;grid-row:4;align-self:start}
+.popc.launch{max-width:56em;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:.8em;align-content:start}
+.launch>.mh{grid-column:1/-1}.launch>.mq{grid-column:1;grid-row:2/4;align-self:start}.launch>.popl{grid-column:1;grid-row:4;align-self:start}.launch>.acts{grid-column:2;grid-row:2;align-self:start}.launch>.guide{grid-column:2;grid-row:3/5;align-self:start}
 .cabpop.launch .mq canvas{max-height:30vh}}
-@media (orientation:landscape) and (max-height:520px){.cabpop.launch .mq{display:none}.launch>.guide{grid-row:2/5}.launch>.acts{grid-row:2/4}}
+@media (orientation:landscape) and (max-height:520px){.cabpop.launch .mq{display:none}.launch>.guide{grid-column:1;grid-row:2/5}.launch>.acts{grid-row:2}.launch>.popl{grid-column:2;grid-row:3/5}}
 
 #ol{grid-template-columns:repeat(auto-fill,minmax(13.5em,1fr))}
