@@ -1,4 +1,4 @@
-# hbnf-edge idle guard (staged 2026-12-04, NOT deployed; needs Andrew's explicit deploy approval)
+# hbnf-edge idle guard: LIVE 2026-12-04 01:40 PT, hbnf-edge version 7934bd6d-4976-446f-af08-da7f72867b06 (owner: "deploy the idle guard")
 Goal: open but unattended hbnightflyers.com tabs stop polling. Hidden tabs already send nothing (measured: 0 requests in 85 s hidden). Visible idle tab: about 6 requests/min.
 Change: in hbnf-edge index.js, prepend IDLE_JS to inject(): after 10 min without input (and not on the live round panel, body.hbl-on), the page reports itself hidden, so every existing poller pauses; any touch, key, scroll or mouse movement wakes it and fires visibilitychange, and the pollers refresh immediately.
 Test (live page, injected in Chrome, 8 s limit): 80 s idle -> 0 requests; wake -> immediate refresh of all 6 feeds.

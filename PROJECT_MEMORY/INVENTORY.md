@@ -346,3 +346,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - scripts/db_recorder/db_recorder.sh: Mac copy ~/local-roots/work/_mc/db_recorder.sh; key in ~/.hbnf-private/metrics_key (name only); output _mc/db_metrics/YYYYMMDD.prom (UTC). Start: bash ~/local-roots/work/_mc/db_recorder.sh (no paste needed while the key file exists). Stops if the Mac reboots.
 - scripts/db_recorder/analyze.py: MB/s, IOPS, swap and fault rates for a window. Nano disk baseline 5 MB/s.
 - PROJECT_MEMORY/DISK_IO_20261204.md: Disk IO cause and options.
+- 2026-12-04 hbnf-edge idle guard (IDLE_JS in index.js inject()); spec patches/EDGE_PATCH_idle_guard_20261204.md.
