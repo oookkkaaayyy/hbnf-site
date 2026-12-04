@@ -636,3 +636,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-04 00:35 PT: Cron consolidation and gating live on HBNF and D&U.
 
 2026-12-03 PT | HBNF physical tee markers | Created vinyl overlay v1, 21 solid 2.9-inch circles with 0.25-inch gaps, 9.2 x 21.8-inch layout, 0.05-inch radial inset on 3-inch Mylar v2. No center aperture: owner requires continuous green glowing face hiding stake head. Reopened SVG and verified 21 closed circular paths, exact dimensions and mat bounds; SHA-256 627485a05e8f0a0678cb46d09b022165ad42eac871be5f1dc42eb7999c7d929d. Recommend Fine-Point, StandardGrip, permanent vinyl default as starting point and verify kiss-cut before production; stake-head profile, physical bond and cut not tested. No hardware or production changes. | next: owner applies after seating stake.
+- 2026-12-04 01:20 PT: Matt L. merged into Matt (picker list applies aliases); Log Query source identified (AI log reads), rule added.
