@@ -612,3 +612,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 
 - 2026-12-03 19:34 PT: hbnf v441 (5d2dc545) deployed by Andrew and verified live. Rollback 1fedce2a (v438). Source worker/hbnf-v441/.
 2026-12-03 20:00 PT | Arcade game guides, starred opponents, Challenge beside Play | BUILT on branch arcade-guides (2f99eb1), NOT merged, NOT deployed (live stays 09737e0a / b14a7ec). Squash merge was denied by the session permission check; not worked around.
+
+2026-12-03 20:10 PT | Arcade game guides, starred opponents, Challenge beside Play | DONE, LIVE on phone arcade after Andrew's "merge and deploy 614" (PR 614, c17a0e3; hbnf-arcade 72bd968f-7349-4e50-a7af-c9b58cfe7d10; rollback Mac work/hbnf-arcade/worker_prev_c17a0e3.js). Supersedes the 20:00 not-merged line. Verified live: Putting popup. Cart copy: asset v128 on this PR, deploy gate passed (984 runs, 0 failures), NOT merged; cart_update_g163.sh still publishes b14a7ec. Not tried on a physical phone.

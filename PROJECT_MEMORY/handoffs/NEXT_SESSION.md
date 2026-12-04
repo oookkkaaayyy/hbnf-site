@@ -21,3 +21,6 @@ Open:
 ## 2026-12-03 20:00 PT
 - Arcade changes built on branch arcade-guides; needs merge, then deploy hbnf-arcade from Mac (build: python3 mc_v3/games/worker.py). Waits on Andrew's go in chat after a permission denial.
 - After publishing, cart_update_g163.sh still publishes Mission Control b14a7ec; point it at the new commit.
+
+## 2026-12-03 20:10 PT (current)
+- Arcade guides/stars LIVE (72bd968f). Cart copy waits: merge the v128 PR, archive mc_v3 to Mac work/_mc, point cart_update_g163.sh at it. Needs Andrew's go.
