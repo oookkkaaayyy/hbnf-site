@@ -297,3 +297,5 @@ Frontend release `f0155251493dbdd5063f4d9e141be1dac66c88a3`, saved version `appg
 - 2026-12-03 21:10 PT: Opal drops fixed (duplicate IP; new uplink MAC, address .87). Admin dashboard requested for a new chat. See ONEOFF_WAKE_20261203.md.
 
 2026-12-03 21:19 PT | Arcade instructions | OPEN, rejected by owner; see handoffs/TASK_arcade_instructions.md. Not started.
+
+2026-12-03 23:55 PT | Owner dashboard | Cloudflare connected: read-only token owner-dashboard created in Andrew's Chrome on his approval, saved by Andrew as Supabase secret CF_ANALYTICS_TOKEN. Traffic, errors, deploy dates and Worker usage verified live signed in (all three views). Scaling fixed for large screens (local-roots #442, #443, #444); guard 81 runs 0 failures. Andrew's Chrome zoom on localrootsdg.com is 67%.

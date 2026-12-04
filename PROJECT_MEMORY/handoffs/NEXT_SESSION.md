@@ -1,7 +1,7 @@
 # NEXT SESSION HANDOFF (2026-12-03 20:12 PT). The only current entry. Older: NEXT_SESSION_ARCHIVE_20261203.md and git history.
 
 ## Owner dashboard (2026-12-03 21:25 PT)
-LIVE (local-roots 644faea). Open: (1) first signed-in check of /admin Sites tab (all three views) and record build_ms from public.owner_dash_cache; (2) Andrew adds CF_ANALYTICS_TOKEN, then verify Traffic, Errors, deploy dates against the real Cloudflare API (never run with a token yet); (3) Supabase restriction 12-09; hbnf-oneoff error rate; cron startup timeouts.
+LIVE (local-roots 644faea). Open: (1) first signed-in check of /admin Sites tab (all three views) and record build_ms from public.owner_dash_cache; (2) DONE 23:55: Cloudflare connected and verified; (3) Supabase restriction 12-09; hbnf-oneoff error rate; cron startup timeouts.
 LIVE: hbnf-arcade 72bd968f (c17a0e3): game guides, starred opponents, Challenge beside Play. Rollback work/hbnf-arcade/worker_prev_c17a0e3.js. hbnf v441 (5d2dc545), rollback 1fedce2a.
 Cart firmware g161; relay and Opal Mission Control 9920589 at last record (a parallel chat is working on the Opal; read its entries and the live Opal before relying on this).
 
