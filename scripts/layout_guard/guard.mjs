@@ -183,6 +183,7 @@ async function doJob({ site, page, vpName, scheme, scn, scale }) {
     ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: vp.touch, hasTouch: vp.touch, userAgent: vp.ua, colorScheme: scheme });
     if (isIos && !/safari|chrome/.test(vpName)) await ctx.addInitScript(() => { try { Object.defineProperty(navigator, 'standalone', { get: () => true }); } catch (e) {} }); // installed home-screen app; '*-safari' viewports are the normal browser with toolbars
     ctx.__scheme = scheme;
+    if (site.init) await ctx.addInitScript(site.init);
     return await runPage(site, base, page, vpLabel, vp, scn, scale, ctx);
   } catch (e) { return { site: site.id, page: page.name, path: page.path, viewport: vpLabel, scenario: scn, scale, results: [], extra: [{ check: 'guard-error', sev: 'fail', el: '', msg: e.message.slice(0, 200), rects: [] }] }; }
   finally { if (ctx) await ctx.close().catch(() => {}); }
