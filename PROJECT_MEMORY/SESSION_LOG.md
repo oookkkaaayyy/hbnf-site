@@ -611,3 +611,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-03 19:30 PT: hbnf latest version repaired (v441 5d2dc545, not deployed, identical to live). Arcade requests recorded: game guides, starred players, challenge from game select. See ONEOFF_WAKE_20261203.md.
 
 - 2026-12-03 19:34 PT: hbnf v441 (5d2dc545) deployed by Andrew and verified live. Rollback 1fedce2a (v438). Source worker/hbnf-v441/.
+2026-12-03 20:00 PT | Arcade game guides, starred opponents, Challenge beside Play | BUILT on branch arcade-guides (2f99eb1), NOT merged, NOT deployed (live stays 09737e0a / b14a7ec). Squash merge was denied by the session permission check; not worked around.
