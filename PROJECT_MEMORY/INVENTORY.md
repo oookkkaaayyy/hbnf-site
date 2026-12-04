@@ -341,3 +341,8 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-04 Scheduled jobs: HBNF cron = hbnf-glow-autoclose */5, hbnf-hourly-checks :07, hbnf-league-daily-backup, hbnf-cron-log-cleanup, hbnf-ingest-rounds-catchup, hbnf-matrix-live-cycle (only in event mode). D&U cron du-notify and good-work-daily-digest gated by du_notify_due() and good_work_digest_due().
 
 2026-12-03 | PROJECT_MEMORY/artifacts/HBNF_21_Glow_Vinyl_2p9in_v1.svg | 21 solid glow vinyl overlays; SHA-256 627485a05e8f0a0678cb46d09b022165ad42eac871be5f1dc42eb7999c7d929d; physical acceptance pending.
+
+## Database recorder and Disk IO (2026-12-04)
+- scripts/db_recorder/db_recorder.sh: Mac copy ~/local-roots/work/_mc/db_recorder.sh; key in ~/.hbnf-private/metrics_key (name only); output _mc/db_metrics/YYYYMMDD.prom (UTC). Start: bash ~/local-roots/work/_mc/db_recorder.sh (no paste needed while the key file exists). Stops if the Mac reboots.
+- scripts/db_recorder/analyze.py: MB/s, IOPS, swap and fault rates for a window. Nano disk baseline 5 MB/s.
+- PROJECT_MEMORY/DISK_IO_20261204.md: Disk IO cause and options.

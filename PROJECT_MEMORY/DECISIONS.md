@@ -139,3 +139,6 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 
 2026-12-04 00:45 PT | Identity | Andrew: if Matt and Matt L. are very likely the same, merge under "Matt" | Andrew
 2026-12-04 00:45 PT | Tidying | Andrew: skip inconsequential tidying; Chrome zoom is his, do not mention it again | Andrew
+2026-12-04 01:15 PT | Supabase Disk IO | Andrew: another Disk IO warning after days of fixes; "review, assess, and advise". Keep Disk IO and memory separate from usage quotas; test the memory explanation against data; no routine log queries; safe reversible work only, verified by measurement | Andrew
+2026-12-04 01:45 PT | Supabase Disk IO | Finding: swapping, not queries, is the IO (DISK_IO_20261204.md). Not changed: shared_buffers (Postgres touches only about 45 MB of it). Recommended: owner restart plus recorder restart, 24 h test; if IO stays over 5 MB/s, no $0 Supabase setting fixes it and the $0 path is a staged move of the live data path to Cloudflare D1 (Workers about 11k to 16k of 100k requests/day). Earlier claim "cached read proxy is the permanent fix" corrected to "resilience, not a fix" | Claude
+2026-12-03 20:21 PT | Opal hold | Andrew: "Opal chat done". Hold lifted (from PR 618) | Andrew
