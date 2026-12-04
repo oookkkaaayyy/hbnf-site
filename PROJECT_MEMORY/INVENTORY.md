@@ -338,3 +338,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 
 2026-12-03 | PROJECT_MEMORY/artifacts/HBNF_21_3inch_Mylar_Markers_v2.svg | SVG v2, 21 markers, wider spacing; SHA-256 7c33a6d8a6421109f1dfcd28cf1e60ddce988e68b70e5d513749a4c817690251; physical acceptance pending.
 - 2026-12-04 00:10 PT: hbnf-arcade 59089dbe (main 3a98441); rollback worker_prev_3a98441.js. Guide code: mc_v3/site/arcade.js GUIDE, dm(), guide(); styles .gob .gctl .gtab .gr .g2p in arcade.css.
+
+2026-12-03 | PROJECT_MEMORY/artifacts/HBNF_21_Glow_Vinyl_2p9in_v1.svg | 21 solid glow vinyl overlays; SHA-256 627485a05e8f0a0678cb46d09b022165ad42eac871be5f1dc42eb7999c7d929d; physical acceptance pending.
