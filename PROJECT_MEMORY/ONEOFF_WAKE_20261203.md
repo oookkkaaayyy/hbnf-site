@@ -36,3 +36,14 @@ Rollback: deploy f3d6a38f; drop trigger hbnf_oneoff_wake on public.hbnf_oneoff_r
 - Open: short internet drops (gateway unreachable, association kept) seen 20:08-20:13; hbnf_net.log shows 3 to 10 per day since at least 11-23. Cause unknown. Next test: during a drop, check another device on Frontier3920.
 - cart_router_usage.sh DONE (idle agent sleep 300; cartbridge and telemetry disabled).
 - cart_update_g163.sh DONE: Elite g163 verified, all-off preserved, Mission Control 21563ab published and verified. Rollback fw_g161; Opal www backup work/_mc/opal_backup_pre_21563ab_20261203201632.tgz.
+
+## 2026-12-03 21:10 PT: Opal internet drops FIXED (duplicate IP on Frontier3920)
+- Proof: Mac joined directly to Frontier3920 had no failures while the Opal was down; during Opal drops ARP to the gateway still answered; arping -D showed another device (MAC 54:bd:79:b9:e6:8d) holding the Opal's address 192.168.68.56.
+- Fix: new Opal uplink MAC 92:83:c4:98:78:9a (repeater.@main.macaddr and wireless.sta.macaddr); new address 192.168.68.87, no duplicate. 498 of 498 gateway checks passed over 8.5 min (before: drops every few minutes).
+- Rollback: /root/repeater.config.bak_20261203b and /root/wireless.config.bak_20261203b, then /etc/init.d/repeater restart.
+- If drops return: first run `arping -D -I sta1 <Opal address>`.
+- Slow startup connect is a separate item (retry now 45 s, unproven until a power-up).
+- Tools: nohup, pkill and tcpdump are absent on the Opal. Remote shell without the Mac on HBNF-Cart: insert into hbnf_internal.cart_jobs (agent polls every 5 min when idle).
+
+## Owner request 2026-12-03 (new chat, not this one)
+- Owner-only admin dashboard for all sites including LR: usage stats and typical site-admin items. Prompt given to owner.
