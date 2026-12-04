@@ -659,3 +659,6 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-04 14:00 PT: Legacy HBNF admin page removed at the edge; admin header compacted; Home Screen icon still unresolved.
 
 - 2026-12-04 14:40 PT | LR owner dashboard v2: local-roots PR #454, edge owner-dashboard v3, guard 0 failures, icon path change.
+
+
+2026-12-04 PT | Good Work document-quality pass | Read the six required PROJECT_MEMORY files before acting. Generated and downloaded three real Andrew résumé/cover-letter pairs from production, reviewed rendered Word/PDF output against established résumé and cover-letter guidance, documented findings in the source checkout, rebuilt evidence selection and single-column document layout, fixed the live Workable posting reader by using its direct widget endpoint, ran 138 tests and a D&U-configured build, verified Greenhouse, Workable and Greenhouse posting enrichment in the signed-in UI, verified live Oula Word/PDF output and mobile document controls, then published Site v135 in place. Source commit 8f9835ad592d72773159d1e5fbb1dc4458497887; Edge v15; rollback Site v134. No account or job data was changed.
