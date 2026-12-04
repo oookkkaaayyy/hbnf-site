@@ -1,4 +1,5 @@
 Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
+2026-12-03 17:37 PT | UI verification | Andrew approved replacing the blanket full-layout-matrix rule with scope-based checks: scoped page/state/viewports for isolated changes; full matrix for shared styles/components/tokens, guard tooling, or multi-site changes. Unrelated findings do not block isolated releases; report them separately. For sites absent from the guard, use targeted tests plus phone and desktop visual inspection. | Andrew
 
 2026-12-01 23:38 PT | Player Rounds | Show the actual rounds with a view of performance, natural to the existing design, good for 2 or 20 rounds; no sparse cards | Andrew
 2026-12-01 23:41 PT | Stats | Remove "Best round (strokes)"; it is not useful | Andrew
