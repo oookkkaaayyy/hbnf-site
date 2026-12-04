@@ -29,3 +29,10 @@ Rollback: deploy f3d6a38f; drop trigger hbnf_oneoff_wake on public.hbnf_oneoff_r
 - Brief visual guide per game on selection, intuitive, matching site style (example: he does not know how wind works in Putting). Data and short labels, no filler text.
 - Star players for quick selection when challenging.
 - Challenge available as an option when selecting a game, not only from the challenge screen.
+
+## 2026-12-03 20:20 PT: Opal slow home Wi-Fi connect; router and cart updates run
+- Symptom: Opal took about 8 minutes from power to join Frontier3920. Log: repeated early failures (wpa socket not ready, scan miss), each retried after switch_interval 120 s (set in the 11-25 change). Nothing from 12-03 daytime work had touched the Opal.
+- Fix: repeater switch_interval 120 -> 45 (backup /root/repeater.config.bak_20261203). Applies at next Opal power-up; NOT yet proven by a boot. Owner turned Lock BSSID off (not the cause: it later connected to that same BSSID).
+- Open: short internet drops (gateway unreachable, association kept) seen 20:08-20:13; hbnf_net.log shows 3 to 10 per day since at least 11-23. Cause unknown. Next test: during a drop, check another device on Frontier3920.
+- cart_router_usage.sh DONE (idle agent sleep 300; cartbridge and telemetry disabled).
+- cart_update_g163.sh DONE: Elite g163 verified, all-off preserved, Mission Control 21563ab published and verified. Rollback fw_g161; Opal www backup work/_mc/opal_backup_pre_21563ab_20261203201632.tgz.
