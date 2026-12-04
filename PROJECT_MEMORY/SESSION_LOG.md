@@ -620,3 +620,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-03 20:20 PT: Opal switch_interval 45; router usage cuts and cart g163 + Mission Control 21563ab installed and verified. Opal short internet drops still open. See ONEOFF_WAKE_20261203.md.
 
 - 2026-12-03 21:25 PT: Owner dashboard built, deployed (local-roots 644faea) and recorded. Findings: Supabase log query 144.5/100 GB and log ingest 1.10/1 GB over limit, grace ends 12-09; hbnf-oneoff errors 611/1429 (12-02 UTC) and 386/1434 (12-03 UTC); HBNF cron 'job startup timeout' failures in 24h (matrix-live-cycle 104, glow-autoclose 51); script hbnf-rebuild-test had 731 requests on 12-04 UTC but is not in the workers list.
+- 2026-12-03 21:10 PT: Opal drops fixed (duplicate IP; new uplink MAC, address .87). Admin dashboard requested for a new chat. See ONEOFF_WAKE_20261203.md.
