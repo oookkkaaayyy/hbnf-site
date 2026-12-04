@@ -161,3 +161,6 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-04 09:41 PT | Dashboard and stats | Andrew: the dashboard is an overwhelming wall of data and must forefront what matters, for a layman; visit and engagement stats are invalid because they count his own visits from iPhone, iPad Pro, iPad mini and Mac, and must exclude his and Claude interactions | Andrew
 
 - 2026-12-04 14:40 PT | Andrew: views and visits must be clearly differentiated or one eliminated; unique visitors wanted as headline metric. Decision: views removed; visits kept as sessions; unique visitors shown daily with peak (period sums not valid).
+
+
+2026-12-04 PT | Good Work document-generation decision | Keep Word as the single document master and generate PDF from the same document model. The generator must select only candidate facts supported by the profile and the verified posting; missing high-consequence requirements are shown for review rather than filled with generic or invented claims. The professional review of three real Andrew job packets is recorded in becca-site/docs/document-quality-audit-2026-12-04.md. Site v135 is the current rollbackable production result; subsequent UX requests are a separate pass.
