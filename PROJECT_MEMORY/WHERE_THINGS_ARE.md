@@ -122,3 +122,17 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Phone arcade live | hbnf-arcade 72bd968f-7349-4e50-a7af-c9b58cfe7d10 (c17a0e3); rollback Mac work/hbnf-arcade/worker_prev_c17a0e3.js |
 
 Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https://supabase.com/dashboard/project/wtymjxscneufjlkkywyg/functions/secrets
+
+## Current cart state (2026-12-03 20:25, supersedes older g161 rows; from PR 618)
+| What | Where |
+|---|---|
+| Cart firmware live g163 | Mac work/layers/fw_g163.bin md5 eee184fccc8e55f1f7e739e20b51223a; rollback fw_g161.bin |
+| Mission Control live 21563ab | relay and Opal; Opal rollback work/_mc/opal_backup_pre_21563ab_20261203201632.tgz |
+| Cart config backup | Mac work/cart_backups/g163_pre_202612032014/ |
+
+## Disk IO review (2026-12-04)
+| What | Where |
+|---|---|
+| Findings | PROJECT_MEMORY/DISK_IO_20261204.md |
+| Recorder analysis script | scripts/db_recorder/analyze.py (repo); run against Mac ~/local-roots/work/_mc/db_metrics |
+| Recorder data | Mac ~/local-roots/work/_mc/db_metrics/2026120{2,3,4}.prom (UTC); stopped 2026-12-04 04:41 UTC |
