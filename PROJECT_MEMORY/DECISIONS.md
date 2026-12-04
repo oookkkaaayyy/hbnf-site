@@ -136,3 +136,6 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-04 00:00 PT | Optimization | Andrew: "I approve any/all of your best recommendations... you may change or consolidate or remove [automated tasks]... only use usage allotments to the degree actually necessary... updates must IN NO WAY CHANGE OR HINDER OR REDUCE THE QUALITY OF the user experience." | Andrew
 
 2026-12-03 PT | HBNF physical tee markers | Created vinyl overlay v1, 21 solid 2.9-inch circles with 0.25-inch gaps, 9.2 x 21.8-inch layout, 0.05-inch radial inset on 3-inch Mylar v2. No center aperture: owner requires continuous green glowing face hiding stake head. Reopened SVG and verified 21 closed circular paths, exact dimensions and mat bounds; SHA-256 627485a05e8f0a0678cb46d09b022165ad42eac871be5f1dc42eb7999c7d929d. Recommend Fine-Point, StandardGrip, permanent vinyl default as starting point and verify kiss-cut before production; stake-head profile, physical bond and cut not tested. No hardware or production changes. | next: owner applies after seating stake.
+
+2026-12-04 00:45 PT | Identity | Andrew: if Matt and Matt L. are very likely the same, merge under "Matt" | Andrew
+2026-12-04 00:45 PT | Tidying | Andrew: skip inconsequential tidying; Chrome zoom is his, do not mention it again | Andrew
