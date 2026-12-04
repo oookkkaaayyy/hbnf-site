@@ -94,3 +94,6 @@ Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
 
 
 2026-12-03 PT | Good Work sign-in | Preserve D&U Auth rate limits. The failure pattern was invalid or expired one-time email links followed by rapid resend attempts that hit the configured limit. Andrew authorized a frontend recovery fix and release. v124 adds duplicate-submit protection, a per-address countdown based on rate-limit responses, a conservative cooldown after uncertain network results, and clear instructions to open the newest link once. No test email or profile/account change.
+
+### 2026-12-03: Preserve durable browser sessions across Site releases
+Andrew reported repeated sign-in link prompts after frontend updates. Existing Supabase persistence was enabled, but the app rendered sign-in before initial session restoration completed. Keep the current D&U localStorage key stable and render a restoring state until Supabase reports the initial auth state. This prevents a transient null session from appearing as logout; browser storage clearing, explicit sign-out, revocation, or another browser/device still requires sign-in. No auth settings or account data changed.
