@@ -17,3 +17,7 @@ Open:
 ## 2026-12-03 19:30 PT (NEXT TASK)
 - Build arcade: visual game guides on selection; star players for quick challenge; Challenge option on game selection. Details at end of ONEOFF_WAKE_20261203.md.
 - hbnf stored-copy hazard is fixed (v441, undeployed). Still pending: cart Wi-Fi scripts; 12-04, 12-06, 12-08 checks.
+
+## 2026-12-03 20:00 PT
+- Arcade changes built on branch arcade-guides; needs merge, then deploy hbnf-arcade from Mac (build: python3 mc_v3/games/worker.py). Waits on Andrew's go in chat after a permission denial.
+- After publishing, cart_update_g163.sh still publishes Mission Control b14a7ec; point it at the new commit.
