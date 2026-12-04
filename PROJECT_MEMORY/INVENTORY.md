@@ -317,3 +317,6 @@ Good Work additions 2026-12-03: source commit d6d48f81476da98505db67d6fa2ac1901e
 
 
 - Good Work sign-in recovery, Site v124 (2026-12-03): `becca-site/auth-flow.js` and `becca-site/auth-flow.test.js`; login updates in `becca-site/src.jsx`. Production https://goodworkgreatjob.com; source commit `fa3613ebcdcfe3f06aacf67a5cfd80019ebeaafc`; saved version `appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_8075e113c3a48191a314bf91e9bc716c`; deployment `appgdep_6b1208b0dfe081919690c4f283691850`; rollback v123 saved version `appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_9ea0c065347c81919362557ce6d78e8a`. No backend functions, schema, secrets, or user records changed.
+
+### Good Work v125 session restoration
+Frontend source commit `f0155251493dbdd5063f4d9e141be1dac66c88a3`; Site v125 saved version `appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_db93a668ab608191a3978e294697f7fa`; production deployment `appgdep_6b120c55a5588191a4d090dae2a09adb`; live URL `https://goodworkgreatjob.com`. Keeps the D&U browser storage key `sb-wtymjxscneufjlkkywyg-auth-token` fixed. Rollback is Site v124 saved version `appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_8075e113c3a48191a314bf91e9bc716c`. No new secret or backend object.
