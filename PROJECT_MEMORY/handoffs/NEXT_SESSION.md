@@ -16,4 +16,4 @@ Open:
 
 ## 2026-12-03 19:30 PT (NEXT TASK)
 - Build arcade: visual game guides on selection; star players for quick challenge; Challenge option on game selection. Details at end of ONEOFF_WAKE_20261203.md.
-- hbnf stored-copy hazard is fixed (v441, undeployed). Still pending: cart Wi-Fi scripts; 12-04, 12-06, 12-08 checks.
+- hbnf stored-copy hazard is fixed (v441 deployed 2026-12-03 19:34 PT, rollback 1fedce2a). Still pending: cart Wi-Fi scripts; 12-04, 12-06, 12-08 checks.
