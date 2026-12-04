@@ -656,3 +656,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-04 12:40 PT: Home Screen icon fix (real PNG URL instead of data URL) live on all route shells.
 - 2026-12-04 12:50 PT: Admin manifest icons reduced to PNG only and scoped to /admin/; awaiting Andrew's re-add on the iPhone.
 - 2026-12-04 13:35 PT: Dashboard reorganized around daily data and made interactive; third Home Screen icon fix deployed, awaiting Andrew's retry.
+- 2026-12-04 14:00 PT: Legacy HBNF admin page removed at the edge; admin header compacted; Home Screen icon still unresolved.
