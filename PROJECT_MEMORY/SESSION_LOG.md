@@ -655,3 +655,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-04 11:52 PT: Disk IO midpoint (restart 01:35 PT, recorder 09:40-19:47 UTC, 122 samples, 0 FAIL): system disk read 4.99 + write 0.50 MB/s, data disk 0.25 MB/s, read IOPS 186 (was 276), swap in/out 135/123 pages/s, majflt 89/s. Total about 5.7 MB/s, at the 5 MB/s baseline; dashboard DISK IO BALANCE still 0 percent, depletion banner gone; DB up 10 h, 0 cron failures. No stall, no restart, Andrew not messaged. Leaning: request cuts brought IO to baseline but not under it; result check 12-05 09:20 PT.
 - 2026-12-04 12:40 PT: Home Screen icon fix (real PNG URL instead of data URL) live on all route shells.
 - 2026-12-04 12:50 PT: Admin manifest icons reduced to PNG only and scoped to /admin/; awaiting Andrew's re-add on the iPhone.
+- 2026-12-04 13:35 PT: Dashboard reorganized around daily data and made interactive; third Home Screen icon fix deployed, awaiting Andrew's retry.
