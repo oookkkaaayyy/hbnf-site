@@ -5,6 +5,7 @@ import * as arc from './mocks/arcade.mjs';
 import * as hb from './mocks/hbnf.mjs';
 import * as live from './mocks/live.mjs';
 import * as studio from './mocks/studio.mjs';
+import * as owner from './mocks/owner.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(here, '../..');
 export const SIB = path.resolve(REPO, '..');
@@ -125,6 +126,10 @@ SITES.hblive = {
     { path: 'hbnf-cart.html', name: 'cart', scenarios: ['live'], needsLive: true },
   ],
 };
+
+// Owner dashboard inside Local Roots /admin. Needs local-roots/app built beside this checkout (OWNER_ROOT overrides).
+SITES.owner = { id: 'owner', optional: true, mustFit: true, root: process.env.OWNER_ROOT || path.join(SIB, 'local-roots/app/dist'), mount: '/', rewrites: { '/admin/': '/index.html' }, handler: owner.handler, init: owner.init, settle: 1200,
+  pages: [{ path: 'admin/', name: 'dashboard', fit: true, scenarios: owner.scenarioNames, steps: [{ name: 'overview' }, { name: 'traffic', click: '.od-bar button:nth-child(2)' }, { name: 'health', click: '.od-bar button:nth-child(3)' }] }] };
 
 // Seeded-defect fixture used only by selftest.mjs.
 if (process.env.GUARD_SELFTEST_ROOT) SITES.selftest = { id: 'selftest', optional: true, root: process.env.GUARD_SELFTEST_ROOT, mount: '/', pages: [{ path: 'index.html', name: 'defects' }] };
