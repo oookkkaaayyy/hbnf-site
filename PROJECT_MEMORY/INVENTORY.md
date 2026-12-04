@@ -335,3 +335,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-03 21:10 PT: Opal drops fixed (duplicate IP; new uplink MAC, address .87). Admin dashboard requested for a new chat. See ONEOFF_WAKE_20261203.md.
 
 2026-12-03 | PROJECT_MEMORY/artifacts/HBNF_21_3inch_Mylar_Markers_v1.svg | SVG v1, 21 markers; verified SHA-256 67451f7d9ae4a76544fd55c906c6550a71e30684a17bab21e8333d2142aa0598; physical acceptance pending.
+
+2026-12-03 | PROJECT_MEMORY/artifacts/HBNF_21_3inch_Mylar_Markers_v2.svg | SVG v2, 21 markers, wider spacing; SHA-256 7c33a6d8a6421109f1dfcd28cf1e60ddce988e68b70e5d513749a4c817690251; physical acceptance pending.
