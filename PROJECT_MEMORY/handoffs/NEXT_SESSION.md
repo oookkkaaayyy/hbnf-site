@@ -13,3 +13,5 @@ Open, in order:
 6. 569 merged GitHub branches: bulk deletion was blocked by a safety check; do not work around. Owner may tick "Automatically delete head branches".
 
 Notes: Owner skipped all other game ideas. The session permission check denies merges Andrew has not named, and denied the run_cleanup.py dry run on 12-03 20:12. Handoff cold-start test not run (no agents spawned, owner rule).
+
+- 2026-12-03 20:20 PT: Opal switch_interval 45; router usage cuts and cart g163 + Mission Control 21563ab installed and verified. Opal short internet drops still open. See ONEOFF_WAKE_20261203.md.
