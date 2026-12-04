@@ -665,3 +665,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 
 - 2026-12-04 14:50 PT | LR owner dashboard: visits only (PR #455), edge v4.
 2026-12-04 15:16 PT | Good Work | Published Site v137 from 67fe7365; deployment appgdep_6b13498101d081918c185ef84e099727. Direct job actions and separated interview suggestions verified on signed-in desktop and 390px Chrome. 138 tests/build pass. Rollback v136. Full product-quality objective remains open.
+2026-12-04 15:24 PT | Good Work | D&U migration good_work_activity_overview applied; activity table/RPCs live, no rows inserted. Frontend wiring and verification in progress.
