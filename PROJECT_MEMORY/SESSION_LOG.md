@@ -651,3 +651,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-04 10:15 PT: Dashboard reorganized; owner analytics exclusion live on Local Roots, staged for HBNF.
 
 - 2026-12-04 10:20 PT: hbnf daily cron "0 18 * * *" fired 18:00:17 UTC, status success; three schedules unchanged. Weekly Glow-window crons not yet exercised (checked 12-08). No rollback needed.
+- 2026-12-04 12:20 PT: Owner exclusion completed on the cart hosts (relay me.js updated, control and round verified at 0 beacons); admin dashboard icon and favicon live; me.js escaping fix pushed.
