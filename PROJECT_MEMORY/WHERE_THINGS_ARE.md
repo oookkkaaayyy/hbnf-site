@@ -136,3 +136,12 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Findings | PROJECT_MEMORY/DISK_IO_20261204.md |
 | Recorder analysis script | scripts/db_recorder/analyze.py (repo); run against Mac ~/local-roots/work/_mc/db_metrics |
 | Recorder data | Mac ~/local-roots/work/_mc/db_metrics/2026120{2,3,4}.prom (UTC); stopped 2026-12-04 04:41 UTC |
+
+## Owner analytics exclusion (2026-12-04)
+| What | Where |
+|---|---|
+| HBNF, arcade, cart screens | mc_v3/site/me.js (ownGet/ownSet/ownClear + beacon block); live in hbnf-arcade 8e9ddf82 and on the relay |
+| Local Roots and D&U | local-roots app/src/owner-analytics.ts, called first in app/src/main.tsx |
+| Mark a device | open https://localrootsdg.com/?me=owner once per device (hops to hbnightflyers.com, cookie hbo=1 covers both domains for 2 years); undo with ?me=everyone |
+| Relay-only asset push | on the Mac: KEY=$(cat ~/local-roots/work/_mc/.rk); curl -X POST -H "X-K: $KEY" --data-binary @<file> "https://control.hbnightflyers.com/admin/put?p=/<path>" |
+| Admin dashboard icon | local-roots app/public/brand/local-roots-admin-icon.svg and -32/-180/-192/-512.png; /admin-manifest.webmanifest |
