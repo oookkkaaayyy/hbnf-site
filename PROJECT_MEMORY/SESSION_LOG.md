@@ -644,3 +644,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-04 01:45 PT: Note for the Disk IO test: a parallel chat put the idle guard live on hbnf-edge at about 01:40 PT (7934bd6d), so test traffic is slightly lower than before; judge the result on the reserve reading, not on request counts alone.
 - 2026-12-04 02:05 PT: Name picker redesign staged; awaiting deploy go.
 - 2026-12-04 01:45 PT: Andrew restarted the recorder (sample 09:40 UTC ok). Result check moved to 12-05 09:20 PT.
+- 2026-12-04 02:30 PT: Name picker live; LR header, controls and select carets fixed.

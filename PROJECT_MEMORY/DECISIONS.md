@@ -150,3 +150,5 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 
 2026-12-04 01:36 PT | Name picker | Andrew: a long wall of name buttons is not intuitive; the choose-name prompt appears too often, even for him; remove the friction | Andrew
 2026-12-04 01:41 PT | Follow-ups | Andrew: he cannot be responsible for remembering follow-ups; deliver results at normal waking hours (next morning), not overnight. Result check moved to 12-05 09:20 PT (trig_01J6Yb6SXea4rPUT4Dnuyqhv); 01:50 trigger deleted | Andrew
+
+2026-12-04 01:44 PT | UI | Andrew: dashboard buttons comically large; carets too close to box edges; admin banner huge and empty with tiny text; fix on public site too if present. Then: "deploy the name picker" | Andrew
