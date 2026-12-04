@@ -7,7 +7,7 @@
 - Supabase cron (HBNF): hbnf-glow-autoclose */5, hbnf-hourly-checks :07, cron log cleanup 09:17 UTC, daily backup 10:05 UTC, ingest catch-up Wed 05,06 UTC. hbnf-matrix-live-cycle exists only in Matrix event mode.
 
 ## Open, in order
-1. Disk IO 24 h test (owner, 2 min): press Restart project (dashboard, project HB Night Flyers Putting League, Settings, General, Restart project; Claude's click is blocked by the safety check), then in Terminal: bash ~/local-roots/work/_mc/db_recorder.sh . After 24 h run python3 scripts/db_recorder/analyze.py on the new window. Under 5 MB/s read+write: cuts were enough, record DONE. Over: no $0 Supabase fix; plan the staged D1 move (DISK_IO_20261204.md option 2) for owner approval.
+1. Disk IO 24 h test RUNNING: restarted 12-04 01:36 PT by Claude (owner authorized). Checks fire into this session 12-04 11:50 PT and 12-05 01:50 PT. Result rule: DISK IO BALANCE rising or above 0 with no stall = cuts were enough (record DONE); back at 0 or a stall = no $0 Supabase fix, prepare the staged D1 plan (DISK_IO_20261204.md option 2). Recorder not running (key folder blocked for Claude); optional owner command: bash ~/local-roots/work/_mc/db_recorder.sh
 2. Republish arcade guides to the cart: mc_v3/publish.sh when the Mac is on cart Wi-Fi and no other chat uses the Opal (cart still 21563ab).
 3. Owner grading of arcade guides (3a98441). Not tried on a physical phone.
 4. Checks: 12-04 10:20 PT hbnf daily timer fired; 12-06 Supabase usage dashboard; 12-08 16:12 PT Glow round sync; 12-09 restriction date (risk is Egress only, 1.55/5 GB, safe).

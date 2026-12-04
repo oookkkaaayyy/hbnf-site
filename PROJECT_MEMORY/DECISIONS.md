@@ -146,3 +146,4 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-04 01:20 PT | Growth | Andrew: open but inactive browser windows must not eat usage in any capacity; design for sustainable growth as he shares the sites. Approved deleting the listed unused workers | Andrew
 
 2026-12-04 01:34 PT | Idle guard | Andrew: "deploy the idle guard" | Andrew
+2026-12-04 01:34 PT | Disk IO test | Andrew: do all steps on my behalf, including the 24-hour check; explicitly authorizes the restart; no costs, no external communication | Andrew

@@ -640,3 +640,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-04 01:45 PT: Disk IO warning reviewed. Cause: memory swapping on Nano, 7.2 MB/s after fixes vs 5 MB/s baseline; not fixed; owner restart + recorder restart for a 24 h test. PRs 618 (folded) and 631 (already on main) closed. NEXT_SESSION rewritten.
 - 2026-12-04 01:40 PT: 9 unused workers deleted; idle guard staged.
 - 2026-12-04 01:40 PT: Idle guard live on hbnightflyers.com.
+- 2026-12-04 01:40 PT: Project restarted (owner authorized), 24 h Disk IO test running; checks scheduled 11:50 PT and 12-05 01:50 PT; recorder blocked for Claude.
