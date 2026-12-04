@@ -144,3 +144,5 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-03 20:21 PT | Opal hold | Andrew: "Opal chat done". Hold lifted (from PR 618) | Andrew
 
 2026-12-04 01:20 PT | Growth | Andrew: open but inactive browser windows must not eat usage in any capacity; design for sustainable growth as he shares the sites. Approved deleting the listed unused workers | Andrew
+
+2026-12-04 01:34 PT | Idle guard | Andrew: "deploy the idle guard" | Andrew

@@ -315,3 +315,5 @@ Frontend release `f0155251493dbdd5063f4d9e141be1dac66c88a3`, saved version `appg
 
 2026-12-04 01:40 PT | Cloudflare cleanup | DONE (owner approved 01:20): deleted unused workers hbnf-edge-prev, prev2..prev8, hbnf-seq20-recovery-pointer-temp (0 requests in 14 days, no routes). Kept hbnf-edge-prev9 and hbnf-edge version history as rollbacks.
 2026-12-04 01:40 PT | Idle tabs | Measured: hidden hbnightflyers.com tabs send 0 requests; visible idle tab about 6/min. Idle guard staged and tested (patches/EDGE_PATCH_idle_guard_20261204.md); deploy to hbnf-edge blocked by the session safety check pending Andrew's explicit approval.
+
+2026-12-04 01:40 PT | Idle guard | LIVE on hbnightflyers.com (hbnf-edge 7934bd6d-4976-446f-af08-da7f72867b06; rollback e9880b71-5ffe-4726-a021-dd29ddb83eef). Injected on all pages (/, /glow, /skins, /admin verified 200 with guard). After 10 min without input and not on the live round panel, pages report hidden so all pollers pause; any input wakes and refreshes. Verified in Chrome: page renders, feeds load, no console errors. Hidden tabs already sent 0 requests.
