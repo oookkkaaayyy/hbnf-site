@@ -10,3 +10,6 @@ Open:
 3. iPhone push unverified; Cloudflare request count and Supabase memory check; Supabase restriction 12-09; Glow round 12-08.
 4. Mac disk 98% full (3.6 to 5 GB free); what remains is personal media and app data.
 5. 569 merged GitHub branches: bulk deletion was blocked by the app safety check; do not work around it. Owner may tick "Automatically delete head branches" in repo settings.
+
+## 2026-12-03 18:30 PT
+- Pending: cart Wi-Fi scripts (cart_router_usage.sh, cart_update_g163.sh); 12-04 and 12-08 timer checks; 12-06 Supabase log dashboard check; hbnf stored latest version still broken (see ONEOFF_WAKE_20261203.md).

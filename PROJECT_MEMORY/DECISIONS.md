@@ -103,3 +103,5 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-03 17:05 PT | Owner: live rounds must be LIVE. Supersedes 16:55: hbnf cron now '* 0-7,23 * * *' plus '*/5 8-22 * * *' (UTC; every minute every day 3pm to midnight PT, winter and summer). hbnf-oneoff idle memo reverted (version f3d6a38f; first score within 60 s, 30 s while active). Router script no longer slows hbnf_relay (matrix scores stay 45 s idle, 15 s active). Estimated total cut now under half (about 45 percent). Do not trade live-round freshness for quota.
 
 2026-12-03 17:20 PT | DONE LIVE: one-off scoring starts from 'Start on cart' by database trigger; no idle polling (see ONEOFF_WAKE_20261203.md). hbnf main worker NOT changed (latest uploaded version is the regressed one; unsafe). Glow schedule unchanged since 17:05.
+
+- 2026-12-03: hbnf cron limited to Glow days (WED 0-7, TUE 23, daily 18:00 UTC). Cron only, no code upload. Details ONEOFF_WAKE_20261203.md.

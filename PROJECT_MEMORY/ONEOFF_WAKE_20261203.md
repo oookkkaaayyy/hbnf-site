@@ -7,3 +7,14 @@ Rollback: deploy f3d6a38f; drop trigger hbnf_oneoff_wake on public.hbnf_oneoff_r
 
 # HAZARD: main worker hbnf
 Latest uploaded version bdcc46b1 (the regressed 11-20 wrangler upload, missing vars) differs from deployed 1fedce2a. Never PUT content, PATCH settings or upload a version on hbnf: any of these builds on bdcc46b1. Cron schedule changes are safe.
+
+## 2026-12-03 evening: hbnf timer limited to Glow days (APPLIED)
+- hbnf crons (UTC) now: "* 0-7 * * WED", "* 23 * * TUE", "0 18 * * *". Replaces "* 0-7,23 * * *" + "*/5 8-22 * * *" (rollback). Cron change only; deployed version unchanged (1fedce2a).
+- Covers Tuesday round windows every minute (PST and PDT); daily 18:00 UTC run does event discovery and week arming.
+- LIMIT: a Glow round moved off Tuesday would not sync until the crons are changed.
+- Idle Glow checks drop from about 1,400 log rows/day to a few hundred (estimate).
+- Checks scheduled: 12-04 10:20 PT (daily run fired), 12-08 16:12 PT (round sync).
+
+## Step 2 (replace broken latest hbnf version): NOT done
+- Exact code of a version is downloadable (GET /workers/workers/{id}/versions/{vid}?include=modules); static files are not.
+- live-snapshot/ compared with live 12-03: 39 files, 20 identical, 19 differ, at least 4 live files absent (cart.html, matrix.html, hbnf-live-season.html, hbnf-main-icon-180.png). Do NOT rebuild hbnf from it. The hazard rule stays: never upload to hbnf.
