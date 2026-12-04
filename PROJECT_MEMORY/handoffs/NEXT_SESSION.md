@@ -1,3 +1,6 @@
+## 2026-12-04 00:10 PT: arcade guides LIVE
+Arcade guide rebuild done and live on arcade.hbnightflyers.com (hbnf-arcade 59089dbe, main 3a98441), awaiting owner grading. Open item: cart copy of Mission Control still 21563ab; republish relay and Opal with mc_v3/publish.sh when no other chat is using the Opal.
+
 # NEXT SESSION HANDOFF (2026-12-03 20:12 PT). The only current entry. Older: NEXT_SESSION_ARCHIVE_20261203.md and git history.
 
 ## Owner dashboard (2026-12-03 21:25 PT)
