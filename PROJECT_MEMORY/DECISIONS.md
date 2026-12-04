@@ -159,3 +159,5 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-04 | Good Work document presentation | Keep on-site contact display consistent with the editable Word master and derived PDF. If the generator omits a clearly parsed full street address, the on-site document preview should show the same city, state and ZIP. Released in Site v132. | Codex implementation of Andrew's document-quality request
 
 2026-12-04 09:41 PT | Dashboard and stats | Andrew: the dashboard is an overwhelming wall of data and must forefront what matters, for a layman; visit and engagement stats are invalid because they count his own visits from iPhone, iPad Pro, iPad mini and Mac, and must exclude his and Claude interactions | Andrew
+
+- 2026-12-04 14:40 PT | Andrew: views and visits must be clearly differentiated or one eliminated; unique visitors wanted as headline metric. Decision: views removed; visits kept as sessions; unique visitors shown daily with peak (period sums not valid).
