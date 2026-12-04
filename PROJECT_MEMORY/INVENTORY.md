@@ -59,7 +59,7 @@ Opal backups /root/hbnf_{relay.sh,agent.lua,telemetry.lua,cartbridge.lua}.bak_20
 - HBNF name aliases live in league_state.state_json.glow.playerAliases (DB), not in profile/ files; edit with a single jsonb_set update and verify with hbnf_season_standings_v1.
 - HBNF migration revoke_anon_arcade_internal_helpers (2026-11-22). Anon-callable SECURITY DEFINER list and counts: LEDGER section 0.
 - Axe audit pattern: Playwright (python, chromium) + axe-core 4.10.2 injected, tags wcag2a wcag2aa wcag21a wcag21aa wcag22aa best-practice, run against production routes; not stored in repo.
-- Cloudflare worker inventory (19) and rollback copies hbnf-edge-prev..prev6: LEDGER section 0.
+- Cloudflare worker inventory (19); rollback copy hbnf-edge-prev9 (older prev copies deleted 2026-12-04).
 
 - LR edge function lr-coverage-watch (verify_jwt false, vault secret local_roots_coverage_sync_secret, cron coverage-watch daily 11:41 UTC); table lr_coverage_watch; RPC lr_public_event_completeness; trigger lr_event_publish_completeness_gate_trg; cron completeness-gap-watch and duplicate-watch; lr-integrity-watch v15 (rollback v14).
 
