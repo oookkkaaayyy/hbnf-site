@@ -152,3 +152,5 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-04 01:41 PT | Follow-ups | Andrew: he cannot be responsible for remembering follow-ups; deliver results at normal waking hours (next morning), not overnight. Result check moved to 12-05 09:20 PT (trig_01J6Yb6SXea4rPUT4Dnuyqhv); 01:50 trigger deleted | Andrew
 
 2026-12-04 01:44 PT | UI | Andrew: dashboard buttons comically large; carets too close to box edges; admin banner huge and empty with tiny text; fix on public site too if present. Then: "deploy the name picker" | Andrew
+
+2026-12-04 | Good Work documents | Andrew required deeper primary-source research and substantive further improvement to document effectiveness and formatting, with Word as master and PDF derived from it. Keep claims tied to each profile's saved facts, support sparse and rich histories without fabrication, and test rendered output. The v131 frontend release implements the scoped improvements; no Docs integration or backend change. | Andrew
