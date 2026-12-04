@@ -333,3 +333,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 
 - 2026-12-03 Owner dashboard: local-roots app/src/components/OwnerDashboard.tsx + owner-dashboard.css; supabase/functions/owner-dashboard (verify_jwt true, lr_admin_users role admin). D&U tables owner_dash_cache, owner_dash_notes (keys cf_account, supabase_recorded: update by SQL when the usage page changes), vault owner_dash_hbnf_key; HBNF RPC hbnf_owner_dash_v1. Optional secret CF_ANALYTICS_TOKEN (read-only: Account Analytics, Workers Scripts, Cloudflare Pages, Zone, Zone Analytics). Guard: --site owner (needs ../local-roots/app/dist; mocks/owner.mjs).
 - 2026-12-03 21:10 PT: Opal drops fixed (duplicate IP; new uplink MAC, address .87). Admin dashboard requested for a new chat. See ONEOFF_WAKE_20261203.md.
+
+2026-12-03 | PROJECT_MEMORY/artifacts/HBNF_21_3inch_Mylar_Markers_v1.svg | SVG v1, 21 markers; verified SHA-256 67451f7d9ae4a76544fd55c906c6550a71e30684a17bab21e8333d2142aa0598; physical acceptance pending.
