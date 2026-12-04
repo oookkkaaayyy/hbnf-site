@@ -128,14 +128,65 @@ function menu(){
  document.getElementById('wc').onclick=function(){ME.pick()};
  [].forEach.call(V.querySelectorAll('.cab'),function(b){b.onclick=function(){launch(b.getAttribute('data-k'))}});
  paintLobby();paintArt();loadMine()}
+/* ---------- game guides: a picture and a few words each, in the matrix's own colours ---------- */
+var GC={w:'#f2ead8',b:'#00a0ff',o:'#ff7d00',g:'#27d45a',r:'#ff4646',y:'#ffd21e',br:'#a8682e',p:'#ff2a8a',cy:'#4fd8ff',gr:'#8a8f9c',dk:'#4a3426'};
+function sv(b){return '<svg viewBox="0 0 40 28" aria-hidden="true">'+b+'</svg>'}
+function rc(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="1" fill="'+GC[c]+'"/>'}
+function ci(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+GC[c]+'"/>'}
+function ln(d,c,x){return '<path d="'+d+'" fill="none" stroke="'+GC[c||'w']+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+/* gestures: the dot is the finger */
+var G_={
+ all:ci(20,14,3.5,'w')+ln('M20 7V2m-3 3l3-3 3 3M20 21v5m-3-3l3 3 3-3M13 14H6m3-3l-3 3 3 3M27 14h7m-3-3l3 3-3 3'),
+ lr:ci(20,14,4,'w')+ln('M13 14H4m4-4l-4 4 4 4M27 14h9m-4-4l4 4-4 4'),
+ ud:ci(20,14,4,'w')+ln('M20 7V2m-4 4l4-4 4 4M20 21v5m-4-4l4 4 4-4'),
+ up:ci(20,22,4,'w')+ln('M20 15V3m-5 5l5-5 5 5'),
+ down:ci(20,6,4,'w')+ln('M20 13v12m-5-5l5 5 5-5'),
+ flick:ci(20,5,4,'w')+ln('M20 11v10m-5-4l5 5 5-5M12 26h16'),
+ tap:ci(20,14,4,'w')+ln('M13 14a7 7 0 0 1 14 0M8 14a12 12 0 0 1 24 0'),
+ hold:ci(20,14,5,'w')+'<circle cx="20" cy="14" r="11" fill="none" stroke="'+GC.w+'" stroke-width="2.4"/>',
+ lift:ci(15,20,4,'w')+ln('M15 13V4m-4 4l4-4 4 4')+rc(26,3,6,6,'b')+ln('M29 13v10m-3-3l3 3 3-3','b')};
+var PIPE=rc(24,0,7,8,'g')+rc(24,20,7,8,'g');
+var GUIDE={
+ snake:[[G_.all,'Swipe: turn'],[ci(20,14,4,'r'),'Eat: grow'],[ln('M3 14h10m-4-4l4 4-4 4M37 14h-8','g'),'Edges wrap'],[ln('M8 22h22V8H18v20','g')+ci(18,22,3.5,'r'),'Own tail: over']],
+ pong:[[G_.ud,'Slide: paddle'],[rc(5,7,3,14,'b'),'You'],[rc(32,7,3,14,'o')+ci(18,14,3,'w'),'First to 11'],[rc(6,6,3,16,'b')+ln('M10 9l22-7','w'),'Paddle edge: steeper']],
+ breakout:[[G_.lr,'Slide: paddle'],[rc(4,2,32,4,'r')+rc(4,8,32,4,'o')+rc(4,14,32,4,'g')+rc(4,20,32,4,'y'),'7 · 5 · 3 · 1 points'],[ci(11,14,3,'r')+ci(20,14,3,'r')+ci(29,14,3,'r'),'3 balls, 2 walls'],[rc(2,1,36,2,'gr')+rc(16,22,8,4,'b'),'Top wall: paddle shrinks']],
+ tetris:[[G_.lr,'Slide: move'],[G_.tap,'Tap: rotate'],[G_.down,'Drag down: lower'],[G_.flick,'Flick down: drop']],
+ invaders:[[G_.lr,'Slide: move'],[ln('M20 20V4','w',' stroke-dasharray="3 5"')+rc(14,22,12,5,'g'),'Fires by itself'],[rc(8,5,6,5,'w')+rc(17,5,6,5,'w')+rc(26,5,6,5,'w')+ln('M20 14v10m-4-4l4 4 4-4','r'),'Stop them landing']],
+ frogger:[[G_.all,'Swipe: hop · tap: up'],[rc(4,12,32,9,'br')+ci(20,13,4,'g'),'River: ride logs'],[rc(3,12,15,8,'r')+rc(25,12,12,8,'y'),'Road: dodge cars'],[rc(2,10,8,10,'g')+rc(11,10,18,10,'y')+rc(30,10,8,10,'g'),'Land in gold bays']],
+ maze:[[G_.all,'Swipe: steer'],[ci(8,14,2,'y')+ci(17,14,2,'y')+ci(26,14,2,'y')+ci(35,14,2,'y'),'Eat every dot'],[ci(12,14,5,'w')+ci(30,14,6,'b'),'Big dot: eat chasers'],[ci(12,14,6,'r')+ci(29,14,6,'o'),'Chasers: avoid']],
+ racer:[[G_.hold,'Hold: gas'],[G_.lr,'Slide: steer'],[G_.down,'Pull down: brake'],[ln('M17 2L5 26M23 2l12 24','w')+ci(20,19,5,'b'),'Water: skid']],
+ flappy:[[G_.tap,'Tap: flap'],[PIPE+ci(11,14,4,'y'),'Fly the gaps']],
+ four:[[G_.lr,'Slide: column'],[G_.lift,'Lift: drop'],[ci(7,22,4,'b')+ci(16,17,4,'b')+ci(25,12,4,'b')+ci(34,7,4,'b'),'4 in a row'],[ci(12,14,5,'b')+ci(28,14,5,'o'),'You · rival']],
+ dino:[[G_.tap,'Tap: jump'],[G_.down,'Swipe down: duck'],[rc(18,8,5,19,'g')+rc(11,12,5,6,'g')+rc(25,15,5,6,'g'),'Cactus: jump'],[rc(11,10,18,5,'r')+rc(17,3,6,7,'r'),'Bird: duck']],
+ tron:[[G_.all,'Swipe: turn'],[ln('M3 8h17v12h15','b'),'You'],[ln('M30 3v22','o')+ln('M6 14h20','b')+ci(29,14,3,'r'),'Trail or wall: out'],[ci(10,14,4,'y')+ci(20,14,4,'y')+ci(30,14,4,'y'),'First to 3']],
+ hockey:[[G_.all,'Drag: mallet'],[ln('M6 2v6M6 20v6','b')+ln('M34 2v6M34 20v6','o')+ci(20,14,3,'w'),'Goal: end gap'],[rc(7,10,8,8,'b'),'You: left side'],[ci(20,14,5,'w'),'First to 7']],
+ putt:[[G_.up,'Swipe up: putt'],[rc(5,18,5,8,'b')+rc(17,11,5,15,'b')+rc(29,3,5,23,'b'),'Longer: harder'],[ln('M20 26L9 5m0 8V5h8','w'),'Slant: aim'],[G_.down,'Back down: cancel']],
+ lander:[[G_.hold,'Hold: thrust'],[G_.lr,'Slide: push sideways'],[ln('M12 6l-6 14h12z','g')+ln('M28 6l-6 14h12z','r'),'Green safe · red fast'],[rc(4,22,32,4,'gr')+rc(14,22,12,4,'y')+rc(6,3,22,3,'cy'),'Land on gold · fuel top']]};
+/* wind, drawn as the matrix shows it: arrow on top, the disc drifts with it, so aim the other way */
+var WIND='<div class="gwide"><svg viewBox="0 0 160 76" role="img" aria-label="Wind arrow points right, disc drifts right, aim left">'
+ +'<rect width="160" height="76" rx="8" fill="#000"/>'+ln('M56 9h46m-8-6l8 6-8 6','cy')
+ +ln('M68 28h24M70 28l5 16h10l5-16M80 44v14','gr')+rc(66,25,28,3,'y')
+ +ln('M80 68L50 40','w',' stroke-dasharray="2 5"')+ln('M80 68C50 38 58 26 80 30','b')+ci(80,68,4,'b')+ci(80,30,3,'b')
+ +'</svg><ul><li><b class="cy">Arrow</b> wind direction</li><li><b class="cy">Longer arrow</b> stronger</li><li><b>Aim</b> against it</li><li><b>Far putts</b> drift more</li></ul></div>';
+function guide(k){var a=GUIDE[k];if(!a)return'';return '<div class="guide">'+a.map(function(t){return '<div class="gt">'+sv(t[0])+'<span>'+t[1]+'</span></div>'}).join('')+(k==='putt'?WIND:'')+'</div>'}
+/* starred opponents: kept on this device */
+function stars(){try{var a=JSON.parse(ls('hbstar')||'[]');return Array.isArray(a)?a.filter(function(n){return typeof n==='string'}):[]}catch(e){return[]}}
+function isStar(n){return stars().indexOf(n)>=0}
+function toggleStar(n){var a=stars(),i=a.indexOf(n);if(i>=0)a.splice(i,1);else a.push(n);ls('hbstar',JSON.stringify(a.slice(-12)))}
+function starChips(){var me=P?P.name.toLowerCase():'',a=stars().filter(function(n){return n.toLowerCase()!==me});
+ return a.length?'<div class="stars">'+a.map(function(n){return '<button class="btn sm" data-to="'+esc(n)+'" aria-label="Challenge '+esc(n)+'">★ '+esc(n)+'</button>'}).join('')+'</div>':''}
+/* one look at the controls before an attempt that cannot be repeated */
+function ready(k,t,go){var o=pop(phead(t)+guide(k)+'<button class="btn primary big3" id="gogo">Start</button>');o.firstChild.classList.add('cabpop');document.getElementById('gogo').onclick=go}
 /* stepping up to a cabinet: its screen, who leads it, and every way to play it */
 function launch(k){var g=ginfo(k),A=g.a[1]||g.k,sl=!!g.a[2],two=!L&&!g.solo,w=waiting(k);
- var o=pop(phead(g.n)+'<div class="mq">'+screen(k)+'</div><div class="popl" id="ltop"></div>'
+ var o=pop(phead(g.n)+'<div class="mq">'+screen(k)+'</div>'+guide(k)+'<div class="acts">'
   +w.slice(0,1).map(function(c){return '<button class="btn primary big3" data-play="'+c.code+'">Play challenge</button>'}).join('')
-  +'<button class="btn big3'+(w.length?'':' primary')+'" data-pm="play">'+(DUEL[k]?'Play the CPU':'Play')+'</button>'
-  +(two?'<button class="btn" data-pm="two">2 players</button>':'')
-  +'<div class="duo"><button class="btn" data-pm="practice">Practice</button><button class="btn" data-pm="ch">Challenge</button></div>');
- o.firstChild.classList.add('cabpop');chWire(o,w);paintArt();
+  +'<div class="duo"><button class="btn big3'+(w.length?'':' primary')+'" data-pm="play">'+(DUEL[k]?'Play the CPU':'Play')+'</button><button class="btn big3" data-pm="ch">Challenge</button></div>'
+  +starChips()
+  +'<div class="'+(two?'duo':'one')+'">'+(two?'<button class="btn" data-pm="two">2 players</button>':'')+'<button class="btn" data-pm="practice">Practice</button></div></div>'
+  +'<div class="popl" id="ltop"></div>');
+ o.firstChild.classList.add('cabpop','launch');chWire(o,w,true);paintArt();
+ [].forEach.call(o.querySelectorAll('[data-to]'),function(b){b.onclick=function(){var to=b.getAttribute('data-to');needName(function(n){if(n.toLowerCase()!==to.toLowerCase())startNew(k,to)})}});
  [].forEach.call(o.querySelectorAll('[data-pm]'),function(b){b.onclick=function(){var pm=b.getAttribute('data-pm');
   if(pm==='ch'){needName(function(){pickOpp(function(to){startNew(k,to)})});return}
   closePop();if(pm==='two')open(g.b[1]||g.k,false,'vs');else open(A,sl,pm)}});
@@ -319,7 +370,7 @@ function chFetch(code,cb){chFlush();rpc('arcade_ch_list',{p_name:P?P.name:null,p
 function chRefresh(){if(!document.hidden&&mode==='m'&&view==='games'&&!document.getElementById('pop'))chFetch()}
 setInterval(chRefresh,60000);document.addEventListener('visibilitychange',chRefresh);
 function byCode(list,code){return list.filter(function(x){return x.code===code})[0]}
-function chWire(o,list){[].forEach.call(o.querySelectorAll('[data-play]'),function(b){b.onclick=function(){var c=byCode(list,b.getAttribute('data-play'));if(c)chPlay(c)}});
+function chWire(o,list,seen){[].forEach.call(o.querySelectorAll('[data-play]'),function(b){b.onclick=function(){var c=byCode(list,b.getAttribute('data-play'));if(!c)return;if(seen)chPlay(c);else ready(c.game,chGame(c.game),function(){chPlay(c)})}});
  [].forEach.call(o.querySelectorAll('[data-re]'),function(b){b.onclick=function(){var c=byCode(list,b.getAttribute('data-re'));if(c)needName(function(){startNew(c.game,rival(c))})}});
  [].forEach.call(o.querySelectorAll('[data-share]'),function(b){b.onclick=function(){share(b.getAttribute('data-share'),b)}})}
 var SEC=[['turn','Your turn'],['open','Open'],['waiting','Waiting'],['result','Results'],['ended','Ended']];
@@ -338,14 +389,16 @@ function pickOpp(cb){var o=pop(phead('Opponent')+'<input class="chu" id="oq" pla
  var q=o.querySelector('#oq'),l=o.querySelector('#ol'),all=[];
  function paint(){var f=q.value.trim().toLowerCase(),me=P?P.name.toLowerCase():'',seen={},a=[];
   (CHREC||[]).map(function(r){return r.name}).concat(all).forEach(function(n){var k=String(n).toLowerCase();if(!seen[k]&&k!==me&&k.indexOf(f)>=0){seen[k]=1;a.push(n)}});
-  l.innerHTML=a.map(function(n){return '<button class="btn sm" data-n="'+esc(n)+'">'+esc(n)+'</button>'}).join('');
+  a=a.filter(isStar).concat(a.filter(function(n){return !isStar(n)}));
+  l.innerHTML=a.map(function(n){var on=isStar(n);return '<span class="pn"><button class="btn sm" data-n="'+esc(n)+'">'+esc(n)+'</button><button class="btn sm st_" data-s="'+esc(n)+'" aria-pressed="'+on+'" aria-label="Star '+esc(n)+'">'+(on?'★':'☆')+'</button></span>'}).join('');
+  [].forEach.call(l.querySelectorAll('[data-s]'),function(b){b.onclick=function(){toggleStar(b.getAttribute('data-s'));paint()}});
   [].forEach.call(l.querySelectorAll('[data-n]'),function(b){b.onclick=function(){cb(b.getAttribute('data-n'))}})}
  function use(n){all=(n||[]).map(function(x){return typeof x==='string'?x:x&&x.name}).filter(Boolean);paint()}
  q.oninput=paint;o.querySelector('#oany').onclick=function(){cb(null)};
  try{use(JSON.parse(ls('hbme_names')||'[]'))}catch(e){}
  rpc('arcade_known_names',{},6000).then(function(n){if(n&&n.length&&document.body.contains(l))use(n)}).catch(function(){})}
 function pickGame(to){var o=pop(phead(to?'Challenge '+esc(to):'Challenge')+'<div class="popl"><div class="names">'+GAMES.map(function(g){return '<button class="btn sm" data-g="'+g.k+'">'+g.n+'</button>'}).join('')+'</div></div>');
- [].forEach.call(o.querySelectorAll('[data-g]'),function(b){b.onclick=function(){startNew(b.getAttribute('data-g'),to)}})}
+ [].forEach.call(o.querySelectorAll('[data-g]'),function(b){b.onclick=function(){var k=b.getAttribute('data-g');ready(k,chGame(k),function(){startNew(k,to)})}})}
 /* you play first; your score is sent when the game ends */
 function startNew(k,to){closePop();var g=ginfo(k);view='games';open(g.a[1]||g.k,!!g.a[2],'play');RM={to:to}}
 function share(code,btn){var u=SHARE+code;
