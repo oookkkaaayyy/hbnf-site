@@ -9,6 +9,27 @@ var web=/(^|\.)hbnightflyers\.com$/.test(location.hostname),G=window.HBMeTest;
 var HB=web||!/(localrootsdg|dyedandunattached)\.com$|\.pages\.dev$/.test(location.hostname);
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 function jget(k){try{return JSON.parse(ls(k)||'null')}catch(e){return null}}
+/* Owner devices are left out of site analytics: the page-view beacon is not sent from a device marked with ?me=owner. */
+var OWN='hbme_own';
+function ownGet(){return ls(OWN)==='1'||/(^|;\s*)hbo=1/.test(document.cookie||'')}
+function ownSet(){ls(OWN,'1');try{document.cookie='hbo=1; '+(web?'Domain=hbnightflyers.com; ':'')+'Path=/; Max-Age=63072000; Secure; SameSite=Lax'}catch(e){}}
+function ownClear(){ls(OWN,null);try{document.cookie='hbo=; '+(web?'Domain=hbnightflyers.com; ':'')+'Path=/; Max-Age=0'}catch(e){}}
+(function(){
+ var m=/[?&]me=(owner|everyone)(&|$)/.exec(location.search);
+ if(m&&m[1]==='owner')ownSet(); else if(m)ownClear();
+ if(m){
+  var rest=location.search.replace(/([?&])me=(owner|everyone)(&|$)/,'$1').replace(/[?&]$/,'');
+  if(m[1]==='owner'&&/localrootsdg\.com$/.test(location.hostname)){location.replace('https://hbnightflyers.com/?me=owner');return}
+  try{history.replaceState(null,'',location.pathname+(rest==='?'?'':rest)+location.hash)}catch(e){}
+ }
+ if(!ownGet())return;
+ var rum=function(u){u=String(u||'');return u.indexOf('/cdn-cgi/rum')>=0||u.indexOf('cloudflareinsights.com/cdn-cgi')>=0};
+ try{var sb=navigator.sendBeacon&&navigator.sendBeacon.bind(navigator);if(sb)navigator.sendBeacon=function(u,d){return rum(u)?true:sb(u,d)}}catch(e){}
+ try{var f=window.fetch;if(f)window.fetch=function(u){var s=typeof u==='string'?u:(u&&u.url)||'';return rum(s)?Promise.resolve(new Response(null,{status:204})):f.apply(this,arguments)}}catch(e){}
+ try{var xo=XMLHttpRequest.prototype.open,xs=XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open=function(a,u){this.__rum=rum(u);return xo.apply(this,arguments)};
+  XMLHttpRequest.prototype.send=function(){if(this.__rum)return;return xs.apply(this,arguments)}}catch(e){}
+})();
 function rpc(fn,body){return new Promise(function(ok,no){var t=setTimeout(function(){no(Error('t'))},5000);req(fn,body).then(function(v){clearTimeout(t);ok(v)},function(e){clearTimeout(t);no(e)})})}
 function req(fn,body){return fetch(SBU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify(body||{}),cache:'no-store'}).then(function(r){if(!r.ok)throw Error('x');return r.json()})}
 function newDev(){return'd'+Math.random().toString(36).slice(2,12)+Date.now().toString(36)}
