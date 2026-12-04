@@ -11,7 +11,7 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null
 function jget(k){try{return JSON.parse(ls(k)||'null')}catch(e){return null}}
 /* Owner devices are left out of site analytics: the page-view beacon is not sent from a device marked with ?me=owner. */
 var OWN='hbme_own';
-function ownGet(){return ls(OWN)==='1'||/(^|;\s*)hbo=1/.test(document.cookie||'')}
+function ownGet(){return ls(OWN)==='1'||(';'+String(document.cookie||'').replace(/ /g,'')).indexOf(';hbo=1')>=0}
 function ownSet(){ls(OWN,'1');try{document.cookie='hbo=1; '+(web?'Domain=hbnightflyers.com; ':'')+'Path=/; Max-Age=63072000; Secure; SameSite=Lax'}catch(e){}}
 function ownClear(){ls(OWN,null);try{document.cookie='hbo=; '+(web?'Domain=hbnightflyers.com; ':'')+'Path=/; Max-Age=0'}catch(e){}}
 (function(){
@@ -19,7 +19,7 @@ function ownClear(){ls(OWN,null);try{document.cookie='hbo=; '+(web?'Domain=hbnig
  if(m&&m[1]==='owner')ownSet(); else if(m)ownClear();
  if(m){
   var rest=location.search.replace(/([?&])me=(owner|everyone)(&|$)/,'$1').replace(/[?&]$/,'');
-  if(m[1]==='owner'&&/localrootsdg\.com$/.test(location.hostname)){location.replace('https://hbnightflyers.com/?me=owner');return}
+  if(m[1]==='owner'&&location.hostname.indexOf('localrootsdg.com')>=0){location.replace('https://hbnightflyers.com/?me=owner');return}
   try{history.replaceState(null,'',location.pathname+(rest==='?'?'':rest)+location.hash)}catch(e){}
  }
  if(!ownGet())return;
