@@ -120,3 +120,10 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Not restored after 2026-12-03 deletion | .codex cart2-skins-readable-20261014 libdeps (no platformio.ini), libdeps.incomplete (partial download) |
 | Pending cart publish source (21563ab) | Mac work/_mc/mc_src_21563ab.tgz, sha256 dc472ac5474ded6305aa6b522cd0be99d1189e2d3a2889cbdb3b141898c27e89; also git 21563ab mc_v3. Used by work/cart_update_g163.sh |
 | Phone arcade live | hbnf-arcade 72bd968f-7349-4e50-a7af-c9b58cfe7d10 (c17a0e3); rollback Mac work/hbnf-arcade/worker_prev_c17a0e3.js |
+
+## Current cart state (2026-12-03 20:25, supersedes older g161 rows)
+| What | Where |
+|---|---|
+| Cart firmware live g163 | Mac work/layers/fw_g163.bin md5 eee184fccc8e55f1f7e739e20b51223a; rollback fw_g161.bin |
+| Mission Control live 21563ab | relay and Opal; Opal rollback work/_mc/opal_backup_pre_21563ab_20261203201632.tgz |
+| Cart config backup | Mac work/cart_backups/g163_pre_202612032014/ |
