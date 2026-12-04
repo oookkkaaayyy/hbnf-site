@@ -12,6 +12,7 @@ export function handler(scn) {
     if (fn === 'arcade_profile') return { json: { player: named ? { id: 'p1', name, hbnf_name: name } : null, guest: false, at: 0 } };
     if (fn === 'arcade_set_profile') { named = true; return { json: { ok: true, player: { id: 'p1', name: 'Andrew', hbnf_name: 'Andrew' } } }; }
     if (fn === 'arcade_known_names') return { json: NAMES };
+    if (fn === 'arcade_recent_names') return { json: NAMES.slice(0, 10) };
     if (fn === 'arcade_name_in_use') return { json: true };
     if (fn === 'arcade_register') { named = true; return { json: { ok: true, player: { id: 'p1', name: 'Andrew', hbnf_name: 'Andrew' } } }; }
     if (fn === 'arcade_card') return { json: { name, rank: 12, tag: 144, best: -14, arcade: null } };
