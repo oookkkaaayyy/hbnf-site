@@ -149,3 +149,4 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-04 01:34 PT | Disk IO test | Andrew: do all steps on my behalf, including the 24-hour check; explicitly authorizes the restart; no costs, no external communication | Andrew
 
 2026-12-04 01:36 PT | Name picker | Andrew: a long wall of name buttons is not intuitive; the choose-name prompt appears too often, even for him; remove the friction | Andrew
+2026-12-04 01:41 PT | Follow-ups | Andrew: he cannot be responsible for remembering follow-ups; deliver results at normal waking hours (next morning), not overnight. Result check moved to 12-05 09:20 PT (trig_01J6Yb6SXea4rPUT4Dnuyqhv); 01:50 trigger deleted | Andrew
