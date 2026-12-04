@@ -164,3 +164,5 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 
 
 2026-12-04 PT | Good Work document-generation decision | Keep Word as the single document master and generate PDF from the same document model. The generator must select only candidate facts supported by the profile and the verified posting; missing high-consequence requirements are shown for review rather than filled with generic or invented claims. The professional review of three real Andrew job packets is recorded in becca-site/docs/document-quality-audit-2026-12-04.md. Site v135 is the current rollbackable production result; subsequent UX requests are a separate pass.
+
+- 2026-12-04 14:50 PT | Andrew: 480 unique 'visitors' not credible; asked for accuracy. Decision: visits only; no per-browser ID (no-tracking rule); bot score unavailable on plan.
