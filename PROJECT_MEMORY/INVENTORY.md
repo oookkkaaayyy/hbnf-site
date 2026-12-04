@@ -347,3 +347,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - scripts/db_recorder/analyze.py: MB/s, IOPS, swap and fault rates for a window. Nano disk baseline 5 MB/s.
 - PROJECT_MEMORY/DISK_IO_20261204.md: Disk IO cause and options.
 - 2026-12-04 hbnf-edge idle guard (IDLE_JS in index.js inject()); spec patches/EDGE_PATCH_idle_guard_20261204.md.
+
+- Good Work v131 (2026-12-04): checkout `/Users/andrew/.codex/.chatgpt-projects/g-p-6aa4656e6420819185a9a4110f030be6/becca-site`; internal standards `becca-site/docs/document-generation-standards.md`; changed `becca-site/content-engine.js`, `becca-site/content-engine.test.js`, `becca-site/document-export.test.js`, `becca-site/src.jsx`, `becca-site/style.css`. Source 6b78b25b67642a27b5732cbeb01a2df6d3f9df2c; Site saved version appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_d3b09e808f7c8191a957e899846cc7b6; deployment appgdep_6b129491e53c81919713dfa72691b4cc; rollback v130 saved appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_080eb3e0c79c819183f85d9519d8351a. No new secret, backend function, or data table.
