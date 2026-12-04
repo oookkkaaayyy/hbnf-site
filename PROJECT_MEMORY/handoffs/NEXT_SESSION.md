@@ -15,3 +15,5 @@ Open, in order:
 Notes: Owner skipped all other game ideas. The session permission check denies merges Andrew has not named, and denied the run_cleanup.py dry run on 12-03 20:12. Handoff cold-start test not run (no agents spawned, owner rule).
 
 - 2026-12-03 20:20 PT: Opal switch_interval 45; router usage cuts and cart g163 + Mission Control 21563ab installed and verified. Opal short internet drops still open. See ONEOFF_WAKE_20261203.md.
+
+- 2026-12-03 21:10 PT: Opal drops fixed (duplicate IP; new uplink MAC, address .87). Admin dashboard requested for a new chat. See ONEOFF_WAKE_20261203.md.

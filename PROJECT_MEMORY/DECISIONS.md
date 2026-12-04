@@ -116,3 +116,5 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-03 20:12 PT | Cart copy of arcade guides | PR 615 MERGED (21563ab) on Andrew's approval; Mac work/cart_update_g163.sh now publishes Mission Control 21563ab (source work/_mc/mc_src_21563ab.tgz, sha256 dc472ac5474ded6305aa6b522cd0be99d1189e2d3a2889cbdb3b141898c27e89). Script edited, NOT run; relay and Opal untouched. Supersedes the 20:10 'cart copy waits' text. HOLD: a parallel chat is repairing Opal connectivity; do not run cart_update_g163.sh or cart_router_usage.sh until it is done. If it changes mc_v3 or Opal files, re-point the script first.
 
 - 2026-12-03 20:20 PT: Opal switch_interval 45; router usage cuts and cart g163 + Mission Control 21563ab installed and verified. Opal short internet drops still open. See ONEOFF_WAKE_20261203.md.
+
+- 2026-12-03 21:10 PT: Opal drops fixed (duplicate IP; new uplink MAC, address .87). Admin dashboard requested for a new chat. See ONEOFF_WAKE_20261203.md.
