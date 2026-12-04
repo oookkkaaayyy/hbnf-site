@@ -118,3 +118,5 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | Full record archives | LEDGER_ARCHIVE_20261203.md, DECISIONS_ARCHIVE_20261203.md, handoffs/NEXT_SESSION_ARCHIVE_20261203.md. Search these before calling anything missing |
 | External drive dependency | ~/.buildcache on the Mac links to the T7 drive; builds fail with LockTimeoutError when unplugged unless PLATFORMIO_BUILD_CACHE_DIR is set |
 | Not restored after 2026-12-03 deletion | .codex cart2-skins-readable-20261014 libdeps (no platformio.ini), libdeps.incomplete (partial download) |
+| Pending cart publish source (21563ab) | Mac work/_mc/mc_src_21563ab.tgz, sha256 dc472ac5474ded6305aa6b522cd0be99d1189e2d3a2889cbdb3b141898c27e89; also git 21563ab mc_v3. Used by work/cart_update_g163.sh |
+| Phone arcade live | hbnf-arcade 72bd968f-7349-4e50-a7af-c9b58cfe7d10 (c17a0e3); rollback Mac work/hbnf-arcade/worker_prev_c17a0e3.js |
