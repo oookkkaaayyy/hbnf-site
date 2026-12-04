@@ -91,3 +91,6 @@ Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
 2026-12-03 PT | Good Work release | Andrew authorized a one-instance override of the phone-review-before-publish instruction and directed direct publication of the two focused visual fixes. Preserve the existing public Site audience; no backend or account data changes | Andrew
 
 2026-12-03 Owner: online 2-player only if certain of no usage-limit risk on any platform. Result: not built.
+
+
+2026-12-03 PT | Good Work sign-in | Preserve D&U Auth rate limits. The failure pattern was invalid or expired one-time email links followed by rapid resend attempts that hit the configured limit. Andrew authorized a frontend recovery fix and release. v124 adds duplicate-submit protection, a per-address countdown based on rate-limit responses, a conservative cooldown after uncertain network results, and clear instructions to open the newest link once. No test email or profile/account change.
