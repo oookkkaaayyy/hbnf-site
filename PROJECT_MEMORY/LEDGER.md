@@ -290,3 +290,5 @@ Frontend release `f0155251493dbdd5063f4d9e141be1dac66c88a3`, saved version `appg
 - 2026-12-03 20:20 PT: Opal switch_interval 45; router usage cuts and cart g163 + Mission Control 21563ab installed and verified. Opal short internet drops still open. See ONEOFF_WAKE_20261203.md.
 
 - 2026-12-03 21:10 PT: Opal drops fixed (duplicate IP; new uplink MAC, address .87). Admin dashboard requested for a new chat. See ONEOFF_WAKE_20261203.md.
+
+2026-12-03 21:19 PT | Arcade instructions | OPEN, rejected by owner; see handoffs/TASK_arcade_instructions.md. Not started.

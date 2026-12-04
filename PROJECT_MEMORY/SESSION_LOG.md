@@ -620,3 +620,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-03 20:20 PT: Opal switch_interval 45; router usage cuts and cart g163 + Mission Control 21563ab installed and verified. Opal short internet drops still open. See ONEOFF_WAKE_20261203.md.
 
 - 2026-12-03 21:10 PT: Opal drops fixed (duplicate IP; new uplink MAC, address .87). Admin dashboard requested for a new chat. See ONEOFF_WAKE_20261203.md.
+
+2026-12-03 21:19 PT | Arcade guide feedback recorded; handed off to a new chat.
