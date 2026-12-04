@@ -18,3 +18,14 @@ Latest uploaded version bdcc46b1 (the regressed 11-20 wrangler upload, missing v
 ## Step 2 (replace broken latest hbnf version): NOT done
 - Exact code of a version is downloadable (GET /workers/workers/{id}/versions/{vid}?include=modules); static files are not.
 - live-snapshot/ compared with live 12-03: 39 files, 20 identical, 19 differ, at least 4 live files absent (cart.html, matrix.html, hbnf-live-season.html, hbnf-main-icon-180.png). Do NOT rebuild hbnf from it. The hazard rule stays: never upload to hbnf.
+
+## 2026-12-03 night: stored-copy hazard FIXED (supersedes "Step 2 NOT done")
+- hbnf latest uploaded version is now v441 5d2dc545-2c46-42c8-ac4b-7808602f9340, identical to deployed v438. Source: worker/hbnf-v441/. Future uploads that inherit from "latest" start from the good copy.
+- NOT deployed: live traffic still on 1fedce2a (identical). The deploy call was refused by the permission classifier; only deploy if Andrew asks. Until deployed, secret/setting edits in the dashboard or API may be refused.
+- Technique: on a version preview URL, HEAD returns the asset fingerprint as ETag (blake3(base64(file)+ext)[:32]).
+- Do not rebuild from live-snapshot/. Never upload anything else to hbnf without comparing its preview first.
+
+## Andrew requests 2026-12-03 ~19:00 PT (arcade, NOT built yet)
+- Brief visual guide per game on selection, intuitive, matching site style (example: he does not know how wind works in Putting). Data and short labels, no filler text.
+- Star players for quick selection when challenging.
+- Challenge available as an option when selecting a game, not only from the challenge screen.

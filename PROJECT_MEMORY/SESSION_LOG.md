@@ -607,3 +607,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-03 17:39 PT | Codex | Cleaned temporary v126-v129 deployment archives after successful site archive storage and deployment; stopped the temporary local preview server. SHA-256 values were checked before deletion; no source, rollback or user data removed.
 
 - 2026-12-03: hbnf cron limited to Glow days (WED 0-7, TUE 23, daily 18:00 UTC). Cron only, no code upload. Details ONEOFF_WAKE_20261203.md.
+
+- 2026-12-03 19:30 PT: hbnf latest version repaired (v441 5d2dc545, not deployed, identical to live). Arcade requests recorded: game guides, starred players, challenge from game select. See ONEOFF_WAKE_20261203.md.

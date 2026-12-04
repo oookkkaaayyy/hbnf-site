@@ -105,3 +105,5 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-03 17:20 PT | DONE LIVE: one-off scoring starts from 'Start on cart' by database trigger; no idle polling (see ONEOFF_WAKE_20261203.md). hbnf main worker NOT changed (latest uploaded version is the regressed one; unsafe). Glow schedule unchanged since 17:05.
 
 - 2026-12-03: hbnf cron limited to Glow days (WED 0-7, TUE 23, daily 18:00 UTC). Cron only, no code upload. Details ONEOFF_WAKE_20261203.md.
+
+- 2026-12-03 19:30 PT: hbnf latest version repaired (v441 5d2dc545, not deployed, identical to live). Arcade requests recorded: game guides, starred players, challenge from game select. See ONEOFF_WAKE_20261203.md.
