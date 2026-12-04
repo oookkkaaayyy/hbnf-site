@@ -117,4 +117,6 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 
 - 2026-12-03 20:20 PT: Opal switch_interval 45; router usage cuts and cart g163 + Mission Control 21563ab installed and verified. Opal short internet drops still open. See ONEOFF_WAKE_20261203.md.
 
+2026-12-03 20:50 PT | Owner dashboard | Andrew: 'Build an owner-only admin dashboard covering all my sites... one dashboard, built into an existing admin page where possible, no extra standalone pages. Sign-in enforced on the server. No new cost, no tracking cookies, no secrets in any repo. It must not threaten any usage limit: load data only when I open it, cache it, no polling... Real data only, label estimates. No explanatory text on screen. No scrolling on iPad mini landscape, and good on iPhone.' | Andrew
+2026-12-03 21:25 PT | Owner dashboard | Placed in Local Roots /admin; 15 min server cache; Supabase logs are not queried (egress and log figures are dated recorded readings); email counts are digest only (Resend key not repurposed) | Claude
 - 2026-12-03 21:10 PT: Opal drops fixed (duplicate IP; new uplink MAC, address .87). Admin dashboard requested for a new chat. See ONEOFF_WAKE_20261203.md.
