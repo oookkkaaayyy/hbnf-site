@@ -145,3 +145,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Mark a device | open https://localrootsdg.com/?me=owner once per device (hops to hbnightflyers.com, cookie hbo=1 covers both domains for 2 years); undo with ?me=everyone |
 | Relay-only asset push | on the Mac: KEY=$(cat ~/local-roots/work/_mc/.rk); curl -X POST -H "X-K: $KEY" --data-binary @<file> "https://control.hbnightflyers.com/admin/put?p=/<path>" |
 | Admin dashboard icon | local-roots app/public/brand/local-roots-admin-icon.svg and -32/-180/-192/-512.png; /admin-manifest.webmanifest |
+| Phone arcade live (UX overhaul) | Cloudflare hbnf-arcade V ux1x9to4w8 | repo mc_v3/site (PR #650); deploy method: Cloudflare API script PUT with keep_bindings secret_text, patch of live bundle; rollback via Workers version history |
