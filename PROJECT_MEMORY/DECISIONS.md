@@ -236,3 +236,8 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-04 23:38 PT | GameBridge timing | Andrew: earliest physical work is 12 to 18 h away; questioned the long background job. Check moved to Sat 12-05 18:30 PT (one more at 21:30 if the board is not yet plugged in). Watcher kept: local loop, no usage. | Andrew
 2026-12-04 23:43 PT | GameBridge | Andrew asked what more backend work would make 12-05 smooth. Done: restart-proof watcher, boot test while still on USB, BOOT-button prompt, no blind Wi-Fi switching. | Andrew
 2026-12-05 09:22 PT | Disk IO | Test result: holding on a quiet day, thin margin; no migration now; final verdict after the 12-08 round (12-09 09:20 PT check) | Claude
+
+## 2026-12-05 11:50 PT Arcade feel pass (owner request; lens 11:08)
+- Andrew 11:08: Grand Prix round too long: drop qualifying, 3 laps instead of 4; arrow marks not uniform (up/down vs left/right); apply both as a lens to all games.
+- Decisions (Claude, technical): rules changes live in the shared engine source (mc_v3/games/src/hbnf_games.h), not client hacks. Round-length lens: games that end on failure scale with skill and stay; fixed formats measured by design length; Pong to 11 was the outlier (Hockey 7, Tron 3 rounds, Putting about 40 s), now first to 7. Gesture marks are drawn shapes, never text glyphs (iOS emoji substitution). Sound and haptics added as one shared layer from engine status; no firmware event fields needed.
+- Limit stated plainly: iPhone Safari gives haptics only during a touch, so collisions and lost lives vibrate on Android but not on iPhone.
