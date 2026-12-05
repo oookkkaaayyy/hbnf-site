@@ -195,3 +195,7 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 
 ## 2026-12-04 20:00 Arcade audit of all 15 games (owner: find similar oversights)
 - HUD labels now match the rules: Pong/Tron/Hockey show "First to N"; "You" vs "CPU" in solo duels; Breakout shows Balls and Wall 1 of 2; Invaders Bases and Wave; Frogger Frogs and Round; Lander Ships and Level; Tetris Level. Game-over screens state why the game ended for every solo game; Breakout and Dino units fixed (points, obstacles). Racer lap progress bar deployed with this.
+
+
+## 2026-12-04 | Good Work
+Andrew requested completion of the full Good Work product-quality pass without sacrificing scope. Published v143 after live review caught interview examples leaking into unrelated question guidance; suggested outlines and “Relevant experience” now require question-matched profile evidence. Verified on the live signed-in role guide. Existing scope limitations remain recorded in the ledger.
