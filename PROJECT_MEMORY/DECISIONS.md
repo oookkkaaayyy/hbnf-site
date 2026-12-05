@@ -209,3 +209,5 @@ Andrew reiterated that the document system must eliminate wasted contact lines, 
 
 ## 2026-12-04 | Good Work v145 release
 Andrew explicitly authorized independent recovery using Sites, Chrome, ChatGPT, GitHub and local resources without cost or external communication. Reused the previously successful Sites Git credential command after discovering that later attempts used a different command shape. Pushed existing source commit and published v145 to the current Site audience. Live résumé for Oula omits an education-specific summary when the healthcare posting lacks matching résumé summary support; cover opening names recorded roles. Keep the healthcare leadership review warning and require human review of the posting before use.
+
+- 2026-12-04: Traffic daily-visits query split from breakdowns with retry (Cloudflare returned a single capped row once).
