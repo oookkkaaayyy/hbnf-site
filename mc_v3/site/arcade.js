@@ -46,7 +46,7 @@ function newDev(){return'd'+Math.random().toString(36).slice(2,12)+Date.now().to
 var ID=+ls('hbnfg')||0;if(!ID){ID=1+Math.floor(Math.random()*2147483000);ls('hbnfg',ID)}
 var DEV=(L&&L.device)||ls('hbnfd');if(!DEV||DEV.length<8){DEV=newDev();ls('hbnfd',DEV)}
 var S={s:0,g:0,n:1,a:0,b:0,me:-1,p1:0,p2:0,w:0,cd:0,l:0,x:0,r:0},V=document.getElementById('v'),ST=document.getElementById('st'),STEPS=document.getElementById('steps'),HINT=document.getElementById('hint'),mode='',fails=0,sig='';
-var SEED=0,CH=null,RM=false,CHR=null,CHL=null,MADE=null,CHREC=[],PM='play',lastTwo=false,SAVED=null,TOP=null,topFor='',P=null,playStart=0,playId=0,lastSub=null,res=null,view='games',LB=null,lbGame='snake',lbTab=0;
+var CHLAND=0,SEED=0,CH=null,RM=false,CHR=null,CHL=null,MADE=null,CHREC=[],PM='play',lastTwo=false,SAVED=null,TOP=null,topFor='',P=null,playStart=0,playId=0,lastSub=null,res=null,view='games',LB=null,lbGame='snake',lbTab=0;
 if(STEPS)STEPS.hidden=true;
 
 /* ---------- cart link ---------- */
@@ -91,7 +91,7 @@ function showSaved(j){var el=document.getElementById('sv');if(!el)return;
 /* ---------- menu ---------- */
 var pend=0,pendT=0;
 function newSeed(){return 1+Math.floor(Math.random()*4294967000)}
-function open(k,solo,pm,seed){PM=pm||'play';lastTwo=false;SEED=seed||newSeed();if(!seed){CH=null;RM=false}CHR=null;send('open','g='+k+(solo?'&s=1':'')+'&e='+SEED);var nm=k.replace('2','');for(var i=0;i<GAMES.length;i++)if(GAMES[i].k===nm){nm=GAMES[i].n;break}
+function open(k,solo,pm,seed){RL=-1;PM=pm||'play';lastTwo=false;SEED=seed||newSeed();if(!seed){CH=null;RM=false}CHR=null;send('open','g='+k+(solo?'&s=1':'')+'&e='+SEED);var nm=k.replace('2','');for(var i=0;i<GAMES.length;i++)if(GAMES[i].k===nm){nm=GAMES[i].n;break}
  pend=Date.now();hint('');mode='x';sig='';
  h('<div class="center"><p class="lead">Starting '+nm+'</p><div class="spin"></div></div>');
  clearTimeout(pendT);pendT=setTimeout(function(){if(pend&&S.s===0){pend=0;mode='';sig='';draw();hint('Couldn’t start. Try again.')}},4000)}
@@ -199,8 +199,14 @@ var WIND='<div class="gwide"><svg viewBox="0 0 160 76" role="img" aria-label="Wi
  +ln('M68 28h24M70 28l5 16h10l5-16M80 44v14','gr')+rc(66,25,28,3,'y')
  +ln('M80 68L50 40','w',' stroke-dasharray="2 5"')+ln('M80 68C50 38 58 26 80 30','b')+ci(80,68,4,'b')+ci(80,30,3,'b')
  +'</svg><ul><li><b class="cy">Arrow</b> wind, from putt 3</li><li><b class="cy">Longer</b> stronger</li><li><b>Aim</b> against it</li><li><b>Far putts</b> drift more</li></ul></div>';
-function guide(k){var a=GUIDE[k];if(!a)return'';var gi=ginfo(k),two=!L&&gi&&!gi.solo&&a.two;
- return '<div class="guide"><p class="gob">'+a.o+'</p>'
+var RULES={snake:['1 life','Hit your own tail','Highest score'],pong:['First to 11','A player reaches 11','Most points'],breakout:['3 balls, 2 walls','Balls lost, or both walls cleared','Highest score'],
+ tetris:['1 game','Stack reaches the top','Highest score'],invaders:['3 bases','Bases lost, or invaders land','Highest score'],frogger:['3 frogs, 30&nbsp;s each','All frogs used','Highest score'],
+ maze:['3 lives','Out of lives','Highest score'],racer:['Qualify, then race 4 laps','Qualifier missed, time out, or lap 4 done','Highest score'],flappy:['1 bird','Touch a pipe or the ground','Most pipes'],
+ four:['1 game','Four in a row, or board full','Connect four'],dino:['1 run','Hit an obstacle','Highest score'],tron:['First to 3 rounds','A player reaches 3','Win 3 rounds'],
+ hockey:['First to 7','A player reaches 7','Most goals'],putt:['10 putts','After putt 10','Most made'],lander:['3 ships','Ships lost','Highest score']};
+function rules(k){var r=RULES[k];return r?'<div class="grules"><span><b>Format</b> '+r[0]+'</span><span><b>Ends</b> '+r[1]+'</span><span><b>Win</b> '+r[2]+'</span></div>':''}
+function guide(k,ctx){var a=GUIDE[k];if(!a)return'';var gi=ginfo(k),two=!L&&gi&&!gi.solo&&a.two;
+ return '<div class="guide">'+(ctx||'')+'<p class="gob">'+a.o+'</p>'+rules(k)
   +'<div class="gctl">'+a.c.map(function(c){return '<div class="gc">'+sv(c[0])+'<span><b>'+c[1]+'</b> '+c[2]+'</span></div>'}).join('')+'</div>'
   +'<div class="gtab">'+a.t.map(function(t){return '<div class="gr"><i>'+t[0]+'</i><span><b>'+t[1]+'</b> '+t[2]+'</span></div>'}).join('')+'</div>'
   +(k==='putt'?WIND:'')+(two?'<p class="g2p"><b>2 players</b> '+a.two+'</p>':'')+'</div>'}
@@ -211,7 +217,7 @@ function toggleStar(n){var a=stars(),i=a.indexOf(n);if(i>=0)a.splice(i,1);else a
 function starChips(){var me=P?P.name.toLowerCase():'',a=stars().filter(function(n){return n.toLowerCase()!==me});
  return a.length?'<div class="stars">'+a.map(function(n){return '<button class="btn sm" data-to="'+esc(n)+'" aria-label="Challenge '+esc(n)+'">★ '+esc(n)+'</button>'}).join('')+'</div>':''}
 /* one look at the controls before an attempt that cannot be repeated */
-function ready(k,t,go){var o=pop(phead(t)+guide(k)+'<button class="btn primary big3" id="gogo">Start</button>');o.firstChild.classList.add('cabpop');document.getElementById('gogo').onclick=go}
+function ready(k,t,go,note){var o=pop(phead(t)+guide(k,note?'<p class="gnote">'+note+'</p>':'')+'<button class="btn primary big3" id="gogo">Start</button>');o.firstChild.classList.add('cabpop');document.getElementById('gogo').onclick=go}
 /* stepping up to a cabinet: its screen, who leads it, and every way to play it */
 function launch(k){var g=ginfo(k),A=g.a[1]||g.k,sl=!!g.a[2],two=!L&&!g.solo,w=waiting(k);
  var o=pop(phead(g.n)+'<div class="mq">'+screen(k)+'</div>'+guide(k)+'<div class="acts">'
@@ -241,28 +247,39 @@ function readyView(){ // both players are in: nobody starts until both tap Ready
  document.getElementById('x').onclick=function(){send('exit')}}
 function cd(){var me=Math.max(0,S.me);hint('');h('<div class="center"><p class="lead">'+title()+' starts in</p><div class="big">'+Math.max(1,Math.ceil(S.cd/1000))+'</div><p class="small">'+(L?'':goal()+' Eyes on the matrix.')+(S.n>1?' You are <b class="'+(me===0?'d1':'d2')+'">Player '+(me+1)+'</b>.':'')+'</p></div>')}
 
-/* ---------- play surface: full-screen touch pad, nothing to read, hold-to-quit ---------- */
+/* ---------- pause and quit ---------- */
+function pauseClose(){var o=document.getElementById('pz');if(o)o.parentNode.removeChild(o);if(L&&L.pause)L.pause(false)}
+function pauseOpen(){if(document.getElementById('pz')||!SURF)return;if(L&&L.pause)L.pause(true);
+ var scored=PM!=='practice'&&!DUEL[gname()]&&S.n<2,note=PM==='practice'?'Practice is not scored.':scored?'Your score so far is saved.':'';
+ var o=document.createElement('div');o.className='pop';o.id='pz';
+ o.innerHTML='<div class="popc pz" role="dialog" aria-modal="true" aria-label="'+(L?'Paused':'Quit game')+'"><strong class="lbt">'+(L?'Paused':'Quit game?')+'</strong>'+(note?'<p class="small">'+note+'</p>':'')+'<button class="btn primary big3" id="pzr">Resume</button><button class="btn big3" id="pzq">Quit game</button></div>';
+ document.body.appendChild(o);
+ document.getElementById('pzr').onclick=pauseClose;
+ document.getElementById('pzq').onclick=function(){pauseClose();quit()};
+ o.addEventListener('click',function(e){if(e.target===o)pauseClose()})}
+
+/* ---------- play surface: full-screen touch pad, nothing to read, tap Pause to quit ---------- */
 var SURF=null;
 function held_(){var g=gname();return g==='racer'}
-function killSurf(){document.body.classList.remove('hpon');if(SURF){if(SURF.cleanup)SURF.cleanup();if(SURF.el.parentNode)SURF.el.parentNode.removeChild(SURF.el);SURF=null}document.documentElement.classList.remove('playing')}
+function killSurf(){pauseClose();document.body.classList.remove('hpon');if(SURF){if(SURF.cleanup)SURF.cleanup();if(SURF.el.parentNode)SURF.el.parentNode.removeChild(SURF.el);SURF=null}document.documentElement.classList.remove('playing')}
 function surface(){
  var g=gname(),gi=ginfo();hint('');
  h('<div class="center"></div>');
  if(SURF)return;
  var el=document.createElement('div');el.className='surf';
- el.innerHTML='<div class="hud" id="hud"></div><button class="qx" id="qx" aria-label="'+(L?'Quit':'Hold to quit')+'"><svg viewBox="0 0 36 36"><circle class="qb" cx="18" cy="18" r="15"/><circle class="qp" id="qp" cx="18" cy="18" r="15"/></svg><span>'+(L?'Quit':'Hold to quit')+'</span></button>';
+ el.innerHTML='<div class="hud" id="hud"></div><button class="qx" id="qx" aria-label="Pause"><i aria-hidden="true"></i><i aria-hidden="true"></i><span>Pause</span></button>';
  (L?L.pad():document.body).appendChild(el);document.documentElement.classList.add('playing');
  var obj={el:el},offs=[];SURF=obj;
  function on(t,e,f,o){t.addEventListener(e,f,o);offs.push(function(){t.removeEventListener(e,f,o)})}
  obj.cleanup=function(){clearTimeout(trail);offs.forEach(function(f){f()})};
- /* hold to quit: a 1.6 s press on a small corner target; releasing cancels */
- var qx=el.querySelector('#qx'),qp=el.querySelector('#qp'),qs=0,qraf=0,CIRC=94.25;
- function qstep(){var p=Math.min(1,(Date.now()-qs)/1600);qp.style.strokeDashoffset=String(CIRC*(1-p));if(p>=1){qend();quit();return}qraf=requestAnimationFrame(qstep)}
- function qend(){cancelAnimationFrame(qraf);qraf=0;qp.style.strokeDashoffset=String(CIRC);qx.classList.remove('h')}
- function qdown(e){e.preventDefault();e.stopPropagation();if(qraf)return;qs=Date.now();qx.classList.add('h');qraf=requestAnimationFrame(qstep)}
- function qup(e){if(e){e.preventDefault();e.stopPropagation()}if(qraf)qend()}
- qx.addEventListener('touchstart',qdown,{passive:false});qx.addEventListener('touchend',qup,{passive:false});qx.addEventListener('touchcancel',qup,{passive:false});
- qx.addEventListener('mousedown',qdown);qx.addEventListener('mouseup',qup);qx.addEventListener('mouseleave',qup);qx.addEventListener('click',function(e){e.preventDefault();e.stopPropagation()});
+ /* Pause: one plain tap on a large target opens a sheet with Resume and Quit. The finger never hides the button and nothing has to be held. */
+ var qx=el.querySelector('#qx'),tapped=0;
+ function qopen(e){if(e){e.preventDefault();e.stopPropagation()}if(Date.now()-tapped<400)return;tapped=Date.now();pauseOpen()}
+ qx.addEventListener('touchstart',function(e){e.stopPropagation()},{passive:true});
+ qx.addEventListener('touchend',qopen,{passive:false});
+ qx.addEventListener('mousedown',function(e){e.stopPropagation()});
+ qx.addEventListener('click',qopen);
+ if(L)on(document,'visibilitychange',function(){if(document.hidden)pauseOpen()});
  /* no buttons: tap and slide anywhere. Faint marks show which gestures a game takes. */
  var base=g.replace('2',''),max=base==='pong'?15:31;
  var marks={snake:'udlr',maze:'udlr',frogger:'udlro',tetris:'dlrt',pong:'ud',breakout:'lr',invaders:'lr',flappy:'o',racer:'dlro',four:'lro',dino:'do',tron:'udlr',hockey:'udlr',putt:'u',lander:'lor'}[base]||'';
@@ -385,6 +402,19 @@ function chRows(c){var done=c.runs.filter(counted),out='';
   out+='<a class="lr'+(r.me?' me':'')+'" href="'+plink(r.name)+'"><span class="pl">'+pl+'</span><span class="nm">'+esc(r.name)+'</span><span class="vl">'+v+'</span></a>'});
  if(c.to&&!c.runs.some(function(r){return r.name===c.to}))out+='<a class="lr" href="'+plink(c.to)+'"><span class="pl">·</span><span class="nm">'+esc(c.to)+'</span><span class="vl">'+(c.open?'To play':'No play')+'</span></a>';
  return out}
+function beatTxt(c){var r=c.runs.filter(function(x){return x.name===c.by&&counted(x)})[0]||c.runs.filter(function(x){return !x.me&&counted(x)})[0];if(!r||r.forfeit)return'';
+ return DUEL[c.game]?(r.score>(r.opp||0)?'beat the CPU ':'lost to the CPU ')+r.score+'-'+(r.opp||0):'scored '+r.score}
+function beatNum(c){var r=c.runs.filter(function(x){return x.name===c.by&&counted(x)&&!x.forfeit})[0];return r?(DUEL[c.game]?'win by more than '+(r.score-(r.opp||0)):'beat '+r.score):''}
+function chNote(c){var b=beatNum(c);return 'One attempt on '+esc(c.by)+'’s course. Higher score wins.'+(b?' To win: '+b+'.':'')+' '+days(c)+'.'}
+function chLand(code){var o=pop(phead('Challenge')+'<div class="popl"><div class="spin"></div></div>');
+ chFetch(code,function(j){var c=j&&j.link;if(!document.body.contains(o))return;
+  if(!j){o.querySelector('.popl').innerHTML='<p class="lead">Offline</p>';return}
+  if(!c){chList(code);return}
+  var st=stateOf(c);if(c.mine||(st!=='turn'&&st!=='open')){chList(code);return}
+  var b=beatTxt(c);
+  o=pop(phead(esc(c.by)+' challenges you')+'<div class="mq">'+screen(c.game)+'</div><p class="gnote"><b>'+esc(c.by)+'</b> '+(b||'played')+' in <b>'+chGame(c.game)+'</b>. '+(beatNum(c)?'To win: '+beatNum(c)+'. ':'')+'You get one attempt on the same course. '+days(c)+'.</p>'+guide(c.game)+'<button class="btn primary big3" data-play="'+c.code+'">Play</button><button class="btn big3" data-x>Not now</button>');
+  o.firstChild.classList.add('cabpop');paintArt();
+  o.querySelector('[data-play]').onclick=function(){chPlay(c)}})}
 function mineRun(c){return c.runs.filter(function(r){return r.me})[0]||null}
 function days(c){var h=Math.ceil((c.exp-Date.now())/36e5);return !c.open||h<=0?'Ended':(h>24?Math.ceil(h/24)+'d left':h+'h left')}
 /* one place decides what a challenge means for the person looking at it */
@@ -405,11 +435,11 @@ function chFetch(code,cb){chFlush();rpc('arcade_ch_list',{p_name:P?P.name:null,p
 function chRefresh(){if(!document.hidden&&mode==='m'&&view==='games'&&!document.getElementById('pop'))chFetch()}
 setInterval(chRefresh,60000);document.addEventListener('visibilitychange',chRefresh);
 function byCode(list,code){return list.filter(function(x){return x.code===code})[0]}
-function chWire(o,list,seen){[].forEach.call(o.querySelectorAll('[data-play]'),function(b){b.onclick=function(){var c=byCode(list,b.getAttribute('data-play'));if(!c)return;if(seen)chPlay(c);else ready(c.game,chGame(c.game),function(){chPlay(c)})}});
+function chWire(o,list,seen){[].forEach.call(o.querySelectorAll('[data-play]'),function(b){b.onclick=function(){var c=byCode(list,b.getAttribute('data-play'));if(!c)return;if(seen)chPlay(c);else ready(c.game,chGame(c.game),function(){chPlay(c)},chNote(c))}});
  [].forEach.call(o.querySelectorAll('[data-re]'),function(b){b.onclick=function(){var c=byCode(list,b.getAttribute('data-re'));if(c)needName(function(){startNew(c.game,rival(c))})}});
- [].forEach.call(o.querySelectorAll('[data-share]'),function(b){b.onclick=function(){share(b.getAttribute('data-share'),b)}})}
+ [].forEach.call(o.querySelectorAll('[data-share]'),function(b){b.onclick=function(){share(b.getAttribute('data-share'),b,byCode(list,b.getAttribute('data-share')))}})}
 var SEC=[['turn','Your turn'],['open','Open'],['waiting','Waiting'],['result','Results'],['ended','Ended']];
-function chList(code){pop(phead('Challenges')+'<button class="btn primary" id="chnew">New challenge</button><div class="popl"><div class="spin"></div></div>'+(pushOK()?'<button class="btn sm" id="chpush">Notifications</button>':''));
+function chList(code){CHLAND=0;pop(phead('Challenges')+'<button class="btn primary" id="chnew">New challenge</button><div class="popl"><div class="spin"></div></div>'+(pushOK()?'<button class="btn sm" id="chpush">Notifications</button>':''));
  document.getElementById('chnew').onclick=function(){needName(function(){pickOpp(function(to){pickGame(to)})})};
  pushButton();
  chFetch(code,function(j){var o=document.getElementById('pop'),el=o&&o.querySelector('.popl');if(!el)return;
@@ -433,14 +463,14 @@ function pickOpp(cb){var o=pop(phead('Opponent')+'<input class="chu" id="oq" pla
  try{use(JSON.parse(ls('hbme_names')||'[]'))}catch(e){}
  rpc('arcade_known_names',{},6000).then(function(n){if(n&&n.length&&document.body.contains(l))use(n)}).catch(function(){})}
 function pickGame(to){var o=pop(phead(to?'Challenge '+esc(to):'Challenge')+'<div class="popl"><div class="names">'+GAMES.map(function(g){return '<button class="btn sm" data-g="'+g.k+'">'+g.n+'</button>'}).join('')+'</div></div>');
- [].forEach.call(o.querySelectorAll('[data-g]'),function(b){b.onclick=function(){var k=b.getAttribute('data-g');ready(k,chGame(k),function(){startNew(k,to)})}})}
+ [].forEach.call(o.querySelectorAll('[data-g]'),function(b){b.onclick=function(){var k=b.getAttribute('data-g');ready(k,chGame(k),function(){startNew(k,to)},'You play first. '+(to?esc(to):'Your friend')+' then plays the same course once. Higher score wins.')}})}
 /* you play first; your score is sent when the game ends */
 function startNew(k,to){closePop();var g=ginfo(k);view='games';open(g.a[1]||g.k,!!g.a[2],'play');RM={to:to}}
-function share(code,btn){var u=SHARE+code;
+function share(code,btn,c){var u=SHARE+code,t=c?c.by+' challenges you to '+chGame(c.game)+(beatNum(c)?'. To win: '+beatNum(c)+'.':'.')+' Tap to play:':'Arcade challenge: tap to play',full=t+' '+u;
  function copied(){if(btn){btn.textContent='Link copied'}}
- function fallback(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(copied,show)}else show()}
- function show(){var t=document.createElement('input');t.className='chu';t.readOnly=true;t.value=u;if(btn&&btn.parentNode){btn.parentNode.parentNode.appendChild(t);t.focus();t.select();try{if(document.execCommand('copy'))copied()}catch(e){}}}
- if(navigator.share)navigator.share({title:'Arcade challenge',url:u}).catch(function(e){if(!e||e.name!=='AbortError')fallback()});else fallback()}
+ function fallback(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(full).then(copied,show)}else show()}
+ function show(){var t=document.createElement('input');t.className='chu';t.readOnly=true;t.value=full;if(btn&&btn.parentNode){btn.parentNode.parentNode.appendChild(t);t.focus();t.select();try{if(document.execCommand('copy'))copied()}catch(e){}}}
+ if(navigator.share)navigator.share({title:c?c.by+' challenges you':'Arcade challenge',text:t,url:u}).catch(function(e){if(!e||e.name!=='AbortError')fallback()});else fallback()}
 function needName(cb){if(P)return cb(P.name);ME.pick({keep:false,done:function(n){if(n)cb(n)}})}
 function chPlay(c){needName(function(n){
  rpc('arcade_ch_start',{p_device:DEV,p_name:n,p_code:c.code},6000).then(function(j){
@@ -472,7 +502,7 @@ function pushButton(){var b=document.getElementById('chpush');if(!b)return;
     x.reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:vkey()}).then(function(s){return pushSave(s,true)}).then(pushButton).catch(function(){b.textContent='Unavailable'})})})}}).catch(function(){b.textContent='Unavailable'})}
 /* the subscription follows whoever this app is signed in as */
 function pushSync(){if(pushOK()&&P&&Notification.permission==='granted')pushSub().then(function(x){if(x.sub)pushSave(x.sub,true).catch(function(){})}).catch(function(){})}
-if(L&&'serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.code&&mode!=='p'&&mode!=='c')chList(e.data.code)});
+if(L&&'serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.code&&mode!=='p'&&mode!=='c')chLand(e.data.code)});
 function canChallenge(r){return !!r&&r.pm!=='practice'&&r.mode!=='vs'&&SEED&&S.e===SEED}
 
 function mkres(quit){
@@ -494,7 +524,7 @@ function over(){
  var base=gname(),n=S.n,me=Math.max(0,S.me),cpu=!!DUEL[base]&&n===1,prac=PM==='practice',head,sub='',two=n>1;lastTwo=two;
  if(two||cpu){var win=S.w===0?0:(cpu?(S.w===1?1:-1):(S.w===me+1?1:-1));head=win===0?'Draw':win>0?'You win':'You lose';
   sub=base==='four'?'':'<div class="vs"><span class="d1">'+(cpu?S.p1:(me===0?S.p1:S.p2))+'</span><i>'+(cpu?'you vs CPU':'final')+'</i><span class="d2">'+(cpu?S.p2:(me===0?S.p2:S.p1))+'</span></div>'}
- else{head='Score '+S.p1;sub='<div class="small">'+({snake:'apples',breakout:'bricks',tetris:'points',flappy:'pipes',dino:'cacti',putt:'putts made'}[base]||'points')+'</div>'}
+ else{head='Score '+S.p1;sub=(base==='racer'?'<div class="small">'+((S.l|0)===0?'Missed the 73 s qualifying time':(S.x|0)>0?'Race finished':'Time ran out')+'</div>':'')+'<div class="small">'+({snake:'apples',breakout:'bricks',tetris:'points',flappy:'pipes',dino:'cacti',putt:'putts made'}[base]||'points')+'</div>'}
  var r=S.r|0,mine=(r>>me)&1,theirs=(r>>(1-me))&1,oth=me===0?'Player 2':'Player 1';
  var again=two?(mine?'<button class="btn primary" id="ag" disabled>Waiting for '+oth+'…</button>':'<button class="btn primary" id="ag">'+(theirs?'Rematch: '+oth+' is ready':'Play again')+'</button>'):'<button class="btn primary" id="ag">Play again</button>';
  var chal=!!CH&&!two,can=!chal&&canChallenge(CR);
@@ -560,15 +590,19 @@ if(L){var HM=document.getElementById('home');if(HM)HM.onclick=function(e){e.prev
 
 /* share link: ?c=CODE opens that challenge over the game list */
 (function(){var m=/[?&]c=([A-Za-z0-9]{4,10})/.exec(location.search);if(!m)return setTimeout(function(){chFetch()},0);
- try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(function(){chList(m[1].toUpperCase())},300)})();
+ try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(function(){chLand(m[1].toUpperCase())},300)})();
 
 /* ---------- state machine ---------- */
+var RL=-1,tT=0;
+function toast(m){var e=document.getElementById('tst');if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');(L?L.pad():document.body).appendChild(e)}e.textContent=m;e.hidden=false;clearTimeout(tT);tT=setTimeout(function(){e.hidden=true},3600)}
+function racerNote(){if(S.s!==3)return;var l=S.l|0;if(RL>=0&&l>RL)toast(RL===0?'Qualified. Race: 4 laps. 90 s, plus 65 s each lap':l<4?'Lap '+l+' of 4. Plus 65 s':'Final lap');RL=l}
 function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hud');if(!el||(S.s!==3&&S.s!==2))return;var g=gname(),b=g.replace('2',''),t;
  if(S.s===2){if(!held_())return;t='<span>Start '+Math.max(1,Math.ceil(S.cd/1000))+'</span>';if(el.innerHTML!==t)el.innerHTML=t;return}
+ if(b==='racer')racerNote();
  if(b==='four')t=(S.l===Math.max(0,S.me)+1?'<span class="d'+(S.l|0)+'">Your turn</span>':'<span class="d'+(S.l|0)+'">'+(S.n>1?'Player '+(S.l|0):'CPU')+'</span>');
  else if(b==='putt')t=S.n>1?'<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">P2 '+(S.p2|0)+'</span><span class="d'+(S.l|0)+'">'+(S.l===Math.max(0,S.me)+1?'Your putt':'Waiting')+'</span>':'<span>Putt '+Math.min(10,(S.x|0)+1)+' of 10</span><span>Made '+(S.p1|0)+'</span>';
  else if(S.n>1||DUEL[b])t='<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>';
- else if(b==='racer')t='<span>'+(S.l?'Lap '+S.l+'/4':'Qualify')+'</span><span>Time '+(S.x|0)+'</span><span>'+(S.p2|0)+' km/h</span><span>Score '+(S.p1|0)+'</span>';
+ else if(b==='racer')t=(S.l?'<span>Race · lap '+S.l+' of 4</span><span>Time left '+(S.x|0)+'</span>':'<span>Qualifying</span><span>Lap time '+Math.max(0,90-(S.x|0))+' of 73</span>')+'<span>'+(S.p2|0)+' km/h</span><span>Score '+(S.p1|0)+'</span>';
  else if(b==='maze')t='<span>Score '+(S.p1|0)+'</span><span>Level '+(S.x|0)+'</span><span>Lives '+(S.l|0)+'</span>';
  else t='<span>Score '+(S.p1|0)+'</span>'+(b==='tetris'?'<span>Lines '+(S.x|0)+'</span>':b==='frogger'||b==='invaders'||b==='breakout'||b==='lander'?'<span>Lives '+(S.l|0)+'</span>':'');
  if(el.innerHTML!==t)el.innerHTML=t}

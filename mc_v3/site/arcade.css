@@ -196,3 +196,20 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 @media (orientation:landscape) and (max-height:520px){.cabpop.launch .mq{display:none}.launch>.guide{grid-column:1;grid-row:2/5}.launch>.acts{grid-row:2}.launch>.popl{grid-column:2;grid-row:3/5}}
 
 #ol{grid-template-columns:repeat(auto-fill,minmax(13.5em,1fr))}
+
+/* Pause button: a large plain tap target in the corner; the sheet carries Resume and Quit */
+.qx{display:flex!important;white-space:nowrap;width:auto!important;height:auto!important;min-width:5.2em;min-height:44px;padding:0 1em!important;border-radius:999px!important;background:rgba(21,13,7,.72)!important;border:1px solid #5a3b26!important;color:#e6d6bd!important;font-size:.9em!important;gap:.5em;grid-auto-flow:column;align-items:center}
+.qx i{display:block;width:3px;height:14px;border-radius:2px;background:currentColor}
+.qx span{white-space:nowrap;width:auto!important;font-size:1em!important;font-weight:800}
+.qx.h{color:#e6d6bd}
+.pz{max-width:22em;align-items:stretch;text-align:center}
+.pz .lbt{font-size:1.3em}
+
+.grules{display:grid;gap:4px;margin:.5em 0;text-align:left}
+.grules span{display:block}
+.grules b,.gnote b{color:#ffd9a0}
+.gnote{margin:.4em 0;line-height:1.35;text-align:left}
+.tst{position:absolute;left:50%;top:18%;transform:translateX(-50%);max-width:88%;padding:.7em 1.1em;border-radius:14px;background:rgba(21,13,7,.88);border:1px solid #8a5b36;color:#ffe9c8;font-weight:800;text-align:center;z-index:30;pointer-events:none}
+.tst[hidden]{display:none}
+.surf .qx,.surf.hp .qx{width:auto!important;height:auto!important;min-width:6.4em;min-height:46px;padding:0 1.1em!important}
+.qx i{width:4px;height:16px}

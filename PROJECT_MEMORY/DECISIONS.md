@@ -175,3 +175,10 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-04 15:42 PT | Good Work release decision: immediately restored Site v138 after live v139 Jobs crash. Source cause was a missing preview parameter in Jobs component. A corrected release requires fresh deployment and browser verification.
 
 - 2026-12-04 17:35 PT | Andrew: separate own visits from visits by day, non-actionable attention items removed, wants depth/UX. Decision: owner-free totals from Dec 4, faded history, alerts only for actionable live items.
+
+## 2026-12-04 Arcade UX overhaul (owner request 18:31)
+- Hold-to-quit replaced by a tap Pause button (corner, 46px) opening a Resume/Quit sheet; on-device games truly pause (engine clock frozen, auto-pause when the app is hidden); cart mode Resume just closes the sheet.
+- Every guide and briefing now carries Format / Ends / Win rows per game (RULES in arcade.js), shown before play, practice, challenge and accept.
+- Racer: HUD says Qualifying (lap time of 73) then Race lap n of 4 with time left; toasts on qualify to race and each lap (+65 s); game over states why (missed qualifier, time ran out, race finished).
+- Challenges: share text names the challenger, game and score to win; link opens a landing briefing (challenger, result to beat, one attempt on the same course, time left, rules, controls, Play).
+- Deploy of hbnf-arcade pending Andrew's explicit approval (permission check refused the wrangler deploy). Worker bundle: Mac local-roots/work/hbnf-arcade/arcade_worker_ux1.js sha256 35f52736...c43d294 (prev: worker_prev_ux1.js not yet created).
