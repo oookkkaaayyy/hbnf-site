@@ -185,3 +185,6 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 
 ## 2026-12-04 19:10 Arcade briefing made succinct (owner: screen overwhelming)
 - Cabinet, ready and challenge briefings now show: screen, one-line objective, "Win" line, control chips, and a collapsed "Scoring and details" (Format, Ends, scoring table, wind, 2-player note). Buttons stay above the fold. DEPLOYED 19:10 PT (V ux2x9u2tj8), live files verified identical to repo.
+
+## 2026-12-04 19:30 Arcade instructions rewritten in plain language (owner: wording was confusing)
+- All 15 games: one-sentence goal, plain control labels ("Slide up and down to move your paddle"), 3 short scoring rows with units, "Win" line states the real win condition. Source: GUIDE and RULES in mc_v3/site/arcade.js.
