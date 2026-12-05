@@ -594,7 +594,12 @@ if(L){var HM=document.getElementById('home');if(HM)HM.onclick=function(e){e.prev
  try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(function(){chLand(m[1].toUpperCase())},300)})();
 
 /* ---------- state machine ---------- */
-var RL=-1,tT=0;
+var RL=-1,tT=0,LP={l:-1,t:0,pos:0};
+/* lap progress: the engine does not report it, so integrate the reported speed (km/h to track units per second); the lap is 4400 units */
+function lapPct(){var now=Date.now();if(S.s!==3){LP.l=-1;return 0}
+ if(LP.l!==(S.l|0)){LP.l=S.l|0;LP.pos=0;LP.t=now;return 0}
+ var dt=Math.min(.6,(now-LP.t)/1000);LP.t=now;if(!document.getElementById('pz'))LP.pos+=((S.p2|0)/3.6)*dt;
+ return Math.max(0,Math.min(99,Math.floor(LP.pos/44)))}
 function toast(m){var e=document.getElementById('tst');if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');(L?L.pad():document.body).appendChild(e)}e.textContent=m;e.hidden=false;clearTimeout(tT);tT=setTimeout(function(){e.hidden=true},3600)}
 function racerNote(){if(S.s!==3)return;var l=S.l|0;if(RL>=0&&l>RL)toast(RL===0?'Qualified. Race: 4 laps. 90 s, plus 65 s each lap':l<4?'Lap '+l+' of 4. Plus 65 s':'Final lap');RL=l}
 function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hud');if(!el||(S.s!==3&&S.s!==2))return;var g=gname(),b=g.replace('2',''),t;
@@ -603,7 +608,7 @@ function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hu
  if(b==='four')t=(S.l===Math.max(0,S.me)+1?'<span class="d'+(S.l|0)+'">Your turn</span>':'<span class="d'+(S.l|0)+'">'+(S.n>1?'Player '+(S.l|0):'CPU')+'</span>');
  else if(b==='putt')t=S.n>1?'<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">P2 '+(S.p2|0)+'</span><span class="d'+(S.l|0)+'">'+(S.l===Math.max(0,S.me)+1?'Your putt':'Waiting')+'</span>':'<span>Putt '+Math.min(10,(S.x|0)+1)+' of 10</span><span>Made '+(S.p1|0)+'</span>';
  else if(S.n>1||DUEL[b])t='<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>';
- else if(b==='racer')t=(S.l?'<span>Race · lap '+S.l+' of 4</span><span>Time left '+(S.x|0)+'</span>':'<span>Qualifying</span><span>Lap time '+Math.max(0,90-(S.x|0))+' of 73</span>')+'<span>'+(S.p2|0)+' km/h</span><span>Score '+(S.p1|0)+'</span>';
+ else if(b==='racer')t=(S.l?'<span>Race · lap '+S.l+' of 4</span><span>Time left '+(S.x|0)+'</span>':'<span>Qualifying</span><span>Lap time '+Math.max(0,90-(S.x|0))+' of 73</span>')+'<span>'+(S.p2|0)+' km/h</span><span>Score '+(S.p1|0)+'</span>'+(L?'<span class="lapp" role="progressbar" aria-label="Lap progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+lapPct()+'"><i style="width:'+lapPct()+'%"></i><b>Finish</b></span>':'');
  else if(b==='maze')t='<span>Score '+(S.p1|0)+'</span><span>Level '+(S.x|0)+'</span><span>Lives '+(S.l|0)+'</span>';
  else t='<span>Score '+(S.p1|0)+'</span>'+(b==='tetris'?'<span>Lines '+(S.x|0)+'</span>':b==='frogger'||b==='invaders'||b==='breakout'||b==='lander'?'<span>Lives '+(S.l|0)+'</span>':'');
  if(el.innerHTML!==t)el.innerHTML=t}
