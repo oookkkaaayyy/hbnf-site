@@ -235,3 +235,4 @@ For saved jobs with a missing description, fetch the supported employer posting 
 - Note: the cart Wi-Fi password is already present in the repo by design in mc_v3/site/index.html (guest join QR); the GameBridge adds no copy.
 2026-12-04 23:38 PT | GameBridge timing | Andrew: earliest physical work is 12 to 18 h away; questioned the long background job. Check moved to Sat 12-05 18:30 PT (one more at 21:30 if the board is not yet plugged in). Watcher kept: local loop, no usage. | Andrew
 2026-12-04 23:43 PT | GameBridge | Andrew asked what more backend work would make 12-05 smooth. Done: restart-proof watcher, boot test while still on USB, BOOT-button prompt, no blind Wi-Fi switching. | Andrew
+2026-12-05 09:22 PT | Disk IO | Test result: holding on a quiet day, thin margin; no migration now; final verdict after the 12-08 round (12-09 09:20 PT check) | Claude
