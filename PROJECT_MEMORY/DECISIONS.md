@@ -217,3 +217,9 @@ Andrew rejected narrow symptom fixes after showing that the live résumé copied
 
 ## 2026-12-04 | Good Work v147 posting context
 For saved jobs with a missing description, fetch the supported employer posting on detail open and use its readable text for job review and document tailoring. Preserve existing descriptions and user edits, retain the existing signed-in reader and supported source guard. Andrew requested a comprehensive document system pass; live Oula readback of this final integration is pending because Chrome automation detached.
+## 2026-12-04 22:55 Bluetooth controllers for cart games and phone arcade (owner request 21:45)
+- Owner goal: two Bluetooth controllers, one per player, for cart games and phone arcade; no typed addresses, no second home-screen app, clear status per controller; keep touch.
+- Decision (Claude, technical): controllers pair to the phone or iPad running the arcade page (browser Gamepad API), not to the cart. Reason: Elite ESP32 has ~42 KB free heap and a nearly full OTA slot, the Opal has no Bluetooth, and the cart already accepts two players by client id, so no firmware risk. Two controllers on one device seat both players there; one controller per phone also works (each phone is its player).
+- Hardware on record: two Stadia controllers (Bluetooth LE). No separate "Bluetooth module" exists in PROJECT_MEMORY, archives, AKS Drive or the Mac. Google's conversion site closed 2026-01; a backup tool exists on GitHub if a controller was never switched to Bluetooth mode.
+- Limit stated plainly: the iOS 12 iPad mini cannot use the controllers.
+- DEPLOYED 22:50 PT to hbnf-arcade (c1010682); Opal copy pending 2026-12-05.
