@@ -230,3 +230,4 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 .hud .lapp{position:relative;flex:0 0 100%;height:16px;margin-top:.2em;border-radius:7px;background:#3a2a1c;overflow:hidden}
 .hud .lapp i{display:block;height:100%;background:#8e9b6c;border-radius:7px}
 .hud .lapp b{position:absolute;right:6px;top:-1px;font-size:11px;line-height:16px;color:#e6d6bd;letter-spacing:.04em;text-transform:uppercase}
+.hud .sm{font-size:.7em;color:#cdb99a;align-self:center}

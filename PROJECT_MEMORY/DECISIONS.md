@@ -191,3 +191,6 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 
 ## 2026-12-04 19:45 Grand Prix lap progress bar (owner: no way to tell when a lap ends)
 - Phone HUD shows a full-width bar with a FINISH label for the current lap (qualifying and race). The engine does not report lap position, so the client integrates the reported speed (lap = 4400 units); verified within 1 percent of the engine's true value in a side-by-side test (temporary engine build, not shipped). Lap-change toasts remain. Cart mode (no local engine) shows no bar. Shipping a real engine field would need a firmware-shared change; not done.
+
+## 2026-12-04 20:00 Arcade audit of all 15 games (owner: find similar oversights)
+- HUD labels now match the rules: Pong/Tron/Hockey show "First to N"; "You" vs "CPU" in solo duels; Breakout shows Balls and Wall 1 of 2; Invaders Bases and Wave; Frogger Frogs and Round; Lander Ships and Level; Tetris Level. Game-over screens state why the game ended for every solo game; Breakout and Dino units fixed (points, obstacles). Racer lap progress bar deployed with this.
