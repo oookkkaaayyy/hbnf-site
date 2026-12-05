@@ -703,3 +703,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-05 09:22 PT: Disk IO test result: 12-05 about 4.1 MB/s (under 5), 0 FAIL, no stall; verdict deferred to after the 12-08 round; check scheduled 12-09 09:20 PT; analyzer copied to Mac work/_mc/db_analyze.py.
 
 2026-12-05 11:50 PT | Claude | Arcade feel pass: sound/haptics, Grand Prix 3 laps no qualifying, Pong to 7, SVG gesture marks, serve cue, HUD/Pause overlap fixed and guard rule closed (PR 668). Next: deploy, Opal publish with cart on, g164 for cart parity.
+
+2026-12-05 13:40 PT | Claude | Verified GameBridge gb2 flash and Mission Control 52badf6 publish from the Mac watcher logs; sent owner install and pairing steps.
