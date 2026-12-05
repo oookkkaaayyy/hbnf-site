@@ -223,3 +223,8 @@ For saved jobs with a missing description, fetch the supported employer posting 
 - Hardware on record: two Stadia controllers (Bluetooth LE). No separate "Bluetooth module" exists in PROJECT_MEMORY, archives, AKS Drive or the Mac. Google's conversion site closed 2026-01; a backup tool exists on GitHub if a controller was never switched to Bluetooth mode.
 - Limit stated plainly: the iOS 12 iPad mini cannot use the controllers.
 - DEPLOYED 22:50 PT to hbnf-arcade (c1010682); Opal copy pending 2026-12-05.
+
+## 2026-12-04 23:25 PT Correction and controller path (owner 22:43: module is in AKS; controllers delivered today)
+- Module: ELEGOO ESP32-WROOM-32 dev board = GameBridge (AKS Delta Inbox 795, 851-866, 1021). The 22:55 claim that no module was documented was wrong; root cause: searched only PROJECT_MEMORY, Mac and Drive full-text for 'Bluetooth', not the Delta Inbox sheet or Amazon orders.
+- Controllers: MOVONE Switch-style 2-pack (Bluetooth Classic, Switch Pro protocol), not Stadia.
+- Recommendation (Claude, technical): cart games use the GameBridge: both controllers pair to the ESP32 in the box, which joins HBNF-Cart Wi-Fi and sends each player's input to the Elite game endpoint. Reason: no phone or iPad needed to play, works with the iOS 12 iPad mini, reconnects on its own, Bluepad32 supports Switch Pro and compatible clones on the ESP32's Bluetooth Classic radio, no Elite firmware change. Phone arcade keeps the browser Gamepad path.

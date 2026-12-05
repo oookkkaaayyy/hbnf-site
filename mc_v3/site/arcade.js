@@ -644,11 +644,12 @@ function who(st){var n=st&&st.name;P=n?{name:n}:null;chFetch();pushSync();if(mod
 /* ---------- Bluetooth controllers: standard-mapping gamepads through the browser Gamepad API.
    The first controller to press a button is Player 1, the next is Player 2; tapping the numbers in the header swaps them.
    With two controllers on one device, "2 players" seats both players here (second client id ID2). Touch keeps working. ---------- */
-var PADC={snake:'D-pad or stick to steer',maze:'D-pad or stick to steer',tron:'D-pad or stick to turn',frogger:'D-pad to hop. A hops forward',
+/* A and B are the bottom and right buttons on both Nintendo and Xbox layouts (letters swap places, the pair does not), so every action names the pair */
+var PADC={snake:'D-pad or stick to steer',maze:'D-pad or stick to steer',tron:'D-pad or stick to turn',frogger:'D-pad to hop. A or B hops forward',
  pong:'Stick or D-pad up and down',breakout:'Stick or D-pad left and right',invaders:'Stick or D-pad left and right',
- tetris:'D-pad left and right to move, down to lower. A rotates. B drops',flappy:'A to flap',four:'D-pad left and right. A drops',
- dino:'A to jump. Down to duck',hockey:'Stick to move your mallet',putt:'Left and right to aim. Up and down for power. A putts',
- racer:'A or R2 for gas. B or L2 to brake. Stick steers',lander:'A for thrust. Stick moves sideways'};
+ tetris:'D-pad left and right to move, down to lower, up to drop. A or B rotates',flappy:'A or B to flap',four:'D-pad left and right. A or B drops',
+ dino:'A or B to jump. Down to duck',hockey:'Stick to move your mallet',putt:'Left and right to aim. Up and down for power. A or B putts',
+ racer:'A, B or R for gas. X, Y, L or down to brake. Stick steers',lander:'A, B or R for thrust. Stick moves sideways'};
 function ltRdy(i){if(!S.b||((S.r|0)>>i)&1)return;sendAs(i,'ready');S.r=(S.r|0)|(1<<i);sig='';draw()}
 function ltAgain(i){var r=S.r|0;if((r>>i)&1)return;if(!r)SEED=newSeed();sendAs(i,'again','e='+SEED);S.r=r|(1<<i);sig='';draw()}
 function ltSlots(word){var r=S.r|0;return '<div class="slots">'+[0,1].map(function(i){var on=(r>>i)&1;return '<span class="slot d'+(i+1)+'"><span class="dot d'+(i+1)+(on?' f':'')+'"></span>Player '+(i+1)+' '+(on?'ready':(i===1&&!S.b?'joining':word))+'</span>'}).join('')+'</div>'}
@@ -684,26 +685,27 @@ var PAD=(function(){
   if(st.pid!==playId){st=sts[sl]={pid:playId,pos:base==='pong'?7.5:15.5,col:3,aim:20,pw:40}}
   function tx(x){sendAs(LT?sl:0,'in',x)}
   function up(){return c.y<-.5&&!(p.y<-.5)}function dn(){return c.y>.5&&!(p.y>.5)}
+  var ab=e(0)||e(1); /* bottom or right button: A or B on any layout */
   var d=dirOf(c),pd=dirOf(p),h,v,r;
   if(base==='snake'||base==='maze'||base==='tron'){if(d&&d!==pd)tx('d='+d);return}
-  if(base==='frogger'){if(d&&d!==pd)tx('d='+d);if(e(0))tx('d=u');return}
+  if(base==='frogger'){if(d&&d!==pd)tx('d='+d);if(ab)tx('d=u');return}
   if(base==='pong'||base==='breakout'||base==='invaders'){var pg=base==='pong',mx=pg?15:31;v=pg?c.y:c.x;
    if(v)st.pos=Math.max(0,Math.min(mx,st.pos+v*dt*(pg?24:36)));r=Math.round(st.pos);if(r!==st.t&&now-(st.ts||0)>=35){st.t=r;st.ts=now;tx('t='+r)}return}
   if(base==='tetris'){h=c.x<-.5?'l':c.x>.5?'r':'';if(h){if(h!==st.h){st.h=h;st.hn=now+170;tx('d='+h)}else if(now>=st.hn){st.hn=now+50;tx('d='+h)}}else st.h='';
    if(c.y>.5){if(now>=(st.dn||0)){st.dn=now+50;tx('d=d')}}else st.dn=0;
-   if(e(0)||e(3)||up())tx('d=u');if(e(1)||e(2))tx('d=x');return}
-  if(base==='flappy'){if(e(0)||e(1)||up())tx('d=u');return}
+   if(ab)tx('d=u');if(up())tx('d=x');return}
+  if(base==='flappy'){if(ab||up())tx('d=u');return}
   if(base==='four'){h=c.x<-.5?-1:c.x>.5?1:0;if(h&&(h!==st.h||now>=st.hn)){st.hn=now+(h!==st.h?260:150);st.col=Math.max(0,Math.min(6,st.col+h));tx('t='+st.col)}st.h=h;
-   if((e(0)||dn())&&S.s===3&&S.l===gs+1){tx('t='+st.col);tx('d=x')}return}
-  if(base==='dino'){if(e(0)||e(1)||up())tx('d=u');if(c.y>.5){if(now>=(st.dn||0)){st.dn=now+300;tx('d=d')}}else st.dn=0;return}
+   if((ab||dn())&&S.s===3&&S.l===gs+1){tx('t='+st.col);tx('d=x')}return}
+  if(base==='dino'){if(ab||up())tx('d=u');if(c.y>.5){if(now>=(st.dn||0)){st.dn=now+300;tx('d=d')}}else st.dn=0;return}
   if(base==='hockey'){var lo=gs?16:0,hi=gs?30:14;if(st.x==null){st.x=gs?27:3;st.y=7}
    if(c.x||c.y){st.x=Math.max(lo,Math.min(hi,st.x+c.x*dt*26));st.y=Math.max(0,Math.min(14,st.y+c.y*dt*26))}
    v=Math.round(st.x)*16+Math.round(st.y);if(v!==st.v&&now-(st.ts||0)>=40){st.v=v;st.ts=now;tx('v='+v)}return}
   if(base==='putt'){var mine=S.n<2||S.l===gs+1,ch=false,u=c.y<-.5?1:c.y>.5?-1:0;h=c.x<-.5?-1:c.x>.5?1:0;
    if(h&&now>=(st.an||0)){st.an=now+(st.ah===h?70:220);st.aim=Math.max(0,Math.min(40,st.aim+h));ch=true}st.ah=h;if(!h)st.an=0;
    if(u&&now>=(st.pn||0)){st.pn=now+(st.pu===u?45:200);st.pw=Math.max(1,Math.min(63,st.pw+u*2));ch=true}st.pu=u;if(!u)st.pn=0;
-   if(mine&&ch)tx('v='+(st.aim*64+st.pw));if(mine&&e(0))tx('d=x&v='+(st.aim*64+st.pw));return}
-  if(base==='racer'||base==='lander'){var cr=base==='lander',m=0;if(c.b[0]||c.b[7]||(cr&&c.y<-.5))m|=16;if(!cr&&(c.b[1]||c.b[6]))m|=32;if(c.x<-.35)m|=4;else if(c.x>.35)m|=8;
+   if(mine&&ch)tx('v='+(st.aim*64+st.pw));if(mine&&ab)tx('d=x&v='+(st.aim*64+st.pw));return}
+  if(base==='racer'||base==='lander'){var cr=base==='lander',m=0;if(c.b[0]||c.b[1]||c.b[5]||c.b[7]||(cr&&c.y<-.5))m|=16;if(!cr&&(c.b[2]||c.b[3]||c.b[4]||c.b[6]||c.y>.5))m|=32;if(c.x<-.35)m|=4;else if(c.x>.35)m|=8;
    if(m!==st.m||(m&&now-(st.ts||0)>250)||(!m&&st.z&&now>=st.z)){if(!m&&st.m)st.z=now+120;else if(!m)st.z=0;st.m=m;st.ts=now;tx('h='+m)}return}}
  function menuA(sl){if(LT&&(mode==='r'||mode==='l')){ltRdy(sl);return}if(LT&&mode==='o'){ltAgain(sl);return}
   var b=document.getElementById('gogo')||(mode==='r'?document.getElementById('rd'):null)||(mode==='o'?document.getElementById('ag'):null);if(b&&!b.disabled)b.click()}
@@ -711,10 +713,10 @@ var PAD=(function(){
   function e(i){return c.b[i]&&!p.b[i]}
   if(!LT&&sl!==lowest())return; /* outside a two-controller game, one controller plays for this device */
   var gs=LT?sl:Math.max(0,S.me),pz=document.getElementById('pz');
-  if(pz){if(e(9)||e(0))pauseClose();return}
+  if(pz){if(e(9)||e(0)||e(1))pauseClose();return}
   if(e(9)&&SURF&&S.s===3){pauseOpen();return}
   if(SURF&&(S.s===3||(S.s===2&&held_()))){play(sl,gs,c,p,e,dt);return}
-  if(e(0)||e(9))menuA(sl)}
+  if(e(0)||e(1)||e(9))menuA(sl)}
  function frame(){raf=0;if(document.hidden)return;var t=Date.now(),dt=Math.min(.05,(t-(lastT||t))/1000),gs=list(),live={},seen=0,i,g,c,f;lastT=t;
   for(i=0;i<gs.length;i++){g=gs[i];if(!g||g.connected===false)continue;seen++;live[g.index]=1;
    if(map[g.index]===undefined){c=snap(g);if(any(c)){f=freeSlot();if(f>=0){map[g.index]=f;was=true;sts[f]={};prev[g.index]=c;chips()}}continue}
