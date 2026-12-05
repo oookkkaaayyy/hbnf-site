@@ -3,7 +3,7 @@
 (function(){
 /* L: on-device engine (phone/local.js). Same client, same rules; only the transport and a few screens differ. */
 var L=window.__arcadeLocal||null;
-var GP3=!!L;function GPL(){return GP3?3:4}var PW=L?7:11; /* Pong target: phone engine 7, cart firmware g163 still 11 */ /* Grand Prix: 3 laps, no qualifying (phone engine). Cart firmware g163 still qualifies and races 4 laps */
+var PW=7,GPLAPS=3; /* Pong first to 7; Grand Prix 3 laps, no qualifying. Phone engine and cart firmware g164 match (2026-12-05) */
 /* one profile for every site: me.js owns names, this file only reads it */
 var ME=window.HBMe||{profile:function(){return{name:null,guest:true}},on:function(){},ready:function(f){f({})},device:function(f){f(DEV)},pick:function(){},refresh:function(){}};
 var EL=(location.protocol==='https:'?location.origin+'/hbnf-cart':'http://192.168.77.10');
@@ -186,8 +186,8 @@ var GUIDE={
   t:[[dm(['rr.yy']),'Road','dodge the cars'],[dm(['dnnld','hYYYh']),'River','ride the logs'],['','3 frogs','30 seconds each']]},
  maze:{o:'Eat every dot. Avoid the chasers.',c:[[G_.all,'Swipe','to steer']],
   t:[[dm(['t.t.t']),'Dot','scores 10. Big dot 50'],[dm(['W']),'Big dot','makes chasers blue: eat them'],['','3 lives','extra life at 10,000']]},
- racer:{o:GP3?'Race 3 laps before time runs out.':'Drive one qualifying lap in 73 seconds or less. Then race 4 laps before time runs out.',c:[[G_.hold,'Hold','to speed up'],[G_.lr,'Slide','to steer'],[G_.down,'Pull down','to brake']],
-  t:[GP3?['','Time left at the finish','scores 200 a second']:['','Faster qualifying','means a better start and bonus'],['','Each lap','adds 65 seconds'],[dm(['r.m.G']),'Passing a car','scores 50'],[dm(['Y','n']),'Signs and cars','crash and lose time'],[dm(['cc']),'Puddles','make you skid']]},
+ racer:{o:'Race 3 laps before time runs out.',c:[[G_.hold,'Hold','to speed up'],[G_.lr,'Slide','to steer'],[G_.down,'Pull down','to brake']],
+  t:[['','Time left at the finish','scores 200 a second'],['','Each lap','adds 65 seconds'],[dm(['r.m.G']),'Passing a car','scores 50'],[dm(['Y','n']),'Signs and cars','crash and lose time'],[dm(['cc']),'Puddles','make you skid']]},
  flappy:{o:'Tap to flap and fly through the gaps. Don’t touch a pipe or the ground.',c:[[G_.tap,'Tap','to flap']],
   t:[[dm(['GG..','GG..','..y.','GG..','GG..']),'+1 point','for each pipe passed']],
   two:'The first bird to crash loses.'},
@@ -215,7 +215,7 @@ var WIND='<div class="gwide"><svg viewBox="0 0 160 76" role="img" aria-label="Wi
  +'</svg><ul><li><b class="cy">Arrow</b> shows the wind</li><li><b class="cy">Longer arrow</b> stronger wind</li><li><b>Aim</b> into the wind</li></ul></div>';
 var RULES={snake:['1 life','Hit your own tail','Highest score'],pong:['First to '+PW,'A player reaches '+PW,'First to '+PW+' points'],breakout:['3 balls, 2 walls','Balls lost, or both walls cleared','Highest score'],
  tetris:['1 game','Stack reaches the top','Highest score'],invaders:['3 bases','Bases lost, or invaders land','Highest score'],frogger:['3 frogs, 30&nbsp;s each','All frogs used','Highest score'],
- maze:['3 lives','Out of lives','Highest score'],racer:GP3?['3 laps','Time out, or lap 3 done','Highest score']:['Qualify, then race 4 laps','Qualifier missed, time out, or lap 4 done','Highest score'],flappy:['1 bird','Touch a pipe or the ground','Most pipes'],
+ maze:['3 lives','Out of lives','Highest score'],racer:['3 laps','Time out, or lap 3 done','Highest score'],flappy:['1 bird','Touch a pipe or the ground','Most pipes'],
  four:['1 game','Four in a row, or board full','First to connect four'],dino:['1 run','Hit an obstacle','Highest score'],tron:['First to 3 rounds','A player reaches 3','First to win 3 rounds'],
  hockey:['First to 7','A player reaches 7','First to 7 goals'],putt:['10 putts','After putt 10','Most putts made'],lander:['3 ships','Ships lost','Highest score']};
 function rules(k){var r=RULES[k];return r?'<p class="grules"><b>Win</b> '+r[2]+'</p>':''}
@@ -590,7 +590,7 @@ function quit(){ // finish the round now: a solo score still counts, then the ma
 /* ---------- results ---------- */
 var CR=null;
 function endWhy(b){var t={snake:'You bit your own tail',tetris:'The stack reached the top',flappy:'You hit a pipe or the ground',dino:'You hit an obstacle',maze:'Out of lives',lander:'Out of ships',frogger:'Out of frogs',invaders:'Out of bases, or the invaders landed',putt:'All 10 putts done',
-  breakout:S.w===1?'Both walls cleared':'Out of balls',racer:!GP3&&(S.l|0)===0?'Missed the 73 s qualifying time':(S.x|0)>0?'Race finished':'Time ran out'}[b];return t?'<div class="small">'+t+'</div>':''}
+  breakout:S.w===1?'Both walls cleared':'Out of balls',racer:(S.x|0)>0?'Race finished':'Time ran out'}[b];return t?'<div class="small">'+t+'</div>':''}
 function over(){
  killSurf();hint('');
  if(LT&&S.n>1){ltOver();return}
@@ -674,14 +674,14 @@ function lapPct(){var now=Date.now();if(S.s!==3){LP.l=-1;return 0}
  var dt=Math.min(.6,(now-LP.t)/1000);LP.t=now;if(!document.getElementById('pz'))LP.pos+=((S.p2|0)/3.6)*dt;
  return Math.max(0,Math.min(99,Math.floor(LP.pos/44)))}
 function toast(m){var e=document.getElementById('tst');if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');(L?L.pad():document.body).appendChild(e)}e.textContent=m;e.hidden=false;clearTimeout(tT);tT=setTimeout(function(){e.hidden=true},3600)}
-function racerNote(){if(S.s!==3)return;var l=S.l|0;if(RL>=0&&l>RL)toast(RL===0?'Qualified. Race: 4 laps. 90 s, plus 65 s each lap':l<GPL()?'Lap '+l+' of '+GPL()+'. Plus 65 s':'Final lap');RL=l}
+function racerNote(){if(S.s!==3)return;var l=S.l|0;if(RL>=0&&l>RL)toast(l<GPLAPS?'Lap '+l+' of '+GPLAPS+'. Plus 65 s':'Final lap');RL=l}
 function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hud');if(!el||(S.s!==3&&S.s!==2))return;var g=gname(),b=g.replace('2',''),t;
  if(S.s===2){if(!held_())return;t='<span>Start '+Math.max(1,Math.ceil(S.cd/1000))+'</span>';if(el.innerHTML!==t)el.innerHTML=t;return}
  if(b==='racer')racerNote();
  if(b==='four')t=(S.l===Math.max(0,S.me)+1?'<span class="d'+(S.l|0)+'">Your turn</span>':'<span class="d'+(S.l|0)+'">'+(S.n>1?'Player '+(S.l|0):'CPU')+'</span>');
  else if(b==='putt')t=S.n>1?'<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">P2 '+(S.p2|0)+'</span><span class="d'+(S.l|0)+'">'+(S.l===Math.max(0,S.me)+1?'Your putt':'Waiting')+'</span>':'<span>Putt '+Math.min(10,(S.x|0)+1)+' of 10</span><span>Made '+(S.p1|0)+'</span>';
  else if(S.n>1||DUEL[b])t='<span class="d1">'+(S.n>1?'P1 ':'You ')+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>'+({pong:'<span class="sm">First to '+PW+'</span>',tron:'<span class="sm">First to 3</span>',hockey:'<span class="sm">First to 7</span>'}[b]||'');
- else if(b==='racer')t=(S.l?'<span>Lap '+S.l+' of '+GPL()+'</span><span>Time left '+(S.x|0)+'</span>':'<span>Qualifying</span><span>Lap time '+Math.max(0,90-(S.x|0))+' of 73</span>')+'<span>'+Math.round((S.p2|0)*0.6214)+' mph</span><span>Score '+(S.p1|0)+'</span>'+(L?'<span class="lapp" role="progressbar" aria-label="Lap progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+lapPct()+'"><i style="width:'+lapPct()+'%"></i><b>Finish</b></span>':'');
+ else if(b==='racer')t='<span>Lap '+Math.max(1,S.l|0)+' of '+GPLAPS+'</span><span>Time left '+(S.x|0)+'</span>'+'<span>'+Math.round((S.p2|0)*0.6214)+' mph</span><span>Score '+(S.p1|0)+'</span>'+(L?'<span class="lapp" role="progressbar" aria-label="Lap progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+lapPct()+'"><i style="width:'+lapPct()+'%"></i><b>Finish</b></span>':'');
  else if(b==='maze')t='<span>Score '+(S.p1|0)+'</span><span>Level '+(S.x|0)+'</span><span>Lives '+(S.l|0)+'</span>';
  else t='<span>Score '+(S.p1|0)+'</span>'+({tetris:'<span>Lines '+(S.x|0)+'</span><span>Level '+Math.floor((S.x|0)/10)+'</span>',
   frogger:'<span>Frogs '+(S.l|0)+'</span><span>Round '+(S.x|0)+'</span>',invaders:'<span>Bases '+(S.l|0)+'</span><span>Wave '+(S.x|0)+'</span>',
