@@ -367,3 +367,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Good Work `becca-site/content-engine.js`: question-matched interview evidence helper `interviewProfileEvidence`; regression tests in `content-engine.test.js`.
 
 - Good Work v143 QA supplement: 390px Chrome live views verified for Home, Jobs, Preferences, résumé editor, and owner People dashboard; no horizontal overflow. Read-only owner metrics include activity, search, document activity, daily email, setup, and access.
+
+- Good Work quality follow-up (local, unreleased): `becca-site/content-engine.js` `tailoredSummary` rejects cross-industry supplied summaries without target-domain support; `buildCoverLetter` opening names supported recorded roles and removes an unsupported direct-fit assertion. Regressions in `content-engine.test.js`. Local commit `c932c1112c317371c4592276594170a277f8e23e`; production is still v144; no new deployment identifier. No secrets or data objects added.
