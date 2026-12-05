@@ -9,12 +9,15 @@
 ## Open, in order
 0. Controllers: GameBridge gb1 BUILT, tested on the host and STAGED (LEDGER 23:35). Mac watcher gb_watch.sh (started 12-04 23:24 PT, 40 h) flashes the board automatically when Andrew plugs it into the Mac by USB-C, then publishes Mission Control (publish_ready file) and checks http://192.168.77.30/s once the cart is reachable. Read ~/local-roots/work/gamebridge/watch.log for state. Remaining: physical install (Typheoniks pigtail on TOBSUN fused 5 V + output minus, USB-C to board), pairing (hold controller sync button until LEDs flash fast), latency and play test on the cart. Scheduled check Sat 12-05 18:30 PT (trig_01Py4sMHqks3Shf3JnPzbwWv).
 1. Disk IO: HOLDING on a quiet day (12-05 about 4.1 MB/s vs 5 MB/s baseline, 0 stalls since the 12-04 01:36 restart). Final verdict after the 12-08 Glow round: check fires into the original session 12-09 09:20 PT (trig_014aFCxMeeHwLWf2FiCjjPNd). Recorder running on the Mac (restart with bash ~/local-roots/work/_mc/db_recorder.sh after any reboot). If the round night goes over baseline: staged Cloudflare D1 plan (DISK_IO_20261204.md option 2).
-2. Cart parity for game rules: Elite firmware g163 still runs Grand Prix qualifying + 4 laps and Pong to 11; phone engine runs 3 laps and Pong to 7 (client flags GP3/PW in arcade.js keep text correct per engine). Build g164 from mc_v3/games/src/hbnf_games.h and flash with rollback fw_g163 when the cart is on; then set GP3/PW to the new rules everywhere.
+2. Cart parity for game rules (g164 BUILD started 14:15, see LEDGER; flash when Andrew has the box back together and Elite + Opal are on): Elite firmware g163 still runs Grand Prix qualifying + 4 laps and Pong to 11; phone engine runs 3 laps and Pong to 7 (client flags GP3/PW in arcade.js keep text correct per engine). Build g164 from mc_v3/games/src/hbnf_games.h and flash with rollback fw_g163 when the cart is on; then set GP3/PW to the new rules everywhere.
 3. Owner phone test of the arcade feel pass: sound (ring switch on), Pause sheet Sound toggle, Grand Prix 3 laps in mph, Pong to 7, uniform gesture marks, Breakout serve cue, challenge share and landing, Pause/Resume.
 4. Checks: 12-04 10:20 PT hbnf daily timer fired; 12-06 Supabase usage dashboard; 12-08 16:12 PT Glow round sync; 12-09 restriction date (risk is Egress only, 1.55/5 GB, safe).
 5. Opal switch_interval 45 unproven until a power-up.
 6. Mac disk about 98 percent full (personal media and app data).
 7. 569 merged branches: bulk delete blocked by a safety check; owner may tick "Automatically delete head branches".
+
+8. Controller vibration on the cart (owner 14:07, DECISIONS): GameBridge rumble per game via Bluepad32; coordinate with the controller chat and PR 666 first; OTA the board with rollback.
+9. Phone arcade feel pass is live (6ada786); owner phone test pending (ring switch on for sound).
 
 ## Gotchas
 - Never read Supabase logs (OWNER_RULES SUPABASE LOGS). Diagnose with pg_stat_statements deltas, pg_stat_io, cron.job_run_details, the recorder and the Infrastructure page.
