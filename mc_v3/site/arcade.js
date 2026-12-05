@@ -681,12 +681,12 @@ function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hu
  if(b==='four')t=(S.l===Math.max(0,S.me)+1?'<span class="d'+(S.l|0)+'">Your turn</span>':'<span class="d'+(S.l|0)+'">'+(S.n>1?'Player '+(S.l|0):'CPU')+'</span>');
  else if(b==='putt')t=S.n>1?'<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">P2 '+(S.p2|0)+'</span><span class="d'+(S.l|0)+'">'+(S.l===Math.max(0,S.me)+1?'Your putt':'Waiting')+'</span>':'<span>Putt '+Math.min(10,(S.x|0)+1)+' of 10</span><span>Made '+(S.p1|0)+'</span>';
  else if(S.n>1||DUEL[b])t='<span class="d1">'+(S.n>1?'P1 ':'You ')+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>'+({pong:'<span class="sm">First to '+PW+'</span>',tron:'<span class="sm">First to 3</span>',hockey:'<span class="sm">First to 7</span>'}[b]||'');
- else if(b==='racer')t=(S.l?'<span>Lap '+S.l+' of '+GPL()+'</span><span>Time left '+(S.x|0)+'</span>':'<span>Qualifying</span><span>Lap time '+Math.max(0,90-(S.x|0))+' of 73</span>')+'<span>'+(S.p2|0)+' km/h</span><span>Score '+(S.p1|0)+'</span>'+(L?'<span class="lapp" role="progressbar" aria-label="Lap progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+lapPct()+'"><i style="width:'+lapPct()+'%"></i><b>Finish</b></span>':'');
+ else if(b==='racer')t=(S.l?'<span>Lap '+S.l+' of '+GPL()+'</span><span>Time left '+(S.x|0)+'</span>':'<span>Qualifying</span><span>Lap time '+Math.max(0,90-(S.x|0))+' of 73</span>')+'<span>'+Math.round((S.p2|0)*0.6214)+' mph</span><span>Score '+(S.p1|0)+'</span>'+(L?'<span class="lapp" role="progressbar" aria-label="Lap progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+lapPct()+'"><i style="width:'+lapPct()+'%"></i><b>Finish</b></span>':'');
  else if(b==='maze')t='<span>Score '+(S.p1|0)+'</span><span>Level '+(S.x|0)+'</span><span>Lives '+(S.l|0)+'</span>';
  else t='<span>Score '+(S.p1|0)+'</span>'+({tetris:'<span>Lines '+(S.x|0)+'</span><span>Level '+Math.floor((S.x|0)/10)+'</span>',
   frogger:'<span>Frogs '+(S.l|0)+'</span><span>Round '+(S.x|0)+'</span>',invaders:'<span>Bases '+(S.l|0)+'</span><span>Wave '+(S.x|0)+'</span>',
   lander:'<span>Ships '+(S.l|0)+'</span><span>Level '+((S.x|0)+1)+'</span>',breakout:'<span>Balls '+(S.l|0)+'</span><span>Wall '+brkWall()+' of 2</span>'}[b]||'');
- if(b==='breakout'){var bl=S.l|0;if(SRV.p!==playId){SRV.p=playId;SRV.need=Date.now();SRV.l=bl}else if(bl<SRV.l)SRV.need=Date.now();SRV.l=bl;if(SRV.need&&Date.now()-SRV.need>1200)t+='<span class="cue">Slide to serve</span>'}
+ if(b==='breakout'){var bl=S.l|0;if(SRV.p!==playId){SRV.p=playId;SRV.need=Date.now();SRV.l=bl}else if(bl<SRV.l)SRV.need=Date.now();SRV.l=bl;if(SRV.need&&Date.now()-SRV.need>1200)t+='<span class="cue">'+(CB||PAD.seen()?'Move to serve':'Slide to serve')+'</span>'}
  if(el.innerHTML!==t)el.innerHTML=t}
 function draw(){
  FX.st(S);hud();PAD.chips();

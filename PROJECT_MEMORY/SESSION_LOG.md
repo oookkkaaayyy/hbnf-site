@@ -705,3 +705,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-05 11:50 PT | Claude | Arcade feel pass: sound/haptics, Grand Prix 3 laps no qualifying, Pong to 7, SVG gesture marks, serve cue, HUD/Pause overlap fixed and guard rule closed (PR 668). Next: deploy, Opal publish with cart on, g164 for cart parity.
 
 2026-12-05 13:40 PT | Claude | Verified GameBridge gb2 flash and Mission Control 52badf6 publish from the Mac watcher logs; sent owner install and pairing steps.
+2026-12-05 14:10 PT | Claude | Arcade 52badf6 live (246f8658); cart Opal/relay on 52badf6 via GameBridge watcher; mph change; 69 old builds deleted.
