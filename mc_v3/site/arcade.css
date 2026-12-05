@@ -213,3 +213,16 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 .tst[hidden]{display:none}
 .surf .qx,.surf.hp .qx{width:auto!important;height:auto!important;min-width:6.4em;min-height:46px;padding:0 1.1em!important}
 .qx i{width:4px;height:16px}
+
+.grules{margin:.25em 0 .5em;color:#cdb99a}
+.grules b{color:#ffd9a0}
+.gob{margin:.2em 0}
+.gmore{margin:.5em 0}
+.gmore summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#cdb99a;font-weight:700;list-style:none}
+.gmore summary::-webkit-details-marker{display:none}
+.gmore summary::after{content:"\25BE";margin-left:.5em}
+.gmore[open] summary::after{content:"\25B4"}
+.gends{margin:.2em 0 .5em}
+.grules{display:block!important}
+.gends b{color:#ffd9a0}
+.gmore{margin:.1em 0 .3em}
