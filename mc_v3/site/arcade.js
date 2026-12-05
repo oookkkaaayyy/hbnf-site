@@ -204,12 +204,13 @@ var RULES={snake:['1 life','Hit your own tail','Highest score'],pong:['First to 
  maze:['3 lives','Out of lives','Highest score'],racer:['Qualify, then race 4 laps','Qualifier missed, time out, or lap 4 done','Highest score'],flappy:['1 bird','Touch a pipe or the ground','Most pipes'],
  four:['1 game','Four in a row, or board full','Connect four'],dino:['1 run','Hit an obstacle','Highest score'],tron:['First to 3 rounds','A player reaches 3','Win 3 rounds'],
  hockey:['First to 7','A player reaches 7','Most goals'],putt:['10 putts','After putt 10','Most made'],lander:['3 ships','Ships lost','Highest score']};
-function rules(k){var r=RULES[k];return r?'<div class="grules"><span><b>Format</b> '+r[0]+'</span><span><b>Ends</b> '+r[1]+'</span><span><b>Win</b> '+r[2]+'</span></div>':''}
-function guide(k,ctx){var a=GUIDE[k];if(!a)return'';var gi=ginfo(k),two=!L&&gi&&!gi.solo&&a.two;
+function rules(k){var r=RULES[k];return r?'<p class="grules"><b>Win</b> '+r[2]+'</p>':''}
+function guide(k,ctx){var a=GUIDE[k];if(!a)return'';var gi=ginfo(k),two=!L&&gi&&!gi.solo&&a.two,r=RULES[k];
  return '<div class="guide">'+(ctx||'')+'<p class="gob">'+a.o+'</p>'+rules(k)
   +'<div class="gctl">'+a.c.map(function(c){return '<div class="gc">'+sv(c[0])+'<span><b>'+c[1]+'</b> '+c[2]+'</span></div>'}).join('')+'</div>'
+  +'<details class="gmore"><summary>Scoring and details</summary>'+(r?'<p class="gends"><b>Format</b> '+r[0]+'<br><b>Ends</b> '+r[1]+'</p>':'')
   +'<div class="gtab">'+a.t.map(function(t){return '<div class="gr"><i>'+t[0]+'</i><span><b>'+t[1]+'</b> '+t[2]+'</span></div>'}).join('')+'</div>'
-  +(k==='putt'?WIND:'')+(two?'<p class="g2p"><b>2 players</b> '+a.two+'</p>':'')+'</div>'}
+  +(k==='putt'?WIND:'')+(two?'<p class="g2p"><b>2 players</b> '+a.two+'</p>':'')+'</details></div>'}
 /* starred opponents: kept on this device */
 function stars(){try{var a=JSON.parse(ls('hbstar')||'[]');return Array.isArray(a)?a.filter(function(n){return typeof n==='string'}):[]}catch(e){return[]}}
 function isStar(n){return stars().indexOf(n)>=0}
