@@ -10,6 +10,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(here, '../..');
 export const SIB = path.resolve(REPO, '..');
 const ALL_MC = mc.scenarioNames;
+// Two Bluetooth controllers, faked through navigator.getGamepads (standard mapping, button 0 pressed then released).
+const pads = [{ eval: "(function(){var P=[0,1].map(function(i){return{index:i,id:'Stadia Controller',connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},function(){return{pressed:false,value:0}})}});navigator.getGamepads=function(){return P};window.__gp=P;P.forEach(function(g){var e=new Event('gamepadconnected');e.gamepad=g;window.dispatchEvent(e)})})()" }, { wait: 100 },
+  { eval: "__gp[0].buttons[0]={pressed:true,value:1}" }, { wait: 120 }, { eval: "__gp[0].buttons[0]={pressed:false,value:0}" }, { wait: 120 },
+  { eval: "__gp[1].buttons[0]={pressed:true,value:1}" }, { wait: 120 }, { eval: "__gp[1].buttons[0]={pressed:false,value:0}" }, { wait: 200 }];
 const mcReady = "document.querySelector('#conn.good,#st.good')";
 // A page entry: { path, name, scenarios, steps, ready }   steps: [{name, click, close} | {name, clickEach}]
 // (clicks open sheets / tabs so those states are checked too)
@@ -22,6 +26,7 @@ export const SITES = {
       { path: 'round/index.html', name: 'round', scenarios: ['live', 'rounddone', 'named'], steps: [{ name: 'base' }, { name: 'map-full', click: '.hmp-ex:not(.hmp-ed)', scope: '.hmp.full', close: '.hmp-ex:not(.hmp-ed)' }, { name: 'map-hole', scope: '.hmp.full', actions: [{ click: '.hmp-ex:not(.hmp-ed)' }, { wait: 900 }, { click: '.hmp-c:nth-child(4)' }, { wait: 500 }], close: '.hmp-ex:not(.hmp-ed)' }] },
       { path: 'messages.html', name: 'messages', scenarios: ['live', 'none'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
       { path: 'play/index.html', name: 'arcade', scenarios: ['live', 'nocart'], steps: [{ name: 'gate' }, { name: 'pick', actions: [{ click: '#wc' }, { wait: 600 }] }, { name: 'leaderboard', actions: [{ click: '.hbmp-x' }, { click: '#lbb' }, { wait: 600 }] }, { name: 'launch', actions: [{ click: '#lbk' }, { wait: 400 }, { click: '.cab[data-k="putt"]' }, { wait: 900 }] }] },
+      { path: 'play/index.html', name: 'arcade-controllers', scenarios: ['live'], steps: [{ name: 'menu', actions: pads }, { name: 'launch', actions: [{ click: '.cab[data-k="tetris"]' }, { wait: 900 }] }] },
       { path: 'admin/index.html', name: 'admin-nokey', scenarios: ['live'] },
       { path: 'admin/index.html', query: '?guardkey=1', name: 'admin', scenarios: ['live', 'nointernet'] },
       { path: 'classic.html', name: 'classic-redirect', scenarios: ['live'], noLarge: true },
@@ -39,6 +44,8 @@ SITES.arcade = {
     { name: 'leaderboard', actions: [{ click: '#lbb' }, { wait: 900 }, { click: '#lbk' }] },
     { name: 'countdown', actions: play('snake') }, { name: 'playing', actions: [{ wait: 2600 }] },
     { name: 'over', actions: [{ wait: 100 }] }] },
+    { path: 'arcade/index.html', name: 'controllers', scenarios: arc.scenarioNames.slice(0, 2), steps: [{ name: 'menu', actions: pads },
+      { name: 'launch', actions: [{ click: '.cab[data-k="tetris"]' }, { wait: 800 }] }, { name: 'ready', actions: [{ click: '.cabpop [data-pm=two]' }, { wait: 1200 }] }] },
     { path: 'arcade/index.html', name: 'sites-popup', scenarios: arc.scenarioNames.slice(0, 1), steps: [{ name: 'sites', actions: [{ click: '.hbms-b' }, { wait: 500 }] }] },
     { path: 'arcade/index.html', name: 'cabinet', scenarios: arc.scenarioNames, steps: [{ name: 'launch', actions: [{ click: '.cab[data-k="racer"]' }, { wait: 900 }] }] },
     { path: 'arcade/index.html', name: 'guide-snake', scenarios: ['long'], steps: [{ name: 'launch', actions: [{ eval: "localStorage.setItem('hbstar',JSON.stringify(['Bartholomew W','Maximiliano Fern','Jason']))" }, { click: '.cab[data-k="snake"]' }, { wait: 900 }] }] },

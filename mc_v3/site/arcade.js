@@ -44,13 +44,15 @@ var NAMES=['','snake','pong','breakout','tetris','flappy','snake2','tetris2','br
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 function newDev(){return'd'+Math.random().toString(36).slice(2,12)+Date.now().toString(36)}
 var ID=+ls('hbnfg')||0;if(!ID){ID=1+Math.floor(Math.random()*2147483000);ls('hbnfg',ID)}
+var ID2=ID>1073741823?ID-7919:ID+7919,LT=false,ltJoin=0; /* LT: both players on this device, one controller each */
 var DEV=(L&&L.device)||ls('hbnfd');if(!DEV||DEV.length<8){DEV=newDev();ls('hbnfd',DEV)}
 var S={s:0,g:0,n:1,a:0,b:0,me:-1,p1:0,p2:0,w:0,cd:0,l:0,x:0,r:0},V=document.getElementById('v'),ST=document.getElementById('st'),STEPS=document.getElementById('steps'),HINT=document.getElementById('hint'),mode='',fails=0,sig='';
 var CHLAND=0,SEED=0,CH=null,RM=false,CHR=null,CHL=null,MADE=null,CHREC=[],PM='play',lastTwo=false,SAVED=null,TOP=null,topFor='',P=null,playStart=0,playId=0,lastSub=null,res=null,view='games',LB=null,lbGame='snake',lbTab=0;
 if(STEPS)STEPS.hidden=true;
 
 /* ---------- cart link ---------- */
-function q(o,x){return EL+'/hbnf/g?o='+o+'&i='+ID+(x?'&'+x:'')+'&_='+(Date.now()%100000)}
+function q(o,x,id){return EL+'/hbnf/g?o='+o+'&i='+(id||ID)+(x?'&'+x:'')+'&_='+(Date.now()%100000)}
+function sendAs(sl,o,x){if(!sl){send(o,x);return}if(L){L.send(o,ID2,x);setTimeout(poll,0);return}try{fetch(q(o,x,ID2),{mode:'no-cors',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}}
 function send(o,x){if(L){L.send(o,ID,x);setTimeout(poll,0);return}try{fetch(q(o,x),{mode:'no-cors',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}}
 function link(on){if(ST){ST.className='pill st '+(on?'good':'bad');ST.textContent=on?'Live':'Offline'}if(!on&&!pend&&S.s===0)hint('Can’t reach the cart. Join the Cart Wi-Fi and keep this page open.');else if(on&&HINT&&HINT.textContent.indexOf('Can’t reach')===0)hint('')}
 function poll(){if(L){var j=L.status(ID);if(j){S=j;draw()}return}var c=new AbortController(),t=setTimeout(function(){c.abort()},1500);fetch(q('st'),{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);fails=0;link(1);S=j;draw()}).catch(function(e){clearTimeout(t);if(e&&e.name!=='AbortError'&&e.name!=='TypeError'){try{console.error('arcade',e&&e.message)}catch(_){}return}if(++fails>2)link(0)})}
@@ -205,9 +207,10 @@ var RULES={snake:['1 life','Hit your own tail','Highest score'],pong:['First to 
  four:['1 game','Four in a row, or board full','First to connect four'],dino:['1 run','Hit an obstacle','Highest score'],tron:['First to 3 rounds','A player reaches 3','First to win 3 rounds'],
  hockey:['First to 7','A player reaches 7','First to 7 goals'],putt:['10 putts','After putt 10','Most putts made'],lander:['3 ships','Ships lost','Highest score']};
 function rules(k){var r=RULES[k];return r?'<p class="grules"><b>Win</b> '+r[2]+'</p>':''}
-function guide(k,ctx){var a=GUIDE[k];if(!a)return'';var gi=ginfo(k),two=!L&&gi&&!gi.solo&&a.two,r=RULES[k];
+function guide(k,ctx){var a=GUIDE[k];if(!a)return'';var gi=ginfo(k),two=(!L||PAD.n()>1)&&gi&&!gi.solo&&a.two,r=RULES[k];
  return '<div class="guide">'+(ctx||'')+'<p class="gob">'+a.o+'</p>'+rules(k)
   +'<div class="gctl">'+a.c.map(function(c){return '<div class="gc">'+sv(c[0])+'<span><b>'+c[1]+'</b> '+c[2]+'</span></div>'}).join('')+'</div>'
+  +(PAD.seen()&&PADC[k]?'<p class="gpad"><b>Controller</b> '+PADC[k]+'</p>':'')
   +'<details class="gmore"><summary>Scoring and details</summary>'+(r?'<p class="gends"><b>Format</b> '+r[0]+'<br><b>Ends</b> '+r[1]+'</p>':'')
   +'<div class="gtab">'+a.t.map(function(t){return '<div class="gr"><i>'+t[0]+'</i><span><b>'+t[1]+'</b> '+t[2]+'</span></div>'}).join('')+'</div>'
   +(k==='putt'?WIND:'')+(two?'<p class="g2p"><b>2 players</b> '+a.two+'</p>':'')+'</details></div>'}
@@ -220,7 +223,7 @@ function starChips(){var me=P?P.name.toLowerCase():'',a=stars().filter(function(
 /* one look at the controls before an attempt that cannot be repeated */
 function ready(k,t,go,note){var o=pop(phead(t)+guide(k,note?'<p class="gnote">'+note+'</p>':'')+'<button class="btn primary big3" id="gogo">Start</button>');o.firstChild.classList.add('cabpop');document.getElementById('gogo').onclick=go}
 /* stepping up to a cabinet: its screen, who leads it, and every way to play it */
-function launch(k){var g=ginfo(k),A=g.a[1]||g.k,sl=!!g.a[2],two=!L&&!g.solo,w=waiting(k);
+function launch(k){var g=ginfo(k),A=g.a[1]||g.k,sl=!!g.a[2],two=(!L||PAD.n()>1)&&!g.solo,w=waiting(k);
  var o=pop(phead(g.n)+'<div class="mq">'+screen(k)+'</div>'+guide(k)+'<div class="acts">'
   +w.slice(0,1).map(function(c){return '<button class="btn primary big3" data-play="'+c.code+'">Play challenge</button>'}).join('')
   +'<div class="duo"><button class="btn big3'+(w.length?'':' primary')+'" data-pm="play">'+(DUEL[k]?'Play the CPU':'Play')+'</button><button class="btn big3" data-pm="ch">Challenge</button></div>'
@@ -231,22 +234,24 @@ function launch(k){var g=ginfo(k),A=g.a[1]||g.k,sl=!!g.a[2],two=!L&&!g.solo,w=wa
  [].forEach.call(o.querySelectorAll('[data-to]'),function(b){b.onclick=function(){var to=b.getAttribute('data-to');needName(function(n){if(n.toLowerCase()!==to.toLowerCase())startNew(k,to)})}});
  [].forEach.call(o.querySelectorAll('[data-pm]'),function(b){b.onclick=function(){var pm=b.getAttribute('data-pm');
   if(pm==='ch'){needName(function(){pickOpp(function(to){startNew(k,to)})});return}
-  closePop();if(pm==='two')open(g.b[1]||g.k,false,'vs');else open(A,sl,pm)}});
+  closePop();LT=false;if(pm==='two'){LT=PAD.n()>1;open(g.b[1]||g.k,false,'vs');if(LT){ltJoin=Date.now();setTimeout(function(){sendAs(1,'join')},L?0:250)}}else open(A,sl,pm)}});
  function top(a){var el=document.getElementById('ltop');if(!el||!document.body.contains(o))return;var m=boardMode(k),rows=topRows(a,k,m);
   el.innerHTML=rows.slice(0,3).map(function(r){var place=rows.filter(function(x){return x.v>r.v}).length+1,tie=rows.filter(function(x){return x.v===r.v}).length>1;
    return '<a class="lr'+(mine(r)?' me':'')+'" href="'+plink(r.name)+'"><span class="pl">'+(tie?'T':'')+place+'</span><span class="nm">'+esc(r.name)+'</span><span class="vl">'+r.v+(m==='solo'?'':' wins')+'</span></a>'}).join('')}
  if(MINE)top(MINE);rpc('arcade_agg',{},6000).then(function(a){MINE=a;top(a);paintLobby()}).catch(function(){})}
 function lobby(){
+ if(LT){readyView();return}
  hint('');
  h('<div class="center"><div><h2 class="h2">'+title()+': waiting for Player 2</h2><p class="lead">Player 2: scan this code, or tap Join on the Guest page.</p><p class="lead">'+goal()+'</p></div><div class="qrf" id="qr"></div><button class="btn wide" id="x">Cancel</button></div>');
  try{var o=qrcode(0,'M');o.addData(location.href.split('?')[0].split('#')[0]);o.make();document.getElementById('qr').innerHTML=o.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}
  document.getElementById('x').onclick=function(){send('stop')}}
 function readyView(){ // both players are in: nobody starts until both tap Ready
+ if(LT){ltReady();return}
  var me=Math.max(0,S.me),r=S.r|0,mine=(r>>me)&1,other=me===0?'Player 2':'Player 1',col=me===0?'d1':'d2';hint('');
  h('<div class="center"><div><h2 class="h2">'+title()+': get ready</h2><p class="lead">You are <b class="'+col+'">'+(me===0?'Player 1 · blue':'Player 2 · orange')+'</b></p><p class="lead">'+goal()+'</p></div><div class="slots"><span class="slot d1"><span class="dot d1'+((r&1)?' f':'')+'"></span>Player 1 '+((r&1)?'ready':'not ready')+'</span><span class="slot d2"><span class="dot d2'+((r&2)?' f':'')+'"></span>Player 2 '+((r&2)?'ready':'not ready')+'</span></div>'+(mine?'<p class="lead">Waiting for '+other+'…</p>':'<button class="btn primary wide big3" id="rd">I’m ready</button>')+'<button class="lk" id="x">Leave game</button></div>');
  var b=document.getElementById('rd');if(b)b.onclick=function(){send('ready');S.r=(S.r|0)|(1<<me);sig='';draw()};
  document.getElementById('x').onclick=function(){send('exit')}}
-function cd(){var me=Math.max(0,S.me);hint('');h('<div class="center"><p class="lead">'+title()+' starts in</p><div class="big">'+Math.max(1,Math.ceil(S.cd/1000))+'</div><p class="small">'+(L?'':goal()+' Eyes on the matrix.')+(S.n>1?' You are <b class="'+(me===0?'d1':'d2')+'">Player '+(me+1)+'</b>.':'')+'</p></div>')}
+function cd(){var me=Math.max(0,S.me);hint('');h('<div class="center"><p class="lead">'+title()+' starts in</p><div class="big">'+Math.max(1,Math.ceil(S.cd/1000))+'</div><p class="small">'+(L?'':goal()+' Eyes on the matrix.')+(S.n>1&&!LT?' You are <b class="'+(me===0?'d1':'d2')+'">Player '+(me+1)+'</b>.':'')+'</p></div>')}
 
 /* ---------- pause and quit ---------- */
 function pauseClose(){var o=document.getElementById('pz');if(o)o.parentNode.removeChild(o);if(L&&L.pause)L.pause(false)}
@@ -524,6 +529,7 @@ function endWhy(b){var t={snake:'You bit your own tail',tetris:'The stack reache
   breakout:S.w===1?'Both walls cleared':'Out of balls',racer:(S.l|0)===0?'Missed the 73 s qualifying time':(S.x|0)>0?'Race finished':'Time ran out'}[b];return t?'<div class="small">'+t+'</div>':''}
 function over(){
  killSurf();hint('');
+ if(LT&&S.n>1){ltOver();return}
  var base=gname(),n=S.n,me=Math.max(0,S.me),cpu=!!DUEL[base]&&n===1,prac=PM==='practice',head,sub='',two=n>1;lastTwo=two;
  if(two||cpu){var win=S.w===0?0:(cpu?(S.w===1?1:-1):(S.w===me+1?1:-1));head=win===0?'Draw':win>0?'You win':'You lose';
   sub=base==='four'?'':'<div class="vs"><span class="d1">'+(cpu?S.p1:(me===0?S.p1:S.p2))+'</span><i>'+(cpu?'you vs CPU':'final')+'</i><span class="d2">'+(cpu?S.p2:(me===0?S.p2:S.p1))+'</span></div>'}
@@ -618,15 +624,16 @@ function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hu
   lander:'<span>Ships '+(S.l|0)+'</span><span>Level '+((S.x|0)+1)+'</span>',breakout:'<span>Balls '+(S.l|0)+'</span><span>Wall '+brkWall()+' of 2</span>'}[b]||'');
  if(el.innerHTML!==t)el.innerHTML=t}
 function draw(){
- hud();
+ hud();PAD.chips();
  if(pend){if(S.s===0&&Date.now()-pend<4000)return;pend=0}
  var m=S.s===0||S.me<0?'m':S.s===1?(S.b?'r':'l'):S.s===2?'c':S.s===3?'p':'o';
  if(m==='m'&&mode==='o'&&lastTwo&&!pend){hint('The other player left the game.')}
  if(m!=='p'&&m!=='o'&&!(m==='c'&&held_()))killSurf();
  if(m==='p'&&!playStart){playStart=Date.now();playId++;lastSub=null}
  if(m==='c'||m==='l'||m==='r')playStart=0;
- if(m==='o'&&playStart){var r=mkres(false);CR=r;playStart=0;if(P)submit(r,P.name);if(CH)chDone(r);else if(RM){var to=RM.to,sd=SEED;RM=false;if(r.pm!=='practice'&&r.mode!=='vs'&&S.e===sd)setTimeout(function(){chMake(r,sd,to)},600)}}
- if(m==='m')playStart=0;
+ if(m==='o'&&playStart){var r=mkres(false);CR=r;playStart=0;if(P&&!LT)submit(r,P.name);if(CH)chDone(r);else if(RM){var to=RM.to,sd=SEED;RM=false;if(r.pm!=='practice'&&r.mode!=='vs'&&S.e===sd)setTimeout(function(){chMake(r,sd,to)},600)}}
+ if(m==='m'){playStart=0;LT=false}
+ if(LT&&S.s===1&&!S.b&&Date.now()-ltJoin>900){ltJoin=Date.now();sendAs(1,'join')}
  var on_=m==='c'||m==='p'||m==='o';if(document.body.classList.contains('mxon')!==on_){document.body.classList.toggle('mxon',on_);window.dispatchEvent(new Event('resize'))}
  var k=m+(m==='m'?S.s+':'+S.g+':'+S.me+':'+view+':'+(P?P.name:'-'):m==='l'?S.b:m==='r'?(S.r|0):m==='c'?Math.ceil(S.cd/1000):m==='p'?S.g+':'+playId:S.w+':'+S.p1+':'+playId+':'+(S.r|0));
  var md=m==='m'&&view==='lb'?'lb':m;
@@ -634,7 +641,93 @@ function draw(){
  sig=k;mode=md;
  if(m==='m')(view==='lb'?lbview:menu)();else({l:lobby,r:readyView,c:held_()?surface:cd,p:surface,o:over})[m]();if(m==='c'||m==='p')hud()}
 function who(st){var n=st&&st.name;P=n?{name:n}:null;chFetch();pushSync();if(mode==='m'||mode==='o'||mode===''){sig='';draw()}else if(mode==='lb')paintLB()}
+/* ---------- Bluetooth controllers: standard-mapping gamepads through the browser Gamepad API.
+   The first controller to press a button is Player 1, the next is Player 2; tapping the numbers in the header swaps them.
+   With two controllers on one device, "2 players" seats both players here (second client id ID2). Touch keeps working. ---------- */
+var PADC={snake:'D-pad or stick to steer',maze:'D-pad or stick to steer',tron:'D-pad or stick to turn',frogger:'D-pad to hop. A hops forward',
+ pong:'Stick or D-pad up and down',breakout:'Stick or D-pad left and right',invaders:'Stick or D-pad left and right',
+ tetris:'D-pad left and right to move, down to lower. A rotates. B drops',flappy:'A to flap',four:'D-pad left and right. A drops',
+ dino:'A to jump. Down to duck',hockey:'Stick to move your mallet',putt:'Left and right to aim. Up and down for power. A putts',
+ racer:'A or R2 for gas. B or L2 to brake. Stick steers',lander:'A for thrust. Stick moves sideways'};
+function ltRdy(i){if(!S.b||((S.r|0)>>i)&1)return;sendAs(i,'ready');S.r=(S.r|0)|(1<<i);sig='';draw()}
+function ltAgain(i){var r=S.r|0;if((r>>i)&1)return;if(!r)SEED=newSeed();sendAs(i,'again','e='+SEED);S.r=r|(1<<i);sig='';draw()}
+function ltSlots(word){var r=S.r|0;return '<div class="slots">'+[0,1].map(function(i){var on=(r>>i)&1;return '<span class="slot d'+(i+1)+'"><span class="dot d'+(i+1)+(on?' f':'')+'"></span>Player '+(i+1)+' '+(on?'ready':(i===1&&!S.b?'joining':word))+'</span>'}).join('')+'</div>'}
+function ltLeave(v){send('exit');LT=false;CH=null;RM=false;pend=0;S.s=0;S.me=-1;mode='';sig='';view=v;draw()}
+function ltReady(){hint('');var r=S.r|0;
+ h('<div class="center"><div><h2 class="h2">'+title()+': get ready</h2><p class="lead">'+goal()+'</p></div>'+ltSlots('not ready')+(S.b&&r!==3?'<button class="btn primary wide big3" id="rd">Start</button>':'')+'<button class="lk" id="x">Leave game</button></div>');
+ var b=document.getElementById('rd');if(b)b.onclick=function(){ltRdy(0);ltRdy(1)};
+ document.getElementById('x').onclick=function(){ltLeave('games')}}
+function ltOver(){killSurf();hint('');lastTwo=false;var base=gname(),w=S.w,r=S.r|0;
+ h('<div class="center over"><p class="lead">'+title()+' · game over</p><div class="res">'+(w?'<span class="d'+w+'">Player '+w+' wins</span>':'Draw')+'</div>'
+  +(base==='four'?'':'<div class="vs"><span class="d1">'+S.p1+'</span><i>final</i><span class="d2">'+S.p2+'</span></div>')+(r?ltSlots(''):'')
+  +'<div class="duo wide"><button class="btn primary" id="ag"'+(r===3?' disabled':'')+'>Play again</button><button class="btn" id="mn">Change game</button></div><button class="lk big2" id="ex">Exit arcade</button></div>');
+ document.getElementById('ag').onclick=function(){ltAgain(0);ltAgain(1)};
+ document.getElementById('mn').onclick=function(){ltLeave('games')};
+ document.getElementById('ex').onclick=function(){if(L){ltLeave('games');return}send('exit');LT=false;if(window.__arcadeExitFn){S.s=0;S.me=-1;mode='';sig='';view='games';window.__arcadeExitFn();draw()}else location.href='../index.html'}}
+var PAD=(function(){
+ var ok=!!navigator.getGamepads,map={},prev={},sts=[{},{}],raf=0,was=false,el=null,lastT=0,lab='';
+ function list(){try{return navigator.getGamepads()||[]}catch(e){return[]}}
+ function n(){var c=0,k;for(k in map)c++;return c}
+ function freeSlot(){var u={},k;for(k in map)u[map[k]]=1;return u[0]?(u[1]?-1:1):0}
+ function lowest(){var m=9,k;for(k in map)m=Math.min(m,map[k]);return m}
+ function bt(g,i){var b=g.buttons[i];return!!b&&(b.pressed||b.value>.5)}
+ function ax(g,i,neg,pos){if(bt(g,neg))return -1;if(bt(g,pos))return 1;var v=g.axes[i]||0;return Math.abs(v)<.3?0:v}
+ function snap(g){var b=[],i;for(i=0;i<17;i++)b.push(bt(g,i));return{b:b,x:ax(g,0,14,15),y:ax(g,1,12,13)}}
+ function any(c){for(var i=0;i<c.b.length;i++)if(c.b[i])return true;return Math.abs(c.x)>.6||Math.abs(c.y)>.6}
+ function dirOf(c){var X=Math.abs(c.x),Y=Math.abs(c.y);if(X>=Y&&X>.5)return c.x>0?'r':'l';if(Y>.5)return c.y>0?'d':'u';return''}
+ function chips(){if(!was)return;if(!el){var hb=document.querySelector('header.bar');if(!hb)return;el=document.createElement('button');el.type='button';el.className='pads';el.setAttribute('aria-label','Swap controllers');hb.insertBefore(el,hb.querySelector('.nav'));
+   el.addEventListener('click',function(){if(S.s===3||S.s===2)return;var k;for(k in map)map[k]=1-map[k];sts=[sts[1],sts[0]];chips()})}
+  var u={},k;for(k in map)u[map[k]]=1;var flip=!LT&&S.me===1;
+  var t=[0,1].map(function(i){var p=flip?2-i:i+1;return '<i class="pd d'+p+(u[i]?' on':'')+'" role="img" aria-label="Controller '+p+(u[i]?' connected':' off')+'">'+p+'</i>'}).join('');
+  if(t!==lab){lab=t;el.innerHTML=t}}
+ function play(sl,gs,c,p,e,dt){var st=sts[sl],g=gname(),base=g.replace('2',''),now=Date.now();
+  if(st.pid!==playId){st=sts[sl]={pid:playId,pos:base==='pong'?7.5:15.5,col:3,aim:20,pw:40}}
+  function tx(x){sendAs(LT?sl:0,'in',x)}
+  function up(){return c.y<-.5&&!(p.y<-.5)}function dn(){return c.y>.5&&!(p.y>.5)}
+  var d=dirOf(c),pd=dirOf(p),h,v,r;
+  if(base==='snake'||base==='maze'||base==='tron'){if(d&&d!==pd)tx('d='+d);return}
+  if(base==='frogger'){if(d&&d!==pd)tx('d='+d);if(e(0))tx('d=u');return}
+  if(base==='pong'||base==='breakout'||base==='invaders'){var pg=base==='pong',mx=pg?15:31;v=pg?c.y:c.x;
+   if(v)st.pos=Math.max(0,Math.min(mx,st.pos+v*dt*(pg?24:36)));r=Math.round(st.pos);if(r!==st.t&&now-(st.ts||0)>=35){st.t=r;st.ts=now;tx('t='+r)}return}
+  if(base==='tetris'){h=c.x<-.5?'l':c.x>.5?'r':'';if(h){if(h!==st.h){st.h=h;st.hn=now+170;tx('d='+h)}else if(now>=st.hn){st.hn=now+50;tx('d='+h)}}else st.h='';
+   if(c.y>.5){if(now>=(st.dn||0)){st.dn=now+50;tx('d=d')}}else st.dn=0;
+   if(e(0)||e(3)||up())tx('d=u');if(e(1)||e(2))tx('d=x');return}
+  if(base==='flappy'){if(e(0)||e(1)||up())tx('d=u');return}
+  if(base==='four'){h=c.x<-.5?-1:c.x>.5?1:0;if(h&&(h!==st.h||now>=st.hn)){st.hn=now+(h!==st.h?260:150);st.col=Math.max(0,Math.min(6,st.col+h));tx('t='+st.col)}st.h=h;
+   if((e(0)||dn())&&S.s===3&&S.l===gs+1){tx('t='+st.col);tx('d=x')}return}
+  if(base==='dino'){if(e(0)||e(1)||up())tx('d=u');if(c.y>.5){if(now>=(st.dn||0)){st.dn=now+300;tx('d=d')}}else st.dn=0;return}
+  if(base==='hockey'){var lo=gs?16:0,hi=gs?30:14;if(st.x==null){st.x=gs?27:3;st.y=7}
+   if(c.x||c.y){st.x=Math.max(lo,Math.min(hi,st.x+c.x*dt*26));st.y=Math.max(0,Math.min(14,st.y+c.y*dt*26))}
+   v=Math.round(st.x)*16+Math.round(st.y);if(v!==st.v&&now-(st.ts||0)>=40){st.v=v;st.ts=now;tx('v='+v)}return}
+  if(base==='putt'){var mine=S.n<2||S.l===gs+1,ch=false,u=c.y<-.5?1:c.y>.5?-1:0;h=c.x<-.5?-1:c.x>.5?1:0;
+   if(h&&now>=(st.an||0)){st.an=now+(st.ah===h?70:220);st.aim=Math.max(0,Math.min(40,st.aim+h));ch=true}st.ah=h;if(!h)st.an=0;
+   if(u&&now>=(st.pn||0)){st.pn=now+(st.pu===u?45:200);st.pw=Math.max(1,Math.min(63,st.pw+u*2));ch=true}st.pu=u;if(!u)st.pn=0;
+   if(mine&&ch)tx('v='+(st.aim*64+st.pw));if(mine&&e(0))tx('d=x&v='+(st.aim*64+st.pw));return}
+  if(base==='racer'||base==='lander'){var cr=base==='lander',m=0;if(c.b[0]||c.b[7]||(cr&&c.y<-.5))m|=16;if(!cr&&(c.b[1]||c.b[6]))m|=32;if(c.x<-.35)m|=4;else if(c.x>.35)m|=8;
+   if(m!==st.m||(m&&now-(st.ts||0)>250)||(!m&&st.z&&now>=st.z)){if(!m&&st.m)st.z=now+120;else if(!m)st.z=0;st.m=m;st.ts=now;tx('h='+m)}return}}
+ function menuA(sl){if(LT&&(mode==='r'||mode==='l')){ltRdy(sl);return}if(LT&&mode==='o'){ltAgain(sl);return}
+  var b=document.getElementById('gogo')||(mode==='r'?document.getElementById('rd'):null)||(mode==='o'?document.getElementById('ag'):null);if(b&&!b.disabled)b.click()}
+ function run(sl,g,dt){var c=snap(g),p=prev[g.index]||c;prev[g.index]=c;
+  function e(i){return c.b[i]&&!p.b[i]}
+  if(!LT&&sl!==lowest())return; /* outside a two-controller game, one controller plays for this device */
+  var gs=LT?sl:Math.max(0,S.me),pz=document.getElementById('pz');
+  if(pz){if(e(9)||e(0))pauseClose();return}
+  if(e(9)&&SURF&&S.s===3){pauseOpen();return}
+  if(SURF&&(S.s===3||(S.s===2&&held_()))){play(sl,gs,c,p,e,dt);return}
+  if(e(0)||e(9))menuA(sl)}
+ function frame(){raf=0;if(document.hidden)return;var t=Date.now(),dt=Math.min(.05,(t-(lastT||t))/1000),gs=list(),live={},seen=0,i,g,c,f;lastT=t;
+  for(i=0;i<gs.length;i++){g=gs[i];if(!g||g.connected===false)continue;seen++;live[g.index]=1;
+   if(map[g.index]===undefined){c=snap(g);if(any(c)){f=freeSlot();if(f>=0){map[g.index]=f;was=true;sts[f]={};prev[g.index]=c;chips()}}continue}
+   run(map[g.index],g,dt)}
+  for(var k in map)if(!live[k]){delete map[k];delete prev[k];chips()}
+  if(seen)raf=requestAnimationFrame(frame)}
+ function kick(){if(!raf&&ok&&!document.hidden){lastT=0;raf=requestAnimationFrame(frame)}}
+ return{n:n,seen:function(){return was},chips:chips,
+  start:function(){if(!ok)return;window.addEventListener('gamepadconnected',kick);
+   window.addEventListener('gamepaddisconnected',function(ev){var i=ev.gamepad&&ev.gamepad.index;if(map[i]!==undefined){delete map[i];delete prev[i];chips()}});
+   document.addEventListener('visibilitychange',kick);kick()}}})();
 window.__arcadeStart=function(){
+ PAD.start();
  setInterval(function(){if(!document.hidden&&window.__arcadeActive!==false)poll()},500);
  var st=ME.profile();P=st.name?{name:st.name}:null;ME.on(who);ME.device(function(d){DEV=d;flush();pushSync()});poll();draw()};
 document.addEventListener('contextmenu',function(e){e.preventDefault()});

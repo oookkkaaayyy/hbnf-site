@@ -146,3 +146,10 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Relay-only asset push | on the Mac: KEY=$(cat ~/local-roots/work/_mc/.rk); curl -X POST -H "X-K: $KEY" --data-binary @<file> "https://control.hbnightflyers.com/admin/put?p=/<path>" |
 | Admin dashboard icon | local-roots app/public/brand/local-roots-admin-icon.svg and -32/-180/-192/-512.png; /admin-manifest.webmanifest |
 | Phone arcade live (UX overhaul) | Cloudflare hbnf-arcade V ux1x9to4w8 | repo mc_v3/site (PR #650); deploy method: Cloudflare API script PUT with keep_bindings secret_text, patch of live bundle; rollback via Workers version history |
+
+## Bluetooth controllers (2026-12-04)
+| What | Where |
+|---|---|
+| Phone arcade live with controllers | hbnf-arcade c1010682-7753-4f53-bf02-73e3eafdb248, V btpad5x9k2; rollback 1c4c7608-aac5-4b0b-92f6-58b7461a3a8a |
+| Source | hbnf-site mc_v3/site/arcade.js, arcade.css (PR cart/bt-controllers) |
+| Cart (Opal) copy | not yet published; mc_v3/publish.sh from the Mac on cart Wi-Fi |
