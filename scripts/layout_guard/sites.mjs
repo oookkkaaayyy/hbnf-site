@@ -27,6 +27,7 @@ export const SITES = {
       { path: 'messages.html', name: 'messages', scenarios: ['live', 'none'], steps: [{ name: 'base' }, { name: 'tab', clickEach: '.tabs .t' }] },
       { path: 'play/index.html', name: 'arcade', scenarios: ['live', 'nocart'], steps: [{ name: 'gate' }, { name: 'pick', actions: [{ click: '#wc' }, { wait: 600 }] }, { name: 'leaderboard', actions: [{ click: '.hbmp-x' }, { click: '#lbb' }, { wait: 600 }] }, { name: 'launch', actions: [{ click: '#lbk' }, { wait: 400 }, { click: '.cab[data-k="putt"]' }, { wait: 900 }] }] },
       { path: 'play/index.html', name: 'arcade-controllers', scenarios: ['live'], steps: [{ name: 'menu', actions: pads }, { name: 'launch', actions: [{ click: '.cab[data-k="tetris"]' }, { wait: 900 }] }] },
+      { path: 'play/index.html', name: 'arcade-gamebridge', scenarios: ['live'], steps: [{ name: 'menu', actions: [{ wait: 600 }] }, { name: 'launch-2p', actions: [{ click: '.cab[data-k="tetris"]' }, { wait: 900 }] }, { name: 'launch-cpu', actions: [{ click: '#pop [data-x]' }, { wait: 300 }, { click: '.cab[data-k="pong"]' }, { wait: 900 }] }, { name: 'launch-solo-game', actions: [{ click: '#pop [data-x]' }, { wait: 300 }, { click: '.cab[data-k="racer"]' }, { wait: 900 }] }] },
       { path: 'admin/index.html', name: 'admin-nokey', scenarios: ['live'] },
       { path: 'admin/index.html', query: '?guardkey=1', name: 'admin', scenarios: ['live', 'nointernet'] },
       { path: 'classic.html', name: 'classic-redirect', scenarios: ['live'], noLarge: true },

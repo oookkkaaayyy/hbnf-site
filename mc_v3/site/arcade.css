@@ -186,6 +186,7 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 .gwide ul{flex:1;min-width:0;margin:0;padding:0;list-style:none;font-size:max(.8em,12px);line-height:1.35;color:var(--muted)}.gwide b{color:var(--text)}.gwide b.cy{color:#4fd8ff}
 .acts{display:flex;flex-direction:column;gap:.5em;min-width:0}.acts>.btn{min-height:max(3.2em,var(--tap))}
 .acts .duo .btn{height:auto;min-height:max(2.9em,var(--tap));padding:.2em .4em;line-height:1.15}.acts .one{display:grid}
+.gbr{display:flex;flex-direction:column;gap:.35em;min-width:0}.gbr:empty{display:none}.gbh{font-size:.8em;font-weight:700;letter-spacing:.04em;opacity:.75}.gbr .btn{min-height:max(2.9em,var(--tap))}
 .stars{display:flex;gap:.4em;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}.stars .btn{flex:none;height:auto;min-height:var(--tap);white-space:nowrap;border-color:var(--acc)}
 .popc .pn{display:flex;gap:8px;min-width:0}.popc .names:has(.pn){gap:8px}.popc .pn .btn{border-radius:10px}.popc .pn [data-n]{flex:1}.popc .pn .st_{flex:none;width:var(--tap);padding:0;font-size:1.15em;color:var(--acc)}
 .cabpop.launch .mq canvas{max-height:17vh}

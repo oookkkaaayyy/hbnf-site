@@ -378,3 +378,10 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-04: Bluetooth controllers: code in mc_v3/site/arcade.js (PAD module, sendAs/ID2, ltReady/ltOver), styles .pads/.pd/.gpad in arcade.css; test scripts/arcade/pad_test.py (fake gamepads, headless Chromium); guard pages arcade/controllers and mc/arcade-controllers. Deploy method: Cloudflare API patch of the live hbnf-arcade bundle (hash-checked ops, keep_bindings secret_text).
 
 - Hardware 2026-12-04: GameBridge = ELEGOO ESP-WROOM-32 USB-C dev board (3-pack, Amazon 2026-09-25), not yet installed; controllers = MOVONE Switch-style 2-pack (Amazon B0GWH7TCB1, delivered 2026-12-04); Stadia pair also owned (older). Box power reference: Drive HBNF_CART_WIRING_RECORD_2026-11-15 (1_wF0swgJKbo9Ux-JdFRExzygGVdjNsVSPKlrhHLvyEA): Elite fed from a USB pigtail; TOBSUN EA50-5V buck feeds the fused 5 V UV lever.
+
+## GameBridge (2026-12-04)
+- Source, build, tests: hbnf-site mc_v3/gamebridge (README.md). Board: ELEGOO ESP-WROOM-32, static 192.168.77.30, hostname hbnf-gamebridge. Cart client ids 770301, 770302.
+- Endpoints on the board: GET /s (status JSON, CORS), GET /swap, POST /update (basic auth gb:<key>), POST /forget (header X-K).
+- Secrets (names only): GameBridge update key at Mac ~/local-roots/work/gamebridge/.otakey (mode 600) and in board NVS; cart Wi-Fi password provisioned into board NVS namespace gb at flash time.
+- Mac kit: ~/local-roots/work/gamebridge (gamebridge_gb1_merged.bin, gamebridge.ino.bin, flash_gamebridge.sh, provision.py, gb_watch.sh, publish_mc.sh, venv, watch.log, .flashed_<mac> markers).
+- Mission Control: mc_v3/site/arcade.js GB/cbPlay/paintGb; layout guard page mc 'arcade-gamebridge'; mock host 192.168.77.30 in scripts/layout_guard/mocks/mc.mjs.

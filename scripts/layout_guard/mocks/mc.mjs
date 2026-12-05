@@ -39,6 +39,11 @@ export function handler(scn) {
       if (u.pathname === '/hbnf/g') return { json: { s: 0, g: 0, n: 1, a: 0, b: 0, me: -1, p1: 0, p2: 0, w: 0, cd: 0 } };
       return { status: 404, body: '{}', expectFail: true };
     }
+    if (u.hostname === '192.168.77.30') { // GameBridge box (mc_v3/gamebridge): two controllers connected unless the cart is off
+      if (S.cart === false) return { abort: 'connectionrefused', expectFail: true };
+      if (u.pathname === '/s' || u.pathname === '/swap') return { json: { v: 'gb1', c: [1, 1], bat: [200, 180], ids: [770301, 770302], cart: 1, rssi: -52, sent: 0, fail: 0, drop: 0 } };
+      return { status: 404, body: '', expectFail: true };
+    }
     if (u.hostname === 'hbnf-udisc-layout.azworker.workers.dev') {
       if (u.searchParams.get('board')) return { json: { rows: [{ name: 'Andrew', rk: 1, sc: -1, thru: 18 }, { name: 'Maximiliano Fernandez-Hernandez', rk: 2, tie: true, sc: 0, thru: 18 }], done: !!S.done, min: S.done ? 18 : 9, event: 'Test round' } };
       return { type: 'application/json', body: UDISC };

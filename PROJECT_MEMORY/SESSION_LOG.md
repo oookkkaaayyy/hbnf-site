@@ -697,3 +697,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-04 22:55 PT | Claude | Bluetooth controllers (Gamepad API) in mc_v3/site/arcade.js + arcade.css; guard entries 'controllers' (arcade) and 'arcade-controllers' (mc) in sites.mjs; test scripts/arcade/pad_test.py. Deployed phone arcade c1010682 (rollback 1c4c7608). Next: Opal publish 12-05, physical controller test.
 
 2026-12-04 23:25 PT | Claude | Found module (ELEGOO ESP32 GameBridge) and today's controllers (MOVONE Switch-style) via Amazon orders in Chrome and AKS Delta Inbox; layout-neutral A/B mapping deployed (hbnf-arcade 89499a87). Next: GameBridge firmware.
+
+2026-12-04 23:50 PT | Claude | GameBridge gb1 built (mc_v3/gamebridge: firmware, tests, Mac kit) and staged on the Mac with an auto-flash watcher; Mission Control Controllers launch (arcade.js/css, v=129, guard entry arcade-gamebridge, mock 192.168.77.30). Next: 12-05 board plugged in, auto flash, publish, pairing test.
