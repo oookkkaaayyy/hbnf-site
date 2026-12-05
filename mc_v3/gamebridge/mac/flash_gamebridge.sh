@@ -1,15 +1,21 @@
 #!/bin/bash
 # Flash and set up the HBNF GameBridge (ELEGOO ESP32 board on USB-C). Runs on Andrew's Mac.
+# One step: plug the board into the Mac, run this (the watcher runs it automatically).
 # Usage: flash_gamebridge.sh [serial port]   (no port: finds the ESP32 among the USB serial ports)
 # Wi-Fi password: read at flash time from the Opal (if reachable), else from the Mac's own Mission Control
 # bundle, else the Mac keychain. It is passed to the board over USB and never written to the repo or a log.
 set -uo pipefail
-G="$HOME/local-roots/work/gamebridge"; BIN="$G/gamebridge_gb1_merged.bin"; SUM=b097e8b4d1b89ebfe10685c85960439b5c60f1adf6d084c5f8622354ac28ef45
+G="$HOME/local-roots/work/gamebridge"; BIN="$G/gamebridge_merged.bin"; SUM=01f573c1fe971bfc1e02b5c0c7319e3daa31486bbcdb11ad95bdf88421201e7b
 cd "$G" || exit 1
 echo "$SUM  $BIN" | shasum -a 256 -c >/dev/null || { echo "FAIL: firmware image checksum"; exit 1; }
-# esptool (with pyserial) in a private venv
-if [ ! -x "$G/venv/bin/esptool.py" ]; then python3 -m venv "$G/venv" && "$G/venv/bin/pip" -q install esptool==4.8.1 || { echo "FAIL: esptool install"; exit 1; }; fi
-PY="$G/venv/bin/python"; ET=("$PY" -m esptool)
+# Python: the Mac's existing PlatformIO environment (~/pio_venv: Python 3.9 with pyserial). No new venv, nothing installed.
+# esptool 4.8.1 + intelhex ride along as pure-Python source in esptool_vendor (PlatformIO's own esptool package lives
+# on the T7 drive, which is often unplugged).
+PY=""; for c in "$HOME/pio_venv/bin/python" "$(dirname "$(command -v pio 2>/dev/null || echo /x/x)")/python" "$HOME/.platformio/penv/bin/python"; do
+  [ -x "$c" ] && "$c" -c "import serial" 2>/dev/null && { PY="$c"; break; }; done
+[ -n "$PY" ] || { echo "FAIL: PlatformIO Python with pyserial not found"; exit 1; }
+export PYTHONPATH="$G/esptool_vendor"; ET=("$PY" -m esptool)
+"${ET[@]}" version >/dev/null 2>&1 || { echo "FAIL: esptool does not run under $PY"; exit 1; }
 # port: the one that answers as an ESP32
 PORT="${1:-}"
 if [ -z "$PORT" ]; then
@@ -41,4 +47,4 @@ if [ ! -e "$MARK" ]; then "${ET[@]}" --chip esp32 --port "$PORT" --baud 460800 e
 "${ET[@]}" --chip esp32 --port "$PORT" --baud 460800 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq keep --flash_size 4MB 0x0 "$BIN" 2>&1 | tee "$G/esptool_last.log"; [ "${PIPESTATUS[0]}" = 0 ] || { grep -q "Failed to connect" "$G/esptool_last.log" && { echo "NEED_BOOT_BUTTON"; exit 8; }; echo "FAIL: write"; exit 6; }
 touch "$MARK"
 GB_SSID="$SSID" GB_PSK="$PSK" GB_KEY="$KEY" "$PY" "$G/provision.py" "$PORT" || exit 7
-echo "FLASHED gb1 board $MAC"
+echo "FLASHED gb2 board $MAC"

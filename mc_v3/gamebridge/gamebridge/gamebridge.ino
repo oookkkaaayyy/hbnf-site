@@ -13,8 +13,9 @@
 #include <Preferences.h>
 #include "gb_logic.h"
 #include "gb_net.h"
+#include "gb_seats.h"
 
-#define GB_VERSION "gb1"
+#define GB_VERSION "gb2"
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
 
 static Preferences prefs;
@@ -24,6 +25,17 @@ static HTTPUpdateServer updater;
 static gb::Bridge bridge;
 static gb::Net net(bridge, "192.168.77.10", 80);
 static ControllerPtr seat[2] = {nullptr, nullptr};
+static gb::Seats seats;  // player 1 / player 2 by Bluetooth address, kept in flash
+
+static void loadSeats() {
+  uint8_t b[14];
+  if (prefs.getBytes("seats", b, sizeof b) == sizeof b) { memcpy(seats.addr, b, 12); seats.has[0] = b[12]; seats.has[1] = b[13]; }
+}
+static void saveSeats() {
+  if (!seats.dirty) return;
+  uint8_t b[14]; memcpy(b, seats.addr, 12); b[12] = seats.has[0]; b[13] = seats.has[1];
+  prefs.putBytes("seats", b, sizeof b); seats.dirty = false;
+}
 
 // ---------- controllers ----------
 static void leds() {
@@ -31,8 +43,11 @@ static void leds() {
 }
 static void allowPairing() { BP32.enableNewBluetoothConnections(!(seat[0] && seat[1])); }
 static void onConnected(ControllerPtr c) {
-  for (int i = 0; i < 2; i++) if (!seat[i]) { seat[i] = c; leds(); allowPairing(); Serial.printf("GB pad %d %s\n", i + 1, c->getModelName().c_str()); return; }
-  c->disconnect();  // only two players
+  const bool occ[2] = {seat[0] != nullptr, seat[1] != nullptr};
+  const int i = seats.pick(c->getProperties().btaddr, occ);
+  if (i < 0) { c->disconnect(); return; }  // only two players
+  seat[i] = c; saveSeats(); leds(); allowPairing();
+  Serial.printf("GB pad %d %s\n", i + 1, c->getModelName().c_str());
 }
 static void onDisconnected(ControllerPtr c) {
   for (int i = 0; i < 2; i++) if (seat[i] == c) { seat[i] = nullptr; Serial.printf("GB pad %d off\n", i + 1); }
@@ -60,9 +75,9 @@ static void handleStatus() {
            (unsigned long)gb::CID[0], (unsigned long)gb::CID[1], net.ok ? 1 : 0, WiFi.RSSI(), (unsigned long)net.sent, (unsigned long)net.fails, (unsigned long)bridge.out.dropped);
   cors(); web.send(200, "application/json", j);
 }
-static void handleSwap() { ControllerPtr t = seat[0]; seat[0] = seat[1]; seat[1] = t; leds(); handleStatus(); }
+static void handleSwap() { ControllerPtr t = seat[0]; seat[0] = seat[1]; seat[1] = t; seats.swap(); saveSeats(); leds(); handleStatus(); }
 static bool keyOk() { return upKey.length() >= 16 && web.header("X-K") == upKey; }
-static void handleForget() { if (!keyOk()) { web.send(403, "text/plain", "no"); return; } BP32.forgetBluetoothKeys(); web.send(200, "text/plain", "forgot"); }
+static void handleForget() { if (!keyOk()) { web.send(403, "text/plain", "no"); return; } BP32.forgetBluetoothKeys(); seats.clear(); saveSeats(); web.send(200, "text/plain", "forgot"); }
 
 // ---------- USB provisioning: "GBSET\t<ssid>\t<psk>\t<key>" ----------
 static String line;
@@ -78,7 +93,7 @@ static void serialPoll() {
         prefs.putString("ssid", line.substring(6, a)); prefs.putString("psk", line.substring(a + 1, b)); prefs.putString("key", line.substring(b + 1));
         Serial.println("GBOK"); Serial.flush(); delay(200); ESP.restart();
       } else Serial.println("GBERR");
-    } else if (line == "GBFORGET") { BP32.forgetBluetoothKeys(); Serial.println("GBOK"); }
+    } else if (line == "GBFORGET") { BP32.forgetBluetoothKeys(); seats.clear(); saveSeats(); Serial.println("GBOK"); }
     line = "";
   }
 }
@@ -94,6 +109,7 @@ void setup() {
   Serial.begin(115200);
   prefs.begin("gb", false);
   ssid = prefs.getString("ssid", "HBNF-Cart"); psk = prefs.getString("psk", ""); upKey = prefs.getString("key", "");
+  loadSeats();
   Serial.printf("\nGBREADY %s %d\n", GB_VERSION, psk.length() ? 1 : 0);
   WiFi.mode(WIFI_STA); WiFi.setHostname("hbnf-gamebridge"); WiFi.config(kIp, kGw, kMask, kGw); WiFi.setAutoReconnect(true);
   wifiKeep();

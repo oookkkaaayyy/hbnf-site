@@ -157,7 +157,7 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 ## GameBridge (2026-12-04)
 | What | Where |
 |---|---|
-| Firmware gb1 image | repo mc_v3/gamebridge/build/gamebridge_gb1_merged.bin (sha256 b097e8b4d1b89ebfe10685c85960439b5c60f1adf6d084c5f8622354ac28ef45); Mac ~/local-roots/work/gamebridge |
-| OTA app image | build/gamebridge.ino.bin (sha256 43da86e2d6c72a6e2198edfe184dbde35f64a86f00ad1a90ab6bb94e9c337616) |
+| Firmware gb2 image | repo mc_v3/gamebridge/build/gamebridge_merged.bin (sha256 01f573c1fe971bfc1e02b5c0c7319e3daa31486bbcdb11ad95bdf88421201e7b); Mac ~/local-roots/work/gamebridge |
+| OTA app image | build/gamebridge.ino.bin (sha256 c27e0d5646248c7e266da814add5de5ca9228b22ee01162b80b66cc4435e6da1) |
 | Flash and watch | Mac ~/local-roots/work/gamebridge/flash_gamebridge.sh, gb_watch.sh (log watch.log) |
 | Mission Control with Controllers launch | main 654757a (PR 662), Mac work/_mc/mc_src_654757a.tgz; publish pending (watcher runs publish_mc.sh when the cart is reachable) |
