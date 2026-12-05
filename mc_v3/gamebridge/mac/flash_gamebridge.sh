@@ -34,10 +34,11 @@ echo "Wi-Fi password source: $SRC"
 # update key (for future over-the-air updates), kept on the Mac only
 K="$G/.otakey"; [ -s "$K" ] || { (umask 077; openssl rand -hex 16 > "$K"); }; KEY=$(cat "$K")
 # flash: first time erases the whole chip (clears the factory sketch and old pairings)
-MAC=$("${ET[@]}" --chip esp32 --port "$PORT" read_mac 2>/dev/null | awk '/^MAC:/{print $2; exit}')
+MAC=$("${ET[@]}" --chip esp32 --port "$PORT" read_mac 2>&1 | tee "$G/esptool_last.log" | awk '/^MAC:/{print $2; exit}')
+[ -n "$MAC" ] || { grep -q "Failed to connect" "$G/esptool_last.log" && { echo "NEED_BOOT_BUTTON"; exit 8; }; echo "FAIL: board did not answer"; exit 6; }
 MARK="$G/.flashed_${MAC//:/}"
 if [ ! -e "$MARK" ]; then "${ET[@]}" --chip esp32 --port "$PORT" --baud 460800 erase_flash || { echo "FAIL: erase"; exit 5; }; fi
-"${ET[@]}" --chip esp32 --port "$PORT" --baud 460800 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 40m --flash_size 4MB 0x0 "$BIN" || { echo "FAIL: write"; exit 6; }
+"${ET[@]}" --chip esp32 --port "$PORT" --baud 460800 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq keep --flash_size 4MB 0x0 "$BIN" 2>&1 | tee "$G/esptool_last.log"; [ "${PIPESTATUS[0]}" = 0 ] || { grep -q "Failed to connect" "$G/esptool_last.log" && { echo "NEED_BOOT_BUTTON"; exit 8; }; echo "FAIL: write"; exit 6; }
 touch "$MARK"
 GB_SSID="$SSID" GB_PSK="$PSK" GB_KEY="$KEY" "$PY" "$G/provision.py" "$PORT" || exit 7
 echo "FLASHED gb1 board $MAC"
