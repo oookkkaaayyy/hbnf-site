@@ -253,3 +253,6 @@ For saved jobs with a missing description, fetch the supported employer posting 
 
 ## 2026-12-05 14:30 PT Box plan v2 supersedes 13:55 (owner: most elegant, fewest failure points; has spare lever connectors)
 - Old USB UV sockets removed entirely with their wires. New pigtails go straight to terminals, one connection per circuit, no splices: 3-way fused 5 V lever replaced by a 5-way (fuse lead, rim red, bar red, ELEGOO red, one spare); rim black to Aux right column screw 2 (PWM3 IO25); bar black to screw 3 (PWM2 IO26); ELEGOO black to TOBSUN output minus. ELEGOO on top of the owner's stacked controllers, pins in white (never black conductive) foam, antenna end clear.
+
+2026-12-05 14:45 PT | Cart rules | Claude: GP3/PW per-engine flags removed (one rule set everywhere) instead of setting them true; dead qualifying text deleted. Flash verification uses Grand Prix lap state, not the firmware name. | Claude
+2026-12-05 14:50 PT | Cart controllers vibration | Claude (technical): patterns weak motor for dull hits (opponent point, loss), strong motor for sharp ones (own point); full rumble only for lost life and crash; new events replace pending pulses; no vibration toggle yet. MOVONE vibration documentation not found in Drive, AKS sheets by search, PROJECT_MEMORY or the Mac; built to the Bluepad32 Switch rumble driver; physical check with /buzz. | Claude

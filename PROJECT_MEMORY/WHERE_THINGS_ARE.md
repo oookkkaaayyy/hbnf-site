@@ -164,3 +164,12 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Phone arcade live (feel pass) | hbnf-arcade 246f8658 (main 52badf6); Mac work/hbnf-arcade/arcade_worker_52badf6.js; deploy agent/mac_done/pub_52badf6.sh | rollback Cloudflare version 89499a87 |
 | Cart Mission Control | relay and Opal 52badf6; work/_mc/mc_src_52badf6.tgz | Opal rollback work/_mc/opal_backup_pre_52badf6_20261205133511.tgz |
 | Phone arcade and cart (mph) | hbnf-arcade 1709721b, relay and Opal 6ada786; Mac work/hbnf-arcade/arcade_worker_6ada786.js, work/_mc/mc_src_6ada786.tgz | rollback Cloudflare 246f8658; Opal work/_mc/opal_backup_pre_6ada786_20261205135410.tgz |
+
+## 2026-12-05 g164 and gb3 (staged)
+| What | Where |
+|---|---|
+| Cart firmware g164 | Mac work/layers/fw_g164.bin md5 a9a84309d6f71d916270055d7a7f5027 (reports fw "g163"); rollback fw_g163.bin md5 eee184fccc8e55f1f7e739e20b51223a |
+| g164 flash and deploy watcher | Mac work/fl164b_watch.sh, log work/fl164.log, result work/fl164.result; cart backup work/cart_backups/g164_pre_* |
+| Arcade and Mission Control 7451ade | Mac work/hbnf-arcade/arcade_worker_7451ade.js (sha256 62adbec1...815232e), work/_mc/mc_src_7451ade.tgz (sha256 de5750f8...a74666) |
+| GameBridge gb3 | repo branch gamebridge-rumble (PR 676); Mac work/gamebridge/gamebridge_gb3.ino.bin (sha256 91980a5f...6346fd), rollback gamebridge_gb2.ino.bin (c27e0d56...e6da1); watcher gb3_ota_watch.sh, log gb3_ota.log |
+| GameBridge build toolchain | any Linux: arduino-cli + esp32-bluepad32 4.1.0 + pyserial, then mc_v3/gamebridge/build.sh |

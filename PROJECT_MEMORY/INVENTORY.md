@@ -386,3 +386,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Mac kit: ~/local-roots/work/gamebridge (gamebridge_gb1_merged.bin, gamebridge.ino.bin, flash_gamebridge.sh, provision.py, gb_watch.sh, publish_mc.sh, venv, watch.log, .flashed_<mac> markers).
 - Mission Control: mc_v3/site/arcade.js GB/cbPlay/paintGb; layout guard page mc 'arcade-gamebridge'; mock host 192.168.77.30 in scripts/layout_guard/mocks/mc.mjs.
 - 2026-12-05 arcade feel: FX module (sound, haptics) and GMK gesture-mark SVGs in mc_v3/site/arcade.js; flags GP3/GPL/PW (phone engine rules vs cart g163); test scripts/arcade/fx_test.py (records Web Audio notes and vibrate calls); guard pages arcade pause-sheet, pad-breakout-serve; guard overlay rule layer() in scripts/layout_guard/checks.js.
+- 2026-12-05 GameBridge gb3: gamebridge/gb_rumble.h (vibration decisions), test/rumble_test.cpp; endpoints GET /buzz?p=1|2, /s field rb. Status struct now carries p1, p2, w.
