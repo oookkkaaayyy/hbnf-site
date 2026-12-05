@@ -173,3 +173,5 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 2026-12-04 15:51 PT | Good Work owner objective requires Home to surface applications needing action. Execution decision: add a narrow, read-only, member-guarded D&U RPC that exposes application status without private document contents; no account or job rows changed.
 2026-12-04 15:42 PT | Good Work execution decision: publish v139 after local tests to make Home application status and saved-listing context visible; retain v138 as rollback until live checks. No user account, application, or job row was changed by the release.
 2026-12-04 15:42 PT | Good Work release decision: immediately restored Site v138 after live v139 Jobs crash. Source cause was a missing preview parameter in Jobs component. A corrected release requires fresh deployment and browser verification.
+
+- 2026-12-04 17:35 PT | Andrew: separate own visits from visits by day, non-actionable attention items removed, wants depth/UX. Decision: owner-free totals from Dec 4, faded history, alerts only for actionable live items.
