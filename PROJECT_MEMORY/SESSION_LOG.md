@@ -708,3 +708,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-05 14:10 PT | Claude | Arcade 52badf6 live (246f8658); cart Opal/relay on 52badf6 via GameBridge watcher; mph change; 69 old builds deleted.
 2026-12-05 14:20 PT | Claude | 6ada786 live on phone arcade (1709721b) and cart (relay + Opal verified).
 2026-12-05 14:15 PT | Claude | g164 build started on the Mac; vibration request recorded; handoff.
+2026-12-05 14:50 PT | Claude | PR 675 merged (7451ade, gate passed); g164 flash plus arcade and Mission Control deploy staged as a Mac watcher; GameBridge gb3 vibration built and tested (PR 676 on 666), OTA watcher staged.
