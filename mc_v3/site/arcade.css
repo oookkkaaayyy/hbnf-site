@@ -107,7 +107,7 @@ html body .lbg .t,html body .lbs .t,html body .lbg button{white-space:nowrap;ove
 .small:empty{display:none}
 .lbs{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fit,minmax(4.4em,1fr))}
 .lbs.six{grid-template-columns:repeat(3,minmax(0,1fr))}
-.hud{position:absolute;left:max(.9em,env(safe-area-inset-left));top:max(1.1em,env(safe-area-inset-top));right:6em;display:flex;flex-wrap:wrap;gap:.2em 1.1em;font-weight:700;font-size:1.35em;font-variant-numeric:tabular-nums;color:#e6d6bd;pointer-events:none}
+.hud{position:absolute;left:max(.9em,env(safe-area-inset-left));top:max(1.1em,env(safe-area-inset-top));right:calc(7.6em + env(safe-area-inset-right));display:flex;flex-wrap:wrap;gap:.2em 1.1em;font-weight:700;font-size:1.35em;font-variant-numeric:tabular-nums;color:#e6d6bd;pointer-events:none}
 .hud .d1{color:#78a0aa}
 .hud .d2{color:#c47c4a}
 /* challenges popup and press-and-hold controls */
@@ -161,7 +161,7 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 
 /* gesture marks: faint, never touchable */
 .gm{position:absolute;left:0;right:0;bottom:0;top:5.2em;pointer-events:none;color:#93714f;font-size:1.5em}
-.gm i{position:absolute;font-style:normal;line-height:1}
+.gm i{position:absolute;font-style:normal;line-height:0;display:block}.gm svg{display:block}
 .gm .g-u{top:8%;left:50%;transform:translateX(-50%)}.gm .g-d{bottom:8%;left:50%;transform:translateX(-50%)}
 .gm .g-l{left:6%;top:50%;transform:translateY(-50%)}.gm .g-r{right:6%;top:50%;transform:translateY(-50%)}
 .gm .g-o,.gm .g-t{left:50%;top:50%;transform:translate(-50%,-50%)}
@@ -205,6 +205,7 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 .qx.h{color:#e6d6bd}
 .pz{max-width:22em;align-items:stretch;text-align:center}
 .pz .lbt{font-size:1.3em}
+.pz .snd{align-self:center;min-height:var(--tap);background:transparent;border-color:transparent;opacity:.8}.pz .snd[aria-pressed="false"]{opacity:.55}
 
 .grules{display:grid;gap:4px;margin:.5em 0;text-align:left}
 .grules span{display:block}
@@ -238,3 +239,4 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 .pd{display:inline-grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;border:2px dashed currentColor;font-style:normal;font-weight:700;font-size:.85em;line-height:1;opacity:.4}
 .pd.on{border-style:solid;opacity:1;background:rgba(255,255,255,.06)}
 .gpad{margin:.35em 0 0;font-size:.82em;font-size:max(.82em,12px)}
+.hud .cue{flex:0 0 100%;font-size:.85em;color:#e6d6bd;opacity:.85;animation:cue 1.6s ease-in-out infinite}@keyframes cue{50%{opacity:.4}}

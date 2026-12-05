@@ -701,3 +701,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-04 23:35 PT | Claude | GameBridge gb1 built (mc_v3/gamebridge: firmware, tests, Mac kit) and staged on the Mac with an auto-flash watcher; Mission Control Controllers launch (arcade.js/css, v=129, guard entry arcade-gamebridge, mock 192.168.77.30). Next: 12-05 board plugged in, auto flash, publish, pairing test.
 2026-12-04 23:50 PT | Claude | GameBridge kit hardened (LaunchAgent watcher, boot smoke test, BOOT prompt, Opal-ping before joining HBNF-Cart); Mac dry run clean.
 - 2026-12-05 09:22 PT: Disk IO test result: 12-05 about 4.1 MB/s (under 5), 0 FAIL, no stall; verdict deferred to after the 12-08 round; check scheduled 12-09 09:20 PT; analyzer copied to Mac work/_mc/db_analyze.py.
+
+2026-12-05 11:50 PT | Claude | Arcade feel pass: sound/haptics, Grand Prix 3 laps no qualifying, Pong to 7, SVG gesture marks, serve cue, HUD/Pause overlap fixed and guard rule closed (PR 668). Next: deploy, Opal publish with cart on, g164 for cart parity.
