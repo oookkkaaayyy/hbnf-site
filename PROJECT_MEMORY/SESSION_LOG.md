@@ -706,3 +706,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 
 2026-12-05 13:40 PT | Claude | Verified GameBridge gb2 flash and Mission Control 52badf6 publish from the Mac watcher logs; sent owner install and pairing steps.
 2026-12-05 14:10 PT | Claude | Arcade 52badf6 live (246f8658); cart Opal/relay on 52badf6 via GameBridge watcher; mph change; 69 old builds deleted.
+2026-12-05 14:20 PT | Claude | 6ada786 live on phone arcade (1709721b) and cart (relay + Opal verified).
