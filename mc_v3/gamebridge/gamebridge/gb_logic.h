@@ -39,7 +39,7 @@ inline bool jsonInt(const char* j, const char* k, int& v) {
 inline bool parseStatus(const char* body, Status& S) {
   const char* j = strchr(body, '{'); if (!j) return false;
   Status t; if (!jsonInt(j, "s", t.s) || !jsonInt(j, "g", t.g) || !jsonInt(j, "me", t.me)) return false;
-  jsonInt(j, "n", t.n); jsonInt(j, "l", t.l); jsonInt(j, "b", t.b); jsonInt(j, "r", t.r);
+  jsonInt(j, "n", t.n); jsonInt(j, "l", t.l); jsonInt(j, "b", t.b); jsonInt(j, "r", t.r); jsonInt(j, "p1", t.p1); jsonInt(j, "p2", t.p2); jsonInt(j, "w", t.w);
   const char* pe = strstr(j, "\"e\":"); if (pe) t.e = (uint32_t)strtoul(pe + 4, nullptr, 10);
   S = t; return true;
 }
