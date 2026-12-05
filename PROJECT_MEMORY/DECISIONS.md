@@ -199,3 +199,7 @@ Andrew reported repeated sign-in link prompts after frontend updates. Existing S
 
 ## 2026-12-04 | Good Work
 Andrew requested completion of the full Good Work product-quality pass without sacrificing scope. Published v143 after live review caught interview examples leaking into unrelated question guidance; suggested outlines and “Relevant experience” now require question-matched profile evidence. Verified on the live signed-in role guide. Existing scope limitations remain recorded in the ledger.
+
+
+## 2026-12-04 | Good Work verification supplement
+Further read-only production QA after v143: signed-in owner People view shows last activity/search/document activity, daily email state, setup completion, and account access for four accounts; 390px Chrome views of Home, Jobs, Preferences, résumé editor, and People dashboard fit without horizontal overflow. No forms were saved and no account/job/activity data changed. Native iPhone Safari, new registration, and failed-network/save/generation scenarios remain unavailable or unperformed.
