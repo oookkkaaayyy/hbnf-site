@@ -365,3 +365,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 
 - Good Work Site v143 saved version: `appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_20a17df50e94819180a95e646291dbc8`; deployment `appgdep_6b138bccf61c81919432cdb5ca93b95e`; source `fd52c967cc615525d04c49b9357de196cca08d97`; rollback v142 saved version `appgprj_6b089e02a9f48191b46d5b0c4a314d4d~appgver_cf22bfffbe588191833800af6a553b3b`.
 - Good Work `becca-site/content-engine.js`: question-matched interview evidence helper `interviewProfileEvidence`; regression tests in `content-engine.test.js`.
+
+- Good Work v143 QA supplement: 390px Chrome live views verified for Home, Jobs, Preferences, résumé editor, and owner People dashboard; no horizontal overflow. Read-only owner metrics include activity, search, document activity, daily email, setup, and access.
