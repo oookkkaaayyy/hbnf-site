@@ -364,3 +364,5 @@ Frontend release `f0155251493dbdd5063f4d9e141be1dac66c88a3`, saved version `appg
 - 2026-12-04 19:00 PT Arcade UX overhaul DEPLOYED to hbnf-arcade (V ux1x9to4w8), live files verified identical to repo (PR #650). Open: Opal arcade.js copy; Andrew's phone test of Pause, racer messages, challenge share and landing.
 - 2026-12-04 19:10 PT Arcade briefing made succinct and deployed (V ux2x9u2tj8); live equals repo. Opal copy still pending.
 - 2026-12-04 19:25 PT Arcade plain-language instructions DEPLOYED (V ux3x9umgau); live arcade.js identical to repo. Opal copy pending.
+
+- 2026-12-04 arcade deployed to hbnf-arcade (V ux5x9ve8ru): Grand Prix lap progress bar plus all-games audit (HUD labels, First-to targets, game-over reasons, unit fixes). Live arcade.js and arcade.css verified byte-identical to repo. Opal copy still pending until Andrew is home 2026-12-05.

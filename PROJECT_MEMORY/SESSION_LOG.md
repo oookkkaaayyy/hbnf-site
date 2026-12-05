@@ -676,3 +676,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-04 19:00 PT: arcade deploy done via Cloudflare API patch (wrangler lacks token on Mac VM; use API route next time). Verified live equals repo.
 - 2026-12-04 19:25 PT: plain-language game instructions deployed via Cloudflare API patch.
 2026-12-04 20:43 PT | Good Work v140 deployed succeeded, source 4d8bde7490bfde9df9e3d64a791e5d39dbb0ccd8, deployment appgdep_6b13885b9c588191a34ea55d33cb73c0. Live checks pending.
+
+- 2026-12-04 late: lap bar (#656) and games audit deployed live as ux5x9ve8ru with Andrew's approval; verified identical. Real-phone test of Pause, racer messages, lap bar, challenge text and new instructions still outstanding.

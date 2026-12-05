@@ -91,7 +91,7 @@ function showSaved(j){var el=document.getElementById('sv');if(!el)return;
 /* ---------- menu ---------- */
 var pend=0,pendT=0;
 function newSeed(){return 1+Math.floor(Math.random()*4294967000)}
-function open(k,solo,pm,seed){RL=-1;PM=pm||'play';lastTwo=false;SEED=seed||newSeed();if(!seed){CH=null;RM=false}CHR=null;send('open','g='+k+(solo?'&s=1':'')+'&e='+SEED);var nm=k.replace('2','');for(var i=0;i<GAMES.length;i++)if(GAMES[i].k===nm){nm=GAMES[i].n;break}
+function open(k,solo,pm,seed){RL=-1;BK.x=0;BK.w=1;PM=pm||'play';lastTwo=false;SEED=seed||newSeed();if(!seed){CH=null;RM=false}CHR=null;send('open','g='+k+(solo?'&s=1':'')+'&e='+SEED);var nm=k.replace('2','');for(var i=0;i<GAMES.length;i++)if(GAMES[i].k===nm){nm=GAMES[i].n;break}
  pend=Date.now();hint('');mode='x';sig='';
  h('<div class="center"><p class="lead">Starting '+nm+'</p><div class="spin"></div></div>');
  clearTimeout(pendT);pendT=setTimeout(function(){if(pend&&S.s===0){pend=0;mode='';sig='';draw();hint('Couldn’t start. Try again.')}},4000)}
@@ -520,12 +520,14 @@ function quit(){ // finish the round now: a solo score still counts, then the ma
 
 /* ---------- results ---------- */
 var CR=null;
+function endWhy(b){var t={snake:'You bit your own tail',tetris:'The stack reached the top',flappy:'You hit a pipe or the ground',dino:'You hit an obstacle',maze:'Out of lives',lander:'Out of ships',frogger:'Out of frogs',invaders:'Out of bases, or the invaders landed',putt:'All 10 putts done',
+  breakout:S.w===1?'Both walls cleared':'Out of balls',racer:(S.l|0)===0?'Missed the 73 s qualifying time':(S.x|0)>0?'Race finished':'Time ran out'}[b];return t?'<div class="small">'+t+'</div>':''}
 function over(){
  killSurf();hint('');
  var base=gname(),n=S.n,me=Math.max(0,S.me),cpu=!!DUEL[base]&&n===1,prac=PM==='practice',head,sub='',two=n>1;lastTwo=two;
  if(two||cpu){var win=S.w===0?0:(cpu?(S.w===1?1:-1):(S.w===me+1?1:-1));head=win===0?'Draw':win>0?'You win':'You lose';
   sub=base==='four'?'':'<div class="vs"><span class="d1">'+(cpu?S.p1:(me===0?S.p1:S.p2))+'</span><i>'+(cpu?'you vs CPU':'final')+'</i><span class="d2">'+(cpu?S.p2:(me===0?S.p2:S.p1))+'</span></div>'}
- else{head='Score '+S.p1;sub=(base==='racer'?'<div class="small">'+((S.l|0)===0?'Missed the 73 s qualifying time':(S.x|0)>0?'Race finished':'Time ran out')+'</div>':'')+'<div class="small">'+({snake:'apples',breakout:'bricks',tetris:'points',flappy:'pipes',dino:'cacti',putt:'putts made'}[base]||'points')+'</div>'}
+ else{head='Score '+S.p1;sub=endWhy(base)+'<div class="small">'+({snake:'apples',tetris:'points',flappy:'pipes',dino:'obstacles',putt:'putts made'}[base]||'points')+'</div>'}
  var r=S.r|0,mine=(r>>me)&1,theirs=(r>>(1-me))&1,oth=me===0?'Player 2':'Player 1';
  var again=two?(mine?'<button class="btn primary" id="ag" disabled>Waiting for '+oth+'…</button>':'<button class="btn primary" id="ag">'+(theirs?'Rematch: '+oth+' is ready':'Play again')+'</button>'):'<button class="btn primary" id="ag">Play again</button>';
  var chal=!!CH&&!two,can=!chal&&canChallenge(CR);
@@ -594,6 +596,7 @@ if(L){var HM=document.getElementById('home');if(HM)HM.onclick=function(e){e.prev
  try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(function(){chLand(m[1].toUpperCase())},300)})();
 
 /* ---------- state machine ---------- */
+var BK={x:0,w:1};function brkWall(){if(S.s!==3){BK.x=0;BK.w=1}else{if((S.x|0)<BK.x)BK.w=2;BK.x=S.x|0}return BK.w}
 var RL=-1,tT=0,LP={l:-1,t:0,pos:0};
 /* lap progress: the engine does not report it, so integrate the reported speed (km/h to track units per second); the lap is 4400 units */
 function lapPct(){var now=Date.now();if(S.s!==3){LP.l=-1;return 0}
@@ -607,10 +610,12 @@ function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hu
  if(b==='racer')racerNote();
  if(b==='four')t=(S.l===Math.max(0,S.me)+1?'<span class="d'+(S.l|0)+'">Your turn</span>':'<span class="d'+(S.l|0)+'">'+(S.n>1?'Player '+(S.l|0):'CPU')+'</span>');
  else if(b==='putt')t=S.n>1?'<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">P2 '+(S.p2|0)+'</span><span class="d'+(S.l|0)+'">'+(S.l===Math.max(0,S.me)+1?'Your putt':'Waiting')+'</span>':'<span>Putt '+Math.min(10,(S.x|0)+1)+' of 10</span><span>Made '+(S.p1|0)+'</span>';
- else if(S.n>1||DUEL[b])t='<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>';
+ else if(S.n>1||DUEL[b])t='<span class="d1">'+(S.n>1?'P1 ':'You ')+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>'+({pong:'<span class="sm">First to 11</span>',tron:'<span class="sm">First to 3</span>',hockey:'<span class="sm">First to 7</span>'}[b]||'');
  else if(b==='racer')t=(S.l?'<span>Race · lap '+S.l+' of 4</span><span>Time left '+(S.x|0)+'</span>':'<span>Qualifying</span><span>Lap time '+Math.max(0,90-(S.x|0))+' of 73</span>')+'<span>'+(S.p2|0)+' km/h</span><span>Score '+(S.p1|0)+'</span>'+(L?'<span class="lapp" role="progressbar" aria-label="Lap progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+lapPct()+'"><i style="width:'+lapPct()+'%"></i><b>Finish</b></span>':'');
  else if(b==='maze')t='<span>Score '+(S.p1|0)+'</span><span>Level '+(S.x|0)+'</span><span>Lives '+(S.l|0)+'</span>';
- else t='<span>Score '+(S.p1|0)+'</span>'+(b==='tetris'?'<span>Lines '+(S.x|0)+'</span>':b==='frogger'||b==='invaders'||b==='breakout'||b==='lander'?'<span>Lives '+(S.l|0)+'</span>':'');
+ else t='<span>Score '+(S.p1|0)+'</span>'+({tetris:'<span>Lines '+(S.x|0)+'</span><span>Level '+Math.floor((S.x|0)/10)+'</span>',
+  frogger:'<span>Frogs '+(S.l|0)+'</span><span>Round '+(S.x|0)+'</span>',invaders:'<span>Bases '+(S.l|0)+'</span><span>Wave '+(S.x|0)+'</span>',
+  lander:'<span>Ships '+(S.l|0)+'</span><span>Level '+((S.x|0)+1)+'</span>',breakout:'<span>Balls '+(S.l|0)+'</span><span>Wall '+brkWall()+' of 2</span>'}[b]||'');
  if(el.innerHTML!==t)el.innerHTML=t}
 function draw(){
  hud();
