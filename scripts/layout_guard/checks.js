@@ -105,7 +105,10 @@ export function collect(cfg) {
 
   // floating overlays (position:fixed launchers/FABs) sit above scrolling content by design; reach() verifies content can scroll clear of them
   const fixedUp = (e) => { for (let a = e; a && a !== document.documentElement; a = a.parentElement) { const cs2 = getComputedStyle(a), ps = cs2.position; if (ps === 'fixed' || ps === 'sticky' || (ps === 'absolute' && cs2.pointerEvents === 'none')) return a; } return null; };
-  const floatsOver = (a, b) => { const fa = fixedUp(a), fb = fixedUp(b); return fa !== fb; };
+  // a click-through absolute layer (game HUD, labels over a picture) still shares its container with the controls next to it,
+  // so it resolves to the container's layer; only fixed or sticky layers truly float over the page (2026-12-05: HUD text under Pause was missed)
+  const layer = (e) => { let f = fixedUp(e); while (f && getComputedStyle(f).position === 'absolute') f = fixedUp(f.parentElement); return f; };
+  const floatsOver = (a, b) => layer(a) !== layer(b);
   // ---------- 1. text overlapping interactive / other text
   const seen = new Set();
   for (const t of texts) {

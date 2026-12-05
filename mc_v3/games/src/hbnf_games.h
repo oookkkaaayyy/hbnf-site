@@ -70,7 +70,7 @@ class Snake : public Game {
 // walls; paddles cannot reach the top or bottom row (circuit gap); 1.5 s serve delay, served toward the player who missed at the vertical speed it left with.
 // Matrix scale: ball crosses the 30 free columns in about 2.2 s at the start; paddle 3 of 16 rows (original ~6%, not representable); full paddle travel 0.8 s.
 class Pong : public Game {
-  static constexpr int PH=3; static constexpr float PADSPD=17.0f; static constexpr int WINPTS=11;
+  static constexpr int PH=3; static constexpr float PADSPD=17.0f; static constexpr int WINPTS=7; // first to 7 (owner 2026-12-05: shorter rounds; Atari Pong played to 11)
   float y1_,y2_; float bx_,by_,vy_; int8_t dir_; uint8_t s1_,s2_,hits_; uint32_t acc_; int32_t wait_; bool over_; Rng rng_; int8_t in1_,in2_; bool h2_=false; float aiErr_;
   int32_t flash_=0; uint8_t conceded_=0; bool pointPause_=false; float tx_[5],ty_[5]; uint8_t tn_=0; uint32_t tacc_=0;
   float speedMul() const { return hits_>=12?2.0f:(hits_>=8?1.6f:(hits_>=4?1.3f:1.0f)); }
@@ -665,7 +665,7 @@ class Moto : public Game {
 // Grand-prix racer (pseudo-3D). Qualifying lap sets the grid (seven rivals, bonus by lap time), then a four-lap race against the clock
 // with extended time each lap; two gears, grass, puddles, rival cars and roadside signs; points for distance, passes and time left.
 class Racer : public Game {
-  static constexpr int NC=6; static constexpr float LAP=4400.0f;
+  static constexpr int NC=6, LAPS=3; static constexpr float LAP=4400.0f;
   struct Car { float z, x, v; bool passed; };
   Car c_[NC]; float pos_, v_, x_, skid_; uint8_t held_, lap_, grid_, stage_; bool high_, over_; uint32_t acc_, timeLeft_, lapMs_, crash_, banner_, score_; float meters_; Rng rng_;
   static float curveAt(float p){ static const struct { uint16_t len; int8_t c; } S[12]={{600,0},{300,3},{250,0},{350,-4},{200,0},{300,5},{500,0},{250,-2},{300,0},{400,-5},{350,2},{600,0}};
@@ -681,10 +681,10 @@ class Racer : public Game {
       grid_=0; for(int i=0;i<8;i++) if(lapMs_<=lim[i]){ grid_=(uint8_t)(i+1); add(bonus[i]); break; }
       if(!grid_){ over_=true; return; }
       const float p=pos_; startLap(1); (void)p; timeLeft_=90000; for(int i=0;i<NC;i++) spawn(c_[i],i<grid_-1?14.0f+i*14.0f:150.0f+i*160.0f); return; }
-    lapMs_=0; if(lap_>=4){ add(200u*(timeLeft_/1000u)); stage_=2; over_=true; return; }
+    lapMs_=0; if(lap_>=LAPS){ add(200u*(timeLeft_/1000u)); stage_=2; over_=true; return; }
     lap_++; timeLeft_+=65000; }
  public:
-  void reset(uint32_t seed) override { rng_.s=seed?seed:1; score_=0; over_=false; acc_=0; held_=0; grid_=0; startLap(0); timeLeft_=90000; }
+  void reset(uint32_t seed) override { rng_.s=seed?seed:1; score_=0; over_=false; acc_=0; held_=0; grid_=5; startLap(1); timeLeft_=90000; for(int i=0;i<NC;i++) spawn(c_[i],i<grid_-1?14.0f+i*14.0f:150.0f+i*160.0f); } // no qualifying (owner 2026-12-05): race from 5th on the grid, 3 laps
   void input(const Input& in) override { held_=in.held; if(in.dirSet){ if(in.dir==DROP) high_=!high_; else if(in.dir==UP) high_=true; else if(in.dir==DOWN) high_=false; } }
   void step(uint32_t dt) override { if(over_) return; acc_+=dt;
     while(acc_>=16&&!over_){ acc_-=16; const float d=0.016f;
