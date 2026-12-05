@@ -153,3 +153,11 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Phone arcade live with controllers | hbnf-arcade c1010682-7753-4f53-bf02-73e3eafdb248, V btpad5x9k2; rollback 1c4c7608-aac5-4b0b-92f6-58b7461a3a8a |
 | Source | hbnf-site mc_v3/site/arcade.js, arcade.css (PR cart/bt-controllers) |
 | Cart (Opal) copy | not yet published; mc_v3/publish.sh from the Mac on cart Wi-Fi |
+
+## GameBridge (2026-12-04)
+| What | Where |
+|---|---|
+| Firmware gb1 image | repo mc_v3/gamebridge/build/gamebridge_gb1_merged.bin (sha256 b097e8b4d1b89ebfe10685c85960439b5c60f1adf6d084c5f8622354ac28ef45); Mac ~/local-roots/work/gamebridge |
+| OTA app image | build/gamebridge.ino.bin (sha256 43da86e2d6c72a6e2198edfe184dbde35f64a86f00ad1a90ab6bb94e9c337616) |
+| Flash and watch | Mac ~/local-roots/work/gamebridge/flash_gamebridge.sh, gb_watch.sh (log watch.log) |
+| Mission Control with Controllers launch | branch cart/gamebridge-gb1; publish pending (watcher runs publish_mc.sh when the cart is reachable) |
