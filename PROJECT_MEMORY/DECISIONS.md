@@ -214,3 +214,6 @@ Andrew explicitly authorized independent recovery using Sites, Chrome, ChatGPT, 
 
 ## 2026-12-04 | Good Work v146 document quality
 Andrew rejected narrow symptom fixes after showing that the live résumé copied first-person Preferences text into Relevant Skills, lacked a professional summary, and used excessive bullet spacing. The document system now treats Preferences as evidence inputs, generates employer-facing categories and summary prose from supported experience, and keeps user-edited document overrides distinct. Broader experience selection uses remaining one-page space; résumé export writes compact bullet glyphs instead of a large numbering tab gap. Live Oula PDF was inspected before completion; no unsupported healthcare qualification was added.
+
+## 2026-12-04 | Good Work v147 posting context
+For saved jobs with a missing description, fetch the supported employer posting on detail open and use its readable text for job review and document tailoring. Preserve existing descriptions and user edits, retain the existing signed-in reader and supported source guard. Andrew requested a comprehensive document system pass; live Oula readback of this final integration is pending because Chrome automation detached.
