@@ -674,3 +674,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-04 evening: dashboard term help (#458); arcade UX overhaul code complete (arcade.js/css, phone/local.js), staged on Mac as arcade_worker_ux1.js, deploy blocked pending approval.
 - 2026-12-04 19:00 PT: arcade UX overhaul deployed to hbnf-arcade; verified assets live (pause, rules, hold fix). Owner to test pause and challenge link on phone; Opal arcade.js deploy pending.
 - 2026-12-04 19:00 PT: arcade deploy done via Cloudflare API patch (wrangler lacks token on Mac VM; use API route next time). Verified live equals repo.
+- 2026-12-04 19:25 PT: plain-language game instructions deployed via Cloudflare API patch.
