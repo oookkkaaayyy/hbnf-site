@@ -161,3 +161,5 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | OTA app image | build/gamebridge.ino.bin (sha256 43da86e2d6c72a6e2198edfe184dbde35f64a86f00ad1a90ab6bb94e9c337616) |
 | Flash and watch | Mac ~/local-roots/work/gamebridge/flash_gamebridge.sh, gb_watch.sh (log watch.log) |
 | Mission Control with Controllers launch | main 654757a (PR 662), Mac work/_mc/mc_src_654757a.tgz; publish pending (watcher runs publish_mc.sh when the cart is reachable) |
+| Phone arcade live (feel pass) | hbnf-arcade 246f8658 (main 52badf6); Mac work/hbnf-arcade/arcade_worker_52badf6.js; deploy agent/mac_done/pub_52badf6.sh | rollback Cloudflare version 89499a87 |
+| Cart Mission Control | relay and Opal 52badf6; work/_mc/mc_src_52badf6.tgz | Opal rollback work/_mc/opal_backup_pre_52badf6_20261205133511.tgz |
