@@ -163,3 +163,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Mission Control with Controllers launch | main 654757a (PR 662), Mac work/_mc/mc_src_654757a.tgz; publish pending (watcher runs publish_mc.sh when the cart is reachable) |
 | Phone arcade live (feel pass) | hbnf-arcade 246f8658 (main 52badf6); Mac work/hbnf-arcade/arcade_worker_52badf6.js; deploy agent/mac_done/pub_52badf6.sh | rollback Cloudflare version 89499a87 |
 | Cart Mission Control | relay and Opal 52badf6; work/_mc/mc_src_52badf6.tgz | Opal rollback work/_mc/opal_backup_pre_52badf6_20261205133511.tgz |
+| Phone arcade and cart (mph) | hbnf-arcade 1709721b, relay and Opal 6ada786; Mac work/hbnf-arcade/arcade_worker_6ada786.js, work/_mc/mc_src_6ada786.tgz | rollback Cloudflare 246f8658; Opal work/_mc/opal_backup_pre_6ada786_20261205135410.tgz |

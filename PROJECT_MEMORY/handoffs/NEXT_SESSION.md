@@ -2,7 +2,7 @@
 
 ## Live state
 - Cart firmware g163 (rollback fw_g161.bin). Relay and Opal Mission Control 21563ab (Opal rollback work/_mc/opal_backup_pre_21563ab_20261203201632.tgz). Router usage cuts installed (agent idle 300 s, cart bridge and telemetry off, relay 45 s idle). Opal hold LIFTED 12-03 20:21; do not re-run cart_update_g163.sh or cart_router_usage.sh. Opal uplink address 192.168.68.87.
-- hbnf-arcade 246f8658 (main 52badf6, arcade feel pass), rollback Cloudflare version 89499a87; deploy via Mac runner wrangler (agent/mac_inbox). Cart relay and Opal on 52badf6 (Opal rollback work/_mc/opal_backup_pre_52badf6_20261205133511.tgz). hbnf v441 5d2dc545 (rollback 1fedce2a). hbnf crons: "* 0-7 * * WED", "* 23 * * TUE", "0 18 * * *" (UTC).
+- hbnf-arcade 1709721b (main 6ada786: feel pass + mph), rollback Cloudflare version 246f8658; deploy via Mac runner wrangler (agent/mac_inbox). Cart relay and Opal on 6ada786 (Opal rollback work/_mc/opal_backup_pre_6ada786_20261205135410.tgz). hbnf v441 5d2dc545 (rollback 1fedce2a). hbnf crons: "* 0-7 * * WED", "* 23 * * TUE", "0 18 * * *" (UTC).
 - Supabase HBNF: Disk IO budget at 0 percent (12-04 01:20 PT); not fixed; see DISK_IO_20261204.md. Uptime since 2026-12-02 19:45 UTC. Mac recorder STOPPED 12-04 04:41 UTC.
 - Supabase cron (HBNF): hbnf-glow-autoclose */5, hbnf-hourly-checks :07, cron log cleanup 09:17 UTC, daily backup 10:05 UTC, ingest catch-up Wed 05,06 UTC. hbnf-matrix-live-cycle exists only in Matrix event mode.
 
