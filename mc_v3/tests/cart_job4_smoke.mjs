@@ -46,15 +46,12 @@ try {
     return route.abort();
   });
   const page = await ctx.newPage();
-  page.on('response', async r => {
+  page.on('response', r => {
     const u = new URL(r.url());
-    if (u.hostname === host) {
-      served.set(u.pathname, r.status());
-      if (allowed.has(u.pathname) && r.ok()) { try { payload[u.pathname] = await r.json(); } catch {} }
-    }
+    if (u.hostname === host) served.set(u.pathname, r.status());
   });
   await page.goto(origin + '/', { waitUntil: 'domcontentloaded', timeout: 15000 });
-  await page.waitForFunction(() => document.querySelectorAll('canvas[data-art]').length === 15 && Array.from(document.querySelectorAll('canvas[data-art]')).every(c => c._f && window.HBArt[c.dataset.art]), { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelectorAll('canvas[data-art]').length === 15 && Array.from(document.querySelectorAll('canvas[data-art]')).every(c => c._f && window.HBArt[c.dataset.art]), null, { timeout: 15000 });
   const painted = await page.locator('canvas[data-art]').evaluateAll(cs => cs.filter(c => {
     const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
     for (let i = 0; i < d.length; i += 4) if (d[i] || d[i+1] || d[i+2]) return true;
@@ -66,8 +63,10 @@ try {
   const size = await page.locator('#gdB').boundingBox();
   assert.equal(size.width, 44);
   assert.equal(size.height, 44);
+  const responses = Array.from(allowed).map(p => page.waitForResponse(r => new URL(r.url()).hostname === host && new URL(r.url()).pathname === p && r.ok(), {timeout:12000}));
   await page.locator('#gdB').click();
-  await page.waitForFunction(() => document.querySelectorAll('#gdL .r').length === 5, { timeout: 12000 });
+  for (const r of await Promise.all(responses)) payload[new URL(r.url()).pathname] = await r.json();
+  await page.waitForFunction(() => document.querySelectorAll('#gdL .r').length === 5, null, { timeout: 12000 });
   const rows = await page.locator('#gdL .r').evaluateAll(rs => rs.map(r => [r.querySelector('.n').textContent, r.querySelector('.v').textContent]));
   const labels = rows.map(r => r[0]);
   assert.deepEqual(labels, ['Cart', 'Matrix', 'Underglow', 'UV lights', 'Controllers']);
