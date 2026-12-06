@@ -10,7 +10,10 @@ function assess({base,head,changes,before,after}) {
   const changed=f=>normalized(before[f])!==normalized(after[f]);
   const issues=[];
   const work=changes.filter(c=>!files.includes(c.path.replace(/^PROJECT_MEMORY\//,""))||!c.path.startsWith("PROJECT_MEMORY/"));
-  if(!changes.length)return {status:"NO_CHANGE",issues:[],base,head};
+  if(!changes.length){
+    if(files.some(changed))throw Error("Diff contradicts changed record contents");
+    return {status:"NO_CHANGE",issues:[],base,head};
+  }
   if(work.length||files.some(changed)){
     for(const f of files.slice(0,3))if(!changed(f))issues.push("Update "+f);
     for(const f of ["DECISIONS.md","SESSION_LOG.md"])if(changed(f)&&!normalized(after[f]).startsWith(normalized(before[f])+"\n"))issues.push("Preserve existing history in "+f);
@@ -18,7 +21,15 @@ function assess({base,head,changes,before,after}) {
     if(added.length){
       for(const f of ["INVENTORY.md","WHERE_THINGS_ARE.md"]){
         if(!changed(f))issues.push("Update "+f+" for new artifacts");
-        for(const p of added)if(!normalized(after[f]).includes(p))issues.push("Reference "+p+" in "+f);
+        for(const p of added){
+          // A longer filename or an incidental substring is not an exact source pointer.
+          const doc=normalized(after[f]);let pos=-1,found=false;
+          const isPathChar=c=>!!c&&/[A-Za-z0-9_./-]/.test(c);
+          while((pos=doc.indexOf(p,pos+1))>=0){
+            if(!isPathChar(doc[pos-1])&&!isPathChar(doc[pos+p.length])){found=true;break;}
+          }
+          if(!found)issues.push("Reference "+p+" in "+f);
+        }
       }
     }
   }
@@ -43,6 +54,9 @@ function runTests() {
  ["renamed artifact needs new pointer",{...good,changes:[{status:"R",path:"scripts/renamed.js"}],after:addedAfter},"REVIEW_REQUIRED"],
  ["record-only incomplete update",{...good,changes:[{status:"M",path:"PROJECT_MEMORY/LEDGER.md"}],after:{...before,"LEDGER.md":"changed"}},"REVIEW_REQUIRED"],
  ["empty diff",{...good,changes:[],after:before},"NO_CHANGE"],
+ ["contradictory empty diff",{...good,changes:[]},"THROW"],
+ ["longer filename not pointer",{...good,changes:[add],after:{...addedAfter,"INVENTORY.md":before["INVENTORY.md"]+"scripts/example.js.old\n"}},"REVIEW_REQUIRED"],
+ ["path suffix not exact",{...good,changes:[add],after:{...addedAfter,"WHERE_THINGS_ARE.md":before["WHERE_THINGS_ARE.md"]+"old/scripts/example.js\n"}},"REVIEW_REQUIRED"],
  ["unknown source",{...good,before:{}},"THROW"],
  ["mutable ref",{...good,base:"main"},"THROW"],
  ["invalid diff",{...good,changes:[{status:"?",path:"x"}]},"THROW"],
