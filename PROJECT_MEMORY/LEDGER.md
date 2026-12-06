@@ -14,7 +14,7 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - HBNF DB | phcpbvuqibyarpfrftgx, one-off guards and consolidated crons | backups above; cron_consolidate_matrix_cycle_on_demand.
 - LR | localrootsdg.com Pages, #459 dashboard, Builder v91 | prior Pages deployments (Archive).
 - D&U DB | wtymjxscneufjlkkywyg, du-stencil-gen v10/dye v12/owner-dashboard v6; lr-integrity-watch v15/lr-coverage-watch v1/lr-sync-hbnf v10 last recorded | stencil v8 unavailable, dashboard v5, integrity v14.
-- Good Work | goodworkgreatjob.com v147, fc591d39e1fdb265a6086b32c5b23cd456316404, appgdep_6b13ac6d8c64819192082273f9df69df, appgver_3f95008c8dcc81918d2b808112bc5747 | v146 appgver_903f97354e5081918166fe98c3e76759; D&U ingest v16/digest v6 | v15/30c44ef.
+- Good Work | v152 goodworkgreatjob.com; source b200a1256b5e7fe983441ce9f3c089a1ba6cbbf2, deploy appgdep_6b15efc4475881918b9df7b4041e03e6, rollback v151 appgver_3080a4f705c8819193c94993ea8cae23; ingest v16/digest v7; backend fixes open.
 - 11-22 historical workers: hbnf-round, hbnf-cart2-private-stage-20261010, hbnf-matrix-firmware-stable, hbnf-opal-ipk-1-2-1/2/3, dyedandunattached, pias-glow-monitor, jennyandrewchores. Archive 11-22 audit; 12-04 deleted edge prev..prev8 and hbnf-seq20-recovery-pointer-temp.
 - AKS | private PROJECT_MEMORY canonical, conductor disabled | prior main/archive.
 
@@ -98,15 +98,16 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 
 ## 6. Good Work
 ### Live now
-- 12-06: private mirror oookkkaaayyy/good-work main 89ffb79 adds posting verification/freshness regression guards (4 tests pass); rendered ZIP Drive 1KO2CTpA4aCgrnNmJr9bzPtSi0TXCGzc4. No Sites release. Recorded v149 unverified against local checkout; next reconcile Sites source, feed/count/digest and persistence gates, then authenticated release. Rollback mirror 093e437.
+- 12-06: Site v152 deployed; live Jobs UI keeps stale/unreadable listings in review as unconfirmed. Sites source b200a1256b5e7fe983441ce9f3c089a1ba6cbbf2; mirror main 4488d112; review ZIP unchanged, file 1KO2CTpA4aCgrnNmJr9bzPtSi0TXCGzc4. 31 review, 0 marked; no applicant data changed.
 - D&U cutover11-28/v53 config fix; HBNF retired schema preserved, old cron/triggers/functions/secrets retired. Member/owner guards, SMTP, cron14 due-only digestv6 JWTfalse, ingestv16 JWTtrue Workable API. v147 saved-job description enrichment; v146 tailored summary/skills and one-page real Oula PDF verified, v145 Git auth restored. v137-143 Home/Jobs/preferences/docs/interview/owner activity; v139 reverted then superseded. good_work_home_work/activity_overview migrations live. Archive12-04; becca-site/docs/document-generation-standards.md.
 ### Open
-- v147 Oula signed-in enrichment readback (148 tests/build pass); v16 live reader, some third-party descriptions unavailable; specialty/pay relevance Renovo$500K, broader VeritaHire/employer coverage, no LinkedIn scraping. Full UX/search/editor/preferences/link/admin/privacy acceptance pending; iPhone, fresh registration, restoration (v125 timed out), Becca retry/profile, mobile filter tap, owner action/failure QA. Synthetic export not all employer uploads; JS>500KB; sparse profile needs real examples.
+- v152 freshness/review UI is live. Open: exact employer persistence, digest parity, researched Becca/Jenny refresh, full authenticated/mobile usability, and rendered-package retrieval. Document engine unchanged; ZIP preserved. Employer coverage/owner device checks remain.
 - Activity/home-work RPC auth/isolation and owner readback, staged migration source durability. First digest pending11-28 zero opted-in/dispatches; no test email. HBNF job-search-ingest-public remains, delete only approved dashboard route; retired schema drop around12-28 if D&U healthy/authorized.
 ### Blocked
-- Owner/device acceptance/source availability; no test accounts/email/HBNF changes/user writes.
+- Persistence/digest migration rejected twice for SQL syntax; offline PostgreSQL parsing is required before a new live attempt. No Edge Function or job rows changed; no owner action needed.
 ### Rollbacks
 - Site project appgprj_6b089e02a9f48191b46d5b0c4a314d4d; saved IDs append "~appgver_": v146 903f97354e5081918166fe98c3e76759; v145 6d3bf94ec908819192f2595f099c66c2; v144 to v62 saved IDs in LEDGER_ARCHIVE_20261206.md (Good Work Rollbacks). v107 source9c935a2cb6003e3c8e533ca0b502e2aaca6d2733; v138 rollback deployment appgdep_6b134fe1f634819187b7bc25433f7e63. No safe pre-v53 bundle.
+- v151 rollback appgver_3080a4f705c8819193c94993ea8cae23; deployment appgdep_6b15ddebea148191b33bb058053cbc9e.
 - Ingestv15/v9/v5; digest30c44ef; drop good_work_home_work; revoke authenticated EXECUTE supabase/rollback/20261204232600_good_work_activity_overview.sql; 20261203173500_good_work_owner_account_activity.sql; GRANT EXECUTE authenticated. HBNF restore functions from D&U/migration history and retired schema data. Cutover folder1kEsNo7YYOWNVab2lnauHoY6XtYfmIqaL, archive1kO4dM65fqvXw0FC5oIUE3n4_-hcyzUNM.
 
 - 2026-12-06 09:25 PT Supabase usage check (dashboard, no query_logs): Log Ingestion per day 12-03 23.8 MB, 12-04 10.5, 12-05 4.8, 12-06 4.2 (partial day); target 33 MB/day met since 12-04 (peak 135 MB/day in late Nov). Cycle totals (20 Nov to 20 Dec): Log Ingestion 1.12 of 1 GB (over; page says billing starts early 2027), Log Query 159 of 100 GB (not enforced yet), Egress 1.63 of 5 GB (33%). Banner: grace period from previous-cycle egress overage ends 12-09, Fair Use applies if org remains over quota (402 on projects); current egress is under quota, the log metrics are the only ones over. Router cuts were installed 12-03 (LEDGER). No further cuts needed.
