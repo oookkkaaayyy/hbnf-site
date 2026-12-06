@@ -2,7 +2,7 @@
    Polls only while the panel is open. iOS 12 safe: no flex gap, no inset, no :has, no clamp. */
 (function(){
 var H=location.hostname,OPAL=(H==='192.168.77.1'||H==='control.hbnightflyers.com'||H==='cart.hbnightflyers.com'||H==='arcade.hbnightflyers.com');
-var EL=(location.protocol==='https:')?location.origin+'/hbnf-cart':'http://192.168.77.10';
+var EL=(H==='arcade.hbnightflyers.com'||location.protocol==='https:')?location.origin+'/hbnf-cart':'http://192.168.77.10';
 var GB=OPAL?'/gb':(location.protocol==='http:'?'http://192.168.77.30':'');
 var AX=OPAL?'/aux':(location.protocol==='http:'?'http://192.168.77.11':'');
 var CSS='.gd .r{display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;align-items:baseline;padding:.34em 0;border-bottom:1px solid rgba(74,48,31,.55)}'
@@ -16,7 +16,7 @@ var CSS='.gd .r{display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;align-items:b
 +'.gd ul li{padding:.3em 0;border-bottom:1px solid rgba(74,48,31,.35)}'
 +'.gd ul li:last-child{border-bottom:0}'
 +'.gd ul li b{font-weight:600}.gd ul li span{color:var(--muted);margin-left:.4em}'
-+'.pill.gq{min-width:var(--tap);font-weight:700}';
++'#gdB.pill.gq{box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex:none;font-weight:700}';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function get(u,ms){return new Promise(function(res){if(!u){res(null);return}var x=new XMLHttpRequest();x.open('GET',u,true);x.timeout=ms||2500;
  x.onload=function(){if(x.status<200||x.status>=300){res(null);return}try{res(JSON.parse(x.responseText))}catch(e){res(null)}};x.onerror=x.ontimeout=function(){res(null)};try{x.send()}catch(e){res(null)}})}
@@ -66,7 +66,7 @@ function paint(list,cart,gb,aux){
 }
 function start(){
  var g=build();if(!g)return;var t=0;
- function tick(){Promise.all([get(EL+'/json/state'),get(GB+'/s',2000),get(AX+'/json/info',2000)])
+ function tick(){Promise.all([get(EL+'/json/state'),get(GB?GB+'/s':'',2000),get(AX?AX+'/json/info':'',2000)])
   .then(function(a){if(g.sh.classList.contains('open'))paint(g.list,a[0],a[1],a[2])})}
  new MutationObserver(function(){
   if(g.sh.classList.contains('open')){if(!t){tick();t=setInterval(tick,5000)}}
