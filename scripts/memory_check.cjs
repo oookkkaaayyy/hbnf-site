@@ -19,7 +19,8 @@ const root="PROJECT_MEMORY/", cap=20000;
 const raw=git("diff","--name-status","--no-renames","-z",base,head).split("\0");raw.pop();
 const changes=[];for(let i=0;i<raw.length;i+=2)changes.push({status:raw[i],path:raw[i+1]});
 const touched=new Set(changes.map(c=>c.path));
-const work=changes.filter(c=>!/^(PROJECT_MEMORY|\.github|\.claude)\//.test(c.path));
+// Workflow and hook edits are real framework changes too.
+const work=changes.filter(c=>!c.path.startsWith(root));
 const issues=[];
 const required=["LEDGER.md","DECISIONS.md","SESSION_LOG.md"];
 const records=Object.fromEntries(required.map(f=>[f,show(head,root+f)]));
@@ -60,14 +61,14 @@ const size=(ref,f)=>(show(ref,root+f)||"").length;
 const full=ref=>[...core,"LEDGER.md","DECISIONS.md"].reduce((n,f)=>n+size(ref,f),0);
 const before=size(base,"LEDGER.md"),after=ledger.length;
 const decisionLines=(records["DECISIONS.md"]||"").split("\n");
-const datedStarts=decisionLines.map((line,i)=>/^\d{4}-\d{2}-\d{2}\b/.test(line)?i:-1).filter(i=>i>=0);
+const datedStarts=decisionLines.map((line,i)=>/^(?:#{1,6}\s+)?\d{4}-\d{2}-\d{2}\b/.test(line)?i:-1).filter(i=>i>=0);
 // Append order, not chronological sorting; retain continuation lines. With <=40 dated
 // entries retain the whole file (including header). These are source estimates only.
 const tailStart=datedStarts.length>40?datedStarts[datedStarts.length-40]:0;
 const tailChars=decisionLines.slice(tailStart).join("\n").length;
 const selectedBase=core.reduce((n,p)=>n+size(head,p),0)+tailChars+(sections[0]?.length||0);
 const selectedLanes=sections.map((s,i)=>s[3]+"="+(selectedBase+(i?s.length:0))).join(", ");
-const summary=["PROJECT_MEMORY: source character counts (UTF-16, normalized LF); not retrieved tokens or subscription usage.","Ledger: "+before+" -> "+after+" / "+cap+" (delta "+(after-before)+")","Full-file boot source: "+full(base)+" -> "+full(head),"History growth: decisions "+(size(head,"DECISIONS.md")-size(base,"DECISIONS.md"))+", session log "+(size(head,"SESSION_LOG.md")-size(base,"SESSION_LOG.md")),"Lane source chars: "+sections.map(s=>s[3]+"="+s.length).join(", "),"Decision tail: "+Math.min(40,datedStarts.length)+" dated entries, start line "+(tailStart+1)+", "+tailChars+" source chars","Selective boot source estimates by lane: "+selectedLanes+" (excludes on-demand lookups)","Changed paths: "+changes.length+"; non-metadata: "+work.length,"Git source reads: "+sourceRequests+" requests; "+sourceCache.size+" unique; "+(sourceRequests-sourceCache.size)+" cache hits","Provider usage, actual retrieval, elapsed task time and rework: not measured by this check.",issues.length?"FAIL: "+issues.join("; "):"PASS"];
+const summary=["PROJECT_MEMORY: source character counts (UTF-16, normalized LF); not retrieved tokens or subscription usage.","Ledger: "+before+" -> "+after+" / "+cap+" (delta "+(after-before)+")","Full-file boot source: "+full(base)+" -> "+full(head),"History growth: decisions "+(size(head,"DECISIONS.md")-size(base,"DECISIONS.md"))+", session log "+(size(head,"SESSION_LOG.md")-size(base,"SESSION_LOG.md")),"Lane source chars: "+sections.map(s=>s[3]+"="+s.length).join(", "),"Decision tail: "+Math.min(40,datedStarts.length)+" dated entries, start line "+(tailStart+1)+", "+tailChars+" source chars","Selective boot source estimates by lane: "+selectedLanes+" (excludes on-demand lookups)","Changed paths: "+changes.length+"; non-memory: "+work.length,"Git source reads: "+sourceRequests+" requests; "+sourceCache.size+" unique; "+(sourceRequests-sourceCache.size)+" cache hits","Provider usage, actual retrieval, elapsed task time and rework: not measured by this check.",issues.length?"FAIL: "+issues.join("; "):"PASS"];
 console.log(summary.join("\n"));
 if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary.map(s=>"- "+s).join("\n")+"\n");
 if(issues.length)process.exit(1);
