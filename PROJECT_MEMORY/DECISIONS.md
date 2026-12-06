@@ -273,3 +273,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 PT | Good Work execution | Andrew: continue existing project without rebuilding; regular ChatGPT handles independent research/review and Codex handles integration, tests and deployment; keep private mirror and shared pointer current, one-hour packages, no added spending, unauthorized production data changes, external messages, accounts or automatic applications. | Andrew
 
 2026-12-06 13:51 PT | Cart Job 4 | Andrew reports: "Nothing happens when I tap the ?. And this overlay (top left of screenshot) is permanently on arcade screen". Screenshot also shows blank cabinet previews. No acceptance or hardware change. | Andrew
+
+2026-12-06 PT | Cart Job 4 | Andrew: continue PR #713 in a one-hour pass; independently correct layout and routes, verify five indicators/previews/popup/controller behavior, gate, merge, publish and verify, with rollback and PROJECT_MEMORY; prefer deterministic scripts, no Codex unless unavoidable, consolidate Mac-only steps; authorized software only, no firmware/hardware/production data/unrelated changes. | Andrew
