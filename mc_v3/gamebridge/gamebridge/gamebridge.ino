@@ -16,7 +16,7 @@
 #include "gb_seats.h"
 #include "gb_rumble.h"
 
-#define GB_VERSION "gb3"
+#define GB_VERSION "gb4"
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
 
 static Preferences prefs;
@@ -24,7 +24,8 @@ static String ssid = "HBNF-Cart", psk, upKey;
 static WebServer web(80);
 static HTTPUpdateServer updater;
 static gb::Bridge bridge;
-static gb::Net net(bridge, "192.168.77.10", 80);
+// gb4: through the Opal (192.168.77.1:8010 forwards to the Elite 192.168.77.10:80); the Opal Wi-Fi chip drops 2.4 GHz client-to-client traffic
+static gb::Net net(bridge, "192.168.77.1", 8010);
 static ControllerPtr seat[2] = {nullptr, nullptr};
 static gb::Seats seats;  // player 1 / player 2 by Bluetooth address, kept in flash
 static gb::Rumble rumble;
