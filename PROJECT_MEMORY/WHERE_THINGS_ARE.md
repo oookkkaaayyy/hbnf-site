@@ -188,3 +188,5 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Notes | PROJECT_MEMORY/ONEOFF_END_20261205.md |
 
 | AKS usage continuity candidate | private hbnf-site | branch aks/usage-continuity-qualification-20261205, PROJECT_MEMORY/qualification/USAGE_CONTINUITY_20261205.md and usage-routing-fixtures.cjs | aff3a93586a327d69796f0c7f2fa024c4c86dc5f | GitHub branch | close unmerged PR |
+
+- PR #689 P0 revision: existing qualification files updated; routing fixture 6af822ff463c2529ea96dab101d648b5ad2000cc (32/32 synthetic tests), workflow/checkpoint 63221476e2f730cb942e1ac598d72fb33d969e86. No new artifact paths or runtime.
