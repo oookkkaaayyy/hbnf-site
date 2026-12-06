@@ -725,5 +725,8 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-05 22:40 PT | Claude | Aux boot preset fixed (new preset 1, def.ps=1); bar UV lit, rim UV isolated to its own circuit.
 2026-12-05 22:45 PT | Claude | UV fixed end to end; harness guidance and the remaining controller test plan sent.
 2026-12-05 22:55 PT | Claude | Corrected the GameBridge pairing instructions and wrote the owner walkthrough for the controllers.
+2026-12-06 00:36 PT | Claude | Opal stabilised on 5 GHz uplink; my networksetup retry loop identified and removed as the client-drop cause; MC 763c6a5 live; board rolled back to gb3.
+2026-12-06 00:50 PT | Claude | Elite moved to Ethernet; proved the GameBridge fault is firmware, not the network; stopped work to preserve owner usage.
 2026-12-06 00:00 PT | ChatGPT | AKS candidate: compacted late Cart entries with exact archive, added existing-check metrics and real Git/Node tests, clarified no-bypass merge gate and bounded handoff; review branch aks/efficiency-enforcement-20261206.
 2026-12-06 00:17 PT | ChatGPT | #701 follow-up: verified CI logs, 8 exact range reads, six-PR timing and D&U intake push evidence; narrow non-UI check exclusion tested, no task/production changes; Claude reviews exact head.
+2026-12-06 01:04 PT | ChatGPT | #701 reconciled with latest main; preserved exact ledger archive, owner decisions, Cart handoff and concurrent records; exact-head check before Claude review.
