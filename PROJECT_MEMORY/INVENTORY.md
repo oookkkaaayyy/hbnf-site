@@ -394,3 +394,6 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Checks: scripts/oneoff/end_paths_check.sql (read-only), scripts/oneoff/test_scorecard_state.mjs.
 
 - Good Work private mirror `oookkkaaayyy/good-work` main 89ffb79: `posting-status.test.js` regression cases; prior rollback 093e437. Private rendered review ZIP Drive id `1KO2CTpA4aCgrnNmJr9bzPtSi0TXCGzc4` in folder `1ow2qrG-C7JrIaahjAYtSNfV2cu8G2XI0`; index `1n_1OoUl5bms20fVPiW-WJ0Buros0f4qp`.
+- 2026-12-06 Cart Job 4: `mc_v3/opal/hbnf-arcade-host.conf` versions the Opal arcade vhost (`/etc/nginx/conf.d/hbnf-arcade-host.conf`), reuses existing Elite proxy, maps shared arcade assets and read-only AUX info. PR #713 candidate; install only after validation, retain original config as rollback.
+
+- 2026-12-06 Job 4 PR #713: `mc_v3/tests/cart_job4_smoke.mjs` (mocked exact hostname and read-only installed browser checks); `mc_v3/release_job4.sh` (one Mac run; exact-head merge and standard publisher, backup/rollback); `mc_v3/deploy_gate.sh --job4` (strict baseline path allowlist, only affected help surfaces; default full gate unchanged). Mac receipts/rollback: `~/local-roots/work/_mc/job4_<timestamp>/` (no secrets committed). Candidate not published.
