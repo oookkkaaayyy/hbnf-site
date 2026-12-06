@@ -392,3 +392,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Worker hbnf-oneoff source now in repo: worker/hbnf-oneoff/worker.js (live 10535705-f1fe-480b-bf9d-fdf0b66fb9f3; rollback f0c44554). Deploy: Cloudflare API PUT script with keep_bindings secret_text, plain_text, kv_namespace (cron and KV keep).
 - Supabase HBNF: columns hbnf_oneoff_rounds.end_reason, error_since; functions _hbnf_oneoff_end_reason, hbnf_oneoff_close_stale (job 8 hbnf-glow-autoclose runs it first), hbnf_oneoff_finish(secret,id,reason). SQL mc_v3/sql/oneoff_round_end_20261205.sql. Pre-change function copies: hbnf_internal.fn_backup_20261205; round 22 backup hbnf_internal.oneoff_rounds_backup_20261205.
 - Checks: scripts/oneoff/end_paths_check.sql (read-only), scripts/oneoff/test_scorecard_state.mjs.
+
+- AKS usage-continuity review candidate (2026-12-05): private hbnf-site branch aks/usage-continuity-qualification-20261205, PROJECT_MEMORY/qualification/USAGE_CONTINUITY_20261205.md and usage-routing-fixtures.cjs. No runtime or secrets. Pending independent review; source commit aff3a93586a327d69796f0c7f2fa024c4c86dc5f.
