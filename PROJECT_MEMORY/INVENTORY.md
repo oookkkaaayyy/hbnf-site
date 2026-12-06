@@ -387,3 +387,8 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Mission Control: mc_v3/site/arcade.js GB/cbPlay/paintGb; layout guard page mc 'arcade-gamebridge'; mock host 192.168.77.30 in scripts/layout_guard/mocks/mc.mjs.
 - 2026-12-05 arcade feel: FX module (sound, haptics) and GMK gesture-mark SVGs in mc_v3/site/arcade.js; flags GP3/GPL/PW (phone engine rules vs cart g163); test scripts/arcade/fx_test.py (records Web Audio notes and vibrate calls); guard pages arcade pause-sheet, pad-breakout-serve; guard overlay rule layer() in scripts/layout_guard/checks.js.
 - 2026-12-05 GameBridge gb3: gamebridge/gb_rumble.h (vibration decisions), test/rumble_test.cpp; endpoints GET /buzz?p=1|2, /s field rb. Status struct now carries p1, p2, w.
+
+## One-off round end (2026-12-05)
+- Worker hbnf-oneoff source now in repo: worker/hbnf-oneoff/worker.js (live 10535705-f1fe-480b-bf9d-fdf0b66fb9f3; rollback f0c44554). Deploy: Cloudflare API PUT script with keep_bindings secret_text, plain_text, kv_namespace (cron and KV keep).
+- Supabase HBNF: columns hbnf_oneoff_rounds.end_reason, error_since; functions _hbnf_oneoff_end_reason, hbnf_oneoff_close_stale (job 8 hbnf-glow-autoclose runs it first), hbnf_oneoff_finish(secret,id,reason). SQL mc_v3/sql/oneoff_round_end_20261205.sql. Pre-change function copies: hbnf_internal.fn_backup_20261205; round 22 backup hbnf_internal.oneoff_rounds_backup_20261205.
+- Checks: scripts/oneoff/end_paths_check.sql (read-only), scripts/oneoff/test_scorecard_state.mjs.

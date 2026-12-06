@@ -179,3 +179,10 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 |---|---|
 | GameBridge gb4 (live) | repo mc_v3/gamebridge (main); Mac work/gamebridge/gamebridge_gb4.ino.bin sha256 301473d736ffd647...5d46; rollback gamebridge_gb3.ino.bin |
 | Opal isolation fix and 8010 forward | repo mc_v3/opal/gamebridge_link; Opal /lib/netifd/hostapd.sh (orig /root/hostapd.sh.orig_20261205), /etc/firewall.user HBNF_GB_DNAT (orig /root/firewall.user.pre_gb4) |
+
+## One-off round end (2026-12-05)
+| What | Where |
+|---|---|
+| hbnf-oneoff live 10535705 | repo worker/hbnf-oneoff/worker.js sha256 6b6e262598376c7f8685eb100a4aa072f75073f30fbdb5c19b8d9f6fa4ae40fd; rollback Cloudflare version f0c44554 |
+| DB end rule and rollback | mc_v3/sql/oneoff_round_end_20261205.sql (rollback block at end); hbnf_internal.fn_backup_20261205 |
+| Notes | PROJECT_MEMORY/ONEOFF_END_20261205.md |
