@@ -5,6 +5,31 @@
 # Usage: mc_v3/deploy_gate.sh [version]   (version = the new asset ?v= number, e.g. 68)
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Narrow release gate for owner-approved Job 4 only. The default full gate
+# below is unchanged. Scope is enforced against the installed source commit.
+if [ "${1:-}" = "--job4" ]; then
+  BASE=5258e81f30fa15623ea91966119d5b539dd5dbc1
+  git cat-file -e "$BASE^{commit}"
+  git diff --quiet && git diff --cached --quiet || { echo "FAIL: tracked working tree differs from release commit"; exit 1; }
+  while IFS= read -r f; do
+    case "$f" in
+      PROJECT_MEMORY/*|mc_v3/site/cartguide.js|mc_v3/site/index.html|mc_v3/site/play/index.html|mc_v3/opal/hbnf-arcade-host.conf|mc_v3/deploy_gate.sh|mc_v3/release_job4.sh|mc_v3/tests/cart_job4_smoke.mjs|scripts/layout_guard/sites.mjs) ;;
+      *) echo "FAIL: out-of-scope Job 4 change: $f"; exit 1 ;;
+    esac
+  done < <(git diff --name-only "$BASE" HEAD)
+  grep -q 'cartguide.js?v=140' mc_v3/site/index.html
+  grep -q 'cartguide.js?v=140' mc_v3/site/play/index.html
+  grep -q '__RSEC__' mc_v3/site/index.html
+  node --check mc_v3/site/cartguide.js
+  node --check mc_v3/tests/cart_job4_smoke.mjs
+  bash -n mc_v3/release_job4.sh
+  echo "== Job 4 arcade-host behavior, mocked devices =="
+  node mc_v3/tests/cart_job4_smoke.mjs
+  echo "== Job 4 both help surfaces, full device matrix =="
+  GUARD_OFFLINE=1 node scripts/layout_guard/guard.mjs --site mc --page arcade-cartguide,dashboard-cartguide --full --max-shots 20 --no-cache
+  echo "JOB4 GATE PASSED $(git rev-parse HEAD)"
+  exit 0
+fi
 VER="${1:-}"
 echo "== layout guard (Mission Control, full device matrix) =="
 node scripts/layout_guard/guard.mjs --site mc --full --max-shots 40
