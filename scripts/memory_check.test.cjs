@@ -59,3 +59,63 @@ for(const [name,o,want] of scenarios)test(name,()=>{
   assert.equal(git("rev-parse","HEAD"),head);
  }finally{fs.rmSync(cwd,{recursive:true,force:true});}
 });
+
+const stopHook=path.join(__dirname,"../.claude/stop-check.sh");
+const handoffHook=path.join(__dirname,"../.claude/handoff-check.sh");
+const stopCases=[
+ ["stop clean baseline",{noSource:true},false],
+ ["stop unrelated memory is not a receipt",{ledger:false,log:false,unrelated:true},true],
+ ["stop requires ledger as well as log",{ledger:false},true],
+ ["stop requires log as well as ledger",{log:false},true],
+ ["stop accepts both committed receipts",{},false],
+ ["stop rejects uncommitted source despite prior receipts",{dirty:"source"},true],
+ ["stop rejects uncommitted required record",{dirty:"ledger"},true],
+ ["stop rejects committed source hidden by unstaged reversal",{ledger:false,log:false,dirty:"reverse"},true],
+ ["stop does not loop on active stop hook",{ledger:false,log:false,active:true},false],
+];
+for(const [name,o,blocked] of stopCases)test(name,()=>{
+ const cwd=fs.mkdtempSync(path.join(os.tmpdir(),"memory-stop-"));
+ const git=(...a)=>execFileSync("git",a,{cwd,encoding:"utf8",stdio:["ignore","pipe","pipe"]}).trim();
+ const write=(p,v)=>{const file=path.join(cwd,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,v);};
+ try{
+  git("init","-q");git("config","user.email","fixture@example.invalid");git("config","user.name","Fixture");
+  write("PROJECT_MEMORY/LEDGER.md",initial);write("PROJECT_MEMORY/SESSION_LOG.md","prior\n");write("source.js","old\n");
+  git("add","-A");git("commit","-qm","base");git("update-ref","refs/remotes/origin/main","HEAD");
+  if(!o.noSource)write("source.js","new\n");
+  if(!o.noSource&&o.ledger!==false)write("PROJECT_MEMORY/LEDGER.md",initial+"- new\n");
+  if(!o.noSource&&o.log!==false)write("PROJECT_MEMORY/SESSION_LOG.md","prior\nnew\n");
+  if(o.unrelated)write("PROJECT_MEMORY/INVENTORY.md","not a receipt\n");
+  git("add","-A");git("commit","--allow-empty","-qm","candidate");
+  if(o.dirty==="source")write("source.js","later\n");
+  if(o.dirty==="reverse")write("source.js","old\n");
+  if(o.dirty==="ledger")write("PROJECT_MEMORY/LEDGER.md",initial+"- uncommitted\n");
+  const before=git("status","--porcelain");
+  const result=spawnSync("bash",[stopHook],{cwd,encoding:"utf8",input:JSON.stringify({stop_hook_active:!!o.active}),env:{...process.env,CLAUDE_PROJECT_DIR:cwd}});
+  assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");assert.equal(result.stdout.includes('"decision":"block"'),blocked,result.stdout);assert.equal(git("status","--porcelain"),before);
+ }finally{fs.rmSync(cwd,{recursive:true,force:true});}
+});
+const handoffCases=[
+ ["handoff short no-compaction transcript silent",{size:100},null],
+ ["handoff soft byte threshold without compaction",{size:1500000},"soft"],
+ ["handoff hard byte threshold without compaction",{size:3000000,mode:"stop"},"hard"],
+ ["handoff one compaction triggers soft",{comp:1},"soft"],
+ ["handoff two compactions trigger hard",{comp:2,mode:"stop"},"hard"],
+ ["handoff soft threshold does not block stop",{comp:1,mode:"stop"},null],
+ ["handoff recent valid marker suppresses repetition",{size:3100000,marker:"3000000"},null],
+ ["handoff malformed marker cannot suppress hard",{size:3000000,marker:"invalid",mode:"stop"},"hard"],
+ ["handoff truncated transcript invalidates old marker",{size:3000000,marker:"5000000",mode:"stop"},"hard"],
+ ["handoff active stop hook does not loop",{size:3000000,active:true,mode:"stop"},null],
+];
+for(const [name,o,level] of handoffCases)test(name,()=>{
+ const cwd=fs.mkdtempSync(path.join(os.tmpdir(),"memory-handoff-"));
+ try{
+  const transcript=path.join(cwd,"transcript.jsonl");
+  const prefix="continued from a previous conversation\n".repeat(o.comp||0);
+  fs.writeFileSync(transcript,prefix+"x".repeat(Math.max(0,(o.size||100)-prefix.length)));
+  if(o.marker){const dir=path.join(cwd,".claude/handoff_ready");fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,"fixture"),o.marker);}
+  const result=spawnSync("bash",[handoffHook,o.mode||"prompt"],{cwd,encoding:"utf8",input:JSON.stringify({session_id:"fixture",transcript_path:transcript,stop_hook_active:!!o.active}),env:{...process.env,HOME:cwd}});
+  assert.equal(result.status,0,result.stderr);assert.equal(result.stderr,"");
+  if(level)assert.match(result.stdout,new RegExp("HANDOFF REQUIRED \\("+level+"\\)"));else assert.equal(result.stdout,"");
+  if(level&&o.mode==="stop")assert.equal(JSON.parse(result.stdout).decision,"block");
+ }finally{fs.rmSync(cwd,{recursive:true,force:true});}
+});
