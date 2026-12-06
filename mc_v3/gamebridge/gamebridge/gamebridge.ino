@@ -14,8 +14,9 @@
 #include "gb_logic.h"
 #include "gb_net.h"
 #include "gb_seats.h"
+#include "gb_rumble.h"
 
-#define GB_VERSION "gb2"
+#define GB_VERSION "gb3"
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
 
 static Preferences prefs;
@@ -26,6 +27,26 @@ static gb::Bridge bridge;
 static gb::Net net(bridge, "192.168.77.10", 80);
 static ControllerPtr seat[2] = {nullptr, nullptr};
 static gb::Seats seats;  // player 1 / player 2 by Bluetooth address, kept in flash
+static gb::Rumble rumble;
+static gb::Pulse due[2][6]; static uint32_t dueAt[2][6]; static int dueN[2] = {0, 0};
+static uint32_t rumbles = 0;
+// Queue a pattern on one controller; later pulses of the same pattern start at their offset.
+static void buzz(int seatIdx, const gb::Buzz& b, uint32_t now) {
+  if (seatIdx < 0 || seatIdx > 1) return;
+  dueN[seatIdx] = 0;  // a new event replaces what is still pending
+  for (int i = 0; i < b.n && i < 6; i++) { due[seatIdx][i] = b.p[i]; dueAt[seatIdx][i] = now + b.p[i].at; dueN[seatIdx]++; }
+}
+static void rumblePump(uint32_t now) {
+  for (int i = 0; i < 2; i++) {
+    int k = 0;
+    for (int j = 0; j < dueN[i]; j++) {
+      if ((int32_t)(now - dueAt[i][j]) >= 0) {
+        if (seat[i] && seat[i]->isConnected()) { seat[i]->playDualRumble(0, due[i][j].dur, due[i][j].weak, due[i][j].strong); rumbles++; }
+      } else { due[i][k] = due[i][j]; dueAt[i][k] = dueAt[i][j]; k++; }
+    }
+    dueN[i] = k;
+  }
+}
 
 static void loadSeats() {
   uint8_t b[14];
@@ -50,7 +71,7 @@ static void onConnected(ControllerPtr c) {
   Serial.printf("GB pad %d %s\n", i + 1, c->getModelName().c_str());
 }
 static void onDisconnected(ControllerPtr c) {
-  for (int i = 0; i < 2; i++) if (seat[i] == c) { seat[i] = nullptr; Serial.printf("GB pad %d off\n", i + 1); }
+  for (int i = 0; i < 2; i++) if (seat[i] == c) { seat[i] = nullptr; dueN[i] = 0; Serial.printf("GB pad %d off\n", i + 1); }
   allowPairing();
 }
 static gb::Snap snapOf(ControllerPtr c) {
@@ -69,13 +90,15 @@ static gb::Snap snapOf(ControllerPtr c) {
 // ---------- status page for Mission Control ----------
 static void cors() { web.sendHeader("Access-Control-Allow-Origin", "*"); web.sendHeader("Cache-Control", "no-store"); }
 static void handleStatus() {
-  char j[200];
-  snprintf(j, sizeof j, "{\"v\":\"%s\",\"c\":[%d,%d],\"bat\":[%d,%d],\"ids\":[%lu,%lu],\"cart\":%d,\"rssi\":%d,\"sent\":%lu,\"fail\":%lu,\"drop\":%lu}",
+  char j[220];
+  snprintf(j, sizeof j, "{\"v\":\"%s\",\"c\":[%d,%d],\"bat\":[%d,%d],\"ids\":[%lu,%lu],\"cart\":%d,\"rssi\":%d,\"sent\":%lu,\"fail\":%lu,\"drop\":%lu,\"rb\":%lu}",
            GB_VERSION, seat[0] ? 1 : 0, seat[1] ? 1 : 0, seat[0] ? seat[0]->battery() : 0, seat[1] ? seat[1]->battery() : 0,
-           (unsigned long)gb::CID[0], (unsigned long)gb::CID[1], net.ok ? 1 : 0, WiFi.RSSI(), (unsigned long)net.sent, (unsigned long)net.fails, (unsigned long)bridge.out.dropped);
+           (unsigned long)gb::CID[0], (unsigned long)gb::CID[1], net.ok ? 1 : 0, WiFi.RSSI(), (unsigned long)net.sent, (unsigned long)net.fails, (unsigned long)bridge.out.dropped, (unsigned long)rumbles);
   cors(); web.send(200, "application/json", j);
 }
 static void handleSwap() { ControllerPtr t = seat[0]; seat[0] = seat[1]; seat[1] = t; seats.swap(); saveSeats(); leds(); handleStatus(); }
+// GET /buzz?p=1|2 : test pulse on one controller (physical check without a game)
+static void handleBuzz() { gb::Buzz b; gb::pattern(gb::FX_TEST, b); buzz(web.arg("p") == "2" ? 1 : 0, b, millis()); handleStatus(); }
 static bool keyOk() { return upKey.length() >= 16 && web.header("X-K") == upKey; }
 static void handleForget() { if (!keyOk()) { web.send(403, "text/plain", "no"); return; } BP32.forgetBluetoothKeys(); seats.clear(); saveSeats(); web.send(200, "text/plain", "forgot"); }
 
@@ -119,6 +142,7 @@ void setup() {
   const char* hk[] = {"X-K"}; web.collectHeaders(hk, 1);
   web.on("/s", HTTP_GET, handleStatus);
   web.on("/swap", HTTP_GET, handleSwap);
+  web.on("/buzz", HTTP_GET, handleBuzz);
   web.on("/forget", HTTP_POST, handleForget);
   if (upKey.length() >= 16) updater.setup(&web, "/update", "gb", upKey.c_str());
   web.onNotFound([]() { cors(); web.send(404, "text/plain", ""); });
@@ -142,6 +166,12 @@ void loop() {
   const bool active = WiFi.status() == WL_CONNECTED && (conn[0] || conn[1]);
   if (WiFi.status() == WL_CONNECTED) net.pump(millis(), active, bridge.ours() && bridge.S.s >= 2);
   else net.reset();
+  {  // vibration from the cart status (same events as the phone sound and haptics)
+    gb::Buzz bz[2]; const uint32_t t = millis();
+    if (rumble.step(bridge.S, bridge.ours(), (double)t, bz))
+      for (int k = 0; k < 2; k++) if (bz[k].n) buzz(gb::seatOfSlot(k, bridge.S.n >= 2, conn), bz[k], t);
+    rumblePump(t);
+  }
   web.handleClient();
   delay(1);
 }
