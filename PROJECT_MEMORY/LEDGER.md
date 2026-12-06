@@ -75,6 +75,7 @@ Source main ca584f74e41dcf6f9394538cbcc092279f752acd. Last recorded state, not a
 ### Live now
 - Gallery/Stencil/photo/gestures/170mm #300, Dye lab/admin spend/downloads #312, stencil-genv10 (v9 superseded). Disc panel #395 fd0b0a2 (#394 reverted), physical iPhone pending. Accuracyv12 #325/hbnf-disc-dye-preview #4, controlled photos pending #62. du-notify due-only cron.
 ### Open
+- LR#460 review: private intake alert/queue via existing du-notify; CI12/12, SQL gate10/10. No deploy, retain AI watch until real delivery/handoff parity. No new cron/table; rollback intake v19/notifier v7/prior gate.
 - C2 gallery stencils/C4 device checks. Rig frame done, no braces; laser1/4-20 single rail pending. IMG_3788/3789/3790 DNG unreadable, JPEG/PNG/HEIC needed. Fixture11in opening/spindle datum/two parallel hinge pins/stop; build/test sacrificial disc, Oracal bubbles/edge lift (11-30).
 - Controlled actual-disc swatches, preserve glow, replace estimates with photos; palette purchases not accepted. Onyx trial8.50g powder/197.50g acetone/0 water unvalidated; settle/filter; 11mL barrel assumption, Tandy2098-04/07 remove tip with cap/prime, acetone reuse unverified. Amazon10-20mL reusable multipack NORM-JECT PP/PE preferred listing unverified; B09PHN9NN2/B0C6F4YDWK/B09STNVK24/B00BQLI27U price/seals/leaks unverified.
 - Heating HANJION75W B08R3MG45H ~8.5in reflector, LUCKY HERP250W red separate; four more not bought/tested, fixture model/rating unknown; rated ceramic sockets (12-02).
@@ -89,7 +90,7 @@ Source main ca584f74e41dcf6f9394538cbcc092279f752acd. Last recorded state, not a
 - #701 review candidate: metrics/merge gate, CI16/16, range8/8; old source329286, initial selected46710-49866; source not subscription use. Three red merges, four before check finished. Archive LEDGER_ARCHIVE_20261206_PRE_EFFICIENCY.md exact reconciled main, Cart latest 00:50 preserved. D&U watch stays until retry/privacy/handoff parity. Claude review exact head; next ordinary chats score continuity; no delegated runs.
 - 11-22 LR drafts201/198/170 dye,163 events,123 watchdog; issues162/116/62/10 lane-owned; hbnf-site33 superseded; verify current state before action. LR149/151/192/117/121 and115/147 closed. Publish MC messages fix if applicable, scoped check.
 ### Blocked
-- Main unprotected; #698/#699/#700 merged with failed memory checks. Rulesets API 403 requires upgrade/public, protection access denied. No cost/privacy change, no new AI schedule; provider usage unavailable here. Rollback revert efficiency PR.
+- Main unprotected; #698/#699/#700 merged with failed memory checks. Rulesets API 403 requires upgrade/public, protection access denied. No cost/privacy change, no new AI schedule; Provider docs: personal allowance UI only; no supported accessible subscription API here. Rollback revert efficiency PR.
 
 ## 6. Good Work
 ### Live now
