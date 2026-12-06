@@ -271,3 +271,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 00:55 PT | Scheduling | Andrew: Claude is never permitted to decide that work waits. Claude wasted a day and then proposed deferring the remainder; that is unacceptable and must never recur | Andrew
 
 2026-12-06 PT | Good Work execution | Andrew: continue existing project without rebuilding; regular ChatGPT handles independent research/review and Codex handles integration, tests and deployment; keep private mirror and shared pointer current, one-hour packages, no added spending, unauthorized production data changes, external messages, accounts or automatic applications. | Andrew
+
+2026-12-06 13:51 PT | Cart Job 4 | Andrew reports: "Nothing happens when I tap the ?. And this overlay (top left of screenshot) is permanently on arcade screen". Screenshot also shows blank cabinet previews. No acceptance or hardware change. | Andrew
