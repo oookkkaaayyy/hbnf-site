@@ -24,17 +24,65 @@ CHANGES=$(git diff --name-only "$APP" HEAD)
 while IFS= read -r f; do
  case "$f" in PROJECT_MEMORY/*|mc_v3/opal/hbnf-arcade-host.conf|mc_v3/release_job4.sh) ;; *) echo "STOP: out-of-scope change $f"; exit 1;; esac
 done <<< "$CHANGES"
-echo "=== Verify already deployed application, do not republish ==="
-[ "$(opal 'cat /root/mc_repo_sha')" = "$APP" ] || { echo "STOP: installed marker differs from already published application"; exit 1; }
-opal 'cd /www/mission-control-local && test -s /root/mc_manifest.sha256 && sha256sum -c /root/mc_manifest.sha256' > "$OUT/manifest.txt" || { echo "STOP: application manifest drift"; grep -v ': OK$' "$OUT/manifest.txt" | head -20; exit 1; }
-for f in cartguide.js play/index.html arcade_art.js arcade.js sheet.js; do
- want=$(git show "$APP:mc_v3/site/$f" | shasum -a 256 | awk '{print $1}')
- got=$(opal "sha256sum '/www/mission-control-local/$f'" | awk '{print $1}')
- [ "$want" = "$got" ] || { echo "STOP: installed bytes differ: $f"; exit 1; }
- echo "PASS: installed $f"
+echo "=== Reconcile actual installed bytes after incomplete rollback ==="
+BASE=5258e81f30fa15623ea91966119d5b539dd5dbc1
+git cat-file -e "$BASE^{commit}" 2>/dev/null || git fetch --depth=1 origin "$BASE"
+INSTALLED=$(opal 'cat /root/mc_repo_sha')
+echo "CURRENT_MARKER=$INSTALLED"
+case "$INSTALLED" in 5258e81|"$BASE"|"$APP") ;; *) echo "STOP: unexpected installed marker"; exit 1;; esac
+[ -s "$PRE/mc_manifest.before" ] && [ -s "$PRE/opal_before.tgz" ]
+# Use source bytes and the original release's complete manifest, not the marker.
+# Only the three Job 4 application files can differ between BASE and APP.
+umask 077
+mkdir -p "$OUT/expected" "$OUT/previous"
+opal 'cat /root/mc_manifest.sha256' > "$OUT/manifest.before"
+printf '%s\n' "$INSTALLED" > "$OUT/marker.before"
+for f in cartguide.js index.html play/index.html; do
+ mkdir -p "$OUT/expected/$(dirname "$f")" "$OUT/previous/$(dirname "$f")"
+ git show "$APP:mc_v3/site/$f" > "$OUT/expected/$f"
+ opal "cat '/www/mission-control-local/$f'" > "$OUT/previous/$f"
 done
-# The prior failed rollback stopped before any site bytes were restored.
-# Require the original vhost to be present, rather than assuming rollback.
+# Fill the same deployment placeholder using the existing local secret;
+# never print it or persist a new secret in GitHub.
+RS=$(opal "grep -o 'RSEC=\"[^\"]*\"' /www/mission-control-local/messages.html | head -1" | sed 's/RSEC="//;s/"//')
+[ -n "$RS" ] && [ "$RS" != "__RSEC__" ]
+RS="$RS" perl -pi -e 's/__RSEC__/$ENV{RS}/g' "$OUT/expected/index.html"
+unset RS
+python3 - "$PRE/mc_manifest.before" "$OUT" <<'PY'
+import sys, pathlib, hashlib
+manifest, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+files = ["cartguide.js", "index.html", "play/index.html"]
+seen = set()
+target = []
+unchanged = []
+for line in manifest.read_text().splitlines():
+    digest, name = line.split(maxsplit=1)
+    name = name.lstrip("*")
+    f = name.removeprefix("./")
+    if f in files:
+        seen.add(f)
+        actual = hashlib.sha256((out/"previous"/f).read_bytes()).hexdigest()
+        want = hashlib.sha256((out/"expected"/f).read_bytes()).hexdigest()
+        if actual not in (digest, want):
+            raise SystemExit("STOP: unexpected installed bytes for "+f)
+        print(f+" matches "+("candidate" if actual == want else "baseline"))
+        target.append(want+"  "+name)
+    else:
+        target.append(line)
+        unchanged.append(line)
+if seen != set(files):
+    raise SystemExit("STOP: incomplete original manifest")
+(out/"manifest.target").write_text("\n".join(target)+"\n")
+(out/"manifest.unchanged").write_text("\n".join(unchanged)+"\n")
+PY
+# Compare unchanged files before making any writes. The failed Mac re-pack
+# may have skipped one icon, but a tar overlay cannot delete existing files.
+if ! opal 'cd /www/mission-control-local && sha256sum -c -' < "$OUT/manifest.unchanged" > "$OUT/unchanged.txt"; then
+ echo "STOP: unrelated files differ from original release; no writes made"
+ grep -v ': OK$' "$OUT/unchanged.txt" | head -20
+ exit 1
+fi
+echo "PASS: all unchanged installed files match original manifest"
 opal 'cat /etc/nginx/conf.d/hbnf-arcade-host.conf' > "$OUT/arcade-host.before.conf"
 cmp -s "$PRE/arcade-host.before.conf" "$OUT/arcade-host.before.conf" || { echo "STOP: live vhost differs from original"; exit 1; }
 opal 'nginx -t'
@@ -50,7 +98,8 @@ PR=$(gh pr view "$BRANCH" -R "$REPO" --json number --jq .number)
 memory=$(gh pr view "$PR" -R "$REPO" --json statusCheckRollup --jq '.statusCheckRollup[] | select(.workflowName == "PROJECT_MEMORY check") | [.status,.conclusion] | join(" ")')
 [ "$memory" = 'COMPLETED SUCCESS' ] || { echo "STOP: PROJECT_MEMORY check not green: $memory"; exit 1; }
 git fetch --depth=1 origin main
-[ "$(git rev-parse FETCH_HEAD)" = "$APP" ] || { echo "STOP: main changed"; exit 1; }
+MAIN=$(git rev-parse FETCH_HEAD)
+git diff --quiet "$APP" "$MAIN" -- mc_v3 scripts || { echo "STOP: main application changed"; exit 1; }
 # Stage the actual config, test on the actual router before restart. On any
 # failure restore ONLY the vhost; the verified application stays installed.
 opal 'cat > /tmp/hbnf-arcade-host.job4-recovery.conf' < mc_v3/opal/hbnf-arcade-host.conf
@@ -58,11 +107,16 @@ rollback() {
  local rc=$?
  trap - ERR
  set +e
- echo "FAIL: recovery not accepted ($rc); restoring original vhost ONLY."
+ echo "FAIL: recovery not accepted ($rc); restoring exact pre-recovery files and vhost."
  if opal 'cat > /etc/nginx/conf.d/hbnf-arcade-host.conf' < "$OUT/arcade-host.before.conf" && opal 'nginx -t && /etc/init.d/nginx restart'; then
-   echo "VHOST_RESTORED; application remains $APP; retained $OUT"
+   echo "VHOST_RESTORED; retained $OUT"
  else
    echo "VHOST_RESTORE_FAILED; retain $OUT"
+ fi
+ if [ -f "$OUT/files_started" ]; then
+   for f in cartguide.js index.html play/index.html; do opal "cat > '/www/mission-control-local/$f'" < "$OUT/previous/$f" || echo "RESTORE_FAILED $f"; done
+   opal 'cat > /root/mc_manifest.sha256' < "$OUT/manifest.before" || echo MANIFEST_RESTORE_FAILED
+   opal 'cat > /root/mc_repo_sha' < "$OUT/marker.before" || echo MARKER_RESTORE_FAILED
  fi
  exit "$rc"
 }
@@ -76,6 +130,15 @@ MERGED=$(gh pr view "$PR" -R "$REPO" --json mergeCommit,state --jq 'select(.stat
 git fetch --depth=1 origin "$MERGED"
 git diff --quiet "$HEAD" "$MERGED" -- mc_v3 scripts
 echo "CONFIG_MERGED=$MERGED"
+# Restore only the three admitted candidate files. No republish or whole-tree extraction.
+touch "$OUT/files_started"
+for f in cartguide.js index.html play/index.html; do
+ opal "cat > '/www/mission-control-local/$f'" < "$OUT/expected/$f"
+done
+opal 'cd /www/mission-control-local && sha256sum -c -' < "$OUT/manifest.target" > "$OUT/manifest.verified"
+opal 'cat > /root/mc_manifest.sha256' < "$OUT/manifest.target"
+printf '%s\n' "$APP" | opal 'cat > /root/mc_repo_sha'
+echo "PASS: complete installed manifest reconciled to application $APP"
 opal '/etc/init.d/nginx restart'
 want=$(shasum -a 256 mc_v3/opal/hbnf-arcade-host.conf | awk '{print $1}')
 got=$(opal 'sha256sum /etc/nginx/conf.d/hbnf-arcade-host.conf' | awk '{print $1}')
