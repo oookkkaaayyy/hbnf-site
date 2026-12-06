@@ -6,12 +6,16 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # Narrow release gate for owner-approved Job 4 only. The default full gate
-# below is unchanged. Scope is enforced against the installed source commit.
+# below is unchanged. Compare candidate against its actual PR base, and
+# independently ensure that the PR base has the installed application files.
 if [ "${1:-}" = "--job4" ]; then
   BASE=5258e81f30fa15623ea91966119d5b539dd5dbc1
+  PRBASE=67cc27573f2c88357fc583da09dda892afeae68f
   git cat-file -e "$BASE^{commit}"
+  git cat-file -e "$PRBASE^{commit}" 2>/dev/null || git fetch --depth=1 origin "$PRBASE"
+  git diff --quiet "$BASE" "$PRBASE" -- mc_v3 scripts || { echo "FAIL: PR base application differs from installed baseline"; exit 1; }
   git diff --quiet && git diff --cached --quiet || { echo "FAIL: tracked working tree differs from release commit"; exit 1; }
-  CHANGES=$(git diff --name-only "$BASE" HEAD)
+  CHANGES=$(git diff --name-only "$PRBASE" HEAD)
   [ -n "$CHANGES" ]
   while IFS= read -r f; do
     case "$f" in
