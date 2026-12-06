@@ -236,10 +236,45 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 
 /* Bluetooth controllers: header status, one chip per player */
 .pads{display:inline-flex;align-items:center;gap:.3em;min-height:44px;min-width:44px;padding:0 .2em;margin:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
-.pd{display:inline-grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;border:2px dashed currentColor;font-style:normal;font-weight:700;font-size:.85em;line-height:1;opacity:.4}
+.pd{display:inline-grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;border:2px dashed currentColor;font-style:normal;font-weight:700;font-size:.85em;line-height:1}
 .pd.on{border-style:solid;opacity:1;background:rgba(255,255,255,.06)}
 .gpad{margin:.35em 0 0;font-size:.82em;font-size:max(.82em,12px)}
 .hud .cue{flex:0 0 100%;font-size:.85em;color:#e6d6bd;opacity:.85;animation:cue 1.6s ease-in-out infinite}@keyframes cue{50%{opacity:.4}}
 
 /* iOS 12 (iPad mini): a button grid item does not stretch, so the screen keeps its own height */
 .cab{height:100%}.scr{min-height:2.6em}
+/* ios12-gap:start */
+@supports not (inset:0){
+ .steps li>*+*{margin-left:.6em}
+ .view>*+*{margin-top:.8em}
+ .pick>*+*{margin-top:.7em}
+ .ban>*+*{margin-left:.8em}
+ .center>*+*{margin-top:1em}
+ .slots>*+*{margin-left:.7em}
+ .k>*+*{margin-left:.5em}
+ .mh>*+*{margin-left:.6em}
+ .who>*+*{margin-left:.5em}
+ .gform>*+*{margin-left:.5em}
+ .vs>*+*{margin-left:.8em}
+ .lbv>*+*{margin-top:.6em}
+ .lbl>*+*{margin-top:.3em}
+ .over .top>*+*{margin-top:.3em}
+ .hud>*+*{margin-left:1.1em}
+ .mhb>*+*{margin-left:.4em}
+ .popc>*+*{margin-top:.6em}
+ .popl>*+*{margin-top:.5em}
+ .chc>*+*{margin-top:.3em}
+ .plate>*+*{margin-left:.5em}
+ .guide>*+*{margin-top:.35em}
+ .gc>*+*{margin-left:.45em}
+ .gr>*+*{margin-left:.45em}
+ .gwide>*+*{margin-left:.6em}
+ .acts>*+*{margin-top:.5em}
+ .gbr>*+*{margin-top:.35em}
+ .stars>*+*{margin-left:.4em}
+ .popc .pn>*+*{margin-left:8px}
+ .qx>*+*{margin-left:.5em}
+ .pads>*+*{margin-left:.3em}
+ .qx i+i{margin-left:3px}.qx span{margin-left:.5em}
+}
+/* ios12-gap:end */
