@@ -52,6 +52,7 @@ This folder is the single source of truth for Andrew's four connected projects: 
 - ChatGPT: project instructions contain the pointer text in OWNER_RULES.md section "Paste for ChatGPT".
 
 ## RESUME IN 5 MINUTES (fresh chat)
+For selective boot, pin the current GitHub commit. Use connector line ranges where available, or filter the file inside the tool before returning only section 0, your lane and the newest 40 decision entries. Derive ranges at that same ref; never reuse stale line numbers or omit on-demand searches. Full-file fallback is valid when selective access is unavailable.
 0. Read handoffs/NEXT_SESSION.md first; search WHERE_THINGS_ARE.md for any artifact you need.
 1. Read LEDGER.md section 0 (live snapshot) and your lane section; skim DECISIONS.md newest 40; search INVENTORY.md for ids and deploy runbooks and BACKLOG.md for what is next when the task needs them.
 2. Verify the snapshot is still true with one read-only call per system: Cloudflare workers list, Supabase cron (cron.job_run_details), local-roots and hbnf-site open PRs/issues, Opal/Elite reachability via the Mac (device_bash).
