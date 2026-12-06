@@ -64,9 +64,9 @@
 .vs .d1{color:#78a0aa}
 .vs .d2{color:#c47c4a}
 .sv{padding:.4em .9em;border-radius:999px;background:var(--acc-bg);border:1px solid var(--acc);font-size:.95em}
-.surf{position:fixed;inset:0;z-index:80;background:#0b0704;touch-action:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center}
+.surf{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:80;background:#0b0704;touch-action:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center}
 .qx{position:absolute;top:max(.8em,env(safe-area-inset-top));right:max(.8em,env(safe-area-inset-right));width:4.4em;height:4.4em;border-radius:50%;background:transparent;border:0;padding:0;color:#4a301f;font-size:.8em;touch-action:none;display:grid;place-items:center}
-.qx svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.qx svg{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .qx circle{fill:none;stroke-width:2}
 .qb{stroke:#2a1a10}
 .qp{stroke:var(--clay);stroke-dasharray:94.25;stroke-dashoffset:94.25}
@@ -107,13 +107,13 @@ html body .lbg .t,html body .lbs .t,html body .lbg button{white-space:nowrap;ove
 .small:empty{display:none}
 .lbs{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fit,minmax(4.4em,1fr))}
 .lbs.six{grid-template-columns:repeat(3,minmax(0,1fr))}
-.hud{position:absolute;left:max(.9em,env(safe-area-inset-left));top:max(1.1em,env(safe-area-inset-top));right:6em;display:flex;flex-wrap:wrap;gap:.2em 1.1em;font-weight:700;font-size:1.35em;font-variant-numeric:tabular-nums;color:#e6d6bd;pointer-events:none}
+.hud{position:absolute;left:max(.9em,env(safe-area-inset-left));top:max(1.1em,env(safe-area-inset-top));right:calc(7.6em + env(safe-area-inset-right));display:flex;flex-wrap:wrap;gap:.2em 1.1em;font-weight:700;font-size:1.35em;font-variant-numeric:tabular-nums;color:#e6d6bd;pointer-events:none}
 .hud .d1{color:#78a0aa}
 .hud .d2{color:#c47c4a}
 /* challenges popup and press-and-hold controls */
 .mhb{display:flex;gap:.4em;flex-wrap:wrap}
 .chn{font-style:normal;background:var(--acc);color:#150d07;border-radius:999px;padding:0 .45em;margin-left:.2em;font-size:.85em}
-.pop{position:fixed;inset:0;z-index:120;background:rgba(5,3,1,.75);display:flex;align-items:center;justify-content:center;padding:max(.7em,env(safe-area-inset-top)) .7em max(.7em,env(safe-area-inset-bottom))}
+.pop{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:120;background:rgba(5,3,1,.75);display:flex;align-items:center;justify-content:center;padding:max(.7em,env(safe-area-inset-top)) .7em max(.7em,env(safe-area-inset-bottom))}
 .popc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.8em;width:100%;max-width:30em;max-height:100%;display:flex;flex-direction:column;gap:.6em;min-height:0}
 .popl{overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:.5em;min-height:0;text-align:center}
 .chc{display:flex;flex-direction:column;gap:.3em;border:1px solid var(--line);border-radius:calc(var(--r) - 4px);padding:.5em;flex:none;text-align:left}
@@ -161,7 +161,7 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 
 /* gesture marks: faint, never touchable */
 .gm{position:absolute;left:0;right:0;bottom:0;top:5.2em;pointer-events:none;color:#93714f;font-size:1.5em}
-.gm i{position:absolute;font-style:normal;line-height:1}
+.gm i{position:absolute;font-style:normal;line-height:0;display:block}.gm svg{display:block}
 .gm .g-u{top:8%;left:50%;transform:translateX(-50%)}.gm .g-d{bottom:8%;left:50%;transform:translateX(-50%)}
 .gm .g-l{left:6%;top:50%;transform:translateY(-50%)}.gm .g-r{right:6%;top:50%;transform:translateY(-50%)}
 .gm .g-o,.gm .g-t{left:50%;top:50%;transform:translate(-50%,-50%)}
@@ -205,6 +205,7 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 .qx.h{color:#e6d6bd}
 .pz{max-width:22em;align-items:stretch;text-align:center}
 .pz .lbt{font-size:1.3em}
+.pz .snd{align-self:center;min-height:var(--tap);background:transparent;border-color:transparent;opacity:.8}.pz .snd[aria-pressed="false"]{opacity:.55}
 
 .grules{display:grid;gap:4px;margin:.5em 0;text-align:left}
 .grules span{display:block}
@@ -238,3 +239,7 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 .pd{display:inline-grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;border:2px dashed currentColor;font-style:normal;font-weight:700;font-size:.85em;line-height:1;opacity:.4}
 .pd.on{border-style:solid;opacity:1;background:rgba(255,255,255,.06)}
 .gpad{margin:.35em 0 0;font-size:.82em;font-size:max(.82em,12px)}
+.hud .cue{flex:0 0 100%;font-size:.85em;color:#e6d6bd;opacity:.85;animation:cue 1.6s ease-in-out infinite}@keyframes cue{50%{opacity:.4}}
+
+/* iOS 12 (iPad mini): a button grid item does not stretch, so the screen keeps its own height */
+.cab{height:100%}.scr{min-height:2.6em}
