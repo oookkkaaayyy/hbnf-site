@@ -119,3 +119,14 @@ for(const [name,o,level] of handoffCases)test(name,()=>{
   if(level&&o.mode==="stop")assert.equal(JSON.parse(result.stdout).decision,"block");
  }finally{fs.rmSync(cwd,{recursive:true,force:true});}
 });
+
+// Verify the actual workflow path predicate with grep, not a duplicate JS regex.
+test("layout scope excludes only known non-UI hook files; other Claude and site paths still trigger",()=>{
+ const workflow=fs.readFileSync(path.join(__dirname,"../.github/workflows/layout-guard.yml"),"utf8");
+ const predicate=workflow.match(/grep -qvE '([^']+)'/);
+ assert.ok(predicate);
+ const triggers=files=>{const result=spawnSync("grep",["-qvE",predicate[1]],{input:files.join("\n")+"\n",encoding:"utf8"});assert.ok([0,1].includes(result.status),result.stderr);return result.status===0;};
+ const hooks=[".claude/stop-check.sh",".claude/handoff-check.sh",".claude/settings.json"];
+ assert.equal(triggers([...hooks,"scripts/memory_check.test.cjs","PROJECT_MEMORY/LEDGER.md"]),false);
+ for(const file of [".claude/other.sh",".claude/stop-check.sh.bak","mc_v3/site/index.html","mc_v3/site/dash.css","scripts/layout_guard/sites.mjs"])assert.equal(triggers([...hooks,file]),true,file);
+});
