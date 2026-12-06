@@ -729,3 +729,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-06 00:50 PT | Claude | Elite moved to Ethernet; proved the GameBridge fault is firmware, not the network; stopped work to preserve owner usage.
 
 2026-12-06 PT | Codex | Good Work mirror 89ffb79 posting-status guards, 4 targeted tests; private rendered ZIP confirmed; shared state updated. No deployment or production data write. Next: reconcile Sites head and integrate feed/count/digest.
+2026-12-06 02:20 PT | Claude | buf[1024] guess merged (#705); correctly flagged in-session as possibly not the real cause.
+2026-12-06 02:58 PT | Claude | GameBridge actually fixed (#706): apply() on header terminator not EOF/full-buffer; built with arduino-cli+esptool-python-shim toolchain on the Mac, OTA-flashed, confirmed live cart:1 with 36+ sends and 0 fails. Stale Bluetooth bonds (from gb2/gb3/gb4 flash-flopping) also found and cleared; controller needed one long Home-hold to re-pair.
