@@ -186,3 +186,5 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | hbnf-oneoff live 10535705 | repo worker/hbnf-oneoff/worker.js sha256 6b6e262598376c7f8685eb100a4aa072f75073f30fbdb5c19b8d9f6fa4ae40fd; rollback Cloudflare version f0c44554 |
 | DB end rule and rollback | mc_v3/sql/oneoff_round_end_20261205.sql (rollback block at end); hbnf_internal.fn_backup_20261205 |
 | Notes | PROJECT_MEMORY/ONEOFF_END_20261205.md |
+
+| AKS usage continuity candidate | private hbnf-site | branch aks/usage-continuity-qualification-20261205, PROJECT_MEMORY/qualification/USAGE_CONTINUITY_20261205.md and usage-routing-fixtures.cjs | aff3a93586a327d69796f0c7f2fa024c4c86dc5f | GitHub branch | close unmerged PR |
