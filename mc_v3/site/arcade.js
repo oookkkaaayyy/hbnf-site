@@ -111,14 +111,15 @@ function open(k,solo,pm,seed){RL=-1;BK.x=0;BK.w=1;PM=pm||'play';lastTwo=false;SE
  clearTimeout(pendT);pendT=setTimeout(function(){if(pend&&S.s===0){pend=0;mode='';sig='';draw();hint('Couldn’t start. Try again.')}},4000)}
 function chip(){return '<div class="who"><span class="wn">'+(P?esc(P.name):'Guest')+'</span><button class="lk" id="wc"'+(P?'':' data-hbme-nudge style="box-shadow:inset 0 0 0 2px #8e9b6c"')+'>'+(P?'Switch':'Pick your name')+'</button></div>'}
 /* ---------- lobby: ten cabinets, each playing real frames of its own game (arcade_art.js) ---------- */
-var ART=window.HBArt||{},ARTC={},STILL=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,MINE=null,mineAt=0;
-function artFrame(k,n){var a=ART[k];if(!a)return null;var c=ARTC[k]||(ARTC[k]=[]);if(c[n])return c[n];
- var cv=document.createElement('canvas');cv.width=192;cv.height=96;var x=cv.getContext('2d'),r=a.f[n],i,j,p=0;x.fillStyle='#000';x.fillRect(0,0,192,96);
- for(i=0;i<r.length;i+=2)for(j=0;j<r[i];j++,p++){if(!r[i+1])continue;x.fillStyle='#'+a.p[r[i+1]];x.beginPath();x.arc((p%32)*6+3,((p/32)|0)*6+3,2.6,0,6.2832);x.fill()}
- return c[n]=cv}
+var ART=window.HBArt||{},STILL=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,MINE=null,mineAt=0;
+/* iOS 12 Safari caps how many canvases one page may back. Caching a canvas per frame (hundreds of them)
+   made every preview come back blank on the iPad mini, so draw straight into the visible canvas instead. */
+function drawArt(cv,k,n){var a=ART[k];if(!a)return;var x=cv.getContext('2d');if(!x)return;var r=a.f[n],i,j,p=0;
+ x.fillStyle='#000';x.fillRect(0,0,192,96);
+ for(i=0;i<r.length;i+=2)for(j=0;j<r[i];j++,p++){if(!r[i+1])continue;x.fillStyle='#'+a.p[r[i+1]];x.beginPath();x.arc((p%32)*6+3,((p/32)|0)*6+3,2.6,0,6.2832);x.fill()}}
 function paintArt(){if(document.hidden)return;var t=STILL?0:Math.floor(Date.now()/130);
  [].forEach.call(document.querySelectorAll('canvas[data-art]'),function(cv,i){var k=cv.getAttribute('data-art'),a=ART[k];if(!a)return;
-  var n=STILL?8%a.f.length:(t+i*3)%a.f.length,id=k+n;if(cv._f===id)return;cv._f=id;cv.getContext('2d').drawImage(artFrame(k,n),0,0)})}
+  var n=STILL?8%a.f.length:(t+i*3)%a.f.length,id=k+n;if(cv._f===id)return;cv._f=id;drawArt(cv,k,n)})}
 setInterval(paintArt,130);
 function screen(k){return '<canvas data-art="'+k+'" width="192" height="96" aria-hidden="true"></canvas>'}
 function boardMode(k){return DUEL[k]?'cpu':'solo'}
