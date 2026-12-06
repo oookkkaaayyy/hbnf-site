@@ -48,11 +48,11 @@ var ID=+ls('hbnfg')||0;if(!ID){ID=1+Math.floor(Math.random()*2147483000);ls('hbn
 var ID2=ID>1073741823?ID-7919:ID+7919,LT=false,ltJoin=0; /* LT: both players on this device, one controller each */
 /* GameBridge: the two controllers paired to the box in the cart (192.168.77.30, mc_v3/gamebridge). A controllers game is opened
    under the box's two fixed client ids, so the box plays both seats; this page only starts it and shows it. Cart Wi-Fi only. */
-var GB={on:false,c:[0,0],ids:[770301,770302]},GBU='http://192.168.77.30',CB=false,ID0=ID,ID20=ID2;
+var GB={on:false,c:[0,0],ids:[770301,770302]},GBU=/^(192\.168\.77\.1|control\.hbnightflyers\.com|cart\.hbnightflyers\.com)$/.test(location.hostname)?'/gb':(location.protocol==='http:'?'http://192.168.77.30':''),CB=false,ID0=ID,ID20=ID2;
 function gbAny(){return GB.on&&!!(GB.c[0]||GB.c[1])}
 function cbOn(){CB=true;ID=GB.ids[0];ID2=GB.ids[1]}
 function cbOff(){if(!CB)return;CB=false;ID=ID0;ID2=ID20}
-function gbPoll(){if(L||location.protocol!=='http:'||document.hidden)return;var c=new AbortController(),t=setTimeout(function(){c.abort()},1500),k=GB.on+':'+GB.c;
+function gbPoll(){if(L||!GBU||document.hidden)return;var c=new AbortController(),t=setTimeout(function(){c.abort()},1500),k=GB.on+':'+GB.c;
  fetch(GBU+'/s',{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);GB.on=true;GB.c=[j.c[0]|0,j.c[1]|0];if(j.ids&&j.ids.length===2)GB.ids=j.ids;if(k!==GB.on+':'+GB.c)gbChanged()})
  .catch(function(){clearTimeout(t);GB.on=false;if(k!==GB.on+':'+GB.c)gbChanged()})}
 function gbChanged(){PAD.chips();paintGb()}
@@ -741,11 +741,11 @@ var PAD=(function(){
  function snap(g){var b=[],i;for(i=0;i<17;i++)b.push(bt(g,i));return{b:b,x:ax(g,0,14,15),y:ax(g,1,12,13)}}
  function any(c){for(var i=0;i<c.b.length;i++)if(c.b[i])return true;return Math.abs(c.x)>.6||Math.abs(c.y)>.6}
  function dirOf(c){var X=Math.abs(c.x),Y=Math.abs(c.y);if(X>=Y&&X>.5)return c.x>0?'r':'l';if(Y>.5)return c.y>0?'d':'u';return''}
- function chips(){if(!was&&!gbAny()&&!el)return;if(!el){var hb=document.querySelector('header.bar');if(!hb)return;el=document.createElement('button');el.type='button';el.className='pads';el.setAttribute('aria-label','Swap controllers');hb.insertBefore(el,hb.querySelector('.nav'));
+ function chips(){if(!was&&!gbAny()&&!el&&!(GBU&&!L))return;if(!el){var hb=document.querySelector('header.bar');if(!hb)return;el=document.createElement('button');el.type='button';el.className='pads';el.setAttribute('aria-label','Swap controllers');hb.insertBefore(el,hb.querySelector('.nav'));
    el.addEventListener('click',function(){if(S.s===3||S.s===2)return;if(gbAny()){fetch(GBU+'/swap',{cache:'no-store'}).then(function(){gbPoll()}).catch(function(){});return}var k;for(k in map)map[k]=1-map[k];sts=[sts[1],sts[0]];chips()})}
   var u={},k;for(k in map)u[map[k]]=1;if(GB.on){if(GB.c[0])u[0]=1;if(GB.c[1])u[1]=1}var flip=!LT&&S.me===1;
   var t=[0,1].map(function(i){var p=flip?2-i:i+1;return '<i class="pd d'+p+(u[i]?' on':'')+'" role="img" aria-label="Controller '+p+(u[i]?' connected':' off')+'">'+p+'</i>'}).join('');
-  if(t!==lab){lab=t;el.innerHTML=t}el.hidden=!(was||GB.on)}
+  if(t!==lab){lab=t;el.innerHTML=t}el.hidden=!(was||GB.on||(GBU&&!L))}
  function play(sl,gs,c,p,e,dt){var st=sts[sl],g=gname(),base=g.replace('2',''),now=Date.now();
   if(st.pid!==playId){st=sts[sl]={pid:playId,pos:base==='pong'?7.5:15.5,col:3,aim:20,pw:40}}
   function tx(x){sendAs(LT?sl:0,'in',x)}
@@ -795,7 +795,7 @@ var PAD=(function(){
    document.addEventListener('visibilitychange',kick);kick()}}})();
 window.__arcadeStart=function(){
  PAD.start();
- if(!L&&location.protocol==='http:'){gbPoll();setInterval(gbPoll,4000)}
+ if(!L&&GBU){gbPoll();setInterval(gbPoll,4000)}
  setInterval(function(){if(!document.hidden&&window.__arcadeActive!==false)poll()},500);
  var st=ME.profile();P=st.name?{name:st.name}:null;ME.on(who);ME.device(function(d){DEV=d;flush();pushSync()});poll();draw()};
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
