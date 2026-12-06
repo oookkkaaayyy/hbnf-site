@@ -48,7 +48,7 @@ var ID=+ls('hbnfg')||0;if(!ID){ID=1+Math.floor(Math.random()*2147483000);ls('hbn
 var ID2=ID>1073741823?ID-7919:ID+7919,LT=false,ltJoin=0; /* LT: both players on this device, one controller each */
 /* GameBridge: the two controllers paired to the box in the cart (192.168.77.30, mc_v3/gamebridge). A controllers game is opened
    under the box's two fixed client ids, so the box plays both seats; this page only starts it and shows it. Cart Wi-Fi only. */
-var GB={on:false,c:[0,0],ids:[770301,770302]},GBU=/^(192\.168\.77\.1|control\.hbnightflyers\.com|cart\.hbnightflyers\.com)$/.test(location.hostname)?'/gb':(location.protocol==='http:'?'http://192.168.77.30':''),CB=false,ID0=ID,ID20=ID2;
+var GB={on:false,c:[0,0],ids:[770301,770302]},GBU=/^(192\.168\.77\.1|control\.hbnightflyers\.com|cart\.hbnightflyers\.com|arcade\.hbnightflyers\.com)$/.test(location.hostname)?'/gb':(location.protocol==='http:'?'http://192.168.77.30':''),CB=false,ID0=ID,ID20=ID2;
 function gbAny(){return GB.on&&!!(GB.c[0]||GB.c[1])}
 function cbOn(){CB=true;ID=GB.ids[0];ID2=GB.ids[1]}
 function cbOff(){if(!CB)return;CB=false;ID=ID0;ID2=ID20}
@@ -742,6 +742,30 @@ var PAD=(function(){
  function snap(g){var b=[],i;for(i=0;i<17;i++)b.push(bt(g,i));return{b:b,x:ax(g,0,14,15),y:ax(g,1,12,13)}}
  function any(c){for(var i=0;i<c.b.length;i++)if(c.b[i])return true;return Math.abs(c.x)>.6||Math.abs(c.y)>.6}
  function dirOf(c){var X=Math.abs(c.x),Y=Math.abs(c.y);if(X>=Y&&X>.5)return c.x>0?'r':'l';if(Y>.5)return c.y>0?'d':'u';return''}
+ /* menu navigation: D-pad move / A-B select / Home back, over the game grid, the mode-picker and other popups,
+    and the ready/game-over screens. Spatial (nearest-in-direction) so it works for any grid or stack layout. */
+ var focusEl=null;
+ function navOk(b){return!b.disabled&&b.offsetParent!==null}
+ function navTargets(){var o=document.getElementById('pop')||document.getElementById('pz');
+  if(o)return[].slice.call(o.querySelectorAll('button')).filter(navOk);
+  var cabs=V.querySelector('.cabs');if(cabs)return[].slice.call(cabs.querySelectorAll('.cab'));
+  var ctr=V.querySelector('.center');if(ctr)return[].slice.call(ctr.querySelectorAll('button')).filter(navOk);
+  return[]}
+ function navClear(){if(focusEl)focusEl.classList.remove('pfoc');focusEl=null}
+ function navSet(el){if(focusEl)focusEl.classList.remove('pfoc');focusEl=el;if(!focusEl)return;
+  focusEl.classList.add('pfoc');if(focusEl.scrollIntoView)focusEl.scrollIntoView({block:'nearest',inline:'nearest'})}
+ function navMove(dir){if(focusEl&&!document.body.contains(focusEl))focusEl=null;
+  var els=navTargets();if(!els.length){navClear();return}
+  if(!focusEl||els.indexOf(focusEl)<0){navSet(els[0]);return}
+  var cur=focusEl.getBoundingClientRect(),best=null,bd=1e9;
+  els.forEach(function(e){if(e===focusEl)return;var r=e.getBoundingClientRect(),dx=(r.left+r.right)/2-(cur.left+cur.right)/2,dy=(r.top+r.bottom)/2-(cur.top+cur.bottom)/2,score;
+   if(dir==='l'&&!(dx<-4))return;if(dir==='r'&&!(dx>4))return;if(dir==='u'&&!(dy<-4))return;if(dir==='d'&&!(dy>4))return;
+   score=(dir==='l'||dir==='r')?Math.abs(dx)+Math.abs(dy)*2:Math.abs(dy)+Math.abs(dx)*2;
+   if(score<bd){bd=score;best=e}});
+  if(best)navSet(best);else{var i=els.indexOf(focusEl);if(dir==='r'||dir==='d')navSet(els[Math.min(i+1,els.length-1)]);else if(dir==='l'||dir==='u')navSet(els[Math.max(i-1,0)])}}
+ function navAct(){if(focusEl&&!document.body.contains(focusEl))focusEl=null;
+  var els=navTargets();if(!focusEl||els.indexOf(focusEl)<0){if(els.length)navSet(els[0]);return false}
+  focusEl.click();return true}
  function chips(){if(!was&&!gbAny()&&!el&&!(GBU&&!L))return;if(!el){var hb=document.querySelector('header.bar');if(!hb)return;el=document.createElement('button');el.type='button';el.className='pads';el.setAttribute('aria-label','Swap controllers');hb.insertBefore(el,hb.querySelector('.nav'));
    el.addEventListener('click',function(){if(S.s===3||S.s===2)return;if(gbAny()){fetch(GBU+'/swap',{cache:'no-store'}).then(function(){gbPoll()}).catch(function(){});return}var k;for(k in map)map[k]=1-map[k];sts=[sts[1],sts[0]];chips()})}
   var u={},k;for(k in map)u[map[k]]=1;if(GB.on){if(GB.c[0])u[0]=1;if(GB.c[1])u[1]=1}var flip=!LT&&S.me===1;
@@ -782,7 +806,12 @@ var PAD=(function(){
   if(pz){if(e(9)||e(0)||e(1))pauseClose();return}
   if(e(9)&&SURF&&S.s===3){pauseOpen();return}
   if(SURF&&(S.s===3||(S.s===2&&held_()))){play(sl,gs,c,p,e,dt);return}
-  if(e(0)||e(1)||e(9))menuA(sl)}
+  /* not actively playing: D-pad moves a focus highlight over the game grid / mode-picker / ready / game-over
+     screens, A-B selects it, Home backs out of an open popup (falls through to menuA for everything else) */
+  var d=dirOf(c),pd=dirOf(p);
+  if(e(9)){if(document.getElementById('pop')){closePop();navClear();return}menuA(sl);return}
+  if(d&&d!==pd)navMove(d);
+  if(e(0)||e(1)){if(navAct())return;menuA(sl)}}
  function frame(){raf=0;if(document.hidden)return;var t=Date.now(),dt=Math.min(.05,(t-(lastT||t))/1000),gs=list(),live={},seen=0,i,g,c,f;lastT=t;
   for(i=0;i<gs.length;i++){g=gs[i];if(!g||g.connected===false)continue;seen++;live[g.index]=1;
    if(map[g.index]===undefined){c=snap(g);if(any(c)){f=freeSlot();if(f>=0){map[g.index]=f;was=true;sts[f]={};prev[g.index]=c;chips()}}continue}
