@@ -712,3 +712,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-05 16:30 PT | Claude | g164 flashed and verified, MC 7451ade on Opal, arcade 1c427784; gb3 on board; found Opal ap_isolate=1 blocking GameBridge to Elite; handoff.
 2026-12-05 16:45 PT | Claude | PR 679 iOS 12 arcade previews merged; Opal publish auto-retries until the Mac rejoins the cart Wi-Fi; bar UV PWM1 correction recorded.
 2026-12-05 16:50 PT | Claude | Opal hostapd isolation fixed at source plus 8010 forward; gb4 OTA; owner felt vibration; PRs 666 and 676 merged; cart:1 read pending (Mac offline).
+2026-12-05 17:05 PT | Claude | PR 682 merged; Opal publish queued with retry; worker CSS patch and Opal /gb/ nginx proxy blocked by permission check, awaiting Andrew.
