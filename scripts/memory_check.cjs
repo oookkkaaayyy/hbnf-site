@@ -1,34 +1,49 @@
 #!/usr/bin/env node
 "use strict";
-// PROJECT_MEMORY discipline check for every PR from any client. Free, deterministic, no network.
-// Usage: node scripts/memory_check.cjs <base-ref> <head-ref>
+// Existing PR check: deterministic, no network or model calls.
 const {execFileSync}=require("node:child_process");
+const {appendFileSync}=require("node:fs");
 const [base,head]=process.argv.slice(2);
 if(!base||!head){console.error("Usage: node scripts/memory_check.cjs <base> <head>");process.exit(2);}
-const git=(...a)=>execFileSync("git",a,{encoding:"utf8",maxBuffer:64*1024*1024});
+const git=(...a)=>execFileSync("git",a,{encoding:"utf8",maxBuffer:64*1024*1024,stdio:["ignore","pipe","pipe"]});
 const show=(ref,p)=>{try{return git("show",ref+":"+p).replace(/\r\n/g,"\n");}catch{return null;}};
-const LEDGER_CAP=20000;
+const root="PROJECT_MEMORY/", cap=20000;
 const raw=git("diff","--name-status","--no-renames","-z",base,head).split("\0");raw.pop();
 const changes=[];for(let i=0;i<raw.length;i+=2)changes.push({status:raw[i],path:raw[i+1]});
 const touched=new Set(changes.map(c=>c.path));
-const meta=p=>/^(PROJECT_MEMORY|\.github|\.claude)\//.test(p);
-const work=changes.filter(c=>!meta(c.path));
-const archiving=changes.some(c=>/^PROJECT_MEMORY\/.*ARCHIVE.*\.md$/.test(c.path));
+const work=changes.filter(c=>!/^(PROJECT_MEMORY|\.github|\.claude)\//.test(c.path));
 const issues=[];
+const required=["LEDGER.md","DECISIONS.md","SESSION_LOG.md"];
+const records=Object.fromEntries(required.map(f=>[f,show(head,root+f)]));
+for(const f of required)if(!records[f]?.trim())issues.push(root+f+" is missing or empty.");
 if(work.length){
-  for(const f of ["LEDGER.md","SESSION_LOG.md"])if(!touched.has("PROJECT_MEMORY/"+f))issues.push("Update PROJECT_MEMORY/"+f+" (other files changed).");
-  const index=(show(head,"PROJECT_MEMORY/WHERE_THINGS_ARE.md")||"")+"\n"+(show(head,"PROJECT_MEMORY/INVENTORY.md")||"");
+  for(const f of ["LEDGER.md","SESSION_LOG.md"]){
+    const b=show(base,root+f),h=records[f];
+    if(!touched.has(root+f)||b?.trimEnd()===h?.trimEnd())issues.push("Update "+root+f+" (other files changed).");
+  }
+  const index=(show(head,root+"WHERE_THINGS_ARE.md")||"")+"\n"+(show(head,root+"INVENTORY.md")||"");
   for(const c of work.filter(c=>c.status==="A")){
     const dir=c.path.includes("/")?c.path.slice(0,c.path.lastIndexOf("/")+1):null;
     if(!index.includes(c.path)&&!(dir&&index.includes(dir)))issues.push("Index new file "+c.path+" (or its folder) in WHERE_THINGS_ARE.md or INVENTORY.md.");
   }
 }
-if(!archiving)for(const f of ["DECISIONS.md","SESSION_LOG.md"]){
-  const p="PROJECT_MEMORY/"+f;if(!touched.has(p))continue;
-  const b=show(base,p),h=show(head,p);
-  if(b!==null&&h!==null&&!h.startsWith(b.trimEnd()))issues.push(f+" is append-only. To trim it, move old entries into a PROJECT_MEMORY/*ARCHIVE*.md file in the same PR.");
+for(const f of ["DECISIONS.md","SESSION_LOG.md"]){
+  const p=root+f,b=show(base,p),h=records[f];
+  if(b===null||h===null||h.trimEnd()===b.trimEnd()||h.startsWith(b.trimEnd()+"\n"))continue;
+  const prefix=root+f.slice(0,-3)+"_ARCHIVE";
+  const preserved=changes.some(c=>/^[AM]$/.test(c.status)&&c.path.startsWith(prefix)&&c.path.endsWith(".md")&&(show(head,c.path)||"").includes(b.trimEnd()));
+  if(!preserved)issues.push(f+" is append-only; archive the complete prior record in its own ARCHIVE file before trimming.");
 }
-const ledger=show(head,"PROJECT_MEMORY/LEDGER.md")||"";
-if(ledger.length>LEDGER_CAP)issues.push("LEDGER.md is "+ledger.length+" chars (cap "+LEDGER_CAP+"). Rewrite it to current truth and move history to LEDGER_ARCHIVE_<date>.md.");
-if(issues.length){console.log(issues.map(i=>"- "+i).join("\n"));process.exit(1);}
-console.log("PROJECT_MEMORY check passed ("+changes.length+" files, LEDGER "+ledger.length+" chars).");
+const ledger=records["LEDGER.md"]||"";
+if(ledger.length>cap)issues.push("LEDGER.md is "+ledger.length+" chars (cap "+cap+"). Rewrite current truth and archive history.");
+const sections=ledger.split(/(?=^## [0-6]\. )/m).filter(s=>/^## [0-6]\. /.test(s));
+const ids=sections.map(s=>s.match(/^## ([0-6])\. /)[1]).join("");
+if(ids!=="0123456")issues.push("LEDGER must contain sections 0 through 6 exactly once, in order.");
+const core=["START_HERE.md","OWNER_RULES.md","PERMISSIONS.md","handoffs/NEXT_SESSION.md"];
+const size=(ref,f)=>(show(ref,root+f)||"").length;
+const full=ref=>[...core,"LEDGER.md","DECISIONS.md"].reduce((n,f)=>n+size(ref,f),0);
+const before=size(base,"LEDGER.md"),after=ledger.length;
+const summary=["PROJECT_MEMORY: source character counts (UTF-16, normalized LF); not retrieved tokens or subscription usage.","Ledger: "+before+" -> "+after+" / "+cap+" (delta "+(after-before)+")","Full-file boot source: "+full(base)+" -> "+full(head),"History growth: decisions "+(size(head,"DECISIONS.md")-size(base,"DECISIONS.md"))+", session log "+(size(head,"SESSION_LOG.md")-size(base,"SESSION_LOG.md")),"Lane source chars: "+sections.map(s=>s[3]+"="+s.length).join(", "),"Changed paths: "+changes.length+"; non-metadata: "+work.length,"Provider usage, actual retrieval, elapsed task time and rework: not measured by this check.",issues.length?"FAIL: "+issues.join("; "):"PASS"];
+console.log(summary.join("\n"));
+if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary.map(s=>"- "+s).join("\n")+"\n");
+if(issues.length)process.exit(1);

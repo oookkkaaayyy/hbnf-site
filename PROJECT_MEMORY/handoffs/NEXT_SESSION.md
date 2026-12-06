@@ -2,13 +2,12 @@
 
 Read START_HERE.md first, then this.
 
-## Owner action waiting (physical, highest priority)
-The Aux SP803E (UV controller, 192.168.77.11) has no power. It is not on the cart Wi-Fi at all: no association attempt, no WLED fallback AP, incomplete ARP, while the GameBridge, iPad and Mac are all associated on the same radio. The Elite is asking for full UV (rim and bar mode solid, level 255). Today's two UV USB-socket pigtail swaps are the prime suspect; check that feed and the Aux's own power connector.
-Nothing else is needed from Claude first: the Opal runs `/root/hbnf_uv_restore.sh` every 5 minutes from cron. The moment the Aux answers it sets on, bri 255 and both segments to 255, writes before/after plus the Aux info line to `/root/hbnf_uv_restore.log`, then deletes its own cron entry. Read that log to confirm. The earlier Mac-side retry (`work/_mc/uvfix_retry.sh`) did not survive its process group and is superseded.
+## Cart UV (closed 2026-12-05 22:45 PT)
+Owner confirmed both lamps lit and cart fully powered. Shared GND reseated; Aux startup preset1 replaces faulty preset250 (retained fallback), DDP sets brightness; rim connections reseated. Opal restore cron succeeded and removed itself. Do not repeat recovery. Details in LEDGER.md Cart and LEDGER_ARCHIVE_20261206_PRE_EFFICIENCY.md. Harness redesign remains separate physical work.
 
 ## Also waiting on the owner
 - Eyes on the iPad mini (iOS 12) arcade: previews visible, game surface filling the screen, Pause label not overlapping its icon, controller chip in the header. The fix is live on both surfaces but iOS 12 Safari itself was never verified from here.
-- GameBridge end-to-end: pair a controller, start a game, then read 192.168.77.30/s and expect `cart":1`. The board is online (gb4, rssi -51) and the Opal DNAT to the Elite returns 200, so only the controller press is missing.
+- GameBridge end-to-end: hold HOME until vibration/light settles (short HOME reconnects; README #699), start a game, then read 192.168.77.30/s and expect `cart":1`. The board is online (gb4, rssi -51) and the Opal DNAT to the Elite returns 200, so only the controller press is missing.
 
 ## Open technical item
 Keep the home uplink on 5 GHz so the cart ESPs own the 2.4 GHz radio. gl-repeater (auto=1, smart_reconnect=1, switch_interval=45) picks the stronger 2.4 GHz Frontier BSSID and rewrites wireless.sta within about a minute, so uci edits and a repeater BSSID pin both fail. hbnf_netwatch.sh v3 is monitor-only, so turning repeater auto off would remove the HBNFHotspot failover at the course. Needs a design, not another uci attempt.

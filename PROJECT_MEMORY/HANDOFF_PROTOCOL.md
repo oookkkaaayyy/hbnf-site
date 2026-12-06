@@ -14,7 +14,7 @@ Claude Code enforcement: `.claude/handoff-check.sh` (UserPromptSubmit and Stop h
 
 ## 2. Handoff audit (the agent does all of it; Andrew does nothing)
 1. Freeze: stop starting new work. Finish or cleanly park the current step.
-2. Land everything: no uncommitted files in any worktree or checkout; every branch pushed; list open PRs with state. Merge what is approved and green; list the rest.
+2. Land everything: no uncommitted files in any worktree or checkout; every branch pushed; list open PRs with state. Merge only what is approved and green under START_HERE's exact-candidate merge gate; list the rest.
 3. Rewrite LEDGER.md to current truth; append DECISIONS.md and SESSION_LOG.md; update INVENTORY.md.
 4. Update WHERE_THINGS_ARE.md: one row for every artifact this chat created or touched (what, host, absolute path or URL, sha256 for binaries, how to retrieve, rollback id). Mac and cart items included. If a file exists only in a chat or sandbox, copy it to GitHub or the Mac work folder first and log it.
 5. Back up: cart and aux config JSON, firmware rollback binary, Opal backup tgz, any Supabase state changed. Record names and hashes in WHERE_THINGS_ARE.md.
@@ -41,6 +41,8 @@ You are continuing Andrew's HBNF / Cart / Local Roots / D&U work. First read ooo
 - Other agents (Codex, ChatGPT) deliver only through GitHub PRs or issues, never through chat paste; a PR title names the lane. Claude reviews and merges.
 - Andrew is never the courier between agents.
 - Continuity across Claude and ChatGPT: each bounded unit of work ends with a commit plus a PR or issue comment stating the exact next action, so whichever platform has allowance can resume from that issue or PR without a chat handoff.
+- Use the cheapest capable existing path: deterministic scripts for exact work, ordinary ChatGPT Instant for bounded research/connector work, existing specialist for complex or exclusive work. Never launch another agent merely to route or review. Transfer only after the prior writer stops and the commit, scope, tests, rollback and exact next action are reconciled.
+- Once per bounded unit, add a short metric line to its existing PR/issue checkpoint: mode/model/effort if known, measured elapsed time, acceptance evidence, retries/rework, actual retrieved characters if exposed, and comparable provider allowance before/after only if isolated with no reset. Otherwise record unavailable. GitHub checks report source sizes and history growth automatically; source sizes are not tokens or usage. No separate tracker or scheduled AI measurement.
 - A new chat never relies on the old chat's memory; if a fact is needed, it is in a file or it is re-derived from live systems.
 
 ## 6. Cleanup (every run, before the closing reply)

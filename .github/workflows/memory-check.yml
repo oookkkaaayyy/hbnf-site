@@ -9,5 +9,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Memory check regression tests
+        run: node --test scripts/memory_check.test.cjs
       - name: Records updated, new files indexed, history append-only, LEDGER under cap
         run: node scripts/memory_check.cjs "$(git merge-base origin/${{ github.base_ref }} HEAD)" HEAD
