@@ -189,4 +189,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 
 | PROJECT_MEMORY PR check | hbnf-site scripts/memory_check.cjs, run by .github/workflows/memory-check.yml on every PR to main | rollback: revert the PR |
 | AKS check regression tests and compaction history | scripts/memory_check.test.cjs; PROJECT_MEMORY/LEDGER_ARCHIVE_20261206_PRE_EFFICIENCY.md (exact pre-pass LEDGER) | revert efficiency PR |
-| D&U intake alert/retry review-only | LR PR #460, e00387f1; supabase/functions/_shared/du-intake-push.mjs; scripts/du-intake-push-gate-review.sql; tests/du-intake-push.test.mjs | rollback prior intake v19/notifier v7/gate; no deployment |
+| D&U intake alert/retry review-only | LR PR #460, 3181ff42; supabase/functions/_shared/du-intake-push.mjs; scripts/du-intake-push-gate-review.sql; tests/du-intake-push.test.mjs; supabase/tests/du_intake_push_review_acceptance.sql | rollback prior intake v19/notifier v7/gate; no deployment |
