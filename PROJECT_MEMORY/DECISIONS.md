@@ -256,3 +256,4 @@ For saved jobs with a missing description, fetch the supported employer posting 
 
 2026-12-05 14:45 PT | Cart rules | Claude: GP3/PW per-engine flags removed (one rule set everywhere) instead of setting them true; dead qualifying text deleted. Flash verification uses Grand Prix lap state, not the firmware name. | Claude
 2026-12-05 14:50 PT | Cart controllers vibration | Claude (technical): patterns weak motor for dull hits (opponent point, loss), strong motor for sharp ones (own point); full rumble only for lost life and crash; new events replace pending pulses; no vibration toggle yet. MOVONE vibration documentation not found in Drive, AKS sheets by search, PROJECT_MEMORY or the Mac; built to the Bluepad32 Switch rumble driver; physical check with /buzz. | Claude
+2026-12-05 16:30 PT | GameBridge link | Claude: fix the Opal isolation at its source (preferred) rather than routing controller traffic through the Opal; fallback is DNAT plus gb4 host change. | Claude

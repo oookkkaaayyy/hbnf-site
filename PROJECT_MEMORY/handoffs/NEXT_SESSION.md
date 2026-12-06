@@ -1,4 +1,7 @@
-# NEXT SESSION HANDOFF (2026-12-05 14:50 PT). The only current entry. Older: NEXT_SESSION_ARCHIVE_20261203.md and git history.
+# NEXT SESSION HANDOFF (2026-12-05 16:30 PT)
+
+FIRST: Opal Wi-Fi client isolation blocks the GameBridge (LEDGER 16:30, fix path a then b). Live now: cart g164 (verified), Mission Control and phone arcade 7451ade (arcade version 1c427784), GameBridge gb3. PR 666 (controller chat) and 676 (vibration, stacked) still open: merge 666 then 676 once the link works. Owner feel test after: pair, /buzz?p=1, then Pong 2P on controllers. Arcade lane item 3 (owner phone test results, then challenge and leaderboard clarity, polish of 15 games) waits on his results.
+. The only current entry. Older: NEXT_SESSION_ARCHIVE_20261203.md and git history.
 
 ## Live state
 - Cart firmware g163 (rollback fw_g161.bin). Relay and Opal Mission Control 21563ab (Opal rollback work/_mc/opal_backup_pre_21563ab_20261203201632.tgz). Router usage cuts installed (agent idle 300 s, cart bridge and telemetry off, relay 45 s idle). Opal hold LIFTED 12-03 20:21; do not re-run cart_update_g163.sh or cart_router_usage.sh. Opal uplink address 192.168.68.87.
