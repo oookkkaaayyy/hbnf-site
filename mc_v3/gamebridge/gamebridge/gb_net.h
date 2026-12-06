@@ -61,7 +61,12 @@ struct Net {
         if (now - k.t0 > 2500) close_(k);
       } else if (k.st == 3) {
         int r = (int)::recv(k.fd, k.buf + k.len, sizeof k.buf - 1 - k.len, 0);
-        if (r > 0) { k.len += r; if (k.len >= (int)sizeof k.buf - 1) { apply(k, now); close_(k); } }
+        // Root cause of "cart:0": the Elite's web server does not close the socket right after sending
+        // its reply (it holds idle connections open for ~3 s, per the header comment above), so waiting
+        // for EOF or a full buffer before parsing meant every single reply was discarded by our own
+        // 1500 ms timeout below. Parse as soon as the header terminator is present; the reply is small
+        // and normally arrives in one recv(), so this applies it immediately instead of discarding it.
+        if (r > 0) { k.len += r; k.buf[k.len] = 0; if (strstr(k.buf, "\r\n\r\n") || k.len >= (int)sizeof k.buf - 1) { apply(k, now); close_(k); } }
         else if (r == 0) { apply(k, now); close_(k); }
         else if (errno != EWOULDBLOCK && errno != EAGAIN) { close_(k); fails++; }
         else if (now - k.t0 > 1500) { close_(k); fails++; }
