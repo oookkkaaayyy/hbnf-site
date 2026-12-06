@@ -4,7 +4,7 @@ Read START_HERE.md first, then this.
 
 ## Owner action waiting (physical, highest priority)
 The Aux SP803E (UV controller, 192.168.77.11) has no power. It is not on the cart Wi-Fi at all: no association attempt, no WLED fallback AP, incomplete ARP, while the GameBridge, iPad and Mac are all associated on the same radio. The Elite is asking for full UV (rim and bar mode solid, level 255). Today's two UV USB-socket pigtail swaps are the prime suspect; check that feed and the Aux's own power connector.
-Nothing else is needed from Claude first: `work/_mc/uvfix_retry.sh` is armed through the agent inbox, retries every 5 minutes, and the moment the Aux answers it sets it to full brightness and reports before/after plus the Elite DDP live flag. Check `work/agent/mac_outbox/uvfix_r.sh.out`.
+Nothing else is needed from Claude first: the Opal runs `/root/hbnf_uv_restore.sh` every 5 minutes from cron. The moment the Aux answers it sets on, bri 255 and both segments to 255, writes before/after plus the Aux info line to `/root/hbnf_uv_restore.log`, then deletes its own cron entry. Read that log to confirm. The earlier Mac-side retry (`work/_mc/uvfix_retry.sh`) did not survive its process group and is superseded.
 
 ## Also waiting on the owner
 - Eyes on the iPad mini (iOS 12) arcade: previews visible, game surface filling the screen, Pause label not overlapping its icon, controller chip in the header. The fix is live on both surfaces but iOS 12 Safari itself was never verified from here.
