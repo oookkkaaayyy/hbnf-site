@@ -25,3 +25,6 @@ under two fixed client ids, 770301 and 770302. Mission Control's arcade launch p
 - Power: Typheoniks USB pigtail red to the fused 5 V lever (after the TOBSUN 5 A fuse), black to TOBSUN output minus (free since 2026-11-15); pigtail USB end to the board's USB-C. If the lever's three slots are full (fuse lead, rim V, bar V), share one slot: pigtail red and bar UV V in one twin ferrule. Never land it on TOBSUN output plus directly (unfused).
 - Mount: foam tape under the board so no pin touches metal or wire; antenna end (the end opposite the USB-C) clear of metal, the TOBSUN and wire bundles; USB-C reachable for future flashes.
 - Pairing: one controller at a time. Hold the small round sync button on the top edge until the four lights sweep; it settles with light 1 (player 1). Repeat with the second (lights 1 and 2, player 2). Afterwards a button press wakes and reconnects each controller to its own player number.
+
+## Cart link via the Opal (gb4, 2026-12-05)
+- The Opal Wi-Fi chip drops 2.4 GHz client-to-client traffic, so gb4 sends to 192.168.77.1:8010, which the Opal forwards to the Elite 192.168.77.10:80. Opal side: mc_v3/opal/gamebridge_link. Rollback: OTA gamebridge_gb3.ino.bin (Mac work/gamebridge).

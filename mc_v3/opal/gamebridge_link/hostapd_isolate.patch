@@ -1,0 +1,6 @@
+--- /root/hostapd.sh.orig_20261205
++++ /lib/netifd/hostapd.sh
+@@ before line 367
++	# HBNF 2026-12-05: client isolation follows the GL LAN setting (default 0); GL netifd passed isolate=1 although uci says 0
++	case "$ifname" in wlan0|wlan1) isolate=$(uci -q get gl-black_white_list.lan.ap_isolate); [ -n "$isolate" ] || isolate=0;; esac
+ 	if [ "$isolate" -gt 0 ]; then

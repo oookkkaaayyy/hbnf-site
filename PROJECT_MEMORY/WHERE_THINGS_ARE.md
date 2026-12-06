@@ -173,3 +173,9 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Arcade and Mission Control 7451ade | Mac work/hbnf-arcade/arcade_worker_7451ade.js (sha256 62adbec1...815232e), work/_mc/mc_src_7451ade.tgz (sha256 de5750f8...a74666) |
 | GameBridge gb3 | repo branch gamebridge-rumble (PR 676); Mac work/gamebridge/gamebridge_gb3.ino.bin (sha256 91980a5f...6346fd), rollback gamebridge_gb2.ino.bin (c27e0d56...e6da1); watcher gb3_ota_watch.sh, log gb3_ota.log |
 | GameBridge build toolchain | any Linux: arduino-cli + esp32-bluepad32 4.1.0 + pyserial, then mc_v3/gamebridge/build.sh |
+
+## 2026-12-05 GameBridge link (gb4)
+| What | Where |
+|---|---|
+| GameBridge gb4 (live) | repo mc_v3/gamebridge (main); Mac work/gamebridge/gamebridge_gb4.ino.bin sha256 301473d736ffd647...5d46; rollback gamebridge_gb3.ino.bin |
+| Opal isolation fix and 8010 forward | repo mc_v3/opal/gamebridge_link; Opal /lib/netifd/hostapd.sh (orig /root/hostapd.sh.orig_20261205), /etc/firewall.user HBNF_GB_DNAT (orig /root/firewall.user.pre_gb4) |
