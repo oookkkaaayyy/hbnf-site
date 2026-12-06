@@ -26,6 +26,7 @@ jobs:
           {
             echo "# AUTO_LOG (generated $(date -u +%F\ %H:%M) UTC, do not edit)"
             if [ $((last - led)) -gt 86400 ]; then echo; echo "**STALE LEDGER: LEDGER.md is more than 24 h older than the newest commit on main. Update PROJECT_MEMORY before trusting it.**"; fi
+            git show origin/main:PROJECT_MEMORY/LEDGER.md | python3 -c 'import sys; s=sys.stdin.read().replace("\r\n","\n"); n=len(s.encode("utf-16-le"))//2; print("LEDGER: %d / 20000 characters" % n); print("**LEDGER OVER CAP: review merged PRs and compact before further merges.**") if n>20000 else None'
             echo; echo "## hbnf-site commits (main, last 14 days)"
             git log origin/main --since="14 days ago" --format="- %ad %h %s" --date=short
             echo; echo "## hbnf-site merged PRs"

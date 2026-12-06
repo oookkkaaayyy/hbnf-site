@@ -188,3 +188,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Notes | PROJECT_MEMORY/ONEOFF_END_20261205.md |
 
 | PROJECT_MEMORY PR check | hbnf-site scripts/memory_check.cjs, run by .github/workflows/memory-check.yml on every PR to main | rollback: revert the PR |
+| AKS efficiency regression tests and archive | scripts/memory_check.test.cjs; PROJECT_MEMORY/LEDGER_ARCHIVE_20261205_POST_COMPACTION.md (exact appended Cart history) | run node --test scripts/memory_check.test.cjs; revert candidate PR for tooling rollback |

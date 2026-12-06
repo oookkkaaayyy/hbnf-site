@@ -4,13 +4,13 @@ This folder is the single source of truth for Andrew's four connected projects: 
 
 ## MANDATORY PROTOCOL
 
-0. PERMISSIONS.md lists every standing access grant and the boot checklist. Read it first. All grants are permanent and apply to every chat; never ask Andrew to re-confirm access, enable missing tools yourself.
+0. PERMISSIONS.md lists every standing access grant and the boot checklist. Read it during mandatory boot. All grants are permanent and apply to every chat; never ask Andrew to re-confirm access, enable missing tools yourself.
 
 1. READ FIRST, BEFORE ANY PLAN, BUILD, STATUS CLAIM OR TOOL CALL THAT CHANGES ANYTHING (tiered boot, owner-approved 2026-12-05): always read START_HERE.md, OWNER_RULES.md, PERMISSIONS.md, handoffs/NEXT_SESSION.md, LEDGER.md (section 0 and your lane) and DECISIONS.md (newest 40 entries). Search INVENTORY.md, WHERE_THINGS_ARE.md, BACKLOG.md, ROADMAP.md and the archives on demand for the topic (GitHub code search or grep at the current ref), and always before calling anything missing. Say in your first reply that you read them.
 2. NEVER call something missing, unverified, broken or not done until you have (a) searched this folder (grep), (b) searched the chat history and Drive for the topic, and (c) read the live system (Cloudflare, Supabase, device). Repo copies named live, snapshot or stored are NOT live truth.
 3. NEVER rebuild, redo or re-verify anything LEDGER marks DONE. Extend it or move to an item that is not DONE. If you believe a DONE item is wrong, bring the specific contradicting evidence to Andrew first.
 4. When Andrew says something is done, verified, approved or decided, record it in LEDGER or DECISIONS in the same session, with date and his words in brief.
-5. SESSION-END RITUAL (also every ~2 hours in long sessions): rewrite LEDGER.md to current truth (do not append; keep it under 20,000 characters; move history to LEDGER_ARCHIVE_<date>.md), append to DECISIONS.md and SESSION_LOG.md, commit to main via the repo flow, and say so in the reply. A session is not finished until this is done.
+5. SESSION-END RITUAL (also every ~2 hours in long sessions): rewrite LEDGER.md to current truth (do not append; keep it under 20,000 characters; move history to LEDGER_ARCHIVE_<date>.md), append to SESSION_LOG.md (DECISIONS.md only for Andrew's decisions), commit to main via the repo flow, and say so in the reply. A session is not finished until this is done.
 6. If sources conflict, precedence: Andrew's latest statement in the current chat, then LEDGER.md, then DECISIONS.md, then other docs. Fix the losing document in the same session.
 7. Anything a session creates that a future session may need (source, scripts, binaries, build inputs, exports) must be saved to GitHub or Drive and its path logged in INVENTORY.md. Never leave it only in a chat or sandbox.
 8. Do not copy data that is retrievable from Supabase, GitHub, Cloudflare or Drive onto Andrew's Mac. Mirror nothing needlessly.
@@ -21,10 +21,12 @@ This folder is the single source of truth for Andrew's four connected projects: 
 
 ## CHANGE DISCIPLINE (document as you go, enforced)
 - A change is not done until it is logged. Trigger events: PR merge, deploy, migration, firmware flash, config or secret-name change, owner decision, owner statement, discovered fact that contradicts LEDGER.
-- At each trigger, in the same session and before the next task: (1) LEDGER.md to current truth with date and evidence, (2) DECISIONS.md entry (date, what, Andrew's words in brief), (3) SESSION_LOG.md line, (4) INVENTORY.md for new files, ids, paths, functions, secret names, (5) commit to main.
+- At each trigger, in the same session and before the next task: (1) LEDGER.md to current truth with date and evidence, (2) DECISIONS.md entry only for Andrew's decisions, (3) SESSION_LOG.md line, (4) INVENTORY.md for new files, ids, paths, functions, secret names, (5) commit to main.
 - Entry format: `YYYY-MM-DD HH:MM PT | lane | what changed | evidence (PR/version/query) | rollback id | next`.
 - Reports to Andrew start with "Done and ready for grading" or "Not done, not ready for grading"; any session with changes and no PROJECT_MEMORY commit is the latter.
 - Enforcement: GitHub check `memory-check.yml` (`scripts/memory_check.cjs`) on every PR from any client: LEDGER and SESSION_LOG updated when other files change, new files indexed in WHERE_THINGS_ARE or INVENTORY, DECISIONS and SESSION_LOG append-only (trim only via an ARCHIVE file), LEDGER capped at 20,000 characters. Also: Claude Code Stop hook (.claude/stop-check.sh) blocks ending when other files changed but PROJECT_MEMORY did not; PR template checklist; daily AUTO_LOG (branch auto-log) flags a STALE LEDGER; Codex global AGENTS.md and ChatGPT/Claude.ai instructions carry the same mandate.
+- MERGE GATE: Claude reviews and merges only after the existing PROJECT_MEMORY check succeeds for the current PR head and scope-required tests pass. A failure, skipped/missing check, or stale evidence is not approval. Reconcile concurrent changes to affected records before merge; never bypass a red check. Private free-plan server enforcement is not verified; the normal workflow must enforce this policy. CI reports source sizes, not provider usage.
+- EFFICIENCY: retrieve needed sections before expanding searches; if the connector fetches whole files, do not claim selective retrieval. Prefer deterministic operations and the smallest suitable supported model/effort for bounded work; no new agents or monitoring just to measure. Record observed elapsed time, retries/rework and provider usage in the existing PR/session evidence only when available; otherwise mark unavailable.
 - ONE ledger: LEDGER.md here is canonical. Drive COORDINATOR_STATE, HBNF_MASTER_INDEX and AKS STATE pages are secondary and defer to it. HISTORY_BACKFILL.md holds the Nov 10-21 timeline.
 
 ## FILES
@@ -56,7 +58,7 @@ This folder is the single source of truth for Andrew's four connected projects: 
 2. Verify the snapshot is still true with one read-only call per system: Cloudflare workers list, Supabase cron (cron.job_run_details), local-roots and hbnf-site open PRs/issues, Opal/Elite reachability via the Mac (device_bash).
 3. Hard bans: no deploy of hbnf-site to worker hbnf; no overwrite of Opal admin/index.html; no live taps on the cart beyond existing e2e tests; local-roots is public (no secrets or business-private details); other agents own the LR event pipeline and the dye predictor.
 4. Supabase SQL tool: a statement that DROPs or otherwise looks destructive pauses for confirmation and times out; avoid scratch-schema drops, use read-only CTEs.
-5. Session end: rewrite LEDGER section 0 and your lane, append DECISIONS and SESSION_LOG, commit through a PR (main protected).
+5. Session end: rewrite LEDGER section 0 and your lane, append SESSION_LOG (DECISIONS only for Andrew's decisions), commit through a PR.
 
 
 ## HBNF layout and guide work
