@@ -710,3 +710,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-05 14:15 PT | Claude | g164 build started on the Mac; vibration request recorded; handoff.
 2026-12-05 14:50 PT | Claude | PR 675 merged (7451ade, gate passed); g164 flash plus arcade and Mission Control deploy staged as a Mac watcher; GameBridge gb3 vibration built and tested (PR 676 on 666), OTA watcher staged.
 2026-12-05 16:30 PT | Claude | g164 flashed and verified, MC 7451ade on Opal, arcade 1c427784; gb3 on board; found Opal ap_isolate=1 blocking GameBridge to Elite; handoff.
+2026-12-05 16:45 PT | Claude | PR 679 iOS 12 arcade previews merged; Opal publish auto-retries until the Mac rejoins the cart Wi-Fi; bar UV PWM1 correction recorded.
