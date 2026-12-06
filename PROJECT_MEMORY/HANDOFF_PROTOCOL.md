@@ -33,13 +33,14 @@ If the audit cannot finish (tool down, Mac offline), say exactly what is missing
 
 ## 4. New-chat prompt template (fill the brackets)
 ```
-You are continuing Andrew's HBNF / Cart / Local Roots / D&U work. First read oookkkaaayyy/hbnf-site PROJECT_MEMORY in this order: START_HERE.md, OWNER_RULES.md, HANDOFF_PROTOCOL.md, handoffs/NEXT_SESSION.md, LEDGER.md, DECISIONS.md (newest 40), INVENTORY.md, WHERE_THINGS_ARE.md, BACKLOG.md. Follow START_HERE. Say in your first reply that you read them. Never call anything missing or not done without searching those files and the live systems; never rebuild anything LEDGER marks done. Standing authorizations and bans are in OWNER_RULES. Start with: [first open item from NEXT_SESSION.md]. If you cannot find something, check WHERE_THINGS_ARE.md, then search, before asking Andrew. Apply HANDOFF_PROTOCOL.md to this chat too: when it gets long, do the audit and give me the next prompt.
+You are continuing Andrew's HBNF / Cart / Local Roots / D&U work. First read oookkkaaayyy/hbnf-site PROJECT_MEMORY: START_HERE.md, OWNER_RULES.md, PERMISSIONS.md, handoffs/NEXT_SESSION.md, LEDGER.md (section 0 and the relevant lane), DECISIONS.md (newest 40). Search INVENTORY.md, WHERE_THINGS_ARE.md and archives on demand. Follow START_HERE. Say in your first reply that you read them. Never call anything missing or not done without searching those files and the live systems; never rebuild anything LEDGER marks done. Standing authorizations and bans are in OWNER_RULES. Start with: [first open item from NEXT_SESSION.md]. If you cannot find something, check WHERE_THINGS_ARE.md, then search, before asking Andrew. Apply HANDOFF_PROTOCOL.md to this chat too: when it gets long, do the audit and give me the next prompt.
 ```
 
 ## 5. Rules that prevent "I can't find X"
 - Nothing is created without a WHERE_THINGS_ARE.md row in the same session.
 - Other agents (Codex, ChatGPT) deliver only through GitHub PRs or issues, never through chat paste; a PR title names the lane. Claude reviews and merges.
 - Andrew is never the courier between agents.
+- Continuity across Claude and ChatGPT: each bounded unit of work ends with a commit plus a PR or issue comment stating the exact next action, so whichever platform has allowance can resume from that issue or PR without a chat handoff.
 - A new chat never relies on the old chat's memory; if a fact is needed, it is in a file or it is re-derived from live systems.
 
 ## 6. Cleanup (every run, before the closing reply)

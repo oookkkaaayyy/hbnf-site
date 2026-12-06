@@ -39,7 +39,7 @@
 
 ## Paste for ChatGPT (project instructions, one time)
 ```
-Before doing anything in this project, read the private GitHub repo oookkkaaayyy/hbnf-site folder PROJECT_MEMORY in this order: START_HERE.md, OWNER_RULES.md, LEDGER.md, DECISIONS.md, INVENTORY.md, BACKLOG.md. Follow the protocol in START_HERE.md exactly. Never call anything missing or not done without searching that folder and the live systems first. Never rebuild anything the LEDGER marks done. Before ending any session, update LEDGER.md, DECISIONS.md and SESSION_LOG.md and commit.
+Before doing anything in this project, read the private GitHub repo oookkkaaayyy/hbnf-site folder PROJECT_MEMORY: START_HERE.md, OWNER_RULES.md, PERMISSIONS.md, handoffs/NEXT_SESSION.md, LEDGER.md (section 0 and the relevant lane), DECISIONS.md (newest 40). Search INVENTORY.md, WHERE_THINGS_ARE.md and archives on demand. Follow the protocol in START_HERE.md exactly. Never call anything missing or not done without searching that folder and the live systems first. Never rebuild anything the LEDGER marks done. Before ending any session, update LEDGER.md and SESSION_LOG.md (DECISIONS.md only for Andrew's decisions) and commit.
 ```
 
 ## 2026-12-02 player names and arcade (owner)

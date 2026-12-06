@@ -6,25 +6,25 @@ This folder is the single source of truth for Andrew's four connected projects: 
 
 0. PERMISSIONS.md lists every standing access grant and the boot checklist. Read it first. All grants are permanent and apply to every chat; never ask Andrew to re-confirm access, enable missing tools yourself.
 
-1. READ FIRST, BEFORE ANY PLAN, BUILD, STATUS CLAIM OR TOOL CALL THAT CHANGES ANYTHING, in this order: START_HERE.md, OWNER_RULES.md, LEDGER.md, DECISIONS.md (newest 40 entries), INVENTORY.md, BACKLOG.md, ROADMAP.md. Say in your first reply that you read them.
+1. READ FIRST, BEFORE ANY PLAN, BUILD, STATUS CLAIM OR TOOL CALL THAT CHANGES ANYTHING (tiered boot, owner-approved 2026-12-05): always read START_HERE.md, OWNER_RULES.md, PERMISSIONS.md, handoffs/NEXT_SESSION.md, LEDGER.md (section 0 and your lane) and DECISIONS.md (newest 40 entries). Search INVENTORY.md, WHERE_THINGS_ARE.md, BACKLOG.md, ROADMAP.md and the archives on demand for the topic (GitHub code search or grep at the current ref), and always before calling anything missing. Say in your first reply that you read them.
 2. NEVER call something missing, unverified, broken or not done until you have (a) searched this folder (grep), (b) searched the chat history and Drive for the topic, and (c) read the live system (Cloudflare, Supabase, device). Repo copies named live, snapshot or stored are NOT live truth.
 3. NEVER rebuild, redo or re-verify anything LEDGER marks DONE. Extend it or move to an item that is not DONE. If you believe a DONE item is wrong, bring the specific contradicting evidence to Andrew first.
 4. When Andrew says something is done, verified, approved or decided, record it in LEDGER or DECISIONS in the same session, with date and his words in brief.
-5. SESSION-END RITUAL (also every ~2 hours in long sessions): rewrite LEDGER.md to current truth (do not append), append to DECISIONS.md and SESSION_LOG.md, commit to main via the repo flow, and say so in the reply. A session is not finished until this is done.
+5. SESSION-END RITUAL (also every ~2 hours in long sessions): rewrite LEDGER.md to current truth (do not append; keep it under 20,000 characters; move history to LEDGER_ARCHIVE_<date>.md), append to DECISIONS.md and SESSION_LOG.md, commit to main via the repo flow, and say so in the reply. A session is not finished until this is done.
 6. If sources conflict, precedence: Andrew's latest statement in the current chat, then LEDGER.md, then DECISIONS.md, then other docs. Fix the losing document in the same session.
 7. Anything a session creates that a future session may need (source, scripts, binaries, build inputs, exports) must be saved to GitHub or Drive and its path logged in INVENTORY.md. Never leave it only in a chat or sandbox.
 8. Do not copy data that is retrievable from Supabase, GitHub, Cloudflare or Drive onto Andrew's Mac. Mirror nothing needlessly.
 9. Never put secrets, tokens or keys in this folder. Name the secret and where it lives, never its value.
 10. CHAT LENGTH: every chat applies HANDOFF_PROTOCOL.md. When a trigger fires (long transcript, compaction, major checkpoint), do the handoff audit yourself, pass the cold-start test, then tell Andrew `Handoff ready. Start a new chat now.` with the new-chat prompt. Andrew will not do this on his own; you must prompt him. Never let a chat run past the HARD trigger.
 11. Honest status: never overstate what a tool, test or Andrew can do. If unsure about intended outcome, check DECISIONS before asking Andrew; ask only when DECISIONS is silent.
-12. UI WORK: select checks by change scope. Before a UI claim or deploy, verify the affected pages, states, and target viewports. Use the layout guard scoped to affected pages and viewports when that site is represented in `scripts/layout_guard/sites.mjs`. Run the full `npm run guard:layout` matrix when shared styles, design tokens, shared components, guard tooling, or multiple sites are affected. A clean scoped result gates an isolated release; unrelated failures do not block it unless the change touches their shared code. For sites absent from the guard, run their targeted tests and inspect rendered phone and desktop views. Report exact commands, results, and any findings outside the release scope. Add new pages and states to `sites.mjs` when covered there. Mission Control deploys still use `mc_v3/deploy_gate.sh.
+12. UI WORK: select checks by change scope. Before a UI claim or deploy, verify the affected pages, states, and target viewports. Use the layout guard scoped to affected pages and viewports when that site is represented in `scripts/layout_guard/sites.mjs`. Run the full `npm run guard:layout` matrix when shared styles, design tokens, shared components, guard tooling, or multiple sites are affected. A clean scoped result gates an isolated release; unrelated failures do not block it unless the change touches their shared code. For sites absent from the guard, run their targeted tests and inspect rendered phone and desktop views. Report exact commands, results, and any findings outside the release scope. Add new pages and states to `sites.mjs` when covered there. Mission Control deploys still use `mc_v3/deploy_gate.sh`.
 
 ## CHANGE DISCIPLINE (document as you go, enforced)
 - A change is not done until it is logged. Trigger events: PR merge, deploy, migration, firmware flash, config or secret-name change, owner decision, owner statement, discovered fact that contradicts LEDGER.
 - At each trigger, in the same session and before the next task: (1) LEDGER.md to current truth with date and evidence, (2) DECISIONS.md entry (date, what, Andrew's words in brief), (3) SESSION_LOG.md line, (4) INVENTORY.md for new files, ids, paths, functions, secret names, (5) commit to main.
 - Entry format: `YYYY-MM-DD HH:MM PT | lane | what changed | evidence (PR/version/query) | rollback id | next`.
 - Reports to Andrew start with "Done and ready for grading" or "Not done, not ready for grading"; any session with changes and no PROJECT_MEMORY commit is the latter.
-- Enforcement: Claude Code Stop hook (.claude/stop-check.sh) blocks ending when other files changed but PROJECT_MEMORY did not; PR template checklist; daily AUTO_LOG (branch auto-log) flags a STALE LEDGER; Codex global AGENTS.md and ChatGPT/Claude.ai instructions carry the same mandate.
+- Enforcement: GitHub check `memory-check.yml` (`scripts/memory_check.cjs`) on every PR from any client: LEDGER and SESSION_LOG updated when other files change, new files indexed in WHERE_THINGS_ARE or INVENTORY, DECISIONS and SESSION_LOG append-only (trim only via an ARCHIVE file), LEDGER capped at 20,000 characters. Also: Claude Code Stop hook (.claude/stop-check.sh) blocks ending when other files changed but PROJECT_MEMORY did not; PR template checklist; daily AUTO_LOG (branch auto-log) flags a STALE LEDGER; Codex global AGENTS.md and ChatGPT/Claude.ai instructions carry the same mandate.
 - ONE ledger: LEDGER.md here is canonical. Drive COORDINATOR_STATE, HBNF_MASTER_INDEX and AKS STATE pages are secondary and defer to it. HISTORY_BACKFILL.md holds the Nov 10-21 timeline.
 
 ## FILES
@@ -34,7 +34,7 @@ This folder is the single source of truth for Andrew's four connected projects: 
 - WHERE_THINGS_ARE.md: artifact index (paths, hosts, hashes, rollbacks). handoffs/NEXT_SESSION.md: current resume note.
 - OWNER_RULES.md: how Andrew wants work done (style, copy, cost, communication, safety).
 - LEDGER.md: current truth per lane: done (with date and evidence), open, blocked. Rewritten each session.
-- DECISIONS.md: append-only dated decisions and requirements Andrew has stated.
+- DECISIONS.md: append-only dated decisions and requirements Andrew has stated. Agent work goes in LEDGER and SESSION_LOG, one line each, not here.
 - INVENTORY.md: where everything lives (repos, workers, databases, functions, cron, hardware, Drive ids, gotchas).
 - ROADMAP.md and LAUNCH_PROMPTS.md: the time-boxed sprint plan and per-lane launch prompts.
 - CONDUCTOR.md, SPRINT_STATUS.md, LOCK.md: automatic sprint runner protocol, status Andrew reads, run lock.
@@ -51,8 +51,8 @@ This folder is the single source of truth for Andrew's four connected projects: 
 - ChatGPT: project instructions contain the pointer text in OWNER_RULES.md section "Paste for ChatGPT".
 
 ## RESUME IN 5 MINUTES (fresh chat)
-0. Read handoffs/NEXT_SESSION.md and WHERE_THINGS_ARE.md first.
-1. Read LEDGER.md section 0 (live snapshot) and your lane section (1 HBNF, 2 Cart, 3 LR, 4 D&U); skim DECISIONS.md newest 40; INVENTORY.md for ids and deploy runbooks; BACKLOG.md for what is next.
+0. Read handoffs/NEXT_SESSION.md first; search WHERE_THINGS_ARE.md for any artifact you need.
+1. Read LEDGER.md section 0 (live snapshot) and your lane section; skim DECISIONS.md newest 40; search INVENTORY.md for ids and deploy runbooks and BACKLOG.md for what is next when the task needs them.
 2. Verify the snapshot is still true with one read-only call per system: Cloudflare workers list, Supabase cron (cron.job_run_details), local-roots and hbnf-site open PRs/issues, Opal/Elite reachability via the Mac (device_bash).
 3. Hard bans: no deploy of hbnf-site to worker hbnf; no overwrite of Opal admin/index.html; no live taps on the cart beyond existing e2e tests; local-roots is public (no secrets or business-private details); other agents own the LR event pipeline and the dye predictor.
 4. Supabase SQL tool: a statement that DROPs or otherwise looks destructive pauses for confirmation and times out; avoid scratch-schema drops, use read-only CTEs.
