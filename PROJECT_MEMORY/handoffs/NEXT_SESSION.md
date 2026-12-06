@@ -1,22 +1,28 @@
-# Next session (written 2026-12-05 21:45 PT)
+# Next session (written 2026-12-06 00:50 PT)
 
-Read START_HERE.md first, then this.
+Read START_HERE.md first, then this. Andrew's usage was nearly exhausted when this was written, so do not re-derive any of the below.
 
-## Owner action waiting (physical, highest priority)
-The Aux SP803E (UV controller, 192.168.77.11) has no power. It is not on the cart Wi-Fi at all: no association attempt, no WLED fallback AP, incomplete ARP, while the GameBridge, iPad and Mac are all associated on the same radio. The Elite is asking for full UV (rim and bar mode solid, level 255). Today's two UV USB-socket pigtail swaps are the prime suspect; check that feed and the Aux's own power connector.
-Nothing else is needed from Claude first: the Opal runs `/root/hbnf_uv_restore.sh` every 5 minutes from cron. The moment the Aux answers it sets on, bri 255 and both segments to 255, writes before/after plus the Aux info line to `/root/hbnf_uv_restore.log`, then deletes its own cron entry. Read that log to confirm. The earlier Mac-side retry (`work/_mc/uvfix_retry.sh`) did not survive its process group and is superseded.
+## Known good, do not touch
+- Opal uplink: Frontier 5 GHz, `wireless.sta` device radio1 / ifname sta1 / bssid d8:47:32:27:87:ff, `repeater.@main[0].auto=0` and `smart_reconnect=0`, `hbnf_netwatch.sh` monitor-only. sta1 and wlan1 on channel 36, wlan0 alone on channel 4. Backups /root/wireless.working_5g_20261206 and /root/repeater.working_5g_20261206. KNOWN GAP: no automatic HBNFHotspot failover at the course; design it, do not improvise another uci change.
+- Elite 192.168.77.10 is on ETHERNET to the Opal LAN port. Keep it there.
+- UV works. Aux boot preset 1 "HBNF AUX UV full startup" with cfg def.ps=1 keeps both channels on through a power cycle.
+- Mission Control 763c6a5 live on Opal and relay. Phone arcade worker version 903af5e2 (rollback 1c427784).
+- Opal `/gb/` proxies to the board and `/etc/nginx/gl-conf.d/hbnf-gb.conf` is in sysupgrade.conf. New gl-conf.d files need `/etc/init.d/nginx restart`, never reload.
 
-## Also waiting on the owner
-- Eyes on the iPad mini (iOS 12) arcade: previews visible, game surface filling the screen, Pause label not overlapping its icon, controller chip in the header. The fix is live on both surfaces but iOS 12 Safari itself was never verified from here.
-- GameBridge end-to-end: pair a controller, start a game, then read 192.168.77.30/s and expect `cart":1`. The board is online (gb4, rssi -51) and the Opal DNAT to the Elite returns 200, so only the controller press is missing.
+## NEVER do this again
+Do not put `networksetup -setairportnetwork` in an agent inbox job, in a loop or otherwise. A retry loop of mine pulled Andrew off his Wi-Fi every ten seconds for about half an hour on both networks and cost most of a night.
 
-## Open technical item
-Keep the home uplink on 5 GHz so the cart ESPs own the 2.4 GHz radio. gl-repeater (auto=1, smart_reconnect=1, switch_interval=45) picks the stronger 2.4 GHz Frontier BSSID and rewrites wireless.sta within about a minute, so uci edits and a repeater BSSID pin both fail. hbnf_netwatch.sh v3 is monitor-only, so turning repeater auto off would remove the HBNFHotspot failover at the course. Needs a design, not another uci attempt.
+## Job 1: the GameBridge link (the only thing blocking controllers)
+The board has never completed a request to the Elite, on either firmware or either path. The network is proven good. See the LEDGER entry 2026-12-06 00:50 for the full evidence. `fails` exceeding `sent` points at socket() or connect() failing before any send, so look first at the 4 pre-opened Conn slots in `mc_v3/gamebridge/gamebridge/gb_net.h` leaking descriptors against the ESP32 LwIP socket limit. Try one on-demand connection with a close on every error path. Build, OTA, confirm `cart":1` at 192.168.77.30/s with a controller on.
 
-## Traps recorded today
-- Opal nginx: a new file in /etc/nginx/gl-conf.d only takes effect after `/etc/init.d/nginx restart`. `reload` and `kill -HUP` do not load it, the pid file goes stale, and `nginx -T` shows the new config while the workers still run the old one.
-- Aux UV wiring: bar UV = PWM1 (pin 27, bus2), rim UV = PWM3 (pin 25, bus1). The 2026-11-15 Drive wiring record saying "bar on PWM2" is stale.
+## Job 2: one arcade (owner decision 2026-12-06 00:36)
+Two arcades is not acceptable. The cart arcade (Opal, drives the Matrix, uses the controllers) and the phone arcade (Cloudflare, plays on the device) must become one address. The Opal already DNS-overrides control.hbnightflyers.com to 192.168.77.1 in /etc/config/dhcp; do the same for the arcade address and serve the cart arcade for that host, so any device on HBNF-Cart gets the real arcade and anyone off it gets the phone version. Then phase the standalone cart controls page out in favour of the tray.
 
-## Then
-Arcade lane item 3: owner phone results of the feel pass, then challenge and leaderboard clarity, then polish of all 15 games.
-Older entries: NEXT_SESSION_ARCHIVE_20261203.md and git history.
+## Job 3: controller navigation of the menus
+With a controller connected, the D-pad moves through the game list, A or B selects and starts, Home leaves. Today only A/B/Plus (ready, rematch) and Home (exit) exist, in `PAD` in mc_v3/site/arcade.js.
+
+## Job 4: the status and help panel, paused by the owner
+`mc_v3/site/cartguide.js` is written, merged and live: a "?" pill in the cart header opens a sheet with plain-language status for Cart, Matrix, Underglow, UV and Controllers plus five standing procedures, polling only while open. Andrew paused it to deal with the Opal. Confirm it reads correctly once the controllers work.
+
+## Owner wiring note
+Lever connectors keep failing in the box. Advice given: strain relief first, a four-indent ferrule crimper for the Aux screw terminals, solder-seal joins or a busbar instead of the 5-way lever, and a plug and socket per device.
