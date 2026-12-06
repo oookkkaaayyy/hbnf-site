@@ -715,3 +715,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-05 17:05 PT | Claude | PR 682 merged; Opal publish queued with retry; worker CSS patch and Opal /gb/ nginx proxy blocked by permission check, awaiting Andrew.
 2026-12-05 18:35 PT | Claude | Scheduled GameBridge check: board offline (unpowered or out of range), cart and 8010 forward healthy; local link_watch.sh started, no Claude usage.
 2026-12-05 18:50 PT | Claude | URGENT: stale live round 22 cleared; root cause (poller ignored UDisc finished/deleted, 18-hole-only completion, 60 min idle) fixed in hbnf-oneoff 10535705 and DB end rule; all end paths tested live; Matrix and site verified clear. ONEOFF_END_20261205.md.
+2026-12-05 18:45 PT | Claude | Opal fixes verified after cart restart; GameBridge board unpowered (shared 5 V feed with bar UV, parallel chat's lane); gb4 staged as the USB flash image.
