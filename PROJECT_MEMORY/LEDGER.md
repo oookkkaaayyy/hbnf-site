@@ -6,9 +6,9 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - hbnf-edge | hbnightflyers.com, 12-04 14:00 admin removal | rollback 7934bd6d-4976-446f-af08-da7f72867b06; prev9 retained.
 - hbnf-oneoff | 10535705-f1fe-480b-bf9d-fdf0b66fb9f3 | f0c44554; hbnf_internal.fn_backup_20261205, oneoff_rounds_backup_20261205.
 - hbnf-arcade | arcade.hbnightflyers.com 903af5e2-1035-498f-a735-3d833a70b916 | 1c427784-3cd2-4eba-8535-8c21ba2baed3.
-- Relay | control/round.hbnightflyers.com last explicit full publish 7451ade; hbnf-cart-remote a3043a30 last explicit version | prior bundle; d8f6ad7a/cece3b1b.
+- Relay | control/round.hbnightflyers.com last explicit full publish 5258e81 (one-arcade-address + controller menu-nav, 2026-12-06 13:37); hbnf-cart-remote a3043a30 last explicit version | prior bundle; d8f6ad7a/cece3b1b, 7451ade.
 - Elite | 192.168.77.10 WLED16.0.1 g164 (reports g163), wired to Opal LAN since 12-06 00:50 | fw_g163.bin via fl.sh.
-- Opal | 192.168.77.1 MC 763c6a5 (arcade.js v136, iOS 12 canvas fix), uplink pinned Frontier 5 GHz (repeater auto=0); arcade host arcade.hbnightflyers.com served locally | opal_backup_pre_763c6a5_20261206001358.tgz; /root/wireless.working_5g_20261206, /root/repeater.working_5g_20261206, /root/dhcp.pre_arcade_host_20261206.bak.
+- Opal | 192.168.77.1 MC 5258e81 (one-arcade-address + controller menu-nav; arcade.js v138, me.js nav link fixed), uplink pinned Frontier 5 GHz (repeater auto=0); arcade host arcade.hbnightflyers.com served locally, verified 200 + GameBridge /s reachable 2026-12-06 13:37 | opal_backup_pre_5258e81_20261206133749.tgz; prior opal_backup_pre_763c6a5_20261206001358.tgz; /root/wireless.working_5g_20261206, /root/repeater.working_5g_20261206, /root/dhcp.pre_arcade_host_20261206.bak.
 - GameBridge | 192.168.77.30 gb4 with reply fix (PR #706, f28a4b7), cart:1 confirmed 12-06 02:58, zero fails | gamebridge_gb3.ino.bin, gamebridge_gb4.ino.bin (OTA, no USB needed).
 - Aux | SP803E 192.168.77.11 online; GND reseated, boot preset 1 (UV full on), cfg def.ps=1; both UV lit (owner 22:45) | preset 250 kept as fallback.
 - HBNF DB | phcpbvuqibyarpfrftgx, one-off guards and consolidated crons | backups above; cron_consolidate_matrix_cycle_on_demand.
@@ -53,7 +53,7 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - Durable home5GHz uplink preserving hotspot failover: gl-repeater rewrites sta, netwatch v3 monitor only, do not repeat uci/BSSID pin. #116 away field test and switch_interval45 power-up; use cart reachability not stale .87. Guest password deploy-time injection consideration.
 - Handle33in deployed/14in lid/fold ideal<=12 hard<=18; retain mounts/grip, 9-12 discs. Locked midmast near17in candidate, cardboard loaded clearance/receiver and rear view, lid/accessory transport decision before purchase/cut (12-02).
 ### Blocked
-- Mac publish path blocked 12-06 ~12:00: home volume full (229G/229G); mac_inbox writes fail. Freeing superseded work/_mc opal_backup_pre_*.tgz and mc_src_*/deploy_src_*.tgz (~4.9G) unblocks it; agent rm is blocked by the tool classifier, so Andrew frees space.
+- (resolved 12-06 13:37) Mac publish path was blocked ~12:00: home volume full (229G/229G); mac_inbox writes failed, agent rm blocked by the tool classifier regardless of granted delete permission. Andrew emptied Trash on the real Mac directly; publish then ran clean (RELAY_PUBLISHED, OPAL_VERIFIED, 5258e81). Lesson for future sessions: if mac_inbox/device_bash writes fail with "No space left on device" again, this is a device-side mount quota, not something Claude can clear itself (rm is categorically blocked here even with explicit owner authorization) — ask Andrew to free space / empty Trash directly, do not keep retrying rm.
 - Harness reliability (owner 22:45): lever connectors and ferrules lose contact; advice sent (strain relief, four-indent ferrule crimper, solder-seal or busbar, plug per device); no purchase decided. Aux bus map: bus1 pin16 len22 seg0, bus2 pin25 rim UV PWM3 seg1, bus3 pin27 bar UV PWM1 seg2.
 - Online2P not built: owner requires certainty all quotas safe; not established. RSEC owner-gated.
 ### Rollbacks
