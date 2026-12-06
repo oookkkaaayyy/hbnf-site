@@ -11,12 +11,14 @@ if [ "${1:-}" = "--job4" ]; then
   BASE=5258e81f30fa15623ea91966119d5b539dd5dbc1
   git cat-file -e "$BASE^{commit}"
   git diff --quiet && git diff --cached --quiet || { echo "FAIL: tracked working tree differs from release commit"; exit 1; }
+  CHANGES=$(git diff --name-only "$BASE" HEAD)
+  [ -n "$CHANGES" ]
   while IFS= read -r f; do
     case "$f" in
       PROJECT_MEMORY/*|mc_v3/site/cartguide.js|mc_v3/site/index.html|mc_v3/site/play/index.html|mc_v3/opal/hbnf-arcade-host.conf|mc_v3/deploy_gate.sh|mc_v3/release_job4.sh|mc_v3/tests/cart_job4_smoke.mjs|scripts/layout_guard/sites.mjs) ;;
       *) echo "FAIL: out-of-scope Job 4 change: $f"; exit 1 ;;
     esac
-  done < <(git diff --name-only "$BASE" HEAD)
+  done <<< "$CHANGES"
   grep -q 'cartguide.js?v=140' mc_v3/site/index.html
   grep -q 'cartguide.js?v=140' mc_v3/site/play/index.html
   grep -q '__RSEC__' mc_v3/site/index.html
