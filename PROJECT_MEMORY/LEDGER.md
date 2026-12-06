@@ -1,5 +1,5 @@
 # LEDGER: current truth, 2026-12-06 PT
-Source main 2ef06634a4de339fea0eb68b6173c95eef0372ab; #701 review candidate. Last recorded state, not a new live audit. Archive = LEDGER_ARCHIVE_20261205.md (exact original plus header); earlier LEDGER_ARCHIVE_20261203.md, HISTORY_LEDGER_20261122.md. Verify live identity and rollback before mutation. Check historical IDs in archives.
+Source main 06d4f7118e7d18321202491ce3e751be80d0942a; #701 review candidate. Last recorded state, not a new live audit. Archive = LEDGER_ARCHIVE_20261205.md (exact original plus header); earlier LEDGER_ARCHIVE_20261203.md, HISTORY_LEDGER_20261122.md. Verify live identity and rollback before mutation. Check historical IDs in archives.
 
 ## 0. Live snapshot
 - hbnf | hbnightflyers.com v441 5d2dc545 | rollback 1fedce2a (v438); never deploy this repo to origin.
@@ -75,7 +75,7 @@ Source main 2ef06634a4de339fea0eb68b6173c95eef0372ab; #701 review candidate. Las
 ### Live now
 - Gallery/Stencil/photo/gestures/170mm #300, Dye lab/admin spend/downloads #312, stencil-genv10 (v9 superseded). Disc panel #395 fd0b0a2 (#394 reverted), physical iPhone pending. Accuracyv12 #325/hbnf-disc-dye-preview #4, controlled photos pending #62. du-notify due-only cron.
 ### Open
-- LR#460 3181ff42 review: private intake alert/queue via existing du-notify; CI Node12/12, isolated PG20/20, read-only SQL10/10. No deploy, retain AI watch until real delivery/handoff parity. No new cron/table; rollback intake v19/notifier v7/prior gate.
+- LR#460 aa2e7ef review only: private alert/retry, CI15/15 Node+20/20 PG; keep AI watch until authorized real delivery/package parity. No deploy/new cron/table; rollback intake v19/notifier v7/prior gate.
 - C2 gallery stencils/C4 device checks. Rig frame done, no braces; laser1/4-20 single rail pending. IMG_3788/3789/3790 DNG unreadable, JPEG/PNG/HEIC needed. Fixture11in opening/spindle datum/two parallel hinge pins/stop; build/test sacrificial disc, Oracal bubbles/edge lift (11-30).
 - Controlled actual-disc swatches, preserve glow, replace estimates with photos; palette purchases not accepted. Onyx trial8.50g powder/197.50g acetone/0 water unvalidated; settle/filter; 11mL barrel assumption, Tandy2098-04/07 remove tip with cap/prime, acetone reuse unverified. Amazon10-20mL reusable multipack NORM-JECT PP/PE preferred listing unverified; B09PHN9NN2/B0C6F4YDWK/B09STNVK24/B00BQLI27U price/seals/leaks unverified.
 - Heating HANJION75W B08R3MG45H ~8.5in reflector, LUCKY HERP250W red separate; four more not bought/tested, fixture model/rating unknown; rated ceramic sockets (12-02).
@@ -87,12 +87,13 @@ Source main 2ef06634a4de339fea0eb68b6173c95eef0372ab; #701 review candidate. Las
 - Canonical memory since11-21; AGENTS/CLAUDE/hooks/PR template/auto-log/Drive/client pointers. Conductor disabled; PR689 closed (REVISE). 12-05: LEDGER compacted (PR696, history LEDGER_ARCHIVE_20261205.md); tiered boot in START_HERE/PERMISSIONS/HANDOFF/OWNER_RULES/CLAUDE/AGENTS and Claude memory; scripts/memory_check.cjs in memory-check.yml enforces records, file index, append-only history, LEDGER cap 20,000 (PR692). Rollback: revert PR692/PR696.
 - 12-03 guard speedup/cleanup/boot archives; t_arcade/t_arc2/t_arc3 deleted; 3 MC messages text fixes unpublished.
 ### Open
-- #701 review: implementation ddc73c3 CI21/21 + memory PASS; #705 source preserved, exact prior ledger archived; boot/core and archive gates, pinned CI base/head. 7/7 exact selective ranges: 55,370 chars vs old329,286 (-83.2%, not allowance); full101,661. LR#460 aa2e7ef CI15/15 Node+20/20 PG; receipt-first/no-endpoint fix. Live: 1 endpoint/cron, 0 queue, gate absent, 144 cron successes/24h, ACL unchanged. Keep AI watch. Historical index explicit links16/16 resolved, 26->16 lookups; two scheduled tasks report incomplete, stale targets documented in PR. No task changes. Claude review exact heads; ordinary chats score continuity.
+- #701 review: 1424a87 CI21/21, 7/7 pinned ranges, 55,370 chars (-83.2% vs historical, not allowance); exact main archive and concurrent changes preserved. New authority guards, cached reads, per-lane estimates; CI in PR. LR#460 aa2e7ef CI15/15+PG20/20; watch retained. Index/LR prompts corrected Dec6; exact readback, schedules unchanged; rollback PR701 comment 7456054573. Watchdog v20; #161 closed, #163/#170 not revived. Index refs16/16, 26->16 calls. Actual allowance unknown.
 - Historical LR draft/issue ownership and closure IDs in LEDGER_ARCHIVE_20261206_PRE_EFFICIENCY.md. Verify before action.
 ### Blocked
 - Main unprotected; #698/#699/#700 merged with failed memory checks. Rulesets API 403 requires upgrade/public, protection access denied. No cost/privacy change, no new AI schedule; Provider docs: personal allowance UI only; no supported accessible subscription API here. Rollback revert efficiency PR.
 
 ## 6. Good Work
+- 12-06 Codex: private mirror 89ffb79, posting/freshness guards, 4 tests; ZIP 1KO2CTpA4aCgrnNmJr9bzPtSi0TXCGzc4 confirmed; no release/data write. v149 recorded, checkout unverified; reconcile Sites/feed/count/digest/persistence before release. Rollback mirror 093e437, site v146. Full record: pre-efficiency archive.
 ### Live now
 - D&U cutover11-28/v53 config fix; HBNF retired schema preserved, old cron/triggers/functions/secrets retired. Member/owner guards, SMTP, cron14 due-only digestv6 JWTfalse, ingestv16 JWTtrue Workable API. v147 saved-job description enrichment; v146 tailored summary/skills and one-page real Oula PDF verified, v145 Git auth restored. v137-143 Home/Jobs/preferences/docs/interview/owner activity; v139 reverted then superseded. good_work_home_work/activity_overview migrations live. Archive12-04; becca-site/docs/document-generation-standards.md.
 ### Open

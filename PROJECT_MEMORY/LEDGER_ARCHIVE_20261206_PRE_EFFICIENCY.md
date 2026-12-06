@@ -1,4 +1,5 @@
-Archived from LEDGER.md at main 2ef06634a4de339fea0eb68b6173c95eef0372ab (previous 9fb6ab98 record preserved as exact prefix).
+Archived from exact main LEDGER.md at 06d4f7118e7d18321202491ce3e751be80d0942a. Previous archive version at 1424a87bc03570ed25d2b079bbfb50dab4d4ae95 preserves 2ef06634a4de339fea0eb68b6173c95eef0372ab.
+
 # LEDGER: current truth, 2026-12-05 PT
 Source main ca584f74e41dcf6f9394538cbcc092279f752acd. Last recorded state, not a new live audit. Archive = LEDGER_ARCHIVE_20261205.md (exact original plus header); earlier LEDGER_ARCHIVE_20261203.md, HISTORY_LEDGER_20261122.md. Verify live identity and rollback before mutation. Check historical IDs in archives.
 
@@ -92,6 +93,7 @@ Source main ca584f74e41dcf6f9394538cbcc092279f752acd. Last recorded state, not a
 - No rollout/delegation/new integration; savings unmeasured; rollback prior main/archive.
 
 ## 6. Good Work
+- 2026-12-06 PT | Private mirror `oookkkaaayyy/good-work` main `89ffb79` integrates posting verification/freshness regression guards; 4 targeted tests pass. Existing private rendered ZIP `1KO2CTpA4aCgrnNmJr9bzPtSi0TXCGzc4` confirmed in folder `1ow2qrG-C7JrIaahjAYtSNfV2cu8G2XI0`. No Sites release or production write; shared state updated. Recorded v149 remains unverified against local checkout. Next: reconcile Sites source, feed/count/digest and persistence gates, then authenticated release. Rollback mirror `093e437`; site recorded v146.
 ### Live now
 - D&U cutover11-28/v53 config fix; HBNF retired schema preserved, old cron/triggers/functions/secrets retired. Member/owner guards, SMTP, cron14 due-only digestv6 JWTfalse, ingestv16 JWTtrue Workable API. v147 saved-job description enrichment; v146 tailored summary/skills and one-page real Oula PDF verified, v145 Git auth restored. v137-143 Home/Jobs/preferences/docs/interview/owner activity; v139 reverted then superseded. good_work_home_work/activity_overview migrations live. Archive12-04; becca-site/docs/document-generation-standards.md.
 ### Open
