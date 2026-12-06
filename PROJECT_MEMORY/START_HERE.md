@@ -20,6 +20,7 @@ This folder is the single source of truth for Andrew's four connected projects: 
 12. UI WORK: select checks by change scope. Before a UI claim or deploy, verify the affected pages, states, and target viewports. Use the layout guard scoped to affected pages and viewports when that site is represented in `scripts/layout_guard/sites.mjs`. Run the full `npm run guard:layout` matrix when shared styles, design tokens, shared components, guard tooling, or multiple sites are affected. A clean scoped result gates an isolated release; unrelated failures do not block it unless the change touches their shared code. For sites absent from the guard, run their targeted tests and inspect rendered phone and desktop views. Report exact commands, results, and any findings outside the release scope. Add new pages and states to `sites.mjs` when covered there. Mission Control deploys still use `mc_v3/deploy_gate.sh`.
 
 ## CHANGE DISCIPLINE (document as you go, enforced)
+- Merge gate: wait for the `PROJECT_MEMORY check` on the PR to pass before merging; if it fails, fix what it lists (usually: rewrite LEDGER to current truth under 20,000 characters, archive history). No direct pushes to main.
 - A change is not done until it is logged. Trigger events: PR merge, deploy, migration, firmware flash, config or secret-name change, owner decision, owner statement, discovered fact that contradicts LEDGER.
 - At each trigger, in the same session and before the next task: (1) LEDGER.md to current truth with date and evidence, (2) DECISIONS.md entry (date, what, Andrew's words in brief), (3) SESSION_LOG.md line, (4) INVENTORY.md for new files, ids, paths, functions, secret names, (5) commit to main.
 - Entry format: `YYYY-MM-DD HH:MM PT | lane | what changed | evidence (PR/version/query) | rollback id | next`.
@@ -56,7 +57,7 @@ This folder is the single source of truth for Andrew's four connected projects: 
 2. Verify the snapshot is still true with one read-only call per system: Cloudflare workers list, Supabase cron (cron.job_run_details), local-roots and hbnf-site open PRs/issues, Opal/Elite reachability via the Mac (device_bash).
 3. Hard bans: no deploy of hbnf-site to worker hbnf; no overwrite of Opal admin/index.html; no live taps on the cart beyond existing e2e tests; local-roots is public (no secrets or business-private details); other agents own the LR event pipeline and the dye predictor.
 4. Supabase SQL tool: a statement that DROPs or otherwise looks destructive pauses for confirmation and times out; avoid scratch-schema drops, use read-only CTEs.
-5. Session end: rewrite LEDGER section 0 and your lane, append DECISIONS and SESSION_LOG, commit through a PR (main protected).
+5. Session end: rewrite LEDGER section 0 and your lane, append SESSION_LOG (DECISIONS only for Andrew's decisions), commit through a PR. MERGE ONLY AFTER THE `PROJECT_MEMORY check` IS GREEN; never merge on red or before it finishes. GitHub Free private repos cannot enforce required checks or branch protection, so this rule is the only gate. Never push to main directly.
 
 
 ## HBNF layout and guide work
