@@ -392,3 +392,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Worker hbnf-oneoff source now in repo: worker/hbnf-oneoff/worker.js (live 10535705-f1fe-480b-bf9d-fdf0b66fb9f3; rollback f0c44554). Deploy: Cloudflare API PUT script with keep_bindings secret_text, plain_text, kv_namespace (cron and KV keep).
 - Supabase HBNF: columns hbnf_oneoff_rounds.end_reason, error_since; functions _hbnf_oneoff_end_reason, hbnf_oneoff_close_stale (job 8 hbnf-glow-autoclose runs it first), hbnf_oneoff_finish(secret,id,reason). SQL mc_v3/sql/oneoff_round_end_20261205.sql. Pre-change function copies: hbnf_internal.fn_backup_20261205; round 22 backup hbnf_internal.oneoff_rounds_backup_20261205.
 - Checks: scripts/oneoff/end_paths_check.sql (read-only), scripts/oneoff/test_scorecard_state.mjs.
+
+- Good Work private mirror `oookkkaaayyy/good-work` main 89ffb79: `posting-status.test.js` regression cases; prior rollback 093e437. Private rendered review ZIP Drive id `1KO2CTpA4aCgrnNmJr9bzPtSi0TXCGzc4` in folder `1ow2qrG-C7JrIaahjAYtSNfV2cu8G2XI0`; index `1n_1OoUl5bms20fVPiW-WJ0Buros0f4qp`.

@@ -727,3 +727,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-05 22:55 PT | Claude | Corrected the GameBridge pairing instructions and wrote the owner walkthrough for the controllers.
 2026-12-06 00:36 PT | Claude | Opal stabilised on 5 GHz uplink; my networksetup retry loop identified and removed as the client-drop cause; MC 763c6a5 live; board rolled back to gb3.
 2026-12-06 00:50 PT | Claude | Elite moved to Ethernet; proved the GameBridge fault is firmware, not the network; stopped work to preserve owner usage.
+
+2026-12-06 PT | Codex | Good Work mirror 89ffb79 posting-status guards, 4 targeted tests; private rendered ZIP confirmed; shared state updated. No deployment or production data write. Next: reconcile Sites head and integrate feed/count/digest.
