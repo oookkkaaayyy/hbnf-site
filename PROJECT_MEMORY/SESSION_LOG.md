@@ -721,3 +721,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-05 22:10 PT | Claude | Corrected the UV diagnosis with the live Elite bus map; isolation guide sent to Andrew.
 2026-12-05 22:20 PT | Claude | UV root cause identified from the Drive wiring record: Aux left GND white wire off its terminal.
 2026-12-05 22:00 PT | ChatGPT | LEDGER compacted to current truth; history in LEDGER_ARCHIVE_20261205.md
+2026-12-05 22:25 PT | Claude | AKS: PR #696 (ChatGPT LEDGER compaction) reviewed and merged (archive byte-identical to prior LEDGER); PR #692 tiered boot and scripts/memory_check.cjs PR check (LEDGER cap 20,000) merged.

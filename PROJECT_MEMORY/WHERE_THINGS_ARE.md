@@ -186,3 +186,5 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | hbnf-oneoff live 10535705 | repo worker/hbnf-oneoff/worker.js sha256 6b6e262598376c7f8685eb100a4aa072f75073f30fbdb5c19b8d9f6fa4ae40fd; rollback Cloudflare version f0c44554 |
 | DB end rule and rollback | mc_v3/sql/oneoff_round_end_20261205.sql (rollback block at end); hbnf_internal.fn_backup_20261205 |
 | Notes | PROJECT_MEMORY/ONEOFF_END_20261205.md |
+
+| PROJECT_MEMORY PR check | hbnf-site scripts/memory_check.cjs, run by .github/workflows/memory-check.yml on every PR to main | rollback: revert the PR |

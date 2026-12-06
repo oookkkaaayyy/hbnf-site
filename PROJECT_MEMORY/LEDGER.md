@@ -82,10 +82,10 @@ Source main ca584f74e41dcf6f9394538cbcc092279f752acd. Last recorded state, not a
 
 ## 5. AKS
 ### Live now
-- Canonical memory since11-21; AGENTS/CLAUDE/hooks/PR template/auto-log/Drive/client pointers. Conductor disabled; PR689 stopped, REVISE; tiered boot approved12-05, Claude separate protocol PR/review/merge.
+- Canonical memory since11-21; AGENTS/CLAUDE/hooks/PR template/auto-log/Drive/client pointers. Conductor disabled; PR689 closed (REVISE). 12-05: LEDGER compacted (PR696, history LEDGER_ARCHIVE_20261205.md); tiered boot in START_HERE/PERMISSIONS/HANDOFF/OWNER_RULES/CLAUDE/AGENTS and Claude memory; scripts/memory_check.cjs in memory-check.yml enforces records, file index, append-only history, LEDGER cap 20,000 (PR692). Rollback: revert PR692/PR696.
 - 12-03 guard speedup/cleanup/boot archives; t_arcade/t_arc2/t_arc3 deleted; 3 MC messages text fixes unpublished.
 ### Open
-- Claude review compact ledger/archive; separate START_HERE/PERMISSIONS, DECISIONS owner statements only, one line each LEDGER/SESSION_LOG for work; existing PR/issue handoffs.
+- Measure boot size on the next three chats against the prior ~330k-char read.
 - 11-22 LR drafts201/198/170 dye,163 events,123 watchdog; issues162/116/62/10 lane-owned; hbnf-site33 superseded; verify current state before action. LR149/151/192/117/121 and115/147 closed. Publish MC messages fix if applicable, scoped check.
 ### Blocked
 - No rollout/delegation/new integration; savings unmeasured; rollback prior main/archive.

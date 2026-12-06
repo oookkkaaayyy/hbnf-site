@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+"use strict";
+// PROJECT_MEMORY discipline check for every PR from any client. Free, deterministic, no network.
+// Usage: node scripts/memory_check.cjs <base-ref> <head-ref>
+const {execFileSync}=require("node:child_process");
+const [base,head]=process.argv.slice(2);
+if(!base||!head){console.error("Usage: node scripts/memory_check.cjs <base> <head>");process.exit(2);}
+const git=(...a)=>execFileSync("git",a,{encoding:"utf8",maxBuffer:64*1024*1024});
+const show=(ref,p)=>{try{return git("show",ref+":"+p).replace(/\r\n/g,"\n");}catch{return null;}};
+const LEDGER_CAP=20000;
+const raw=git("diff","--name-status","--no-renames","-z",base,head).split("\0");raw.pop();
+const changes=[];for(let i=0;i<raw.length;i+=2)changes.push({status:raw[i],path:raw[i+1]});
+const touched=new Set(changes.map(c=>c.path));
+const meta=p=>/^(PROJECT_MEMORY|\.github|\.claude)\//.test(p);
+const work=changes.filter(c=>!meta(c.path));
+const archiving=changes.some(c=>/^PROJECT_MEMORY\/.*ARCHIVE.*\.md$/.test(c.path));
+const issues=[];
+if(work.length){
+  for(const f of ["LEDGER.md","SESSION_LOG.md"])if(!touched.has("PROJECT_MEMORY/"+f))issues.push("Update PROJECT_MEMORY/"+f+" (other files changed).");
+  const index=(show(head,"PROJECT_MEMORY/WHERE_THINGS_ARE.md")||"")+"\n"+(show(head,"PROJECT_MEMORY/INVENTORY.md")||"");
+  for(const c of work.filter(c=>c.status==="A")){
+    const dir=c.path.includes("/")?c.path.slice(0,c.path.lastIndexOf("/")+1):null;
+    if(!index.includes(c.path)&&!(dir&&index.includes(dir)))issues.push("Index new file "+c.path+" (or its folder) in WHERE_THINGS_ARE.md or INVENTORY.md.");
+  }
+}
+if(!archiving)for(const f of ["DECISIONS.md","SESSION_LOG.md"]){
+  const p="PROJECT_MEMORY/"+f;if(!touched.has(p))continue;
+  const b=show(base,p),h=show(head,p);
+  if(b!==null&&h!==null&&!h.startsWith(b.trimEnd()))issues.push(f+" is append-only. To trim it, move old entries into a PROJECT_MEMORY/*ARCHIVE*.md file in the same PR.");
+}
+const ledger=show(head,"PROJECT_MEMORY/LEDGER.md")||"";
+if(ledger.length>LEDGER_CAP)issues.push("LEDGER.md is "+ledger.length+" chars (cap "+LEDGER_CAP+"). Rewrite it to current truth and move history to LEDGER_ARCHIVE_<date>.md.");
+if(issues.length){console.log(issues.map(i=>"- "+i).join("\n"));process.exit(1);}
+console.log("PROJECT_MEMORY check passed ("+changes.length+" files, LEDGER "+ledger.length+" chars).");
