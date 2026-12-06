@@ -344,7 +344,7 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 
 ## Database recorder and Disk IO (2026-12-04)
 - scripts/db_recorder/db_recorder.sh: Mac copy ~/local-roots/work/_mc/db_recorder.sh; key in ~/.hbnf-private/metrics_key (name only); output _mc/db_metrics/YYYYMMDD.prom (UTC). Start: bash ~/local-roots/work/_mc/db_recorder.sh (no paste needed while the key file exists). Stops if the Mac reboots.
-- scripts/db_recorder/analyze.py: MB/s, IOPS, swap and fault rates for a window. Nano disk baseline 5 MB/s.
+- scripts/db_recorder/analyze.py (Mac copy ~/local-roots/work/_mc/db_analyze.py): MB/s, IOPS, swap and fault rates for a window. Nano disk baseline 5 MB/s.
 - PROJECT_MEMORY/DISK_IO_20261204.md: Disk IO cause and options.
 - 2026-12-04 hbnf-edge idle guard (IDLE_JS in index.js inject()); spec patches/EDGE_PATCH_idle_guard_20261204.md.
 
@@ -385,3 +385,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Secrets (names only): GameBridge update key at Mac ~/local-roots/work/gamebridge/.otakey (mode 600) and in board NVS; cart Wi-Fi password provisioned into board NVS namespace gb at flash time.
 - Mac kit: ~/local-roots/work/gamebridge (gamebridge_merged.bin gb2, gamebridge.ino.bin, flash_gamebridge.sh, esptool_vendor, provision.py, gb_watch.sh, publish_mc.sh, watch.log, .flashed_<mac> markers). Flasher Python: ~/pio_venv (PlatformIO env). Board NVS namespace gb also holds key "seats" (P1/P2 Bluetooth addresses).
 - Mission Control: mc_v3/site/arcade.js GB/cbPlay/paintGb; layout guard page mc 'arcade-gamebridge'; mock host 192.168.77.30 in scripts/layout_guard/mocks/mc.mjs.
+- 2026-12-05 arcade feel: FX module (sound, haptics) and GMK gesture-mark SVGs in mc_v3/site/arcade.js; flags GP3/GPL/PW (phone engine rules vs cart g163); test scripts/arcade/fx_test.py (records Web Audio notes and vibrate calls); guard pages arcade pause-sheet, pad-breakout-serve; guard overlay rule layer() in scripts/layout_guard/checks.js.
+- 2026-12-05 GameBridge gb3: gamebridge/gb_rumble.h (vibration decisions), test/rumble_test.cpp; endpoints GET /buzz?p=1|2, /s field rb. Status struct now carries p1, p2, w.
