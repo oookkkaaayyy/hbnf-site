@@ -718,3 +718,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-05 18:45 PT | Claude | Opal fixes verified after cart restart; GameBridge board unpowered (shared 5 V feed with bar UV, parallel chat's lane); gb4 staged as the USB flash image.
 2026-12-05 21:40 PT | Claude | Arcade iOS 12 fix live on Opal and phone arcade; Opal /gb/ proxy live; 2.4 GHz AP recovered; UV traced to an Aux power fault with an armed auto-fix; handoff written.
 2026-12-05 22:05 PT | Claude | UV restore moved from the Mac agent inbox to Opal cron (/root/hbnf_uv_restore.sh, self-removing); full layout guard 1210 runs, 0 failures.
+2026-12-05 22:10 PT | Claude | Corrected the UV diagnosis with the live Elite bus map; isolation guide sent to Andrew.
