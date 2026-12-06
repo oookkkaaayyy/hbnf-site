@@ -31,8 +31,11 @@ grep -Fq 'root /www/mission-control-local/play;' "$OUT/arcade-host.before.conf"
 grep -Fq 'server_name arcade.hbnightflyers.com;' "$OUT/arcade-host.before.conf"
 grep -Fq 'location ^~ /gb/' "$OUT/arcade-host.before.conf"
 if grep -Fq 'location = /aux/json/info' "$OUT/arcade-host.before.conf"; then echo "STOP: router configuration has changed"; exit 1; fi
-curl --noproxy '*' -fsS --max-time 6 http://192.168.77.10/json/state -o "$OUT/elite.pre.json"
-curl --noproxy '*' -fsS --max-time 6 http://192.168.77.11/json/info -o "$OUT/aux.pre.json"
+read_device(){
+  curl --noproxy '*' -fsS --max-time 6 "$1" -o "$2" || opal "wget -qO- -T 6 '$1'" > "$2"
+}
+read_device http://192.168.77.10/json/state "$OUT/elite.pre.json"
+read_device http://192.168.77.11/json/info "$OUT/aux.pre.json"
 curl --noproxy '*' -fsS --max-time 6 -H 'Host: arcade.hbnightflyers.com' http://192.168.77.1/gb/s -o "$OUT/gb.pre.json"
 node - "$OUT" <<'NODE'
 const fs=require('fs'), p=process.argv[2];
