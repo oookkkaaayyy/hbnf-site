@@ -12,4 +12,11 @@ jobs:
       - name: Memory check regression tests
         run: node --test scripts/memory_check.test.cjs
       - name: Records updated, new files indexed, history append-only, LEDGER under cap
-        run: node scripts/memory_check.cjs "$(git merge-base origin/${{ github.base_ref }} HEAD)" HEAD
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git merge-base --is-ancestor "$PR_BASE" HEAD
+          git merge-base --is-ancestor "$PR_HEAD" HEAD
+          printf "PR base: %s\nPR head: %s\nTested integration: %s\n" "$PR_BASE" "$PR_HEAD" "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          node scripts/memory_check.cjs "$PR_BASE" HEAD

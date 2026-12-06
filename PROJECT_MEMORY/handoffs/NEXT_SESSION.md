@@ -1,4 +1,4 @@
-# Next session (written 2026-12-06 00:50 PT)
+# Next session (Cart checkpoint 2026-12-06; #705 source reconciliation)
 
 Read START_HERE.md first, then this. Andrew's usage was nearly exhausted when this was written, so do not re-derive any of the below.
 
@@ -13,7 +13,7 @@ Read START_HERE.md first, then this. Andrew's usage was nearly exhausted when th
 Do not put `networksetup -setairportnetwork` in an agent inbox job, in a loop or otherwise. A retry loop of mine pulled Andrew off his Wi-Fi every ten seconds for about half an hour on both networks and cost most of a night.
 
 ## Job 1: the GameBridge link (the only thing blocking controllers)
-The board has never completed a request to the Elite, on either firmware or either path. The network is proven good. See LEDGER.md Cart and LEDGER_ARCHIVE_20261206_PRE_EFFICIENCY.md entry 2026-12-06 00:50 for full evidence. `fails` exceeding `sent` points at socket() or connect() failing before any send, so look first at the 4 pre-opened Conn slots in `mc_v3/gamebridge/gamebridge/gb_net.h` leaking descriptors against the ESP32 LwIP socket limit. Try one on-demand connection with a close on every error path. Build, OTA, confirm `cart":1` at 192.168.77.30/s with a controller on.
+#705 merged source fix at 2ef06634: the 400-byte Conn.buf truncated the approximately 448-byte Elite HTTP reply before parseStatus; raised to 1024. The older four-socket hypothesis is superseded. Source is mc_v3/gamebridge/gamebridge/gb_net.h. Cart owner: verify current flashed firmware first, then build/OTA only if needed; confirm `cart:1` at 192.168.77.30/s with a controller on. No live-device acceptance inferred from the merge. Exact evidence in LEDGER and archive.
 
 ## Job 2: one arcade (owner decision 2026-12-06 00:36)
 Two arcades is not acceptable. The cart arcade (Opal, drives the Matrix, uses the controllers) and the phone arcade (Cloudflare, plays on the device) must become one address. The Opal already DNS-overrides control.hbnightflyers.com to 192.168.77.1 in /etc/config/dhcp; do the same for the arcade address and serve the cart arcade for that host, so any device on HBNF-Cart gets the real arcade and anyone off it gets the phone version. Then phase the standalone cart controls page out in favour of the tray.

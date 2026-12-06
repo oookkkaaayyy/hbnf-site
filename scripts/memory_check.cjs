@@ -40,6 +40,12 @@ const sections=ledger.split(/(?=^## [0-6]\. )/m).filter(s=>/^## [0-6]\. /.test(s
 const ids=sections.map(s=>s.match(/^## ([0-6])\. /)[1]).join("");
 if(ids!=="0123456")issues.push("LEDGER must contain sections 0 through 6 exactly once, in order.");
 const core=["START_HERE.md","OWNER_RULES.md","PERMISSIONS.md","handoffs/NEXT_SESSION.md"];
+for(const f of core)if(!show(head,root+f)?.trim())issues.push(root+f+" is missing or empty (mandatory boot).");
+const priorLedger=show(base,root+"LEDGER.md")||"";
+if(priorLedger.length>cap&&ledger.length<=cap){
+  const preserved=changes.some(c=>/^[AM]$/.test(c.status)&&c.path.startsWith(root+"LEDGER_ARCHIVE")&&c.path.endsWith(".md")&&(show(head,c.path)||"").includes(priorLedger));
+  if(!preserved)issues.push("Over-cap LEDGER compaction must preserve the exact prior ledger in a matching LEDGER_ARCHIVE file.");
+}
 const size=(ref,f)=>(show(ref,root+f)||"").length;
 const full=ref=>[...core,"LEDGER.md","DECISIONS.md"].reduce((n,f)=>n+size(ref,f),0);
 const before=size(base,"LEDGER.md"),after=ledger.length;

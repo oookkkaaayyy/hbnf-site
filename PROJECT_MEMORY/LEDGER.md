@@ -1,5 +1,5 @@
-# LEDGER: current truth, 2026-12-05 PT
-Source main ca584f74e41dcf6f9394538cbcc092279f752acd. Last recorded state, not a new live audit. Archive = LEDGER_ARCHIVE_20261205.md (exact original plus header); earlier LEDGER_ARCHIVE_20261203.md, HISTORY_LEDGER_20261122.md. Verify live identity and rollback before mutation. Check historical IDs in archives.
+# LEDGER: current truth, 2026-12-06 PT
+Source main 2ef06634a4de339fea0eb68b6173c95eef0372ab; #701 review candidate. Last recorded state, not a new live audit. Archive = LEDGER_ARCHIVE_20261205.md (exact original plus header); earlier LEDGER_ARCHIVE_20261203.md, HISTORY_LEDGER_20261122.md. Verify live identity and rollback before mutation. Check historical IDs in archives.
 
 ## 0. Live snapshot
 - hbnf | hbnightflyers.com v441 5d2dc545 | rollback 1fedce2a (v438); never deploy this repo to origin.
@@ -9,7 +9,7 @@ Source main ca584f74e41dcf6f9394538cbcc092279f752acd. Last recorded state, not a
 - Relay | control/round.hbnightflyers.com MC763c6a5 live 12-06 00:14; hbnf-cart-remote a3043a30 last explicit | prior bundle; d8f6ad7a/cece3b1b.
 - Elite | 192.168.77.10 WLED16.0.1 g164 (reports g163), Opal LAN Ethernet 00:50 | fw_g163.bin via fl.sh.
 - Opal | 192.168.77.1 MC763c6a5, arcade.js v136/css v134; stable Frontier5GHz | opal_backup_pre_763c6a5_20261206001358.tgz.
-- GameBridge | 192.168.77.30 gb3 rollback installed 00:19; paired controller, cart:0; firmware failure, not network | gb3/gb4/gb2 binaries.
+- GameBridge | last device read gb3/cart:0; #705 source fix 400->1024-byte reply buffer merged; flashed/linked state not verified | gb3/gb4/gb2 binaries.
 - Aux | SP803E 192.168.77.11, owner confirmed both UV lamps working 22:45; preset1 full startup, DDP sets brightness | preset250 retained.
 - HBNF DB | phcpbvuqibyarpfrftgx, one-off guards and consolidated crons | backups above; cron_consolidate_matrix_cycle_on_demand.
 - LR | localrootsdg.com Pages, #459 dashboard, Builder v91 | prior Pages deployments (Archive).
@@ -46,7 +46,7 @@ Source main ca584f74e41dcf6f9394538cbcc092279f752acd. Last recorded state, not a
 - gb3 direct restored 00:19; gb4 DNAT8010 and /gb/ proxy exist (#666/676), buzz confirmed. Isolation disproven 00:50: Elite wired, both paths fail despite 20/20 curl and conntrack. Mac retry `networksetup -setairportnetwork` every10s caused drops; killed/queues blanked; NEVER agent-run networksetup. Opal Frontier5GHz radio1/sta1 pinned, auto=0/smart_reconnect=0, netwatch monitor-only, channels36/4; no radio restart. Backups /root/wireless.working_5g_20261206, /root/repeater.working_5g_20261206, /root/wireless.pre5g_20261205, /root/hbnf_netwatch.sh.pre5g. Router cuts12-03 retained; do not rerun cart_update_g163.sh/cart_router_usage.sh. nginx new conf needs restart.
 ### Open
 - Harness reliability: strain relief, proper ferrule crimp, fused distribution/individual plugs; no purchase/change here.
-- GameBridge #699 HOME hold pairs/short reconnect. 00:50 gb3 sent429 fail479 cart0 on wired Elite; gb4 same (2556/2651). Inspect mc_v3/gamebridge/gamebridge/gb_net.h: fails>sent points to socket/connect; hypothesis four pre-opened slots exhaust LwIP. Try one on-demand connection, close every error; build/test before OTA; /s cart:1, Pong2P/vibration. work/gamebridge/link.log; gb4 USB rollback. MOVONE iPhone Safari unverified; iOS12 no native support.
+- GameBridge #699 HOME hold pairs/short reconnect. #705 (2ef06634): 400-byte reply buffer truncated ~448-byte Elite HTTP response; raised to 1024. Supersedes socket-exhaustion hypothesis; no hardware acceptance claimed. Source mc_v3/gamebridge/gamebridge/gb_net.h; build/OTA by Cart owner, confirm /s cart:1 and controller/Pong/vibration. Exact prior hypotheses/evidence in archive.
 - #700 MC763c6a5 published relay/Opal 00:14; phone same canvas/CSS fix. artFrame offscreen cache hits iOS12 cap; drawArt visible only, Chromium 15 lit canvases; iOS12 proof pending. Owner 00:36: one arcade address via Opal DNS, cart tray replaces controls; controller D-pad/menu A/B start/Home leave; cartguide.js live, paused review after link. Other phone Pause/racer/challenge/share/landing/feel, 15-game QA, iPhone push, tap-only haptics remain.
 - Owner real music half-resolution/new kernels, Remembrance swells5/6:30/7:30, white bars under strong signal (g160 150 frames zero, g159 owner saw bars); fps26-42 target33, residual layer cost6-8ms, vocal/part stability/lag; g147 rejected. Archive 11-30/12-02.
 - Course hotspot failover absent with auto=0; design durable fallback, do not repeat failed UCI/repeater tweaks. #116 away test and power-up; use reachability not stale .87. Guest password deploy-time injection consideration.
@@ -87,8 +87,8 @@ Source main ca584f74e41dcf6f9394538cbcc092279f752acd. Last recorded state, not a
 - Canonical memory since11-21; AGENTS/CLAUDE/hooks/PR template/auto-log/Drive/client pointers. Conductor disabled; PR689 closed (REVISE). 12-05: LEDGER compacted (PR696, history LEDGER_ARCHIVE_20261205.md); tiered boot in START_HERE/PERMISSIONS/HANDOFF/OWNER_RULES/CLAUDE/AGENTS and Claude memory; scripts/memory_check.cjs in memory-check.yml enforces records, file index, append-only history, LEDGER cap 20,000 (PR692). Rollback: revert PR692/PR696.
 - 12-03 guard speedup/cleanup/boot archives; t_arcade/t_arc2/t_arc3 deleted; 3 MC messages text fixes unpublished.
 ### Open
-- #701 review candidate: metrics/merge gate, CI16/16, range8/8; old source329286, initial selected46710-49866; source not subscription use. Three red merges, four before check finished. Archive LEDGER_ARCHIVE_20261206_PRE_EFFICIENCY.md exact reconciled main, Cart latest 00:50 preserved. D&U watch stays until retry/privacy/handoff parity. Claude review exact head; next ordinary chats score continuity; no delegated runs.
-- 11-22 LR drafts201/198/170 dye,163 events,123 watchdog; issues162/116/62/10 lane-owned; hbnf-site33 superseded; verify current state before action. LR149/151/192/117/121 and115/147 closed. Publish MC messages fix if applicable, scoped check.
+- #701 review: previous CI16/16, range8/8; old source329286, initial selected46710-49866; not allowance. Main #705 preserved, exact prior ledger archived. Adds core-file and lossless over-cap archive gates, pins CI base/head. New CI pending. LR#460 aa2e7ef receipt-first/no-endpoint guard; prior Node12/12+PG20/20; new CI pending. Live: 1 active endpoint/cron, 0 queue, gate absent, 144 cron successes/24h, state ACL unchanged. Keep AI watch; Claude reviews exact heads, ordinary chats score continuity.
+- Historical LR draft/issue ownership and closure IDs in LEDGER_ARCHIVE_20261206_PRE_EFFICIENCY.md. Verify before action.
 ### Blocked
 - Main unprotected; #698/#699/#700 merged with failed memory checks. Rulesets API 403 requires upgrade/public, protection access denied. No cost/privacy change, no new AI schedule; Provider docs: personal allowance UI only; no supported accessible subscription API here. Rollback revert efficiency PR.
 

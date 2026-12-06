@@ -16,7 +16,7 @@
 
 namespace gb {
 
-struct Conn { int fd = -1; uint8_t st = 0; uint32_t t0 = 0, tag = 0; uint8_t who = 0; char buf[400]; int len = 0; };  // st: 0 none 1 connecting 2 open spare 3 waiting reply
+struct Conn { int fd = -1; uint8_t st = 0; uint32_t t0 = 0, tag = 0; uint8_t who = 0; char buf[1024]; int len = 0; };  // 1024: the Elite's reply is about 450 bytes and a 400-byte buffer truncated every one of them, so parseStatus always failed and cart stayed 0  // st: 0 none 1 connecting 2 open spare 3 waiting reply
 
 struct Net {
   Bridge& br; const char* host; int port;
