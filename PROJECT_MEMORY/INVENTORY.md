@@ -415,5 +415,7 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 
 - 2026-12-06 Cart Putt hold control: `mc_v3/gamebridge/test/putt_hold_test.cjs`; GameBridge `gb_map.h` / browser `arcade.js`. Firmware `gb7-putt-hold`; OTA SHA256 faccba6414c04119c9d126e0a1b245aab2f3dae59568c6521c07981cc4ce4807; merged image SHA256 7fe000b6c49654f236ef69ca120a59ac723cdd7b846c0e9d80b6e6a77b6397a7. Rollback is current pre-update gb6 app1 SHA256 175363e72f73e77266a3c6ea96f7c9cbfe6c0ac4708efe6c4781494726ccc232. Opal served Arcade asset SHA256 9fc024c4b786fe2f50263b64513eeb6f33342df9e82d0b2b9a15868eb57c2f89; prior asset retained as `/www/mission-control-local/arcade.js.pre_gb7_putt_hold_20261206`.
 
+- PR #720 preview repair merged as `b99f9f7f2cf6725019380f4b5317a86bb6ae23b3`; source `mc_v3/site/arcade.css`, `mc_v3/site/play/index.html`, `mc_v3/tests/arcade_preview_visibility.mjs`. Deployment not performed: required `mc_v3/deploy_gate.sh` failed 77 runs/246 findings; report `layout-guard-report/report.md` in task checkout.
+
 - PR #722 merged as c5886515; live gb7-putt-hold controls; physical hold-A shot acceptance remains open with both pads currently off.
 - 2026-12-06 Arcade legacy preview candidate: `mc_v3/site/arcade.css` ios12-preview-layout block; `mc_v3/site/play/index.html` CSS v142 only; `mc_v3/tests/arcade_preview_visibility.mjs` checks composited previews and geometry using existing mocks. No firmware/production data changes.
