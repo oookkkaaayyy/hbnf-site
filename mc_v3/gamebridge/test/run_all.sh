@@ -6,6 +6,7 @@ trap 'kill $SIM 2>/dev/null; rm -rf "$T"' EXIT
 g++ -O1 -std=c++17 -o "$T/l" logic_test.cpp && "$T/l"
 g++ -O1 -std=c++17 -o "$T/s" seats_test.cpp && "$T/s"
 g++ -O1 -std=c++17 -o "$T/r" rumble_test.cpp && "$T/r"
+g++ -O1 -std=c++17 -o "$T/m" menu_test.cpp && "$T/m"
 g++ -O1 -std=c++17 -o "$T/b" bridge_sim.cpp
 node elite_sim.cjs $P > "$T/sim.log" & SIM=$!; sleep 1.5
 "$T/b" $P; python3 check_log.py $P
