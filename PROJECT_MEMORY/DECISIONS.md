@@ -290,3 +290,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 
 2026-12-06 PT | Owner connected GameBridge directly to Mac over USB-C for serial diagnosis after board Wi-Fi failure. Current gb4 boots and saved Wi-Fi credentials are present; no association. This is a physical recovery step, not authorization to alter pairing or saved network settings. PR #718 remains open; actual navigation/gameplay not accepted.
 2026-12-06 19:33 PT | Cart controller recovery | Andrew: "I restarted mac and now 11+gb free. Go." Resumed the authorized rollback-protected GameBridge-only repair; retain Bluetooth pairing and saved network settings.
+2026-12-06 19:58 PT | Cart controller recovery | Andrew reports pressing Home once on both controllers. Paired readback subsequently showed c:[1,1].
+2026-12-06 20:08 PT | Cart controller recovery | Andrew reports pressing physical D-pad Right once on a controller. Arcade remained on the game grid with no visible focus, exposing live menu poll gating on transient render mode; fixing source before physical recheck.

@@ -53,7 +53,7 @@ function gbAny(){return GB.on&&!!(GB.c[0]||GB.c[1])}
 function cbOn(){CB=true;ID=GB.ids[0];ID2=GB.ids[1]}
 function cbOff(){if(!CB)return;CB=false;ID=ID0;ID2=ID20}
 var GBN={id:1+Math.floor(Math.random()*999999998),boot:null,seq:0,owned:false,busy:false,timer:0};
-function gbMenuVisible(){return !document.hidden&&window.__arcadeActive!==false&&!pend&&S.s===0&&(mode==='m'||mode==='lb')&&!document.querySelector('#gdS.open')}
+function gbMenuVisible(){return !document.hidden&&window.__arcadeActive!==false&&!pend&&S.s===0&&(view==='games'||view==='lb')&&!document.querySelector('#gdS.open')}
 function gbMenuRead(j){
  if(!j.nav||!gbMenuVisible()||!j.cart||!Array.isArray(j.events)||typeof j.boot!=='number'||typeof j.seq!=='number'){GBN.owned=false;return}
  var latest=j.seq>>>0;

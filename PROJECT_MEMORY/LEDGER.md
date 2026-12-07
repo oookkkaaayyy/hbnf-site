@@ -9,7 +9,7 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - Relay | full publish 96e29a9 12-06 15:35 (all 200, rollback not executed); hbnf-cart-remote a3043a30 last explicit version | prior bundle; d8f6ad7a/cece3b1b, 7451ade.
 - Elite | 192.168.77.10 WLED16.0.1 g164 (reports g163), wired to Opal LAN since 12-06 00:50 | fw_g163.bin via fl.sh.
 - Opal | MC 96e29a9 + arcade vhost 27b3cae, installed manifest/13 HTTP routes/live browser verified 12-06 16:00; Frontier 5GHz pinned (auto=0) | job4_recovery_20261206160009; opal_backup_pre_96e29a9_20261206153512.tgz; /root/wireless.working_5g_20261206, /root/repeater.working_5g_20261206, /root/dhcp.pre_arcade_host_20261206.bak.
-- GameBridge | 192.168.77.30 gb4 with reply fix (PR #706, f28a4b7), cart:1 confirmed 12-06 02:58, zero fails | gamebridge_gb3.ino.bin, gamebridge_gb4.ino.bin (OTA, no USB needed).
+- GameBridge | 192.168.77.30 gb5-menu-wifi app1 OTA seq8 VALID; app0 gb4 fallback and NVS/pairing retained. 12-06 20:10 PT direct/proxy HTTP 200, c:[1,1], cart:1, RSSI -15, sends293, fail0/drop0, Opal neighbor REACHABLE, ping3/3. Physical Right press did not move list: source gated polling on stale mode; candidate now uses rendered view; browser transport smoke PASS, awaiting physical recheck. | app0 gb4 SHA256 301473d736ffd64720cc20b8df1c6247790adab1c0e14d6bddeedfc76d6e5d46.
 - Aux | SP803E 192.168.77.11 online; GND reseated, boot preset 1 (UV full on), cfg def.ps=1; both UV lit (owner 22:45) | preset 250 kept as fallback.
 - HBNF DB | phcpbvuqibyarpfrftgx, one-off guards and consolidated crons | backups above; cron_consolidate_matrix_cycle_on_demand.
 - LR | localrootsdg.com Pages, #459 dashboard, Builder v91 | prior Pages deployments (Archive).
