@@ -114,13 +114,23 @@ inline void play(St& st, int gs, const Snap& c, const Snap& p, const Status& S, 
       return; }
     case B_PUTT: {
       bool mine = S.n < 2 || S.l == gs + 1, ch = false;
-      int u = c.y < -.5 ? 1 : c.y > .5 ? -1 : 0, h = c.x < -.5 ? -1 : c.x > .5 ? 1 : 0;
+      int h = c.x < -.5 ? -1 : c.x > .5 ? 1 : 0;
       if (h && now >= st.an) { st.an = now + (st.ah == h ? 70 : 220); st.aim = (int)clampd(st.aim + h, 0, 40); ch = true; }
       st.ah = h; if (!h) st.an = 0;
-      if (u && now >= st.pn) { st.pn = now + (st.pu == u ? 45 : 200); st.pw = (int)clampd(st.pw + u * 2, 1, 63); ch = true; }
-      st.pu = u; if (!u) st.pn = 0;
+      bool aDown = c.b[0], aUp = !c.b[0] && p.b[0];
+      if (aDown && !st.aHeld) { st.aHeld = true; st.chargeAt = now; st.pw = 0; ch = true; }
+      if (aDown && st.aHeld) {
+        st.pw = (int)clampd(floor((now - st.chargeAt) / 24.0), 0, 63);
+        if (mine) o.add("v=%ld", st.aim * 64 + st.pw);
+      }
+      if (aUp && st.aHeld) {
+        st.aHeld = false;
+        st.pw = (int)clampd(floor((now - st.chargeAt) / 24.0), 0, 63);
+        if (mine) o.add("d=x&v=%ld", st.aim * 64 + st.pw);
+        st.chargeAt = 0;
+        return;
+      }
       if (mine && ch) o.add("v=%ld", st.aim * 64 + st.pw);
-      if (mine && ab) o.add("d=x&v=%ld", st.aim * 64 + st.pw);
       return; }
     case B_RACER: case B_LANDER: {
       bool cr = base == B_LANDER; int m = 0;
