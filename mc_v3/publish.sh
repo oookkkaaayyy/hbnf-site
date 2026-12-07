@@ -23,7 +23,7 @@ RS="$RS" python3 - "$S" <<'P'
 import os,sys,re
 s=sys.argv[1]
 h=open(s+'/index.html').read().replace('__RSEC__',os.environ['RS'])
-h=h.replace('<a class="pill" href="./play/index.html">Arcade</a>','<a class="pill" id="arcR" style="display:none" href="https://control.hbnightflyers.com/play/index.html">Arcade</a>')
+h=h.replace('<a class="pill" href="http://arcade.hbnightflyers.com/">Arcade</a>','<a class="pill" id="arcR" style="display:none" href="http://arcade.hbnightflyers.com/">Arcade</a>')
 h=h.replace('</body>','<script>try{fetch("https://cart-control.hbnightflyers.com:9443/api/session",{mode:"no-cors",cache:"no-store"}).then(function(){var a=document.getElementById("arcR");if(a)a.style.display=""}).catch(function(){})}catch(e){}</script></body>',1)
 h=re.sub(r'cart\.js\?v=\d+','cart.js?v=r2',h)
 open(s+'/index.relay.html','w').write(h)

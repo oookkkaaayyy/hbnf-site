@@ -175,7 +175,7 @@ window.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.
 /* ---------- Sites: the same button, names, order and popup on every page of every site ---------- */
 var cartLan=location.hostname==='192.168.77.1';
 var SITES=[['HB Night Flyers','https://hbnightflyers.com/'],['Stats','https://hbnightflyers.com/#stats'],['Round','https://round.hbnightflyers.com/'],
- ['Arcade','https://arcade.hbnightflyers.com/'],['Layout Builder','https://layout.hbnightflyers.com/'],
+ ['Arcade','http://arcade.hbnightflyers.com/'],['Layout Builder','https://layout.hbnightflyers.com/'],
  ['Local Roots','https://localrootsdg.com/'],['Weather','https://localrootsdg.com/weather/'],['Dyed & Unattached','https://localrootsdg.com/dyed-and-unattached/']];
 /* HBNF and cart hosts: two families, parent link over its pages. Other domains keep the flat list above. */
 var GROUPS=[[SITES[0],[SITES[1],['Tags','https://hbnightflyers.com/#tags'],SITES[4],SITES[3]]],
