@@ -18,7 +18,7 @@
 #include "gb_menu.h"
 #include <esp_system.h>
 
-#define GB_VERSION "gb5-menu"
+#define GB_VERSION "gb5-menu-wifi"
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
 
 static Preferences prefs;
@@ -137,11 +137,18 @@ static void serialPoll() {
   }
 }
 
-static uint32_t wifiAt = 0;
-static void wifiKeep() {
-  if (!psk.length() || WiFi.status() == WL_CONNECTED) return;
-  if (wifiAt && millis() - wifiAt < 8000) return;
-  wifiAt = millis(); WiFi.disconnect(); WiFi.begin(ssid.c_str(), psk.c_str());
+static void onWiFiEvent(arduino_event_id_t event, arduino_event_info_t info) {
+  if (event == ARDUINO_EVENT_WIFI_STA_START) {
+    Serial.println("GBWIFI started");
+  } else if (event == ARDUINO_EVENT_WIFI_STA_CONNECTED) {
+    Serial.println("GBWIFI associated");
+  } else if (event == ARDUINO_EVENT_WIFI_STA_DISCONNECTED) {
+    const uint8_t reason = info.wifi_sta_disconnected.reason;
+    Serial.printf("GBWIFI disconnected reason=%u %s\n", reason,
+                  WiFi.disconnectReasonName((wifi_err_reason_t)reason));
+  } else if (event == ARDUINO_EVENT_WIFI_STA_GOT_IP) {
+    Serial.printf("GBWIFI online ip=%s rssi=%d\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+  }
 }
 
 void setup() {
@@ -152,7 +159,8 @@ void setup() {
   loadSeats();
   Serial.printf("\nGBREADY %s %d\n", GB_VERSION, psk.length() ? 1 : 0);
   WiFi.mode(WIFI_STA); WiFi.setHostname("hbnf-gamebridge"); WiFi.config(kIp, kGw, kMask, kGw); WiFi.setAutoReconnect(true);
-  wifiKeep();
+  WiFi.onEvent(onWiFiEvent);
+  if (psk.length()) WiFi.begin(ssid.c_str(), psk.c_str());
   BP32.setup(&onConnected, &onDisconnected);
   BP32.enableVirtualDevice(false);
   BP32.enableNewBluetoothConnections(true);
@@ -170,7 +178,6 @@ static uint32_t lastFrame = 0, lastBanner = 0;
 void loop() {
   BP32.update();
   serialPoll();
-  wifiKeep();
   const uint32_t now = millis();
   if (!psk.length() && now - lastBanner > 2000) { lastBanner = now; Serial.printf("GBREADY %s 0\n", GB_VERSION); }
   const bool conn[2] = {seat[0] && seat[0]->isConnected() && seat[0]->hasData(), seat[1] && seat[1]->isConnected() && seat[1]->hasData()};
