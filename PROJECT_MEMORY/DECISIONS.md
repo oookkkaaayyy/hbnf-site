@@ -281,3 +281,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 PT | Cart acceptance | Andrew reports both controllers finally vibrated/lit, but site says "box not responding", no connected visual indicator or control. Acceptance withheld. | Andrew
 
 2026-12-06 PT | Cart controller recovery | Andrew: "GO. GET IT DONE. NO MORE OF THIS CORRESPONDENCE. THE WORK MUST GET DONE ASAP". Resume controller lane; no unrelated changes or repeated prompts. Earlier software-only release scope did not authorize a new firmware flash. | Andrew
+
+2026-12-06 16:49 PT | Cart controller recovery | Andrew authorized a vetted GameBridge-only firmware update with rollback protection if necessary, preserving existing Bluetooth pairing, network settings and working cart functionality; requested actual paired-controller, indicator, navigation, game selection and gameplay verification, with no simulated acceptance. | Andrew
