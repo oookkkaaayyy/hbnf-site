@@ -280,3 +280,17 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
  .qx i+i{margin-left:3px}.qx span{margin-left:.5em}
 }
 /* ios12-gap:end */
+
+/* ios12-preview-layout:start */
+/* Safari 12 tablet cabinets: the button's anonymous content box is unreliable as
+   a flex container. Give the screen and label explicit bounds inside the tile.
+   Modern layouts and the game/controller DOM are unchanged. */
+@supports not (inset:0){
+ @media (min-width:700px){
+  .cabs > .cab{display:block;position:relative;-webkit-appearance:none;appearance:none}
+  .cabs > .cab > .scr{position:absolute;top:.3em;right:.3em;bottom:2.85em;left:.3em;min-height:0}
+  .cabs > .cab > .plate{position:absolute;right:.3em;bottom:0;left:.3em}
+  .cabs > .cab .cs:empty{display:none}
+ }
+}
+/* ios12-preview-layout:end */
