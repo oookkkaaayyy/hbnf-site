@@ -322,3 +322,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 - Andrew authorized necessary GameBridge software/firmware changes and rollback-protected installation while unavailable for physical checks; no controller-internal firmware, purchases, or unrelated hardware changes. He requires no false physical acceptance claims and one consolidated physical test after waking.
 
 2026-12-07 | Codex | Andrew authorized autonomous GameBridge software/firmware changes and rollback-protected installation while unavailable for physical checks; no controller-internal firmware or unrelated hardware changes. Candidate installed by authenticated OTA. Do not represent physical acceptance as complete; provide one consolidated test on waking.
+
+2026-12-07 | Codex | Executed Andrew's standing authorization for rollback-protected GameBridge firmware installation while owner is asleep. Installed rollback-gated `gb8-bp32-rbguard`; keep image pending until both controllers and cart pass the 15s health gate. Physical acceptance is deferred to one owner session; no owner button presses required tonight.

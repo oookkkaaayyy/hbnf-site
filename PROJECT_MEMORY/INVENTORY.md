@@ -433,3 +433,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-07 GameBridge install evidence and exact next physical acceptance procedure: `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`; candidate `gb8-bp32-seq` app SHA256 `ad6123bb3c9a46cc9978361a2b410c34f0b3c2cb08ac725579154c53ae73db57`; install timestamp 01:22 PT, rollback via retained ESP OTA app slot; explicit gb6 artifact hash is listed in handoff.
 
 - Overnight OTA rollback-gated GameBridge candidate and full install fallback: `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-20261207/`; hashes, strong linker symbol evidence, build command, test results, idle behavior and exact install action in `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`.
+
+- Installed overnight GameBridge image `gb8-bp32-rbguard` (2026-12-07 01:35 PT), SHA256 `b62358e776f9b7606cfb584be01ef807b46a263c37d4aba8645056c7eb0eb965`; rollback previous app `gb8-bp32-seq` SHA256 `ad6123bb3c9a46cc9978361a2b410c34f0b3c2cb08ac725579154c53ae73db57`. Pending/idle readback evidence and physical acceptance procedure in `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`; PR #734 / main `ba1ff19`.
