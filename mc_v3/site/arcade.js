@@ -38,7 +38,7 @@ var GAMES=[
 {k:'dino',n:'Dino Run',d:'',a:['Solo',0],b:['Solo','dino'],solo:1,how:'Tap to jump, swipe down to duck',g1:'',g2:''},
 {k:'tron',n:'Tron',d:'',a:['Vs CPU',0,1],b:['2 players',0],how:'Swipe to turn',g1:'First to 3 rounds wins.',g2:'First to 3 rounds wins.'},
 {k:'hockey',n:'Air Hockey',d:'',a:['Vs CPU',0,1],b:['2 players',0],how:'Drag anywhere to move your mallet',g1:'First to 7 wins.',g2:'First to 7 wins.'},
-{k:'putt',n:'Putting',d:'',a:['Solo',0,1],b:['2 players',0],how:'Swipe up to putt. Longer is harder',g1:'10 putts. Watch the wind.',g2:'10 putts each. Watch the wind.'},
+{k:'putt',n:'Putting',d:'',a:['Solo',0,1],b:['2 players',0],how:"Hold A to build speed, release to putt",g1:'10 putts. Watch the wind.',g2:'10 putts each. Watch the wind.'},
 {k:'lander',n:'Lunar Lander',d:'',a:['Solo',0],b:['Solo','lander'],solo:1,how:'Hold to thrust, slide to steer',g1:'',g2:''}];
 var DUEL={pong:1,four:1,tron:1,hockey:1}; /* one player here means playing the computer */
 var NAMES=['','snake','pong','breakout','tetris','flappy','snake2','tetris2','breakout2','flappy2','invaders','invaders2','frogger','maze','moto','racer','four','dino','tron','hockey','putt','lander'];
@@ -226,7 +226,7 @@ var GUIDE={
  hockey:{o:'Hit the puck into the far goal. First to 7 goals wins.',c:[[G_.all,'Drag','to move your mallet']],
   t:[[dm(['b']),'You','blue, left half'],['','A faster swing','hits harder'],['','After you are scored on','the puck starts on your side']],
   two:'Player 2 plays the right half.'},
- putt:{o:'Putt the ball into the hole. 10 putts. Make as many as you can.',c:[[G_.up,'Swipe up','to putt. Longer is harder.'],[G_.slant,'Slant the swipe','to aim'],[G_.down,'Swipe back down','to cancel']],
+ putt:{o:'Putt the ball into the hole. 10 putts. Make as many as you can.',c:[[G_.hold,'Hold A','longer for more speed, then release'],[G_.slant,'Left and right','to aim'],[G_.up,'Up and down','to putt without A']],
   t:[[dm(['b','b','b']),'Power bar','shows while you swipe'],[dm(['l','l','l']),'Right edge','putts made'],['','From putt 3','wind pushes the ball']],
   two:'Players take turns. Most made wins.'},
  lander:{o:'Land gently on the lit pad before your fuel runs out.',c:[[G_.hold,'Hold','for thrust'],[G_.holdlr,'Slide while holding','to move sideways']],
@@ -737,7 +737,7 @@ function who(st){var n=st&&st.name;P=n?{name:n}:null;chFetch();pushSync();if(mod
 var PADC={snake:'D-pad or stick to steer',maze:'D-pad or stick to steer',tron:'D-pad or stick to turn',frogger:'D-pad to hop. A or B hops forward',
  pong:'Stick or D-pad up and down',breakout:'Stick or D-pad left and right',invaders:'Stick or D-pad left and right',
  tetris:'D-pad left and right to move, down to lower, up to drop. A or B rotates',flappy:'A or B to flap',four:'D-pad left and right. A or B drops',
- dino:'A or B to jump. Down to duck',hockey:'Stick to move your mallet',putt:'Left and right to aim. Up and down for power. A or B putts',
+ dino:'A or B to jump. Down to duck',hockey:'Stick to move your mallet',putt:'Hold A to build putt speed, then release. Left and right to aim',
  racer:'A, B or R for gas. X, Y, L or down to brake. Stick steers',lander:'A, B or R for thrust. Stick moves sideways'};
 function ltRdy(i){if(!S.b||((S.r|0)>>i)&1)return;sendAs(i,'ready');S.r=(S.r|0)|(1<<i);sig='';draw()}
 function ltAgain(i){var r=S.r|0;if((r>>i)&1)return;if(!r)SEED=newSeed();sendAs(i,'again','e='+SEED);S.r=r|(1<<i);sig='';draw()}
@@ -795,10 +795,10 @@ var PAD=(function(){
   var t=[0,1].map(function(i){var p=flip?2-i:i+1;return '<i class="pd d'+p+(u[i]?' on':'')+'" role="img" aria-label="Controller '+p+(u[i]?' connected':' off')+'">'+p+'</i>'}).join('');
   if(t!==lab){lab=t;el.innerHTML=t}el.hidden=!(was||GB.on||(GBU&&!L))}
  function play(sl,gs,c,p,e,dt){var st=sts[sl],g=gname(),base=g.replace('2',''),now=Date.now();
-  if(st.pid!==playId){st=sts[sl]={pid:playId,pos:base==='pong'?7.5:15.5,col:3,aim:20,pw:40}}
+  if(st.pid!==playId){st=sts[sl]={pid:playId,pos:base==='pong'?7.5:15.5,col:3,aim:20,pw:12}}
   function tx(x){sendAs(LT?sl:0,'in',x)}
   function up(){return c.y<-.5&&!(p.y<-.5)}function dn(){return c.y>.5&&!(p.y>.5)}
-  var ab=e(0)||e(1); /* bottom or right button: A or B on any layout */
+  var ab=e(0)||e(1),aDown=c.b[0],aUp=!c.b[0]&&p.b[0]; /* bottom or right button: A or B on any layout */
   var d=dirOf(c),pd=dirOf(p),h,v,r;
   if(base==='snake'||base==='maze'||base==='tron'){if(d&&d!==pd)tx('d='+d);return}
   if(base==='frogger'){if(d&&d!==pd)tx('d='+d);if(ab)tx('d=u');return}
@@ -814,10 +814,13 @@ var PAD=(function(){
   if(base==='hockey'){var lo=gs?16:0,hi=gs?30:14;if(st.x==null){st.x=gs?27:3;st.y=7}
    if(c.x||c.y){st.x=Math.max(lo,Math.min(hi,st.x+c.x*dt*26));st.y=Math.max(0,Math.min(14,st.y+c.y*dt*26))}
    v=Math.round(st.x)*16+Math.round(st.y);if(v!==st.v&&now-(st.ts||0)>=40){st.v=v;st.ts=now;tx('v='+v)}return}
-  if(base==='putt'){var mine=S.n<2||S.l===gs+1,ch=false,u=c.y<-.5?1:c.y>.5?-1:0;h=c.x<-.5?-1:c.x>.5?1:0;
+  if(base==='putt'){var mine=S.n<2||S.l===gs+1,ch=false;
+   h=c.x<-.5?-1:c.x>.5?1:0;
    if(h&&now>=(st.an||0)){st.an=now+(st.ah===h?70:220);st.aim=Math.max(0,Math.min(40,st.aim+h));ch=true}st.ah=h;if(!h)st.an=0;
-   if(u&&now>=(st.pn||0)){st.pn=now+(st.pu===u?45:200);st.pw=Math.max(1,Math.min(63,st.pw+u*2));ch=true}st.pu=u;if(!u)st.pn=0;
-   if(mine&&ch)tx('v='+(st.aim*64+st.pw));if(mine&&ab)tx('d=x&v='+(st.aim*64+st.pw));return}
+   if(aDown&&!st.aHeld){st.aHeld=true;st.chargeAt=now;st.pw=0}
+   if(aDown&&st.aHeld){st.pw=Math.min(63,Math.floor(Math.max(0,now-st.chargeAt)/24));if(mine)tx('v='+(st.aim*64+st.pw))}
+   if(aUp&&st.aHeld){st.aHeld=false;st.pw=Math.min(63,Math.floor(Math.max(0,now-st.chargeAt)/24));if(mine)tx('d=x&v='+(st.aim*64+st.pw));st.chargeAt=0;return}
+   if(mine&&ch)tx('v='+(st.aim*64+st.pw));return}
   if(base==='racer'||base==='lander'){var cr=base==='lander',m=0;if(c.b[0]||c.b[1]||c.b[5]||c.b[7]||(cr&&c.y<-.5))m|=16;if(!cr&&(c.b[2]||c.b[3]||c.b[4]||c.b[6]||c.y>.5))m|=32;if(c.x<-.35)m|=4;else if(c.x>.35)m|=8;
    if(m!==st.m||(m&&now-(st.ts||0)>250)||(!m&&st.z&&now>=st.z)){if(!m&&st.m)st.z=now+120;else if(!m)st.z=0;st.m=m;st.ts=now;tx('h='+m)}return}}
  function menuA(sl){if(LT&&(mode==='r'||mode==='l')){ltRdy(sl);return}if(LT&&mode==='o'){ltAgain(sl);return}

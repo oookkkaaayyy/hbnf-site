@@ -19,7 +19,7 @@
 #include <esp_system.h>
 #include <esp_ota_ops.h>
 
-#define GB_VERSION "gb5-menu-wifi"
+#define GB_VERSION "gb7-putt-hold"
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
 
 static Preferences prefs;
@@ -156,12 +156,16 @@ static void onWiFiEvent(arduino_event_id_t event, arduino_event_info_t info) {
 
 static void acceptOtaWhenHealthy(uint32_t now) {
   if (!otaPending || otaAccepted) return;
-  if (WiFi.status() != WL_CONNECTED || !net.ok) { otaHealthyAt=0; return; }
+  const bool padsConnected=(seat[0]&&seat[0]->isConnected())||(seat[1]&&seat[1]->isConnected());
+  // Saved controllers reconnect after the ESP32 reboots. When no pad is up,
+  // the normal cart poll is intentionally idle, so Wi-Fi stability is the
+  // available OTA health signal. Once a pad is connected, require the cart too.
+  if (WiFi.status() != WL_CONNECTED || (padsConnected && !net.ok)) { otaHealthyAt=0; return; }
   if (!otaHealthyAt) otaHealthyAt=now;
   if (now-otaHealthyAt < 15000 || (otaRetryAt && now-otaRetryAt < 5000)) return;
   otaRetryAt=now;
   const esp_err_t err=esp_ota_mark_app_valid_cancel_rollback();
-  if (err==ESP_OK) { otaAccepted=true; Serial.println("GBOTA valid: Wi-Fi and cart link stable"); }
+  if (err==ESP_OK) { otaAccepted=true; Serial.println("GBOTA valid: Wi-Fi stable and cart link checked when pads are up"); }
   else Serial.printf("GBOTA validation pending err=%d\n",(int)err);
 }
 
@@ -198,7 +202,11 @@ void loop() {
   serialPoll();
   const uint32_t now = millis();
   if (!psk.length() && now - lastBanner > 2000) { lastBanner = now; Serial.printf("GBREADY %s 0\n", GB_VERSION); }
-  const bool conn[2] = {seat[0] && seat[0]->isConnected() && seat[0]->hasData(), seat[1] && seat[1]->isConnected() && seat[1]->hasData()};
+  // hasData() is true only during the BP32.update() iteration that received a
+  // report. Treating it as connection state resets menu edge tracking between
+  // reports. Controller values remain current between reports, so use the
+  // persistent Bluetooth link state here.
+  const bool conn[2] = {seat[0] && seat[0]->isConnected(), seat[1] && seat[1]->isConnected()};
   if (now - lastFrame >= 16) {
     lastFrame = now;
     gb::Snap s[2];
