@@ -1,0 +1,91 @@
+{
+  "kind": "actual H264 synthetic footage; no real field qualification",
+  "total": 16,
+  "passed": 16,
+  "results": [
+    {
+      "name": "real H264 encode/decode and exact 240fps timestamps",
+      "pass": true
+    },
+    {
+      "name": "track decoded compressed disc pixels",
+      "pass": true
+    },
+    {
+      "name": "compressed occlusion abstains",
+      "pass": true
+    },
+    {
+      "name": "missing consent rejected",
+      "pass": true
+    },
+    {
+      "name": "bad crop rejected",
+      "pass": true
+    },
+    {
+      "name": "reference overlaps track rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate selected frame indices rejected",
+      "pass": true
+    },
+    {
+      "name": "tampered decoder time mapping rejected",
+      "pass": true
+    },
+    {
+      "name": "diagnostic annotated slow replay encodes actual frames",
+      "pass": true
+    },
+    {
+      "name": "variable timing does not silently retime",
+      "pass": true
+    },
+    {
+      "name": "pose adapter binds exact clip and drops ambiguous people",
+      "pass": true
+    },
+    {
+      "name": "different video hash rejects pose evidence",
+      "pass": true
+    },
+    {
+      "name": "pose timestamp mismatch rejects evidence",
+      "pass": true
+    },
+    {
+      "name": "pose review produces annotated local MP4 without metrics",
+      "pass": true
+    },
+    {
+      "name": "external output URL rejected",
+      "pass": true
+    },
+    {
+      "name": "existing output not overwritten",
+      "pass": true
+    }
+  ],
+  "example": {
+    "status": "research-only",
+    "observations": 15,
+    "first": {
+      "x": 44.90416666666667,
+      "y": 62.02916666666667,
+      "major": 11.07466164562281,
+      "minor": 6.912191925340959,
+      "theta": -0.004525514589089594,
+      "area": 240,
+      "fill": 0.9979645494654518,
+      "t": 0.004166666666666667,
+      "observationScore": 0.9944319871565982,
+      "identityVerified": false,
+      "frameIndex": 1,
+      "pts": 64
+    },
+    "timestampBasis": "media-presentation-not-certified-capture",
+    "publicMetrics": {}
+  }
+}

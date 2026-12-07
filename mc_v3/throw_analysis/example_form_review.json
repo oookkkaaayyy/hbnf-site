@@ -1,0 +1,16 @@
+{
+  "consentToLocalReview": false,
+  "poseJSON": "new-pose.json",
+  "setup": {
+    "stationary": false,
+    "view": "side",
+    "hand": "R",
+    "plantFoot": "R",
+    "throwDirection": 1,
+    "bodyScale": null,
+    "releaseMediaTime": null
+  },
+  "firstPoseIndex": 0,
+  "poseCount": 60,
+  "slowFactor": 2
+}
