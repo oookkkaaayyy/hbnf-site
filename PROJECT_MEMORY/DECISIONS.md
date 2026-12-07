@@ -351,3 +351,5 @@ Owner reports Arcade Live/Offline and numbered controller indicators flicker alt
 Following owner reports of Live/Offline and controller-icon flicker, read-only timing established valid route replies up to2.24s against 1.5s cart and1.8s GameBridge aborts; Opal allowed4s upstream reads. Deployed only `arcade.js` and `play/index.html` to Opal’s `arcade.hbnightflyers.com` local Cart Arcade host; changes serialize cart status reads, use4.5s deadlines, debounce one failed GameBridge read and retry menu reads after120ms. App cache token is142. Pairings, Wi-Fi, firmware, and other site assets unchanged. Public relay was not touched.
 
 2026-12-07 PT | Cart throw analysis and music | Andrew authorizes actual offline build work on either capability; requires durable accessible/reviewable/revisable Claude handoff and full documentation. Form-first field accuracy and controller-first requirements from music PR721 README retained. | Andrew
+
+2026-12-07 | Owner | Restore Opal's verified Frontier 5 GHz uplink while keeping the HBNF-Cart 2.4 GHz network enabled; reconnect the Mac to HBNF-Cart only when local access requires it | Andrew
