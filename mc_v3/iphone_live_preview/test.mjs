@@ -42,7 +42,7 @@ async function verify(html){
       constructor(){this.state="suspended";this.sampleRate=48000;this.destination=node();contexts.push(this)}
       async resume(){this.state="running"}async close(){this.state="closed"}
       createAnalyser(){return {...node(),fftSize:2048,frequencyBinCount:1024,getFloatFrequencyData(a){a.fill(-30)},getFloatTimeDomainData(a){a.fill(.1)}}}
-      createGain(){return {...node(),gain:{value:1}}}
+      createGain(){const gain={...node(),gain:{value:1}};this.gain=gain;return gain}
       createMediaStreamSource(){return node()}
       createMediaElementSource(p){if(usedPlayers.has(p))throw Error("same media element reused");usedPlayers.add(p);return node()}
     }
@@ -57,7 +57,7 @@ async function verify(html){
     return {els,events,document,windowEvents,queue,tracks,contexts,revoked,usedPlayers,newStream,frame,paint:()=>lastPaint}
   }
   await check("demo starts and stops; rendered pixels clear",()=>{let m=mock();m.els.demo.onclick();m.frame();let a=m.paint();if(!a.some((v,i)=>i%4!==3&&v>0)||!m.els.status.textContent.includes("Simulated"))return false;m.els.stop.onclick();return m.queue.size===0&&m.paint().every((v,i)=>i%4===3||v===0)&&m.els.stop.disabled});
-  await check("microphone grant, track release, no monitoring",async()=>{let m=mock();await m.els.mic.onclick();m.frame();if(m.tracks.length!==1||!m.els.status.textContent.includes("Microphone")||m.contexts[0].state!=="running")return false;m.els.stop.onclick();return m.tracks[0].stopped&&m.contexts[0].state==="closed"&&m.queue.size===0});
+  await check("microphone grant, track release, no monitoring",async()=>{let m=mock();await m.els.mic.onclick();m.frame();if(m.tracks.length!==1||!m.els.status.textContent.includes("Microphone")||m.contexts[0].state!=="running"||m.contexts[0].gain?.gain.value!==0)return false;m.els.stop.onclick();return m.tracks[0].stopped&&m.contexts[0].state==="closed"&&m.queue.size===0});
   await check("insecure origin fails closed",async()=>{let m=mock({secure:false});await m.els.mic.onclick();return m.els.status.textContent.includes("HTTPS")&&m.tracks.length===0&&m.queue.size===0});
   await check("permission denial fails closed",async()=>{let m=mock({request:()=>Promise.reject(Error("denied"))});await m.els.mic.onclick();return m.els.status.textContent.includes("denied")&&m.contexts[0].state==="closed"});
   await check("late microphone permission after Stop releases tracks",async()=>{let resolve;let m=mock({request:()=>new Promise(r=>resolve=r)});let p=m.els.mic.onclick();await Promise.resolve();await Promise.resolve();m.els.stop.onclick();if(!resolve)return false;resolve(m.newStream());await p;return m.tracks[0].stopped&&m.queue.size===0&&m.els.status.textContent==="Stopped"});
