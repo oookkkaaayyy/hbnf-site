@@ -309,3 +309,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 23:08 PT | Cart controller recovery | Andrew reports neither controller now connects reliably and Home still fails to power them off; requested a fresh GameBridge readback before changes and basic connectivity first. | Andrew
 2026-12-06 23:10 PT | Cart execution efficiency | Andrew reports less than 16% usage remaining for about five days; reuse prior evidence, prioritize second-pad reliability, integrate #720 directly, automate repeatable checks, retain release gates, no defer/restart/extra agent. | Andrew
 2026-12-06 23:25 PT | Cart physical check | Andrew reports iPad mini previews move on /play/; after one short Home press on each controller with five seconds between, neither connected. | Andrew
+
+2026-12-06 23:40 PT | Cart Arcade acceptance | Andrew requires iPad preview on the actual site URL, never a temporary IP URL, and no regression in display or behavior on other devices. | Andrew
