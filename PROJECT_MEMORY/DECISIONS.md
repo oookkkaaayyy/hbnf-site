@@ -329,3 +329,4 @@ For saved jobs with a missing description, fetch the supported employer posting 
 
 2026-12-07 | Codex | Completed Andrew-authorized rollback-protected install of parser-corrected r2 after first returning pending rbguard to stable gb8; uploaded r2 over authenticated OTA, leaving stable gb8 as fallback and r2 pending until paired controllers/cart pass health gate. No physical input requested or claimed.
 2026-12-07 10:16 PT | Cart controller recovery | Andrew reports cart/Opal traveled with him this morning before he had time for any physical acceptance; intends to reconnect at home in about an hour. | Andrew
+2026-12-07 | Cart observation | Andrew home on HBNF-Cart; Cart app reports Matrix on at 100% but no visuals. Asks whether controller firmware caused it and for backend diagnosis before controller acceptance. | Andrew
