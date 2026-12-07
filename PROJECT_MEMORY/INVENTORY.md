@@ -419,3 +419,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 
 - PR #722 merged as c5886515; live gb7-putt-hold controls; physical hold-A shot acceptance remains open with both pads currently off.
 - 2026-12-06 Arcade legacy preview candidate: `mc_v3/site/arcade.css` ios12-preview-layout block; `mc_v3/site/play/index.html` CSS v142 only; `mc_v3/tests/arcade_preview_visibility.mjs` checks composited previews and geometry using existing mocks. No firmware/production data changes.
+
+- 2026-12-06 PR #720 publish rollback: `/Users/andrew/local-roots/work/_mc/opal_backup_pre_b99f9f7_20261206233647.tgz`; prior Opal `/arcade.js` manifest expected dc3f03ec..., live file matched repository SHA 9fc024c4... .
