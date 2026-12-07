@@ -279,3 +279,16 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 PT | Good Work v152 release | Andrew authorized the scoped improvement release and required coherent batches, current source/memory/shared-state records, and no email, applications, added spending, unauthorized applicant-data changes or routine approval. | Andrew
 
 2026-12-06 PT | Cart acceptance | Andrew reports both controllers finally vibrated/lit, but site says "box not responding", no connected visual indicator or control. Acceptance withheld. | Andrew
+
+2026-12-06 PT | Cart controller recovery | Andrew: "GO. GET IT DONE. NO MORE OF THIS CORRESPONDENCE. THE WORK MUST GET DONE ASAP". Resume controller lane; no unrelated changes or repeated prompts. Earlier software-only release scope did not authorize a new firmware flash. | Andrew
+
+2026-12-06 16:49 PT | Cart controller recovery | Andrew authorized a vetted GameBridge-only firmware update with rollback protection if necessary, preserving existing Bluetooth pairing, network settings and working cart functionality; requested actual paired-controller, indicator, navigation, game selection and gameplay verification, with no simulated acceptance. | Andrew
+
+2026-12-06 17:27 PT | Cart controller recovery | Andrew reports he power-cycled after GameBridge OTA; direct status still timed out. Opal neighbor became FAILED.
+
+2026-12-06 17:35 PT | Cart controller recovery | Andrew reports GameBridge connected over USB-C to the Mac.
+
+2026-12-06 PT | Owner connected GameBridge directly to Mac over USB-C for serial diagnosis after board Wi-Fi failure. Current gb4 boots and saved Wi-Fi credentials are present; no association. This is a physical recovery step, not authorization to alter pairing or saved network settings. PR #718 remains open; actual navigation/gameplay not accepted.
+2026-12-06 19:33 PT | Cart controller recovery | Andrew: "I restarted mac and now 11+gb free. Go." Resumed the authorized rollback-protected GameBridge-only repair; retain Bluetooth pairing and saved network settings.
+2026-12-06 19:58 PT | Cart controller recovery | Andrew reports pressing Home once on both controllers. Paired readback subsequently showed c:[1,1].
+2026-12-06 20:08 PT | Cart controller recovery | Andrew reports pressing physical D-pad Right once on a controller. Arcade remained on the game grid with no visible focus, exposing live menu poll gating on transient render mode; fixing source before physical recheck.

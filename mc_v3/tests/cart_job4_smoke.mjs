@@ -8,6 +8,9 @@ import { handler } from '../../scripts/layout_guard/mocks/mc.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const live = process.argv.includes('--live');
+const bridgeMenu = process.argv.includes('--bridge-menu');
+assert.ok(!(live&&bridgeMenu),'synthetic input never runs on live cart');
+let menuSeq=0, menuEvents=[], opens=[];
 const root = fileURLToPath(new URL('../site/', import.meta.url));
 const host = 'arcade.hbnightflyers.com';
 const origin = 'http://' + host;
@@ -29,6 +32,7 @@ try {
         if (live) return route.continue();
         const target = p === '/gb/s' ? 'http://192.168.77.30/s' : p === '/aux/json/info' ? 'http://192.168.77.11/json/info' : 'http://192.168.77.10/json/state';
         const m = await mock(target, req);
+        if (bridgeMenu && p==='/gb/s') return route.fulfill({json:{...m.json,boot:42,seq:menuSeq,nav:u.searchParams.has('nav')?1:0,events:menuEvents}});
         return route.fulfill({ json: m.json });
       }
       if (p === '/' || p === '/qr.js' || assets.test(rel)) {
@@ -39,6 +43,7 @@ try {
     }
     // Live smoke makes NO gameplay, controller swap, UV or production-data mutations.
     if (live && u.hostname === '192.168.77.10' && u.pathname === '/hbnf/g' && u.searchParams.get('o') === 'st' && req.method() === 'GET') return route.continue();
+    if (bridgeMenu && u.pathname==='/hbnf/g' && u.searchParams.get('o')==='open') opens.push(u.searchParams.get('i'));
     const m = await mock(req.url(), req);
     if (m?.abort) return route.abort();
     if (m?.json !== undefined) return route.fulfill({ status: m.status || 200, json: m.json, headers: { 'Access-Control-Allow-Origin': '*' } });
@@ -88,7 +93,27 @@ try {
   await page.locator('#gdS .sx').click();
   assert.equal(await page.locator('#gdS').isVisible(), false);
   console.log('PASS: help opens, shows five statuses and closes');
-  if (!live) {
+  if (bridgeMenu) {
+    // No browser Gamepad API injection: drive the real GameBridge JSON path.
+    const nextNav = () => page.waitForResponse(r=>new URL(r.url()).pathname==='/gb/s'&&new URL(r.url()).searchParams.has('nav'),{timeout:10000});
+    await nextNav(); await nextNav(); // seed the newly claimed lease
+    const sendMenu = async key => { menuEvents=[...menuEvents,[++menuSeq,key,0]].slice(-8); await nextNav(); await page.waitForTimeout(120); };
+    await sendMenu('r');
+    await page.locator('.cab.pfoc').waitFor({timeout:5000});
+    await sendMenu('a');
+    await page.locator('#pop').waitFor({timeout:5000});
+    await nextNav(); await nextNav();
+    assert.equal(opens.length,0,'replayed select must not start a game');
+    await sendMenu('h');
+    await page.locator('#pop').waitFor({state:'detached',timeout:5000});
+    await sendMenu('r'); await sendMenu('a');
+    await page.locator('#pop').waitFor({timeout:5000});
+    await sendMenu('d');
+    await page.locator('#pop [data-cb].pfoc').waitFor({timeout:5000});
+    await sendMenu('a');
+    assert.deepEqual(opens,['770301'],'box-controlled game must use GameBridge client id once');
+    console.log('PASS: real GameBridge transport, focus, select, back, replay prevention and controller-owned launch');
+  } else if (!live) {
     // Fake one browser Gamepad using the standard mapping. Do not start a real game.
     await page.evaluate(() => {
       const g = { index: 0, id: 'Mock controller', connected: true, mapping: 'standard', axes: [0,0,0,0], buttons: Array.from({length:17}, () => ({pressed:false,value:0})) };

@@ -15,8 +15,11 @@
 #include "gb_net.h"
 #include "gb_seats.h"
 #include "gb_rumble.h"
+#include "gb_menu.h"
+#include <esp_system.h>
+#include <esp_ota_ops.h>
 
-#define GB_VERSION "gb4"
+#define GB_VERSION "gb5-menu-wifi"
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
 
 static Preferences prefs;
@@ -24,6 +27,10 @@ static String ssid = "HBNF-Cart", psk, upKey;
 static WebServer web(80);
 static HTTPUpdateServer updater;
 static gb::Bridge bridge;
+static gb::Menu menu;
+static uint32_t menuBoot=0;
+static bool otaPending=false, otaAccepted=false;
+static uint32_t otaHealthyAt=0, otaRetryAt=0;
 // gb4: through the Opal (192.168.77.1:8010 forwards to the Elite 192.168.77.10:80); the Opal Wi-Fi chip drops 2.4 GHz client-to-client traffic
 static gb::Net net(bridge, "192.168.77.1", 8010);
 static ControllerPtr seat[2] = {nullptr, nullptr};
@@ -91,10 +98,21 @@ static gb::Snap snapOf(ControllerPtr c) {
 // ---------- status page for Mission Control ----------
 static void cors() { web.sendHeader("Access-Control-Allow-Origin", "*"); web.sendHeader("Cache-Control", "no-store"); }
 static void handleStatus() {
-  char j[220];
-  snprintf(j, sizeof j, "{\"v\":\"%s\",\"c\":[%d,%d],\"bat\":[%d,%d],\"ids\":[%lu,%lu],\"cart\":%d,\"rssi\":%d,\"sent\":%lu,\"fail\":%lu,\"drop\":%lu,\"rb\":%lu}",
+  char j[640];
+  int len=snprintf(j, sizeof j, "{\"v\":\"%s\",\"c\":[%d,%d],\"bat\":[%d,%d],\"ids\":[%lu,%lu],\"cart\":%d,\"rssi\":%d,\"sent\":%lu,\"fail\":%lu,\"drop\":%lu,\"rb\":%lu",
            GB_VERSION, seat[0] ? 1 : 0, seat[1] ? 1 : 0, seat[0] ? seat[0]->battery() : 0, seat[1] ? seat[1]->battery() : 0,
            (unsigned long)gb::CID[0], (unsigned long)gb::CID[1], net.ok ? 1 : 0, WiFi.RSSI(), (unsigned long)net.sent, (unsigned long)net.fails, (unsigned long)bridge.out.dropped, (unsigned long)rumbles);
+  const uint32_t now=millis();
+  const String arg=web.arg("nav");
+  bool valid=arg.length()>0&&arg.length()<=9;
+  for(unsigned i=0;i<arg.length();++i)if(arg[i]<'0'||arg[i]>'9')valid=false;
+  const uint32_t id=valid?(uint32_t)arg.toInt():0;
+  bool owned=menu.claim(id,now);
+  len+=snprintf(j+len,sizeof j-len,",\"boot\":%lu,\"seq\":%lu,\"nav\":%d,\"events\":[",(unsigned long)menuBoot,(unsigned long)menu.seq,owned?1:0);
+  bool comma=false;
+  if(owned)for(int i=0;i<menu.count;++i){const gb::MenuEvent& e=menu.at(i);uint32_t age=now-e.at;if(age>gb::Menu::MAX_AGE_MS)continue;
+    len+=snprintf(j+len,sizeof j-len,"%s[%lu,\"%c\",%lu]",comma?",":"",(unsigned long)e.seq,e.key,(unsigned long)age);comma=true;}
+  snprintf(j+len,sizeof j-len,"]}");
   cors(); web.send(200, "application/json", j);
 }
 static void handleSwap() { ControllerPtr t = seat[0]; seat[0] = seat[1]; seat[1] = t; seats.swap(); saveSeats(); leds(); handleStatus(); }
@@ -122,21 +140,45 @@ static void serialPoll() {
   }
 }
 
-static uint32_t wifiAt = 0;
-static void wifiKeep() {
-  if (!psk.length() || WiFi.status() == WL_CONNECTED) return;
-  if (wifiAt && millis() - wifiAt < 8000) return;
-  wifiAt = millis(); WiFi.disconnect(); WiFi.begin(ssid.c_str(), psk.c_str());
+static void onWiFiEvent(arduino_event_id_t event, arduino_event_info_t info) {
+  if (event == ARDUINO_EVENT_WIFI_STA_START) {
+    Serial.println("GBWIFI started");
+  } else if (event == ARDUINO_EVENT_WIFI_STA_CONNECTED) {
+    Serial.println("GBWIFI associated");
+  } else if (event == ARDUINO_EVENT_WIFI_STA_DISCONNECTED) {
+    const uint8_t reason = info.wifi_sta_disconnected.reason;
+    Serial.printf("GBWIFI disconnected reason=%u %s\n", reason,
+                  WiFi.disconnectReasonName((wifi_err_reason_t)reason));
+  } else if (event == ARDUINO_EVENT_WIFI_STA_GOT_IP) {
+    Serial.printf("GBWIFI online ip=%s rssi=%d\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+  }
+}
+
+static void acceptOtaWhenHealthy(uint32_t now) {
+  if (!otaPending || otaAccepted) return;
+  if (WiFi.status() != WL_CONNECTED || !net.ok) { otaHealthyAt=0; return; }
+  if (!otaHealthyAt) otaHealthyAt=now;
+  if (now-otaHealthyAt < 15000 || (otaRetryAt && now-otaRetryAt < 5000)) return;
+  otaRetryAt=now;
+  const esp_err_t err=esp_ota_mark_app_valid_cancel_rollback();
+  if (err==ESP_OK) { otaAccepted=true; Serial.println("GBOTA valid: Wi-Fi and cart link stable"); }
+  else Serial.printf("GBOTA validation pending err=%d\n",(int)err);
 }
 
 void setup() {
   Serial.begin(115200);
+  menuBoot=esp_random();
   prefs.begin("gb", false);
   ssid = prefs.getString("ssid", "HBNF-Cart"); psk = prefs.getString("psk", ""); upKey = prefs.getString("key", "");
   loadSeats();
   Serial.printf("\nGBREADY %s %d\n", GB_VERSION, psk.length() ? 1 : 0);
+  esp_ota_img_states_t otaState;
+  const esp_err_t otaStateErr=esp_ota_get_state_partition(esp_ota_get_running_partition(),&otaState);
+  otaPending=otaStateErr==ESP_OK && otaState==ESP_OTA_IMG_PENDING_VERIFY;
+  if (otaPending) Serial.println("GBOTA awaiting Wi-Fi and cart health");
   WiFi.mode(WIFI_STA); WiFi.setHostname("hbnf-gamebridge"); WiFi.config(kIp, kGw, kMask, kGw); WiFi.setAutoReconnect(true);
-  wifiKeep();
+  WiFi.onEvent(onWiFiEvent);
+  if (psk.length()) WiFi.begin(ssid.c_str(), psk.c_str());
   BP32.setup(&onConnected, &onDisconnected);
   BP32.enableVirtualDevice(false);
   BP32.enableNewBluetoothConnections(true);
@@ -154,7 +196,6 @@ static uint32_t lastFrame = 0, lastBanner = 0;
 void loop() {
   BP32.update();
   serialPoll();
-  wifiKeep();
   const uint32_t now = millis();
   if (!psk.length() && now - lastBanner > 2000) { lastBanner = now; Serial.printf("GBREADY %s 0\n", GB_VERSION); }
   const bool conn[2] = {seat[0] && seat[0]->isConnected() && seat[0]->hasData(), seat[1] && seat[1]->isConnected() && seat[1]->hasData()};
@@ -162,11 +203,13 @@ void loop() {
     lastFrame = now;
     gb::Snap s[2];
     for (int i = 0; i < 2; i++) if (conn[i]) s[i] = snapOf(seat[i]);
+    menu.frame(net.ok&&bridge.S.s==0,conn,s,now);
     bridge.frame(conn, s, (double)now);
   }
   const bool active = WiFi.status() == WL_CONNECTED && (conn[0] || conn[1]);
   if (WiFi.status() == WL_CONNECTED) net.pump(millis(), active, bridge.ours() && bridge.S.s >= 2);
   else net.reset();
+  acceptOtaWhenHealthy(millis());
   {  // vibration from the cart status (same events as the phone sound and haptics)
     gb::Buzz bz[2]; const uint32_t t = millis();
     if (rumble.step(bridge.S, bridge.ours(), (double)t, bz))
