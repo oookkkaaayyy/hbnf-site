@@ -425,3 +425,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - PR #726 public Arcade route: `mc_v3/publish.sh` serves same-domain `/play/index.html` and publishes `/arcade.css`, `/arcade.js`, `/arcade_art.js`; deployment rollback `/Users/andrew/local-roots/work/_mc/opal_backup_pre_6c719d4_20261206235427.tgz`.
 
 - Cart LAN host entry/fix: `mc_v3/site/index.html`, `mc_v3/site/me.js`, `mc_v3/publish.sh` route Arcade to `http://arcade.hbnightflyers.com/`, served by `mc_v3/opal/hbnf-arcade-host.conf`; avoids HTTPS on Opal’s router-IP certificate.
+- 2026-12-07 Cart controller continuity checkpoint: `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`; upstream Bluepad32 PR #231 patch `mc_v3/gamebridge/bluepad32/upstream-pr231.patch` SHA256 `e4ce57b463d532e3c1f1d81e8722ac7662334ca62a0abeee490690460be61ff3`; source tag/commit, installed archive hash, rollback firmware hash, failed apply and exact next action are in handoff.
