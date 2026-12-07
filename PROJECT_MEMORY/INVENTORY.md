@@ -443,3 +443,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-07 02:05 PT rollback baseline readback: GameBridge `gb8-bp32-seq`, OTA stable, IDs `[770301,770302]`, direct/proxy HTTP200. Corrected r2 remains available under `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-r2-20261207/`; handoff records exact OTA command.
 
 - Installed parser-corrected GameBridge r2 2026-12-07 02:07 PT: `gb8-bp32-rbguard-r2`, app SHA256 `3bb8163446dec97e0fdb937b24aabd6011a528f933ddc5182cd4be296fbf443b`; 20s idle readback stays pending with pair IDs retained. Stable fallback gb8 app SHA `ad6123bb3c9a46cc9978361a2b410c34f0b3c2cb08ac725579154c53ae73db57`. Full report/test and single physical test in controller handoff.
+
+- 2026-12-07 11:47 PT readback addendum: owner acceptance evidence (r2 long rumble/indicators extinguished; iPad mini Wi-Fi drops); OpenWrt read-only station/log snapshot (b4:18:d1:af:12:0c inactivity disconnect); WLED info/state (active 32×16, bri255, error null, 25,056 heap, 857mW); Opal SSH timeout. No new source, binary, secret, or device configuration written.

@@ -330,3 +330,6 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-07 | Codex | Completed Andrew-authorized rollback-protected install of parser-corrected r2 after first returning pending rbguard to stable gb8; uploaded r2 over authenticated OTA, leaving stable gb8 as fallback and r2 pending until paired controllers/cart pass health gate. No physical input requested or claimed.
 
 2026-12-07 | D&U physical observation | Andrew reports repeated use of existing three-disc rig; one recent edge-to-edge paint-on Floetrol stencil under the smaller gifted lamp/reflector barely dyed at the disc edge despite full Floetrol coverage. Requests analysis/options, not a new purchase or hardware modification; no claim that temperature gradient was measured or diagnosed. | Andrew
+
+## 2026-12-07 11:47 PT — Owner physical acceptance and Wi-Fi disconnect report
+Andrew reports Controller 1 initially connects with expected short rumble; Controller 2 connects after ~6s but gives long rumble and both controllers subsequently lose indicator lights. Mac remains on HBNF-Cart while iPad mini has dropped twice today. Preserve pairings/network and do not speculate or change settings. Current evidence does not establish cause; retain r2 pending and stable rollback, pursue one targeted diagnostic when devices are available.
