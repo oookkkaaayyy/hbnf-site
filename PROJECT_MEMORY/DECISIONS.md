@@ -277,3 +277,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 PT | Cart Job 4 | Andrew: continue PR #713 in a one-hour pass; independently correct layout and routes, verify five indicators/previews/popup/controller behavior, gate, merge, publish and verify, with rollback and PROJECT_MEMORY; prefer deterministic scripts, no Codex unless unavoidable, consolidate Mac-only steps; authorized software only, no firmware/hardware/production data/unrelated changes. | Andrew
 
 2026-12-06 PT | Good Work v152 release | Andrew authorized the scoped improvement release and required coherent batches, current source/memory/shared-state records, and no email, applications, added spending, unauthorized applicant-data changes or routine approval. | Andrew
+
+2026-12-06 PT | Cart acceptance | Andrew reports both controllers finally vibrated/lit, but site says "box not responding", no connected visual indicator or control. Acceptance withheld. | Andrew
