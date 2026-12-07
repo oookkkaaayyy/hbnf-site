@@ -341,3 +341,7 @@ Andrew found and fixed the Matrix data-wire connection; reports the Matrix is no
 
 ## 2026-12-07 12:10 PT — GameBridge simultaneous connection accepted
 Owner reports Controller 2 connected ~3 seconds after a single Home press, with Controller 1 remaining connected. Automated readback held both seats plus cart link for 24 seconds and advanced r2 from pending to valid with unchanged boot nonce and preserved pairing IDs. Keep r2 installed; proceed to targeted controls acceptance.
+
+
+## 2026-12-07 13:08 PST — Arcade status polling diagnosis and narrow correction
+Owner reports Arcade Live/Offline and numbered controller indicators flicker although iPad Wi-Fi icon remains; D-pad navigation works with ~1s delay; A launched the game on the Mac IP page, not iPad. Correctly reached Opal at 192.168.77.1 (earlier SSH probes to .2 were misaddressed). Read-only router station/log state shows the iPad associated, while measured GameBridge route calls were delayed/failed and cart-service calls reached 2.24s. Source aborts cart status at1.5s every500ms and GameBridge status at1.8s, retrying menu status after1s; local proxy permits4s. Decided to increase request allowance to4.5s, serialize cart status polling, tolerate one missed GameBridge read, and retry menu status after120ms. No router/network/pairing/firmware change.

@@ -449,3 +449,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-07 12:09 PT: owner-confirmed Matrix data-wire reseat restored visible Matrix output. Live paired_readback at `mc_v3/gamebridge/mac/paired_readback.sh`: firmware `gb8-bp32-rbguard-r2`, pending, IDs 770301/770302 retained, c1/c2=[1,0], cart proxy1, sent291/fail51/drop0, boot nonce unchanged. No new artifacts/config or secret.
 
 - 2026-12-07 12:10 PT acceptance receipt: Controller2 one-Home connect ~3s; both controller seats and cart proxy remained connected 24s; OTA `valid`, IDs retained, rollback counter0, drop0. Matrix visible after owner data-wire reseat. No new binary/config.
+
+- 2026-12-07 13:08 PST: `mc_v3/tests/arcade_polling_test.mjs` executes extracted production poll functions against slow/single-flight/failing/success responses; passes in Node. Arcade `play/index.html` source now requests `arcade.js?v=142`. Scoped fix not yet installed; previous source v141 remains rollback target. Router diagnostics must target Opal `192.168.77.1` (not `.2`).
