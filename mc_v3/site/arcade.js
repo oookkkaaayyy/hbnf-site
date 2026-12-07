@@ -6,7 +6,7 @@ var L=window.__arcadeLocal||null;
 var PW=7,GPLAPS=3; /* Pong first to 7; Grand Prix 3 laps, no qualifying. Phone engine and cart firmware g164 match (2026-12-05) */
 /* one profile for every site: me.js owns names, this file only reads it */
 var ME=window.HBMe||{profile:function(){return{name:null,guest:true}},on:function(){},ready:function(f){f({})},device:function(f){f(DEV)},pick:function(){},refresh:function(){}};
-var EL=(location.protocol==='https:'?location.origin+'/hbnf-cart':'http://192.168.77.10');
+var EL=(location.protocol==='https:'||location.hostname==='arcade.hbnightflyers.com'?location.origin+'/hbnf-cart':'http://192.168.77.10');
 var SBU='https://hbnightflyers.com/_sb',SBK='sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC';
 var ICON={
 snake:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h14"/><circle cx="26" cy="9" r="1.5" fill="currentColor"/></svg>',
