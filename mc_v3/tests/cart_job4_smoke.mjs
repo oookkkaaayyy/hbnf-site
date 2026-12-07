@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 const live = process.argv.includes('--live');
 const bridgeMenu = process.argv.includes('--bridge-menu');
 assert.ok(!(live&&bridgeMenu),'synthetic input never runs on live cart');
-let menuSeq=0, menuEvents=[], opens=[];
+let menuSeq=0, menuEvents=[], opens=[], delayedStatus=false;
 const root = fileURLToPath(new URL('../site/', import.meta.url));
 const host = 'arcade.hbnightflyers.com';
 const origin = 'http://' + host;
@@ -32,7 +32,10 @@ try {
         if (live) return route.continue();
         const target = p === '/gb/s' ? 'http://192.168.77.30/s' : p === '/aux/json/info' ? 'http://192.168.77.11/json/info' : 'http://192.168.77.10/json/state';
         const m = await mock(target, req);
-        if (bridgeMenu && p==='/gb/s') return route.fulfill({json:{...m.json,boot:42,seq:menuSeq,nav:u.searchParams.has('nav')?1:0,events:menuEvents}});
+        if (bridgeMenu && p==='/gb/s') {
+          if (delayedStatus && !u.searchParams.has('nav')) await new Promise(resolve=>setTimeout(resolve,1100));
+          return route.fulfill({json:{...m.json,boot:42,seq:menuSeq,nav:u.searchParams.has('nav')?1:0,events:menuEvents}});
+        }
         return route.fulfill({ json: m.json });
       }
       if (p === '/' || p === '/qr.js' || assets.test(rel)) {
@@ -97,6 +100,7 @@ try {
     // No browser Gamepad API injection: drive the real GameBridge JSON path.
     const nextNav = () => page.waitForResponse(r=>new URL(r.url()).pathname==='/gb/s'&&new URL(r.url()).searchParams.has('nav'),{timeout:10000});
     await nextNav(); await nextNav(); // seed the newly claimed lease
+    delayedStatus=true; await page.waitForTimeout(100);
     const sendMenu = async key => { menuEvents=[...menuEvents,[++menuSeq,key,0]].slice(-8); await nextNav(); await page.waitForTimeout(120); };
     await sendMenu('r');
     await page.locator('.cab.pfoc').waitFor({timeout:5000});

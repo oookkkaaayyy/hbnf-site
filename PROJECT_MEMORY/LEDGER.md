@@ -9,7 +9,7 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - Relay | full publish 96e29a9 12-06 15:35 (all 200, rollback not executed); hbnf-cart-remote a3043a30 last explicit version | prior bundle; d8f6ad7a/cece3b1b, 7451ade.
 - Elite | 192.168.77.10 WLED16.0.1 g164 (reports g163), wired to Opal LAN since 12-06 00:50 | fw_g163.bin via fl.sh.
 - Opal | MC 96e29a9 + arcade vhost 27b3cae, installed manifest/13 HTTP routes/live browser verified 12-06 16:00; Frontier 5GHz pinned (auto=0) | job4_recovery_20261206160009; opal_backup_pre_96e29a9_20261206153512.tgz; /root/wireless.working_5g_20261206, /root/repeater.working_5g_20261206, /root/dhcp.pre_arcade_host_20261206.bak.
-- GameBridge | 192.168.77.30 gb5-menu-wifi app1 OTA seq8 VALID; app0 gb4 fallback and NVS/pairing retained. 12-06 20:10 PT direct/proxy HTTP 200, c:[1,1], cart:1, RSSI -15, sends293, fail0/drop0, Opal neighbor REACHABLE, ping3/3. Physical Right press did not move list: source gated polling on stale mode; candidate now uses rendered view; browser transport smoke PASS, awaiting physical recheck. | app0 gb4 SHA256 301473d736ffd64720cc20b8df1c6247790adab1c0e14d6bddeedfc76d6e5d46.
+- GameBridge | PR #718/240967e9 merged; local Arcade controller fix live, delayed-status regression PASS. Current gb5-menu-wifi app1 seq8; app0 gb4 rollback, pairings/NVS/Wi-Fi retained. 21:07 direct/proxy HTTP200, cart1, c:[1,1], RSSI -14, fail0; physical Right/A left seq0 and no menu/game. Diagnostic OTA auto-rolled back safely to gb5; user reconnected both. | Opal backup opal_backup_pre_240967e_20261206202520.tgz; browser rollback + firmware evidence `~/local-roots/work/_mc/cart_menu_fix_20261206205819/`; gb4 SHA256 301473d736ffd64720cc20b8df1c6247790adab1c0e14d6bddeedfc76d6e5d46.
 - Aux | SP803E 192.168.77.11 online; GND reseated, boot preset 1 (UV full on), cfg def.ps=1; both UV lit (owner 22:45) | preset 250 kept as fallback.
 - HBNF DB | phcpbvuqibyarpfrftgx, one-off guards and consolidated crons | backups above; cron_consolidate_matrix_cycle_on_demand.
 - LR | localrootsdg.com Pages, #459 dashboard, Builder v91 | prior Pages deployments (Archive).
@@ -45,7 +45,7 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - #708/5258e81 published 12-06 13:37: unified arcade address, controller menu nav; Opal DNS/nginx local host; scoped guard 24 failures match baseline. See snapshot/rollback.
 - gb4 Opal isolation/DNAT 192.168.77.1:8010 to Elite and /gb/ proxy (#666/676), gb3 buzz owner confirmed. iOS12 fixes live both surfaces 21:40. Router cuts 12-03 agent300s/bridge/telemetry off, relay retained; do not rerun cart_update_g163.sh/cart_router_usage.sh. Duplicate IP fixed, wlan0 recovered; nginx new conf needs restart.
 ### Open
-- Controller recovery #718: Opal reboot restored saved ch4/HT20; GameBridge rejoined (direct/proxy 200, RSSI -14, cart1, 125 sends, 0 fail/drop). gb5-menu-wifi app1 OTA seq8 VALID; app0 gb4 rollback/NVS intact. After USB verify reset, pads report c[0,0]; wake/reconnect pads, then physical menu/game acceptance.
+- Controller recovery #718 merged/deployed; saved Opal ch4/HT20 restored. Local Arcade poll fix is live. At 21:07 both pads c:[1,1], cart1, fail0; physical Right/A left seq0 and no menu selection. Diagnostic OTA auto-rolled back safely to gb5; pairing/Wi-Fi preserved. Physical input reporting blocks game selection/gameplay.
 - Owner session check: both controllers (long Home hold to pair; POST /forget clears stale bonds), vibration, Pong 2P feel/latency, menu nav after publish. MOVONE current iPhone Safari unverified; iOS 12 itself unverified for the canvas fix.
 - No automatic HBNFHotspot failover while repeater auto=0; needs a design, not another uci attempt. Never run a networksetup retry loop in an agent job.
 - iPad mini previews/full game/Pause/chip; phone Pause/racer/challenge/share/landing/feel, all15 game difficulty/guides/2P; arcade item3 challenge/leaderboard clarity then polish. Installed iPhone push pending, haptics tap-only. Original Pong/Snake/Flappy constants and cart2P human judgement; real MC iPhone/iPad.
@@ -86,13 +86,13 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 
 ## 5. AKS
 ### Live now
-- Canonical memory since11-21; AGENTS/CLAUDE/hooks/PR/auto-log/Drive pointers; conductor disabled, #689 closed. #696 compacted, #692 tiered boot/checker (20k cap); archive 12-05/06. GameBridge toolchain ~/local-roots/work/gbbuf/toolchain/; source mc_v3/gamebridge/gamebridge/, OTA /update with .otakey.
-- #701 review-only: prior head 4f1243e3 CI51/51, corrected hooks/checker, exact archive, source estimates ~85.1% below historical; actual pinned read 55,370 chars. Two existing task prompts corrected/read back; Drive 26/26 identities; four schedules unchanged.
+- Canonical PROJECT_MEMORY since11-21; conductor disabled, #689 closed. #696 compacted, #692 checker/tiered boot (20k cap); archives12-05/06. GameBridge toolchain ~/local-roots/work/gbbuf/toolchain/, source mc_v3/gamebridge/gamebridge/, OTA /update.
+- #701 review-only: prior 0588de51 CI93/93; deterministic pinned boot, reviewer exact-ref/step gate, continuity hooks, existing main-push audit and event-ref receipt/provenance detection. Two task prompts corrected; Drive 26/26 IDs; no new schedules. Current exact CI in PR.
 ### Open
-- #701 reconciled main abfeff62, candidate main-push audit detects record violations (not prevention); exact-head CI and Claude review required. No direct push/merge on red. Candidate adds exact-run reviewer gate + shared pinned boot helper; CI pending; no server prevention. GitHub Free private branch protection unavailable (403); allowance savings and independent fresh-agent acceptance unmeasured.
-- LR#460 review-only aa2e7ef CI35/35, deterministic intake alerts; keep AI watch until authorized real-delivery/reference parity. LR#161 E3 done; #163/#170 closed, watchdog v20 active. No replay.
+- #701 reconciled main6e30aa43 incl Cart #719. Claude reviews before merge, no direct push/red checks. GitHub Free private protection unavailable (403); detection is not prevention. Actual allowance and blind-agent acceptance unmeasured.
+- LR#460 review-only aa2e7ef CI35/35; keep AI watch until authorized genuine delivery/reference parity. LR#161 E3 done; #163/#170 closed; watchdog v20 active.
 ### Blocked
-- 12-06 audit: 4 active AI tasks (22 scheduled/week), 21 inactive; 18 active DB cron jobs, 905 executions/24h, 0 reported failures; retain distinct coverage and existing due gates. No rollout/new paid plan; preserve lane owners. Rollback prior main/archives; historical AKS notes in abfeff62:PROJECT_MEMORY/LEDGER.md.
+- Audit 12-06: four active AI tasks (22/week), 21 inactive; 18 DB cron jobs, 905 runs/24h, 0 reported failures. Preserve distinct coverage/due gates. No new spend/rollout; rollback prior main/archives; earlier AKS notes abfeff62:PROJECT_MEMORY/LEDGER.md.
 
 ## 6. Good Work
 ### Live now
