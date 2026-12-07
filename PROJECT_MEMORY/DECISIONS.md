@@ -337,3 +337,7 @@ Andrew reports Controller 1 initially connects with expected short rumble; Contr
 
 ## 2026-12-07 12:09 PT — Cart Matrix wiring resolved; controller status
 Andrew found and fixed the Matrix data-wire connection; reports the Matrix is now lit. This confirms the physical data connection caused the dark display. At the next paired readback, Controller 1 is connected and Controller 2 off; Andrew has not touched Controller 2 again. Keep the existing firmware, pairings, network and rollback state unchanged while completing one targeted Controller 2 reconnection check.
+
+
+## 2026-12-07 12:10 PT — GameBridge simultaneous connection accepted
+Owner reports Controller 2 connected ~3 seconds after a single Home press, with Controller 1 remaining connected. Automated readback held both seats plus cart link for 24 seconds and advanced r2 from pending to valid with unchanged boot nonce and preserved pairing IDs. Keep r2 installed; proceed to targeted controls acceptance.
