@@ -287,3 +287,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 17:27 PT | Cart controller recovery | Andrew reports he power-cycled after GameBridge OTA; direct status still timed out. Opal neighbor became FAILED.
 
 2026-12-06 17:35 PT | Cart controller recovery | Andrew reports GameBridge connected over USB-C to the Mac.
+
+2026-12-06 PT | Owner connected GameBridge directly to Mac over USB-C for serial diagnosis after board Wi-Fi failure. Current gb4 boots and saved Wi-Fi credentials are present; no association. This is a physical recovery step, not authorization to alter pairing or saved network settings. PR #718 remains open; actual navigation/gameplay not accepted.
