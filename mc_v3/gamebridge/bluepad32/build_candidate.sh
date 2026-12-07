@@ -22,6 +22,8 @@ ORIGINAL_SHA=$(shasum -a 256 "$TMP/libbluepad32.original.a" | awk '{print $1}')
 git clone --quiet --depth 1 --recurse-submodules --shallow-submodules --branch release_v3.7.0 https://github.com/ricardoquesada/bluepad32.git "$TMP/bluepad32"
 git -C "$TMP/bluepad32" apply "$HERE/v3.7.0-controller-init.patch"
 SRC="$TMP/bluepad32/src/components/bluepad32"
+cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -I "$SRC" "$HERE/tests/switch_reply_parser_test.c" -o "$TMP/switch_reply_parser_test"
+"$TMP/switch_reply_parser_test"
 python3 - "$SDK" "$SRC" "$TMP/includes.txt" <<'PY'
 import os,sys
 sdk,src,out=sys.argv[1:]
