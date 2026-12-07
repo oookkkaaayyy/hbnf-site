@@ -1,0 +1,637 @@
+From 4981c46bde8f2c1219e244c84c500b204df26508 Mon Sep 17 00:00:00 2001
+From: felipearmat <felipearmat@gmail.com>
+Date: Wed, 7 Oct 2026 18:21:11 -0300
+Subject: [PATCH 1/2] Switch: per-step setup timeout with retries, drop stale
+ replies
+
+The setup timer was armed once for the whole setup and never re-armed,
+so a lost reply after the first timeout stalled the pad (connected, never
+ready), and a timeout firing before a slow reply advanced the FSM twice.
+
+Re-arm the timeout after every setup request, resend the step up to 2
+times before skipping it, and only advance on the reply to the pending
+request (subcommand id and, for SPI reads, address).
+
+The SPI address of a pending read is only taken from requests that carry
+it (len check), so callers with a shorter request buffer never read past
+it (-Werror=array-bounds in Release builds).
+
+Existing setup tests now echo the requested SPI address in their 0x21
+replies, as a real controller does; replies for another address are
+dropped by design.
+---
+ CHANGELOG.md                                  |   3 +
+ .../bluepad32/parser/uni_hid_parser_switch.c  | 116 +++++++++++++++++-
+ tests/test_uni_hid_parser_synthetic.c         | 114 ++++++++++++++++-
+ 3 files changed, 226 insertions(+), 7 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 94e23c58..5a4ccf43 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -124,6 +124,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   amplitude, at a fixed ~150 Hz, so a single Joy-Con rumbles for either one.
+ - Switch: Fixed Joy-Con rumble. Setup now enables vibration (subcommand
+   `0x48`); Joy-Cons ignore rumble until it is enabled.
++- Switch: Setup no longer stalls or desyncs when a subcommand reply is lost or
++  late. Each setup step has its own timeout and is resent up to 2 times before
++  it is skipped, and replies that don't match the pending request are ignored.
+ - Wii Balance Board: Fixed swapped default move/fire threshold constants
+   (`move=1500`, `fire=5000`), guarded calibration interpolation against
+   zero/inverted dividers, and decoupled Balance Board from ESP-IDF console
+diff --git a/src/components/bluepad32/parser/uni_hid_parser_switch.c b/src/components/bluepad32/parser/uni_hid_parser_switch.c
+index d6e397e8..c2321c33 100644
+--- a/src/components/bluepad32/parser/uni_hid_parser_switch.c
++++ b/src/components/bluepad32/parser/uni_hid_parser_switch.c
+@@ -65,7 +65,9 @@ static const int16_t DEFAULT_GYRO_SCALE = 13371;
+ static const uint16_t SWITCH_FACTORY_IMU_CAL_DATA_ADDR = 0x6020;
+ 
+ #define SWITCH_DUMP_ROM_DATA_SIZE 24  // Max size is 24
+-#define SWITCH_SETUP_TIMEOUT_MS 800
++// Each setup request is resent if its reply doesn't arrive in time, and skipped after the last retry.
++#define SWITCH_SETUP_STEP_TIMEOUT_MS 1000
++#define SWITCH_SETUP_STEP_RETRIES 2
+ #if ENABLE_SPI_FLASH_DUMP
+ static const uint32_t SWITCH_DUMP_ROM_DATA_ADDR_START = 0x20000;
+ static const uint32_t SWITCH_DUMP_ROM_DATA_ADDR_END = 0x30000;
+@@ -141,6 +143,8 @@ typedef struct switch_cal_imu_s {
+ // switch_instance_t represents data used by the Switch driver instance.
+ typedef struct switch_instance_s {
+     btstack_timer_source_t setup_timer;
++    uint8_t setup_step_retries;  // Resends of the current setup step
++    uint32_t pending_spi_addr;   // Address of the last SPI flash read request, to drop stale replies
+ 
+     enum switch_state state;
+     enum switch_flags mode;
+@@ -341,6 +345,71 @@ static uni_rumble_result_t switch_rumble_stop(struct uni_hid_device_s* d);
+ static void switch_setup_timeout_callback(btstack_timer_source_t* ts);
+ static void parse_stick_calibration(switch_cal_stick_t* x, switch_cal_stick_t* y, const uint8_t* data, bool is_left);
+ 
++static void switch_setup_arm_step_timer(uni_hid_device_t* d) {
++    switch_instance_t* ins = get_switch_instance(d);
++    btstack_run_loop_remove_timer(&ins->setup_timer);
++    btstack_run_loop_set_timer(&ins->setup_timer, SWITCH_SETUP_STEP_TIMEOUT_MS);
++    btstack_run_loop_add_timer(&ins->setup_timer);
++}
++
++// Subcommand whose 0x21 reply advances the FSM from the given state (0 = none).
++static uint8_t switch_expected_subcmd(enum switch_state state) {
++    switch (state) {
++        case STATE_REQ_DEV_INFO:
++            return SUBCMD_REQ_DEV_INFO;
++        case STATE_READ_FACTORY_STICK_CALIBRATION:
++        case STATE_READ_USER_STICK_CALIBRATION:
++        case STATE_READ_FACTORY_IMU_CALIBRATION:
++        case STATE_DUMP_FLASH:
++            return SUBCMD_SPI_FLASH_READ;
++        case STATE_SET_FULL_REPORT:
++            return SUBCMD_SET_REPORT_MODE;
++        case STATE_ENABLE_IMU:
++            return SUBCMD_ENABLE_IMU;
++        case STATE_ENABLE_VIBRATION:
++            return SUBCMD_ENABLE_VIBRATION;
++        case STATE_UPDATE_LED:
++            return SUBCMD_SET_PLAYER_LEDS;
++        default:
++            return 0;
++    }
++}
++
++// Resend the request of the current setup step (after a lost reply).
++static void switch_fsm_resend_current_step(uni_hid_device_t* d) {
++    switch_instance_t* ins = get_switch_instance(d);
++    switch (ins->state) {
++        case STATE_REQ_DEV_INFO:
++            fsm_request_device_info(d);
++            break;
++        case STATE_READ_FACTORY_STICK_CALIBRATION:
++            fsm_read_factory_stick_calibration(d);
++            break;
++        case STATE_READ_USER_STICK_CALIBRATION:
++            fsm_read_user_stick_calibration(d);
++            break;
++        case STATE_READ_FACTORY_IMU_CALIBRATION:
++            fsm_read_factory_imu_calibration(d);
++            break;
++        case STATE_SET_FULL_REPORT:
++            fsm_set_full_report(d);
++            break;
++        case STATE_ENABLE_IMU:
++            fsm_enable_imu(d);
++            break;
++        case STATE_ENABLE_VIBRATION:
++            fsm_enable_vibration(d);
++            break;
++        case STATE_UPDATE_LED:
++            fsm_update_led(d);
++            break;
++        default:
++            process_fsm(d);
++            return;
++    }
++    switch_setup_arm_step_timer(d);
++}
++
+ void uni_hid_parser_switch_setup(struct uni_hid_device_s* d) {
+     switch_instance_t* ins = get_switch_instance(d);
+ 
+@@ -432,8 +501,7 @@ static void process_fsm(struct uni_hid_device_s* d) {
+             logd("STATE_SETUP\n");
+             btstack_run_loop_set_timer_context(&ins->setup_timer, d);
+             btstack_run_loop_set_timer_handler(&ins->setup_timer, &switch_setup_timeout_callback);
+-            btstack_run_loop_set_timer(&ins->setup_timer, SWITCH_SETUP_TIMEOUT_MS);
+-            btstack_run_loop_add_timer(&ins->setup_timer);
++            ins->setup_step_retries = 0;
+ 
+             fsm_request_device_info(d);
+             break;
+@@ -480,6 +548,10 @@ static void process_fsm(struct uni_hid_device_s* d) {
+         default:
+             loge("Switch: unexpected state: 0x%02x\n", ins->mode);
+     }
++
++    // Re-arm the timeout after every setup request, so a lost reply can't stall the setup.
++    if (ins->state > STATE_SETUP && ins->state < STATE_READY)
++        switch_setup_arm_step_timer(d);
+ }
+ 
+ static void process_reply_read_spi_dump(struct uni_hid_device_s* d, const uint8_t* data, int len) {
+@@ -761,6 +833,24 @@ static void process_input_subcmd_reply(struct uni_hid_device_s* d, const uint8_t
+         return;
+     }
+     const struct switch_report_21_s* r = (const struct switch_report_21_s*)report;
++
++    // During setup only the reply to the pending request may advance the FSM. A late reply to a
++    // retried or skipped request would otherwise advance it twice and desync the whole setup.
++    switch_instance_t* ins = get_switch_instance(d);
++    if (ins->state > STATE_SETUP && ins->state < STATE_READY) {
++        const uint8_t expected = switch_expected_subcmd(ins->state);
++        bool stale = expected != 0 && r->subcmd_id != expected;
++        if (!stale && r->subcmd_id == SUBCMD_SPI_FLASH_READ && len >= (int)(sizeof(*r) + 5)) {
++            const uint32_t addr = r->data[0] | r->data[1] << 8 | r->data[2] << 16 | (uint32_t)r->data[3] << 24;
++            stale = addr != ins->pending_spi_addr;
++        }
++        if (stale) {
++            logi("Switch: ignoring stale reply subcmd=0x%02x in setup state 0x%02x\n", r->subcmd_id, ins->state);
++            return;
++        }
++        ins->setup_step_retries = 0;
++    }
++
+     if ((r->ack & 0b10000000) == 0) {
+         loge("Switch: Error, subcommand id=0x%02x was not successful.\n", r->subcmd_id);
+     }
+@@ -1382,6 +1472,14 @@ static void set_led(uni_hid_device_t* d, uint8_t leds) {
+ 
+ static void send_subcmd(uni_hid_device_t* d, struct switch_subcmd_request* r, int len) {
+     static uint8_t packet_num = 0;
++    // Remember which SPI address a flash read asks for, to match its reply. Only requests that
++    // carry the 4 address bytes are read (len check), so callers with a shorter buffer never
++    // read past it.
++    if (r->report_id == OUTPUT_RUMBLE_AND_SUBCMD && r->subcmd_id == SUBCMD_SPI_FLASH_READ &&
++        len >= (int)(sizeof(*r) + 4)) {
++        const uint8_t* addr = (const uint8_t*)r + sizeof(*r);
++        get_switch_instance(d)->pending_spi_addr = addr[0] | addr[1] << 8 | addr[2] << 16 | (uint32_t)addr[3] << 24;
++    }
+     r->packet_num = packet_num++;
+     if (packet_num > 0x0f)
+         packet_num = 0;
+@@ -1443,7 +1541,17 @@ static uni_rumble_result_t switch_rumble_start(struct uni_hid_device_s* d,
+ static void switch_setup_timeout_callback(btstack_timer_source_t* ts) {
+     uni_hid_device_t* d = btstack_run_loop_get_timer_context(ts);
+     switch_instance_t* ins = get_switch_instance(d);
+-    logi("Switch: setup timer timeout, failed state: 0x%02x\n", ins->state);
++    if (ins->state <= STATE_SETUP || ins->state >= STATE_READY)
++        return;
++    if (ins->setup_step_retries < SWITCH_SETUP_STEP_RETRIES) {
++        ins->setup_step_retries++;
++        logi("Switch: setup step timeout, state: 0x%02x, retry %d\n", ins->state, ins->setup_step_retries);
++        switch_fsm_resend_current_step(d);
++        return;
++    }
++    // Some third-party pads never answer certain subcommands: skip the step.
++    logi("Switch: setup timer timeout, failed state: 0x%02x (skipping step)\n", ins->state);
++    ins->setup_step_retries = 0;
+     process_fsm(d);
+ }
+ 
+diff --git a/tests/test_uni_hid_parser_synthetic.c b/tests/test_uni_hid_parser_synthetic.c
+index ae0c69aa..c649ce16 100644
+--- a/tests/test_uni_hid_parser_synthetic.c
++++ b/tests/test_uni_hid_parser_synthetic.c
+@@ -2521,6 +2521,18 @@ TEST(imu_cross_vendor_canonical_units_and_axes) {
+ // ============================================================================
+ // 24. Switch Parser: SPI Bounds & Zero-Span Stick Calibration Regression
+ // ============================================================================
++/**
++ * @brief Set the SPI flash address echoed by a Switch 0x21 SUBCMD_SPI_FLASH_READ reply (`data[0..3]`).
++ *
++ * The Switch setup only accepts the SPI reply that matches its pending read request.
++ */
++static void set_switch_spi_reply_addr(uint8_t* r21, uint32_t addr) {
++    r21[15] = (uint8_t)(addr & 0xff);
++    r21[16] = (uint8_t)((addr >> 8) & 0xff);
++    r21[17] = (uint8_t)((addr >> 16) & 0xff);
++    r21[18] = (uint8_t)((addr >> 24) & 0xff);
++}
++
+ TEST(parser_switch_spi_bounds_and_zero_span_calibration_regression) {
+     uni_hid_device_t d;
+ 
+@@ -2563,7 +2575,8 @@ TEST(parser_switch_spi_bounds_and_zero_span_calibration_regression) {
+     memset(spi_19, 0, 19);
+     spi_19[0] = 0x21;
+     spi_19[13] = 0x80;
+-    spi_19[14] = 0x10;  // SUBCMD_SPI_FLASH_READ
++    spi_19[14] = 0x10;                          // SUBCMD_SPI_FLASH_READ
++    set_switch_spi_reply_addr(spi_19, 0x603d);  // echo the pending read (factory stick cal)
+     feed_input_report(&d, spi_19, 19);
+     free(spi_19);
+ 
+@@ -2578,6 +2591,7 @@ TEST(parser_switch_spi_bounds_and_zero_span_calibration_regression) {
+     spi_oob[13] = 0x80;
+     spi_oob[14] = 0x10;  // SUBCMD_SPI_FLASH_READ
+     spi_oob[19] = 24;    // mem_len = 24 > 22 - 20
++    set_switch_spi_reply_addr(spi_oob, 0x603d);
+     feed_input_report(&d, spi_oob, 22);
+     free(spi_oob);
+ 
+@@ -2588,8 +2602,9 @@ TEST(parser_switch_spi_bounds_and_zero_span_calibration_regression) {
+     memset(user_cal_1, 0, 21);
+     user_cal_1[0] = 0x21;
+     user_cal_1[13] = 0x80;
+-    user_cal_1[14] = 0x10;  // SUBCMD_SPI_FLASH_READ
+-    user_cal_1[19] = 1;     // mem_len = 1 < 2
++    user_cal_1[14] = 0x10;                          // SUBCMD_SPI_FLASH_READ
++    user_cal_1[19] = 1;                             // mem_len = 1 < 2
++    set_switch_spi_reply_addr(user_cal_1, 0x8010);  // user stick cal
+     user_cal_1[20] = 0xb2;
+     feed_input_report(&d, user_cal_1, 21);
+     free(user_cal_1);
+@@ -2603,6 +2618,7 @@ TEST(parser_switch_spi_bounds_and_zero_span_calibration_regression) {
+     fac_cal_zero[13] = 0x80;
+     fac_cal_zero[14] = 0x10;  // SUBCMD_SPI_FLASH_READ (factory stick cal, 18 bytes of zeros -> zero-span cal!)
+     fac_cal_zero[19] = 18;
++    set_switch_spi_reply_addr(fac_cal_zero, 0x603d);
+     feed_input_report(&d, fac_cal_zero, sizeof(fac_cal_zero));
+ 
+     uint8_t* user_cal_18 = (uint8_t*)malloc(38);
+@@ -2612,6 +2628,7 @@ TEST(parser_switch_spi_bounds_and_zero_span_calibration_regression) {
+     user_cal_18[13] = 0x80;
+     user_cal_18[14] = 0x10;  // SUBCMD_SPI_FLASH_READ (user stick cal)
+     user_cal_18[19] = 18;    // mem_len = 18 < 22 (SWITCH_USER_STICK_CAL_DATA_SIZE * 2)
++    set_switch_spi_reply_addr(user_cal_18, 0x8010);
+     user_cal_18[20] = 0xb2;
+     user_cal_18[21] = 0xa1;
+     feed_input_report(&d, user_cal_18, 38);
+@@ -2625,6 +2642,7 @@ TEST(parser_switch_spi_bounds_and_zero_span_calibration_regression) {
+     r21_step[0] = 0x21;
+     r21_step[13] = 0x80;
+     r21_step[14] = 0x10;  // FACTORY_IMU_CAL
++    set_switch_spi_reply_addr(r21_step, 0x6020);
+     feed_input_report(&d, r21_step, sizeof(r21_step));
+     r21_step[14] = 0x03;  // SET_REPORT_MODE
+     feed_input_report(&d, r21_step, sizeof(r21_step));
+@@ -3103,8 +3121,12 @@ TEST(parser_switch_setup_enables_vibration) {
+     r21[13] = 0x80;  // ack bit
+     r21[17] = 0x01;  // SWITCH_CONTROLLER_TYPE_JCL
+     const uint8_t subcmds[] = {0x02, 0x10, 0x10, 0x10, 0x03};
++    // SPI reads in setup order (left side): factory stick cal, user stick cal, factory IMU cal.
++    const uint32_t spi_addrs[] = {0, 0x603d, 0x8010, 0x6020, 0};
+     for (size_t i = 0; i < ARRAY_SIZE(subcmds); i++) {
+         r21[14] = subcmds[i];
++        if (subcmds[i] == 0x10)
++            set_switch_spi_reply_addr(r21, spi_addrs[i]);
+         feed_input_report(&d, r21, sizeof(r21));
+     }
+ 
+@@ -3766,6 +3788,90 @@ TEST(parser_steam_triton_reports_sticks_triggers_imu_and_extra_info) {
+     EXPECT_EQ(NULL, strchr(extra, '\t'));
+ }
+ 
++// ============================================================================
++// 30. Switch Parser: Setup Drops Stale Replies & Retries a Step on Timeout
++// ============================================================================
++static btstack_timer_source_t* find_timer_for_context(const void* context) {
++    for (btstack_linked_item_t* it = btstack_run_loop_base_timers; it != NULL; it = it->next) {
++        btstack_timer_source_t* ts = (btstack_timer_source_t*)it;
++        if (ts->context == context)
++            return ts;
++    }
++    return NULL;
++}
++
++// Pops the next queued output report and returns its Switch subcommand id (-1 if none).
++static int pop_switch_subcmd(uni_hid_device_t* d) {
++    int16_t cid = 0;
++    uint8_t data[128];
++    int len = 0;
++    if (uni_circular_buffer_get(&d->outgoing_buffer, &cid, data, &len) != UNI_CIRCULAR_BUFFER_ERROR_OK || len < 12)
++        return -1;
++    return data[11];
++}
++
++TEST(parser_switch_setup_stale_replies_and_step_retries) {
++    uni_hid_device_t d;
++    setup_synthetic_device(&d, 0x057e, 0x2009);
++    ASSERT_EQ(CONTROLLER_TYPE_SwitchProController, d.controller_type);
++    d.conn.interrupt_cid = 0x0041;
++
++    uint8_t r21[48];
++    memset(r21, 0, sizeof(r21));
++    r21[0] = 0x21;
++    r21[13] = 0x80;  // ack bit
++
++    // 1. Lost reply to SUBCMD_REQ_DEV_INFO: the step is resent twice, then skipped.
++    btstack_timer_source_t* ts = find_timer_for_context(&d);
++    ASSERT_NE(NULL, ts);
++    uni_circular_buffer_reset(&d.outgoing_buffer);
++    ts->process(ts);
++    EXPECT_EQ(0x02, pop_switch_subcmd(&d));  // retry 1
++    ts->process(ts);
++    EXPECT_EQ(0x02, pop_switch_subcmd(&d));  // retry 2
++    ts->process(ts);
++    EXPECT_EQ(0x10, pop_switch_subcmd(&d));  // skipped: factory stick calibration read
++    EXPECT_EQ(ts, find_timer_for_context(&d));
++
++    // 2. A late reply to the skipped request must not advance the setup.
++    r21[14] = 0x02;  // SUBCMD_REQ_DEV_INFO
++    r21[17] = 0x03;  // SWITCH_CONTROLLER_TYPE_PRO
++    feed_input_report(&d, r21, sizeof(r21));
++    EXPECT_EQ(-1, pop_switch_subcmd(&d));
++
++    // 3. An SPI reply for another address (e.g. to an earlier, retried read) is dropped too.
++    r21[14] = 0x10;  // SUBCMD_SPI_FLASH_READ
++    set_switch_spi_reply_addr(r21, 0x8010);
++    feed_input_report(&d, r21, sizeof(r21));
++    EXPECT_EQ(-1, pop_switch_subcmd(&d));
++
++    // 4. The matching reply advances to the next step (user stick calibration read).
++    set_switch_spi_reply_addr(r21, 0x603d);
++    feed_input_report(&d, r21, sizeof(r21));
++    EXPECT_EQ(0x10, pop_switch_subcmd(&d));
++
++    // 5. A valid reply resets the retry count: two more timeouts resend, the third one skips.
++    ts->process(ts);
++    EXPECT_EQ(0x10, pop_switch_subcmd(&d));
++    ts->process(ts);
++    EXPECT_EQ(0x10, pop_switch_subcmd(&d));
++    ts->process(ts);
++    EXPECT_EQ(0x10, pop_switch_subcmd(&d));  // skipped: factory IMU calibration read
++
++    // 6. Walk to STATE_READY: no setup timer is left armed.
++    const uint8_t subcmds[] = {0x10, 0x03, 0x40, 0x48, 0x30};
++    for (size_t i = 0; i < ARRAY_SIZE(subcmds); i++) {
++        r21[14] = subcmds[i];
++        if (subcmds[i] == 0x10)
++            set_switch_spi_reply_addr(r21, 0x6020);
++        feed_input_report(&d, r21, sizeof(r21));
++    }
++    EXPECT_EQ(NULL, find_timer_for_context(&d));
++
++    uni_circular_buffer_reset(&d.outgoing_buffer);
++    d.conn.interrupt_cid = 0;
++}
++
+ int main(int argc, char** argv) {
+     ARG_UNUSED(argc);
+     ARG_UNUSED(argv);
+@@ -3817,5 +3923,7 @@ int main(int argc, char** argv) {
+     RUN_TEST(parser_steam_2015_ble_imu_si_units_and_truncation_guards);
+     RUN_TEST(parser_steam_triton_reports_sticks_triggers_imu_and_extra_info);
+ 
++    RUN_TEST(parser_switch_setup_stale_replies_and_step_retries);
++
+     return test_summary();
+ }
+
+From 0ac1c7657de5664e4a6bb9015927e535d216deb8 Mon Sep 17 00:00:00 2001
+From: Felipe A Matos <felipearmat@gmail.com>
+Date: Thu, 1 Oct 2026 17:12:32 -0300
+Subject: [PATCH 2/2] Switch: run one pad's setup at a time
+
+When two Switch pads (e.g. both Joy-Cons) connect together, the second
+one waits until the first one is ready (or has been in setup for 5 s)
+before starting its setup.
+---
+ CHANGELOG.md                                  |  2 +
+ .../bluepad32/parser/uni_hid_parser_switch.c  | 54 +++++++++++-
+ tests/test_uni_hid_parser_synthetic.c         | 85 +++++++++++++++++++
+ 3 files changed, 140 insertions(+), 1 deletion(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 5a4ccf43..84e7c98c 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -127,6 +127,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Switch: Setup no longer stalls or desyncs when a subcommand reply is lost or
+   late. Each setup step has its own timeout and is resent up to 2 times before
+   it is skipped, and replies that don't match the pending request are ignored.
++- Switch: Only one Switch pad runs its setup at a time, so two Joy-Cons
++  reconnecting together no longer leave one of them connected but never ready.
+ - Wii Balance Board: Fixed swapped default move/fire threshold constants
+   (`move=1500`, `fire=5000`), guarded calibration interpolation against
+   zero/inverted dividers, and decoupled Balance Board from ESP-IDF console
+diff --git a/src/components/bluepad32/parser/uni_hid_parser_switch.c b/src/components/bluepad32/parser/uni_hid_parser_switch.c
+index c2321c33..a8132740 100644
+--- a/src/components/bluepad32/parser/uni_hid_parser_switch.c
++++ b/src/components/bluepad32/parser/uni_hid_parser_switch.c
+@@ -25,6 +25,7 @@
+ #include "controller/uni_gamepad.h"
+ #include "hid_usage.h"
+ #include "parser/uni_hid_parser_rumble.h"
++#include "sdkconfig.h"
+ #include "uni_common.h"
+ #include "uni_hid_device.h"
+ #include "uni_log.h"
+@@ -68,6 +69,10 @@ static const uint16_t SWITCH_FACTORY_IMU_CAL_DATA_ADDR = 0x6020;
+ // Each setup request is resent if its reply doesn't arrive in time, and skipped after the last retry.
+ #define SWITCH_SETUP_STEP_TIMEOUT_MS 1000
+ #define SWITCH_SETUP_STEP_RETRIES 2
++// Only one Switch pad runs its setup at a time; the others wait, checking again every SWITCH_SETUP_DEFER_MS.
++// A setup running for longer than SWITCH_SETUP_EXCLUSIVE_MS no longer blocks the others.
++#define SWITCH_SETUP_DEFER_MS 100
++#define SWITCH_SETUP_EXCLUSIVE_MS 5000
+ #if ENABLE_SPI_FLASH_DUMP
+ static const uint32_t SWITCH_DUMP_ROM_DATA_ADDR_START = 0x20000;
+ static const uint32_t SWITCH_DUMP_ROM_DATA_ADDR_END = 0x30000;
+@@ -145,6 +150,7 @@ typedef struct switch_instance_s {
+     btstack_timer_source_t setup_timer;
+     uint8_t setup_step_retries;  // Resends of the current setup step
+     uint32_t pending_spi_addr;   // Address of the last SPI flash read request, to drop stale replies
++    uint32_t setup_start_ms;     // When this pad's setup started (left STATE_SETUP)
+ 
+     enum switch_state state;
+     enum switch_flags mode;
+@@ -410,6 +416,40 @@ static void switch_fsm_resend_current_step(uni_hid_device_t* d) {
+     switch_setup_arm_step_timer(d);
+ }
+ 
++// Whether another Switch pad is running its setup. When two pads (e.g. both Joy-Cons) reconnect at the same
++// time, their interleaved subcommand traffic made one setup time out and leave the pad connected but never ready.
++static bool switch_setup_busy_by_other(const uni_hid_device_t* d) {
++    const uint32_t now = btstack_run_loop_get_time_ms();
++    for (int32_t i = 0; i < CONFIG_BLUEPAD32_MAX_DEVICES; i++) {
++        uni_hid_device_t* other = uni_hid_device_get_instance_for_idx(i);
++        if (other == NULL || other == d || other->report_parser.setup != uni_hid_parser_switch_setup)
++            continue;
++        const switch_instance_t* oins = get_switch_instance(other);
++        if (oins->state > STATE_SETUP && oins->state < STATE_READY &&
++            now - oins->setup_start_ms < SWITCH_SETUP_EXCLUSIVE_MS)
++            return true;
++    }
++    return false;
++}
++
++static void switch_setup_start(uni_hid_device_t* d) {
++    switch_instance_t* ins = get_switch_instance(d);
++    ins->setup_start_ms = btstack_run_loop_get_time_ms();
++    process_fsm(d);
++}
++
++// setup_timer is not used yet while the setup waits for its turn: reuse it.
++static void switch_setup_defer_callback(btstack_timer_source_t* ts) {
++    uni_hid_device_t* d = btstack_run_loop_get_timer_context(ts);
++    if (switch_setup_busy_by_other(d)) {
++        btstack_run_loop_set_timer(ts, SWITCH_SETUP_DEFER_MS);
++        btstack_run_loop_add_timer(ts);
++        return;
++    }
++    logi("Switch: starting deferred setup\n");
++    switch_setup_start(d);
++}
++
+ void uni_hid_parser_switch_setup(struct uni_hid_device_s* d) {
+     switch_instance_t* ins = get_switch_instance(d);
+ 
+@@ -453,7 +493,15 @@ void uni_hid_parser_switch_setup(struct uni_hid_device_s* d) {
+     memset(ctl, 0, sizeof(*ctl));
+     ctl->klass = UNI_CONTROLLER_CLASS_GAMEPAD;
+ 
+-    process_fsm(d);
++    if (switch_setup_busy_by_other(d)) {
++        logi("Switch: another Switch pad is in setup, deferring this one\n");
++        btstack_run_loop_set_timer_context(&ins->setup_timer, d);
++        btstack_run_loop_set_timer_handler(&ins->setup_timer, &switch_setup_defer_callback);
++        btstack_run_loop_set_timer(&ins->setup_timer, SWITCH_SETUP_DEFER_MS);
++        btstack_run_loop_add_timer(&ins->setup_timer);
++        return;
++    }
++    switch_setup_start(d);
+ }
+ 
+ void uni_hid_parser_switch_deinit(struct uni_hid_device_s* d) {
+@@ -837,6 +885,10 @@ static void process_input_subcmd_reply(struct uni_hid_device_s* d, const uint8_t
+     // During setup only the reply to the pending request may advance the FSM. A late reply to a
+     // retried or skipped request would otherwise advance it twice and desync the whole setup.
+     switch_instance_t* ins = get_switch_instance(d);
++    if (ins->state == STATE_SETUP) {
++        // Setup not started yet (waiting for another pad): nothing may advance it.
++        return;
++    }
+     if (ins->state > STATE_SETUP && ins->state < STATE_READY) {
+         const uint8_t expected = switch_expected_subcmd(ins->state);
+         bool stale = expected != 0 && r->subcmd_id != expected;
+diff --git a/tests/test_uni_hid_parser_synthetic.c b/tests/test_uni_hid_parser_synthetic.c
+index c649ce16..3cd935f8 100644
+--- a/tests/test_uni_hid_parser_synthetic.c
++++ b/tests/test_uni_hid_parser_synthetic.c
+@@ -3872,6 +3872,90 @@ TEST(parser_switch_setup_stale_replies_and_step_retries) {
+     d.conn.interrupt_cid = 0;
+ }
+ 
++// ============================================================================
++// 29. Switch Parser: Only One Pad Runs Its Setup at a Time
++// ============================================================================
++// The device's timer that is not its connection_timer: the Switch setup_timer.
++static btstack_timer_source_t* find_switch_setup_timer(uni_hid_device_t* d) {
++    for (btstack_linked_item_t* it = btstack_run_loop_base_timers; it != NULL; it = it->next) {
++        btstack_timer_source_t* ts = (btstack_timer_source_t*)it;
++        if (ts->context == d && ts != &d->connection_timer)
++            return ts;
++    }
++    return NULL;
++}
++
++static uni_hid_device_t* create_switch_device(bd_addr_t addr, uint16_t pid) {
++    uni_hid_device_t* d = uni_hid_device_create(addr);
++    if (d == NULL)
++        return NULL;
++    uni_hid_device_set_vendor_id(d, 0x057e);
++    uni_hid_device_set_product_id(d, pid);
++    uni_hid_device_guess_controller_type_from_pid_vid(d);
++    d->conn.interrupt_cid = 0x0041;
++    return d;
++}
++
++TEST(parser_switch_setup_one_pad_at_a_time) {
++    btstack_run_loop_base_timers = NULL;
++    uni_hid_device_setup();
++
++    bd_addr_t addr_l = {0x70, 0x00, 0x00, 0x00, 0x00, 0x11};
++    bd_addr_t addr_r = {0x70, 0x00, 0x00, 0x00, 0x00, 0x12};
++    uni_hid_device_t* d_l = create_switch_device(addr_l, 0x2006);
++    uni_hid_device_t* d_r = create_switch_device(addr_r, 0x2007);
++    ASSERT_NE(NULL, d_l);
++    ASSERT_NE(NULL, d_r);
++    ASSERT_EQ(CONTROLLER_TYPE_SwitchJoyConLeft, d_l->controller_type);
++    ASSERT_EQ(CONTROLLER_TYPE_SwitchJoyConRight, d_r->controller_type);
++
++    // 1. Both Joy-Cons connect together: the first one starts its setup, the second one waits.
++    d_l->report_parser.setup(d_l);
++    d_r->report_parser.setup(d_r);
++    EXPECT_EQ(0x02, pop_switch_subcmd(d_l));  // SUBCMD_REQ_DEV_INFO
++    EXPECT_EQ(-1, pop_switch_subcmd(d_r));
++
++    // 2. A subcommand reply can't start the waiting setup.
++    uint8_t r21[48];
++    memset(r21, 0, sizeof(r21));
++    r21[0] = 0x21;
++    r21[13] = 0x80;
++    r21[14] = 0x02;
++    r21[17] = 0x02;  // SWITCH_CONTROLLER_TYPE_JCR
++    feed_input_report(d_r, r21, sizeof(r21));
++    EXPECT_EQ(-1, pop_switch_subcmd(d_r));
++
++    // 3. While the first setup runs, the second one keeps waiting.
++    btstack_timer_source_t* ts_r = find_switch_setup_timer(d_r);
++    ASSERT_NE(NULL, ts_r);
++    btstack_run_loop_remove_timer(ts_r);
++    ts_r->process(ts_r);
++    EXPECT_EQ(-1, pop_switch_subcmd(d_r));
++    EXPECT_EQ(ts_r, find_switch_setup_timer(d_r));
++
++    // 4. Once the first pad is ready, the second one starts its setup.
++    r21[17] = 0x01;  // SWITCH_CONTROLLER_TYPE_JCL
++    const uint8_t subcmds[] = {0x02, 0x10, 0x10, 0x10, 0x03, 0x40, 0x48, 0x30};
++    const uint32_t spi_addrs[] = {0, 0x603d, 0x8010, 0x6020, 0, 0, 0, 0};
++    for (size_t i = 0; i < ARRAY_SIZE(subcmds); i++) {
++        r21[14] = subcmds[i];
++        if (subcmds[i] == 0x10)
++            set_switch_spi_reply_addr(r21, spi_addrs[i]);
++        feed_input_report(d_l, r21, sizeof(r21));
++    }
++    EXPECT_EQ(NULL, find_switch_setup_timer(d_l));
++    btstack_run_loop_remove_timer(ts_r);
++    ts_r->process(ts_r);
++    EXPECT_EQ(0x02, pop_switch_subcmd(d_r));  // SUBCMD_REQ_DEV_INFO
++
++    // 5. Deleting a waiting or running pad leaves no timer behind.
++    d_r->conn.interrupt_cid = 0;
++    d_l->conn.interrupt_cid = 0;
++    uni_hid_device_delete(d_r);
++    uni_hid_device_delete(d_l);
++    EXPECT_EQ(NULL, btstack_run_loop_base_timers);
++}
++
+ int main(int argc, char** argv) {
+     ARG_UNUSED(argc);
+     ARG_UNUSED(argv);
+@@ -3924,6 +4008,7 @@ int main(int argc, char** argv) {
+     RUN_TEST(parser_steam_triton_reports_sticks_triggers_imu_and_extra_info);
+ 
+     RUN_TEST(parser_switch_setup_stale_replies_and_step_retries);
++    RUN_TEST(parser_switch_setup_one_pad_at_a_time);
+ 
+     return test_summary();
+ }

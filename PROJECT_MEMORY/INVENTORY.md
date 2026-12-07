@@ -425,4 +425,21 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - PR #726 public Arcade route: `mc_v3/publish.sh` serves same-domain `/play/index.html` and publishes `/arcade.css`, `/arcade.js`, `/arcade_art.js`; deployment rollback `/Users/andrew/local-roots/work/_mc/opal_backup_pre_6c719d4_20261206235427.tgz`.
 
 - Cart LAN host entry/fix: `mc_v3/site/index.html`, `mc_v3/site/me.js`, `mc_v3/publish.sh` route Arcade to `http://arcade.hbnightflyers.com/`, served by `mc_v3/opal/hbnf-arcade-host.conf`; avoids HTTPS on Opal’s router-IP certificate.
-- Cart controller recovery checkpoint: PROJECT_MEMORY/handoffs/CART_CONTROLLER_RECOVERY_20261207.md (2026-12-07 PT); exact upstream proposals, baseline, rollback references, acceptance and next-step contract. Current executor must append actual WIP artifacts; no new implementation.
+- 2026-12-07 Cart controller continuity checkpoint: `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`; upstream Bluepad32 PR #231 patch `mc_v3/gamebridge/bluepad32/upstream-pr231.patch` SHA256 `e4ce57b463d532e3c1f1d81e8722ac7662334ca62a0abeee490690460be61ff3`; source tag/commit, installed archive hash, rollback firmware hash, failed apply and exact next action are in handoff.
+- Cart controller implementation checkpoint: `mc_v3/gamebridge/bluepad32/v3.7.0-controller-init.patch`; patch SHA and exact object hashes/evidence in `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`; source tag `release_v3.7.0`, commit `ba8c3d77b1430d8f30f2d32928aff0f1f44db330`.
+- Bluepad32 v3.7 source patch: `mc_v3/gamebridge/bluepad32/v3.7.0-controller-init.patch`; candidate build script `mc_v3/gamebridge/bluepad32/build_candidate.sh`; deterministic scenario model `mc_v3/gamebridge/bluepad32/tests/switch_setup_model.py`.
+- Firmware checkpoint artifacts: `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-seq-20261207/{gamebridge.ino.bin,gamebridge_merged.bin,rollback-gb6.ino.bin,SHA256SUMS}`. Hashes, core/object hashes, test evidence, installed baseline and exact OTA command in `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`.
+
+- 2026-12-07 GameBridge install evidence and exact next physical acceptance procedure: `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`; candidate `gb8-bp32-seq` app SHA256 `ad6123bb3c9a46cc9978361a2b410c34f0b3c2cb08ac725579154c53ae73db57`; install timestamp 01:22 PT, rollback via retained ESP OTA app slot; explicit gb6 artifact hash is listed in handoff.
+
+- Overnight OTA rollback-gated GameBridge candidate and full install fallback: `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-20261207/`; hashes, strong linker symbol evidence, build command, test results, idle behavior and exact install action in `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`.
+
+- Installed overnight GameBridge image `gb8-bp32-rbguard` (2026-12-07 01:35 PT), SHA256 `b62358e776f9b7606cfb584be01ef807b46a263c37d4aba8645056c7eb0eb965`; rollback previous app `gb8-bp32-seq` SHA256 `ad6123bb3c9a46cc9978361a2b410c34f0b3c2cb08ac725579154c53ae73db57`. Pending/idle readback evidence and physical acceptance procedure in `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`; PR #734 / main `ba1ff19`.
+
+- Physical acceptance for pending `gb8-bp32-rbguard`: keep powered, connect each MOVONE once, wait 15s for both controllers plus cart link and `ota:valid`, then verify controls/gameplay; exact instructions and rollback fallback are in `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`.
+
+- PR #734 parser-review correction: actual C test `mc_v3/gamebridge/bluepad32/tests/switch_reply_parser_test.c`; production helper embedded in `mc_v3/gamebridge/bluepad32/v3.7.0-controller-init.patch`; build script runs sanitizer test. Candidate app/merged/fallback binaries at `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-r2-20261207/`; hashes and safe rollback-to-stable install sequence in controller handoff.
+
+- 2026-12-07 02:05 PT rollback baseline readback: GameBridge `gb8-bp32-seq`, OTA stable, IDs `[770301,770302]`, direct/proxy HTTP200. Corrected r2 remains available under `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-r2-20261207/`; handoff records exact OTA command.
+
+- Installed parser-corrected GameBridge r2 2026-12-07 02:07 PT: `gb8-bp32-rbguard-r2`, app SHA256 `3bb8163446dec97e0fdb937b24aabd6011a528f933ddc5182cd4be296fbf443b`; 20s idle readback stays pending with pair IDs retained. Stable fallback gb8 app SHA `ad6123bb3c9a46cc9978361a2b410c34f0b3c2cb08ac725579154c53ae73db57`. Full report/test and single physical test in controller handoff.

@@ -313,4 +313,19 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 23:40 PT | Cart Arcade acceptance | Andrew requires iPad preview on the actual site URL, never a temporary IP URL, and no regression in display or behavior on other devices. | Andrew
 
 2026-12-07 00:03 PT | Cart Arcade and controllers | Andrew reports the provided HTTPS URL opens Safari’s certificate warning at router IP 192.168.77.1. Second MOVONE takes about 45 seconds to connect, at which point first disconnects. | Andrew
-2026-12-07 PT | Cart continuity | Andrew requires immediately durable cross-client checkpoints before usage exhaustion; preserve workspace-only files and exact resume steps, no duplicate implementation or waiting for usage. | Andrew
+
+## 2026-12-07 Cart controller continuity
+- Andrew requires immediate, lightweight checkpoints in the existing private GitHub/Drive for all unique repair work and exact continuation commands because weekly usage is nearly exhausted. Preserve source, upstream patches/revisions, scripts, binary hashes, tests, rollback, local paths, failed approaches; verify retrieval before continuing.
+- Andrew reports the second MOVONE takes ~45 seconds to connect and the first disconnects at that time. Prioritize Bluepad32 #230/#231 qualification and basic simultaneous connectivity; no further website refinement.
+
+## 2026-12-07 Cart controller autonomous completion
+- Andrew authorized necessary GameBridge software/firmware changes and rollback-protected installation while unavailable for physical checks; no controller-internal firmware, purchases, or unrelated hardware changes. He requires no false physical acceptance claims and one consolidated physical test after waking.
+
+2026-12-07 | Codex | Andrew authorized autonomous GameBridge software/firmware changes and rollback-protected installation while unavailable for physical checks; no controller-internal firmware or unrelated hardware changes. Candidate installed by authenticated OTA. Do not represent physical acceptance as complete; provide one consolidated test on waking.
+
+2026-12-07 | Codex | Executed Andrew's standing authorization for rollback-protected GameBridge firmware installation while owner is asleep. Installed rollback-gated `gb8-bp32-rbguard`; keep image pending until both controllers and cart pass the 15s health gate. Physical acceptance is deferred to one owner session; no owner button presses required tonight.
+
+2026-12-07 | Codex | Executed the planned rollback-protected deployment sequence: rebooted pending rbguard once so ESP selected the prior stable gb8 app before replacing the alternate OTA slot with parser-corrected r2. Readback confirmed stable baseline and retained pairings; no NVS/network erase.
+
+2026-12-07 | Codex | Completed Andrew-authorized rollback-protected install of parser-corrected r2 after first returning pending rbguard to stable gb8; uploaded r2 over authenticated OTA, leaving stable gb8 as fallback and r2 pending until paired controllers/cart pass health gate. No physical input requested or claimed.
+2026-12-07 10:16 PT | Cart controller recovery | Andrew reports cart/Opal traveled with him this morning before he had time for any physical acceptance; intends to reconnect at home in about an hour. | Andrew
