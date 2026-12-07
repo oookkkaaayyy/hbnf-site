@@ -317,3 +317,6 @@ For saved jobs with a missing description, fetch the supported employer posting 
 ## 2026-12-07 Cart controller continuity
 - Andrew requires immediate, lightweight checkpoints in the existing private GitHub/Drive for all unique repair work and exact continuation commands because weekly usage is nearly exhausted. Preserve source, upstream patches/revisions, scripts, binary hashes, tests, rollback, local paths, failed approaches; verify retrieval before continuing.
 - Andrew reports the second MOVONE takes ~45 seconds to connect and the first disconnects at that time. Prioritize Bluepad32 #230/#231 qualification and basic simultaneous connectivity; no further website refinement.
+
+## 2026-12-07 Cart controller autonomous completion
+- Andrew authorized necessary GameBridge software/firmware changes and rollback-protected installation while unavailable for physical checks; no controller-internal firmware, purchases, or unrelated hardware changes. He requires no false physical acceptance claims and one consolidated physical test after waking.
