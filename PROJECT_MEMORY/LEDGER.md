@@ -111,3 +111,5 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 
 
 Cart controller checkpoint 2026-12-07: PR #728 deployed; upstream Bluepad32 #231 patch and exact dependency revisions checkpointed at mc_v3/gamebridge/bluepad32/upstream-pr231.patch and CART_CONTROLLER_HANDOFF_20261207.md. Installed Arduino core 4.1.0 embeds Bluepad32 3.7.0 parser in libbluepad32.a; direct patch apply fails on source path/layout. No controller firmware/pairing/NVS/network changes. Next: apply #230/#231 logic to matching v3.7.0 parser in isolated source/build, run targeted parser+seat tests, candidate build/rollback preflight, then one physical simultaneous-connect check.
+
+Cart controller implementation checkpoint 2026-12-07: Bluepad32 v3.7.0 patch adds reply validation, two retries on existing setup timer, serialized Switch setup without deferred timers, and teardown cancels setup/rumble timers. Patch and Xtensa object hashes in CART_CONTROLLER_HANDOFF_20261207.md. Full firmware link, deterministic lifecycle tests, installation and physical acceptance remain open; installed gb7 unchanged.

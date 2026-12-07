@@ -32,3 +32,9 @@
 
 ## Retrieval
 This file, exact upstream patch, and PROJECT_MEMORY index updates are committed through the current checkpoint PR. Retrieve using `git show origin/main:PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md` and `git show origin/main:mc_v3/gamebridge/bluepad32/upstream-pr231.patch` after merge. Scratch source and any binary must be copied to GitHub/Drive with hashes before they are considered a completed checkpoint.
+
+## Implementation checkpoint 1 (2026-12-07)
+- Applied a narrow v3.7.0 source backport in matching source checkout `/tmp/bluepad32-v3.7.0` (tag `release_v3.7.0`, commit `ba8c3d77b1430d8f30f2d32928aff0f1f44db330`): patch `mc_v3/gamebridge/bluepad32/v3.7.0-controller-init.patch`, SHA256 `e98156643d521da4ca567776a664c69b2f9d38295520a507f5a127259948d7bc`.
+- Changes: reject setup replies with wrong subcommand or SPI address; failed acknowledgements wait for retry; retry each current step twice using the existing setup timer; serialize Switch setup with an in-memory owner/queue (no deferred timer); add parser teardown on disconnect/delete and cancel both setup and rumble timers before slot reuse.
+- Targeted Xtensa object compiles succeeded for modified parser and device C files. Parser object SHA256 `dbae04c1d76a041b15d8f1b73f80bd91a92f261d60e948be21dc6407f023eb8d`; device object SHA256 `2f122e950f50c7d8be4ecf6075a6407081125ac2a6113507bd1235eb16c69575`.
+- Not yet unit/simulator-tested, linked into firmware, flashed or physically accepted. Current firmware remains gb7-putt-hold, both seats empty. Next: temporary archive replacement, complete GameBridge link, deterministic protocol/lifecycle checks, rollback preflight.
