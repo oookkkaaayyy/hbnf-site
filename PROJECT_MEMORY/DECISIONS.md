@@ -285,3 +285,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 16:49 PT | Cart controller recovery | Andrew authorized a vetted GameBridge-only firmware update with rollback protection if necessary, preserving existing Bluetooth pairing, network settings and working cart functionality; requested actual paired-controller, indicator, navigation, game selection and gameplay verification, with no simulated acceptance. | Andrew
 
 2026-12-06 17:27 PT | Cart controller recovery | Andrew reports he power-cycled after GameBridge OTA; direct status still timed out. Opal neighbor became FAILED.
+
+2026-12-06 17:35 PT | Cart controller recovery | Andrew reports GameBridge connected over USB-C to the Mac.
