@@ -795,7 +795,7 @@ var PAD=(function(){
   var t=[0,1].map(function(i){var p=flip?2-i:i+1;return '<i class="pd d'+p+(u[i]?' on':'')+'" role="img" aria-label="Controller '+p+(u[i]?' connected':' off')+'">'+p+'</i>'}).join('');
   if(t!==lab){lab=t;el.innerHTML=t}el.hidden=!(was||GB.on||(GBU&&!L))}
  function play(sl,gs,c,p,e,dt){var st=sts[sl],g=gname(),base=g.replace('2',''),now=Date.now();
-  if(st.pid!==playId){st=sts[sl]={pid:playId,pos:base==='pong'?7.5:15.5,col:3,aim:20,pw:0,chargeAt:0,aHeld:false}}
+  if(st.pid!==playId){st=sts[sl]={pid:playId,pos:base==='pong'?7.5:15.5,col:3,aim:20,pw:12}}
   function tx(x){sendAs(LT?sl:0,'in',x)}
   function up(){return c.y<-.5&&!(p.y<-.5)}function dn(){return c.y>.5&&!(p.y>.5)}
   var ab=e(0)||e(1),aDown=c.b[0],aUp=!c.b[0]&&p.b[0]; /* bottom or right button: A or B on any layout */

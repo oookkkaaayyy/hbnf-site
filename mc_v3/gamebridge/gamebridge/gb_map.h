@@ -50,6 +50,7 @@ struct St {
   double pos = 15.5; int col = 3, aim = 20, pw = 12;
   int t = -9999; double ts = 0;
   int h = -9;  // tetris/four horizontal: -9 = unset, 0 none, -1 left, 1 right
+  bool aHeld = false; double chargeAt = 0;
   double hn = 0, dn = 0, an = 0, pn = 0; int ah = 0, pu = 0;
   bool hasXY = false; double hx = 0, hy = 0; int v = -1;
   int m = -1; double z = 0;
