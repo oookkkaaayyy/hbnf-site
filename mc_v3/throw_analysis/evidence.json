@@ -1,0 +1,229 @@
+{
+  "kind": "synthetic-only; no real field qualification",
+  "total": 34,
+  "passed": 34,
+  "results": [
+    {
+      "name": "speed calibrated vector",
+      "pass": true
+    },
+    {
+      "name": "speed rejects moving camera",
+      "pass": true
+    },
+    {
+      "name": "speed rejects unverified depth plane",
+      "pass": true
+    },
+    {
+      "name": "speed rejects imprecise calibration",
+      "pass": true
+    },
+    {
+      "name": "speed rejects nonmonotonic timestamps",
+      "pass": true
+    },
+    {
+      "name": "speed rejects missing interval",
+      "pass": true
+    },
+    {
+      "name": "speed rejects low confidence",
+      "pass": true
+    },
+    {
+      "name": "speed rejects inconsistent track",
+      "pass": true
+    },
+    {
+      "name": "speed rejects late observations",
+      "pass": true
+    },
+    {
+      "name": "image spin 350 rpm",
+      "pass": true
+    },
+    {
+      "name": "image spin 850 rpm",
+      "pass": true
+    },
+    {
+      "name": "image spin 1450 rpm",
+      "pass": true
+    },
+    {
+      "name": "image spin -1100 rpm",
+      "pass": true
+    },
+    {
+      "name": "spin rejects unmarked disc",
+      "pass": true
+    },
+    {
+      "name": "spin rejects rotational symmetry",
+      "pass": true
+    },
+    {
+      "name": "spin rejects inadequate resolution",
+      "pass": true
+    },
+    {
+      "name": "spin rejects unverified face rectification",
+      "pass": true
+    },
+    {
+      "name": "spin rejects low frame rate alias",
+      "pass": true
+    },
+    {
+      "name": "spin rejects dropped frames",
+      "pass": true
+    },
+    {
+      "name": "form timing and projected elbow",
+      "pass": true
+    },
+    {
+      "name": "form rejects unsupported angle",
+      "pass": true
+    },
+    {
+      "name": "form rejects low confidence release",
+      "pass": true
+    },
+    {
+      "name": "form rejects reversed timing",
+      "pass": true
+    },
+    {
+      "name": "form rejects missing joints",
+      "pass": true
+    },
+    {
+      "name": "release candidate brackets separation",
+      "pass": true
+    },
+    {
+      "name": "release rejects occlusion",
+      "pass": true
+    },
+    {
+      "name": "release rejects no separation",
+      "pass": true
+    },
+    {
+      "name": "validation computes metrics without public authorization",
+      "pass": true
+    },
+    {
+      "name": "validation rejects synthetic provenance",
+      "pass": true
+    },
+    {
+      "name": "validation rejects training leakage",
+      "pass": true
+    },
+    {
+      "name": "validation rejects poor coverage",
+      "pass": true
+    },
+    {
+      "name": "validation rejects outlier tail",
+      "pass": true
+    },
+    {
+      "name": "validation rejects duplicate IDs",
+      "pass": true
+    },
+    {
+      "name": "empty input safe, all public values withheld",
+      "pass": true
+    }
+  ],
+  "example": {
+    "speed": {
+      "status": "research-only",
+      "value": 58.33216182178449,
+      "unit": "mph",
+      "evidence": {
+        "samples": 17,
+        "spanMs": 66.66666666666666,
+        "residualMeters": 1.4381920468589738e-15,
+        "scaleRelativeError": 0.01,
+        "projectionRelativeError": 0.01,
+        "firstObservedTime": 1,
+        "releaseTime": 1
+      }
+    },
+    "spin": {
+      "status": "research-only",
+      "value": 849.888618131142,
+      "unit": "rpm",
+      "evidence": {
+        "samples": 13,
+        "spanMs": 49.99999999999982,
+        "residualDegrees": 0.0049289364543665575,
+        "minCorrelation": 0.999519772142558,
+        "minUniqueness": 0.7320925063240358
+      }
+    },
+    "form": {
+      "status": "research-only",
+      "metrics": {
+        "plantToRelease": {
+          "status": "research-only",
+          "value": 100.00000000000009,
+          "unit": "ms",
+          "evidence": {
+            "start": 3.1,
+            "end": 3.2,
+            "sources": [
+              "human-annotated",
+              "human-annotated"
+            ]
+          }
+        },
+        "reachbackToRelease": {
+          "status": "research-only",
+          "value": 175.00000000000026,
+          "unit": "ms",
+          "evidence": {
+            "start": 3.025,
+            "end": 3.2,
+            "sources": [
+              "human-annotated",
+              "human-annotated"
+            ]
+          }
+        },
+        "projectedElbowAtRelease": {
+          "status": "research-only",
+          "value": 90,
+          "unit": "deg",
+          "evidence": {
+            "at": 3.2,
+            "view": "side",
+            "hand": "R",
+            "projected2D": true
+          }
+        }
+      },
+      "publicMetrics": {},
+      "coaching": [],
+      "reason": "No coaching or player-facing measurements authorized before real validation"
+    },
+    "release": {
+      "status": "research-only",
+      "value": 4.010416666666667,
+      "unit": "seconds",
+      "evidence": {
+        "interval": [
+          4.008333333333334,
+          4.0125
+        ],
+        "uncertaintyMs": 2.083333333333215,
+        "source": "disc-hand separation"
+      }
+    }
+  }
+}
