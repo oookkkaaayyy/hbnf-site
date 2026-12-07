@@ -45,4 +45,4 @@
 4. On waking, one physical acceptance session: press Home on Controller 1, then Controller 2; confirm both stay connected and lights differ; use D-pad/A to navigate/select/start a game; verify gameplay/vibration and hold-A Putt control. After both connect, wait 15 seconds for OTA `valid`. If either fails, power-cycle board to trigger rollback and rerun paired readback.
 
 ## Retrieval
-Retrieve from main after PR #731 merge with `git show origin/main:PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`; patch and all three binary artifacts are indexed in INVENTORY.
+PR #731 merged as `c57bf8236b406f21d1664cb63260418f1a0427c0`; handoff, patch, build script, tests and all three binary artifacts were verified retrievable from `origin/main`.
