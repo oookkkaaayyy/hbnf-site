@@ -38,7 +38,17 @@ extern "C" void __wrap_uni_hid_device_delete(uni_hid_device_t* d) {
   __real_uni_hid_device_delete(d);
 }
 
-#define GB_VERSION "gb8-bp32-seq"
+#define GB_VERSION "gb8-bp32-rbguard"
+
+// Arduino-ESP32 normally accepts an OTA image inside initArduino(), before
+// GameBridge can check Wi-Fi, controllers, or the cart. The linker wrapper
+// defers that early call; later health-gated acceptance reaches the real API.
+static bool gameBridgeSetupStarted=false;
+extern "C" esp_err_t __real_esp_ota_mark_app_valid_cancel_rollback(void);
+extern "C" esp_err_t __wrap_esp_ota_mark_app_valid_cancel_rollback(void) {
+  if (!gameBridgeSetupStarted) return ESP_OK;
+  return __real_esp_ota_mark_app_valid_cancel_rollback();
+}
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
 
 static Preferences prefs;
@@ -188,6 +198,7 @@ static void acceptOtaWhenHealthy(uint32_t now) {
 
 void setup() {
   Serial.begin(115200);
+  gameBridgeSetupStarted=true;
   menuBoot=esp_random();
   prefs.begin("gb", false);
   ssid = prefs.getString("ssid", "HBNF-Cart"); psk = prefs.getString("psk", ""); upKey = prefs.getString("key", "");

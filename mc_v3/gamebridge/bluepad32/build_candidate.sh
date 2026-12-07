@@ -41,7 +41,7 @@ cp "$LIB" "$TMP/libbluepad32.candidate.a"
 "$RANLIB" "$TMP/libbluepad32.candidate.a"
 CANDIDATE_SHA=$(shasum -a 256 "$TMP/libbluepad32.candidate.a" | awk '{print $1}')
 cp "$TMP/libbluepad32.candidate.a" "$LIB"
-ARDUINO_CLI="$A" ARDUINO_DIRECTORIES_DATA="$DATA" GAMEBRIDGE_EXTRA_LDFLAGS='-Wl,--wrap=uni_hid_device_disconnect -Wl,--wrap=uni_hid_device_delete' bash "$GB/build.sh"
+ARDUINO_CLI="$A" ARDUINO_DIRECTORIES_DATA="$DATA" GAMEBRIDGE_EXTRA_LDFLAGS='-Wl,--wrap=uni_hid_device_disconnect -Wl,--wrap=uni_hid_device_delete -Wl,--wrap=esp_ota_mark_app_valid_cancel_rollback' bash "$GB/build.sh"
 cp "$TMP/libbluepad32.original.a" "$LIB"
 RESTORED_SHA=$(shasum -a 256 "$LIB" | awk '{print $1}')
 [ "$RESTORED_SHA" = "$ORIGINAL_SHA" ] || { echo "FAIL: core archive restore hash mismatch"; exit 4; }

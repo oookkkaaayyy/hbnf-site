@@ -11,4 +11,5 @@ if [ -f "$E" ]; then ESPTOOL=(python3 "$E"); else ESPTOOL=(python3 -m esptool); 
 "${ESPTOOL[@]}" --chip esp32 merge_bin -o build/gamebridge_merged.bin --flash_mode dio --flash_freq keep --flash_size 4MB \
   0x1000 build/gamebridge.ino.bootloader.bin 0x8000 build/gamebridge.ino.partitions.bin \
   0xe000 $P/esp32-bluepad32/hardware/esp32/4.1.0/tools/partitions/boot_app0.bin 0x10000 build/gamebridge.ino.bin
-rm -f build/*.elf build/*.map build/*.bootloader.bin build/*.partitions.bin; sha256sum build/gamebridge_merged.bin build/gamebridge.ino.bin 2>/dev/null || shasum -a 256 build/*.bin
+if [ "${KEEP_GAMEBRIDGE_BUILD:-0}" != "1" ]; then rm -f build/*.elf build/*.map; fi
+rm -f build/*.bootloader.bin build/*.partitions.bin; sha256sum build/gamebridge_merged.bin build/gamebridge.ino.bin 2>/dev/null || shasum -a 256 build/*.bin
