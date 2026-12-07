@@ -88,12 +88,28 @@ def scenario(order):
     assert a.ready and b.ready
 
 for order in [("one","two"),("two","one")]: scenario(order)
+
+# OTA rollback gate: Arduino core's early validation is deferred; idle pads do
+# not accept the image, and acceptance occurs only after 15s of full health.
+class OtaGate:
+    def __init__(self): self.pending=True; self.setup=False; self.healthy_since=None
+    def validate_call(self, now, both_pads, cart):
+        if not self.setup: return  # wrapper defers Arduino initArduino() call
+        if not both_pads or not cart: self.healthy_since=None; return
+        if self.healthy_since is None: self.healthy_since=now
+        if now-self.healthy_since >= 15: self.pending=False
+
+g=OtaGate(); g.validate_call(0,False,False); assert g.pending
+g.setup=True; g.validate_call(10,False,False); assert g.pending
+g.validate_call(20,True,True); assert g.pending
+g.validate_call(34,True,True); assert g.pending
+g.validate_call(35,True,True); assert not g.pending
 # Tie the deterministic scenario model to required implementation hooks and ABI shims.
 root=Path(__file__).resolve().parents[1]
 patch=(root/"v3.7.0-controller-init.patch").read_text()
 firmware=(root.parent/"gamebridge"/"gamebridge.ino").read_text()
 for token in ("switch_expected_subcmd", "pending_spi_addr", "SWITCH_SETUP_STEP_RETRIES", "uni_hid_parser_switch_deinit", "uni_hid_parser_switch_play_dual_rumble"):
     assert token in patch, token
-for token in ("__wrap_uni_hid_device_disconnect", "__wrap_uni_hid_device_delete"):
+for token in ("__wrap_uni_hid_device_disconnect", "__wrap_uni_hid_device_delete", "__wrap_esp_ota_mark_app_valid_cancel_rollback", "gameBridgeSetupStarted=true"):
     assert token in firmware, token
-print("PASS: both arrival orders, delayed/wrong/failed/dropped replies, bounded retries, owner disconnect, slot reuse, reconnection, and source-hook guards")
+print("PASS: both arrival orders, delayed/wrong/failed/dropped replies, bounded retries, owner disconnect, slot reuse, reconnection, and source-hook guards, and overnight OTA rollback deferral")
