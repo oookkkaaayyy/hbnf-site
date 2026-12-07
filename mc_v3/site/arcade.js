@@ -6,7 +6,7 @@ var L=window.__arcadeLocal||null;
 var PW=7,GPLAPS=3; /* Pong first to 7; Grand Prix 3 laps, no qualifying. Phone engine and cart firmware g164 match (2026-12-05) */
 /* one profile for every site: me.js owns names, this file only reads it */
 var ME=window.HBMe||{profile:function(){return{name:null,guest:true}},on:function(){},ready:function(f){f({})},device:function(f){f(DEV)},pick:function(){},refresh:function(){}};
-var EL=(location.protocol==='https:'?location.origin+'/hbnf-cart':'http://192.168.77.10');
+var EL=(location.protocol==='https:'||location.hostname==='arcade.hbnightflyers.com'?location.origin+'/hbnf-cart':'http://192.168.77.10');
 var SBU='https://hbnightflyers.com/_sb',SBK='sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC';
 var ICON={
 snake:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h14"/><circle cx="26" cy="9" r="1.5" fill="currentColor"/></svg>',
@@ -52,7 +52,7 @@ var GB={on:false,c:[0,0],ids:[770301,770302]},GBU=/^(192\.168\.77\.1|control\.hb
 function gbAny(){return GB.on&&!!(GB.c[0]||GB.c[1])}
 function cbOn(){CB=true;ID=GB.ids[0];ID2=GB.ids[1]}
 function cbOff(){if(!CB)return;CB=false;ID=ID0;ID2=ID20}
-var GBN={id:1+Math.floor(Math.random()*999999998),boot:null,seq:0,owned:false,busy:false,timer:0,polling:false};
+var GBN={id:1+Math.floor(Math.random()*999999998),boot:null,seq:0,owned:false,busy:false,timer:0,polling:false,misses:0};
 function gbMenuVisible(){return !document.hidden&&window.__arcadeActive!==false&&!pend&&S.s===0&&(view==='games'||view==='lb')&&!document.querySelector('#gdS.open')}
 function gbMenuRead(j){
  if(!j.nav||!gbMenuVisible()||!Array.isArray(j.events)||typeof j.boot!=='number'||typeof j.seq!=='number'){GBN.owned=false;return}
@@ -69,14 +69,14 @@ function gbPoll(){
  clearTimeout(GBN.timer);
  function again(ms){GBN.polling=false;GBN.timer=setTimeout(gbPoll,ms)}
  if(document.hidden||window.__arcadeActive===false){GBN.owned=false;again(1000);return}
- var menu=gbMenuVisible(),c=new AbortController(),t=setTimeout(function(){c.abort()},1800),k=GB.on+':'+GB.c;
+ var menu=gbMenuVisible(),c=new AbortController(),t=setTimeout(function(){c.abort()},4500),k=GB.on+':'+GB.c;
  GBN.polling=true;
  fetch(GBU+'/s'+(menu?'?nav='+GBN.id:''),{signal:c.signal,cache:'no-store'}).then(function(r){if(!r.ok)throw Error('bridge HTTP '+r.status);return r.json()}).then(function(j){
-  clearTimeout(t);if(!Array.isArray(j.c)||j.c.length!==2)throw Error('bridge status invalid');
+  clearTimeout(t);GBN.misses=0;if(!Array.isArray(j.c)||j.c.length!==2)throw Error('bridge status invalid');
   GB.on=true;GB.c=[j.c[0]|0,j.c[1]|0];if(j.ids&&j.ids.length===2)GB.ids=j.ids;if(k!==GB.on+':'+GB.c)gbChanged();
   if(menu&&j.nav)gbMenuRead(j);else GBN.owned=false;
   again(menu&&j.nav?90:500);
- }).catch(function(){clearTimeout(t);GBN.owned=false;GB.on=false;if(k!==GB.on+':'+GB.c)gbChanged();again(1000)})
+ }).catch(function(){clearTimeout(t);GBN.owned=false;if(++GBN.misses>=2&&GB.on){GB.on=false;if(k!==GB.on+':'+GB.c)gbChanged()}again(menu?120:500)})
 }
 function gbChanged(){PAD.chips();paintGb()}
 var DEV=(L&&L.device)||ls('hbnfd');if(!DEV||DEV.length<8){DEV=newDev();ls('hbnfd',DEV)}
@@ -90,7 +90,8 @@ function sendAs(sl,o,x){if(!sl){send(o,x);return}if(L){L.send(o,ID2,x);setTimeou
 var SRV={need:0,l:0,p:-1};
 function send(o,x){if(o==='in'){FX.tap(gname().replace('2',''),x);SRV.need=0}if(L){L.send(o,ID,x);setTimeout(poll,0);return}try{fetch(q(o,x),{mode:'no-cors',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}}
 function link(on){if(ST){ST.className='pill st '+(on?'good':'bad');ST.textContent=on?'Live':'Offline'}if(!on&&!pend&&S.s===0)hint('Can’t reach the cart. Join the Cart Wi-Fi and keep this page open.');else if(on&&HINT&&HINT.textContent.indexOf('Can’t reach')===0)hint('')}
-function poll(){if(L){var j=L.status(ID);if(j){S=j;draw()}return}var c=new AbortController(),t=setTimeout(function(){c.abort()},1500);fetch(q('st'),{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);fails=0;link(1);S=j;draw()}).catch(function(e){clearTimeout(t);if(e&&e.name!=='AbortError'&&e.name!=='TypeError'){try{console.error('arcade',e&&e.message)}catch(_){}return}if(++fails>2)link(0)})}
+var cartPollBusy=false;
+function poll(){if(L){var j=L.status(ID);if(j){S=j;draw()}return}if(cartPollBusy)return;cartPollBusy=true;var c=new AbortController(),t=setTimeout(function(){c.abort()},4500);fetch(q('st'),{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);cartPollBusy=false;fails=0;link(1);S=j;draw()}).catch(function(e){clearTimeout(t);cartPollBusy=false;if(e&&e.name!=='AbortError'&&e.name!=='TypeError'){try{console.error('arcade',e&&e.message)}catch(_){}return}if(++fails>1)link(0)})}
 function h(t){V.innerHTML=t}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function goal(){if(L)return'';var i=ginfo();return i?(S.n>1?i.g2:i.g1):''}

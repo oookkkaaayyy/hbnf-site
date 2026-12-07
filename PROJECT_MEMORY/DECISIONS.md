@@ -328,5 +328,27 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-07 | Codex | Executed the planned rollback-protected deployment sequence: rebooted pending rbguard once so ESP selected the prior stable gb8 app before replacing the alternate OTA slot with parser-corrected r2. Readback confirmed stable baseline and retained pairings; no NVS/network erase.
 
 2026-12-07 | Codex | Completed Andrew-authorized rollback-protected install of parser-corrected r2 after first returning pending rbguard to stable gb8; uploaded r2 over authenticated OTA, leaving stable gb8 as fallback and r2 pending until paired controllers/cart pass health gate. No physical input requested or claimed.
-2026-12-07 10:16 PT | Cart controller recovery | Andrew reports cart/Opal traveled with him this morning before he had time for any physical acceptance; intends to reconnect at home in about an hour. | Andrew
-2026-12-07 | Cart observation | Andrew home on HBNF-Cart; Cart app reports Matrix on at 100% but no visuals. Asks whether controller firmware caused it and for backend diagnosis before controller acceptance. | Andrew
+
+2026-12-07 | D&U physical observation | Andrew reports repeated use of existing three-disc rig; one recent edge-to-edge paint-on Floetrol stencil under the smaller gifted lamp/reflector barely dyed at the disc edge despite full Floetrol coverage. Requests analysis/options, not a new purchase or hardware modification; no claim that temperature gradient was measured or diagnosed. | Andrew
+
+## 2026-12-07 11:47 PT — Owner physical acceptance and Wi-Fi disconnect report
+Andrew reports Controller 1 initially connects with expected short rumble; Controller 2 connects after ~6s but gives long rumble and both controllers subsequently lose indicator lights. Mac remains on HBNF-Cart while iPad mini has dropped twice today. Preserve pairings/network and do not speculate or change settings. Current evidence does not establish cause; retain r2 pending and stable rollback, pursue one targeted diagnostic when devices are available.
+
+
+## 2026-12-07 12:09 PT — Cart Matrix wiring resolved; controller status
+Andrew found and fixed the Matrix data-wire connection; reports the Matrix is now lit. This confirms the physical data connection caused the dark display. At the next paired readback, Controller 1 is connected and Controller 2 off; Andrew has not touched Controller 2 again. Keep the existing firmware, pairings, network and rollback state unchanged while completing one targeted Controller 2 reconnection check.
+
+
+## 2026-12-07 12:10 PT — GameBridge simultaneous connection accepted
+Owner reports Controller 2 connected ~3 seconds after a single Home press, with Controller 1 remaining connected. Automated readback held both seats plus cart link for 24 seconds and advanced r2 from pending to valid with unchanged boot nonce and preserved pairing IDs. Keep r2 installed; proceed to targeted controls acceptance.
+
+
+## 2026-12-07 13:08 PST — Arcade status polling diagnosis and narrow correction
+Owner reports Arcade Live/Offline and numbered controller indicators flicker although iPad Wi-Fi icon remains; D-pad navigation works with ~1s delay; A launched the game on the Mac IP page, not iPad. Correctly reached Opal at 192.168.77.1 (earlier SSH probes to .2 were misaddressed). Read-only router station/log state shows the iPad associated, while measured GameBridge route calls were delayed/failed and cart-service calls reached 2.24s. Source aborts cart status at1.5s every500ms and GameBridge status at1.8s, retrying menu status after1s; local proxy permits4s. Decided to increase request allowance to4.5s, serialize cart status polling, tolerate one missed GameBridge read, and retry menu status after120ms. No router/network/pairing/firmware change.
+
+
+## 2026-12-07 13:12 PST — Deployed targeted Arcade status polling correction
+Following owner reports of Live/Offline and controller-icon flicker, read-only timing established valid route replies up to2.24s against 1.5s cart and1.8s GameBridge aborts; Opal allowed4s upstream reads. Deployed only `arcade.js` and `play/index.html` to Opal’s `arcade.hbnightflyers.com` local Cart Arcade host; changes serialize cart status reads, use4.5s deadlines, debounce one failed GameBridge read and retry menu reads after120ms. App cache token is142. Pairings, Wi-Fi, firmware, and other site assets unchanged. Public relay was not touched.
+
+2026-12-07 PT | Cart throw analysis and music | Andrew authorizes actual offline build work on either capability; requires durable accessible/reviewable/revisable Claude handoff and full documentation. Form-first field accuracy and controller-first requirements from music PR721 README retained. | Andrew
+2026-12-07 | Opal regression | Andrew reports internet barely loads on HBNF-Cart, admin shows 2.4GHz, iPad mini repeatedly drops off SSID separately from Arcade Wi-Fi error; recalls previous 5GHz fix and concerns about usage. Current cause not independently verified. Prioritize network restoration over controller/UI tests. | Andrew
