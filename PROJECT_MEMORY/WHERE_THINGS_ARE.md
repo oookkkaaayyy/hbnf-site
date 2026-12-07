@@ -188,3 +188,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Notes | PROJECT_MEMORY/ONEOFF_END_20261205.md |
 
 | PROJECT_MEMORY PR check | hbnf-site scripts/memory_check.cjs, run by .github/workflows/memory-check.yml on every PR to main | rollback: revert the PR |
+| Cart controller cross-client recovery checkpoint | private hbnf-site | PROJECT_MEMORY/handoffs/CART_CONTROLLER_RECOVERY_20261207.md | 2026-12-07 | git; exact upstream refs and recorded rollback paths in note | current executor's newer checkpoint supersedes |

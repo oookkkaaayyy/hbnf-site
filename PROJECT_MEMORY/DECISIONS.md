@@ -313,3 +313,4 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 23:40 PT | Cart Arcade acceptance | Andrew requires iPad preview on the actual site URL, never a temporary IP URL, and no regression in display or behavior on other devices. | Andrew
 
 2026-12-07 00:03 PT | Cart Arcade and controllers | Andrew reports the provided HTTPS URL opens Safari’s certificate warning at router IP 192.168.77.1. Second MOVONE takes about 45 seconds to connect, at which point first disconnects. | Andrew
+2026-12-07 PT | Cart continuity | Andrew requires immediately durable cross-client checkpoints before usage exhaustion; preserve workspace-only files and exact resume steps, no duplicate implementation or waiting for usage. | Andrew
