@@ -331,3 +331,4 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-07 01:42 PT | Arcade phone quality | Andrew reports taps one target below, Putting wind absent, awkward English/spacing (Tron and other guides). Requires no disruption to controller recovery. | Andrew
 2026-12-07 PT | Arcade phone quality | Andrew approved independent UI-only implementation in regular ChatGPT to minimize further Codex usage, with coordinated gated release and actual-device acceptance. No firmware/network change. | Andrew
 2026-12-07 | Arcade phone quality | Andrew reports subsequent phone test taps are accurate; earlier offset occurred farther from Opal on HBNF-Cart and persisted after returning nearby. Asks about Terminal deployment without diverting controller Codex. | Andrew
+2026-12-07 | Arcade quality | Andrew asks for the next practical step toward direct Terminal publication without diverting the controller Codex session. No firmware scope. | Andrew
