@@ -4,6 +4,8 @@
 2026-11-29 19:31 PT | Codex | Good Work Site v52 deployed against D&U; ingest function v2 verified; one-time Auth link diagnosed PKCE mismatch and frontend callback fixed; 27 tests + production build pass; canonical/platform HTTP 200; HBNF untouched. Next: fresh one-time email to verify final authenticated page and remove old HBNF digest keys only if boundary changes | Site deployment appgdep_6b0b9c2cb7848191a3bb19fa2e740541 | rollback Site v51
 
 # SESSION LOG (one entry per session)
+
+2026-12-06 20:30 PT | Codex | PR #718 merged 240967e9 and deployed to Opal/Arcade v141; OTA GameBridge gb5-menu-wifi app1 VALID seq8 with gb4 app0 rollback and NVS/pairings retained; backup opal_backup_pre_240967e_20261206202520.tgz. Job4 live smoke PASS, scoped layout guard 122 runs/0 failures, menu transport smoke PASS. Physical readback direct/proxy HTTP 200, cart1, RSSI -16, c:[0,1], fail10/drop0, Opal neighbor REACHABLE, ping3/3. Live UI shows controller1 off/controller2 connected; owner's Home/Right presses did not produce visible menu movement. No game selection/gameplay acceptance. Next: reconnect seat 1 and recheck physical controls.
 2026-11-20 | Claude | Chat "HBNF Coordinator state and milestones" (859+ turns). Shipped LR/D&U PRs 292-295, security fixes, created PROJECT_MEMORY. Next: sprint per BACKLOG; backfill Nov 17-19 details into LEDGER from chat history by topic.
 
 2026-11-21 | Continuity pass | Added HISTORY_BACKFILL.md, CHANGE DISCIPLINE in START_HERE, .claude Stop hook + SessionStart hook, PR template, auto-log Action (branch auto-log), Codex global ~/.codex/AGENTS.md mandate (backup AGENTS.md.before-project-memory-20261121). Next: ChatGPT and Claude.ai project instructions, trigger auto-log first run, mirror pointer in local-roots.
