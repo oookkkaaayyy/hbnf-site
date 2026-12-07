@@ -293,3 +293,4 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 19:58 PT | Cart controller recovery | Andrew reports pressing Home once on both controllers. Paired readback subsequently showed c:[1,1].
 2026-12-06 20:08 PT | Cart controller recovery | Andrew reports pressing physical D-pad Right once on a controller. Arcade remained on the game grid with no visible focus, exposing live menu poll gating on transient render mode; fixing source before physical recheck.
 2026-12-06 PT | Cart Arcade | Andrew approved isolated one-hour iPad mini preview-only repair; no duplicate/conflicting controller work, no firmware changes; minimal usage and owner work. | Andrew
+2026-12-06 PT | Cart Arcade | Andrew approved independent preview tests now, with deployment held for one coordinated release with the controller lane. No duplicated or competing implementation. | Andrew
