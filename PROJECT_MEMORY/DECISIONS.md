@@ -353,3 +353,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 PT | Cart throw analysis and music | Andrew authorizes actual offline build work on either capability; requires durable accessible/reviewable/revisable Claude handoff and full documentation. Form-first field accuracy and controller-first requirements from music PR721 README retained. | Andrew
 
 2026-12-07 | Owner | Restore Opal's verified Frontier 5 GHz uplink while keeping the HBNF-Cart 2.4 GHz network enabled; reconnect the Mac to HBNF-Cart only when local access requires it | Andrew
+2026-12-07 PT | Cart music + throw | Andrew directs independent development in both lanes through productive completion before reporting; preserve accessible/reviewable/revisable durable source and records. | Andrew
