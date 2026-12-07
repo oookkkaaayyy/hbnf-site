@@ -419,3 +419,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - `mc_v3/iphone_live_preview/native/iOS/PhoneLive.xcodeproj/project.pbxproj`
 - `mc_v3/iphone_live_preview/native/iOS/PhoneLive.xcodeproj/xcshareddata/xcschemes/PhoneLive.xcscheme`
 - `mc_v3/iphone_live_preview/native/iOS/PhoneLiveApp.swift`
+- Cart music PR721 v0.2: `mc_v3/iphone_live_preview/native/Sources/PhoneLiveCore/CohesiveScenes.swift`, `mc_v3/iphone_live_preview/native/Tests/PhoneLiveCoreTests/SceneTests.swift`, revised `mc_v3/iphone_live_preview/native/iOS/PhoneLiveApp.swift`, `mc_v3/iphone_live_preview/native/tools/scene_samples.swift`, `mc_v3/iphone_live_preview/native/tools/contact_sheet.py`; tested hashes and reproduction in README. Offline only.

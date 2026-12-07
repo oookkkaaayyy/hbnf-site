@@ -1,0 +1,23 @@
+"""Render actual RGB frame outputs from scene_samples.swift. Requires Pillow."""
+import sys
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont
+src,out=Path(sys.argv[1]),Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
+names='flow prism orbit ribbon vortex cells lattice topography caustic canopy shards diffraction dunes filament ink'.split()
+raw={n:(src/f'{n}.rgb').read_bytes() for n in names}
+assert all(len(v)==120*1536 for v in raw.values())
+try: font=ImageFont.truetype('DejaVuSans.ttf',15);title=ImageFont.truetype('DejaVuSans-Bold.ttf',18)
+except OSError: font=ImageFont.load_default();title=font
+lut=bytes(round((i/255)**.62*255) for i in range(256))
+def sheet(i):
+    im=Image.new('RGB',(750,760),'#101316');d=ImageDraw.Draw(im)
+    d.text((18,12),'HBNF | native Matrix scenes, synthetic audio',font=title,fill='#eeeeee')
+    d.text((18,38),'32 x 16 logical pixels | preview gamma only | not cart footage',font=font,fill='#bfc4c8')
+    for j,n in enumerate(names):
+        x=18+j%3*244;y=70+j//3*136
+        img=Image.frombytes('RGB',(32,16),raw[n][i*1536:(i+1)*1536].translate(lut)).resize((224,112),Image.Resampling.NEAREST)
+        im.paste(img,(x,y));d.text((x,y+114),n.title()+('  (baseline)' if j<3 else ''),font=font,fill='#eeeeee')
+    return im
+sheet(80).save(out/'HBNF-matrix-scene-preview.png')
+frames=[sheet(i) for i in range(0,120,6)]
+frames[0].save(out/'HBNF-matrix-scene-preview.gif',save_all=True,append_images=frames[1:],duration=100,loop=0,optimize=True)
