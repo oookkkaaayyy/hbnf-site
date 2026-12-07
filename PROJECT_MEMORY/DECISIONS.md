@@ -298,3 +298,4 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 PT | AKS continuation | Andrew directed completing any further independently productive work now, within existing no-cost, no-production, no-merge and no-new-schedule boundaries. | Andrew
 2026-12-06 PT | AKS continuation | Andrew gave full authorization to proceed with all remaining independently productive work; retain existing review and release gates, no new costs or safeguard removal. | Andrew
 2026-12-06 PT | AKS continuation | Andrew authorized completion of all scoped safe independent tasks using available accounts and sites; prior production, spending and review safeguards remain. | Andrew
+2026-12-06 PT | AKS optimization | Andrew authorized all six scoped independent areas (merge enforcement, recurring operations, allocation, continuity, documentation and efficiency measurement), 3h maximum, existing safety/review boundaries unchanged. | Andrew

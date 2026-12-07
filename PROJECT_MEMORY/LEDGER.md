@@ -89,10 +89,10 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - Canonical memory since11-21; AGENTS/CLAUDE/hooks/PR/auto-log/Drive pointers; conductor disabled, #689 closed. #696 compacted, #692 tiered boot/checker (20k cap); archive 12-05/06. GameBridge toolchain ~/local-roots/work/gbbuf/toolchain/; source mc_v3/gamebridge/gamebridge/, OTA /update with .otakey.
 - #701 review-only: prior head 4f1243e3 CI51/51, corrected hooks/checker, exact archive, source estimates ~85.1% below historical; actual pinned read 55,370 chars. Two existing task prompts corrected/read back; Drive 26/26 identities; four schedules unchanged.
 ### Open
-- #701 reconciled main abfeff62, candidate main-push audit detects record violations (not prevention); exact-head CI and Claude review required. No direct push/merge on red. GitHub Free private branch protection unavailable (403); allowance savings and independent fresh-agent acceptance unmeasured.
+- #701 reconciled main abfeff62, candidate main-push audit detects record violations (not prevention); exact-head CI and Claude review required. No direct push/merge on red. Candidate adds exact-run reviewer gate + shared pinned boot helper; CI pending; no server prevention. GitHub Free private branch protection unavailable (403); allowance savings and independent fresh-agent acceptance unmeasured.
 - LR#460 review-only aa2e7ef CI35/35, deterministic intake alerts; keep AI watch until authorized real-delivery/reference parity. LR#161 E3 done; #163/#170 closed, watchdog v20 active. No replay.
 ### Blocked
-- No rollout/new paid plan; preserve lane owners. Rollback prior main/archives; historical AKS notes in abfeff62:PROJECT_MEMORY/LEDGER.md.
+- 12-06 audit: 4 active AI tasks (22 scheduled/week), 21 inactive; 18 active DB cron jobs, 905 executions/24h, 0 reported failures; retain distinct coverage and existing due gates. No rollout/new paid plan; preserve lane owners. Rollback prior main/archives; historical AKS notes in abfeff62:PROJECT_MEMORY/LEDGER.md.
 
 ## 6. Good Work
 ### Live now

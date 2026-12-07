@@ -3,6 +3,7 @@
 // Existing PR check: deterministic, no network or model calls.
 const {execFileSync}=require("node:child_process");
 const {appendFileSync}=require("node:fs");
+const {splitLedger,laneIds,decisionTail}=require("./aks_boot.cjs");
 const [base,head]=process.argv.slice(2);
 if(!base||!head){console.error("Usage: node scripts/memory_check.cjs <base> <head>");process.exit(2);}
 const git=(...a)=>execFileSync("git",a,{encoding:"utf8",maxBuffer:64*1024*1024,stdio:["ignore","pipe","pipe"]});
@@ -45,8 +46,8 @@ for(const f of ["DECISIONS.md","SESSION_LOG.md"]){
 }
 const ledger=records["LEDGER.md"]||"";
 if(ledger.length>cap)issues.push("LEDGER.md is "+ledger.length+" chars (cap "+cap+"). Rewrite current truth and archive history.");
-const sections=ledger.split(/(?=^## [0-6]\. )/m).filter(s=>/^## [0-6]\. /.test(s));
-const ids=sections.map(s=>s.match(/^## ([0-6])\. /)[1]).join("");
+const sections=splitLedger(ledger);
+const ids=laneIds(sections);
 if(ids!=="0123456")issues.push("LEDGER must contain sections 0 through 6 exactly once, in order.");
 const core=["START_HERE.md","OWNER_RULES.md","PERMISSIONS.md","handoffs/NEXT_SESSION.md"];
 for(const f of core)if(!show(head,root+f)?.trim())issues.push(root+f+" is missing or empty (mandatory boot).");
@@ -60,15 +61,11 @@ if(priorLedger.length>cap&&ledger.length<=cap){
 const size=(ref,f)=>(show(ref,root+f)||"").length;
 const full=ref=>[...core,"LEDGER.md","DECISIONS.md"].reduce((n,f)=>n+size(ref,f),0);
 const before=size(base,"LEDGER.md"),after=ledger.length;
-const decisionLines=(records["DECISIONS.md"]||"").split("\n");
-const datedStarts=decisionLines.map((line,i)=>/^(?:#{1,6}\s+)?\d{4}-\d{2}-\d{2}\b/.test(line)?i:-1).filter(i=>i>=0);
-// Append order, not chronological sorting; retain continuation lines. With <=40 dated
-// entries retain the whole file (including header). These are source estimates only.
-const tailStart=datedStarts.length>40?datedStarts[datedStarts.length-40]:0;
-const tailChars=decisionLines.slice(tailStart).join("\n").length;
+const {start:tailStart,count:decisionCount,text:tailText}=decisionTail(records["DECISIONS.md"]||"");
+const tailChars=tailText.length;
 const selectedBase=core.reduce((n,p)=>n+size(head,p),0)+tailChars+(sections[0]?.length||0);
 const selectedLanes=sections.map((s,i)=>s[3]+"="+(selectedBase+(i?s.length:0))).join(", ");
-const summary=["PROJECT_MEMORY: source character counts (UTF-16, normalized LF); not retrieved tokens or subscription usage.","Ledger: "+before+" -> "+after+" / "+cap+" (delta "+(after-before)+")","Full-file boot source: "+full(base)+" -> "+full(head),"History growth: decisions "+(size(head,"DECISIONS.md")-size(base,"DECISIONS.md"))+", session log "+(size(head,"SESSION_LOG.md")-size(base,"SESSION_LOG.md")),"Lane source chars: "+sections.map(s=>s[3]+"="+s.length).join(", "),"Decision tail: "+Math.min(40,datedStarts.length)+" dated entries, start line "+(tailStart+1)+", "+tailChars+" source chars","Selective boot source estimates by lane: "+selectedLanes+" (excludes on-demand lookups)","Changed paths: "+changes.length+"; non-memory: "+work.length,"Git source reads: "+sourceRequests+" requests; "+sourceCache.size+" unique; "+(sourceRequests-sourceCache.size)+" cache hits","Provider usage, actual retrieval, elapsed task time and rework: not measured by this check.",issues.length?"FAIL: "+issues.join("; "):"PASS"];
+const summary=["PROJECT_MEMORY: source character counts (UTF-16, normalized LF); not retrieved tokens or subscription usage.","Ledger: "+before+" -> "+after+" / "+cap+" (delta "+(after-before)+")","Full-file boot source: "+full(base)+" -> "+full(head),"History growth: decisions "+(size(head,"DECISIONS.md")-size(base,"DECISIONS.md"))+", session log "+(size(head,"SESSION_LOG.md")-size(base,"SESSION_LOG.md")),"Lane source chars: "+sections.map(s=>s[3]+"="+s.length).join(", "),"Decision tail: "+decisionCount+" dated entries, start line "+(tailStart+1)+", "+tailChars+" source chars","Selective boot source estimates by lane: "+selectedLanes+" (excludes on-demand lookups)","Changed paths: "+changes.length+"; non-memory: "+work.length,"Git source reads: "+sourceRequests+" requests; "+sourceCache.size+" unique; "+(sourceRequests-sourceCache.size)+" cache hits","Provider usage, actual retrieval, elapsed task time and rework: not measured by this check.",issues.length?"FAIL: "+issues.join("; "):"PASS"];
 console.log(summary.join("\n"));
 if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary.map(s=>"- "+s).join("\n")+"\n");
 if(issues.length)process.exit(1);

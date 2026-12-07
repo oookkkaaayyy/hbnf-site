@@ -191,3 +191,5 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | AKS check regression tests and compaction history | scripts/memory_check.test.cjs; PROJECT_MEMORY/LEDGER_ARCHIVE_20261206_PRE_EFFICIENCY.md (exact pre-pass LEDGER) | revert efficiency PR |
 | D&U intake alert/retry review-only | LR PR #460, aa2e7ef (prior tested 3181ff42); supabase/functions/_shared/du-intake-push.mjs; scripts/du-intake-push-gate-review.sql; tests/du-intake-push.test.mjs; supabase/tests/du_intake_push_review_acceptance.sql | rollback prior intake v19/notifier v7/gate; no deployment |
 | Existing ChatGPT task prompts (2026-12-06 correction) | Automations: HBNF Index Verification 6afab1aeae1081918eefa2f2c6084f4b; Continue Local Roots 6a8b77040eb081918610fac56e17659a | exact prompt-only readback; schedules/enabled unchanged | rollback exact former prompts in private PR701 comment 7456054573 |
+
+| AKS deterministic boot and reviewer gate | scripts/aks_boot.cjs, scripts/aks_merge_gate.cjs and their .test.cjs fixtures; existing memory-check.yml; usage in START_HERE | candidate PR701; no server branch protection or real merge claimed; rollback prior 10611c47 |

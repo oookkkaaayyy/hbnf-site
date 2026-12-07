@@ -133,8 +133,8 @@ test("layout scope excludes only known non-UI hook files; other Claude and site 
  assert.ok(predicate);
  const triggers=files=>{const result=spawnSync("grep",["-qvE",predicate[1]],{input:files.join("\n")+"\n",encoding:"utf8"});assert.ok([0,1].includes(result.status),result.stderr);return result.status===0;};
  const hooks=[".claude/stop-check.sh",".claude/handoff-check.sh",".claude/settings.json"];
- assert.equal(triggers([...hooks,"scripts/memory_check.test.cjs","PROJECT_MEMORY/LEDGER.md"]),false);
- for(const file of [".claude/other.sh",".claude/stop-check.sh.bak","mc_v3/site/index.html","mc_v3/site/dash.css","scripts/layout_guard/sites.mjs"])assert.equal(triggers([...hooks,file]),true,file);
+ assert.equal(triggers([...hooks,"scripts/memory_check.test.cjs","scripts/aks_merge_gate.cjs","scripts/aks_merge_gate.test.cjs","scripts/aks_boot.cjs","scripts/aks_boot.test.cjs","PROJECT_MEMORY/LEDGER.md"]),false);
+ for(const file of [".claude/other.sh",".claude/stop-check.sh.bak","scripts/aks_boot.cjs.bak","scripts/aks_other.cjs","mc_v3/site/index.html","mc_v3/site/dash.css","scripts/layout_guard/sites.mjs"])assert.equal(triggers([...hooks,file]),true,file);
 });
 
 // Main audit uses the same checker and skips duplicate PR regression fixtures.

@@ -1,5 +1,5 @@
 # MANDATORY: read PROJECT_MEMORY first
-Before any plan, build, status claim or change, read PROJECT_MEMORY/START_HERE.md and follow its tiered boot read. Never call anything missing or not done without searching PROJECT_MEMORY and the live systems. Never rebuild anything LEDGER marks done. Before ending a session, update LEDGER.md and SESSION_LOG.md (DECISIONS.md only for Andrew's decisions) and commit. Merge a PR only after its `PROJECT_MEMORY check` passes; never push to main directly. Never deploy this repo to the live worker.
+Before any plan, build, status claim or change, read PROJECT_MEMORY/START_HERE.md and follow its tiered boot read. Never call anything missing or not done without searching PROJECT_MEMORY and the live systems. Never rebuild anything LEDGER marks done. Before ending a session, update LEDGER.md and SESSION_LOG.md (DECISIONS.md only for Andrew's decisions) and commit. Apply START_HERE's exact-head/current-base merge gate, including the reviewer-side preflight where shell access exists; never push to main directly. Never deploy this repo to the live worker.
 
 
 ## HBNF layout planning safeguard

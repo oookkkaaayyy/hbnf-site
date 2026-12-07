@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - name: Memory check regression tests
         if: github.event_name == 'pull_request'
-        run: node --test scripts/memory_check.test.cjs
+        run: node --test scripts/memory_check.test.cjs scripts/aks_merge_gate.test.cjs scripts/aks_boot.test.cjs
       - name: Records updated, new files indexed, history append-only, LEDGER under cap
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
