@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>HBNF iPhone Live Preview</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#11110f;color:#eee9df}*{box-sizing:border-box}body{margin:0;padding:16px;max-width:680px;margin-inline:auto}h1{font-size:20px;margin:0 0 4px}p{font-size:13px;color:#c5c0b5;margin:6px 0}canvas{display:block;width:100%;aspect-ratio:2;image-rendering:pixelated;background:#000;border:1px solid #5d594f;border-radius:5px;margin:12px 0}button,select,input[type=file]{font:inherit;min-height:44px;border:1px solid #6d6659;background:#25241f;color:#eee9df;border-radius:8px;padding:8px;max-width:100%}button:disabled{opacity:.5}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:85px}label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin-top:12px}input[type=range]{width:100%;accent-color:#dfaa6d;min-height:30px}.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.meters div{font-size:11px;text-align:center}.meters meter{width:100%;height:14px}.row{display:flex;justify-content:space-between;font-size:12px;color:#d2c9b9;margin:10px 0}.file{display:block;margin:8px 0}audio{width:100%}small{font-size:11px;color:#c5c0b5}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #f3c38a;outline-offset:2px}
+</style></head><body><h1>iPhone Live · v0.1</h1><p id="status" role="status">Ready · no connection to cart</p><canvas id="matrix" width="32" height="16" role="img" aria-label="32 by 16 LED animation preview"></canvas>
+<div class="actions"><button id="mic">Microphone</button><button id="demo">Demo</button><button id="stop" disabled>Stop</button></div>
+<label class="file" for="file">Local audio file</label><input id="file" type="file" accept="audio/*"><audio id="player" controls hidden></audio>
+<label for="style">Pattern <select id="style"><option value="flow">Flow</option><option value="prism">Prism</option><option value="orbit">Orbit</option></select></label>
+<label for="energy">Energy <span id="energyval">65%</span></label><input type="range" id="energy" min="0" max="100" value="65">
+<label for="variation">Variation <span id="variationval">55%</span></label><input type="range" id="variation" min="0" max="100" value="55">
+<label for="motion">Motion <span id="motionval">65%</span></label><input type="range" id="motion" min="0" max="100" value="65">
+<div class="row"><span id="signal">Quiet</span><span id="bpm">—</span></div>
+<div class="meters"><div><meter id="band0" aria-label="Bass" min="0" max="1" value="0"></meter><div>Bass</div></div><div><meter id="band1" aria-label="Low-mid" min="0" max="1" value="0"></meter><div>Low-mid</div></div><div><meter id="band2" aria-label="Mid" min="0" max="1" value="0"></meter><div>Mid</div></div><div><meter id="band3" aria-label="High" min="0" max="1" value="0"></meter><div>High</div></div></div>
+<p><small>Local audio processing only. No audio recording, upload, or cart commands. Demo is simulated.</small></p>
+<script>
+function engineFactory(){
+  const W=32,H=16,N=W*H,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+  const ranges=[[45,180],[180,650],[650,2500],[2500,9000]];
+  function features(db,pcm,sampleRate){
+    if(!db.length||!pcm.length||!Number.isFinite(sampleRate)||sampleRate<=0)throw Error("Invalid audio input");
+    const binHz=sampleRate/(db.length*2);
+    let sum=0;for(const s of pcm){const a=Number.isFinite(s)?s:0;sum+=a*a}
+    return {rms:Math.sqrt(sum/pcm.length),bands:ranges.map(([lo,hi])=>{
+      let p=0,n=0;for(let i=Math.max(1,Math.ceil(lo/binHz));i<Math.min(db.length,Math.ceil(hi/binHz));i++){let d=Number.isFinite(db[i])?clamp(db[i],-120,0):-120;p+=Math.pow(10,d/10);n++}return n?Math.sqrt(p/n):0;
+    })};
+  }
+  class Reader{
+    constructor(){this.reset()}
+    reset(){this.level=[0,0,0,0];this.peaks=[.008,.008,.008,.008];this.prior=[0,0,0,0];this.fluxAvg=.012;this.lastBeat=-100;this.intervals=[];this.bpm=0;this.lastTime=null;this.pulse=0;this.energy=0;this.slow=0;this.active=false;this.phase=0;this.events=0;this.quietFor=0;this.clipped=false}
+    step(input,t){
+      if(!Number.isFinite(t)||!input||!Array.isArray(input.bands)||input.bands.length!==4)throw Error("Invalid feature frame");
+      if(this.lastTime!==null&&t<this.lastTime)throw Error("Non-monotonic clock");
+      let dt=this.lastTime===null?1/30:clamp(t-this.lastTime,0,.2);if(this.lastTime!==null&&t-this.lastTime>1){this.reset();dt=1/30}
+      this.lastTime=t;const rms=clamp(Number.isFinite(input.rms)?input.rms:0),raw=input.bands.map(x=>clamp(Number.isFinite(x)?x:0));
+      this.active=rms>=.003;this.quietFor=this.active?0:this.quietFor+dt;this.clipped=rms>.65;
+      const norm=raw.map((v,i)=>{this.peaks[i]=Math.max(v,.005,this.peaks[i]*Math.exp(-dt/3.5));return this.active?clamp(v/this.peaks[i]):0});
+      const flux=norm.reduce((s,v,i)=>s+Math.max(0,v-this.prior[i])*[.48,.25,.17,.10][i],0);
+      const threshold=Math.max(.12,this.fluxAvg*2.8);
+      const beat=this.active&&norm[0]>.34&&flux>threshold&&t-this.lastBeat>=.26;
+      if(beat){const d=t-this.lastBeat;if(d>=.32&&d<=1.25){this.intervals.push(d);if(this.intervals.length>8)this.intervals.shift()}else if(d>1.25){this.intervals=[];this.bpm=0}
+        this.lastBeat=t;this.events++;this.pulse=1;
+        if(this.intervals.length>=3){const a=this.intervals.slice().sort((x,y)=>x-y),median=a[Math.floor(a.length/2)];const coherent=a.filter(v=>Math.abs(v-median)<median*.18).length/a.length;if(coherent>=.75)this.bpm=60/median;else this.bpm=0}
+      }else this.pulse*=Math.exp(-dt/.15);
+      this.fluxAvg=mix(this.fluxAvg,flux,1-Math.exp(-dt/.6));this.prior=norm;
+      this.level=this.level.map((v,i)=>mix(v,norm[i],1-Math.exp(-dt/(norm[i]>v?.065:.23))));
+      this.energy=mix(this.energy,this.active?clamp(.32*this.level[0]+.28*this.level[1]+.24*this.level[2]+.16*this.level[3]):0,1-Math.exp(-dt/.28));
+      this.slow=mix(this.slow,this.energy,1-Math.exp(-dt/5));
+      if(t-this.lastBeat>2.5||this.quietFor>.7){this.bpm=0;this.intervals=[]}
+      this.phase=this.bpm?((t-this.lastBeat)*this.bpm/60)%1:0;
+      return {levels:this.level.slice(),energy:this.energy,trend:this.energy-this.slow,pulse:this.pulse,bpm:this.bpm,phase:this.phase,beat,active:this.active,clipped:this.clipped,events:this.events};
+    }
+  }
+  function hsv(h,s,v){h=((h%1)+1)%1;let k=h*6,i=Math.floor(k),f=k-i,p=v*(1-s),q=v*(1-s*f),t=v*(1-s*(1-f));return [[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i%6].map(x=>Math.round(clamp(x)*255))}
+  class Renderer{
+    constructor(){this.clock=0;this.lastTime=null}
+    frame(f,t,c={}){
+      if(!Number.isFinite(t)||!f||!Array.isArray(f.levels))throw Error("Invalid render input");
+      if(this.lastTime!==null&&t<this.lastTime)throw Error("Non-monotonic render clock");
+      const dt=this.lastTime===null?0:clamp(t-this.lastTime,0,.1);this.lastTime=t;
+      const energy=clamp(c.energy??.65),variation=clamp(c.variation??.55),motion=clamp(c.motion??.65);
+      this.clock+=dt*motion*2.2;const z=this.clock,l=f.levels.map(v=>clamp(v)),beat=clamp(f.pulse),strength=clamp(f.energy);
+      const out=new Uint8Array(N*3),style=["flow","prism","orbit"].includes(c.style)?c.style:"flow";
+      const intensity=(.06+.94*energy)*(.025+.56*strength+.15*beat);
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+        const u=(x+.5-W/2)/(W/2),v=(y+.5-H/2)/(H/2),r=Math.hypot(u,v),a=Math.atan2(v,u);
+        const flow=.5+.5*Math.sin(u*(5+variation*5)+z+Math.sin(v*3-z*.6)*(1.6+variation*2));
+        const wave=Math.exp(-Math.pow((v-.52*Math.sin(u*3+z))*(3.2+variation*2),2));
+        const prism=Math.pow(.5+.5*Math.cos((u+v*.6)*(5+variation*5)-z),3);
+        const orbit=Math.pow(.5+.5*Math.cos(r*(10+variation*8)-z*2+a*(1+variation*2)),3);
+        const pulse=Math.exp(-Math.pow((r-(.12+.95*(1-beat)))*5,2))*beat;
+        const dust=Math.pow(.5+.5*Math.sin(u*37+v*19+Math.sin(v*13+z)*4),12)*l[3];
+        const body=style==="prism"?.65*prism+.35*flow:style==="orbit"?.72*orbit+.28*wave:.5*flow+.5*wave;
+        const pattern=mix(body,.55*body+.25*orbit+.2*prism,variation);
+        const hue=.57+.19*u+.08*v+.19*l[2]+.10*l[1]+variation*.15*Math.sin(a+z*.2);
+        const value=clamp(intensity*(.12+.65*pattern+.26*pulse+.22*dust),0,.56);
+        const rgb=hsv(hue,.87,value);const i=(y*W+x)*3;out.set(rgb,i);
+      }return out;
+    }
+  }
+  function demo(t){
+    const phase=((t% .5)+.5)%.5,k=Math.exp(-phase*20),snare=Math.exp(-Math.abs(phase-.25)*30),swell=.5+.5*Math.sin(t*.7);
+    return {rms:.045+.10*k,bands:[.008+.09*k,.008+.017*swell,.006+.022*snare,.004+.011*(.5+.5*Math.sin(t*12))]};
+  }
+  return {W,H,N,features,Reader,Renderer,demo};
+}
+function browserMain(){
+  const E=engineFactory(),reader=new E.Reader();let renderer=new E.Renderer();
+  const $=id=>document.getElementById(id),canvas=$("matrix"),ctx=canvas.getContext("2d"),img=ctx.createImageData(E.W,E.H);
+  let state="idle",ac=null,stream=null,analyser=null,db=null,pcm=null,source=null,sink=null,url=null,run=0,raf=0,lastFrame=-1,epoch=0;
+  const status=(s)=>{$("status").textContent=s};
+  const controls=()=>({energy:+$("energy").value/100,variation:+$("variation").value/100,motion:+$("motion").value/100,style:$("style").value});
+  function paint(rgb){for(let i=0;i<E.N;i++){img.data[4*i]=rgb[3*i];img.data[4*i+1]=rgb[3*i+1];img.data[4*i+2]=rgb[3*i+2];img.data[4*i+3]=255}ctx.putImageData(img,0,0)}
+  function release(){run++;cancelAnimationFrame(raf);raf=0;try{stream?.getTracks().forEach(t=>t.stop())}catch{}try{source?.disconnect();analyser?.disconnect();sink?.disconnect()}catch{}if(ac){try{ac.close().catch(()=>{})}catch{}}if(url){URL.revokeObjectURL(url);url=null}const player=$("player");player.pause();player.removeAttribute("src");player.load();player.hidden=true;ac=stream=analyser=db=pcm=source=sink=null;state="idle";reader.reset();renderer=new E.Renderer();lastFrame=-1;paint(new Uint8Array(E.N*3));$("bpm").textContent="—";for(let i=0;i<4;i++)$("band"+i).value=0;$("stop").disabled=true;$("mic").disabled=false;$("demo").disabled=false;$("file").disabled=false;$("file").value=""}
+  function stop(message="Stopped"){release();status(message)}
+  function graph(context,src,monitor){analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=0;db=new Float32Array(analyser.frequencyBinCount);pcm=new Float32Array(analyser.fftSize);source=src;source.connect(analyser);sink=context.createGain();sink.gain.value=monitor?1:0;analyser.connect(sink);sink.connect(context.destination)}
+  function tick(now){if(state==="idle")return;raf=requestAnimationFrame(tick);if(lastFrame>=0&&now-lastFrame<29)return;lastFrame=now;
+    try{const t=(now-epoch)/1000;let input;if(state==="demo")input=E.demo(t);else{if(!ac||ac.state!=="running")return;analyser.getFloatFrequencyData(db);analyser.getFloatTimeDomainData(pcm);input=E.features(db,pcm,ac.sampleRate)}
+      const f=reader.step(input,t);paint(renderer.frame(f,t,controls()));for(let i=0;i<4;i++)$("band"+i).value=f.levels[i];$("bpm").textContent=f.bpm?Math.round(f.bpm)+" BPM (estimate)":"—";$("signal").textContent=f.clipped?"Strong input":f.active?"Signal":"Quiet";}catch(e){stop("Preview error: "+e.message)}
+  }
+  function begin(s,label){state=s;epoch=performance.now();lastFrame=-1;$("stop").disabled=false;status(label);raf=requestAnimationFrame(tick)}
+  $("demo").onclick=()=>{release();begin("demo","Simulated rhythm · preview only")};
+  $("stop").onclick=()=>stop();
+  $("mic").onclick=async()=>{release();const ticket=run;$("mic").disabled=true;$("stop").disabled=false;status("Requesting microphone…");
+    if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){stop("Microphone requires HTTPS or localhost");return}
+    try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error("Web Audio unavailable");const c=new C();ac=c;await c.resume();const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+      if(ticket!==run){s.getTracks().forEach(t=>t.stop());c.close().catch(()=>{});return}stream=s;stream.getTracks().forEach(track=>track.addEventListener("ended",()=>{if(ticket===run)stop("Microphone ended")}));graph(c,c.createMediaStreamSource(s),false);begin("mic","Microphone · preview only");
+    }catch(e){if(ticket===run)stop("Microphone unavailable: "+e.message)}
+  };
+  $("file").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;release();const ticket=run;$("stop").disabled=false;status("Opening local audio…");try{const C=window.AudioContext||window.webkitAudioContext;ac=new C();await ac.resume();if(ticket!==run)return;const player=$("player");url=URL.createObjectURL(file);player.src=url;player.hidden=false;graph(ac,ac.createMediaElementSource(player),true);await player.play();if(ticket!==run)return;begin("file","Local audio · preview only")}catch(e){if(ticket===run)stop("Audio unavailable: "+e.message)}};
+  $("player").addEventListener("ended",()=>{if(state==="file")stop("Audio finished")});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&(state!=="idle"||ac||stream))stop("Paused when app went into background")});window.addEventListener("pagehide",()=>release());
+  for(const id of ["energy","variation","motion"]){$(id).oninput=()=>{$(id+"val").textContent=$(id).value+"%"}}
+  stop("Ready · no connection to cart");
+}
+browserMain();
+</script></body></html>
