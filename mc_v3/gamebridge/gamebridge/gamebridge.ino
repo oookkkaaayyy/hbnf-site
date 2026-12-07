@@ -18,8 +18,27 @@
 #include "gb_menu.h"
 #include <esp_system.h>
 #include <esp_ota_ops.h>
+extern "C" {
+#include "uni_hid_device.h"
+#include "parser/uni_hid_parser_switch.h"
+void uni_hid_parser_switch_deinit(struct uni_hid_device_s* d);
+void __real_uni_hid_device_disconnect(uni_hid_device_t* d);
+void __real_uni_hid_device_delete(uni_hid_device_t* d);
+}
 
-#define GB_VERSION "gb7-putt-hold"
+// The packaged Bluepad32 core omits parser teardown on disconnect. Wrap its public
+// disconnect/delete entry points so Switch timers and queued setup are canceled
+// before a HID-device slot can be reused.
+extern "C" void __wrap_uni_hid_device_disconnect(uni_hid_device_t* d) {
+  if (d && d->report_parser.setup == uni_hid_parser_switch_setup) uni_hid_parser_switch_deinit(d);
+  __real_uni_hid_device_disconnect(d);
+}
+extern "C" void __wrap_uni_hid_device_delete(uni_hid_device_t* d) {
+  if (d && d->report_parser.setup == uni_hid_parser_switch_setup) uni_hid_parser_switch_deinit(d);
+  __real_uni_hid_device_delete(d);
+}
+
+#define GB_VERSION "gb8-bp32-seq"
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
 
 static Preferences prefs;
@@ -99,8 +118,8 @@ static gb::Snap snapOf(ControllerPtr c) {
 static void cors() { web.sendHeader("Access-Control-Allow-Origin", "*"); web.sendHeader("Cache-Control", "no-store"); }
 static void handleStatus() {
   char j[640];
-  int len=snprintf(j, sizeof j, "{\"v\":\"%s\",\"c\":[%d,%d],\"bat\":[%d,%d],\"ids\":[%lu,%lu],\"cart\":%d,\"rssi\":%d,\"sent\":%lu,\"fail\":%lu,\"drop\":%lu,\"rb\":%lu",
-           GB_VERSION, seat[0] ? 1 : 0, seat[1] ? 1 : 0, seat[0] ? seat[0]->battery() : 0, seat[1] ? seat[1]->battery() : 0,
+  int len=snprintf(j, sizeof j, "{\"v\":\"%s\",\"ota\":\"%s\",\"c\":[%d,%d],\"bat\":[%d,%d],\"ids\":[%lu,%lu],\"cart\":%d,\"rssi\":%d,\"sent\":%lu,\"fail\":%lu,\"drop\":%lu,\"rb\":%lu",
+           GB_VERSION, otaPending ? (otaAccepted ? "valid" : "pending") : "stable", seat[0] ? 1 : 0, seat[1] ? 1 : 0, seat[0] ? seat[0]->battery() : 0, seat[1] ? seat[1]->battery() : 0,
            (unsigned long)gb::CID[0], (unsigned long)gb::CID[1], net.ok ? 1 : 0, WiFi.RSSI(), (unsigned long)net.sent, (unsigned long)net.fails, (unsigned long)bridge.out.dropped, (unsigned long)rumbles);
   const uint32_t now=millis();
   const String arg=web.arg("nav");
@@ -156,11 +175,9 @@ static void onWiFiEvent(arduino_event_id_t event, arduino_event_info_t info) {
 
 static void acceptOtaWhenHealthy(uint32_t now) {
   if (!otaPending || otaAccepted) return;
-  const bool padsConnected=(seat[0]&&seat[0]->isConnected())||(seat[1]&&seat[1]->isConnected());
-  // Saved controllers reconnect after the ESP32 reboots. When no pad is up,
-  // the normal cart poll is intentionally idle, so Wi-Fi stability is the
-  // available OTA health signal. Once a pad is connected, require the cart too.
-  if (WiFi.status() != WL_CONNECTED || (padsConnected && !net.ok)) { otaHealthyAt=0; return; }
+  const bool bothPadsConnected=seat[0]&&seat[0]->isConnected()&&seat[1]&&seat[1]->isConnected();
+  // Keep the prior OTA slot rollbackable until both paired pads and the cart link work.
+  if (WiFi.status() != WL_CONNECTED || !bothPadsConnected || !net.ok) { otaHealthyAt=0; return; }
   if (!otaHealthyAt) otaHealthyAt=now;
   if (now-otaHealthyAt < 15000 || (otaRetryAt && now-otaRetryAt < 5000)) return;
   otaRetryAt=now;
