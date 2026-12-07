@@ -439,3 +439,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Physical acceptance for pending `gb8-bp32-rbguard`: keep powered, connect each MOVONE once, wait 15s for both controllers plus cart link and `ota:valid`, then verify controls/gameplay; exact instructions and rollback fallback are in `PROJECT_MEMORY/CART_CONTROLLER_HANDOFF_20261207.md`.
 
 - PR #734 parser-review correction: actual C test `mc_v3/gamebridge/bluepad32/tests/switch_reply_parser_test.c`; production helper embedded in `mc_v3/gamebridge/bluepad32/v3.7.0-controller-init.patch`; build script runs sanitizer test. Candidate app/merged/fallback binaries at `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-r2-20261207/`; hashes and safe rollback-to-stable install sequence in controller handoff.
+
+- 2026-12-07 02:05 PT rollback baseline readback: GameBridge `gb8-bp32-seq`, OTA stable, IDs `[770301,770302]`, direct/proxy HTTP200. Corrected r2 remains available under `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-r2-20261207/`; handoff records exact OTA command.
