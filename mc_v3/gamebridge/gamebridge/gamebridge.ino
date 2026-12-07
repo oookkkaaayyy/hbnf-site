@@ -19,7 +19,7 @@
 #include <esp_system.h>
 #include <esp_ota_ops.h>
 
-#define GB_VERSION "gb6-input-stable"
+#define GB_VERSION "gb7-putt-hold"
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
 
 static Preferences prefs;
