@@ -45,7 +45,7 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - #708/5258e81 released 12-06: single Arcade address/menu, local DNS/nginx; scoped guard had 24 baseline failures. Snapshot has rollback.
 - GameBridge board: 192.168.77.30; Opal /gb/ proxy; PR #718 menu-navigation repair and PR #722 Putt hold control merged. Wi-Fi and Elite path are reachable; app0 gb6 remains OTA rollback. Pairing and NVS retained.
 ### Open
-- Throw v0.3 OFFLINE: `mc_v3/throw_analysis/README.md`, #742 core + seeded tracker, 70 synthetic tests; no field qualification. Music #721 `a28899c`, offline; see its README/Xcode blocker.
+- Throw v0.3 OFFLINE: #744 merged `fdd8663`, `mc_v3/throw_analysis/README.md`, 70 synthetic tests; no field qualification. Music #721 `a28899c`, offline; see its README/Xcode blocker.
 - gb7-putt-hold live (PR #722, c5886515); hold A then release putts. Timed and Putt parity checks passed. Rollback gb6 app1 SHA256 175363e72f73e77266a3c6ea96f7c9cbfe6c0ac4708efe6c4781494726ccc232. Prior physical menu/gameplay worked on gb6; new hold-A physical test pending.
 - 00:03 PT readback gb7: direct/proxy HTTP200, c:[1,0], bat:[226,0], cart1, fail/drop/seq/nav0, RSSI -13; Opal reachable. Owner reports second pad took ~45s then connected as first disconnected. Pairings untouched; Bluetooth multi-pad failure persists.
 - Controller: installed Arduino Bluepad32 4.1.0. Upstream #230 (Switch setup per-step retry/stale-reply filter) and #231 (serialize two-pad setup) match order symptom; both open/unmerged and absent from installed package. Seat mapping/reconnect tests pass. No pairing reset, mode change, controller FW or GameBridge flash. MOVONE off/inactivity controls unverified.
