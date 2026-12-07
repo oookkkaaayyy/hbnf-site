@@ -52,10 +52,10 @@ var GB={on:false,c:[0,0],ids:[770301,770302]},GBU=/^(192\.168\.77\.1|control\.hb
 function gbAny(){return GB.on&&!!(GB.c[0]||GB.c[1])}
 function cbOn(){CB=true;ID=GB.ids[0];ID2=GB.ids[1]}
 function cbOff(){if(!CB)return;CB=false;ID=ID0;ID2=ID20}
-var GBN={id:1+Math.floor(Math.random()*999999998),boot:null,seq:0,owned:false,busy:false,timer:0};
+var GBN={id:1+Math.floor(Math.random()*999999998),boot:null,seq:0,owned:false,busy:false,timer:0,polling:false};
 function gbMenuVisible(){return !document.hidden&&window.__arcadeActive!==false&&!pend&&S.s===0&&(view==='games'||view==='lb')&&!document.querySelector('#gdS.open')}
 function gbMenuRead(j){
- if(!j.nav||!gbMenuVisible()||!j.cart||!Array.isArray(j.events)||typeof j.boot!=='number'||typeof j.seq!=='number'){GBN.owned=false;return}
+ if(!j.nav||!gbMenuVisible()||!Array.isArray(j.events)||typeof j.boot!=='number'||typeof j.seq!=='number'){GBN.owned=false;return}
  var latest=j.seq>>>0;
  if(!GBN.owned||GBN.boot!==j.boot){GBN.owned=true;GBN.boot=j.boot;GBN.seq=latest;return}
  var old=GBN.seq;
@@ -65,17 +65,17 @@ function gbMenuRead(j){
  GBN.seq=latest;
 }
 function gbPoll(){
- if(L||!GBU||GBN.busy)return;
+ if(L||!GBU||GBN.polling)return;
  clearTimeout(GBN.timer);
- function again(ms){GBN.busy=false;GBN.timer=setTimeout(gbPoll,ms)}
+ function again(ms){GBN.polling=false;GBN.timer=setTimeout(gbPoll,ms)}
  if(document.hidden||window.__arcadeActive===false){GBN.owned=false;again(1000);return}
- var menu=gbMenuVisible(),c=new AbortController(),t=setTimeout(function(){c.abort()},3800),k=GB.on+':'+GB.c;
- GBN.busy=true;
+ var menu=gbMenuVisible(),c=new AbortController(),t=setTimeout(function(){c.abort()},1800),k=GB.on+':'+GB.c;
+ GBN.polling=true;
  fetch(GBU+'/s'+(menu?'?nav='+GBN.id:''),{signal:c.signal,cache:'no-store'}).then(function(r){if(!r.ok)throw Error('bridge HTTP '+r.status);return r.json()}).then(function(j){
   clearTimeout(t);if(!Array.isArray(j.c)||j.c.length!==2)throw Error('bridge status invalid');
   GB.on=true;GB.c=[j.c[0]|0,j.c[1]|0];if(j.ids&&j.ids.length===2)GB.ids=j.ids;if(k!==GB.on+':'+GB.c)gbChanged();
-  gbMenuRead(j);
-  again(menu&&gbAny()&&j.nav?180:1000);
+  if(menu&&j.nav)gbMenuRead(j);else GBN.owned=false;
+  again(menu&&j.nav?90:500);
  }).catch(function(){clearTimeout(t);GBN.owned=false;GB.on=false;if(k!==GB.on+':'+GB.c)gbChanged();again(1000)})
 }
 function gbChanged(){PAD.chips();paintGb()}
