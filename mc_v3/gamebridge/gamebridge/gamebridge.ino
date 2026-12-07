@@ -15,8 +15,10 @@
 #include "gb_net.h"
 #include "gb_seats.h"
 #include "gb_rumble.h"
+#include "gb_menu.h"
+#include <esp_system.h>
 
-#define GB_VERSION "gb4"
+#define GB_VERSION "gb5-menu"
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
 
 static Preferences prefs;
@@ -24,6 +26,8 @@ static String ssid = "HBNF-Cart", psk, upKey;
 static WebServer web(80);
 static HTTPUpdateServer updater;
 static gb::Bridge bridge;
+static gb::Menu menu;
+static uint32_t menuBoot=0;
 // gb4: through the Opal (192.168.77.1:8010 forwards to the Elite 192.168.77.10:80); the Opal Wi-Fi chip drops 2.4 GHz client-to-client traffic
 static gb::Net net(bridge, "192.168.77.1", 8010);
 static ControllerPtr seat[2] = {nullptr, nullptr};
@@ -91,10 +95,21 @@ static gb::Snap snapOf(ControllerPtr c) {
 // ---------- status page for Mission Control ----------
 static void cors() { web.sendHeader("Access-Control-Allow-Origin", "*"); web.sendHeader("Cache-Control", "no-store"); }
 static void handleStatus() {
-  char j[220];
-  snprintf(j, sizeof j, "{\"v\":\"%s\",\"c\":[%d,%d],\"bat\":[%d,%d],\"ids\":[%lu,%lu],\"cart\":%d,\"rssi\":%d,\"sent\":%lu,\"fail\":%lu,\"drop\":%lu,\"rb\":%lu}",
+  char j[640];
+  int len=snprintf(j, sizeof j, "{\"v\":\"%s\",\"c\":[%d,%d],\"bat\":[%d,%d],\"ids\":[%lu,%lu],\"cart\":%d,\"rssi\":%d,\"sent\":%lu,\"fail\":%lu,\"drop\":%lu,\"rb\":%lu",
            GB_VERSION, seat[0] ? 1 : 0, seat[1] ? 1 : 0, seat[0] ? seat[0]->battery() : 0, seat[1] ? seat[1]->battery() : 0,
            (unsigned long)gb::CID[0], (unsigned long)gb::CID[1], net.ok ? 1 : 0, WiFi.RSSI(), (unsigned long)net.sent, (unsigned long)net.fails, (unsigned long)bridge.out.dropped, (unsigned long)rumbles);
+  const uint32_t now=millis();
+  const String arg=web.arg("nav");
+  bool valid=arg.length()>0&&arg.length()<=9;
+  for(unsigned i=0;i<arg.length();++i)if(arg[i]<'0'||arg[i]>'9')valid=false;
+  const uint32_t id=valid?(uint32_t)arg.toInt():0;
+  bool owned=menu.claim(id,now);
+  len+=snprintf(j+len,sizeof j-len,",\"boot\":%lu,\"seq\":%lu,\"nav\":%d,\"events\":[",(unsigned long)menuBoot,(unsigned long)menu.seq,owned?1:0);
+  bool comma=false;
+  if(owned)for(int i=0;i<menu.count;++i){const gb::MenuEvent& e=menu.at(i);uint32_t age=now-e.at;if(age>gb::Menu::MAX_AGE_MS)continue;
+    len+=snprintf(j+len,sizeof j-len,"%s[%lu,\"%c\",%lu]",comma?",":"",(unsigned long)e.seq,e.key,(unsigned long)age);comma=true;}
+  snprintf(j+len,sizeof j-len,"]}");
   cors(); web.send(200, "application/json", j);
 }
 static void handleSwap() { ControllerPtr t = seat[0]; seat[0] = seat[1]; seat[1] = t; seats.swap(); saveSeats(); leds(); handleStatus(); }
@@ -131,6 +146,7 @@ static void wifiKeep() {
 
 void setup() {
   Serial.begin(115200);
+  menuBoot=esp_random();
   prefs.begin("gb", false);
   ssid = prefs.getString("ssid", "HBNF-Cart"); psk = prefs.getString("psk", ""); upKey = prefs.getString("key", "");
   loadSeats();
@@ -162,6 +178,7 @@ void loop() {
     lastFrame = now;
     gb::Snap s[2];
     for (int i = 0; i < 2; i++) if (conn[i]) s[i] = snapOf(seat[i]);
+    menu.frame(net.ok&&bridge.S.s==0,conn,s,now);
     bridge.frame(conn, s, (double)now);
   }
   const bool active = WiFi.status() == WL_CONNECTED && (conn[0] || conn[1]);
