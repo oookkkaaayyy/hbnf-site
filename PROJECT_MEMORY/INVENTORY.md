@@ -408,3 +408,14 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-06 18:13 PT paired readback: `mc_v3/gamebridge/mac/paired_readback.sh`; observed direct timeout, proxy 504, neighbor INCOMPLETE, GameBridge MAC absent from station list, repeated inactivity deauths. No settings or firmware changed.
 - 2026-12-06 19:22 PT GameBridge serial recovery: Mac port `/dev/cu.usbserial-0001`; boot reports gb4 and credentials-present flag only. No diagnostic firmware built/flashed; source write blocked by Mac storage exhaustion. Existing rollback image retained at `~/local-roots/work/gamebridge/gamebridge_gb4.ino.bin`.
 - 2026-12-06 iPhone Live offline candidate: `mc_v3/iphone_live_preview/` (README.md controlling handoff; index.html byte SHA-256 171bf5a0e22be451eb17b04b83812a8ba3a0a93eef016794b0e30bbd2c5fcd14; test.mjs, browser_smoke.py; native/ Swift package, source, XCTest, iOS/PhoneLive.xcodeproj). Source commit 9ccb40f894cac0a497713c5f5a99da9606b928cf on cart/iphone-live-preview-20261206. All original source hashes read back; no native app signing, firmware, hardware, Opal/relay or public site changes. README next steps and blockers; not accepted or installed.
+
+2026-12-06 iPhone Live native candidate exact path index:
+- `mc_v3/iphone_live_preview/native/.gitignore`
+- `mc_v3/iphone_live_preview/native/Package.swift`
+- `mc_v3/iphone_live_preview/native/Sources/PhoneLiveCore/PhoneLiveCore.swift`
+- `mc_v3/iphone_live_preview/native/Sources/PhoneLiveCore/TransportReference.swift`
+- `mc_v3/iphone_live_preview/native/Tests/PhoneLiveCoreTests/CoreTests.swift`
+- `mc_v3/iphone_live_preview/native/iOS/Info.plist`
+- `mc_v3/iphone_live_preview/native/iOS/PhoneLive.xcodeproj/project.pbxproj`
+- `mc_v3/iphone_live_preview/native/iOS/PhoneLive.xcodeproj/xcshareddata/xcschemes/PhoneLive.xcscheme`
+- `mc_v3/iphone_live_preview/native/iOS/PhoneLiveApp.swift`
