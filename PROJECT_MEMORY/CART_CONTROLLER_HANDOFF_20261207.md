@@ -56,7 +56,7 @@
 - ESP rollback safeguard is active and pending. With board kept powered, controller absence will not trigger rollback. A board restart before acceptance may roll back to previous `gb8-bp32-seq`; this is the safe fallback.
 
 ## Exact next action
-1. On waking, one physical acceptance session: press Home once on Controller 1, then once on Controller 2; confirm both remain connected and their player lights identify separate seats; use D-pad and A to navigate, select a game, and confirm gameplay, vibration and hold-A putting. Since readback already says `ota:stable`, no further OTA acceptance wait is required. If connectivity or cart function fails, power-cycle GameBridge once to invoke ESP rollback, then run paired readback and use the recorded gb7 baseline.
+1. On waking, leave GameBridge powered. In one physical acceptance session, press Home once on Controller 1, then once on Controller 2. Confirm both stay connected with separate player lights. Keep both awake for 15 seconds while GameBridge reaches the cart; verify status progresses from `ota:pending` to `ota:valid` and cart becomes 1. Then use D-pad/A to navigate, select and play a game; verify vibration and hold-A putting. If anything fails, power-cycle once to use the retained prior `gb8-bp32-seq` fallback, then check status; do not repeatedly retry pairing.
 
 ## Retrieval
 PR #731 merged as `c57bf8236b406f21d1664cb63260418f1a0427c0`; handoff, patch, build script, tests and all three binary artifacts were verified retrievable from `origin/main`.
