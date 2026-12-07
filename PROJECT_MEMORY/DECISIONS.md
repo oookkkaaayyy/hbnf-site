@@ -326,3 +326,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-07 | Codex | Executed Andrew's standing authorization for rollback-protected GameBridge firmware installation while owner is asleep. Installed rollback-gated `gb8-bp32-rbguard`; keep image pending until both controllers and cart pass the 15s health gate. Physical acceptance is deferred to one owner session; no owner button presses required tonight.
 
 2026-12-07 | Codex | Executed the planned rollback-protected deployment sequence: rebooted pending rbguard once so ESP selected the prior stable gb8 app before replacing the alternate OTA slot with parser-corrected r2. Readback confirmed stable baseline and retained pairings; no NVS/network erase.
+
+2026-12-07 | Codex | Completed Andrew-authorized rollback-protected install of parser-corrected r2 after first returning pending rbguard to stable gb8; uploaded r2 over authenticated OTA, leaving stable gb8 as fallback and r2 pending until paired controllers/cart pass health gate. No physical input requested or claimed.

@@ -441,3 +441,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - PR #734 parser-review correction: actual C test `mc_v3/gamebridge/bluepad32/tests/switch_reply_parser_test.c`; production helper embedded in `mc_v3/gamebridge/bluepad32/v3.7.0-controller-init.patch`; build script runs sanitizer test. Candidate app/merged/fallback binaries at `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-r2-20261207/`; hashes and safe rollback-to-stable install sequence in controller handoff.
 
 - 2026-12-07 02:05 PT rollback baseline readback: GameBridge `gb8-bp32-seq`, OTA stable, IDs `[770301,770302]`, direct/proxy HTTP200. Corrected r2 remains available under `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-r2-20261207/`; handoff records exact OTA command.
+
+- Installed parser-corrected GameBridge r2 2026-12-07 02:07 PT: `gb8-bp32-rbguard-r2`, app SHA256 `3bb8163446dec97e0fdb937b24aabd6011a528f933ddc5182cd4be296fbf443b`; 20s idle readback stays pending with pair IDs retained. Stable fallback gb8 app SHA `ad6123bb3c9a46cc9978361a2b410c34f0b3c2cb08ac725579154c53ae73db57`. Full report/test and single physical test in controller handoff.
