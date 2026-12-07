@@ -271,8 +271,30 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 00:55 PT | Scheduling | Andrew: Claude is never permitted to decide that work waits. Claude wasted a day and then proposed deferring the remainder; that is unacceptable and must never recur | Andrew
 
 2026-12-06 PT | Good Work execution | Andrew: continue existing project without rebuilding; regular ChatGPT handles independent research/review and Codex handles integration, tests and deployment; keep private mirror and shared pointer current, one-hour packages, no added spending, unauthorized production data changes, external messages, accounts or automatic applications. | Andrew
+
+2026-12-06 13:51 PT | Cart Job 4 | Andrew reports: "Nothing happens when I tap the ?. And this overlay (top left of screenshot) is permanently on arcade screen". Screenshot also shows blank cabinet previews. No acceptance or hardware change. | Andrew
+
+2026-12-06 PT | Cart Job 4 | Andrew: continue PR #713 in a one-hour pass; independently correct layout and routes, verify five indicators/previews/popup/controller behavior, gate, merge, publish and verify, with rollback and PROJECT_MEMORY; prefer deterministic scripts, no Codex unless unavoidable, consolidate Mac-only steps; authorized software only, no firmware/hardware/production data/unrelated changes. | Andrew
+
+2026-12-06 PT | Good Work v152 release | Andrew authorized the scoped improvement release and required coherent batches, current source/memory/shared-state records, and no email, applications, added spending, unauthorized applicant-data changes or routine approval. | Andrew
+
+2026-12-06 PT | Cart acceptance | Andrew reports both controllers finally vibrated/lit, but site says "box not responding", no connected visual indicator or control. Acceptance withheld. | Andrew
+
+2026-12-06 PT | Cart controller recovery | Andrew: "GO. GET IT DONE. NO MORE OF THIS CORRESPONDENCE. THE WORK MUST GET DONE ASAP". Resume controller lane; no unrelated changes or repeated prompts. Earlier software-only release scope did not authorize a new firmware flash. | Andrew
+
+2026-12-06 16:49 PT | Cart controller recovery | Andrew authorized a vetted GameBridge-only firmware update with rollback protection if necessary, preserving existing Bluetooth pairing, network settings and working cart functionality; requested actual paired-controller, indicator, navigation, game selection and gameplay verification, with no simulated acceptance. | Andrew
+
+2026-12-06 17:27 PT | Cart controller recovery | Andrew reports he power-cycled after GameBridge OTA; direct status still timed out. Opal neighbor became FAILED.
+
+2026-12-06 17:35 PT | Cart controller recovery | Andrew reports GameBridge connected over USB-C to the Mac.
+
+2026-12-06 PT | Owner connected GameBridge directly to Mac over USB-C for serial diagnosis after board Wi-Fi failure. Current gb4 boots and saved Wi-Fi credentials are present; no association. This is a physical recovery step, not authorization to alter pairing or saved network settings. PR #718 remains open; actual navigation/gameplay not accepted.
+2026-12-06 19:33 PT | Cart controller recovery | Andrew: "I restarted mac and now 11+gb free. Go." Resumed the authorized rollback-protected GameBridge-only repair; retain Bluetooth pairing and saved network settings.
+2026-12-06 19:58 PT | Cart controller recovery | Andrew reports pressing Home once on both controllers. Paired readback subsequently showed c:[1,1].
+2026-12-06 20:08 PT | Cart controller recovery | Andrew reports pressing physical D-pad Right once on a controller. Arcade remained on the game grid with no visible focus, exposing live menu poll gating on transient render mode; fixing source before physical recheck.
 2026-12-05 PT | AKS efficiency | Andrew authorized a two-hour maximum initial pass: enforcement, automated measurement, bounded accuracy benchmark, economical routing and scheduled-operation audit; no added cost, new AI schedules, integrations, duplicate builds, production or hardware changes; Claude review/merge, Andrew grades outcomes. | Andrew
 2026-12-06 PT | AKS continuation | Andrew directed independent execution until safe, productive work is exhausted within a bounded work order; preserve existing work and Claude review/merge authority; no new costs, production changes, AI schedules, or premature safeguard retirement; no owner courier role. | Andrew
 2026-12-06 PT | AKS continuation | Andrew said GO to independent correction of the two outdated existing task prompts and further deterministic efficiency work; keep existing safeguards, schedules, release authority and no-cost/no-new-task boundary. | Andrew
 2026-12-06 PT | AKS continuation | Andrew directed completing any further independently productive work now, within existing no-cost, no-production, no-merge and no-new-schedule boundaries. | Andrew
 2026-12-06 PT | AKS continuation | Andrew gave full authorization to proceed with all remaining independently productive work; retain existing review and release gates, no new costs or safeguard removal. | Andrew
+2026-12-06 PT | AKS continuation | Andrew authorized completion of all scoped safe independent tasks using available accounts and sites; prior production, spending and review safeguards remain. | Andrew

@@ -136,3 +136,14 @@ test("layout scope excludes only known non-UI hook files; other Claude and site 
  assert.equal(triggers([...hooks,"scripts/memory_check.test.cjs","PROJECT_MEMORY/LEDGER.md"]),false);
  for(const file of [".claude/other.sh",".claude/stop-check.sh.bak","mc_v3/site/index.html","mc_v3/site/dash.css","scripts/layout_guard/sites.mjs"])assert.equal(triggers([...hooks,file]),true,file);
 });
+
+// Main audit uses the same checker and skips duplicate PR regression fixtures.
+test("existing memory workflow audits main pushes with correct event refs",()=>{
+ const workflow=fs.readFileSync(path.join(__dirname,"../.github/workflows/memory-check.yml"),"utf8");
+ assert.match(workflow,/\n  push:\n    branches: \[main\]/);
+ assert.match(workflow,/if: github\.event_name == 'pull_request'/);
+ assert.ok(workflow.includes("github.event.pull_request.base.sha || github.event.before"));
+ assert.ok(workflow.includes("github.event.pull_request.head.sha || github.sha"));
+ assert.match(workflow,/git merge-base --is-ancestor "\$PR_BASE" HEAD/);
+ assert.match(workflow,/git merge-base --is-ancestor "\$PR_HEAD" HEAD/);
+});

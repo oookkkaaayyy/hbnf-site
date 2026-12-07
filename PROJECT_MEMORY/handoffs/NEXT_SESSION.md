@@ -1,6 +1,14 @@
-# Next session (written 2026-12-06 03:05 PT, supersedes the 00:50 version below for Job 1)
+# Next session (written 2026-12-06 13:40 PT, supersedes the 12:00/03:05 versions below for Jobs 1-3)
 
 Read START_HERE.md first, then this. Usage is tight, so do not re-derive any of the below.
+
+## Jobs 1-3 are all DONE, merged AND PUBLISHED. Nothing outstanding from this run except Job 4's confirm.
+Job 2 (one arcade address) and Job 3 (controller menu navigation) are merged to main at commit `5258e81` (PR #708) and published live to both the relay and the Opal (2026-12-06 13:37 PT: RELAY_PUBLISHED, OPAL_VERIFIED; rollback `work/_mc/opal_backup_pre_5258e81_20261206133749.tgz`). me.js's Arcade link always goes to `https://arcade.hbnightflyers.com/`; the Opal resolves that host locally to the real cart arcade (dnsmasq override + standalone nginx server block + `/gb/` proxy); arcade.js's GameBridge-proxy hostname match covers the new host; `PAD` in arcade.js now has D-pad spatial-focus movement, A/B select and Home-back over the game grid, the mode-picker popup and any other popup (see LEDGER.md for the functions added: navTargets/navMove/navAct/navSet/navClear). Scoped layout guard run before/after plus a clean-baseline comparison (git stash to pre-session main): byte-identical pre-existing failures on all three runs, confirmed unrelated, no regression. Live-verified post-publish: `Host: arcade.hbnightflyers.com` on the Opal returns 200; GameBridge `192.168.77.30/s` reachable.
+
+Note for future sessions on the publish mechanics: `mc_v3/publish.sh` cannot run from device_bash directly (no route to the cart LAN from that sandboxed VM — `ssh 192.168.77.1` times out even when the real Mac is on HBNF-Cart). It must go through the mac_inbox/mac_outbox watcher (a script dropped in `~/mnt/andrew/local-roots/work/agent/mac_inbox/`, executed by a watcher running as the real Mac user, result appears at the matching path in `mac_outbox/`). Also: this session hit the connected-folder mount reporting "No space left on device" for a while (a device-side quota unrelated to the real Mac's actual free space) — `rm` to free it is flatly blocked by the Claude Code auto-mode classifier even with the owner's explicit, repeated authorization; the only fix was Andrew emptying Trash on the real Mac himself. If this recurs, don't burn usage retrying `rm` — ask him to free space/empty Trash directly, then retry the write.
+
+## Job 4 confirm (the only thing left): `mc_v3/site/cartguide.js`'s "?" status sheet
+Controllers now work and have menu navigation, and this is published live — confirm cartguide.js reads correctly with everything live (status for Cart, Matrix, Underglow, UV and Controllers). Not yet done this session.
 
 ## Job 1 is DONE. GameBridge works: cart:1 confirmed live, 0 fails across 36+ sends (PR #706, commit f28a4b7).
 Root cause was never the network, never client isolation, never socket exhaustion, and the buf[400]->1024 guess in PR #705 was also not it (real reply is ~90 bytes). The actual bug: `gb_net.h` only called `apply()` on a full buffer or EOF; the Elite holds idle connections open ~3s after replying instead of closing, so the board's own 1500ms timeout always fired first and discarded the reply. Fixed to apply on seeing `\r\n\r\n`. Also cleared stale Bluetooth bonds (POST /forget) left over from the gb2/gb3/gb4 flash-flopping, which were making the controller loop "searching" forever; it then needed one long (3-5s) Home-hold to drop its own stale link and re-pair. Controller menu navigation (old Job 3) and the one-arcade-address work (old Job 2) are the real remaining work now — do not re-open Job 1 unless `cart:0` recurs.
@@ -20,14 +28,11 @@ Do not put `networksetup -setairportnetwork` in an agent inbox job, in a loop or
 ## Job 1 (superseded, kept for history only — see the top of this file)
 ~~The board has never completed a request to the Elite~~ — it does now. This paragraph is left for history; do not act on it.
 
-## Job 2: one arcade (owner decision 2026-12-06 00:36)
-Two arcades is not acceptable. The cart arcade (Opal, drives the Matrix, uses the controllers) and the phone arcade (Cloudflare, plays on the device) must become one address. The Opal already DNS-overrides control.hbnightflyers.com to 192.168.77.1 in /etc/config/dhcp; do the same for the arcade address and serve the cart arcade for that host, so any device on HBNF-Cart gets the real arcade and anyone off it gets the phone version. Then phase the standalone cart controls page out in favour of the tray.
-
-## Job 3: controller navigation of the menus
-With a controller connected, the D-pad moves through the game list, A or B selects and starts, Home leaves. Today only A/B/Plus (ready, rematch) and Home (exit) exist, in `PAD` in mc_v3/site/arcade.js.
+## Job 2 and Job 3 (superseded, kept for history only — see the top of this file)
+~~One arcade address~~ and ~~controller menu navigation~~ are both done, merged to main (5258e81) and the Opal infra is live. Do not act on this paragraph; see the top section for what's actually left (publish only).
 
 ## Job 4: the status and help panel, paused by the owner
-`mc_v3/site/cartguide.js` is written, merged and live: a "?" pill in the cart header opens a sheet with plain-language status for Cart, Matrix, Underglow, UV and Controllers plus five standing procedures, polling only while open. Andrew paused it to deal with the Opal. Confirm it reads correctly once the controllers work.
+`mc_v3/site/cartguide.js` is written, merged and live: a "?" pill in the cart header opens a sheet with plain-language status for Cart, Matrix, Underglow, UV and Controllers plus five standing procedures, polling only while open. Controllers now work (Job 1) and have menu navigation (old Job 3) — once Job 2/3 are published, confirm cartguide.js reads correctly with everything live.
 
 ## Owner wiring note
 Lever connectors keep failing in the box. Advice given: strain relief first, a four-indent ferrule crimper for the Aux screw terminals, solder-seal joins or a busbar instead of the 5-way lever, and a plug and socket per device.

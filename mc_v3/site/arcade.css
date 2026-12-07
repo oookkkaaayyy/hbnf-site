@@ -142,6 +142,8 @@ html body .lbg .t,html body .lbs .t,html body .lbg button{white-space:nowrap;ove
 .cab{display:flex;flex-direction:column;min-width:0;min-height:0;padding:.3em .3em 0;border:1px solid var(--line);border-radius:14px 14px 10px 10px;background:linear-gradient(var(--raised),var(--surface));box-shadow:0 4px 0 #0a0603;color:var(--text);font-family:inherit;cursor:pointer;touch-action:manipulation}
 .cab:active{transform:translateY(3px);box-shadow:0 1px 0 #0a0603}
 .cab:hover,.cab:focus-visible{border-color:var(--acc);outline:0}
+/* controller D-pad focus highlight (menus, mode-picker, pause popup) */
+.pfoc{border-color:var(--acc)!important;outline:2px solid var(--acc)!important;outline-offset:2px}
 .scr{flex:1;min-height:0;position:relative;display:block;background:#000;border-radius:9px;overflow:hidden}
 .scr canvas{position:absolute;top:3px;left:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain}
 .plate{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 .5em;padding:.3em .25em .35em;text-align:left;min-width:0}

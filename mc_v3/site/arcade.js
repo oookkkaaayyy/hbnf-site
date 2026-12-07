@@ -48,13 +48,36 @@ var ID=+ls('hbnfg')||0;if(!ID){ID=1+Math.floor(Math.random()*2147483000);ls('hbn
 var ID2=ID>1073741823?ID-7919:ID+7919,LT=false,ltJoin=0; /* LT: both players on this device, one controller each */
 /* GameBridge: the two controllers paired to the box in the cart (192.168.77.30, mc_v3/gamebridge). A controllers game is opened
    under the box's two fixed client ids, so the box plays both seats; this page only starts it and shows it. Cart Wi-Fi only. */
-var GB={on:false,c:[0,0],ids:[770301,770302]},GBU=/^(192\.168\.77\.1|control\.hbnightflyers\.com|cart\.hbnightflyers\.com)$/.test(location.hostname)?'/gb':(location.protocol==='http:'?'http://192.168.77.30':''),CB=false,ID0=ID,ID20=ID2;
+var GB={on:false,c:[0,0],ids:[770301,770302]},GBU=/^(192\.168\.77\.1|control\.hbnightflyers\.com|cart\.hbnightflyers\.com|arcade\.hbnightflyers\.com)$/.test(location.hostname)?'/gb':(location.protocol==='http:'?'http://192.168.77.30':''),CB=false,ID0=ID,ID20=ID2;
 function gbAny(){return GB.on&&!!(GB.c[0]||GB.c[1])}
 function cbOn(){CB=true;ID=GB.ids[0];ID2=GB.ids[1]}
 function cbOff(){if(!CB)return;CB=false;ID=ID0;ID2=ID20}
-function gbPoll(){if(L||!GBU||document.hidden)return;var c=new AbortController(),t=setTimeout(function(){c.abort()},1500),k=GB.on+':'+GB.c;
- fetch(GBU+'/s',{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);GB.on=true;GB.c=[j.c[0]|0,j.c[1]|0];if(j.ids&&j.ids.length===2)GB.ids=j.ids;if(k!==GB.on+':'+GB.c)gbChanged()})
- .catch(function(){clearTimeout(t);GB.on=false;if(k!==GB.on+':'+GB.c)gbChanged()})}
+var GBN={id:1+Math.floor(Math.random()*999999998),boot:null,seq:0,owned:false,busy:false,timer:0};
+function gbMenuVisible(){return !document.hidden&&window.__arcadeActive!==false&&!pend&&S.s===0&&(view==='games'||view==='lb')&&!document.querySelector('#gdS.open')}
+function gbMenuRead(j){
+ if(!j.nav||!gbMenuVisible()||!j.cart||!Array.isArray(j.events)||typeof j.boot!=='number'||typeof j.seq!=='number'){GBN.owned=false;return}
+ var latest=j.seq>>>0;
+ if(!GBN.owned||GBN.boot!==j.boot){GBN.owned=true;GBN.boot=j.boot;GBN.seq=latest;return}
+ var old=GBN.seq;
+ j.events.forEach(function(e){if(!Array.isArray(e)||typeof e[0]!=='number'||typeof e[2]!=='number')return;
+  var delta=((e[0]>>>0)-old)>>>0;
+  if(delta>0&&delta<0x80000000&&e[2]>=0&&e[2]<=1000&&gbMenuVisible())PAD.bridgeNav(e[1])});
+ GBN.seq=latest;
+}
+function gbPoll(){
+ if(L||!GBU||GBN.busy)return;
+ clearTimeout(GBN.timer);
+ function again(ms){GBN.busy=false;GBN.timer=setTimeout(gbPoll,ms)}
+ if(document.hidden||window.__arcadeActive===false){GBN.owned=false;again(1000);return}
+ var menu=gbMenuVisible(),c=new AbortController(),t=setTimeout(function(){c.abort()},3800),k=GB.on+':'+GB.c;
+ GBN.busy=true;
+ fetch(GBU+'/s'+(menu?'?nav='+GBN.id:''),{signal:c.signal,cache:'no-store'}).then(function(r){if(!r.ok)throw Error('bridge HTTP '+r.status);return r.json()}).then(function(j){
+  clearTimeout(t);if(!Array.isArray(j.c)||j.c.length!==2)throw Error('bridge status invalid');
+  GB.on=true;GB.c=[j.c[0]|0,j.c[1]|0];if(j.ids&&j.ids.length===2)GB.ids=j.ids;if(k!==GB.on+':'+GB.c)gbChanged();
+  gbMenuRead(j);
+  again(menu&&gbAny()&&j.nav?180:1000);
+ }).catch(function(){clearTimeout(t);GBN.owned=false;GB.on=false;if(k!==GB.on+':'+GB.c)gbChanged();again(1000)})
+}
 function gbChanged(){PAD.chips();paintGb()}
 var DEV=(L&&L.device)||ls('hbnfd');if(!DEV||DEV.length<8){DEV=newDev();ls('hbnfd',DEV)}
 var S={s:0,g:0,n:1,a:0,b:0,me:-1,p1:0,p2:0,w:0,cd:0,l:0,x:0,r:0},V=document.getElementById('v'),ST=document.getElementById('st'),STEPS=document.getElementById('steps'),HINT=document.getElementById('hint'),mode='',fails=0,sig='';
@@ -742,6 +765,30 @@ var PAD=(function(){
  function snap(g){var b=[],i;for(i=0;i<17;i++)b.push(bt(g,i));return{b:b,x:ax(g,0,14,15),y:ax(g,1,12,13)}}
  function any(c){for(var i=0;i<c.b.length;i++)if(c.b[i])return true;return Math.abs(c.x)>.6||Math.abs(c.y)>.6}
  function dirOf(c){var X=Math.abs(c.x),Y=Math.abs(c.y);if(X>=Y&&X>.5)return c.x>0?'r':'l';if(Y>.5)return c.y>0?'d':'u';return''}
+ /* menu navigation: D-pad move / A-B select / Home back, over the game grid, the mode-picker and other popups,
+    and the ready/game-over screens. Spatial (nearest-in-direction) so it works for any grid or stack layout. */
+ var focusEl=null;
+ function navOk(b){return!b.disabled&&b.offsetParent!==null}
+ function navTargets(viaGB){var o=document.getElementById('pop')||document.getElementById('pz');
+  if(o)return[].slice.call(o.querySelectorAll(viaGB&&o.querySelector('#gbr')?'[data-cb]':'button')).filter(navOk);
+  var cabs=V.querySelector('.cabs');if(cabs)return[].slice.call(cabs.querySelectorAll('.cab'));
+  var ctr=V.querySelector('.center');if(ctr)return[].slice.call(ctr.querySelectorAll('button')).filter(navOk);
+  return[]}
+ function navClear(){if(focusEl)focusEl.classList.remove('pfoc');focusEl=null}
+ function navSet(el){if(focusEl)focusEl.classList.remove('pfoc');focusEl=el;if(!focusEl)return;
+  focusEl.classList.add('pfoc');if(focusEl.scrollIntoView)focusEl.scrollIntoView({block:'nearest',inline:'nearest'})}
+ function navMove(dir,viaGB){if(focusEl&&!document.body.contains(focusEl))focusEl=null;
+  var els=navTargets(viaGB);if(!els.length){navClear();return}
+  if(!focusEl||els.indexOf(focusEl)<0){navSet(els[0]);return}
+  var cur=focusEl.getBoundingClientRect(),best=null,bd=1e9;
+  els.forEach(function(e){if(e===focusEl)return;var r=e.getBoundingClientRect(),dx=(r.left+r.right)/2-(cur.left+cur.right)/2,dy=(r.top+r.bottom)/2-(cur.top+cur.bottom)/2,score;
+   if(dir==='l'&&!(dx<-4))return;if(dir==='r'&&!(dx>4))return;if(dir==='u'&&!(dy<-4))return;if(dir==='d'&&!(dy>4))return;
+   score=(dir==='l'||dir==='r')?Math.abs(dx)+Math.abs(dy)*2:Math.abs(dy)+Math.abs(dx)*2;
+   if(score<bd){bd=score;best=e}});
+  if(best)navSet(best);else{var i=els.indexOf(focusEl);if(dir==='r'||dir==='d')navSet(els[Math.min(i+1,els.length-1)]);else if(dir==='l'||dir==='u')navSet(els[Math.max(i-1,0)])}}
+ function navAct(viaGB){if(focusEl&&!document.body.contains(focusEl))focusEl=null;
+  var els=navTargets(viaGB);if(!focusEl||els.indexOf(focusEl)<0){if(els.length)navSet(els[0]);return false}
+  focusEl.click();return true}
  function chips(){if(!was&&!gbAny()&&!el&&!(GBU&&!L))return;if(!el){var hb=document.querySelector('header.bar');if(!hb)return;el=document.createElement('button');el.type='button';el.className='pads';el.setAttribute('aria-label','Swap controllers');hb.insertBefore(el,hb.querySelector('.nav'));
    el.addEventListener('click',function(){if(S.s===3||S.s===2)return;if(gbAny()){fetch(GBU+'/swap',{cache:'no-store'}).then(function(){gbPoll()}).catch(function(){});return}var k;for(k in map)map[k]=1-map[k];sts=[sts[1],sts[0]];chips()})}
   var u={},k;for(k in map)u[map[k]]=1;if(GB.on){if(GB.c[0])u[0]=1;if(GB.c[1])u[1]=1}var flip=!LT&&S.me===1;
@@ -782,7 +829,12 @@ var PAD=(function(){
   if(pz){if(e(9)||e(0)||e(1))pauseClose();return}
   if(e(9)&&SURF&&S.s===3){pauseOpen();return}
   if(SURF&&(S.s===3||(S.s===2&&held_()))){play(sl,gs,c,p,e,dt);return}
-  if(e(0)||e(1)||e(9))menuA(sl)}
+  /* not actively playing: D-pad moves a focus highlight over the game grid / mode-picker / ready / game-over
+     screens, A-B selects it, Home backs out of an open popup (falls through to menuA for everything else) */
+  var d=dirOf(c),pd=dirOf(p);
+  if(e(9)){if(document.getElementById('pop')){closePop();navClear();return}menuA(sl);return}
+  if(d&&d!==pd)navMove(d);
+  if(e(0)||e(1)){if(navAct())return;menuA(sl)}}
  function frame(){raf=0;if(document.hidden)return;var t=Date.now(),dt=Math.min(.05,(t-(lastT||t))/1000),gs=list(),live={},seen=0,i,g,c,f;lastT=t;
   for(i=0;i<gs.length;i++){g=gs[i];if(!g||g.connected===false)continue;seen++;live[g.index]=1;
    if(map[g.index]===undefined){c=snap(g);if(any(c)){f=freeSlot();if(f>=0){map[g.index]=f;was=true;sts[f]={};prev[g.index]=c;chips()}}continue}
@@ -790,13 +842,17 @@ var PAD=(function(){
   for(var k in map)if(!live[k]){delete map[k];delete prev[k];chips()}
   if(seen)raf=requestAnimationFrame(frame)}
  function kick(){if(!raf&&ok&&!document.hidden){lastT=0;raf=requestAnimationFrame(frame)}}
- return{n:n,seen:function(){return was},chips:chips,
+ function bridgeNav(key){if(!gbMenuVisible())return;
+  if(key==='h'){if(document.getElementById('pop'))closePop();navClear();return}
+  if(key==='a'){navAct(true);return}
+  if(/^[udlr]$/.test(key))navMove(key,true)}
+ return{n:n,seen:function(){return was},chips:chips,bridgeNav:bridgeNav,
   start:function(){if(!ok)return;window.addEventListener('gamepadconnected',kick);
    window.addEventListener('gamepaddisconnected',function(ev){var i=ev.gamepad&&ev.gamepad.index;if(map[i]!==undefined){delete map[i];delete prev[i];chips()}});
    document.addEventListener('visibilitychange',kick);kick()}}})();
 window.__arcadeStart=function(){
  PAD.start();
- if(!L&&GBU){gbPoll();setInterval(gbPoll,4000)}
+ if(!L&&GBU){gbPoll();document.addEventListener('visibilitychange',function(){if(!document.hidden)gbPoll();else GBN.owned=false})}
  setInterval(function(){if(!document.hidden&&window.__arcadeActive!==false)poll()},500);
  var st=ME.profile();P=st.name?{name:st.name}:null;ME.on(who);ME.device(function(d){DEV=d;flush();pushSync()});poll();draw()};
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
