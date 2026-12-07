@@ -467,3 +467,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-07 C2 menu-navigation correction: `mc_v3/gamebridge/gamebridge/gb_menu.h` per-seat menu edge detection and `mc_v3/gamebridge/test/menu_test.cpp` two-seat coverage; targeted test passes, build pending.
 
 - 2026-12-07 both-seat menu firmware candidate: `mc_v3/gamebridge/bluepad32/artifacts/gb8-menu-both-seats-20261207/` stores OTA/merged candidate, SHA256SUMS, build instructions, stable gb8 rollback and installed-r2 rollback. OTA SHA256 `a01f433aeeddc7c181dddb172f0aa578667637142305c691de5586f34bb8e303`; source `3d1a98f`.
+
+- 2026-12-07 installed both-seat GameBridge menu candidate: OTA upload HTTP 200, post-OTA `ota:stable`, boot nonce 3604963876, pairing IDs retained. Physical acceptance and controller reconnection pending; rollback binaries are in `gb8-menu-both-seats-20261207/`.
