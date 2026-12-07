@@ -188,3 +188,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Notes | PROJECT_MEMORY/ONEOFF_END_20261205.md |
 
 | PROJECT_MEMORY PR check | hbnf-site scripts/memory_check.cjs, run by .github/workflows/memory-check.yml on every PR to main | rollback: revert the PR |
+| Arcade phone quality candidate and regression tests | private hbnf-site | PR #737; mc_v3/tests/arcade_phone_quality.py and mc_v3/tests/arcade_wind_engine.mjs, source/asset paths in INVENTORY | 2026-12-07 | Git; exact previous engine at 1fc65fc6 | no live changes; rollback previous assets, existing publisher backup |

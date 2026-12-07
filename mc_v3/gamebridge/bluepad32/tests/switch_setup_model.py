@@ -108,7 +108,7 @@ g.validate_call(35,True,True); assert not g.pending
 root=Path(__file__).resolve().parents[1]
 patch=(root/"v3.7.0-controller-init.patch").read_text()
 firmware=(root.parent/"gamebridge"/"gamebridge.ino").read_text()
-for token in ("switch_expected_subcmd", "pending_spi_addr", "SWITCH_SETUP_STEP_RETRIES", "uni_hid_parser_switch_deinit", "uni_hid_parser_switch_play_dual_rumble"):
+for token in ("switch_expected_subcmd", "pending_spi_addr", "SWITCH_SETUP_STEP_RETRIES", "uni_hid_parser_switch_deinit", "uni_hid_parser_switch_play_dual_rumble", "switch_validate_setup_reply_and_update_retries"):
     assert token in patch, token
 for token in ("__wrap_uni_hid_device_disconnect", "__wrap_uni_hid_device_delete", "__wrap_esp_ota_mark_app_valid_cancel_rollback", "gameBridgeSetupStarted=true"):
     assert token in firmware, token
