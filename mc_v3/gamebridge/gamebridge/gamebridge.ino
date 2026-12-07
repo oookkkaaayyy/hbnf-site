@@ -17,6 +17,7 @@
 #include "gb_rumble.h"
 #include "gb_menu.h"
 #include <esp_system.h>
+#include <esp_ota_ops.h>
 
 #define GB_VERSION "gb5-menu-wifi"
 static const IPAddress kIp(192, 168, 77, 30), kGw(192, 168, 77, 1), kMask(255, 255, 255, 0);
@@ -28,6 +29,8 @@ static HTTPUpdateServer updater;
 static gb::Bridge bridge;
 static gb::Menu menu;
 static uint32_t menuBoot=0;
+static bool otaPending=false, otaAccepted=false;
+static uint32_t otaHealthyAt=0, otaRetryAt=0;
 // gb4: through the Opal (192.168.77.1:8010 forwards to the Elite 192.168.77.10:80); the Opal Wi-Fi chip drops 2.4 GHz client-to-client traffic
 static gb::Net net(bridge, "192.168.77.1", 8010);
 static ControllerPtr seat[2] = {nullptr, nullptr};
@@ -151,6 +154,17 @@ static void onWiFiEvent(arduino_event_id_t event, arduino_event_info_t info) {
   }
 }
 
+static void acceptOtaWhenHealthy(uint32_t now) {
+  if (!otaPending || otaAccepted) return;
+  if (WiFi.status() != WL_CONNECTED || !net.ok) { otaHealthyAt=0; return; }
+  if (!otaHealthyAt) otaHealthyAt=now;
+  if (now-otaHealthyAt < 15000 || (otaRetryAt && now-otaRetryAt < 5000)) return;
+  otaRetryAt=now;
+  const esp_err_t err=esp_ota_mark_app_valid_cancel_rollback();
+  if (err==ESP_OK) { otaAccepted=true; Serial.println("GBOTA valid: Wi-Fi and cart link stable"); }
+  else Serial.printf("GBOTA validation pending err=%d\n",(int)err);
+}
+
 void setup() {
   Serial.begin(115200);
   menuBoot=esp_random();
@@ -158,6 +172,10 @@ void setup() {
   ssid = prefs.getString("ssid", "HBNF-Cart"); psk = prefs.getString("psk", ""); upKey = prefs.getString("key", "");
   loadSeats();
   Serial.printf("\nGBREADY %s %d\n", GB_VERSION, psk.length() ? 1 : 0);
+  esp_ota_img_states_t otaState;
+  const esp_err_t otaStateErr=esp_ota_get_state_partition(esp_ota_get_running_partition(),&otaState);
+  otaPending=otaStateErr==ESP_OK && otaState==ESP_OTA_IMG_PENDING_VERIFY;
+  if (otaPending) Serial.println("GBOTA awaiting Wi-Fi and cart health");
   WiFi.mode(WIFI_STA); WiFi.setHostname("hbnf-gamebridge"); WiFi.config(kIp, kGw, kMask, kGw); WiFi.setAutoReconnect(true);
   WiFi.onEvent(onWiFiEvent);
   if (psk.length()) WiFi.begin(ssid.c_str(), psk.c_str());
@@ -191,6 +209,7 @@ void loop() {
   const bool active = WiFi.status() == WL_CONNECTED && (conn[0] || conn[1]);
   if (WiFi.status() == WL_CONNECTED) net.pump(millis(), active, bridge.ours() && bridge.S.s >= 2);
   else net.reset();
+  acceptOtaWhenHealthy(millis());
   {  // vibration from the cart status (same events as the phone sound and haptics)
     gb::Buzz bz[2]; const uint32_t t = millis();
     if (rumble.step(bridge.S, bridge.ours(), (double)t, bz))
