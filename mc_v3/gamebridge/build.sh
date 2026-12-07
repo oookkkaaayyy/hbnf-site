@@ -4,8 +4,11 @@
 set -euo pipefail; cd "$(dirname "$0")"; A=${ARDUINO_CLI:-arduino-cli}
 U=https://raw.githubusercontent.com/ricardoquesada/esp32-arduino-lib-builder/master/bluepad32_files/package_esp32_bluepad32_index.json
 $A core list | grep -q "esp32-bluepad32:esp32 *4.1.0" || { $A config add board_manager.additional_urls $U || true; $A core update-index; $A core install esp32-bluepad32:esp32@4.1.0; }
-EXTRA=(); [ -n "${GAMEBRIDGE_EXTRA_LDFLAGS:-}" ] && EXTRA+=(--build-property "compiler.c.elf.extra_flags=${GAMEBRIDGE_EXTRA_LDFLAGS}")
-$A compile -b esp32-bluepad32:esp32:esp32:PartitionScheme=min_spiffs,FlashSize=4M "${EXTRA[@]}" --output-dir build gamebridge
+if [ -n "${GAMEBRIDGE_EXTRA_LDFLAGS:-}" ]; then
+  $A compile -b esp32-bluepad32:esp32:esp32:PartitionScheme=min_spiffs,FlashSize=4M --build-property "compiler.c.elf.extra_flags=${GAMEBRIDGE_EXTRA_LDFLAGS}" --output-dir build gamebridge
+else
+  $A compile -b esp32-bluepad32:esp32:esp32:PartitionScheme=min_spiffs,FlashSize=4M --output-dir build gamebridge
+fi
 DATA=${ARDUINO_DIRECTORIES_DATA:-$($A config get directories.data)}; P=$DATA/packages; E=$(ls -d $P/esp32-bluepad32/tools/esptool_py/*/ 2>/dev/null | tail -1 || true)esptool.py
 if [ -f "$E" ]; then ESPTOOL=(python3 "$E"); else ESPTOOL=(python3 -m esptool); fi
 "${ESPTOOL[@]}" --chip esp32 merge_bin -o build/gamebridge_merged.bin --flash_mode dio --flash_freq keep --flash_size 4MB \
