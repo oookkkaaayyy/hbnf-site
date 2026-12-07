@@ -1,8 +1,7 @@
 // iOS application-target candidate, not compiled on an Apple SDK in this pass.
-// Add PhoneLiveCore as a local Swift package dependency. No network code.
+// Xcode compiles the exact package source files directly; no package resolver or network code.
 import SwiftUI
 import AVFoundation
-import PhoneLiveCore
 
 // Fixed-size newest-audio window. No audio-file writes; a contended tap drops its buffer.
 private struct PCMSnapshot:Sendable {let revision:UInt64,epoch:UInt64,endSample:Int64,samples:[Float],receivedAt:TimeInterval}

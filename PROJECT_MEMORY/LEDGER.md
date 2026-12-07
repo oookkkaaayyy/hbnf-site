@@ -39,7 +39,7 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - Builder revert #224/prior Doc, layout150408 restore17 Main/"8. 17 to 8"; SVGv1/#622. Opal opal_backup_pre_<ID>.tgz list for 12-01/02 in LEDGER_ARCHIVE_20261206.md (HBNF Rollbacks). /root/nginx_pre_frame_20261201.tgz; remove hbnf-frame.conf and restart nginx. Archive.
 
 ## 2. Cart
-- iPhone Live PR721 v0.2 offline: 15 scenes, fast path, Swift 23/23; README/Xcode.
+- iPhone Live PR721 v0.2 offline: 15 scenes, fast path, Swift23/23, direct Xcode sources; README.
 ### Live now
 - Opal GL-SFT1200, Elite4D-EXMU matrix512 pin16/under22 pin12, Aux UDP4048; limiter/latency/guest v36 fixed. Brightness255/all off after tests; no online animations, non-restorative live taps or admin/index.html overwrite.
 - g164 GP3/Pong7 (#675); g160 white-edge output guard, g159 layer optimization. Arcade15 games, gesture/guide/challenge/leaderboard/star/push/FX/MOVONE live (Archive 12-02 to 12-05). Dirt Track removed. g161 rebuild not byte-identical (scripts/firmware/rebuild_cart_fw.sh).
