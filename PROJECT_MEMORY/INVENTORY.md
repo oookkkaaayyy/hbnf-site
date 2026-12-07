@@ -451,3 +451,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-07 12:10 PT acceptance receipt: Controller2 one-Home connect ~3s; both controller seats and cart proxy remained connected 24s; OTA `valid`, IDs retained, rollback counter0, drop0. Matrix visible after owner data-wire reseat. No new binary/config.
 
 - 2026-12-07 13:08 PST: `mc_v3/tests/arcade_polling_test.mjs` executes extracted production poll functions against slow/single-flight/failing/success responses; passes in Node. Arcade `play/index.html` source now requests `arcade.js?v=142`. Scoped fix not yet installed; previous source v141 remains rollback target. Router diagnostics must target Opal `192.168.77.1` (not `.2`).
+
+- 2026-12-07 13:12 PST: deployed Arcade assets on Opal `192.168.77.1`: `/www/mission-control-local/arcade.js` SHA256 `4d7284dd73b98394cc6e7dce2464f3d6e17f17b0178c0560b7d45d962ab013e2`; `/www/mission-control-local/play/index.html` SHA256 `0f0003a39251bcec5c21ec659ac7ad64f2f5bfabb1e4f67edcac2d98d32f7a68`; cache token v142. Rollback copies and hashes: `/root/cart-arcade-rollback-20261207-eaed3d7/`. Relay `control.hbnightflyers.com` was not changed.
