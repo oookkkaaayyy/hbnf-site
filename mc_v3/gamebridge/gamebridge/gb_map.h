@@ -47,7 +47,7 @@ inline double clampd(double v, double lo, double hi) { return v < lo ? lo : v > 
 // Per-player state, reset at the start of every play (JS: st.pid!==playId).
 struct St {
   int pid = -1;
-  double pos = 15.5; int col = 3, aim = 20, pw = 40;
+  double pos = 15.5; int col = 3, aim = 20, pw = 12;
   int t = -9999; double ts = 0;
   int h = -9;  // tetris/four horizontal: -9 = unset, 0 none, -1 left, 1 right
   double hn = 0, dn = 0, an = 0, pn = 0; int ah = 0, pu = 0;
