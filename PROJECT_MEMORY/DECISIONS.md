@@ -363,3 +363,14 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 ## 2026-12-07 Cart Arcade controller handoff
 - Owner direction: “Build the next one AND develop a COMPLETE handoff for Claude ... ensures it is fully up to speed and able to access ANY/EVERY RELEVANT FILE”; preserve access to all accomplishments over the prior 3–4 days. Earlier same-turn instruction remains: do not install while Andrew is leaving. Built GameBridge r4 candidate only; not installed. Elite pause firmware must not install until its matching base builds and both sides are integrated.
+
+2026-12-06 PT | Cart iPhone Live | Andrew: "Let's build it. Must be done here in regular chat, not Work or Codex." Claude to take over after usage reset; complete all feasible regular-chat work, preserve scoped/completed work, files and retrieval instructions. Preview-only first pass, no physical/live release or payment acceptance implied. | Andrew
+2026-12-07 PT | Cart iPhone Live | Andrew requests comparison with current build, research for musical layers/nuance/novelty and real visual examples; declines further manual Xcode troubleshooting and plans Claude continuation. No live install approval. | Andrew
+2026-12-07 PT | Cart iPhone Live | Andrew explicitly rejects fixed per-instrument overlays (blue bass band, hi-hat zigzag, expanding circles): retain cohesive selected animation, expand distinct variety, no perceptible lag. | Andrew
+2026-12-07 PT | Cart iPhone Live | Andrew requires at least full existing animation scope/variety, allows better replacements, ideally expands range with phone headroom. Latency must not regress. | Andrew
+2026-12-07 PT | Cart iPhone Live | Andrew requests broad option exploration before committing to current iPhone music architecture, including non-music applications using existing hardware. Research only. | Andrew
+2026-12-07 PT | Cart exploratory direction | Andrew prioritizes controller-accessible social interaction, not participant phone requirement; low interest in personalized celebrations/disc-flight visualization; strong interest in shareable throw-analysis replay and Matrix data mode. Research only. | Andrew
+2026-12-07 PT | Cart throw analysis | Andrew owns TechDiscs; form feedback #1 HBNF request. Prioritize accurate form + speed/spin on ordinary on-course throws; daytime-only acceptable, night preferred if reliable; fully exclude speculative/unreliable metrics. | Andrew
+2026-12-07 PT | Cart music + throw | Andrew directs independent work in both lanes before reporting; preserve durable cross-client continuity. | Andrew
+
+2026-12-07 19:55 PT | Cart new lanes | Andrew directs regular Claude (not Claude Code), asks whether to separate the lanes, and grants access to all relevant Mac files/accounts/apps; independent scoped execution, no new cost, external communication or unnecessary usage. | Andrew
