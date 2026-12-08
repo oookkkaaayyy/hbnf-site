@@ -356,3 +356,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 PT | Cart music + throw | Andrew directs independent development in both lanes through productive completion before reporting; preserve accessible/reviewable/revisable durable source and records. | Andrew
 
 2026-12-07 | Owner | Trace Controller 2 D-pad through raw input, seat mapping, menu-event creation and browser consumption; fix the first proven defect only, preserve Controller 1 and network/pairing state | Andrew
+
+2026-12-07 | Owner evidence | After OTA, Controller 1 dropped when Controller 2 connected; Controller 1 reconnected after one Home press (~8s). Both could then navigate; Controller 2 played Putting, but game exited without intentional input and Matrix returned to idle animation. Menu lag remains noticeable. | Andrew

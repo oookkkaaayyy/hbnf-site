@@ -469,3 +469,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-07 both-seat menu firmware candidate: `mc_v3/gamebridge/bluepad32/artifacts/gb8-menu-both-seats-20261207/` stores OTA/merged candidate, SHA256SUMS, build instructions, stable gb8 rollback and installed-r2 rollback. OTA SHA256 `a01f433aeeddc7c181dddb172f0aa578667637142305c691de5586f34bb8e303`; source `3d1a98f`.
 
 - 2026-12-07 installed both-seat GameBridge menu candidate: OTA upload HTTP 200, post-OTA `ota:stable`, boot nonce 3604963876, pairing IDs retained. Physical acceptance and controller reconnection pending; rollback binaries are in `gb8-menu-both-seats-20261207/`.
+
+- 2026-12-07 physical follow-up for both-seat firmware: C1 reconnects after one Home press in ~8s following C2 connection; both navigated menu; C2 played Putting; game exited unexpectedly once and Matrix returned to idle. HTTP paths healthy during checks; hold-A power comparison and cause of earlier game exit remain unverified.
