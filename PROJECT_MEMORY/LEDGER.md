@@ -40,7 +40,7 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - Builder revert #224/prior Doc, layout150408 restore17 Main/"8. 17 to 8"; SVGv1/#622. Opal opal_backup_pre_<ID>.tgz list for 12-01/02 in LEDGER_ARCHIVE_20261206.md (HBNF Rollbacks). /root/nginx_pre_frame_20261201.tgz; remove hbnf-frame.conf and restart nginx. Archive.
 
 ## 2. Cart
-- 2026-12-07: continuity gaps in BACKLOG; no implementation.
+- 2026-12-07: owner scope clarified in BACKLOG; no release.
 ### Live now
 - Handoff closeout receipt PR #751 merged to main as `3c68fd404644adf4a2af4207ff437fc5a3c13bdd`; PROJECT_MEMORY check 869 and Layout guard 660 passed. Drive Cart STATE appended and retrieved with PR #750 outcome.
 - PR #750 merged 2026-12-07 PT as `6022c7683b5b100df1fd68b8fe3206863528d016`; PROJECT_MEMORY check and automatic layout guard both passed. Candidate sources, r4 and rollback binaries, hashes, build limits, Claude handoff and 214-commit index are now on main. No deployment/install; physical acceptance pending.
