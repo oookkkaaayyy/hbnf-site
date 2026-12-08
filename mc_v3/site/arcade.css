@@ -294,3 +294,13 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
  }
 }
 /* ios12-preview-layout:end */
+
+/* Arcade-only guide readability: do not depend on collapsed inline whitespace. */
+.guide .guide-label{margin:.2em 0 0;font-weight:700;font-size:max(.8em,12px);color:var(--muted)}
+.guide .gc b,.guide .gr b{display:block;margin-bottom:.15em;line-height:1.3}
+.guide .gc,.guide .gr{line-height:1.4;word-break:normal;overflow-wrap:break-word;align-items:flex-start}
+.guide .gc svg,.guide .gr i{align-self:center}
+.guide .gr i[hidden]{display:none}
+.guide .gtab{grid-template-columns:minmax(0,1fr);gap:.45em;padding:.55em .65em}
+@media(min-width:540px){.guide .gtab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hud .putt-wind{flex:0 0 100%;font-size:max(.82em,12px);color:#e6d6bd;line-height:1.3}

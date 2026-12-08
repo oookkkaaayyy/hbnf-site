@@ -53,5 +53,7 @@ extern "C" {
 __attribute__((export_name("arg"))) char* arg(int i){ return Q[i]->s; }
 __attribute__((export_name("clear"))) void clearArgs(){ for(int i=0;i<9;i++) memset(Q[i]->s,0,sizeof(Q[i]->s)); }
 __attribute__((export_name("cmd"))) const char* cmd(uint32_t cid,uint32_t now){ nowMs=now; handle(cid,now); hbnfGameStatus(cid,statusBuf,sizeof(statusBuf)); return statusBuf; }
+// Phone HUD reads actual game state, not the ambiguous 3-pixel wind arrow.
+__attribute__((export_name("putt_wind"))) int puttWind(){ return hbnfGSt==3&&hbnfGameId==20&&hbnfPutt&&hbnfGame==hbnfPutt?hbnfPutt->wind():127; }
 __attribute__((export_name("frame"))) uint8_t* frame(uint32_t now){ nowMs=now; if(!hbnfGameWanted()||!hbnfGameCompose(255)) for(int i=0;i<32*16;i++){ fb[i*4]=fb[i*4+1]=fb[i*4+2]=0; fb[i*4+3]=255; } return fb; }
 }

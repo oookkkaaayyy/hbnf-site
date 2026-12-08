@@ -204,3 +204,5 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | iPad mini Cart tray route fix | `mc_v3/site/me.js` CARTURL host selection; focused test `mc_v3/tests/cart_tray_route.mjs`; branch `codex/ipad-mini-cart-tray-20261207` | Not deployed; awaiting release checks and actual iPad preview acceptance. Rollback by reverting its PR.
 
 | Opal Wi-Fi and hotspot continuation | `PROJECT_MEMORY/OPAL_NETWORK_ACCEPTANCE_HANDOFF_20261207.md` | Read-only evidence at 2026-12-07 19:38 PT; no change. Current stable config and rollback preserved; automatic hotspot failover remains unresolved.
+| Arcade phone quality candidate and regression tests | private hbnf-site | PR #737; mc_v3/tests/arcade_phone_quality.py and mc_v3/tests/arcade_wind_engine.mjs, source/asset paths in INVENTORY | 2026-12-07 | Git; exact previous engine at 1fc65fc6 | no live changes; rollback previous assets, existing publisher backup |
+

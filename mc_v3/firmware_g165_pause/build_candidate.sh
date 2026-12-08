@@ -14,6 +14,7 @@ mkdir -p "$PACKAGES" "$OUT/source"
 rsync -a --exclude='.git' --exclude='.pio' --exclude='.cache' "$SOURCE_ROOT/" "$OUT/source/"
 cp "$ROOT/mc_v3/firmware_g165_pause/source/g165.cpp" "$OUT/source/usermods/hbnf_foundation_v1/usermod_hbnf_foundation_v1.cpp"
 cp "$ROOT/mc_v3/firmware_g165_pause/source/g164_games.h" "$OUT/source/usermods/hbnf_foundation_v1/hbnf_games.h"
+python3 "$ROOT/mc_v3/firmware_g165_pause/apply_putt_wind.py" "$OUT/source/usermods/hbnf_foundation_v1/hbnf_games.h"
 cp "$ROOT/mc_v3/firmware_g165_pause/source/hbnf_game_pause.h" "$OUT/source/usermods/hbnf_foundation_v1/hbnf_game_pause.h"
 python3 - "$OUT/source/platformio.ini" "$OUT/build-cache" <<'PY'
 from pathlib import Path

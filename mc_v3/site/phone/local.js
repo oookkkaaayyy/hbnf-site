@@ -15,7 +15,7 @@ function tick(){requestAnimationFrame(tick);if(!X||holdAt)return;var n=Date.now(
 /* the device id lives in a server-set cookie so it survives Safari storage cleanup */
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
 var L=window.__arcadeLocal={device:null,
- send:function(o,id,q){cmd(o,id,q)},status:function(id){return cmd('st',id)},pad:function(){return document.getElementById('stage')},
+ send:function(o,id,q){cmd(o,id,q)},status:function(id){var s=cmd('st',id);if(s&&s.s===3&&s.g===20&&X&&typeof X.putt_wind==='function'){var w=X.putt_wind();if(w>=-4&&w<=4)s.wind=w}return s},pad:function(){return document.getElementById('stage')},
  pause:function(on){if(on&&!holdAt)holdAt=Date.now();else if(!on&&holdAt){T0+=Date.now()-holdAt;holdAt=0}},
  saved:function(){if(window.HBMe)window.HBMe.refresh()},debug:function(){return img.data}};
 window.addEventListener('resize',size);window.addEventListener('orientationchange',function(){setTimeout(size,250)});

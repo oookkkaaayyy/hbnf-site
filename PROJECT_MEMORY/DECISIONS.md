@@ -378,3 +378,10 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 | Owner | Add the iPad mini Cart tray failing to populate when opened from the Arcade screen to the Cart repair scope | Andrew
 
 2026-12-07 | Owner | iPad mini dropped HBNF-Cart Wi-Fi 4–5 times in under an hour at the course; Opal repeatedly failed to auto-connect the phone hotspot, which eventually connected after repeated Repeater attempts. Preserve prior solution and diagnose only to prevent recurrence. | Andrew
+2026-12-07 01:42 PT | Arcade phone quality | Andrew reports taps one target below, Putting wind absent, awkward English/spacing (Tron and other guides). Requires no disruption to controller recovery. | Andrew
+2026-12-07 PT | Arcade phone quality | Andrew approved independent UI-only implementation in regular ChatGPT to minimize further Codex usage, with coordinated gated release and actual-device acceptance. No firmware/network change. | Andrew
+2026-12-07 | Arcade phone quality | Andrew reports subsequent phone test taps are accurate; earlier offset occurred farther from Opal on HBNF-Cart and persisted after returning nearby. Asks about Terminal deployment without diverting controller Codex. | Andrew
+2026-12-07 | Arcade quality | Andrew asks for the next practical step toward direct Terminal publication without diverting the controller Codex session. No firmware scope. | Andrew
+
+
+2026-12-08 PT | Owner | Complete all feasible regular-chat engineering and guarded installation where accessible; preserve exact Claude handoff, minimal manual work. | Andrew
