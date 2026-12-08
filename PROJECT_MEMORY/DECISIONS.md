@@ -358,3 +358,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 | Owner | Trace Controller 2 D-pad through raw input, seat mapping, menu-event creation and browser consumption; fix the first proven defect only, preserve Controller 1 and network/pairing state | Andrew
 
 2026-12-07 | Owner evidence | After OTA, Controller 1 dropped when Controller 2 connected; Controller 1 reconnected after one Home press (~8s). Both could then navigate; Controller 2 played Putting, but game exited without intentional input and Matrix returned to idle animation. Menu lag remains noticeable. | Andrew
+
+2026-12-07 | Owner | Reports Controller 2 can navigate/select a game but cannot control gameplay; Controller 1 was required. Requests firmware correction and update ASAP with no unnecessary work. | Andrew

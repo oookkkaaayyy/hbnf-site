@@ -17,5 +17,7 @@ int main() {
   ck(l.out.n == 1 && !strcmp(l.out.q[0].o, "ready"), "lobby: Plus marks ready once");
   gb::Bridge o; gb::Status os; os.s = 3; os.g = 5; os.me = -1; o.status(os); gb::Snap y[2]; o.frame(c, y, 0); y[0].b[0] = true; o.frame(c, y, 16);
   ck(o.out.n == 0, "someone else's game (me=-1): controllers send nothing");
+  gb::Bridge solo; gb::Status ss; ss.s = 3; ss.n = 1; ss.me = 0; solo.status(ss); gb::Snap a[2]; solo.frame(c, a, 0); a[1].b[16] = true; solo.frame(c, a, 16);
+  ck(solo.out.n == 1 && !strcmp(solo.out.q[0].o, "exit") && solo.out.q[0].who == 0, "either controller routes single-player controls through player 1");
   printf("%s\n", f ? "LOGIC FAIL" : "LOGIC PASS"); return f;
 }

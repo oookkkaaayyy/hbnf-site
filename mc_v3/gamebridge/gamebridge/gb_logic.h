@@ -61,8 +61,8 @@ struct Bridge {
     for (int seat = 0; seat < 2; seat++) {
       if (!conn[seat]) { had[seat] = false; continue; }
       const Snap& c = snap[seat]; const Snap p = had[seat] ? prev[seat] : c; prev[seat] = c; had[seat] = true;
-      // In a one-player game the lowest connected controller plays; in a two-player game seat = slot.
-      int slot = two ? seat : ((seat == 0 || !conn[0]) ? 0 : -1);
+      // Either connected controller can play a one-player game; two-player games keep fixed seats.
+      int slot = two ? seat : 0;
       if (slot < 0 || !ours()) continue;
       auto e = [&](int i) { return c.b[i] && !p.b[i]; };
       if (e(16)) { out.push((uint8_t)slot, "exit", ""); continue; }  // Home leaves the game
