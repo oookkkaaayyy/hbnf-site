@@ -1,0 +1,163 @@
+{
+  "kind": "synthetic calibration and pose tests only",
+  "total": 19,
+  "passed": 19,
+  "results": [
+    {
+      "name": "perspective fit independent checks",
+      "pass": true
+    },
+    {
+      "name": "known world point",
+      "pass": true
+    },
+    {
+      "name": "out-of-hull rejection",
+      "pass": true
+    },
+    {
+      "name": "duplicate check rejection",
+      "pass": true
+    },
+    {
+      "name": "bad check geometry rejection",
+      "pass": true
+    },
+    {
+      "name": "collinear fit rejection",
+      "pass": true
+    },
+    {
+      "name": "uncertain reference rejection",
+      "pass": true
+    },
+    {
+      "name": "calibration alone cannot verify flight plane",
+      "pass": true
+    },
+    {
+      "name": "outside calibrated area rejection",
+      "pass": true
+    },
+    {
+      "name": "perspective-corrected speed",
+      "pass": true
+    },
+    {
+      "name": "image aspect and origin correction",
+      "pass": true
+    },
+    {
+      "name": "drops low-confidence invalid joints",
+      "pass": true
+    },
+    {
+      "name": "candidate reachback and ankle settling",
+      "pass": true
+    },
+    {
+      "name": "rear view withheld",
+      "pass": true
+    },
+    {
+      "name": "occluded arm withheld",
+      "pass": true
+    },
+    {
+      "name": "stationary wrist not reachback",
+      "pass": true
+    },
+    {
+      "name": "stationary ankle not plant",
+      "pass": true
+    },
+    {
+      "name": "dropped timestamp window withheld",
+      "pass": true
+    },
+    {
+      "name": "left-hand mirrored trajectory",
+      "pass": true
+    }
+  ],
+  "example": {
+    "calibration": {
+      "status": "research-only",
+      "h": [
+        1.0125535300807056,
+        -0.11728032478020388,
+        -0.07779082971706863,
+        0.008187201846818266,
+        1.0143424307027344,
+        -0.01894288051648686,
+        -0.058414843257365685,
+        -0.01976051077548866
+      ],
+      "imageNorm": {
+        "x": 480.056140332874,
+        "y": 292.2288178732012,
+        "s": 0.006144465503283523
+      },
+      "worldNorm": {
+        "x": 1.52,
+        "y": 1.16,
+        "s": 0.860026145192227
+      },
+      "imageHull": [
+        {
+          "x": 240,
+          "y": 120
+        },
+        {
+          "x": 669.5278969957081,
+          "y": 141.63090128755366
+        },
+        {
+          "x": 691.358024691358,
+          "y": 399.17695473251024
+        },
+        {
+          "x": 285.7142857142857,
+          "y": 419.04761904761904
+        }
+      ],
+      "planeVerified": false,
+      "maxCheckErrorMeters": 4.440892098500626e-16,
+      "maxFitErrorMeters": 2.220446049250313e-16,
+      "scaleRelativeError": 0.005000000000000444,
+      "fitCount": 5,
+      "checkCount": 4
+    },
+    "phases": {
+      "status": "research-only",
+      "reachback": {
+        "status": "research-only",
+        "value": 0.6699999999999999,
+        "unit": "seconds",
+        "evidence": {
+          "source": "maximum projected shoulder-wrist separation opposite throw direction",
+          "interval": [
+            0.6599999999999999,
+            0.6799999999999999
+          ],
+          "notFull3D": true
+        }
+      },
+      "ankleSettling": {
+        "status": "research-only",
+        "value": 0.83,
+        "unit": "seconds",
+        "evidence": {
+          "source": "visible ankle movement settling",
+          "interval": [
+            0.8200000000000001,
+            0.84
+          ],
+          "notGroundContact": true
+        }
+      },
+      "publicMetrics": {},
+      "coaching": []
+    }
+  }
+}

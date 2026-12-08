@@ -188,4 +188,21 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Notes | PROJECT_MEMORY/ONEOFF_END_20261205.md |
 
 | PROJECT_MEMORY PR check | hbnf-site scripts/memory_check.cjs, run by .github/workflows/memory-check.yml on every PR to main | rollback: revert the PR |
+
+## 2026-12-07 GameBridge r4 pause candidate and complete handoff
+| What | Where | Rollback / status |
+|---|---|---|
+| Elite pause source | Repo `mc_v3/firmware_g165_pause/source/g165.cpp`, `g164_games.h`, `hbnf_game_pause.h`; hashes in `PROJECT_MEMORY/INVENTORY.md`. | Candidate source only; link failed against current base; no Elite candidate image. g164 rollback binary in same `source/` directory. |
+| Elite build attempt/repro | Repo `mc_v3/firmware_g165_pause/BUILD.md`, `build_candidate.sh`; temp output `/tmp/hbnf-g165-build-src-20261207`, packages `/tmp/hbnf-pio-packages-20261207`; current source root `/Users/andrew/local-roots/work/g102_s57` (local, dirty, not suitable baseline). | No flashing; candidate overflow +5956 bytes IRAM, unchanged g164 +5236 bytes. |
+| GameBridge r4 candidate | Repo `mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/`, OTA SHA256 `47a95f1c82f29d8d74a9ba23176b160128122a5480ca3a4b543d9f6d5b08d024`, merged SHA256 `533bd4805a245bce7530bab870335c9bc343cf9ab250a5596146b4881f93645e`. | Not installed; immediate r3 OTA rollback `80ec69820562d96d26915327465111195b3ed1db4df03976aac18b6ec144d57c`; r2 and stable-seq also packaged. |
+| Claude complete handoff | `PROJECT_MEMORY/CLAUDE_HANDOFF_CART_20261207.md`, `PROJECT_MEMORY/handoffs/NEXT_SESSION.md`; all work since Dec4 indexed in `MAIN_CHANGE_INDEX_20261204_07.md` (214 commits). | History is accessible from private `oookkkaaayyy/hbnf-site`; current live state remains in LEDGER. |
+
+| PR #750 merged | Private GitHub `oookkkaaayyy/hbnf-site` main commit `6022c7683b5b100df1fd68b8fe3206863528d016`; workflow PROJECT_MEMORY 868 PASS; Layout guard 659 PASS. Candidate, handoff and index in the rows above. | Not deployed/installed; physical acceptance pending. |
+
+| PR #751 closeout receipt | Private GitHub `oookkkaaayyy/hbnf-site` main commit `3c68fd404644adf4a2af4207ff437fc5a3c13bdd`; checks 869 and 660 pass. Drive Cart STATE readback includes PR #750 build outcome and exact next action. | No firmware or website install. |
+
+| iPad mini Cart tray route fix | `mc_v3/site/me.js` CARTURL host selection; focused test `mc_v3/tests/cart_tray_route.mjs`; branch `codex/ipad-mini-cart-tray-20261207` | Not deployed; awaiting release checks and actual iPad preview acceptance. Rollback by reverting its PR.
+
+| Opal Wi-Fi and hotspot continuation | `PROJECT_MEMORY/OPAL_NETWORK_ACCEPTANCE_HANDOFF_20261207.md` | Read-only evidence at 2026-12-07 19:38 PT; no change. Current stable config and rollback preserved; automatic hotspot failover remains unresolved.
 | Arcade phone quality candidate and regression tests | private hbnf-site | PR #737; mc_v3/tests/arcade_phone_quality.py and mc_v3/tests/arcade_wind_engine.mjs, source/asset paths in INVENTORY | 2026-12-07 | Git; exact previous engine at 1fc65fc6 | no live changes; rollback previous assets, existing publisher backup |
+

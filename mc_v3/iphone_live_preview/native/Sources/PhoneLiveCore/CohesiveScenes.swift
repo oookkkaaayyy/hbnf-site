@@ -1,0 +1,165 @@
+import Foundation
+
+// A fast, causal spectral-energy proxy, not kick/snare/hat source separation.
+// Input is a contiguous mono PCM block with an actual end timestamp in seconds.
+public struct AttackFrame: Sendable {
+    public let low, mid, high: Double
+    public static let zero = AttackFrame(low: 0, mid: 0, high: 0)
+    public init(low: Double, mid: Double, high: Double) { self.low = low; self.mid = mid; self.high = high }
+}
+private func unit(_ x: Double) -> Double { x.isFinite ? min(1,max(0,x)) : 0 }
+public final class FastAttackReader {
+    private var low = 0.0, highLP = 0.0, lastEnd: Double?, lastRate: Double?
+    private var floor = [0.008,0.008,0.008], prior = [0.0,0,0], pulse = [0.0,0,0]
+    private var primed = false
+    public init() {}
+    public func reset() { low=0; highLP=0; lastEnd=nil; lastRate=nil; floor=[0.008,0.008,0.008]; prior=[0,0,0]; pulse=[0,0,0]; primed=false }
+    public func push(_ pcm: [Float], rate: Double, end: Double) throws -> AttackFrame {
+        guard rate.isFinite, (8000...192000).contains(rate), end.isFinite, !pcm.isEmpty, Double(pcm.count)/rate <= 0.06, pcm.allSatisfy({$0.isFinite}) else { reset(); throw CoreError.invalidSamples }
+        let dt=Double(pcm.count)/rate
+        if let t=lastEnd {
+            guard end>t else { reset(); throw CoreError.invalidClock }
+            if abs(end-t-dt)>max(0.004,2/rate) || lastRate != rate { reset() }
+        }
+        lastEnd=end; lastRate=rate
+        let a=1-exp(-2*Double.pi*180/rate), b=1-exp(-2*Double.pi*2200/rate)
+        var power=[0.0,0,0]
+        for x in pcm {
+            let s=Double(min(1,max(-1,x))); low += a*(s-low); highLP += b*(s-highLP)
+            let bands=[low,highLP-low,s-highLP]
+            for j in 0..<3 { power[j]+=bands[j]*bands[j] }
+        }
+        for j in 0..<3 {
+            let level=sqrt(power[j]/Double(pcm.count)), baseline=max(0.008,floor[j])
+            let rise=level-prior[j], event=primed && level>0.012 && rise>max(0.008,baseline*0.55) ? unit(rise/(baseline*10)) : 0
+            pulse[j]=max(event,pulse[j]*exp(-dt/(j==0 ? 0.095:0.055)))
+            floor[j] += (level-floor[j])*(1-exp(-dt/(level>floor[j] ? 0.65:1.8)))
+            prior[j]=level
+        }
+        primed=true
+        return AttackFrame(low:pulse[0],mid:pulse[1],high:pulse[2])
+    }
+}
+
+// The three v0.1 looks are retained as explicit baselines. Each new scene is
+// a single material/geometry, with distinct mappings; no common instrument overlay.
+public enum SceneChoice: String, CaseIterable, Sendable {
+    case flow, prism, orbit, ribbon, vortex, cells, lattice, topography, caustic, canopy, shards, diffraction, dunes, filament, ink
+    public var legacy: Pattern? { switch self {case .flow:return .flow;case .prism:return .prism;case .orbit:return .orbit;default:return nil} }
+}
+public final class CohesiveRenderer {
+    private let baseline=FrameRenderer()
+    private var clock=0.0, last:Double?, prior:SceneChoice?, toneX=0.0,toneY=0.0
+    private var coords=[(Double,Double)]()
+    public init(){for y in 0..<16 {for x in 0..<32 {coords.append(((Double(x)+0.5-16)/16,(Double(y)+0.5-8)/8))}}}
+    public func frame(_ f:MusicFrame, attack:AttackFrame = .zero, time t:Double, controls c:Controls=Controls(), scene:SceneChoice = .ribbon)throws->[UInt8] {
+        guard t.isFinite,f.levels.count==4,last.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
+        let dt=last.map{min(0.1,t-$0)} ?? 0;last=t
+        let e=unit(c.energy),v=unit(c.variation),m=unit(c.motion),l=f.levels.map(unit)
+        // Motion exclusively sets the autonomous clock. Energy scales musical
+        // deformation and brightness; variation alters each native geometry.
+        clock += dt*m*(0.28+0.8*unit(f.energy))
+        if prior != scene {prior=scene; toneX=0;toneY=0}
+        if let p=scene.legacy {var legacy=c;legacy.pattern=p;return try baseline.frame(f,time:t,controls:legacy)}
+        let a=unit(attack.low),b=unit(attack.mid),h=unit(attack.high),pulse=unit(f.pulse)
+        let bass=l[0],body=l[1],lead=l[2],air=l[3],cent=unit(f.centroidHz/5500),noise=unit(f.flatness),nov=unit(f.spectralFlux)
+        let peak=max(a,max(b,h)), active=(f.active || peak>0.08) ? 1.0:0.0, strength=max(unit(f.energy),peak*0.55),z=clock
+        let chroma=f.chroma.count==12 ? f.chroma.map(unit):Array(repeating:0.0,count:12)
+        let tx=(0..<12).reduce(0.0){$0+chroma[$1]*cos(Double($1)*Double.pi/6)},ty=(0..<12).reduce(0.0){$0+chroma[$1]*sin(Double($1)*Double.pi/6)}
+        let alpha=dt==0 ? 1:1-exp(-dt/0.45);toneX+=(tx-toneX)*alpha;toneY+=(ty-toneY)*alpha
+        let phase=f.tempoConfidence>=0.8 && f.bpm>0 && f.active ? unit(f.phase):0
+        let pressure=e*active*(0.45*bass+0.35*a+0.2*pulse), snap=e*active*b, grain=e*active*(0.65*h+0.35*air)
+        let shape=e*active*lead, flow=e*active*body
+        var rgb=[UInt8]();rgb.reserveCapacity(1536)
+        for (u0,w0) in coords {
+            var u=u0,w=w0,d=0.0,hue=0.0,sat=0.86
+            let r=hypot(u,w),angle=atan2(w,u),s=sin(z)
+            switch scene {
+            case .ribbon:
+                let center=0.36*sin(u*(2.8+2*v)+z)+0.22*shape*sin(u*6-z*0.6)
+                let width=0.12+0.16*pressure+0.04*flow
+                d=exp(-pow((w-center-snap*0.10*sin(u*7))/width,2))*(0.72+0.28*cos(u*4+z+grain*1.4));hue=0.52+0.19*u+0.09*flow
+            case .vortex:
+                let radius=r/(0.76+0.22*pressure),twist=angle+(2.2+2*v+shape)*radius+z*(1+flow*0.4)
+                d=pow(0.5+0.5*cos(twist*(2+floor(3*v))+snap*sin(radius*7)),5)*exp(-pow((radius-0.62)/0.52,2));hue=0.74+0.21*radius+0.08*cent
+            case .cells:
+                var n=0.0
+                for j in 0..<4 {let p=Double(j),cx=0.52*cos(z*(0.6+0.13*p)+p*1.57),cy=0.47*sin(z*(0.75+0.1*p)+p*2.1);n+=(0.045+0.055*pressure)/(0.035+pow(u-cx*(1+shape*0.25),2)+pow(w-cy,2))}
+                let boundary=0.75+v*0.33+snap*0.10;d=exp(-pow((n-boundary)*(2.5+grain),2))*0.9;hue=0.08+0.25*unit(n/2)+0.07*shape
+            case .lattice:
+                u += 0.13*shape*sin(w*6+z);w += 0.12*snap*sin(u*5)
+                let scale=3.5+4*v+pressure*1.4,x=abs(sin((u+w*0.65)*scale+z*0.7)),y=abs(sin((u-w*0.65)*scale-z*0.4))
+                d=pow(max(x,y),13)*(0.25+0.75*exp(-r*r*0.9));hue=0.10+0.12*x+0.2*shape
+            case .topography:
+                let height=0.54*cos(u*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)
+                d=pow(0.5+0.5*cos(height*(10+12*v)+snap*1.5),9)*exp(-r*r*0.35);hue=0.32+0.26*height+0.1*cent
+            case .caustic:
+                let x=u+0.25*sin(w*4+z+shape),y=w+0.24*sin(u*4-z+flow)
+                let ca=sin(x*(5+4*v)+z)+cos(y*(6+2*v)-z*0.8)+0.6*cos((x+y)*6+pressure*2+snap)
+                d=pow(unit(0.6-abs(ca)*0.43),2)*2.5*exp(-r*r*0.25);hue=0.47+0.14*sin(ca)+0.12*grain
+            case .canopy:
+                let root=(w+1)/2,branch=sin(u*(5+5*v)/(0.5+root)+z+shape*root*2)
+                let width=0.10+pressure*0.09+grain*0.025
+                d=exp(-pow(branch/width,2))*pow(unit(root),0.7)*exp(-pow((u-0.1*s)/(0.6+0.18*flow),4));hue=0.25+0.16*root+0.07*shape
+            case .shards:
+                let theta=angle+z*0.18+0.35*shape*r, count=4+floor(v*5),sector=abs(sin(theta*count/2))
+                let length=0.45+0.24*pressure+0.13*sin(theta*count+z)+snap*0.08
+                d=exp(-pow((r-length)/0.16,2))*pow(1-sector,3+grain*3);hue=0.02+0.20*unit(r)+0.12*cent
+            case .diffraction:
+                let separation=0.35+0.22*flow, p=hypot(u-separation,w),q=hypot(u+separation,w)
+                let waves=0.5+0.5*cos((p-q)*(9+9*v)+z+shape*2+snap*sin(w*6))
+                d=pow(waves,7)*exp(-pow((r-0.35-pressure*0.25)/0.65,2));hue=0.64+0.20*waves+0.06*grain
+            case .dunes:
+                let y=w-0.22*sin(u*3-z+shape*2)-0.11*sin(u*8+z+snap)
+                d=pow(0.5+0.5*cos(y*(10+v*8)+z*(0.5+flow)),7)*exp(-pow((w+0.24)/(0.55+pressure*0.22),2));hue=0.04+0.12*y+0.09*cent
+            case .filament:
+                let bend=0.14*sin(u*2.5+z+shape), gap=0.30+0.18*pressure
+                let twist=u*(3+v*4)+z+snap*0.5, line=abs(abs(w-bend)-abs(gap*sin(twist)))
+                d=exp(-pow(line/(0.095+0.025*grain),2))*exp(-u*u*0.6);hue=0.81+0.13*sin(twist)*sin(w*5)+0.08*flow
+            case .ink:
+                let x=u*(1.7+v)+0.35*sin(w*4+z+shape),y=w*(1.9+v)+0.25*cos(u*4-z)
+                let field=sin(x*3+y)+sin(y*3-x+pressure*1.8)+0.35*cos(x*y*2+snap)
+                d=pow(unit((field+0.6)/2.5),2.6)*exp(-r*r*0.38);hue=0.92+0.16*field+0.05*grain;sat=0.92
+            default: break
+            }
+            // Musical structure changes the scene's own palette and material.
+            // No separate shapes or global flash. The preview cap is not an electrical limiter.
+            hue += 0.045*toneX+0.03*toneY+0.025*phase+0.025*noise
+            let value=unit(d)*(0.04+0.50*e)*(0.10+active*(0.12+0.65*strength+0.13*nov))
+            let hh=(hue-floor(hue))*6,i=Int(hh),ff=hh-Double(i),p=value*(1-sat),q=value*(1-sat*ff),tt=value*(1-sat*(1-ff))
+            let color=[(value,tt,p),(q,value,p),(p,value,tt),(p,q,value),(tt,p,value),(value,p,q)][min(5,max(0,i))]
+            rgb += [UInt8((unit(color.0)*255).rounded()),UInt8((unit(color.1)*255).rounded()),UInt8((unit(color.2)*255).rounded())]
+        }
+        return rgb
+    }
+}
+
+/// Processes only newly arrived audio in a bounded 2048-sample snapshot.
+/// A slow FFT is refreshed about every 33ms; fast envelopes update in <=10ms
+/// contiguous blocks. No sockets or hardware clocks. Caller owns one serial queue.
+public struct StreamMusic: Sendable {
+    public let music: MusicFrame, attack: AttackFrame, slowUpdated: Bool, discontinuity: Bool
+}
+public final class StreamMusicProcessor {
+    private let analyzer=AudioAnalyzer(), reader=MusicReader(), fast=FastAttackReader()
+    private var lastEnd:Int64?, lastRate:Double?, lastSlow:Double?, music:MusicFrame?
+    public init() {}
+    public func reset(){analyzer.reset();reader.reset();fast.reset();lastEnd=nil;lastRate=nil;lastSlow=nil;music=nil}
+    public func ingest(window:[Float], rate:Double, endSample:Int64, discontinuity:Bool=false)throws->StreamMusic? {
+        guard window.count==AudioAnalyzer.size,rate.isFinite,(8000...192000).contains(rate),endSample>=Int64(window.count),window.allSatisfy({$0.isFinite}) else{reset();throw CoreError.invalidSamples}
+        if discontinuity || lastRate != nil && lastRate != rate {reset()}
+        if let old=lastEnd, endSample<old {reset();throw CoreError.invalidClock}
+        if lastEnd==endSample{return nil}
+        let gap=lastEnd.map{endSample-$0>Int64(window.count)} ?? true
+        if gap{reset()}
+        // On discontinuity, do not play a burst of older onset events.
+        let chunk=max(1,Int(rate/100)),count=lastEnd.map{Int(endSample-$0)} ?? min(chunk,window.count)
+        let start=window.count-count;var attack=AttackFrame.zero,offset=start
+        while offset<window.count{let next=min(window.count,offset+chunk);let end=endSample-Int64(window.count-next);attack=try fast.push(Array(window[offset..<next]),rate:rate,end:Double(end)/rate);offset=next}
+        lastEnd=endSample;lastRate=rate
+        let t=Double(endSample)/rate, refresh=lastSlow.map{t-$0>=0.032} ?? true
+        if refresh{music=try reader.step(analyzer.analyze(window,sampleRate:rate),time:t);lastSlow=t}
+        guard let f=music else{return nil}
+        return StreamMusic(music:f,attack:attack,slowUpdated:refresh,discontinuity:gap || discontinuity)
+    }
+}

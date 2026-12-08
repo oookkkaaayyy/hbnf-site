@@ -328,7 +328,60 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-07 | Codex | Executed the planned rollback-protected deployment sequence: rebooted pending rbguard once so ESP selected the prior stable gb8 app before replacing the alternate OTA slot with parser-corrected r2. Readback confirmed stable baseline and retained pairings; no NVS/network erase.
 
 2026-12-07 | Codex | Completed Andrew-authorized rollback-protected install of parser-corrected r2 after first returning pending rbguard to stable gb8; uploaded r2 over authenticated OTA, leaving stable gb8 as fallback and r2 pending until paired controllers/cart pass health gate. No physical input requested or claimed.
+
+2026-12-07 | D&U physical observation | Andrew reports repeated use of existing three-disc rig; one recent edge-to-edge paint-on Floetrol stencil under the smaller gifted lamp/reflector barely dyed at the disc edge despite full Floetrol coverage. Requests analysis/options, not a new purchase or hardware modification; no claim that temperature gradient was measured or diagnosed. | Andrew
+
+## 2026-12-07 11:47 PT — Owner physical acceptance and Wi-Fi disconnect report
+Andrew reports Controller 1 initially connects with expected short rumble; Controller 2 connects after ~6s but gives long rumble and both controllers subsequently lose indicator lights. Mac remains on HBNF-Cart while iPad mini has dropped twice today. Preserve pairings/network and do not speculate or change settings. Current evidence does not establish cause; retain r2 pending and stable rollback, pursue one targeted diagnostic when devices are available.
+
+
+## 2026-12-07 12:09 PT — Cart Matrix wiring resolved; controller status
+Andrew found and fixed the Matrix data-wire connection; reports the Matrix is now lit. This confirms the physical data connection caused the dark display. At the next paired readback, Controller 1 is connected and Controller 2 off; Andrew has not touched Controller 2 again. Keep the existing firmware, pairings, network and rollback state unchanged while completing one targeted Controller 2 reconnection check.
+
+
+## 2026-12-07 12:10 PT — GameBridge simultaneous connection accepted
+Owner reports Controller 2 connected ~3 seconds after a single Home press, with Controller 1 remaining connected. Automated readback held both seats plus cart link for 24 seconds and advanced r2 from pending to valid with unchanged boot nonce and preserved pairing IDs. Keep r2 installed; proceed to targeted controls acceptance.
+
+
+## 2026-12-07 13:08 PST — Arcade status polling diagnosis and narrow correction
+Owner reports Arcade Live/Offline and numbered controller indicators flicker although iPad Wi-Fi icon remains; D-pad navigation works with ~1s delay; A launched the game on the Mac IP page, not iPad. Correctly reached Opal at 192.168.77.1 (earlier SSH probes to .2 were misaddressed). Read-only router station/log state shows the iPad associated, while measured GameBridge route calls were delayed/failed and cart-service calls reached 2.24s. Source aborts cart status at1.5s every500ms and GameBridge status at1.8s, retrying menu status after1s; local proxy permits4s. Decided to increase request allowance to4.5s, serialize cart status polling, tolerate one missed GameBridge read, and retry menu status after120ms. No router/network/pairing/firmware change.
+
+
+## 2026-12-07 13:12 PST — Deployed targeted Arcade status polling correction
+Following owner reports of Live/Offline and controller-icon flicker, read-only timing established valid route replies up to2.24s against 1.5s cart and1.8s GameBridge aborts; Opal allowed4s upstream reads. Deployed only `arcade.js` and `play/index.html` to Opal’s `arcade.hbnightflyers.com` local Cart Arcade host; changes serialize cart status reads, use4.5s deadlines, debounce one failed GameBridge read and retry menu reads after120ms. App cache token is142. Pairings, Wi-Fi, firmware, and other site assets unchanged. Public relay was not touched.
+
+2026-12-07 PT | Cart throw analysis and music | Andrew authorizes actual offline build work on either capability; requires durable accessible/reviewable/revisable Claude handoff and full documentation. Form-first field accuracy and controller-first requirements from music PR721 README retained. | Andrew
+
+2026-12-07 | Owner | Restore Opal's verified Frontier 5 GHz uplink while keeping the HBNF-Cart 2.4 GHz network enabled; reconnect the Mac to HBNF-Cart only when local access requires it | Andrew
+2026-12-07 PT | Cart music + throw | Andrew directs independent development in both lanes through productive completion before reporting; preserve accessible/reviewable/revisable durable source and records. | Andrew
+
+2026-12-07 | Owner | Trace Controller 2 D-pad through raw input, seat mapping, menu-event creation and browser consumption; fix the first proven defect only, preserve Controller 1 and network/pairing state | Andrew
+
+2026-12-07 | Owner evidence | After OTA, Controller 1 dropped when Controller 2 connected; Controller 1 reconnected after one Home press (~8s). Both could then navigate; Controller 2 played Putting, but game exited without intentional input and Matrix returned to idle animation. Menu lag remains noticeable. | Andrew
+
+2026-12-07 | Owner | Reports Controller 2 can navigate/select a game but cannot control gameplay; Controller 1 was required. Requests firmware correction and update ASAP with no unnecessary work. | Andrew
+
+## 2026-12-07 Cart Arcade controller handoff
+- Owner direction: “Build the next one AND develop a COMPLETE handoff for Claude ... ensures it is fully up to speed and able to access ANY/EVERY RELEVANT FILE”; preserve access to all accomplishments over the prior 3–4 days. Earlier same-turn instruction remains: do not install while Andrew is leaving. Built GameBridge r4 candidate only; not installed. Elite pause firmware must not install until its matching base builds and both sides are integrated.
+
+2026-12-06 PT | Cart iPhone Live | Andrew: "Let's build it. Must be done here in regular chat, not Work or Codex." Claude to take over after usage reset; complete all feasible regular-chat work, preserve scoped/completed work, files and retrieval instructions. Preview-only first pass, no physical/live release or payment acceptance implied. | Andrew
+2026-12-07 PT | Cart iPhone Live | Andrew requests comparison with current build, research for musical layers/nuance/novelty and real visual examples; declines further manual Xcode troubleshooting and plans Claude continuation. No live install approval. | Andrew
+2026-12-07 PT | Cart iPhone Live | Andrew explicitly rejects fixed per-instrument overlays (blue bass band, hi-hat zigzag, expanding circles): retain cohesive selected animation, expand distinct variety, no perceptible lag. | Andrew
+2026-12-07 PT | Cart iPhone Live | Andrew requires at least full existing animation scope/variety, allows better replacements, ideally expands range with phone headroom. Latency must not regress. | Andrew
+2026-12-07 PT | Cart iPhone Live | Andrew requests broad option exploration before committing to current iPhone music architecture, including non-music applications using existing hardware. Research only. | Andrew
+2026-12-07 PT | Cart exploratory direction | Andrew prioritizes controller-accessible social interaction, not participant phone requirement; low interest in personalized celebrations/disc-flight visualization; strong interest in shareable throw-analysis replay and Matrix data mode. Research only. | Andrew
+2026-12-07 PT | Cart throw analysis | Andrew owns TechDiscs; form feedback #1 HBNF request. Prioritize accurate form + speed/spin on ordinary on-course throws; daytime-only acceptable, night preferred if reliable; fully exclude speculative/unreliable metrics. | Andrew
+2026-12-07 PT | Cart music + throw | Andrew directs independent work in both lanes before reporting; preserve durable cross-client continuity. | Andrew
+
+2026-12-07 19:55 PT | Cart new lanes | Andrew directs regular Claude (not Claude Code), asks whether to separate the lanes, and grants access to all relevant Mac files/accounts/apps; independent scoped execution, no new cost, external communication or unnecessary usage. | Andrew
+
+2026-12-07 | Owner | Add the iPad mini Cart tray failing to populate when opened from the Arcade screen to the Cart repair scope | Andrew
+
+2026-12-07 | Owner | iPad mini dropped HBNF-Cart Wi-Fi 4–5 times in under an hour at the course; Opal repeatedly failed to auto-connect the phone hotspot, which eventually connected after repeated Repeater attempts. Preserve prior solution and diagnose only to prevent recurrence. | Andrew
 2026-12-07 01:42 PT | Arcade phone quality | Andrew reports taps one target below, Putting wind absent, awkward English/spacing (Tron and other guides). Requires no disruption to controller recovery. | Andrew
 2026-12-07 PT | Arcade phone quality | Andrew approved independent UI-only implementation in regular ChatGPT to minimize further Codex usage, with coordinated gated release and actual-device acceptance. No firmware/network change. | Andrew
 2026-12-07 | Arcade phone quality | Andrew reports subsequent phone test taps are accurate; earlier offset occurred farther from Opal on HBNF-Cart and persisted after returning nearby. Asks about Terminal deployment without diverting controller Codex. | Andrew
 2026-12-07 | Arcade quality | Andrew asks for the next practical step toward direct Terminal publication without diverting the controller Codex session. No firmware scope. | Andrew
+
+
+2026-12-08 PT | Owner | Complete all feasible regular-chat engineering and guarded installation where accessible; preserve exact Claude handoff, minimal manual work. | Andrew
