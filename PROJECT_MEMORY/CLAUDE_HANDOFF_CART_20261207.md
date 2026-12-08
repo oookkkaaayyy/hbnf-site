@@ -1,6 +1,6 @@
 # Claude handoff: Cart Arcade controller and pause work
 
-Updated 2026-12-07 PT. Authoritative with the current `PROJECT_MEMORY/LEDGER.md`; detailed recent chronology remains in `CART_CONTROLLER_HANDOFF_20261207.md`. Main source is private GitHub `oookkkaaayyy/hbnf-site`. This file, `handoffs/NEXT_SESSION.md`, the exact source/artifacts below, and the 4-day commit index are committed to that repo after this work is reviewed and merged.
+Updated 2026-12-07 PT. PR #750 merged to private GitHub `oookkkaaayyy/hbnf-site` main as `6022c7683b5b100df1fd68b8fe3206863528d016`; PROJECT_MEMORY and Layout guard checks passed. Authoritative with the current `PROJECT_MEMORY/LEDGER.md`; detailed recent chronology remains in `CART_CONTROLLER_HANDOFF_20261207.md`. The complete source/artifacts, this handoff, `handoffs/NEXT_SESSION.md`, and the 4-day commit index are retrievable from main.
 
 ## Start here
 
