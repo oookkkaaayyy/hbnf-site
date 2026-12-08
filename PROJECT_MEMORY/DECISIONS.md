@@ -378,3 +378,17 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 | Owner | Add the iPad mini Cart tray failing to populate when opened from the Arcade screen to the Cart repair scope | Andrew
 
 2026-12-07 | Owner | iPad mini dropped HBNF-Cart Wi-Fi 4–5 times in under an hour at the course; Opal repeatedly failed to auto-connect the phone hotspot, which eventually connected after repeated Repeater attempts. Preserve prior solution and diagnose only to prevent recurrence. | Andrew
+
+2026-12-07 22:41 PT | Owner | Opal 2.4 GHz Frontier regression stalls Cart internet again, Mac returned to home network; requires durable 5 GHz home preference AND automatic hotspot failover, using prior Claude design, independently prepared installation instructions. Owner supplies full Claude share URL; unable to retrieve it from available browser. | Andrew
+
+2026-12-07 23:09 PT | Owner evidence | Andrew corrects displayed BSSID suffix to FE, not EE; iPad screenshot shows Frontier3920 Lock BSSID enabled with D8:47:32:27:87:FE selected. Andrew confirms :FF is available in the dropdown. Historical 2.4GHz :FE and 5GHz :FF remain distinct. | Andrew
+
+2026-12-07 PT | Owner evidence | Andrew reports selecting locked Frontier :FF, applying and seeing success notification, but Internet page still displays Repeater (STA) is disabled with Connect. Owner reports completing prior options instructions. No live association proven. | Andrew
+
+2026-12-07 23:20 PT | Owner evidence | Andrew confirms iPad mini has internet despite Admin displaying Repeater (STA) disabled; supplied router diagnostic archive. | Andrew
+
+2026-12-07 PT | Owner | Restore the weeks-working automatic hotspot behavior now using documented existing design; do not require additional owner test rounds or rebuild an equivalent system. Preserve working home Wi-Fi. | Andrew
+
+2026-12-07 23:47 PT | Owner | iPad mini does not join or attempt to join HBNFHotspot; owner believes phone was forgotten long ago. Screenshot of legacy Wi-Fi settings has no Auto-Join Hotspot selector. Remove this from active remediation; restore Opal behavior only. | Andrew
+
+2026-12-08 PT | Owner | Complete all productive regular-chat software work, maintain detailed Claude handoff, and install safely if accessible; provide minimal manual installation steps only if not accessible. | Andrew
