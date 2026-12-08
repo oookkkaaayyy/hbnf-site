@@ -234,6 +234,7 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
 .hud .lapp{position:relative;flex:0 0 100%;height:16px;margin-top:.2em;border-radius:7px;background:#3a2a1c;overflow:hidden}
 .hud .lapp i{display:block;height:100%;background:#8e9b6c;border-radius:7px}
 .hud .lapp b{position:absolute;right:6px;top:-1px;font-size:11px;line-height:16px;color:#e6d6bd;letter-spacing:.04em;text-transform:uppercase}
+.hud .putt-wind{flex:0 0 100%;font-size:max(.82em,12px);color:#e6d6bd;line-height:1.3}
 .hud .sm{font-size:.7em;font-size:max(.7em,11px);color:#cdb99a;align-self:center}
 
 /* Bluetooth controllers: header status, one chip per player */
@@ -294,3 +295,12 @@ body.mxon .hbct:not(.on),body:has(>#pop) .hbct:not(.on){display:none}
  }
 }
 /* ios12-preview-layout:end */
+
+/* Arcade-only guide readability: do not depend on collapsed inline whitespace. */
+.guide .guide-label{margin:.2em 0 0;font-weight:700;font-size:max(.8em,12px);color:var(--muted)}
+.guide .gc b,.guide .gr b{display:block;margin-bottom:.15em;line-height:1.3}
+.guide .gc,.guide .gr{line-height:1.4;word-break:normal;overflow-wrap:break-word;align-items:flex-start}
+.guide .gc svg,.guide .gr i{align-self:center}
+.guide .gr i[hidden]{display:none}
+.guide .gtab{grid-template-columns:minmax(0,1fr);gap:.45em;padding:.55em .65em}
+@media(min-width:540px){.guide .gtab{grid-template-columns:repeat(2,minmax(0,1fr))}}

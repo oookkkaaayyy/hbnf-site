@@ -38,7 +38,7 @@ var GAMES=[
 {k:'dino',n:'Dino Run',d:'',a:['Solo',0],b:['Solo','dino'],solo:1,how:'Tap to jump, swipe down to duck',g1:'',g2:''},
 {k:'tron',n:'Tron',d:'',a:['Vs CPU',0,1],b:['2 players',0],how:'Swipe to turn',g1:'First to 3 rounds wins.',g2:'First to 3 rounds wins.'},
 {k:'hockey',n:'Air Hockey',d:'',a:['Vs CPU',0,1],b:['2 players',0],how:'Drag anywhere to move your mallet',g1:'First to 7 wins.',g2:'First to 7 wins.'},
-{k:'putt',n:'Putting',d:'',a:['Solo',0,1],b:['2 players',0],how:"Hold A to build speed, release to putt",g1:'10 putts. Watch the wind.',g2:'10 putts each. Watch the wind.'},
+{k:'putt',n:'Putting',d:'',a:['Solo',0,1],b:['2 players',0],how:'Swipe up and release to putt',g1:'10 putts. Watch the wind.',g2:'10 putts each. Watch the wind.'},
 {k:'lander',n:'Lunar Lander',d:'',a:['Solo',0],b:['Solo','lander'],solo:1,how:'Hold to thrust, slide to steer',g1:'',g2:''}];
 var DUEL={pong:1,four:1,tron:1,hockey:1}; /* one player here means playing the computer */
 var NAMES=['','snake','pong','breakout','tetris','flappy','snake2','tetris2','breakout2','flappy2','invaders','invaders2','frogger','maze','moto','racer','four','dino','tron','hockey','putt','lander'];
@@ -80,7 +80,7 @@ function gbPoll(){
 }
 function gbChanged(){PAD.chips();paintGb()}
 var DEV=(L&&L.device)||ls('hbnfd');if(!DEV||DEV.length<8){DEV=newDev();ls('hbnfd',DEV)}
-var S={s:0,g:0,n:1,a:0,b:0,me:-1,p1:0,p2:0,w:0,cd:0,l:0,x:0,r:0},V=document.getElementById('v'),ST=document.getElementById('st'),STEPS=document.getElementById('steps'),HINT=document.getElementById('hint'),mode='',fails=0,sig='',cartPauseRequested=false,cartPausePendingUntil=0;
+var S={s:0,g:0,n:1,a:0,b:0,me:-1,p1:0,p2:0,w:0,cd:0,l:0,x:0,r:0},V=document.getElementById('v'),ST=document.getElementById('st'),STEPS=document.getElementById('steps'),HINT=document.getElementById('hint'),mode='',fails=0,sig='',cartPauseRequested=false,cartPausePendingUntil=0,cartResumePendingUntil=0;
 var CHLAND=0,SEED=0,CH=null,RM=false,CHR=null,CHL=null,MADE=null,CHREC=[],PM='play',lastTwo=false,SAVED=null,TOP=null,topFor='',P=null,playStart=0,playId=0,lastSub=null,res=null,view='games',LB=null,lbGame='snake',lbTab=0;
 if(STEPS)STEPS.hidden=true;
 
@@ -192,65 +192,65 @@ var DC={w:'#ebebeb',W:'#ffffff',b:'#00a0ff',B:'#2a4bff',o:'#ff7d00',g:'#3cc85a',
 function dm(rows){var w=0,s='';rows.forEach(function(r,y){if(r.length>w)w=r.length;for(var x=0;x<r.length;x++){var c=DC[r[x]];if(c)s+='<circle cx="'+(x*4+2)+'" cy="'+(y*4+2)+'" r="1.7" fill="'+c+'"/>'}});
  return '<svg class="dm" viewBox="0 0 '+(w*4)+' '+(rows.length*4)+'" style="height:'+(rows.length*.5).toFixed(2)+'em" aria-hidden="true">'+s+'</svg>'}
 var GUIDE={
- snake:{o:'Eat the apples. Don’t bite your own tail.',c:[[G_.all,'Swipe','to turn']],
-  t:[[dm(['gggW.r']),'+1 point','for each apple'],[dm(['W...gg']),'Edges','lead to the other side'],['','Speed','rises as you grow']],
-  two:'Don’t hit either snake.'},
- pong:{o:'Hit the ball past the CPU. First to '+PW+' wins.',c:[[G_.ud,'Slide up and down','to move your paddle']],
-  t:[[dm(['b..','b.W','b..']),'You','blue paddle, left'],[dm(['b..W','b.W.','bW..']),'Hit with the paddle edge','for a sharper angle'],['','Long rallies','speed the ball up']],
-  two:'Player 2 uses the right paddle.'},
- breakout:{o:'Bounce the ball to break every brick. You have 3 balls.',c:[[G_.lr,'Slide left and right','to move the paddle. Your first move serves.']],
-  t:[[dm(['rr.rr']),'Red brick','scores 7. Orange 5, green 3, yellow 1'],[dm(['aaaaaa','.W....','..bbb.']),'Top wall','shrinks the paddle'],['','Speed','rises as you break bricks']],
-  two:'Two paddles share the balls. Most points wins.'},
- tetris:{o:'Fill rows with the falling blocks to clear them. Don’t stack to the top.',c:[[G_.lr,'Slide','to move'],[G_.tap,'Tap','to turn'],[G_.down,'Drag down','to fall faster'],[G_.flick,'Flick down','to drop at once']],
-  t:[[dm(['cccccc','cccccc','cccccc','cccccc']),'4 rows at once','scores 1200, the most'],['','1, 2, 3 rows','score 40, 100, 300'],['','Level','rises every 10 rows']],
-  two:'Clearing 2 or more rows sends rows to your rival.'},
- invaders:{o:'Shoot the invaders before they reach the ground.',c:[[G_.lr,'Slide','to move. Your cannon fires by itself.']],
-  t:[[dm(['pp']),'Purple invader','scores 30. Orange 20, others 10'],[dm(['.r.','...','.l.','lll']),'Hit by an invader','loses a base. You have 3.'],['','Invaders reach the ground','game over']],
-  two:'Two cannons share the bases. Most points wins.'},
- frogger:{o:'Hop each frog across the road and river into a gold bay. Fill all five bays.',c:[[G_.all,'Swipe','to hop that way'],[G_.tap,'Tap','to hop forward']],
-  t:[[dm(['rr.yy']),'Road','dodge the cars'],[dm(['dnnld','hYYYh']),'River','ride the logs'],['','3 frogs','30 seconds each']]},
- maze:{o:'Eat every dot. Avoid the chasers.',c:[[G_.all,'Swipe','to steer']],
-  t:[[dm(['t.t.t']),'Dot','scores 10. Big dot 50'],[dm(['W']),'Big dot','makes chasers blue: eat them'],['','3 lives','extra life at 10,000']]},
- racer:{o:'Race 3 laps before time runs out.',c:[[G_.hold,'Hold','to speed up'],[G_.lr,'Slide','to steer'],[G_.down,'Pull down','to brake']],
-  t:[['','Time left at the finish','scores 200 a second'],['','Each lap','adds 65 seconds'],[dm(['r.m.G']),'Passing a car','scores 50'],[dm(['Y','n']),'Signs and cars','crash and lose time'],[dm(['cc']),'Puddles','make you skid']]},
- flappy:{o:'Tap to flap and fly through the gaps. Don’t touch a pipe or the ground.',c:[[G_.tap,'Tap','to flap']],
-  t:[[dm(['GG..','GG..','..y.','GG..','GG..']),'+1 point','for each pipe passed']],
+ snake:{o:'Eat apples and grow without hitting your tail.',c:[[G_.all,'Swipe to steer','Turn in any direction.']],
+  t:[[dm(['gggW.r']),'Apples','1 point each.'],[dm(['W...gg']),'Screen edges','Wrap to the opposite side.'],['','Speed','Increases as you grow.']],
+  two:'Avoid both snakes.'},
+ pong:{o:'Score by hitting the ball past your opponent. First to '+PW+' points wins.',c:[[G_.ud,'Slide vertically','Move your paddle.']],
+  t:[[dm(['b..','b.W','b..']),'Your paddle','Blue, on the left.'],[dm(['b..W','b.W.','bW..']),'Angled shots','Use the paddle edge.'],['','Rallies','The ball speeds up.']],
+  two:'Player 2 controls the right paddle.'},
+ breakout:{o:'Clear both walls of bricks with three balls.',c:[[G_.lr,'Slide horizontally','Move the paddle; the first move serves.']],
+  t:[[dm(['rr.rr']),'Brick points','Red 7, orange 5, green 3, yellow 1.'],[dm(['aaaaaa','.W....','..bbb.']),'Top wall','Reaching it shrinks the paddle.'],['','Speed','Increases as bricks break.']],
+  two:'Share three balls. Highest score wins.'},
+ tetris:{o:'Fit falling blocks together to clear complete rows. Keep the stack below the top.',c:[[G_.lr,'Slide sideways','Move the piece.'],[G_.tap,'Tap','Rotate the piece.'],[G_.down,'Drag down','Lower the piece.'],[G_.flick,'Flick down','Drop it immediately.']],
+  t:[[dm(['cccccc','cccccc','cccccc','cccccc']),'Four rows','1,200 points.'],['','One to three rows','40, 100 or 300 points.'],['','Levels','Advance every 10 rows.']],
+  two:'Clear two or more rows to send rows to your opponent.'},
+ invaders:{o:'Destroy the invaders before they reach the ground.',c:[[G_.lr,'Slide horizontally','Move the cannon; it fires automatically.']],
+  t:[[dm(['pp']),'Invader points','Purple 30, orange 20, others 10.'],[dm(['.r.','...','.l.','lll']),'Three bases','Enemy hits cost a base.'],['','Game over','Invaders reach the ground or all bases are lost.']],
+  two:'Share three bases. Highest score wins.'},
+ frogger:{o:'Cross the road and river. Get a frog into each of the five home bays.',c:[[G_.all,'Swipe','Hop in that direction.'],[G_.tap,'Tap','Hop forward.']],
+  t:[[dm(['rr.yy']),'Road','Avoid cars.'],[dm(['dnnld','hYYYh']),'River','Ride the logs.'],['','Three frogs','30 seconds per frog.']]},
+ maze:{o:'Collect every dot while avoiding the pursuers.',c:[[G_.all,'Swipe to steer','Turn at intersections.']],
+  t:[[dm(['t.t.t']),'Small dots','10 points each.'],[dm(['W']),'Power dots','50 points; blue pursuers become edible.'],['','Three lives','Earn an extra life at 10,000 points.']]},
+ racer:{o:'Finish three laps before time runs out.',c:[[G_.hold,'Hold','Accelerate.'],[G_.lr,'Slide sideways','Steer.'],[G_.down,'Pull down','Brake.']],
+  t:[['','Time bonus','200 points per second remaining.'],['','Lap bonus','65 extra seconds.'],[dm(['r.m.G']),'Overtake','50 points per car.'],[dm(['Y','n']),'Obstacles','Crashes cost time.'],[dm(['cc']),'Puddles','Cause skids.']]},
+ flappy:{o:'Fly through the gaps without hitting a pipe or the ground.',c:[[G_.tap,'Tap','Flap upward.']],
+  t:[[dm(['GG..','GG..','..y.','GG..','GG..']),'Pipes','1 point per gap cleared.']],
   two:'The first bird to crash loses.'},
- four:{o:'Drop discs to get four of yours in a row. Block the CPU.',c:[[G_.lr,'Slide','to pick a column'],[G_.lift,'Lift your finger','to drop the disc']],
-  t:[[dm(['...b','..b.','.b..','b...']),'Four in a row','across, down or diagonal wins'],[dm(['b']),'You','blue, you go first']],
-  two:'Player 2 is orange.'},
- dino:{o:'Run as far as you can. Jump the cacti and duck the birds.',c:[[G_.tap,'Tap','to jump'],[G_.down,'Swipe down','to duck']],
-  t:[['','+1 point','for each obstacle'],[dm(['.r.','rrr']),'Birds','appear from 15 points'],['','Speed','rises as you run']]},
- tron:{o:'Leave a trail as you ride. Make the CPU hit a wall or trail. First to win 3 rounds wins.',c:[[G_.all,'Swipe','to turn']],
-  t:[[dm(['bbbs']),'You','blue'],[dm(['Wooo']),'CPU','orange'],[dm(['bbsWoo']),'Head-on crash','no point']],
-  two:'Player 2 rides orange.'},
- hockey:{o:'Hit the puck into the far goal. First to 7 goals wins.',c:[[G_.all,'Drag','to move your mallet']],
-  t:[[dm(['b']),'You','blue, left half'],['','A faster swing','hits harder'],['','After you are scored on','the puck starts on your side']],
-  two:'Player 2 plays the right half.'},
- putt:{o:'Putt the ball into the hole. 10 putts. Make as many as you can.',c:[[G_.hold,'Hold A','longer for more speed, then release'],[G_.slant,'Left and right','to aim'],[G_.up,'Up and down','to putt without A']],
-  t:[[dm(['b','b','b']),'Power bar','shows while you swipe'],[dm(['l','l','l']),'Right edge','putts made'],['','From putt 3','wind pushes the ball']],
-  two:'Players take turns. Most made wins.'},
- lander:{o:'Land gently on the lit pad before your fuel runs out.',c:[[G_.hold,'Hold','for thrust'],[G_.holdlr,'Slide while holding','to move sideways']],
-  t:[[dm(['.l.','lll','a.a']),'Green','slow enough to land'],[dm(['.r.','rrr','a.a']),'Red','too fast: crash'],['','3 ships','the pad shrinks each level']]}};
+ four:{o:'Connect four of your discs in a row before your opponent does.',c:[[G_.lr,'Slide sideways','Choose a column.'],[G_.lift,'Lift your finger','Drop the disc.']],
+  t:[[dm(['...b','..b.','.b..','b...']),'Winning lines','Horizontal, vertical or diagonal.'],[dm(['b']),'Your discs','Blue; you go first.']],
+  two:'Player 2 uses orange discs.'},
+ dino:{o:'Run as far as possible. Jump over cacti and duck under birds.',c:[[G_.tap,'Tap','Jump.'],[G_.down,'Swipe down','Duck.']],
+  t:[['','Obstacles','1 point per obstacle cleared.'],[dm(['.r.','rrr']),'Birds','Appear at 15 points.'],['','Speed','Increases as you run.']]},
+ tron:{o:'Outlast your opponent. Avoid walls and both light trails. Win three rounds to win the match.',c:[[G_.all,'Swipe to steer','Turn your light cycle.']],
+  t:[[dm(['bbbs']),'Your cycle','Blue.'],[dm(['Wooo']),'Opponent','Orange.'],[dm(['bbsWoo']),'Head-on collision','Neither player scores.']],
+  two:'Player 2 controls the orange cycle.'},
+ hockey:{o:'Shoot the puck into your opponent’s goal. First to seven goals wins.',c:[[G_.all,'Drag anywhere','Move your mallet.']],
+  t:[[dm(['b']),'Your mallet','Blue, on the left.'],['','Shot strength','Faster swings hit harder.'],['','After conceding','The puck starts on your side.']],
+  two:'Player 2 controls the right half.'},
+ putt:{o:'Sink as many discs as possible in ten putts.',c:[[G_.up,'Swipe up and release','A longer swipe gives more power.'],[G_.slant,'Angle your swipe','Aim left or right.'],[G_.down,'Slide back down','Cancel before releasing.']],
+  t:[[dm(['b','b','b']),'Power bar','Shows your current power.'],[dm(['l','l','l']),'Green marks','Count made putts.'],['','Wind','Starts on your third putt. Aim against the drift.']],
+  two:'Alternate turns. Most putts made wins.'},
+ lander:{o:'Land gently on the lit pad before you run out of fuel.',c:[[G_.hold,'Hold','Fire the thruster.'],[G_.holdlr,'Slide while holding','Steer sideways.']],
+  t:[[dm(['.l.','lll','a.a']),'Green','Safe landing speed.'],[dm(['.r.','rrr','a.a']),'Red','Too fast to land.'],['','Three ships','The landing pad shrinks each level.']]}};
 /* wind, drawn as the matrix shows it: arrow on top, the disc drifts with it, so aim the other way */
 var WIND='<div class="gwide"><svg viewBox="0 0 160 76" role="img" aria-label="Wind arrow points right, disc drifts right, aim left">'
  +'<rect width="160" height="76" rx="8" fill="#000"/>'+ln('M56 9h46m-8-6l8 6-8 6','cy')
  +ln('M68 28h24M70 28l5 16h10l5-16M80 44v14','gr')+rc(66,25,28,3,'y')
  +ln('M80 68L50 40','w',' stroke-dasharray="2 5"')+ln('M80 68C50 38 58 26 80 30','b')+ci(80,68,4,'b')+ci(80,30,3,'b')
- +'</svg><ul><li><b class="cy">Arrow</b> shows the wind</li><li><b class="cy">Longer arrow</b> stronger wind</li><li><b>Aim</b> into the wind</li></ul></div>';
+ +'</svg><ul><li><b class="cy">Direction</b> The arrow points where wind pushes the disc.</li><li><b class="cy">Strength</b> Longer arrows mean stronger wind.</li><li><b>Aim</b> Against the wind.</li></ul></div>';
 var RULES={snake:['1 life','Hit your own tail','Highest score'],pong:['First to '+PW,'A player reaches '+PW,'First to '+PW+' points'],breakout:['3 balls, 2 walls','Balls lost, or both walls cleared','Highest score'],
- tetris:['1 game','Stack reaches the top','Highest score'],invaders:['3 bases','Bases lost, or invaders land','Highest score'],frogger:['3 frogs, 30&nbsp;s each','All frogs used','Highest score'],
- maze:['3 lives','Out of lives','Highest score'],racer:['3 laps','Time out, or lap 3 done','Highest score'],flappy:['1 bird','Touch a pipe or the ground','Most pipes'],
- four:['1 game','Four in a row, or board full','First to connect four'],dino:['1 run','Hit an obstacle','Highest score'],tron:['First to 3 rounds','A player reaches 3','First to win 3 rounds'],
+ tetris:['1 game','The stack reaches the top','Highest score'],invaders:['3 bases','Bases lost, or invaders land','Highest score'],frogger:['3 frogs, 30&nbsp;s each','All frogs used','Highest score'],
+ maze:['3 lives','Out of lives','Highest score'],racer:['3 laps','Time expires or lap 3 is complete','Highest score'],flappy:['1 bird','Touch a pipe or the ground','Most pipes'],
+ four:['1 game','Four in a row, or board full','First to connect four discs'],dino:['1 run','Hit an obstacle','Highest score'],tron:['First to 3 rounds','A player reaches 3','First to win 3 rounds'],
  hockey:['First to 7','A player reaches 7','First to 7 goals'],putt:['10 putts','After putt 10','Most putts made'],lander:['3 ships','Ships lost','Highest score']};
-function rules(k){var r=RULES[k];return r?'<p class="grules"><b>Win</b> '+r[2]+'</p>':''}
+function rules(k){var r=RULES[k];return r?'<p class="grules"><b>Goal:</b> '+r[2]+'</p>':''}
 function guide(k,ctx){var a=GUIDE[k];if(!a)return'';var gi=ginfo(k),two=(!L||PAD.n()>1)&&gi&&!gi.solo&&a.two,r=RULES[k];
  return '<div class="guide">'+(ctx||'')+'<p class="gob">'+a.o+'</p>'+rules(k)
-  +'<div class="gctl">'+a.c.map(function(c){return '<div class="gc">'+sv(c[0])+'<span><b>'+c[1]+'</b> '+c[2]+'</span></div>'}).join('')+'</div>'
-  +((PAD.seen()||gbAny())&&PADC[k]?'<p class="gpad"><b>Controller</b> '+PADC[k]+'</p>':'')
-  +'<details class="gmore"><summary>Scoring and details</summary>'+(r?'<p class="gends"><b>Format</b> '+r[0]+'<br><b>Ends</b> '+r[1]+'</p>':'')
-  +'<div class="gtab">'+a.t.map(function(t){return '<div class="gr"><i>'+t[0]+'</i><span><b>'+t[1]+'</b> '+t[2]+'</span></div>'}).join('')+'</div>'
-  +(k==='putt'?WIND:'')+(two?'<p class="g2p"><b>2 players</b> '+a.two+'</p>':'')+'</details></div>'}
+  +'<p class="guide-label">Touch controls</p><div class="gctl">'+a.c.map(function(c){return '<div class="gc">'+sv(c[0])+'<span><b>'+c[1]+'</b> '+c[2]+'</span></div>'}).join('')+'</div>'
+  +((PAD.seen()||gbAny())&&PADC[k]?'<p class="gpad"><b>Controller:</b> '+PADC[k]+'</p>':'')
+  +'<details class="gmore"><summary>Scoring and details</summary>'+(r?'<p class="gends"><b>Format:</b> '+r[0]+'<br><b>Ends:</b> '+r[1]+'</p>':'')
+  +'<div class="gtab">'+a.t.map(function(t){return '<div class="gr"><i aria-hidden="true"'+(t[0]?'':' hidden')+'>'+t[0]+'</i><span><b>'+t[1]+'</b> '+t[2]+'</span></div>'}).join('')+'</div>'
+  +(k==='putt'?WIND:'')+(two?'<p class="g2p"><b>Two players:</b> '+a.two+'</p>':'')+'</details></div>'}
 /* starred opponents: kept on this device */
 function stars(){try{var a=JSON.parse(ls('hbstar')||'[]');return Array.isArray(a)?a.filter(function(n){return typeof n==='string'}):[]}catch(e){return[]}}
 function isStar(n){return stars().indexOf(n)>=0}
@@ -337,13 +337,24 @@ var FX=(function(){
  return{st:st,tap:tap,on:function(){return on},set:set}})();
 
 /* ---------- pause and quit ---------- */
-function pauseClose(fromCart){var o=document.getElementById('pz');if(o)o.parentNode.removeChild(o);if(L&&L.pause)L.pause(false);else if(cartPauseRequested){cartPauseRequested=false;cartPausePendingUntil=0;if(!fromCart)send('pause','p=0')}}
-function pauseOpen(fromCart){if(document.getElementById('pz')||!SURF)return;if(L&&L.pause)L.pause(true);else{cartPauseRequested=true;cartPausePendingUntil=fromCart?0:Date.now()+3000;if(!fromCart)send('pause','p=1')}
+function cartCanPause(){return !L&&S.s===3&&(S.z===0||S.z===1)}
+function pauseClose(fromCart){var o=document.getElementById('pz');if(o)o.parentNode.removeChild(o);if(L&&L.pause)L.pause(false);else if(cartPauseRequested){cartPauseRequested=false;cartPausePendingUntil=0;if(fromCart!==true&&cartCanPause()){cartResumePendingUntil=Date.now()+3000;send('pause','p=0')}}}
+function syncCartPause(){
+ if(L||!SURF)return;
+ var sheet=document.getElementById('pz'),now=Date.now(),can=cartCanPause(),q=document.getElementById('qx');
+ if(q){var name=can?'Pause':'Quit',label=q.querySelector('span');if(q.getAttribute('aria-label')!==name){q.setAttribute('aria-label',name);if(label)label.textContent=name}}
+ if(!can){cartPauseRequested=false;cartPausePendingUntil=0;cartResumePendingUntil=0;return}
+ if(cartResumePendingUntil){if(S.z===0)cartResumePendingUntil=0;else if(now<cartResumePendingUntil)return;else cartResumePendingUntil=0}
+ if(S.z===1){cartPauseRequested=true;cartPausePendingUntil=0;if(!sheet)pauseOpen(true);else{var title=document.getElementById('pztitle');if(title)title.textContent='Paused'}return}
+ if(sheet&&cartPausePendingUntil){if(now<cartPausePendingUntil)return;pauseClose(true);toast('Pause not confirmed');return}
+ if(sheet&&cartPauseRequested)pauseClose(true);
+}
+function pauseOpen(fromCart){if(document.getElementById('pz')||!SURF)return;if(L&&L.pause)L.pause(true);else if(cartCanPause()){cartPauseRequested=true;cartResumePendingUntil=0;cartPausePendingUntil=fromCart===true?0:Date.now()+3000;if(fromCart!==true)send('pause','p=1')}
  var scored=PM!=='practice'&&!DUEL[gname()]&&S.n<2,note=PM==='practice'?'Practice is not scored.':scored?'Your score so far is saved.':'';
- var o=document.createElement('div');o.className='pop';o.id='pz';
- o.innerHTML='<div class="popc pz" role="dialog" aria-modal="true" aria-label="'+(L||S.z?'Paused':'Quit game')+'"><strong class="lbt">'+(L||S.z?'Paused':'Quit game?')+'</strong>'+(note?'<p class="small">'+note+'</p>':'')+'<button class="btn primary big3" id="pzr">Resume</button><button class="btn big3" id="pzq">Quit game</button><button class="btn sm snd" id="pzs" aria-pressed="'+FX.on()+'">'+(FX.on()?'Sound on':'Sound off')+'</button></div>';
+ var o=document.createElement('div');o.className='pop';o.id='pz';var can=L||cartCanPause(),title=L||S.z===1?'Paused':can?'Pausing...':'Quit game?';
+ o.innerHTML='<div class="popc pz" role="dialog" aria-modal="true" aria-label="'+title+'"><strong class="lbt" id="pztitle">'+title+'</strong>'+(note?'<p class="small">'+note+'</p>':'')+'<button class="btn primary big3" id="pzr">'+(can?'Resume':'Continue')+'</button><button class="btn big3" id="pzq">Quit game</button><button class="btn sm snd" id="pzs" aria-pressed="'+FX.on()+'">'+(FX.on()?'Sound on':'Sound off')+'</button></div>';
  document.body.appendChild(o);
- document.getElementById('pzr').onclick=pauseClose;
+ document.getElementById('pzr').onclick=function(){pauseClose()};
  document.getElementById('pzq').onclick=function(){pauseClose(true);quit()};
  document.getElementById('pzs').onclick=function(){FX.set(!FX.on());this.textContent=FX.on()?'Sound on':'Sound off';this.setAttribute('aria-pressed',FX.on())};
  o.addEventListener('click',function(e){if(e.target===o)pauseClose()})}
@@ -356,13 +367,13 @@ var GMT='<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">',
 /* ---------- play surface: full-screen touch pad, nothing to read, tap Pause to quit ---------- */
 var SURF=null;
 function held_(){var g=gname();return g==='racer'}
-function killSurf(){pauseClose();document.body.classList.remove('hpon');if(SURF){if(SURF.cleanup)SURF.cleanup();if(SURF.el.parentNode)SURF.el.parentNode.removeChild(SURF.el);SURF=null}document.documentElement.classList.remove('playing')}
+function killSurf(){pauseClose(true);cartPauseRequested=false;cartPausePendingUntil=0;cartResumePendingUntil=0;document.body.classList.remove('hpon');if(SURF){if(SURF.cleanup)SURF.cleanup();if(SURF.el.parentNode)SURF.el.parentNode.removeChild(SURF.el);SURF=null}document.documentElement.classList.remove('playing')}
 function surface(){
  var g=gname(),gi=ginfo();hint('');
  h('<div class="center"></div>');
  if(SURF)return;
  var el=document.createElement('div');el.className='surf';
- el.innerHTML='<div class="hud" id="hud"></div><button class="qx" id="qx" aria-label="Pause"><i aria-hidden="true"></i><i aria-hidden="true"></i><span>Pause</span></button>';
+ var controlName=L||cartCanPause()?'Pause':'Quit';el.innerHTML='<div class="hud" id="hud"></div><button class="qx" id="qx" aria-label="'+controlName+'"><i aria-hidden="true"></i><i aria-hidden="true"></i><span>'+controlName+'</span></button>';
  (L?L.pad():document.body).appendChild(el);document.documentElement.classList.add('playing');
  var obj={el:el},offs=[];SURF=obj;
  function on(t,e,f,o){t.addEventListener(e,f,o);offs.push(function(){t.removeEventListener(e,f,o)})}
@@ -704,7 +715,8 @@ function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hu
  if(S.s===2){if(!held_())return;t='<span>Start '+Math.max(1,Math.ceil(S.cd/1000))+'</span>';if(el.innerHTML!==t)el.innerHTML=t;return}
  if(b==='racer')racerNote();
  if(b==='four')t=(S.l===Math.max(0,S.me)+1?'<span class="d'+(S.l|0)+'">Your turn</span>':'<span class="d'+(S.l|0)+'">'+(S.n>1?'Player '+(S.l|0):'CPU')+'</span>');
- else if(b==='putt')t=S.n>1?'<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">P2 '+(S.p2|0)+'</span><span class="d'+(S.l|0)+'">'+(S.l===Math.max(0,S.me)+1?'Your putt':'Waiting')+'</span>':'<span>Putt '+Math.min(10,(S.x|0)+1)+' of 10</span><span>Made '+(S.p1|0)+'</span>';
+ else if(b==='putt'){t=S.n>1?'<span class="d1">P1 '+(S.p1|0)+'</span><span class="d2">P2 '+(S.p2|0)+'</span><span class="d'+(S.l|0)+'">'+(S.l===Math.max(0,S.me)+1?'Your putt':'Waiting')+'</span>':'<span>Putt '+Math.min(10,(S.x|0)+1)+' of 10</span><span>Made '+(S.p1|0)+'</span>';
+  if(L){var w=S.wind;t+='<span class="putt-wind">'+(typeof w==='number'&&w>=-4&&w<=4&&w===Math.floor(w)?(w===0?'Wind: calm':'Wind: '+(w<0?'← Left':'Right →')+' · '+Math.abs(w)+'/4'):'Wind: unavailable')+'</span>'}}
  else if(S.n>1||DUEL[b])t='<span class="d1">'+(S.n>1?'P1 ':'You ')+(S.p1|0)+'</span><span class="d2">'+(S.n>1?'P2 ':'CPU ')+(S.p2|0)+'</span>'+({pong:'<span class="sm">First to '+PW+'</span>',tron:'<span class="sm">First to 3</span>',hockey:'<span class="sm">First to 7</span>'}[b]||'');
  else if(b==='racer')t='<span>Lap '+Math.max(1,S.l|0)+' of '+GPLAPS+'</span><span>Time left '+(S.x|0)+'</span>'+'<span>'+Math.round((S.p2|0)*0.6214)+' mph</span><span>Score '+(S.p1|0)+'</span>'+(L?'<span class="lapp" role="progressbar" aria-label="Lap progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+lapPct()+'"><i style="width:'+lapPct()+'%"></i><b>Finish</b></span>':'');
  else if(b==='maze')t='<span>Score '+(S.p1|0)+'</span><span>Level '+(S.x|0)+'</span><span>Lives '+(S.l|0)+'</span>';
@@ -714,7 +726,7 @@ function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hu
  if(b==='breakout'){var bl=S.l|0;if(SRV.p!==playId){SRV.p=playId;SRV.need=Date.now();SRV.l=bl}else if(bl<SRV.l)SRV.need=Date.now();SRV.l=bl;if(SRV.need&&Date.now()-SRV.need>1200)t+='<span class="cue">'+(CB||PAD.seen()?'Move to serve':'Slide to serve')+'</span>'}
  if(el.innerHTML!==t)el.innerHTML=t}
 function draw(){
- if(!L&&SURF){var pausedSheet=!!document.getElementById('pz');if(S.z){cartPauseRequested=true;cartPausePendingUntil=0;if(!pausedSheet)pauseOpen(true)}else if(pausedSheet&&cartPausePendingUntil&&Date.now()<cartPausePendingUntil){}else if(pausedSheet&&cartPausePendingUntil)pauseClose();else if(pausedSheet)pauseClose(true);else if(cartPausePendingUntil&&Date.now()>=cartPausePendingUntil){cartPauseRequested=false;cartPausePendingUntil=0}}
+ syncCartPause();
  FX.st(S);hud();PAD.chips();
  if(pend){if(S.s===0&&Date.now()-pend<4000)return;pend=0}
  var m=S.s===0||S.me<0?'m':S.s===1?(S.b?'r':'l'):S.s===2?'c':S.s===3?'p':'o';
