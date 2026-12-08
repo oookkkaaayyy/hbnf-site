@@ -375,6 +375,8 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 2026-12-07 19:55 PT | Cart new lanes | Andrew directs regular Claude (not Claude Code), asks whether to separate the lanes, and grants access to all relevant Mac files/accounts/apps; independent scoped execution, no new cost, external communication or unnecessary usage. | Andrew
 
-2026-12-07 PT | Cart music | Verified mc_v3/device_bash in this regular-Claude session runs on Linux (uname aarch64, no /Applications, no xcodebuild/swift/sw_vers), not on Andrew's actual Mac OS: Xcode build/sign/install cannot be invoked from here. Not an attempted-and-failed compile; the compiler is unreachable from this session. | Claude finding, not Andrew statement
+2026-12-07 | Owner | Add the iPad mini Cart tray failing to populate when opened from the Arcade screen to the Cart repair scope | Andrew
 
-2026-12-07 PT | Cart music | Andrew ran tools/build_apple_preview.sh in Terminal on his actual Mac against the synced v0.3 (20-scene) source: xcodebuild unsigned build against iPhoneOS27.2 SDK succeeded (BUILD SUCCEEDED, PhoneLive.app produced at /var/folders/.../Build/Products/Debug-iphoneos/PhoneLive.app). First confirmed real Apple SDK compile of this lane; DerivedData/missing-package blocker from 12-06/12-07 is resolved by the direct-source single target.
+2026-12-07 | Owner | iPad mini dropped HBNF-Cart Wi-Fi 4–5 times in under an hour at the course; Opal repeatedly failed to auto-connect the phone hotspot, which eventually connected after repeated Repeater attempts. Preserve prior solution and diagnose only to prevent recurrence. | Andrew
+
+2026-12-07 PT | Cart new lanes | Owner's Mac music v0.3 unsigned Apple SDK build succeeded as recorded in #756 README; raw log not independently available in ChatGPT review. Owner requires complete, retrievable cross-chat records and is willing to do necessary exact minimal Mac steps. | Andrew

@@ -15,3 +15,24 @@ Maintain separate commits/PRs and update PROJECT_MEMORY canonical records per ST
 
 ## Final retrieval checkpoint
 PR #721 merged after the required PROJECT_MEMORY check passed into main `76c563882462eeba8da7db2e417cea23a7fbf786`. Both source directories and this handoff are now on main, verified by readback. Use fresh separate branches from actual latest main; do not reopen #721 or resurrect its stale memory branch. #746 remains merged. No runtime, hardware, live networking or production change. Owner's current repair chat remains sole shared cart owner until safe handoff.
+
+## CURRENT continuation, overrides historical starting pointers above (2026-12-07 late PT)
+Use the two separate regular Claude chats, not Claude Code. Re-read latest main and PR status before editing; shared live cart remains owned by its separate repair chat. No new costs, external communications, unnecessary usage, destructive cleanup or unqualified claims. Existing permission is not proof a particular tool is available: in Claude's actual last session device_bash ran Linux, not Darwin, and real Terminal typing was restricted. Do not waste usage repeating that investigation; use existing Mac capabilities if actually accessible, otherwise give Andrew one exact copy/paste command. Andrew has now expressly agreed to necessary minimal manual Mac actions.
+
+MUSIC: #721 is historical merged v0.2 (15 looks). Latest v0.3 is [#756](https://github.com/oookkkaaayyy/hbnf-site/pull/756), original immutable head `65076739082168f66b05ae80aea7c456be8a645b`, branch `cart/phone-live-v0.3-20scene-20261207`; 20 looks (Bloom, Tide, Fracture, Aurora, Pendulum added). Original PR conflicted with newer throw main; reconciliation retains its exact 5 non-memory blobs and latest main records. Check current PR status; if merged use main, otherwise fetch existing PR head, never create duplicate implementation. Source README and actual contact sheet retrievable, exact image blob ba97504184b3e2147ef06a2a4659538b95be5977. 23/23 Swift tests reported; owner unsigned Apple SDK compile reported successful on actual Mac iPhoneOS27.2, raw compiler log unavailable in ChatGPT review. NOT signed/installed/microphone/latency or live Matrix accepted. Existing project path:
+```bash
+open "$HOME/HBNF-iPhone-Live/native/iOS/PhoneLive.xcodeproj"
+```
+Select Personal Team, unlocked paired HBNFHotspot as destination, Command+R. Tap Demo then Microphone, nearby speaker, change scenes. Preview-only, stops in background and on certain route changes. If path absent or version stale, retrieve exact current source from #756; do not use old ZIP. Full existing repertoire, accurate musical layers, distinct scene dynamics and end-to-end lag acceptance remain required.
+
+THROW: v0.6 is merged #758 at `28b50925e093c68dd969c71866a5f1b22a91ed5f`. Earlier #742/#744/#746 core, tracker and encoded-video pipeline; 86/86 tests reverified by Claude #755; real macOS PoseClipReader/PoseExtractCLI compile reported #757, not real footage validation. Capture app `mc_v3/throw_analysis/native/ios_app/` has not yet been Apple SDK compiled. One safe fresh-checkout command (no rm or overwrite):
+```bash
+WORK=$(mktemp -d "$HOME/HBNF-Throw.XXXXXX")
+git clone --depth 1 https://github.com/oookkkaaayyy/hbnf-site.git "$WORK/repo" &&
+cd "$WORK/repo/mc_v3/throw_analysis/native/ios_app" &&
+bash build_throw_capture.sh &&
+open ThrowCapture.xcodeproj
+```
+Then Personal Team, iPhone, Command+R, consent/Arm camera/Record. Save consented original clips locally, retain capture timestamps; no upload without approval. Form-first actionable feedback, reliable speed/spin, no fabricated metrics; field validation still open. Existing `native/PoseClipReader.swift` and `native/PoseExtractCLI.swift` compile command and processing instructions in throw README; `node test.mjs; node test_geometry.mjs; node test_tracking.mjs; node test_video_review.mjs` from throw folder. Music `cd native; swift test -c release` plus browser `node test.mjs` in music root; sample generator in README. All unique code and reported test evidence in Git. No chat transcript, temporary file transfer or old app ZIP is a dependency.
+
+Review-only #761 failed CI; no source changes and no merge, failure logs unavailable. Its findings are incorporated here; do not merge its stale memory copy. Independent new-agent cold-start and actual Mac state cannot be guaranteed from this ChatGPT session. Before handoff acceptance, verify each retrieved ref and build output, record exact failures, and update canonical records.
