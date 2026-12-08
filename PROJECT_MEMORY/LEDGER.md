@@ -41,6 +41,7 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 
 ## 2. Cart
 ### Live now
+- Handoff closeout receipt PR #751 merged to main as `3c68fd404644adf4a2af4207ff437fc5a3c13bdd`; PROJECT_MEMORY check 869 and Layout guard 660 passed. Drive Cart STATE appended and retrieved with PR #750 outcome.
 - PR #750 merged 2026-12-07 PT as `6022c7683b5b100df1fd68b8fe3206863528d016`; PROJECT_MEMORY check and automatic layout guard both passed. Candidate sources, r4 and rollback binaries, hashes, build limits, Claude handoff and 214-commit index are now on main. No deployment/install; physical acceptance pending.
 - Elite last verified WLED16.0.1 g164 over Ethernet; API marker fw=g163 is stale. Preserve g164 binary, Matrix, pairing/NVS, Opal and UV. Rollback g164 SHA256 aab448b6a4c3f3f3357785862f86b41ac4e65125378669cc495384f27a7237ea.
 - Opal Frontier 5GHz sta1/BSSID d8:47:32:27:87:ff/channel44 and HBNF-Cart 2.4GHz wlan0/channel4 retained. 20/20 upstream pings and 20/20 paced Elite API reads (Dec7). Network rollback `/root/opal_network_rollback_20261207_144911/`.

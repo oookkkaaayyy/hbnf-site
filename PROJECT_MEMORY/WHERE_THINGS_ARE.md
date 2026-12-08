@@ -198,3 +198,5 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Claude complete handoff | `PROJECT_MEMORY/CLAUDE_HANDOFF_CART_20261207.md`, `PROJECT_MEMORY/handoffs/NEXT_SESSION.md`; all work since Dec4 indexed in `MAIN_CHANGE_INDEX_20261204_07.md` (214 commits). | History is accessible from private `oookkkaaayyy/hbnf-site`; current live state remains in LEDGER. |
 
 | PR #750 merged | Private GitHub `oookkkaaayyy/hbnf-site` main commit `6022c7683b5b100df1fd68b8fe3206863528d016`; workflow PROJECT_MEMORY 868 PASS; Layout guard 659 PASS. Candidate, handoff and index in the rows above. | Not deployed/installed; physical acceptance pending. |
+
+| PR #751 closeout receipt | Private GitHub `oookkkaaayyy/hbnf-site` main commit `3c68fd404644adf4a2af4207ff437fc5a3c13bdd`; checks 869 and 660 pass. Drive Cart STATE readback includes PR #750 build outcome and exact next action. | No firmware or website install. |
