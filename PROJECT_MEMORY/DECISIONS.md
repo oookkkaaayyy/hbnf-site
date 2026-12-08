@@ -381,3 +381,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 2026-12-07 21:26 PT | Owner | Audit Dec 6–7 Cart/Arcade/Opal discussions against existing PROJECT_MEMORY; record only omitted requirements in BACKLOG, commit and open PR, no implementation. | Andrew
 2026-12-07 PT | Andrew | Hardware harness separate regular-chat lane; controller simplification, near-instant power-up/inputs, whole-round sleep/wake readiness high priority; joystick OR D-pad; actual per-game functional-button instructions; phone/Matrix Putting arrow cropped, critical; iPhone touch resolved until recurrence; other buttons deferred. Authorizes independent offline build to conserve CLAUDE usage, not uncontrolled changes. Mac back on Frontier after persistent HBNF-Cart stalls and 2.4GHz Frontier fallback. | Andrew
+
+2026-12-08 PT | Owner | Complete all feasible independent Cart work, document all details for Claude, guarded installation authorized where accessible; minimal manual steps otherwise. iPad does not join hotspot; no repeat network restore. | Andrew
