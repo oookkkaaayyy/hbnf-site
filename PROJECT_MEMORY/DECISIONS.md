@@ -378,3 +378,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 | Owner | Add the iPad mini Cart tray failing to populate when opened from the Arcade screen to the Cart repair scope | Andrew
 
 2026-12-07 | Owner | iPad mini dropped HBNF-Cart Wi-Fi 4–5 times in under an hour at the course; Opal repeatedly failed to auto-connect the phone hotspot, which eventually connected after repeated Repeater attempts. Preserve prior solution and diagnose only to prevent recurrence. | Andrew
+- 2026-12-08 | Cart | Andrew reports wires repeatedly pulling out of controllers and requests a solid, compact, durable, clean mechanical harness. Advice only; no purchase or hardware mutation authorized.
