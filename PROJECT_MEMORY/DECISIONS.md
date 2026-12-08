@@ -386,3 +386,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 PT | Owner evidence | Andrew reports selecting locked Frontier :FF, applying and seeing success notification, but Internet page still displays Repeater (STA) is disabled with Connect. Owner reports completing prior options instructions. No live association proven. | Andrew
 
 2026-12-07 23:20 PT | Owner evidence | Andrew confirms iPad mini has internet despite Admin displaying Repeater (STA) disabled; supplied router diagnostic archive. | Andrew
+
+2026-12-07 PT | Owner | Restore the weeks-working automatic hotspot behavior now using documented existing design; do not require additional owner test rounds or rebuild an equivalent system. Preserve working home Wi-Fi. | Andrew
