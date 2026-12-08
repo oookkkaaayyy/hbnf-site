@@ -12,3 +12,6 @@ Existing PR #721, branch cart/iphone-live-preview-20261206, exact tested pre-rec
 
 ## Closeout
 Maintain separate commits/PRs and update PROJECT_MEMORY canonical records per START_HERE; reconcile current main with append-only records, never overwrite other lanes. Merge only after required memory check passes, reopen exact outputs. Report completed, verified, blocked, one next action; do not require Andrew to carry files between chats. The prior chat is not an authority or artifact dependency.
+
+## Final retrieval checkpoint
+PR #721 merged after the required PROJECT_MEMORY check passed into main `76c563882462eeba8da7db2e417cea23a7fbf786`. Both source directories and this handoff are now on main, verified by readback. Use fresh separate branches from actual latest main; do not reopen #721 or resurrect its stale memory branch. #746 remains merged. No runtime, hardware, live networking or production change. Owner's current repair chat remains sole shared cart owner until safe handoff.
