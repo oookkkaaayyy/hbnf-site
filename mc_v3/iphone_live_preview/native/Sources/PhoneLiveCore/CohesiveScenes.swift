@@ -44,7 +44,7 @@ public final class FastAttackReader {
 // The three v0.1 looks are retained as explicit baselines. Each new scene is
 // a single material/geometry, with distinct mappings; no common instrument overlay.
 public enum SceneChoice: String, CaseIterable, Sendable {
-    case flow, prism, orbit, ribbon, vortex, cells, lattice, topography, caustic, canopy, shards, diffraction, dunes, filament, ink
+    case flow, prism, orbit, ribbon, vortex, cells, lattice, topography, caustic, canopy, shards, diffraction, dunes, filament, ink, bloom, tide, fracture, aurora, pendulum
     public var legacy: Pattern? { switch self {case .flow:return .flow;case .prism:return .prism;case .orbit:return .orbit;default:return nil} }
 }
 public final class CohesiveRenderer {
@@ -120,6 +120,27 @@ public final class CohesiveRenderer {
                 let x=u*(1.7+v)+0.35*sin(w*4+z+shape),y=w*(1.9+v)+0.25*cos(u*4-z)
                 let field=sin(x*3+y)+sin(y*3-x+pressure*1.8)+0.35*cos(x*y*2+snap)
                 d=pow(unit((field+0.6)/2.5),2.6)*exp(-r*r*0.38);hue=0.92+0.16*field+0.05*grain;sat=0.92
+            case .bloom:
+                let petals=4+floor(v*5),lobe=0.5+0.5*cos(angle*petals+shape*2.2)
+                let radius=0.18+0.34*pressure+0.10*lobe
+                d=exp(-pow((r-radius)/(0.09+0.05*grain),2))*pow(lobe,0.6+1.4*v);hue=0.0+0.09*lobe+0.10*flow
+            case .tide:
+                let phaseU=u*(6+4*v)+z*(0.4+1.6*flow),crest=0.5+0.5*cos(phaseU)
+                d=pow(crest,2+shape*6)*exp(-pow((w-0.18*sin(phaseU*0.5))/(0.42+0.22*pressure),2));hue=0.55+0.08*crest+0.07*cent
+            case .fracture:
+                let theta=angle+shape*1.3,crack=abs(sin(theta*(3+floor(v*6))+z*0.3))
+                let branch=pow(crack,0.15+0.4*(1-snap))
+                d=exp(-pow((r-0.1-0.5*branch)/(0.05+0.08*grain),2))*(0.6+0.4*pressure);hue=0.0+0.03*branch+0.15*pulse
+            case .aurora:
+                let curtain=sin(u*(3+2*v)+0.6*sin(w*2+z)+shape*1.5+snap*1.3),band=0.5+0.5*cos(curtain*3+z*0.5+grain*1.1)
+                d=pow(band,4)*exp(-pow((w-0.3*sin(u*2+z*0.3))/(0.5+0.25*flow+0.15*pressure),2))*(0.5+0.5*lead);hue=0.33+0.25*band+0.08*air
+            case .pendulum:
+                let swing=0.9*sin(z*(0.5+0.5*m)+shape*2)*(0.4+0.6*pressure+0.3*v)
+                let bobX=sin(swing)*(0.58+0.22*v),bobY=0.2-cos(swing)*(0.58+0.22*v),toBob=hypot(u-bobX,w-bobY)
+                let dirX=sin(swing),dirY = -cos(swing),proj=u*dirX+w*dirY,perp=abs(u*dirY-w*dirX)
+                let onArm=(proj>0 && proj<0.78) ? exp(-pow(perp/0.05,2)):0.0
+                let bob=exp(-pow(toBob/(0.17+0.09*pressure),2))
+                d=max(onArm*0.6,bob)*(0.75+0.25*grain);hue=0.58+0.22*unit(proj)+0.10*snap
             default: break
             }
             // Musical structure changes the scene's own palette and material.
