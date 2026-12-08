@@ -495,3 +495,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 | PR #751 final closeout | Main merge `3c68fd404644adf4a2af4207ff437fc5a3c13bdd`; PROJECT_MEMORY check 869 PASS; Layout guard 660 PASS; Drive Cart STATE append verified. |
 
 | iPad Cart tray route regression | `mc_v3/tests/cart_tray_route.mjs`; evaluates the production CARTURL expression for local Arcade, direct LAN, public HTTPS Arcade, HBNF home and Cart control host. | Source candidate only; not deployed.
+
+- Opal reliability handoff 2026-12-07: `PROJECT_MEMORY/OPAL_NETWORK_ACCEPTANCE_HANDOFF_20261207.md`; live state, sanitized config hashes, exact hotspot-scan evidence, known safety limitation, existing rollback path and Claude continuation command. No runtime change.
