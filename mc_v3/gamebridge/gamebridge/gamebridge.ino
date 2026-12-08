@@ -38,7 +38,7 @@ extern "C" void __wrap_uni_hid_device_delete(uni_hid_device_t* d) {
   __real_uni_hid_device_delete(d);
 }
 
-#define GB_VERSION "gb8-bp32-rbguard-r3"
+#define GB_VERSION "gb8-bp32-rbguard-r4-pause"
 
 // Arduino-ESP32 normally accepts an OTA image inside initArduino(), before
 // GameBridge can check Wi-Fi, controllers, or the cart. The linker wrapper

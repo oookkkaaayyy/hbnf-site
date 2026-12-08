@@ -80,7 +80,7 @@ function gbPoll(){
 }
 function gbChanged(){PAD.chips();paintGb()}
 var DEV=(L&&L.device)||ls('hbnfd');if(!DEV||DEV.length<8){DEV=newDev();ls('hbnfd',DEV)}
-var S={s:0,g:0,n:1,a:0,b:0,me:-1,p1:0,p2:0,w:0,cd:0,l:0,x:0,r:0},V=document.getElementById('v'),ST=document.getElementById('st'),STEPS=document.getElementById('steps'),HINT=document.getElementById('hint'),mode='',fails=0,sig='';
+var S={s:0,g:0,n:1,a:0,b:0,me:-1,p1:0,p2:0,w:0,cd:0,l:0,x:0,r:0},V=document.getElementById('v'),ST=document.getElementById('st'),STEPS=document.getElementById('steps'),HINT=document.getElementById('hint'),mode='',fails=0,sig='',cartPauseRequested=false,cartPausePendingUntil=0;
 var CHLAND=0,SEED=0,CH=null,RM=false,CHR=null,CHL=null,MADE=null,CHREC=[],PM='play',lastTwo=false,SAVED=null,TOP=null,topFor='',P=null,playStart=0,playId=0,lastSub=null,res=null,view='games',LB=null,lbGame='snake',lbTab=0;
 if(STEPS)STEPS.hidden=true;
 
@@ -337,14 +337,14 @@ var FX=(function(){
  return{st:st,tap:tap,on:function(){return on},set:set}})();
 
 /* ---------- pause and quit ---------- */
-function pauseClose(){var o=document.getElementById('pz');if(o)o.parentNode.removeChild(o);if(L&&L.pause)L.pause(false)}
-function pauseOpen(){if(document.getElementById('pz')||!SURF)return;if(L&&L.pause)L.pause(true);
+function pauseClose(fromCart){var o=document.getElementById('pz');if(o)o.parentNode.removeChild(o);if(L&&L.pause)L.pause(false);else if(cartPauseRequested){cartPauseRequested=false;cartPausePendingUntil=0;if(!fromCart)send('pause','p=0')}}
+function pauseOpen(fromCart){if(document.getElementById('pz')||!SURF)return;if(L&&L.pause)L.pause(true);else{cartPauseRequested=true;cartPausePendingUntil=fromCart?0:Date.now()+3000;if(!fromCart)send('pause','p=1')}
  var scored=PM!=='practice'&&!DUEL[gname()]&&S.n<2,note=PM==='practice'?'Practice is not scored.':scored?'Your score so far is saved.':'';
  var o=document.createElement('div');o.className='pop';o.id='pz';
- o.innerHTML='<div class="popc pz" role="dialog" aria-modal="true" aria-label="'+(L?'Paused':'Quit game')+'"><strong class="lbt">'+(L?'Paused':'Quit game?')+'</strong>'+(note?'<p class="small">'+note+'</p>':'')+'<button class="btn primary big3" id="pzr">Resume</button><button class="btn big3" id="pzq">Quit game</button><button class="btn sm snd" id="pzs" aria-pressed="'+FX.on()+'">'+(FX.on()?'Sound on':'Sound off')+'</button></div>';
+ o.innerHTML='<div class="popc pz" role="dialog" aria-modal="true" aria-label="'+(L||S.z?'Paused':'Quit game')+'"><strong class="lbt">'+(L||S.z?'Paused':'Quit game?')+'</strong>'+(note?'<p class="small">'+note+'</p>':'')+'<button class="btn primary big3" id="pzr">Resume</button><button class="btn big3" id="pzq">Quit game</button><button class="btn sm snd" id="pzs" aria-pressed="'+FX.on()+'">'+(FX.on()?'Sound on':'Sound off')+'</button></div>';
  document.body.appendChild(o);
  document.getElementById('pzr').onclick=pauseClose;
- document.getElementById('pzq').onclick=function(){pauseClose();quit()};
+ document.getElementById('pzq').onclick=function(){pauseClose(true);quit()};
  document.getElementById('pzs').onclick=function(){FX.set(!FX.on());this.textContent=FX.on()?'Sound on':'Sound off';this.setAttribute('aria-pressed',FX.on())};
  o.addEventListener('click',function(e){if(e.target===o)pauseClose()})}
 
@@ -714,6 +714,7 @@ function hud(){if(SURF&&SURF.tick)SURF.tick();var el=document.getElementById('hu
  if(b==='breakout'){var bl=S.l|0;if(SRV.p!==playId){SRV.p=playId;SRV.need=Date.now();SRV.l=bl}else if(bl<SRV.l)SRV.need=Date.now();SRV.l=bl;if(SRV.need&&Date.now()-SRV.need>1200)t+='<span class="cue">'+(CB||PAD.seen()?'Move to serve':'Slide to serve')+'</span>'}
  if(el.innerHTML!==t)el.innerHTML=t}
 function draw(){
+ if(!L&&SURF){var pausedSheet=!!document.getElementById('pz');if(S.z){cartPauseRequested=true;cartPausePendingUntil=0;if(!pausedSheet)pauseOpen(true)}else if(pausedSheet&&cartPausePendingUntil&&Date.now()<cartPausePendingUntil){}else if(pausedSheet&&cartPausePendingUntil)pauseClose();else if(pausedSheet)pauseClose(true);else if(cartPausePendingUntil&&Date.now()>=cartPausePendingUntil){cartPauseRequested=false;cartPausePendingUntil=0}}
  FX.st(S);hud();PAD.chips();
  if(pend){if(S.s===0&&Date.now()-pend<4000)return;pend=0}
  var m=S.s===0||S.me<0?'m':S.s===1?(S.b?'r':'l'):S.s===2?'c':S.s===3?'p':'o';
