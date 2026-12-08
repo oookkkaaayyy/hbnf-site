@@ -200,3 +200,7 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | PR #750 merged | Private GitHub `oookkkaaayyy/hbnf-site` main commit `6022c7683b5b100df1fd68b8fe3206863528d016`; workflow PROJECT_MEMORY 868 PASS; Layout guard 659 PASS. Candidate, handoff and index in the rows above. | Not deployed/installed; physical acceptance pending. |
 
 | PR #751 closeout receipt | Private GitHub `oookkkaaayyy/hbnf-site` main commit `3c68fd404644adf4a2af4207ff437fc5a3c13bdd`; checks 869 and 660 pass. Drive Cart STATE readback includes PR #750 build outcome and exact next action. | No firmware or website install. |
+
+| iPad mini Cart tray route fix | `mc_v3/site/me.js` CARTURL host selection; focused test `mc_v3/tests/cart_tray_route.mjs`; branch `codex/ipad-mini-cart-tray-20261207` | Not deployed; awaiting release checks and actual iPad preview acceptance. Rollback by reverting its PR.
+
+| Opal Wi-Fi and hotspot continuation | `PROJECT_MEMORY/OPAL_NETWORK_ACCEPTANCE_HANDOFF_20261207.md` | Read-only evidence at 2026-12-07 19:38 PT; no change. Current stable config and rollback preserved; automatic hotspot failover remains unresolved.

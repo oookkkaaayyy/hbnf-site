@@ -494,6 +494,9 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 
 | PR #751 final closeout | Main merge `3c68fd404644adf4a2af4207ff437fc5a3c13bdd`; PROJECT_MEMORY check 869 PASS; Layout guard 660 PASS; Drive Cart STATE append verified. |
 
+| iPad Cart tray route regression | `mc_v3/tests/cart_tray_route.mjs`; evaluates the production CARTURL expression for local Arcade, direct LAN, public HTTPS Arcade, HBNF home and Cart control host. | Source candidate only; not deployed.
+
+- Opal reliability handoff 2026-12-07: `PROJECT_MEMORY/OPAL_NETWORK_ACCEPTANCE_HANDOFF_20261207.md`; live state, sanitized config hashes, exact hotspot-scan evidence, known safety limitation, existing rollback path and Claude continuation command. No runtime change.
 - 2026-12-06 iPhone Live offline candidate: `mc_v3/iphone_live_preview/` (README.md controlling handoff; index.html byte SHA-256 171bf5a0e22be451eb17b04b83812a8ba3a0a93eef016794b0e30bbd2c5fcd14; test.mjs, browser_smoke.py; native/ Swift package, source, XCTest, iOS/PhoneLive.xcodeproj). Source commit 9ccb40f894cac0a497713c5f5a99da9606b928cf on cart/iphone-live-preview-20261206. All original source hashes read back; no native app signing, firmware, hardware, Opal/relay or public site changes. README next steps and blockers; not accepted or installed.
 2026-12-06 iPhone Live native candidate exact path index:
 - `mc_v3/iphone_live_preview/native/.gitignore`
