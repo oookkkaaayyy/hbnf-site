@@ -364,10 +364,6 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 ## 2026-12-07 Cart Arcade controller handoff
 - Owner direction: “Build the next one AND develop a COMPLETE handoff for Claude ... ensures it is fully up to speed and able to access ANY/EVERY RELEVANT FILE”; preserve access to all accomplishments over the prior 3–4 days. Earlier same-turn instruction remains: do not install while Andrew is leaving. Built GameBridge r4 candidate only; not installed. Elite pause firmware must not install until its matching base builds and both sides are integrated.
 
-2026-12-07 | Owner | Add the iPad mini Cart tray failing to populate when opened from the Arcade screen to the Cart repair scope | Andrew
-
-2026-12-07 | Owner | iPad mini dropped HBNF-Cart Wi-Fi 4–5 times in under an hour at the course; Opal repeatedly failed to auto-connect the phone hotspot, which eventually connected after repeated Repeater attempts. Preserve prior solution and diagnose only to prevent recurrence. | Andrew
-
 2026-12-06 PT | Cart iPhone Live | Andrew: "Let's build it. Must be done here in regular chat, not Work or Codex." Claude to take over after usage reset; complete all feasible regular-chat work, preserve scoped/completed work, files and retrieval instructions. Preview-only first pass, no physical/live release or payment acceptance implied. | Andrew
 2026-12-07 PT | Cart iPhone Live | Andrew requests comparison with current build, research for musical layers/nuance/novelty and real visual examples; declines further manual Xcode troubleshooting and plans Claude continuation. No live install approval. | Andrew
 2026-12-07 PT | Cart iPhone Live | Andrew explicitly rejects fixed per-instrument overlays (blue bass band, hi-hat zigzag, expanding circles): retain cohesive selected animation, expand distinct variety, no perceptible lag. | Andrew
@@ -378,3 +374,7 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 PT | Cart music + throw | Andrew directs independent work in both lanes before reporting; preserve durable cross-client continuity. | Andrew
 
 2026-12-07 19:55 PT | Cart new lanes | Andrew directs regular Claude (not Claude Code), asks whether to separate the lanes, and grants access to all relevant Mac files/accounts/apps; independent scoped execution, no new cost, external communication or unnecessary usage. | Andrew
+
+2026-12-07 | Owner | Add the iPad mini Cart tray failing to populate when opened from the Arcade screen to the Cart repair scope | Andrew
+
+2026-12-07 | Owner | iPad mini dropped HBNF-Cart Wi-Fi 4–5 times in under an hour at the course; Opal repeatedly failed to auto-connect the phone hotspot, which eventually connected after repeated Repeater attempts. Preserve prior solution and diagnose only to prevent recurrence. | Andrew
