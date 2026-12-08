@@ -489,3 +489,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 | GameBridge r4 OTA candidate | `mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/gamebridge-r4.ino.bin`, SHA256 `47a95f1c82f29d8d74a9ba23176b160128122a5480ca3a4b543d9f6d5b08d024`; merged image SHA256 `533bd4805a245bce7530bab870335c9bc343cf9ab250a5596146b4881f93645e`; not installed. Artifact `SHA256SUMS` includes r3/r2/stable-seq rollback binaries. |
 | Related UI changes in current PR | `mc_v3/site/arcade.js` pause UI; `mc_v3/site/play/index.html` cache token v144, not deployed; `mc_v3/gamebridge/gamebridge/gb_logic.h`, identity r4 and logic test. |
 | Previous 3–4 days | `PROJECT_MEMORY/LEDGER_ARCHIVE_20261207_PRE_PAUSE.md`, `CART_CONTROLLER_HANDOFF_20261207.md`, and `handoffs/MAIN_CHANGE_INDEX_20261204_07.md` preserve current/previous ledger state, detailed controller timeline, and changed-path map for all 214 main commits. |
+
+| PR #750 merged receipt | Main commit `6022c7683b5b100df1fd68b8fe3206863528d016`; PROJECT_MEMORY check run 868 PASS; Layout guard run 659 PASS. Complete candidate and handoff files are present at paths listed above. No deploy/install. |

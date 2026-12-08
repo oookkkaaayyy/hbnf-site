@@ -1,6 +1,6 @@
 # Next session: Cart Arcade pause build and physical acceptance
 
-Updated 2026-12-07 PT. Continue from `PROJECT_MEMORY/CLAUDE_HANDOFF_CART_20261207.md`; use `PROJECT_MEMORY/LEDGER.md` as live-state authority and the exact 4-day commit/path index `PROJECT_MEMORY/handoffs/MAIN_CHANGE_INDEX_20261204_07.md` for other work. Do not re-run completed investigations or redo released work.
+Updated 2026-12-07 PT. PR #750 is merged to main as `6022c7683b5b100df1fd68b8fe3206863528d016`; required PROJECT_MEMORY and Layout guard checks passed. Continue from `PROJECT_MEMORY/CLAUDE_HANDOFF_CART_20261207.md`; use `PROJECT_MEMORY/LEDGER.md` as live-state authority and the exact 4-day commit/path index `PROJECT_MEMORY/handoffs/MAIN_CHANGE_INDEX_20261204_07.md` for other work. Do not re-run completed investigations or redo released work.
 
 1. Preserve current live settings: Elite g164 by last recorded identity, GameBridge r3 OTA stable, pairing IDs `[770301,770302]`, Opal Frontier 5 GHz `sta1` and Cart 2.4 GHz `wlan0`, Matrix data wire repaired. No controller pairing reset or Wi-Fi changes.
 2. Do not install GameBridge r4 alone. The exact candidate OTA is `mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/gamebridge-r4.ino.bin`, SHA256 `47a95f1c82f29d8d74a9ba23176b160128122a5480ca3a4b543d9f6d5b08d024`; it sends pause to the Elite endpoint that is not installed yet. Immediate GameBridge rollback is the packaged r3 image, SHA256 `80ec69820562d96d26915327465111195b3ed1db4df03976aac18b6ec144d57c`.
