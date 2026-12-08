@@ -1,38 +1,17 @@
-# Next session (written 2026-12-06 13:40 PT, supersedes the 12:00/03:05 versions below for Jobs 1-3)
+# Next session: Cart Arcade pause build and physical acceptance
 
-Read START_HERE.md first, then this. Usage is tight, so do not re-derive any of the below.
+Updated 2026-12-07 PT. PR #750 is merged to main as `6022c7683b5b100df1fd68b8fe3206863528d016`; required PROJECT_MEMORY and Layout guard checks passed. Continue from `PROJECT_MEMORY/CLAUDE_HANDOFF_CART_20261207.md`; use `PROJECT_MEMORY/LEDGER.md` as live-state authority and the exact 4-day commit/path index `PROJECT_MEMORY/handoffs/MAIN_CHANGE_INDEX_20261204_07.md` for other work. Do not re-run completed investigations or redo released work.
 
-## Jobs 1-3 are all DONE, merged AND PUBLISHED. Nothing outstanding from this run except Job 4's confirm.
-Job 2 (one arcade address) and Job 3 (controller menu navigation) are merged to main at commit `5258e81` (PR #708) and published live to both the relay and the Opal (2026-12-06 13:37 PT: RELAY_PUBLISHED, OPAL_VERIFIED; rollback `work/_mc/opal_backup_pre_5258e81_20261206133749.tgz`). me.js's Arcade link always goes to `https://arcade.hbnightflyers.com/`; the Opal resolves that host locally to the real cart arcade (dnsmasq override + standalone nginx server block + `/gb/` proxy); arcade.js's GameBridge-proxy hostname match covers the new host; `PAD` in arcade.js now has D-pad spatial-focus movement, A/B select and Home-back over the game grid, the mode-picker popup and any other popup (see LEDGER.md for the functions added: navTargets/navMove/navAct/navSet/navClear). Scoped layout guard run before/after plus a clean-baseline comparison (git stash to pre-session main): byte-identical pre-existing failures on all three runs, confirmed unrelated, no regression. Live-verified post-publish: `Host: arcade.hbnightflyers.com` on the Opal returns 200; GameBridge `192.168.77.30/s` reachable.
+1. Preserve current live settings: Elite g164 by last recorded identity, GameBridge r3 OTA stable, pairing IDs `[770301,770302]`, Opal Frontier 5 GHz `sta1` and Cart 2.4 GHz `wlan0`, Matrix data wire repaired. No controller pairing reset or Wi-Fi changes.
+2. Do not install GameBridge r4 alone. The exact candidate OTA is `mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/gamebridge-r4.ino.bin`, SHA256 `47a95f1c82f29d8d74a9ba23176b160128122a5480ca3a4b543d9f6d5b08d024`; it sends pause to the Elite endpoint that is not installed yet. Immediate GameBridge rollback is the packaged r3 image, SHA256 `80ec69820562d96d26915327465111195b3ed1db4df03976aac18b6ec144d57c`.
+3. Elite g165 pause source and tests are under `mc_v3/firmware_g165_pause/`. Run `./mc_v3/firmware_g165_pause/build_candidate.sh` only after restoring the exact WLED baseline that built g164. The current available tree `/Users/andrew/local-roots/work/g102_s57` failed link for both candidate (IRAM overflow 5,956 bytes) and unchanged g164 (5,236 bytes); do not reduce unrelated functionality to force a build.
+4. Once the matching build base is restored, compile the Elite image, inspect image size/map, package it with g164 rollback, then install both sides under existing alternate-slot health/rollback protection. Verify direct and proxy identity, OTA stable, IDs, Wi-Fi and board health before physical acceptance.
+5. One physical session: both connection orders, simultaneous lights/app status; each controller independently navigates, selects and plays; vibration; Start pause/resume, visible Pause/Resume, Home and screen Quit; short/long hold-A Putting; check Matrix and Safari association. Separate Wi-Fi loss, HTTP failures, Bluetooth drops and controller inactivity shutdown.
 
-Note for future sessions on the publish mechanics: `mc_v3/publish.sh` cannot run from device_bash directly (no route to the cart LAN from that sandboxed VM — `ssh 192.168.77.1` times out even when the real Mac is on HBNF-Cart). It must go through the mac_inbox/mac_outbox watcher (a script dropped in `~/mnt/andrew/local-roots/work/agent/mac_inbox/`, executed by a watcher running as the real Mac user, result appears at the matching path in `mac_outbox/`). Also: this session hit the connected-folder mount reporting "No space left on device" for a while (a device-side quota unrelated to the real Mac's actual free space) — `rm` to free it is flatly blocked by the Claude Code auto-mode classifier even with the owner's explicit, repeated authorization; the only fix was Andrew emptying Trash on the real Mac himself. If this recurs, don't burn usage retrying `rm` — ask him to free space/empty Trash directly, then retry the write.
+Current scoped code/tests and the 4-day history are indexed in the main handoff. The actual iPad's previews at the official Arcade host have been observed moving. No live source/deploy/device mutation occurred in the pause pass; r4 build only is not accepted as hardware functionality.
 
-## Job 4 confirm (the only thing left): `mc_v3/site/cartguide.js`'s "?" status sheet
-Controllers now work and have menu navigation, and this is published live — confirm cartguide.js reads correctly with everything live (status for Cart, Matrix, Underglow, UV and Controllers). Not yet done this session.
+## Ready-to-use continuation prompt
 
-## Job 1 is DONE. GameBridge works: cart:1 confirmed live, 0 fails across 36+ sends (PR #706, commit f28a4b7).
-Root cause was never the network, never client isolation, never socket exhaustion, and the buf[400]->1024 guess in PR #705 was also not it (real reply is ~90 bytes). The actual bug: `gb_net.h` only called `apply()` on a full buffer or EOF; the Elite holds idle connections open ~3s after replying instead of closing, so the board's own 1500ms timeout always fired first and discarded the reply. Fixed to apply on seeing `\r\n\r\n`. Also cleared stale Bluetooth bonds (POST /forget) left over from the gb2/gb3/gb4 flash-flopping, which were making the controller loop "searching" forever; it then needed one long (3-5s) Home-hold to drop its own stale link and re-pair. Controller menu navigation (old Job 3) and the one-arcade-address work (old Job 2) are the real remaining work now — do not re-open Job 1 unless `cart:0` recurs.
-
-Build toolchain for this firmware now exists and works: see the LEDGER entry 2026-12-06 02:58/03:05 for the exact arduino-cli + python-esptool-shim setup on Andrew's Mac at `~/local-roots/work/gbbuf/toolchain/`. Reuse it; do not rediscover it.
-
-## Known good, do not touch
-- Opal uplink: Frontier 5 GHz, `wireless.sta` device radio1 / ifname sta1 / bssid d8:47:32:27:87:ff, `repeater.@main[0].auto=0` and `smart_reconnect=0`, `hbnf_netwatch.sh` monitor-only. sta1 and wlan1 on channel 36, wlan0 alone on channel 4. Backups /root/wireless.working_5g_20261206 and /root/repeater.working_5g_20261206. KNOWN GAP: no automatic HBNFHotspot failover at the course; design it, do not improvise another uci change.
-- Elite 192.168.77.10 is on ETHERNET to the Opal LAN port. Keep it there.
-- UV works. Aux boot preset 1 "HBNF AUX UV full startup" with cfg def.ps=1 keeps both channels on through a power cycle.
-- Mission Control 763c6a5 live on Opal and relay. Phone arcade worker version 903af5e2 (rollback 1c427784).
-- Opal `/gb/` proxies to the board and `/etc/nginx/gl-conf.d/hbnf-gb.conf` is in sysupgrade.conf. New gl-conf.d files need `/etc/init.d/nginx restart`, never reload.
-
-## NEVER do this again
-Do not put `networksetup -setairportnetwork` in an agent inbox job, in a loop or otherwise. A retry loop of mine pulled Andrew off his Wi-Fi every ten seconds for about half an hour on both networks and cost most of a night.
-
-## Job 1 (superseded, kept for history only — see the top of this file)
-~~The board has never completed a request to the Elite~~ — it does now. This paragraph is left for history; do not act on it.
-
-## Job 2 and Job 3 (superseded, kept for history only — see the top of this file)
-~~One arcade address~~ and ~~controller menu navigation~~ are both done, merged to main (5258e81) and the Opal infra is live. Do not act on this paragraph; see the top section for what's actually left (publish only).
-
-## Job 4: the status and help panel, paused by the owner
-`mc_v3/site/cartguide.js` is written, merged and live: a "?" pill in the cart header opens a sheet with plain-language status for Cart, Matrix, Underglow, UV and Controllers plus five standing procedures, polling only while open. Controllers now work (Job 1) and have menu navigation (old Job 3) — once Job 2/3 are published, confirm cartguide.js reads correctly with everything live.
-
-## Owner wiring note
-Lever connectors keep failing in the box. Advice given: strain relief first, a four-indent ferrule crimper for the Aux screw terminals, solder-seal joins or a busbar instead of the 5-way lever, and a plug and socket per device.
+```text
+Continue Andrew's Cart Arcade controller work from the private repository oookkkaaayyy/hbnf-site. Read PROJECT_MEMORY/START_HERE.md, OWNER_RULES.md, PERMISSIONS.md, this NEXT_SESSION.md, LEDGER.md section 0 and Cart, and DECISIONS.md newest 40 first. Then read PROJECT_MEMORY/CLAUDE_HANDOFF_CART_20261207.md and mc_v3/firmware_g165_pause/BUILD.md. Do not redo completed work or install GameBridge r4 alone. Preserve GameBridge r3, pairings/NVS, Opal Frontier 5 GHz uplink, HBNF-Cart 2.4 GHz, Matrix and UV. First recover the exact WLED source/build base for g164; current g102_s57 fails IRAM even for unchanged g164. Build the integrated Elite pause image only when the matching base is available; package and validate both images with rollback, then complete one consolidated physical test. Use PROJECT_MEMORY/handoffs/MAIN_CHANGE_INDEX_20261204_07.md for every relevant change from Dec 4–7. Record actual results, update PROJECT_MEMORY and the Drive Cart state, and never claim physical acceptance based on simulation. Follow HANDOFF_PROTOCOL.md when needed.
+```

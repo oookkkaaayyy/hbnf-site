@@ -1,0 +1,17 @@
+{
+  "consentToLocalReview": false,
+  "backgroundConfirmedClear": false,
+  "firstFrame": 1,
+  "frameCount": 15,
+  "backgroundFrame": 0,
+  "crop": {"x": 0, "y": 0, "width": 320, "height": 128},
+  "setup": {
+    "stationary": false,
+    "fixedExposure": false,
+    "seedConfirmed": false,
+    "seed": {"x": 45, "y": 62, "major": 11},
+    "maxPixelsPerSecond": 2500,
+    "threshold": 30
+  },
+  "slowFactor": 4
+}

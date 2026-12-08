@@ -292,6 +292,78 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-06 19:33 PT | Cart controller recovery | Andrew: "I restarted mac and now 11+gb free. Go." Resumed the authorized rollback-protected GameBridge-only repair; retain Bluetooth pairing and saved network settings.
 2026-12-06 19:58 PT | Cart controller recovery | Andrew reports pressing Home once on both controllers. Paired readback subsequently showed c:[1,1].
 2026-12-06 20:08 PT | Cart controller recovery | Andrew reports pressing physical D-pad Right once on a controller. Arcade remained on the game grid with no visible focus, exposing live menu poll gating on transient render mode; fixing source before physical recheck.
+2026-12-06 20:30 PT | Cart controller recovery | Andrew reports pressing Home on both controllers, then physical D-pad Right once; latest live paired readback shows c:[0,1] and Arcade indicator says controller 1 off/controller 2 connected. Right press caused no visible selection movement. Preserve pairing/settings; game selection and gameplay remain unaccepted. | Andrew
+2026-12-06 PT | Cart controller recovery | Andrew reports Controller 1 is reconnected, then that he closed all Arcade instances on iPhone and iPad mini. Live readback confirmed c:[1,1] at 20:33 PT; after the other pages were closed, later readback showed c:[1,0]. Physical Controller 1 Right and A presses did not visibly navigate or start a game. Preserve pairing/settings. | Andrew
+
+2026-12-06 21:07 PT | Cart controller recovery | Andrew reports both Home buttons reconnected the physical controllers (after Controller 1 dropped while Controller 2 cycled). Readback c:[1,1], cart1. Physical Right and A still produced no GameBridge menu event (seq0), highlight, game selection or gameplay. Preserve pairing and Wi-Fi. | Andrew
+2026-12-06 PT | Interaction preference | Andrew requests one-tap button confirmations for physical checks so he does not have to type a reply. Use concise button choices for future required physical actions. | Andrew
+2026-12-06 21:25 PT | Cart controller recovery | Andrew reports pressing Home on both; Controller 1 connected briefly then shut off, Controller 2 did the same, and both reconnected. Direct paired readback then showed c:[1,1]. After the protected firmware update, pads must reconnect again before physical input acceptance. | Andrew
+2026-12-06 21:50 PT | Cart controller recovery | Andrew reports both pads keep shutting off and are hard to reconnect; the shortest A tap while Putt sent the ball too far. Controller A is a shot, not a press-duration power input; default was 40/63. Lowered GameBridge and browser controller starting power to12/63, retaining D-pad adjustment. After final OTA, Andrew reports Controller 1 reconnected immediately, but Controller 2 struggles and does not respond even to a power-off hold. | Andrew
+
+2026-12-06 22:29 PT | Cart Arcade Putting | Andrew specifies: “how long you hold ‘A’ determines the ‘speed’ of the putt.” Hold duration charges speed; A release fires; left/right aim; touch swipe remains. | Andrew
+2026-12-06 PT | Cart Arcade | Andrew approved isolated one-hour iPad mini preview-only repair; no duplicate/conflicting controller work, no firmware changes; minimal usage and owner work. | Andrew
+2026-12-06 PT | Cart Arcade | Andrew approved independent preview tests now, with deployment held for one coordinated release with the controller lane. No duplicated or competing implementation. | Andrew
+2026-12-06 PT | Cart Arcade | Andrew authorized all safe independent scoped work using existing accounts; retain one coordinated release and no duplicated/conflicting work. | Andrew
+2026-12-06 22:43 PT | Cart controller recovery | Andrew reports whichever controller is connected second typically searches indefinitely, HOME hold over 15 seconds often fails to power it off, and repeated attempts sometimes connect. Symptom follows connection order, not a particular controller. Requests updated continuation prompt for existing controller chat, with no duplicate work. | Andrew
+2026-12-06 23:00 PT | Cart controller recovery | Andrew's two-hour work order prioritizes reliable simultaneous MOVONE connections and preserves pairing, player assignments, navigation, gameplay, rumble and Putt; integrate existing PR #720; one short physical-check session; custom controller firmware requires separate approval.
+2026-12-06 23:08 PT | Cart controller recovery | Andrew reports neither controller now connects reliably and Home still fails to power them off; requested a fresh GameBridge readback before changes and basic connectivity first. | Andrew
+2026-12-06 23:10 PT | Cart execution efficiency | Andrew reports less than 16% usage remaining for about five days; reuse prior evidence, prioritize second-pad reliability, integrate #720 directly, automate repeatable checks, retain release gates, no defer/restart/extra agent. | Andrew
+2026-12-06 23:25 PT | Cart physical check | Andrew reports iPad mini previews move on /play/; after one short Home press on each controller with five seconds between, neither connected. | Andrew
+
+2026-12-06 23:40 PT | Cart Arcade acceptance | Andrew requires iPad preview on the actual site URL, never a temporary IP URL, and no regression in display or behavior on other devices. | Andrew
+
+2026-12-07 00:03 PT | Cart Arcade and controllers | Andrew reports the provided HTTPS URL opens Safari’s certificate warning at router IP 192.168.77.1. Second MOVONE takes about 45 seconds to connect, at which point first disconnects. | Andrew
+
+## 2026-12-07 Cart controller continuity
+- Andrew requires immediate, lightweight checkpoints in the existing private GitHub/Drive for all unique repair work and exact continuation commands because weekly usage is nearly exhausted. Preserve source, upstream patches/revisions, scripts, binary hashes, tests, rollback, local paths, failed approaches; verify retrieval before continuing.
+- Andrew reports the second MOVONE takes ~45 seconds to connect and the first disconnects at that time. Prioritize Bluepad32 #230/#231 qualification and basic simultaneous connectivity; no further website refinement.
+
+## 2026-12-07 Cart controller autonomous completion
+- Andrew authorized necessary GameBridge software/firmware changes and rollback-protected installation while unavailable for physical checks; no controller-internal firmware, purchases, or unrelated hardware changes. He requires no false physical acceptance claims and one consolidated physical test after waking.
+
+2026-12-07 | Codex | Andrew authorized autonomous GameBridge software/firmware changes and rollback-protected installation while unavailable for physical checks; no controller-internal firmware or unrelated hardware changes. Candidate installed by authenticated OTA. Do not represent physical acceptance as complete; provide one consolidated test on waking.
+
+2026-12-07 | Codex | Executed Andrew's standing authorization for rollback-protected GameBridge firmware installation while owner is asleep. Installed rollback-gated `gb8-bp32-rbguard`; keep image pending until both controllers and cart pass the 15s health gate. Physical acceptance is deferred to one owner session; no owner button presses required tonight.
+
+2026-12-07 | Codex | Executed the planned rollback-protected deployment sequence: rebooted pending rbguard once so ESP selected the prior stable gb8 app before replacing the alternate OTA slot with parser-corrected r2. Readback confirmed stable baseline and retained pairings; no NVS/network erase.
+
+2026-12-07 | Codex | Completed Andrew-authorized rollback-protected install of parser-corrected r2 after first returning pending rbguard to stable gb8; uploaded r2 over authenticated OTA, leaving stable gb8 as fallback and r2 pending until paired controllers/cart pass health gate. No physical input requested or claimed.
+
+2026-12-07 | D&U physical observation | Andrew reports repeated use of existing three-disc rig; one recent edge-to-edge paint-on Floetrol stencil under the smaller gifted lamp/reflector barely dyed at the disc edge despite full Floetrol coverage. Requests analysis/options, not a new purchase or hardware modification; no claim that temperature gradient was measured or diagnosed. | Andrew
+
+## 2026-12-07 11:47 PT — Owner physical acceptance and Wi-Fi disconnect report
+Andrew reports Controller 1 initially connects with expected short rumble; Controller 2 connects after ~6s but gives long rumble and both controllers subsequently lose indicator lights. Mac remains on HBNF-Cart while iPad mini has dropped twice today. Preserve pairings/network and do not speculate or change settings. Current evidence does not establish cause; retain r2 pending and stable rollback, pursue one targeted diagnostic when devices are available.
+
+
+## 2026-12-07 12:09 PT — Cart Matrix wiring resolved; controller status
+Andrew found and fixed the Matrix data-wire connection; reports the Matrix is now lit. This confirms the physical data connection caused the dark display. At the next paired readback, Controller 1 is connected and Controller 2 off; Andrew has not touched Controller 2 again. Keep the existing firmware, pairings, network and rollback state unchanged while completing one targeted Controller 2 reconnection check.
+
+
+## 2026-12-07 12:10 PT — GameBridge simultaneous connection accepted
+Owner reports Controller 2 connected ~3 seconds after a single Home press, with Controller 1 remaining connected. Automated readback held both seats plus cart link for 24 seconds and advanced r2 from pending to valid with unchanged boot nonce and preserved pairing IDs. Keep r2 installed; proceed to targeted controls acceptance.
+
+
+## 2026-12-07 13:08 PST — Arcade status polling diagnosis and narrow correction
+Owner reports Arcade Live/Offline and numbered controller indicators flicker although iPad Wi-Fi icon remains; D-pad navigation works with ~1s delay; A launched the game on the Mac IP page, not iPad. Correctly reached Opal at 192.168.77.1 (earlier SSH probes to .2 were misaddressed). Read-only router station/log state shows the iPad associated, while measured GameBridge route calls were delayed/failed and cart-service calls reached 2.24s. Source aborts cart status at1.5s every500ms and GameBridge status at1.8s, retrying menu status after1s; local proxy permits4s. Decided to increase request allowance to4.5s, serialize cart status polling, tolerate one missed GameBridge read, and retry menu status after120ms. No router/network/pairing/firmware change.
+
+
+## 2026-12-07 13:12 PST — Deployed targeted Arcade status polling correction
+Following owner reports of Live/Offline and controller-icon flicker, read-only timing established valid route replies up to2.24s against 1.5s cart and1.8s GameBridge aborts; Opal allowed4s upstream reads. Deployed only `arcade.js` and `play/index.html` to Opal’s `arcade.hbnightflyers.com` local Cart Arcade host; changes serialize cart status reads, use4.5s deadlines, debounce one failed GameBridge read and retry menu reads after120ms. App cache token is142. Pairings, Wi-Fi, firmware, and other site assets unchanged. Public relay was not touched.
+
+2026-12-07 PT | Cart throw analysis and music | Andrew authorizes actual offline build work on either capability; requires durable accessible/reviewable/revisable Claude handoff and full documentation. Form-first field accuracy and controller-first requirements from music PR721 README retained. | Andrew
+
+2026-12-07 | Owner | Restore Opal's verified Frontier 5 GHz uplink while keeping the HBNF-Cart 2.4 GHz network enabled; reconnect the Mac to HBNF-Cart only when local access requires it | Andrew
+2026-12-07 PT | Cart music + throw | Andrew directs independent development in both lanes through productive completion before reporting; preserve accessible/reviewable/revisable durable source and records. | Andrew
+
+2026-12-07 | Owner | Trace Controller 2 D-pad through raw input, seat mapping, menu-event creation and browser consumption; fix the first proven defect only, preserve Controller 1 and network/pairing state | Andrew
+
+2026-12-07 | Owner evidence | After OTA, Controller 1 dropped when Controller 2 connected; Controller 1 reconnected after one Home press (~8s). Both could then navigate; Controller 2 played Putting, but game exited without intentional input and Matrix returned to idle animation. Menu lag remains noticeable. | Andrew
+
+2026-12-07 | Owner | Reports Controller 2 can navigate/select a game but cannot control gameplay; Controller 1 was required. Requests firmware correction and update ASAP with no unnecessary work. | Andrew
+
+## 2026-12-07 Cart Arcade controller handoff
+- Owner direction: “Build the next one AND develop a COMPLETE handoff for Claude ... ensures it is fully up to speed and able to access ANY/EVERY RELEVANT FILE”; preserve access to all accomplishments over the prior 3–4 days. Earlier same-turn instruction remains: do not install while Andrew is leaving. Built GameBridge r4 candidate only; not installed. Elite pause firmware must not install until its matching base builds and both sides are integrated.
+
 2026-12-06 PT | Cart iPhone Live | Andrew: "Let's build it. Must be done here in regular chat, not Work or Codex." Claude to take over after usage reset; complete all feasible regular-chat work, preserve scoped/completed work, files and retrieval instructions. Preview-only first pass, no physical/live release or payment acceptance implied. | Andrew
 2026-12-07 PT | Cart iPhone Live | Andrew requests comparison with current build, research for musical layers/nuance/novelty and real visual examples; declines further manual Xcode troubleshooting and plans Claude continuation. No live install approval. | Andrew
 2026-12-07 PT | Cart iPhone Live | Andrew explicitly rejects fixed per-instrument overlays (blue bass band, hi-hat zigzag, expanding circles): retain cohesive selected animation, expand distinct variety, no perceptible lag. | Andrew
@@ -300,3 +372,5 @@ For saved jobs with a missing description, fetch the supported employer posting 
 2026-12-07 PT | Cart exploratory direction | Andrew prioritizes controller-accessible social interaction, not participant phone requirement; low interest in personalized celebrations/disc-flight visualization; strong interest in shareable throw-analysis replay and Matrix data mode. Research only. | Andrew
 2026-12-07 PT | Cart throw analysis | Andrew owns TechDiscs; form feedback #1 HBNF request. Prioritize accurate form + speed/spin on ordinary on-course throws; daytime-only acceptable, night preferred if reliable; fully exclude speculative/unreliable metrics. | Andrew
 2026-12-07 PT | Cart music + throw | Andrew directs independent work in both lanes before reporting; preserve durable cross-client continuity. | Andrew
+
+2026-12-07 19:55 PT | Cart new lanes | Andrew directs separate regular Claude chats (not Claude Code), with existing access to all relevant Mac files/accounts/apps; independent scoped execution, no new cost, external communication or unnecessary usage. | Andrew

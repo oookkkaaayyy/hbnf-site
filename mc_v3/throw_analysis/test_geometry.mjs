@@ -1,0 +1,34 @@
+import * as cal from './calibration.mjs';
+import * as pose from './pose_candidates.mjs';
+import * as core from './core.mjs';
+function tests(cal,pose,core){
+  const results=[];const check=(name,f)=>{try{if(!f())throw Error("false");results.push({name,pass:true})}catch(e){results.push({name,pass:false,error:String(e)})}},near=(a,b,d)=>Number.isFinite(a)&&Math.abs(a-b)<=d;
+  const pix=(x,y)=>({x:(180*x+30*y+240)/(1+.055*x+.025*y),y:(15*x+160*y+120)/(1+.055*x+.025*y)});
+  const pair=(x,y)=>({image:pix(x,y),world:{x,y}}),fit=[pair(0,0),pair(3,0),pair(3,2),pair(0,2),pair(1.6,1.8)],checks=[pair(.5,.4),pair(2.5,.4),pair(.5,1.6),pair(2.5,1.6)],setup={stationary:true,referenceScaleRelativeError:.005},f=cal.fitPlane(fit,checks,setup),e={verified:true,reference:"synthetic known plane",projectionRelativeError:.005};
+  check("perspective fit independent checks",()=>f.status==="research-only"&&f.maxCheckErrorMeters<1e-8&&f.planeVerified===false);
+  check("known world point",()=>{const p=cal.map(f,pix(1.2,.9));return near(p.x,1.2,1e-8)&&near(p.y,.9,1e-8)});
+  check("out-of-hull rejection",()=>cal.map(f,pix(4,1))===null);
+  check("duplicate check rejection",()=>cal.fitPlane(fit,[...checks.slice(0,3),fit[0]],setup).status==="withheld");
+  check("bad check geometry rejection",()=>cal.fitPlane(fit,checks.map((p,i)=>i===0?{...p,world:{x:p.world.x+.1,y:p.world.y}}:p),setup).status==="withheld");
+  check("collinear fit rejection",()=>cal.fitPlane([pair(0,0),pair(1,0),pair(2,0),pair(3,0)],checks,setup).status==="withheld");
+  check("uncertain reference rejection",()=>cal.fitPlane(fit,checks,{...setup,referenceScaleRelativeError:.05}).status==="withheld");
+  const raw=Array.from({length:17},(_,i)=>({t:1+i/240,...pix(.35+26*i/240,.65+2*i/240),confidence:.99}));
+  check("calibration alone cannot verify flight plane",()=>cal.projectTrack(f,raw,{}).status==="withheld");
+  check("outside calibrated area rejection",()=>cal.projectTrack(f,raw.map((p,i)=>i===5?{...p,...pix(4,1)}:p),e).status==="withheld");
+  check("perspective-corrected speed",()=>{const p=cal.projectTrack(f,raw,e);return near(core.speed(p.track,p.calibration,1).value,Math.hypot(26,2)*2.2369362920544,.001)});
+  const P=(x,y,confidence=.99)=>({x,y,confidence});
+  check("image aspect and origin correction",()=>{const p=pose.normalizeJoints({w:P(.5,.75)},1920,1080).w;return near(p.x,.5*1920/1080,1e-8)&&near(p.y,.25,1e-8)});
+  check("drops low-confidence invalid joints",()=>Object.keys(pose.normalizeJoints({a:P(.5,.6,.2),b:P(2,.5)},1920,1080)).length===0);
+  const release=1,ps={stationary:true,view:"side",hand:"R",plantFoot:"R",throwDirection:1,bodyScale:.4};
+  const frames=Array.from({length:66},(_,i)=>{const t=.35+i*.01,reach=.55*Math.exp(-(((t-.68)/.12)**2)),ankle=t<.83?.1+.55*(t-.35):.1+.55*(.83-.35);return {t,joints:{rightShoulder:P(.9,.35),rightWrist:P(.9-reach*.4,.4),rightAnkle:P(ankle,.95)}}});
+  check("candidate reachback and ankle settling",()=>{const q=pose.candidates(frames,release,ps);return near(q.reachback.value,.68,.025)&&near(q.ankleSettling.value,.83,.025)&&!Object.keys(q.publicMetrics).length&&!q.coaching.length&&q.ankleSettling.evidence.notGroundContact});
+  check("rear view withheld",()=>pose.candidates(frames,release,{...ps,view:"rear"}).reachback.value===null);
+  check("occluded arm withheld",()=>pose.candidates(frames.map((f,i)=>i===30?{...f,joints:{...f.joints,rightWrist:P(.7,.4,.2)}}:f),release,ps).reachback.value===null);
+  check("stationary wrist not reachback",()=>pose.candidates(frames.map(f=>({...f,joints:{...f.joints,rightWrist:P(.8,.4)}})),release,ps).reachback.value===null);
+  check("stationary ankle not plant",()=>pose.candidates(frames.map(f=>({...f,joints:{...f.joints,rightAnkle:P(.3,.95)}})),release,ps).ankleSettling.value===null);
+  check("dropped timestamp window withheld",()=>pose.candidates(frames.filter((_,i)=>i<20||i>25),release,ps).reachback.value===null);
+  const left=frames.map(f=>({t:f.t,joints:{leftShoulder:P(1.8-f.joints.rightShoulder.x,.35),leftWrist:P(1.8-f.joints.rightWrist.x,.4),leftAnkle:P(1.8-f.joints.rightAnkle.x,.95)}}));
+  check("left-hand mirrored trajectory",()=>near(pose.candidates(left,release,{...ps,hand:"L",plantFoot:"L",throwDirection:-1}).reachback.value,.68,.025));
+  return {kind:"synthetic calibration and pose tests only",total:results.length,passed:results.filter(x=>x.pass).length,results,example:{calibration:f,phases:pose.candidates(frames,release,ps)}};
+}
+const report=tests(cal,pose,core);console.log(JSON.stringify(report,null,2));if(report.passed!==report.total)process.exitCode=1;
