@@ -876,3 +876,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-07 PT | Cart music | direct-source single Xcode target and isolated unsigned compile helper; plutil/parse/path checks pass, SDK untested | PR #721 | no live change | Mac compile and device acceptance.
 
 2026-12-07 PT | Cart music | Reconcile #721 with current main without changing tested source; preserve ongoing Opal/Arcade/controller ownership and current records; regular Claude handoff. | no runtime change | local Apple build and offline A/B.
+2026-12-07 PT | Cart handoff | durable two-lane regular Claude handoff with explicit permissions, usage limits and shared cart ownership | PROJECT_MEMORY/handoffs/CART_NEW_LANES_20261207.md | no live change | launch separate sessions after safe checkpoint.

@@ -373,4 +373,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 PT | Cart throw analysis | Andrew owns TechDiscs; form feedback #1 HBNF request. Prioritize accurate form + speed/spin on ordinary on-course throws; daytime-only acceptable, night preferred if reliable; fully exclude speculative/unreliable metrics. | Andrew
 2026-12-07 PT | Cart music + throw | Andrew directs independent work in both lanes before reporting; preserve durable cross-client continuity. | Andrew
 
-2026-12-07 19:55 PT | Cart new lanes | Andrew directs separate regular Claude chats (not Claude Code), with existing access to all relevant Mac files/accounts/apps; independent scoped execution, no new cost, external communication or unnecessary usage. | Andrew
+2026-12-07 19:55 PT | Cart new lanes | Andrew directs regular Claude (not Claude Code), asks whether to separate the lanes, and grants access to all relevant Mac files/accounts/apps; independent scoped execution, no new cost, external communication or unnecessary usage. | Andrew
