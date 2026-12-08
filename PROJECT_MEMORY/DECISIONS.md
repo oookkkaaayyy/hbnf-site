@@ -363,3 +363,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 ## 2026-12-07 Cart Arcade controller handoff
 - Owner direction: “Build the next one AND develop a COMPLETE handoff for Claude ... ensures it is fully up to speed and able to access ANY/EVERY RELEVANT FILE”; preserve access to all accomplishments over the prior 3–4 days. Earlier same-turn instruction remains: do not install while Andrew is leaving. Built GameBridge r4 candidate only; not installed. Elite pause firmware must not install until its matching base builds and both sides are integrated.
+
+2026-12-07 | Owner | Add the iPad mini Cart tray failing to populate when opened from the Arcade screen to the Cart repair scope | Andrew

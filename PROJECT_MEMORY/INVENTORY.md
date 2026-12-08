@@ -493,3 +493,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 | PR #750 merged receipt | Main commit `6022c7683b5b100df1fd68b8fe3206863528d016`; PROJECT_MEMORY check run 868 PASS; Layout guard run 659 PASS. Complete candidate and handoff files are present at paths listed above. No deploy/install. |
 
 | PR #751 final closeout | Main merge `3c68fd404644adf4a2af4207ff437fc5a3c13bdd`; PROJECT_MEMORY check 869 PASS; Layout guard 660 PASS; Drive Cart STATE append verified. |
+
+| iPad Cart tray route regression | `mc_v3/tests/cart_tray_route.mjs`; evaluates the production CARTURL expression for local Arcade, direct LAN, public HTTPS Arcade, HBNF home and Cart control host. | Source candidate only; not deployed.
