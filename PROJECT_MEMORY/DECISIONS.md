@@ -384,3 +384,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 23:09 PT | Owner evidence | Andrew corrects displayed BSSID suffix to FE, not EE; iPad screenshot shows Frontier3920 Lock BSSID enabled with D8:47:32:27:87:FE selected. Andrew confirms :FF is available in the dropdown. Historical 2.4GHz :FE and 5GHz :FF remain distinct. | Andrew
 
 2026-12-07 PT | Owner evidence | Andrew reports selecting locked Frontier :FF, applying and seeing success notification, but Internet page still displays Repeater (STA) is disabled with Connect. Owner reports completing prior options instructions. No live association proven. | Andrew
+
+2026-12-07 23:20 PT | Owner evidence | Andrew confirms iPad mini has internet despite Admin displaying Repeater (STA) disabled; supplied router diagnostic archive. | Andrew
