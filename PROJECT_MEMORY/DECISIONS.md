@@ -360,3 +360,6 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 | Owner evidence | After OTA, Controller 1 dropped when Controller 2 connected; Controller 1 reconnected after one Home press (~8s). Both could then navigate; Controller 2 played Putting, but game exited without intentional input and Matrix returned to idle animation. Menu lag remains noticeable. | Andrew
 
 2026-12-07 | Owner | Reports Controller 2 can navigate/select a game but cannot control gameplay; Controller 1 was required. Requests firmware correction and update ASAP with no unnecessary work. | Andrew
+
+## 2026-12-07 Cart Arcade controller handoff
+- Owner direction: “Build the next one AND develop a COMPLETE handoff for Claude ... ensures it is fully up to speed and able to access ANY/EVERY RELEVANT FILE”; preserve access to all accomplishments over the prior 3–4 days. Earlier same-turn instruction remains: do not install while Andrew is leaving. Built GameBridge r4 candidate only; not installed. Elite pause firmware must not install until its matching base builds and both sides are integrated.

@@ -475,3 +475,17 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-07 installed GameBridge r3: PR #748/main `9cdc44b`; source `mc_v3/gamebridge/gamebridge/gb_logic.h`, identity `gb8-bp32-rbguard-r3`, focused test `mc_v3/gamebridge/test/logic_test.cpp`; OTA artifact SHA256 `80ec69820562d96d26915327465111195b3ed1db4df03976aac18b6ec144d57c`, files/build instructions and rollback r2 + stable-seq in `mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-r3-solo-anyseat-20261207/`. Direct/proxy readbacks show ota stable and IDs `[770301,770302]`. Auth secret path `/Users/andrew/local-roots/work/gamebridge/.otakey` (value not stored).
 
 - `PROJECT_MEMORY/LEDGER_ARCHIVE_20261208.md`: superseded duplicated GameBridge candidate and stale handoff notes moved to keep canonical LEDGER under 20,000 characters; current truth is in LEDGER.md and current session checkpoint.
+
+## 2026-12-07 Cart pause candidate and Claude handoff
+| What | Where / identity / retrieval |
+|---|---|
+| Claude Cart handoff | `PROJECT_MEMORY/CLAUDE_HANDOFF_CART_20261207.md`; installed vs candidate status, exact next actions, rollbacks, physical acceptance, 10-question retrieval audit. |
+| 4-day main change index | `PROJECT_MEMORY/handoffs/MAIN_CHANGE_INDEX_20261204_07.md`; 214 `origin/main` commits and their first-parent changed paths, Pacific dates. |
+| Current continuation prompt | `PROJECT_MEMORY/handoffs/NEXT_SESSION.md`; authoritative ordered next steps, complete prompt. |
+| Elite pause source | `mc_v3/firmware_g165_pause/source/g165.cpp` SHA256 `9da751c2a87bfbed0990931c1d21a3611b6a40a4b4fd34b1de41b8c7be492de9`; games header `g164_games.h` SHA256 `433f166b46e591dd55717ef5125c5589c7d859d384189b8f3e5e1fe306411baf`; pause helper `hbnf_game_pause.h` SHA256 `bb2f81fb4ebfa12e99bec816d103026be8c891a7133b984f4b92a5f7aca961ec`. |
+| Elite rollback source image | `mc_v3/firmware_g165_pause/source/rollback-fw_g164.bin`; SHA256 `aab448b6a4c3f3f3357785862f86b41ac4e65125378669cc495384f27a7237ea`; exact artifact copy from local `/Users/andrew/local-roots/work/layers/fw_g164.bin`. |
+| Elite build/test instructions | `mc_v3/firmware_g165_pause/BUILD.md`, `build_candidate.sh`; copy-only, no flashing; current base link failure and exact measured IRAM overflows recorded. |
+| Pause test evidence | `mc_v3/firmware_g165_pause/test/pause_state_test.cpp` 7/7; `source_contract_test.py` 6/6; GameBridge `test/logic_test.cpp` PASS for C2 Start on solo route. |
+| GameBridge r4 OTA candidate | `mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/gamebridge-r4.ino.bin`, SHA256 `47a95f1c82f29d8d74a9ba23176b160128122a5480ca3a4b543d9f6d5b08d024`; merged image SHA256 `533bd4805a245bce7530bab870335c9bc343cf9ab250a5596146b4881f93645e`; not installed. Artifact `SHA256SUMS` includes r3/r2/stable-seq rollback binaries. |
+| Related UI changes in current PR | `mc_v3/site/arcade.js` pause UI; `mc_v3/site/play/index.html` cache token v144, not deployed; `mc_v3/gamebridge/gamebridge/gb_logic.h`, identity r4 and logic test. |
+| Previous 3–4 days | `PROJECT_MEMORY/LEDGER_ARCHIVE_20261207_PRE_PAUSE.md`, `CART_CONTROLLER_HANDOFF_20261207.md`, and `handoffs/MAIN_CHANGE_INDEX_20261204_07.md` preserve current/previous ledger state, detailed controller timeline, and changed-path map for all 214 main commits. |

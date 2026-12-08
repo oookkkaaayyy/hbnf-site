@@ -68,6 +68,7 @@ struct Bridge {
       if (e(16)) { out.push((uint8_t)slot, "exit", ""); continue; }  // Home leaves the game
       const bool playing = S.s == 3 || (S.s == 2 && heldGame(S.g));
       if (playing) {
+        if (e(9)) { out.push((uint8_t)slot, "pause", ""); continue; }  // Start toggles cart-game pause
         Out o; play(st[slot], slot, c, p, S, playId, now, dt, o);
         for (int i = 0; i < o.n; i++) out.push((uint8_t)slot, "in", o.cmd[i]);
         continue;
