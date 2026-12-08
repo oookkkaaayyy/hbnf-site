@@ -380,3 +380,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 | Owner | iPad mini dropped HBNF-Cart Wi-Fi 4–5 times in under an hour at the course; Opal repeatedly failed to auto-connect the phone hotspot, which eventually connected after repeated Repeater attempts. Preserve prior solution and diagnose only to prevent recurrence. | Andrew
 
 2026-12-07 22:41 PT | Owner | Opal 2.4 GHz Frontier regression stalls Cart internet again, Mac returned to home network; requires durable 5 GHz home preference AND automatic hotspot failover, using prior Claude design, independently prepared installation instructions. Owner supplies full Claude share URL; unable to retrieve it from available browser. | Andrew
+
+2026-12-07 23:09 PT | Owner evidence | Andrew corrects displayed BSSID suffix to FE, not EE; iPad screenshot shows Frontier3920 Lock BSSID enabled with D8:47:32:27:87:FE selected. Andrew confirms :FF is available in the dropdown. Historical 2.4GHz :FE and 5GHz :FF remain distinct. | Andrew
