@@ -60,15 +60,14 @@ Work order: both lanes authorized, 0.5 hours max from 14:45 PT, start main 11283
 ### Music in same pass
 PR #721 at `2e704b97006f52681ed873c449a691892a905a41`: 15 native scene candidates (12 new + 3 baseline), fast path before slow FFT, 23/23 Linux Swift, iOS parse only. Exact hashes, sample generator and acceptance requirements in its README. Full 28-slot repertoire equivalence, real music quality, Apple build/install and acoustic-to-light timing remain open. No cart changes. Keep lanes independent; reconcile stale branch memory before merge.
 
-### v0.5 Apple SDK blocker diagnosed, owner action required (2026-12-07, regular Claude)
-Reran all 86 tests cold from a fresh clone of main; 34/19/17/16 all pass, native `.swift` git-blob hashes unchanged. Root-caused the repeated "Apple SDK unavailable here" line: the Mac bridge tool available to Claude sessions (`device_bash`) is a Linux sandbox with `/Users/andrew` mounted in; it has no `xcrun`, `swiftc`, `swift`, Xcode, or Darwin kernel, and none of that can be installed into it. This is a structural limit of the bridge, not something a future chat session will fix by retrying. No Claude session (Claude.ai, Claude Code, or this bridge) can compile or typecheck the AVFoundation/Vision native files.
-To get past this, Andrew needs to run one command himself in Terminal on his actual Mac (not through Claude):
-1. Open Finder, go to the HBNF project folder on the Mac (wherever `hbnf-site` is checked out, e.g. the Code folder), and note its path.
-2. Open Terminal (Applications > Utilities > Terminal).
-3. Type `cd ` (with a trailing space), drag the `hbnf-site` folder from Finder into the Terminal window, and press Return.
-4. Type `cd mc_v3/throw_analysis` and press Return.
-5. Paste: `xcrun swiftc -parse-as-library -O native/PoseClipReader.swift native/PoseExtractCLI.swift -o /tmp/hbnf-pose-extract` and press Return. If Xcode Command Line Tools are missing, macOS will offer to install them (free, from Apple); accept that if prompted, wait for it to finish, then run the command again.
-6. Copy everything Terminal prints (success or any red error text) and paste it back into the Claude chat so the next pass can fix real compile errors instead of guessing.
+### v0.5 Apple SDK blocker diagnosed, then cleared by owner (2026-12-07)
+First pass: reran all 86 tests cold from a fresh clone of main (34/19/17/16 pass, hashes unchanged) and root-caused the repeated "Apple SDK unavailable here": the Mac bridge tool available to Claude sessions (`device_bash`) is a Linux sandbox with `/Users/andrew` mounted in, with no `xcrun`/`swiftc`/Xcode/Darwin kernel, and a `computer_resolve_access` check showed the real-screen computer-use path refuses to type into Terminal/IDE windows (click-tier only, a platform safety rule, not a permission Claude can lift). Neither path can compile Swift against the real SDK; this is structural, not a retry-fixable blocker.
+**Cleared same session**: Andrew ran the command himself in his own Terminal, from a fresh `/tmp` clone of main (`af8cd292`), because his existing `Code/hbnf-site` checkout was on an unrelated branch without this folder:
+```
+xcrun swiftc -parse-as-library -O native/PoseClipReader.swift native/PoseExtractCLI.swift -o /tmp/hbnf-pose-extract
+```
+Result: **real Apple SDK compile succeeded**, first time for this project. Output was 5 deprecation warnings only (macOS 27 renamed some AVFoundation APIs: `alwaysCopiesSampleData`, `AVAssetReaderTrackOutput.add`, `startReading()`, `copyNextSampleBuffer()` all have newer names), zero errors, binary produced at `/tmp/hbnf-pose-extract` on his Mac. `ThrowCapture.swift` (iOS-only capture) was not part of this compile command and remains untested against a real SDK; it needs an iOS target/device, not a macOS CLI compile.
+Next: fix the 5 deprecation warnings for cleanliness (non-blocking), have Andrew run `/tmp/hbnf-pose-extract --consent-local-review clip.mov new-pose.json 4` against one real consented clip to validate the actual Vision/AVFoundation output end to end, then proceed to iOS `ThrowCapture.swift` build in a real Xcode project.
 This is the only remaining step blocking native pose-capture progress; everything else in this README (offline engine, tests, video pipeline) is already complete and does not need the Mac.
 
 ### v0.4 durable both-lane checkpoint
