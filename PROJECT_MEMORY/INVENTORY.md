@@ -515,3 +515,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-07 Throw analysis capture app: `mc_v3/throw_analysis/native/ios_app/` (ThrowCaptureApp.swift, Info.plist, build_throw_capture.sh) and `mc_v3/throw_analysis/native/ios_app/ThrowCapture.xcodeproj/` (project.pbxproj, `mc_v3/throw_analysis/native/ios_app/ThrowCapture.xcodeproj/xcshareddata/xcschemes/ThrowCapture.xcscheme`). Bundle id com.hbnightflyers.throwcapture. Not installed to any device; hand-written, unverified compile.
 
 - 2026-12-07 | mc_v3/opal/check_home_uplink.sh | read-only home-band verification and explicit local rollback snapshot; offline shell tests; source SHA256 127d3e2d8de56fe435427ae1f774199237c761c2e51478d4b7f06f7a150bb4ba; native install procedure in OPAL_NETWORK_ACCEPTANCE_HANDOFF_20261207.md. No live install.
+
+- `mc_v3/opal/restore_native_failover.sh` | one-time owner-run drift-only restore of auto=1/smart_reconnect=1/switch_interval=45; requires saved HBNFHotspot, leaves wireless/known profiles unchanged; backup under /root/opal_native_restore_* only if policy changes. PR #760 commit 6b8604c; no installation claim.
