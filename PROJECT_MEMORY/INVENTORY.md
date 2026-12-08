@@ -491,3 +491,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 | Previous 3–4 days | `PROJECT_MEMORY/LEDGER_ARCHIVE_20261207_PRE_PAUSE.md`, `CART_CONTROLLER_HANDOFF_20261207.md`, and `handoffs/MAIN_CHANGE_INDEX_20261204_07.md` preserve current/previous ledger state, detailed controller timeline, and changed-path map for all 214 main commits. |
 
 | PR #750 merged receipt | Main commit `6022c7683b5b100df1fd68b8fe3206863528d016`; PROJECT_MEMORY check run 868 PASS; Layout guard run 659 PASS. Complete candidate and handoff files are present at paths listed above. No deploy/install. |
+
+| PR #751 final closeout | Main merge `3c68fd404644adf4a2af4207ff437fc5a3c13bdd`; PROJECT_MEMORY check 869 PASS; Layout guard 660 PASS; Drive Cart STATE append verified. |
