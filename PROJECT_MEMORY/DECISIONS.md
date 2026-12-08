@@ -390,3 +390,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 PT | Owner | Restore the weeks-working automatic hotspot behavior now using documented existing design; do not require additional owner test rounds or rebuild an equivalent system. Preserve working home Wi-Fi. | Andrew
 
 2026-12-07 23:47 PT | Owner | iPad mini does not join or attempt to join HBNFHotspot; owner believes phone was forgotten long ago. Screenshot of legacy Wi-Fi settings has no Auto-Join Hotspot selector. Remove this from active remediation; restore Opal behavior only. | Andrew
+
+2026-12-08 PT | Owner | Complete all productive regular-chat software work, maintain detailed Claude handoff, and install safely if accessible; provide minimal manual installation steps only if not accessible. | Andrew
