@@ -21,6 +21,7 @@
 extern "C" {
 #include "uni_hid_device.h"
 #include "parser/uni_hid_parser_switch.h"
+#include "bt/uni_bt.h"
 void uni_hid_parser_switch_deinit(struct uni_hid_device_s* d);
 void __real_uni_hid_device_disconnect(uni_hid_device_t* d);
 void __real_uni_hid_device_delete(uni_hid_device_t* d);
@@ -38,7 +39,7 @@ extern "C" void __wrap_uni_hid_device_delete(uni_hid_device_t* d) {
   __real_uni_hid_device_delete(d);
 }
 
-#define GB_VERSION "gb8-bp32-rbguard-r4-pause"
+#define GB_VERSION "gb9-dual-pair-inquiry"
 
 // Arduino-ESP32 normally accepts an OTA image inside initArduino(), before
 // GameBridge can check Wi-Fi, controllers, or the cart. The linker wrapper
@@ -214,6 +215,12 @@ void setup() {
   BP32.setup(&onConnected, &onDisconnected);
   BP32.enableVirtualDevice(false);
   BP32.enableNewBluetoothConnections(true);
+  // Widen the GAP inquiry window so a second controller is more likely to be
+  // found while the radio is already servicing one ACL connection. Bluepad32
+  // never sets this itself (left at the BTstack/HCI default); 0x30 is the
+  // standard max (~61s continuous inquiry) and is a pure scan-timing change,
+  // not a protocol change, so it carries no behavior risk beyond pairing speed.
+  uni_bt_set_gap_inquiry_length(0x30);
   const char* hk[] = {"X-K"}; web.collectHeaders(hk, 1);
   web.on("/s", HTTP_GET, handleStatus);
   web.on("/swap", HTTP_GET, handleSwap);
