@@ -1,0 +1,145 @@
+import Foundation
+
+// Portable candidate. Logical row-major pixels only; this module performs no I/O.
+public struct AudioFeatures: Sendable {
+    public let rms: Double
+    public let bands: [Double]
+    public let centroidHz: Double
+    public let flatness: Double
+    public let chroma: [Double]
+    public let spectralFlux: Double
+}
+public enum CoreError: Error { case invalidSamples, invalidClock, invalidFrame, invalidSequence, invalidMapping }
+private func clamp(_ x: Double, _ a: Double = 0, _ b: Double = 1) -> Double { min(b, max(a, x.isFinite ? x : 0)) }
+private func lerp(_ a: Double, _ b: Double, _ t: Double) -> Double { a + (b-a)*t }
+
+/// Single serial worker owns analyzer state. 2048-sample Blackman FFT;
+/// normalized spectral shape and relative features are not instrument/source separation.
+public final class AudioAnalyzer {
+    public static let size = 2048
+    private let window: [Double]
+    private var previous = Array(repeating: 0.0, count: size/2)
+    private var primed = false
+    public init() {
+        window = (0..<Self.size).map { i in
+            let a = 2*Double.pi*Double(i)/Double(Self.size)
+            return 0.42 - 0.5*cos(a) + 0.08*cos(2*a)
+        }
+    }
+    public func reset() { previous = Array(repeating: 0, count: Self.size/2); primed = false }
+    public func analyze(_ pcm: [Float], sampleRate: Double) throws -> AudioFeatures {
+        let n=Self.size
+        guard pcm.count==n, sampleRate.isFinite, (8000...192000).contains(sampleRate) else { throw CoreError.invalidSamples }
+        var real=Array(repeating:0.0,count:n), imag=real, squared=0.0
+        for i in 0..<n { let x=clamp(Double(pcm[i]),-1,1); squared += x*x; real[i]=x*window[i] }
+        var j=0
+        for i in 1..<n { var bit=n>>1; while j&bit != 0 { j ^= bit; bit >>= 1 }; j ^= bit; if i<j { real.swapAt(i,j); imag.swapAt(i,j) } }
+        var len=2
+        while len<=n {
+            let theta = -2*Double.pi/Double(len), wr=cos(theta), wi=sin(theta)
+            for start in stride(from:0,to:n,by:len) {
+                var u=1.0,v=0.0
+                for k in 0..<(len/2) {
+                    let a=start+k,b=a+len/2,x=real[b]*u-imag[b]*v,y=real[b]*v+imag[b]*u
+                    real[b]=real[a]-x;imag[b]=imag[a]-y;real[a]+=x;imag[a]+=y
+                    let next=u*wr-v*wi;v=u*wi+v*wr;u=next
+                }
+            }; len <<= 1
+        }
+        let spacing=sampleRate/Double(n), scale=2.0/Double(n)
+        var magnitude=Array(repeating:0.0,count:n/2), chroma=Array(repeating:0.0,count:12)
+        var weighted=0.0, mass=0.0, logPower=0.0, power=0.0, count=0
+        for i in 1..<(n/2) {
+            let f=Double(i)*spacing, a=hypot(real[i],imag[i])*scale
+            magnitude[i]=a
+            if f>=45 && f<min(9000,sampleRate/2) { weighted+=f*a;mass+=a;let p=a*a+1e-12;logPower+=log(p);power+=p;count+=1 }
+            if f>=80 && f<2500 { let pitch=Int((69+12*log2(f/440)).rounded());chroma[(pitch%12+12)%12]+=a*a }
+        }
+        let ranges=[(45.0,180.0),(180.0,650.0),(650.0,2500.0),(2500.0,9000.0)]
+        let bands=ranges.map { lo,hi -> Double in
+            let a=max(1,Int(ceil(lo/spacing))),b=min(n/2,Int(ceil(hi/spacing)))
+            guard b>a else{return 0};return sqrt(magnitude[a..<b].reduce(0){$0+$1*$1}/Double(b-a))
+        }
+        let rms=sqrt(squared/Double(n)), totalChroma=chroma.reduce(0,+)
+        if totalChroma>1e-10 { chroma=chroma.map{$0/totalChroma} } else {chroma=Array(repeating:0,count:12)}
+        // Relative flux is level-normalized; noise gate is applied by the reader.
+        let norm=mass>1e-8 ? magnitude.map{$0/mass} : Array(repeating:0.0,count:n/2)
+        let flux=primed ? zip(norm,previous).reduce(0){$0+max(0,$1.0-$1.1)} : 0
+        previous=norm;primed=true
+        return AudioFeatures(rms:rms,bands:bands,centroidHz:mass>1e-8 ? weighted/mass:0,flatness:count>0 && power>1e-8 ? clamp(exp(logPower/Double(count))/(power/Double(count))):0,chroma:chroma,spectralFlux:clamp(flux))
+    }
+}
+public struct MusicFrame: Sendable {
+    public let levels: [Double]
+    public let energy, trend, pulse, bpm, phase, tempoConfidence: Double
+    public let beat, active: Bool
+    public let centroidHz, flatness, spectralFlux: Double
+    public let chroma: [Double]
+}
+public final class MusicReader {
+    private var levels=[0.0,0,0,0],peaks=[0.008,0.008,0.008,0.008],prior=[0.0,0,0,0]
+    private var fluxAvg=0.012,lastBeat = -100.0,intervals=[Double](),bpm=0.0,pulse=0.0,energy=0.0,slow=0.0,quiet=0.0,confidence=0.0
+    private var lastTime: Double?
+    public init() {}
+    public func reset(){levels=[0,0,0,0];peaks=[0.008,0.008,0.008,0.008];prior=[0,0,0,0];fluxAvg=0.012;lastBeat = -100;intervals=[];bpm=0;pulse=0;energy=0;slow=0;quiet=0;confidence=0;lastTime=nil}
+    public func step(_ f: AudioFeatures, time t: Double) throws -> MusicFrame {
+        guard t.isFinite, f.bands.count==4, f.chroma.count==12, lastTime.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
+        if let last=lastTime,t-last>1 { reset() }
+        let dt=lastTime.map{clamp(t-$0,0,0.2)} ?? 1/30;lastTime=t
+        let active=clamp(f.rms)>=0.003;quiet=active ? 0:quiet+dt
+        var norm=[Double]();for i in 0..<4 {let v=clamp(f.bands[i]);peaks[i]=max(v,0.005,peaks[i]*exp(-dt/3.5));norm.append(active ? clamp(v/peaks[i]):0)}
+        let weights=[0.48,0.25,0.17,0.10],flux=(0..<4).reduce(0.0){$0+max(0,norm[$1]-prior[$1])*weights[$1]}
+        let beat=active && norm[0]>0.34 && flux>max(0.12,fluxAvg*2.8) && t-lastBeat>=0.26
+        if beat {let d=t-lastBeat;if (0.32...1.25).contains(d){intervals.append(d);if intervals.count>8{intervals.removeFirst()}}else if d>1.25{intervals=[];bpm=0;confidence=0};lastBeat=t;pulse=1
+            if intervals.count>=3 {let a=intervals.sorted(),median=a[a.count/2];confidence=Double(a.filter{abs($0-median)<median*0.18}.count)/Double(a.count);bpm=confidence>=0.75 ? 60/median:0}
+        }else{pulse*=exp(-dt/0.15)}
+        fluxAvg=lerp(fluxAvg,flux,1-exp(-dt/0.6));prior=norm
+        for i in 0..<4{levels[i]=lerp(levels[i],norm[i],1-exp(-dt/(norm[i]>levels[i] ? 0.065:0.23)))}
+        let target=active ? clamp(0.32*levels[0]+0.28*levels[1]+0.24*levels[2]+0.16*levels[3]):0
+        energy=lerp(energy,target,1-exp(-dt/0.28));slow=lerp(slow,energy,1-exp(-dt/5))
+        if t-lastBeat>2.5 || quiet>0.7 {bpm=0;confidence=0;intervals=[]}
+        return MusicFrame(levels:levels,energy:energy,trend:energy-slow,pulse:pulse,bpm:bpm,phase:bpm>0 ? ((t-lastBeat)*bpm/60).truncatingRemainder(dividingBy:1):0,tempoConfidence:confidence,beat:beat,active:active,centroidHz:active ? f.centroidHz:0,flatness:active ? f.flatness:0,spectralFlux:active ? f.spectralFlux:0,chroma:active ? f.chroma:Array(repeating:0,count:12))
+    }
+}
+public enum Pattern: String, CaseIterable, Sendable {case flow, prism, orbit}
+public struct Controls: Sendable {
+    public var energy,variation,motion: Double
+    public var pattern: Pattern
+    public init(energy:Double=0.65,variation:Double=0.55,motion:Double=0.65,pattern:Pattern = .flow){self.energy=energy;self.variation=variation;self.motion=motion;self.pattern=pattern}
+}
+public final class FrameRenderer {
+    public static let width=32,height=16,byteCount=1536
+    private var clock=0.0,lastTime:Double?,toneX=0.0,toneY=0.0
+    public init(){}
+    private func hsv(_ hue:Double,_ s:Double,_ v:Double)->(UInt8,UInt8,UInt8){
+        let h=(hue.truncatingRemainder(dividingBy:1)+1).truncatingRemainder(dividingBy:1)*6,i=Int(floor(h)),f=h-Double(i),p=v*(1-s),q=v*(1-s*f),t=v*(1-s*(1-f))
+        let colors=[(v,t,p),(q,v,p),(p,v,t),(p,q,v),(t,p,v),(v,p,q)],rgb=colors[i%6]
+        return (UInt8((clamp(rgb.0)*255).rounded()),UInt8((clamp(rgb.1)*255).rounded()),UInt8((clamp(rgb.2)*255).rounded()))
+    }
+    public func frame(_ f:MusicFrame,time t:Double,controls c:Controls=Controls())throws->[UInt8]{
+        guard t.isFinite,f.levels.count==4,lastTime.map({t >= $0}) ?? true else{throw CoreError.invalidClock}
+        let first=lastTime==nil,dt=lastTime.map{clamp(t-$0,0,0.1)} ?? 0;lastTime=t;let energy=clamp(c.energy),variation=clamp(c.variation),motion=clamp(c.motion);clock+=dt*motion*2.2
+        let z=clock,l=f.levels.map{clamp($0)},beat=clamp(f.pulse),strength=clamp(f.energy),intensity=(0.06+0.94*energy)*(0.025+0.56*strength+0.15*beat)
+        // Spectral features influence independent color and texture layers. Chroma is
+        // a coarse pitch-class estimate, not key detection or vocal separation.
+        let chroma=f.chroma.count==12 ? f.chroma.map{clamp($0)} : Array(repeating:0.0,count:12)
+        let tx=(0..<12).reduce(0.0){$0+chroma[$1]*cos(2*Double.pi*Double($1)/12)},ty=(0..<12).reduce(0.0){$0+chroma[$1]*sin(2*Double.pi*Double($1)/12)}
+        let toneBlend=first ? 1:1-exp(-dt/0.6);toneX=lerp(toneX,tx,toneBlend);toneY=lerp(toneY,ty,toneBlend)
+        let brightness=clamp(f.centroidHz/5000),noise=clamp(f.flatness),novelty=clamp(f.spectralFlux),change=clamp(f.trend+0.5)
+        var out=Array(repeating:UInt8(0),count:Self.byteCount)
+        for y in 0..<Self.height {for x in 0..<Self.width {
+            let u=(Double(x)+0.5-16)/16,v=(Double(y)+0.5-8)/8,r=hypot(u,v),a=atan2(v,u)
+            let flow=0.5+0.5*sin(u*(5+variation*5)+z+sin(v*3-z*0.6)*(1.6+variation*2))
+            let wave=exp(-pow((v-0.52*sin(u*3+z))*(3.2+variation*2),2))
+            let prism=pow(0.5+0.5*cos((u+v*0.6)*(5+variation*5)-z),3)
+            let orbit=pow(0.5+0.5*cos(r*(10+variation*8)-z*2+a*(1+variation*2)),3)
+            let pulse=exp(-pow((r-(0.12+0.95*(1-beat)))*5,2))*beat
+            let dust=pow(0.5+0.5*sin(u*(25+brightness*20)+v*19+sin(v*13+z)*4),12)*l[3]*(0.6+0.4*noise)
+            let body:Double;switch c.pattern{case .prism:body=0.65*prism+0.35*flow;case .orbit:body=0.72*orbit+0.28*wave;case .flow:body=0.5*flow+0.5*wave}
+            let pattern=lerp(body,0.55*body+0.25*orbit+0.2*prism,variation)
+            let hue=0.57+0.19*u+0.08*v+0.19*l[2]+0.10*l[1]+variation*0.15*sin(a+z*0.2)+0.065*toneX+0.035*toneY
+            let rgb=hsv(hue,0.87,clamp(intensity*(0.12+0.65*pattern+(0.22+0.08*change)*pulse+(0.18+0.14*novelty)*dust),0,0.56)),i=(y*32+x)*3
+            out[i]=rgb.0;out[i+1]=rgb.1;out[i+2]=rgb.2
+        }};return out
+    }
+}

@@ -497,3 +497,18 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 | iPad Cart tray route regression | `mc_v3/tests/cart_tray_route.mjs`; evaluates the production CARTURL expression for local Arcade, direct LAN, public HTTPS Arcade, HBNF home and Cart control host. | Source candidate only; not deployed.
 
 - Opal reliability handoff 2026-12-07: `PROJECT_MEMORY/OPAL_NETWORK_ACCEPTANCE_HANDOFF_20261207.md`; live state, sanitized config hashes, exact hotspot-scan evidence, known safety limitation, existing rollback path and Claude continuation command. No runtime change.
+- 2026-12-06 iPhone Live offline candidate: `mc_v3/iphone_live_preview/` (README.md controlling handoff; index.html byte SHA-256 171bf5a0e22be451eb17b04b83812a8ba3a0a93eef016794b0e30bbd2c5fcd14; test.mjs, browser_smoke.py; native/ Swift package, source, XCTest, iOS/PhoneLive.xcodeproj). Source commit 9ccb40f894cac0a497713c5f5a99da9606b928cf on cart/iphone-live-preview-20261206. All original source hashes read back; no native app signing, firmware, hardware, Opal/relay or public site changes. README next steps and blockers; not accepted or installed.
+2026-12-06 iPhone Live native candidate exact path index:
+- `mc_v3/iphone_live_preview/native/.gitignore`
+- `mc_v3/iphone_live_preview/native/Package.swift`
+- `mc_v3/iphone_live_preview/native/Sources/PhoneLiveCore/PhoneLiveCore.swift`
+- `mc_v3/iphone_live_preview/native/Sources/PhoneLiveCore/TransportReference.swift`
+- `mc_v3/iphone_live_preview/native/Tests/PhoneLiveCoreTests/CoreTests.swift`
+- `mc_v3/iphone_live_preview/native/iOS/Info.plist`
+- `mc_v3/iphone_live_preview/native/iOS/PhoneLive.xcodeproj/project.pbxproj`
+- `mc_v3/iphone_live_preview/native/iOS/PhoneLive.xcodeproj/xcshareddata/xcschemes/PhoneLive.xcscheme`
+- `mc_v3/iphone_live_preview/native/iOS/PhoneLiveApp.swift`
+- Cart music PR721 v0.2: `mc_v3/iphone_live_preview/native/Sources/PhoneLiveCore/CohesiveScenes.swift`, `mc_v3/iphone_live_preview/native/Tests/PhoneLiveCoreTests/SceneTests.swift`, revised `mc_v3/iphone_live_preview/native/iOS/PhoneLiveApp.swift`, `mc_v3/iphone_live_preview/native/tools/scene_samples.swift`, `mc_v3/iphone_live_preview/native/tools/contact_sheet.py`; tested hashes and reproduction in README. Offline only.
+- Music #721 v0.2 Xcode mitigation: revised `mc_v3/iphone_live_preview/native/iOS/PhoneLiveApp.swift`, `mc_v3/iphone_live_preview/native/iOS/PhoneLive.xcodeproj/project.pbxproj`, `mc_v3/iphone_live_preview/native/tools/build_apple_preview.sh`; exact hashes and checks in branch README. Package tests retained.
+- `PROJECT_MEMORY/handoffs/CART_NEW_LANES_20261207.md`: regular Claude launch scope, starting refs, independent execution and cross-lane coordination; no new runtime.
+- Music v0.2 #721 merged main `76c563882462eeba8da7db2e417cea23a7fbf786`; both `mc_v3/iphone_live_preview/` and `mc_v3/throw_analysis/` canonical main, handoff `PROJECT_MEMORY/handoffs/CART_NEW_LANES_20261207.md`.
