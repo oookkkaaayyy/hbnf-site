@@ -11,10 +11,10 @@ private func unit(_ x: Double) -> Double { x.isFinite ? min(1,max(0,x)) : 0 }
 public final class FastAttackReader {
     private var low = 0.0, highLP = 0.0, lastEnd: Double?, lastRate: Double?
     private var floor = [0.008,0.008,0.008], prior = [0.0,0,0], pulse = [0.0,0,0]
-    private var armed = [true,true,true]
+    private var refractoryUntil = [0.0,0,0]
     private var primed = false
     public init() {}
-    public func reset() { low=0; highLP=0; lastEnd=nil; lastRate=nil; floor=[0.008,0.008,0.008]; prior=[0,0,0]; pulse=[0,0,0]; armed=[true,true,true]; primed=false }
+    public func reset() { low=0; highLP=0; lastEnd=nil; lastRate=nil; floor=[0.008,0.008,0.008]; prior=[0,0,0]; pulse=[0,0,0]; refractoryUntil=[0,0,0]; primed=false }
     public func push(_ pcm: [Float], rate: Double, end: Double) throws -> AttackFrame {
         guard rate.isFinite, (8000...192000).contains(rate), end.isFinite, !pcm.isEmpty, Double(pcm.count)/rate <= 0.06, pcm.allSatisfy({$0.isFinite}) else { reset(); throw CoreError.invalidSamples }
         let dt=Double(pcm.count)/rate
@@ -32,20 +32,39 @@ public final class FastAttackReader {
         }
         for j in 0..<3 {
             let level=sqrt(power[j]/Double(pcm.count)), baseline=max(0.008,floor[j])
-            let rise=level-prior[j], crossing=primed && level>0.012 && rise>max(0.008,baseline*0.55)
+            let rise=level-prior[j], crossing=primed && level>0.012 && rise>max(0.008,baseline*0.55) && end>=refractoryUntil[j]
             // An onset's rising edge usually spans more than one ~10ms chunk, so a
             // plain threshold crossing re-fires on every chunk while the level keeps
             // climbing, smearing a single hit into a short plateau of triggers. That
             // plateau is what read as "not tight"/inconsistent timing and, once a
             // beat estimate is built on top of it, as if it fired before the real
-            // next hit. Fire exactly once per onset: disarm on the first crossing,
-            // only re-arm once the level has decayed back near the floor, so the
-            // next trigger lands on the next real onset, not the tail of this one.
-            let event = crossing && armed[j] ? unit(rise/(baseline*10)) : 0
-            if crossing { armed[j]=false }
-            if level<baseline*1.15 { armed[j]=true }
+            // next hit. Fire exactly once per onset, then hold off for a fixed
+            // ~70ms refractory window (long enough to cover a real attack's rise,
+            // short enough not to miss fast repeated hits). A level/floor-relative
+            // re-arm was tried first and rejected: the floor's own decay constant
+            // (1.8s) is slower than many real tempos, so after one loud hit the
+            // floor could stay elevated past the next beat and the detector would
+            // never re-arm at all - a synthetic click-track benchmark caught this
+            // before it reached the phone.
+            let event = crossing ? unit(rise/(baseline*10)) : 0
+            if crossing { refractoryUntil[j]=end+0.07 }
             pulse[j]=max(event,pulse[j]*exp(-dt/(j==0 ? 0.095:0.055)))
-            floor[j] += (level-floor[j])*(1-exp(-dt/(level>floor[j] ? 0.65:1.8)))
+            // The floor must track genuine ambient level, never the hits
+            // themselves. The original code let the floor rise toward ANY
+            // momentarily-higher level, including a hit's own transient, on a
+            // 0.65s time constant - faster than its 1.8s fall constant. On a
+            // synthetic click-track benchmark this produced a real, repeatable
+            // bug: each hit's own rise-phase climbed the floor further than the
+            // gap before the next hit could unwind, so the floor ratchets upward
+            // over a sustained, steady tempo. Because the reported intensity is
+            // normalized by 1/baseline, the SAME physical hit then reads as
+            // progressively weaker the longer the music plays - a strong, direct
+            // explanation for "drifts over time". Fix: never let the floor rise
+            // while `pulse[j]` shows a hit is still active or decaying (pulse
+            // already tracks exactly that); it may still fall at any time, so
+            // sensitivity still recovers quickly in a genuinely quiet passage.
+            if level>floor[j] { if pulse[j]<0.05 { floor[j] += (level-floor[j])*(1-exp(-dt/0.65)) } }
+            else { floor[j] += (level-floor[j])*(1-exp(-dt/1.8)) }
             prior[j]=level
         }
         primed=true
