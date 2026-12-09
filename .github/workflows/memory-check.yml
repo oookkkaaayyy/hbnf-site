@@ -1,7 +1,14 @@
 name: PROJECT_MEMORY check
+# Manual-dispatch only (2026-12-09): this repo's $12/month GitHub Free Actions
+# allowance is shared account-wide across every private repo Andrew owns, and
+# running this on every PR (no path/draft gate, full-history checkout) was the
+# main driver of exhausting it well before each monthly reset, leaving CI red
+# for reasons unrelated to code correctness for most of every cycle. The real
+# gate is running `node scripts/memory_check.cjs <base> HEAD` locally before
+# merge, which every session already does. Trigger this manually (Actions tab
+# or `gh workflow run`) only when you specifically want a hosted confirmation.
 on:
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 jobs:
   check:
     runs-on: ubuntu-latest
