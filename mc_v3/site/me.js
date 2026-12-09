@@ -36,6 +36,11 @@ function newDev(){return'd'+Math.random().toString(36).slice(2,12)+Date.now().to
 var DEV=null,waiting=[];
 function IDU(){return web&&location.hostname!=='hbnightflyers.com'&&!/^arcade\./.test(location.hostname)?'https://hbnightflyers.com/arcade/id':'/arcade/id'}
 function device(cb){if(DEV)return cb(DEV);waiting.push(cb);if(waiting.length>1)return;
+ /* An owner device (?me=owner, already used to exclude his own devices from analytics) always
+    resolves to the same fixed device id, so his chosen name is the same server record on every
+    device he has tagged as his own: pick a name once anywhere, it is remembered everywhere, with
+    no extra account or per-device step. */
+ if(ownGet()){DEV='hbnf-owner-device';ls('hbnfd',DEV);waiting.splice(0).forEach(function(f){f(DEV)});return}
  var local=ls('hbnfd');if(local&&local.length<8)local=null;
  function done(d){DEV=d||local||newDev();ls('hbnfd',DEV);waiting.splice(0).forEach(function(f){f(DEV)})}
  if(!(web||G))return done();
