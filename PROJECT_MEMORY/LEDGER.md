@@ -1,5 +1,5 @@
 # LEDGER: current truth, 2026-12-09 PT
-Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior archives: LEDGER_ARCHIVE_20261206.md, _20261205.md (+header), _20261203.md, HISTORY_LEDGER_20261122.md. Verify live identity/rollback before mutation; check historical IDs in archives.
+Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior: _20261206.md, _20261205.md (+header), _20261203.md, HISTORY_LEDGER_20261122.md. Verify live identity/rollback before mutation; check historical IDs in archives.
 
 ## 0. Live snapshot
 - hbnf | hbnightflyers.com v441, Version ID d7a8aa78-3dee-451c-9e79-694115ca3d5b (12-09, wind arrow fix + every-player tag prompt, deployed from main 31ab3fb) | rollback prior 6fcd9ce4-cc0f-495e-9276-3db90080a29e, then 5d2dc545, then 1fedce2a (v438); only sanctioned deploy is `wrangler deploy -c worker/hbnf-v441/hbnf.jsonc` from Andrew's own Mac terminal; GitHub Actions is BANNED as a deploy path (OWNER_RULES.md).
@@ -8,7 +8,7 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior archives: 
 - hbnf-arcade | arcade.hbnightflyers.com 903af5e2-1035-498f-a735-3d833a70b916 | rollback 1c427784-3cd2-4eba-8535-8c21ab92bad3.
 - Relay | full publish 96e29a9 12-06 15:35; hbnf-cart-remote a3043a30 last explicit version | prior bundle d8f6da7a/cece3b1b, 7451ade.
 - Elite | 192.168.77.10 WLED16.0.1 g164 (reports g163), on Opal LAN since 12-06 00:50 | fw_g163.bin via fl.sh.
-- Opal | MC 96e29a9 + Arcade host 27b3cae; Frontier 5GHz sta1 BSSID d8:47:32:27:87:ff ch44, WAN 192.168.68.90; repeater auto=0/smart_reconnect=0; HBNF-Cart wlan0 2.4GHz ch4, 3 clients. Rollback /root/opal_network_rollback_20261207_144911/. NOTE 12-07 21:12 PT: owner later reported Wi-Fi still dropping after this was marked verified; do not re-claim fixed without a live drop captured in logs (see Cart Open).
+- Opal | MC 96e29a9 + Arcade host 27b3cae; Frontier 5GHz sta1 BSSID d8:47:32:27:87:ff ch44, WAN 192.168.68.90; repeater auto=0/smart_reconnect=0; HBNF-Cart wlan0 2.4GHz ch4, 3 clients. Rollback /root/opal_network_rollback_20261207_144911/. NOTE 12-07: owner later reported Wi-Fi still dropping after marked verified; do not re-claim fixed without a live drop in logs (Cart Open).
 - GameBridge | Installed gb8-bp32-rbguard-r3 via authenticated alternate-slot OTA after PR #748. HTTP200 both paths, ota:stable, boot 897154823, IDs [770301,770302]. r3 routes either seat to player one solo. Pinned 4.1.0, tests pass. Artifacts: mc_v3/gamebridge/bluepad32/artifacts/gb8-bp32-rbguard-r3-solo-anyseat-20261207/. Physical Controller2 gameplay/vibration/hold-A acceptance remains.
 - Aux | SP803E 192.168.77.11 online; GND reseated, boot preset 1 (UV full on), cfg def.ps=1 | preset 250 fallback.
 - HBNF DB | phcpbvuqibyarfrftgx, one-off guards + consolidated crons | backups above; cron_consolidate_matrix_cycle_on_demand.
@@ -64,17 +64,19 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior archives: 
 ### Open
 - iPad mini Cart tray defect: arcade.hbnightflyers.com HTTP now uses same-origin /index.html (Opal redirects to local Cart); LAN/public HTTPS retained. Branch codex/ipad-mini-cart-tray-20261207; rollback = revert PR. PR #753 checks green; not merged, pending iPad preview acceptance. 12-08: proper fix (proxy_pass not 302, avoids iOS Safari cross-origin iframe refusal) staged on live Opal, committed as PR #770; swap not yet executed (no network path to 192.168.77.1); do not merge until swapped and verified live. STILL OPEN.
 - Opal Wi-Fi dropout on iPad mini STILL OPEN; see Live-now note, no live drop captured in logs yet.
-- Pause functionality on controllers STILL OPEN 12-08/09: 12-07 candidate Start/Pause/Resume + Home/Quit source/test complete, not released. GameBridge r4 OTA SHA256 47a95f1c82f29c74d74b9a23176b160128122a5480ca3a4b543d9f6d5b08d024; packaged with r3/r2/stable rollback in mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/. Do NOT install alone: Elite lacks pause API.
+- Pause functionality on controllers STILL OPEN: candidate Start/Pause/Resume + Home/Quit source/test complete, not released, packaged with rollback in mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/ (OTA SHA256 in BUILD.md). Do NOT install alone: Elite lacks pause API.
 - Elite build base mismatch: g102_s57 has 361 dirty/untracked paths, not frozen. Pinned candidate overflowed IRAM by 5956 bytes; unchanged g164 overflowed by 5236 bytes. Recover exact g164 build base first. Detail in mc_v3/firmware_g165_pause/BUILD.md.
 - Targeted pause tests: state 7/7, Elite contract 6/6, GameBridge/Arcade checks PASS. Physical acceptance remains; do not claim verified from host tests.
 - Cold-start handoff + 214-commit index: CLAUDE_HANDOFF_CART_20261207.md, handoffs/NEXT_SESSION.md, handoffs/MAIN_CHANGE_INDEX_20261204_07.md; older chronology CART_CONTROLLER_HANDOFF_20261207.md.
-- Music v0.3 #756 rebase (pre-merge): resolved a real append-only conflict in DECISIONS.md/SESSION_LOG.md vs. main (both sides appended since original base), main-first then branch entries appended, per memory_check.cjs. LEDGER.md recompacted (was 28447 post-merge, over cap; full content in LEDGER_ARCHIVE_20261209.md).
+- Music v0.3 #756 rebase: resolved an append-only conflict in DECISIONS.md/SESSION_LOG.md vs main (both sides appended since base), main-first then branch appended, per memory_check.cjs. LEDGER recompacted after (full content in LEDGER_ARCHIVE_20261209.md).
 - Music v0.3 phone install DONE 2026-12-09: rebuilt in Xcode, signed with Andrew's personal team, running live on his physical iPhone ("Running...Hotspot" confirmed). Real-music A/B still pending (Andrew will do it after v0.4 below lands).
 - Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG): band-split bass/lead chroma, density/brightness axes blended into shared `stage`, new scene `.warp` (cross-frame feedback, motion-gated freeze). 30/30 tests. NOT yet installed/listened-to.
-- Owner pushback 12-09: self-review before owner review, curate don't grandfather, ground new scenes in proven designs (WLED/Milkdrop) not blind invention. `.warp` fixed (PR #781, merged a02e6b2→main, `33aa5de`): radius-dependent spiral twist + 1-2 discrete-blob injection + faster decay/twist ratio, verified by direct image inspection.
-- Scene audit 12-09 (pending PR): 7 cut as static/redundant (verified by per-frame image inspection, not just tests): flow, orbit, lattice, canopy, bloom, fracture, pendulum. 2 added, grounded in WLED's proven effect families: `.bars` (Gravimeter-style 4-band VU meter with falling peak caps) and `.sparks` (Twinkle/Confetti-style sparse pop field). Roster now 16, all 30 tests pass, visually reviewed via synthetic contact sheets (not test-pass alone).
+- Owner pushback 12-09: self-review before owner review, curate don't grandfather. `.warp` fixed (PR #781, merged `33aa5de`): radius-dependent spiral twist + 1-2 discrete-blob injection + faster decay/twist ratio, verified by direct image inspection.
+- Scene audit 12-09 PR #782 MERGED 669e1dd: 7 cut as static/redundant (flow, orbit, lattice, canopy, bloom, fracture, pendulum), verified by image inspection.
+- 12-09 `.bars`/`.sparks` (added in #782) REVERTED same day: both violated the pre-existing, GitHub-committed owner requirement in mc_v3/iphone_live_preview/README.md (12-07 "scene identity, variety, and timing" clarification - no fixed instrument-to-object overlays) and Andrew's own stored white-dots preference (no generic sparkle layer). Root cause: README (merged PR #721, day before #782) was not read before starting #782 - a boot-rule failure.
+- Replaced with `.reaction` (metaball field, 8 fixed cells, bass/stage-driven target radius, lead/air growth rate, peak-driven budding) and `.swarm` (24-particle flock, shared cohesion/dispersal/drift, blended glow field). Gray-Scott lattice RD tried first for `.reaction`, rejected after 3 parameter attempts (32x16 grid floods solid or dies at every constant set tried; tests passed at all 3, only image inspection caught it). Swarm had a real collapse bug, also caught only visually: gated on/off repulsion let cohesion ratchet the flock to a point; fixed with always-on inverse-square repulsion. Roster stays 16, 30/30 tests, both re-verified via contact sheets post-fix.
 ### Rollbacks
-- GameBridge immediate r3 OTA SHA256 80ec69820562d96d26915327465111195b3ed1db4df03976aac18b6ec144d57; r3 merged SHA256 82e94caaaa37ee609d0609f1c74da5a7a68c690d812964194445. r2 OTA SHA256 3bb8163446dec97e0fdb937b24aabf6011a528f933ddc5182db4be296fbf443; stable-seq SHA256 ad6123bb3c9a46cc9978361f4bd34c3b2cb08ac725579154c53ae73db57. Full rollback binaries under r4 artifact directory.
+- GameBridge r3/r2/stable-seq rollback binaries/hashes: mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/ (full set).
 - Music v0.3 #756 rollback: revert squash merge commit f2b8cd9 on main.
 
 ## 3. Local Roots
@@ -83,7 +85,7 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior archives: 
 - Owner dashboard #441-459 edgev6 signed in; visits, not bot-contaminated uniques, owner exclusion since Dec4. Header/menu and icon served.
 - 12-09 Layout Builder: drag-to-reorder holes, merged to main (PR #465, squash 7818dcf9687c78d673a04663cb2333984f184631) and live. See HBNF Open above.
 ### Open
-- Events lane #162/#10, drafts #163/#123; integrity request2924 unread; other11-17 events not rechecked. La Mirada reflag, Cowtown no readable2026 source, Eldo audit; verify.
+- Events lane #162/#10, drafts #163/#123; integrity request2924 unread; other events not rechecked. La Mirada reflag, Cowtown no readable2026 source, Eldo audit; verify.
 - Real iOS; visits/cache readback; Home Screen letter tile; mark iPhone/iPad Pro/mini localrootsdg.com/?me=owner. Menu-open guard intentionally omitted; responsive-overrides.css dead.
 - Patches ~60 six-up prints, no-sew heat-activated adhesive trial one logo+URL; peel/durability after cure unconfirmed, no purchase/build (11-29).
 ### Blocked
@@ -105,17 +107,17 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior archives: 
 ### Live now
 - GameBridge source at mc_v3/gamebridge/gamebridge/. Build toolchain on Mac ~/local-roots/work/gbbuf/toolchain/ (arduino-cli + bluepad32, esptool shim); OTA via curl to 192.168.77.30/update with gamebridge/.otakey.
 - Canonical memory since 11-21; AGENTS/CLAUDE/hooks/PR template/auto-log/Drive pointers. Conductor disabled; PR689 closed. 12-05: LEDGER compacted (PR696, archive _20261205.md); tiered boot in START_HERE/PERMISSIONS/HANDOFF/OWNER_RULES/CLAUDE/AGENTS; scripts/memory_check.cjs enforces records, file index, append-only history, LEDGER cap 20,000 (PR692).
-- 12-03 guard speedup/cleanup/boot archives; t_arcade/t_arc2/t_arc3 deleted; 3 MC messages text fixes unpublished.
+- Guard speedup/cleanup/boot archives; t_arcade/t_arc2/t_arc3 deleted; 3 MC messages text fixes unpublished.
 ### Open
 - Measure boot size on next three chats vs. prior ~330k-char read.
-- 12-06: LEDGER regrew to 33k overnight (PRs merged despite red check, one commit straight to main); GitHub Free can't require checks (API 403), so enforcement is the merge rule in START_HERE. Recompacted (archive _20261206.md). 12-09: regrew to 28447 via a cross-branch merge (two concurrent append-only PROJECT_MEMORY commits on main); recompacted again (archive _20261209.md). Consider: check the cap before pushing a merge, not only before opening the PR.
-- 11-22 LR drafts/issues lane-owned; hbnf-site33 superseded; verify current state before action. Publish MC messages fix if applicable, scoped check.
+- LEDGER regrown over cap twice, recompacted each time (archives _20261206.md, _20261209.md); GitHub Free can't require checks (API 403), so enforcement is the merge rule in START_HERE. Check the cap before pushing a merge, not just before opening the PR.
+- LR drafts/issues lane-owned; hbnf-site33 superseded; verify current state before action. Publish MC messages fix if applicable, scoped check.
 ### Blocked
 - No rollout/delegation/new integration; savings unmeasured; rollback prior main/archive.
 
 ## 6. Good Work
 ### Live now
-- 12-06: Site v152 deployed; live Jobs UI keeps stale/unreadable listings in review as unconfirmed. Sites source b200a1256b5e7fe983441ce9f9c089a1ba6bbf2; mirror main 4488d112; review ZIP unchanged. 31 review, 0 marked; no applicant data changed.
+- 12-06: Site v152 deployed (source/rollback in Live snapshot above); live Jobs UI keeps stale/unreadable listings in review as unconfirmed; mirror main 4488d112; review ZIP unchanged. 31 review, 0 marked; no applicant data changed.
 - D&U cutover 11-28/v53; HBNF retired schema preserved, old cron/triggers/functions/secrets retired. Member/owner guards, SMTP, cron14 due-only digestv6/ingestv16 Workable API. v147 job description enrichment; v146 tailored summary + Oula PDF verified, v145 Git auth restored. good_work_home_work/activity_overview migrations live.
 ### Open
 - v152 freshness/review UI live. Open: exact employer persistence, digest parity, Becca/Jenny refresh, full authenticated/mobile usability, rendered-package retrieval.
