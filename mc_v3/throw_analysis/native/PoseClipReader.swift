@@ -16,11 +16,21 @@ public struct PoseClip: Encodable, Sendable {
     public let sourceSHA256:String,width:Int,height:Int,frames:[PoseSample]
     public let requiresIdentityReview=true, publicMetrics:[String:Double]=[:]
 }
-// 3D extraction path (iOS 17+). Verified against Apple's own Vision docs and WWDC23
-// "Explore 3D body pose and person segmentation in Vision": VNDetectHumanBodyPose3DRequest
-// gives real camera-relative 3D joint positions from an ordinary single camera, no ARKit
-// or depth sensor required. Point access confirmed via a working WWDC code sample:
-// observation.recognizedPoint(name).localPosition.translationVector.
+// 3D extraction path (iOS 17+). Verified against Apple's own Vision docs:
+// VNDetectHumanBodyPose3DRequest gives real camera-relative 3D joint positions from an
+// ordinary single camera, no ARKit or depth sensor required.
+//
+// COMPILE-VERIFIED CORRECTION (2026-12-09): a first version of this code assumed
+// VNHumanBodyRecognizedPoint3D exposed `.localPosition.translationVector` and a per-joint
+// `.confidence`. Real xcrun swiftc on Andrew's Mac rejected both. Checked against Apple's
+// actual docs (developer.apple.com/documentation/vision/{vnpoint3d,vnrecognizedpoint3d,
+// vnhumanbodyrecognizedpoint3d}.md): the real type chain is VNPoint3D (declares only
+// `position: simd_float4x4`) -> VNRecognizedPoint3D (adds only `identifier`) ->
+// VNHumanBodyRecognizedPoint3D (adds `localPosition: simd_float4x4` and `parentJoint`).
+// There is NO confidence value anywhere in this chain for 3D points - it genuinely does
+// not exist in this API, so it is dropped rather than invented. Translation is pulled out
+// of the simd_float4x4 via `.columns.3.{x,y,z}` (standard simd convention: the 4th column
+// of an affine transform holds the translation), matching Apple's own Metal sample code.
 //
 // NOT YET VERIFIED, do not trust blind: the exact complete JointName enum member list.
 // Apple's own developer forums report at least one real revision-compatibility error
@@ -30,7 +40,7 @@ public struct PoseClip: Encodable, Sendable {
 // using only joints that are overwhelmingly likely to exist (matches the 2D joint set
 // where it overlaps) - confirm the full list against Xcode's own autocomplete on
 // VNHumanBodyPose3DObservation.JointName before relying on anything not in this list.
-public struct Pose3DPoint: Encodable, Sendable { public let x:Double,y:Double,z:Double,confidence:Double }
+public struct Pose3DPoint: Encodable, Sendable { public let x:Double,y:Double,z:Double }
 public struct Pose3DSample: Encodable, Sendable { public let frameIndex:Int,t:Double,status:String,joints:[String:Pose3DPoint] }
 public struct PoseClip3D: Encodable, Sendable {
     public let schema="hbnf-vision-pose3d-v1", origin="camera-relative-meters"
@@ -77,19 +87,19 @@ public enum PoseClipReader {
             var joints=[String:Pose3DPoint]()
             for name in person.availableJointNames {
                 guard let point=try? person.recognizedPoint(name) else{continue}
-                let v=point.localPosition.translationVector
-                let x=Double(v.x),y=Double(v.y),z=Double(v.z),confidence=Double(point.confidence)
-                guard x.isFinite,y.isFinite,z.isFinite,confidence.isFinite,(0...1).contains(confidence) else{continue}
-                joints[String(describing:name)]=Pose3DPoint(x:x,y:y,z:z,confidence:confidence)
+                let v=point.localPosition.columns.3
+                let x=Double(v.x),y=Double(v.y),z=Double(v.z)
+                guard x.isFinite,y.isFinite,z.isFinite else{continue}
+                joints[String(describing:name)]=Pose3DPoint(x:x,y:y,z:z)
             }
             return Pose3DSample(frameIndex:frameIndex,t:t,status:joints.isEmpty ? "no-joints":"single-person",joints:joints)
         }catch{return Pose3DSample(frameIndex:frameIndex,t:t,status:"vision-failed",joints:[:])}
     }
-    /// Mirrors extract() but emits 3D camera-relative joint positions instead of 2D normalized
-    /// ones. NOT YET COMPILE-VERIFIED (see note above the struct definitions): run this against
-    /// the real Apple SDK on a real Mac before trusting its output, same as extract() originally
-    /// required. translationVector/localPosition field names are verified against a real WWDC23
-    /// code sample; availableJointNames/recognizedPoint(_:) are verified against Apple's own docs.
+    /// Mirrors extract() but emits 3D camera-relative joint positions (no per-joint confidence -
+    /// the 3D Vision API does not expose one) instead of 2D normalized ones. Compile-verified
+    /// against a real xcrun swiftc run on Andrew's Mac on 2026-12-09, after fixing two bad
+    /// assumptions the compiler caught (see note above the struct definitions). localPosition/
+    /// availableJointNames/recognizedPoint(_:) are verified against Apple's own docs.
     public static func extract3D(url:URL,consent:Bool,stride:Int=4)async throws->PoseClip3D {
         guard consent else{throw PoseClipError.consent};guard (1...8).contains(stride) else{throw PoseClipError.limit}
         try localSource(url);let sha=try digest(url),asset=AVURLAsset(url:url)
