@@ -19,4 +19,39 @@ final class CoreTests:XCTestCase {
 
     func testSpectralLayersAffectPixels()throws{func music(_ pitch:Int,_ centroid:Double,_ flux:Double)->MusicFrame{var chroma=Array(repeating:0.0,count:12);chroma[pitch]=1;return MusicFrame(levels:[0.6,0.6,0.6,0.6],energy:0.7,trend:0.1,pulse:0.4,bpm:120,phase:0.2,tempoConfidence:1,beat:false,active:true,centroidHz:centroid,flatness:0.3,spectralFlux:flux,chroma:chroma)};let a=try FrameRenderer().frame(music(0,400,0),time:0),b=try FrameRenderer().frame(music(6,400,0),time:0),c=try FrameRenderer().frame(music(0,5000,0.8),time:0);XCTAssertNotEqual(a,b);XCTAssertNotEqual(a,c);XCTAssertLessThanOrEqual(c.max()!,143)}
 
+    // A low (bass-register) tone's pitch class should dominate bassChroma and
+    // leave leadChroma empty; a high (lead-register) tone at the SAME pitch
+    // class should do the reverse, while the pooled `chroma` still reflects
+    // both. This is the register split the renderer's bass/lead "layers" rely on.
+    func testRegisterSplitChroma()throws{
+        let a=AudioAnalyzer()
+        // 65Hz keeps its spectral leakage entirely under the 320Hz register
+        // boundary at this FFT resolution, so it is a clean bass-only case.
+        let bass=try a.analyze(tone(65),sampleRate:48000)
+        XCTAssertEqual(bass.leadChroma.reduce(0,+),0,accuracy:0.0001)
+        XCTAssertEqual(bass.bassChroma.reduce(0,+),1,accuracy:0.0001)
+        XCTAssertEqual(bass.chroma.firstIndex(of:bass.chroma.max()!),bass.bassChroma.firstIndex(of:bass.bassChroma.max()!))
+        // 880Hz is cleanly above the boundary: lead-only.
+        let lead=try a.analyze(tone(880),sampleRate:48000)
+        XCTAssertEqual(lead.bassChroma.reduce(0,+),0,accuracy:0.0001)
+        XCTAssertEqual(lead.leadChroma.reduce(0,+),1,accuracy:0.0001)
+        XCTAssertEqual(lead.chroma.firstIndex(of:lead.chroma.max()!),lead.leadChroma.firstIndex(of:lead.leadChroma.max()!))
+    }
+
+    // Density should track how full/busy the arrangement sounds (many pitch
+    // classes and bands active at once vs. one dominant tone in one band), and
+    // brightnessTrend should turn positive while the spectral centroid is
+    // steadily rising relative to its own recent average.
+    func testDensityTracksPolyphonyAndBrightnessTracksCentroidTrend()throws{
+        func single(_ centroid:Double)->AudioFeatures{var chroma=Array(repeating:0.0,count:12);chroma[0]=1;return AudioFeatures(rms:0.1,bands:[0.1,0.01,0.01,0.01],centroidHz:centroid,flatness:0.1,chroma:chroma,spectralFlux:0.05)}
+        func busy(_ centroid:Double)->AudioFeatures{let chroma=Array(repeating:1.0/12,count:12);return AudioFeatures(rms:0.1,bands:[0.4,0.35,0.32,0.30],centroidHz:centroid,flatness:0.3,chroma:chroma,spectralFlux:0.1)}
+        let r1=MusicReader();var lastSingle=try r1.step(single(400),time:0)
+        for i in 1..<60 { lastSingle = try r1.step(single(400),time:Double(i)/30) }
+        let r2=MusicReader();var lastBusy=try r2.step(busy(400),time:0)
+        for i in 1..<60 { lastBusy = try r2.step(busy(400),time:Double(i)/30) }
+        XCTAssertGreaterThan(lastBusy.density,lastSingle.density)
+        let r3=MusicReader();var f=try r3.step(single(300),time:0)
+        for i in 1..<40 { f = try r3.step(single(300+Double(i)*40),time:Double(i)/30) }
+        XCTAssertGreaterThan(f.brightnessTrend,0)
+    }
 }

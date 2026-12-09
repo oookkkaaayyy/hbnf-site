@@ -8,6 +8,17 @@ public struct AudioFeatures: Sendable {
     public let flatness: Double
     public let chroma: [Double]
     public let spectralFlux: Double
+    // Same pooled pitch-class histogram as `chroma`, but split by register so a
+    // scene can read "what note is the bassline sitting on" separately from
+    // "what note is the lead/vocal line sitting on" instead of one blended
+    // estimate across the whole mix. Still a coarse causal estimate, not
+    // source separation: a loud overlapping note in the wrong register still
+    // leaks across the split.
+    public let bassChroma: [Double]
+    public let leadChroma: [Double]
+    public init(rms: Double, bands: [Double], centroidHz: Double, flatness: Double, chroma: [Double], spectralFlux: Double, bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12)) {
+        self.rms = rms; self.bands = bands; self.centroidHz = centroidHz; self.flatness = flatness; self.chroma = chroma; self.spectralFlux = spectralFlux; self.bassChroma = bassChroma; self.leadChroma = leadChroma
+    }
 }
 public enum CoreError: Error { case invalidSamples, invalidClock, invalidFrame, invalidSequence, invalidMapping }
 private func clamp(_ x: Double, _ a: Double = 0, _ b: Double = 1) -> Double { min(b, max(a, x.isFinite ? x : 0)) }
@@ -48,12 +59,22 @@ public final class AudioAnalyzer {
         }
         let spacing=sampleRate/Double(n), scale=2.0/Double(n)
         var magnitude=Array(repeating:0.0,count:n/2), chroma=Array(repeating:0.0,count:12)
+        // Bass-register (~80-320Hz, roughly a bassline/kick-fundamental range) and
+        // lead-register (~320-2500Hz, roughly vocal/lead-instrument range) pitch-class
+        // histograms, pooled from the same already-filtered bins as `chroma`. This is
+        // a coarse register split, not real source separation: a loud note that
+        // overlaps the boundary still leaks into the neighboring register's estimate.
+        var bassChroma=Array(repeating:0.0,count:12), leadChroma=Array(repeating:0.0,count:12)
         var weighted=0.0, mass=0.0, logPower=0.0, power=0.0, count=0
         for i in 1..<(n/2) {
             let f=Double(i)*spacing, a=hypot(real[i],imag[i])*scale
             magnitude[i]=a
             if f>=45 && f<min(9000,sampleRate/2) { weighted+=f*a;mass+=a;let p=a*a+1e-12;logPower+=log(p);power+=p;count+=1 }
-            if f>=80 && f<2500 { let pitch=Int((69+12*log2(f/440)).rounded());chroma[(pitch%12+12)%12]+=a*a }
+            if f>=80 && f<2500 {
+                let pitch=Int((69+12*log2(f/440)).rounded()),idx=(pitch%12+12)%12
+                chroma[idx]+=a*a
+                if f<320 { bassChroma[idx]+=a*a } else { leadChroma[idx]+=a*a }
+            }
         }
         let ranges=[(45.0,180.0),(180.0,650.0),(650.0,2500.0),(2500.0,9000.0)]
         let bands=ranges.map { lo,hi -> Double in
@@ -62,11 +83,15 @@ public final class AudioAnalyzer {
         }
         let rms=sqrt(squared/Double(n)), totalChroma=chroma.reduce(0,+)
         if totalChroma>1e-10 { chroma=chroma.map{$0/totalChroma} } else {chroma=Array(repeating:0,count:12)}
+        let bassTotal=bassChroma.reduce(0,+)
+        bassChroma = bassTotal>1e-10 ? bassChroma.map{$0/bassTotal} : Array(repeating:0,count:12)
+        let leadTotal=leadChroma.reduce(0,+)
+        leadChroma = leadTotal>1e-10 ? leadChroma.map{$0/leadTotal} : Array(repeating:0,count:12)
         // Relative flux is level-normalized; noise gate is applied by the reader.
         let norm=mass>1e-8 ? magnitude.map{$0/mass} : Array(repeating:0.0,count:n/2)
         let flux=primed ? zip(norm,previous).reduce(0){$0+max(0,$1.0-$1.1)} : 0
         previous=norm;primed=true
-        return AudioFeatures(rms:rms,bands:bands,centroidHz:mass>1e-8 ? weighted/mass:0,flatness:count>0 && power>1e-8 ? clamp(exp(logPower/Double(count))/(power/Double(count))):0,chroma:chroma,spectralFlux:clamp(flux))
+        return AudioFeatures(rms:rms,bands:bands,centroidHz:mass>1e-8 ? weighted/mass:0,flatness:count>0 && power>1e-8 ? clamp(exp(logPower/Double(count))/(power/Double(count))):0,chroma:chroma,spectralFlux:clamp(flux),bassChroma:bassChroma,leadChroma:leadChroma)
     }
 }
 public struct MusicFrame: Sendable {
@@ -75,13 +100,27 @@ public struct MusicFrame: Sendable {
     public let beat, active: Bool
     public let centroidHz, flatness, spectralFlux: Double
     public let chroma: [Double]
+    // Additional "layer" and "movement" signals beyond raw loudness/onset: the
+    // bass line's and lead/vocal line's own pitch-class estimates, a continuously
+    // tracked density/polyphony proxy (how full the arrangement sounds right now),
+    // and a slow brightness trend (whether the mix is darkening or opening up).
+    // Default to inert/zero so every existing direct-construction call site
+    // (tests included) keeps compiling unchanged.
+    public let bassChroma: [Double]
+    public let leadChroma: [Double]
+    public let density: Double
+    public let brightnessTrend: Double
+    public init(levels: [Double], energy: Double, trend: Double, pulse: Double, bpm: Double, phase: Double, tempoConfidence: Double, beat: Bool, active: Bool, centroidHz: Double, flatness: Double, spectralFlux: Double, chroma: [Double], bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12), density: Double = 0, brightnessTrend: Double = 0) {
+        self.levels=levels; self.energy=energy; self.trend=trend; self.pulse=pulse; self.bpm=bpm; self.phase=phase; self.tempoConfidence=tempoConfidence; self.beat=beat; self.active=active; self.centroidHz=centroidHz; self.flatness=flatness; self.spectralFlux=spectralFlux; self.chroma=chroma; self.bassChroma=bassChroma; self.leadChroma=leadChroma; self.density=density; self.brightnessTrend=brightnessTrend
+    }
 }
 public final class MusicReader {
     private var levels=[0.0,0,0,0],peaks=[0.008,0.008,0.008,0.008],prior=[0.0,0,0,0]
     private var fluxAvg=0.012,lastBeat = -100.0,intervals=[Double](),bpm=0.0,pulse=0.0,energy=0.0,slow=0.0,quiet=0.0,confidence=0.0
+    private var brightFast=0.0,brightSlow=0.0,densitySmooth=0.0
     private var lastTime: Double?
     public init() {}
-    public func reset(){levels=[0,0,0,0];peaks=[0.008,0.008,0.008,0.008];prior=[0,0,0,0];fluxAvg=0.012;lastBeat = -100;intervals=[];bpm=0;pulse=0;energy=0;slow=0;quiet=0;confidence=0;lastTime=nil}
+    public func reset(){levels=[0,0,0,0];peaks=[0.008,0.008,0.008,0.008];prior=[0,0,0,0];fluxAvg=0.012;lastBeat = -100;intervals=[];bpm=0;pulse=0;energy=0;slow=0;quiet=0;confidence=0;brightFast=0;brightSlow=0;densitySmooth=0;lastTime=nil}
     public func step(_ f: AudioFeatures, time t: Double) throws -> MusicFrame {
         guard t.isFinite, f.bands.count==4, f.chroma.count==12, lastTime.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
         if let last=lastTime,t-last>1 { reset() }
@@ -97,8 +136,23 @@ public final class MusicReader {
         for i in 0..<4{levels[i]=lerp(levels[i],norm[i],1-exp(-dt/(norm[i]>levels[i] ? 0.065:0.23)))}
         let target=active ? clamp(0.32*levels[0]+0.28*levels[1]+0.24*levels[2]+0.16*levels[3]):0
         energy=lerp(energy,target,1-exp(-dt/0.28));slow=lerp(slow,energy,1-exp(-dt/5))
+        // Brightness trend: fast vs. slow EMA of normalized spectral centroid; positive
+        // means the mix is opening up/brightening right now relative to its own recent
+        // average, negative means it's darkening.
+        let centroidNorm = active ? clamp(f.centroidHz/5500) : 0
+        brightFast=lerp(brightFast,centroidNorm,1-exp(-dt/0.6));brightSlow=lerp(brightSlow,brightFast,1-exp(-dt/6))
+        let brightnessTrend = brightFast-brightSlow
+        // Density/polyphony proxy: how spread out the pitch-class energy is (many
+        // notes ringing at once vs. one dominant pitch) blended with how many of the
+        // 4 frequency bands are concurrently active. Not note-counting, a coarse
+        // "how full does this sound" estimate.
+        let chromaMax = f.chroma.max() ?? 0
+        let spread = clamp(1-chromaMax*2)
+        let bandActivity = active ? Double(norm.filter{$0>0.28}.count)/4.0 : 0
+        let densityTarget = clamp(0.55*spread+0.45*bandActivity)
+        densitySmooth=lerp(densitySmooth,densityTarget,1-exp(-dt/1.1))
         if t-lastBeat>2.5 || quiet>0.7 {bpm=0;confidence=0;intervals=[]}
-        return MusicFrame(levels:levels,energy:energy,trend:energy-slow,pulse:pulse,bpm:bpm,phase:bpm>0 ? ((t-lastBeat)*bpm/60).truncatingRemainder(dividingBy:1):0,tempoConfidence:confidence,beat:beat,active:active,centroidHz:active ? f.centroidHz:0,flatness:active ? f.flatness:0,spectralFlux:active ? f.spectralFlux:0,chroma:active ? f.chroma:Array(repeating:0,count:12))
+        return MusicFrame(levels:levels,energy:energy,trend:energy-slow,pulse:pulse,bpm:bpm,phase:bpm>0 ? ((t-lastBeat)*bpm/60).truncatingRemainder(dividingBy:1):0,tempoConfidence:confidence,beat:beat,active:active,centroidHz:active ? f.centroidHz:0,flatness:active ? f.flatness:0,spectralFlux:active ? f.spectralFlux:0,chroma:active ? f.chroma:Array(repeating:0,count:12),bassChroma:active ? f.bassChroma:Array(repeating:0,count:12),leadChroma:active ? f.leadChroma:Array(repeating:0,count:12),density:densitySmooth,brightnessTrend:brightnessTrend)
     }
 }
 public enum Pattern: String, CaseIterable, Sendable {case flow, prism, orbit}

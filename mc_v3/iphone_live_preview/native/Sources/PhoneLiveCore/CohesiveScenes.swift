@@ -75,7 +75,7 @@ public final class FastAttackReader {
 // The three v0.1 looks are retained as explicit baselines. Each new scene is
 // a single material/geometry, with distinct mappings; no common instrument overlay.
 public enum SceneChoice: String, CaseIterable, Sendable {
-    case flow, prism, orbit, ribbon, vortex, cells, lattice, topography, caustic, canopy, shards, diffraction, dunes, filament, ink, bloom, tide, fracture, aurora, pendulum
+    case flow, prism, orbit, ribbon, vortex, cells, lattice, topography, caustic, canopy, shards, diffraction, dunes, filament, ink, bloom, tide, fracture, aurora, pendulum, warp
     public var legacy: Pattern? { switch self {case .flow:return .flow;case .prism:return .prism;case .orbit:return .orbit;default:return nil} }
 }
 // Tracks the music's own slow structural development (section build/release),
@@ -105,16 +105,71 @@ private final class SectionEvolution {
         return stage
     }
 }
+// A second, simpler hysteresis-gated 0-2 "stage" tracker for a single already-
+// smoothed trend signal (density or brightness), independent from the energy/
+// novelty-coupled SectionEvolution above so that one is never put at risk by
+// the new ones. Same no-pop guarantee: always slews continuously to target.
+private struct SimpleAxis {
+    private var target=0.0, stage=0.0, sinceTransition=10.0
+    mutating func update(_ value: Double, dt: Double, rise: Double, fall: Double, dwell: Double, tau: Double) -> Double {
+        guard dt>0, dt<1 else { return stage }
+        sinceTransition+=dt
+        if sinceTransition>dwell {
+            if value>rise && target<2.0 {target+=1;sinceTransition=0}
+            else if value<fall && target>0.0 {target-=1;sinceTransition=0}
+        }
+        stage += (target-stage)*(1-exp(-dt/tau))
+        return stage
+    }
+}
+// A small, deliberately subtle "have we been here before" memory. Whenever any
+// of the three movement axes crosses an integer stage (a real transition), the
+// coarse combination of all three (rounded to the nearest 0.5) is recorded. If
+// that same coarse combination has already been visited earlier in the song,
+// a small recall bias eases in (never pops); otherwise it eases back toward
+// zero. This is not meant to be a prominent effect, only a faint sense of
+// recurrence across a song's structure.
+private struct RecallTracker {
+    private var visited: [Double] = []
+    private var lastSignature: Double?
+    private var target=0.0, bias=0.0
+    mutating func update(energyStage: Double, densityStage: Double, brightnessStage: Double, dt: Double) -> Double {
+        guard dt>0, dt<1 else { return bias }
+        let signature=(energyStage*2).rounded()/2 + (densityStage*2).rounded()/2*10 + (brightnessStage*2).rounded()/2*100
+        if signature != lastSignature {
+            let seenBefore=visited.contains(signature)
+            visited.append(signature)
+            if visited.count>8 { visited.removeFirst() }
+            target = seenBefore ? 1.0 : 0.0
+            lastSignature=signature
+        }
+        bias += (target-bias)*(1-exp(-dt/2.0))
+        return bias
+    }
+}
 public final class CohesiveRenderer {
     private let baseline=FrameRenderer()
     private let evolution=SectionEvolution()
+    private var densityAxis=SimpleAxis(), brightAxis=SimpleAxis(), recall=RecallTracker()
     private var clock=0.0, last:Double?, prior:SceneChoice?, toneX=0.0,toneY=0.0
+    private var bassToneX=0.0, bassToneY=0.0, leadToneX=0.0, leadToneY=0.0
     private var coords=[(Double,Double)]()
+    private var warpBuffer=[Double](repeating:0,count:512), warpHue=0.5
     public init(){for y in 0..<16 {for x in 0..<32 {coords.append(((Double(x)+0.5-16)/16,(Double(y)+0.5-8)/8))}}}
     public func frame(_ f:MusicFrame, attack:AttackFrame = .zero, time t:Double, controls c:Controls=Controls(), scene:SceneChoice = .ribbon)throws->[UInt8] {
         guard t.isFinite,f.levels.count==4,last.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
         let dt=last.map{min(0.1,t-$0)} ?? 0;last=t
-        let stage=evolution.update(f,dt:dt)
+        // Energy's own structural stage keeps its original, already-verified
+        // behavior unchanged. Density and brightness are two new, independently
+        // tracked "movement" axes built from the richer layer signals; they are
+        // blended into one composite `stage` so every existing scene formula
+        // that already reads `stage` is automatically informed by the fuller
+        // picture of how the song is moving, with no per-scene rewiring needed.
+        let energyStage=evolution.update(f,dt:dt)
+        let densityStage=densityAxis.update(f.density,dt:dt,rise:0.58,fall:0.32,dwell:3.0,tau:1.4)
+        let brightnessStage=brightAxis.update(unit(0.5+2.2*f.brightnessTrend),dt:dt,rise:0.62,fall:0.38,dwell:3.0,tau:1.4)
+        let stage=min(2,max(0,0.55*energyStage+0.30*densityStage+0.15*brightnessStage))
+        let recallBias=recall.update(energyStage:energyStage,densityStage:densityStage,brightnessStage:brightnessStage,dt:dt)
         let e=unit(c.energy),v=unit(c.variation),m=unit(c.motion),l=f.levels.map(unit)
         // Motion exclusively sets the autonomous clock. Energy scales musical
         // deformation and brightness; variation alters each native geometry.
@@ -127,11 +182,57 @@ public final class CohesiveRenderer {
         let chroma=f.chroma.count==12 ? f.chroma.map(unit):Array(repeating:0.0,count:12)
         let tx=(0..<12).reduce(0.0){$0+chroma[$1]*cos(Double($1)*Double.pi/6)},ty=(0..<12).reduce(0.0){$0+chroma[$1]*sin(Double($1)*Double.pi/6)}
         let alpha=dt==0 ? 1:1-exp(-dt/0.45);toneX+=(tx-toneX)*alpha;toneY+=(ty-toneY)*alpha
+        // Bass-register and lead-register pitch vectors, tracked separately from
+        // the combined `toneX/toneY` above (and at different speeds: the bassline
+        // moves slower, the lead/vocal line a bit quicker), so the palette can
+        // read the two "layers" distinctly rather than one pooled estimate.
+        let bassChroma=f.bassChroma.count==12 ? f.bassChroma.map(unit):Array(repeating:0.0,count:12)
+        let leadChroma=f.leadChroma.count==12 ? f.leadChroma.map(unit):Array(repeating:0.0,count:12)
+        let btx=(0..<12).reduce(0.0){$0+bassChroma[$1]*cos(Double($1)*Double.pi/6)},bty=(0..<12).reduce(0.0){$0+bassChroma[$1]*sin(Double($1)*Double.pi/6)}
+        let ltx=(0..<12).reduce(0.0){$0+leadChroma[$1]*cos(Double($1)*Double.pi/6)},lty=(0..<12).reduce(0.0){$0+leadChroma[$1]*sin(Double($1)*Double.pi/6)}
+        let bassAlpha=dt==0 ? 1:1-exp(-dt/0.9), leadAlpha=dt==0 ? 1:1-exp(-dt/0.35)
+        bassToneX+=(btx-bassToneX)*bassAlpha;bassToneY+=(bty-bassToneY)*bassAlpha
+        leadToneX+=(ltx-leadToneX)*leadAlpha;leadToneY+=(lty-leadToneY)*leadAlpha
         let phase=f.tempoConfidence>=0.8 && f.bpm>0 && f.active ? unit(f.phase):0
         let pressure=e*active*(0.45*bass+0.35*a+0.2*pulse), snap=e*active*b, grain=e*active*(0.65*h+0.35*air)
         let shape=e*active*lead, flow=e*active*body
+        // `.warp` is the first scene with genuine temporal memory: each frame
+        // samples a rotated/zoomed version of its own PREVIOUS frame (video-
+        // feedback / Milkdrop-style), decays it, and injects new energy driven
+        // by the bass-register pitch angle. Every other scene is a pure
+        // function of (coordinates, time, music); this one builds on itself.
+        var warpField=[Double](repeating:0,count:512)
+        if scene == .warp {
+            // Motion exclusively drives this scene's temporal evolution too (same
+            // contract as the clock above): at m=0 decay/zoom/rotate/injection all
+            // collapse to an exact identity, so the buffer is provably frozen
+            // frame to frame, never merely "slow."
+            let bassAngle=atan2(bassToneY,bassToneX), leadAngle=atan2(leadToneY,leadToneX)
+            let zoom=1.0-m*(0.010+0.035*pressure+0.015*snap), rotate=m*(0.015*(1+2*v)+0.03*flow)
+            let decay=1.0-m*0.035
+            let cosr=cos(rotate), sinr=sin(rotate)
+            for idx in 0..<512 {
+                let (u0,w0)=coords[idx]
+                let su=(u0*cosr-w0*sinr)*zoom, sw=(u0*sinr+w0*cosr)*zoom
+                let sx=Int(((su*16)+16).rounded()), sy=Int(((sw*8)+8).rounded())
+                let sampled=(sx>=0 && sx<32 && sy>=0 && sy<16) ? warpBuffer[sy*32+sx] : 0
+                warpField[idx]=sampled*decay
+            }
+            let injectCount=3+Int(v*4)
+            for k in 0..<injectCount {
+                let ang=Double(k)/Double(injectCount)*2*Double.pi+bassAngle+z*0.3
+                let rad=0.15+0.35*pressure, cx=cos(ang)*rad, cy=sin(ang)*rad
+                let amount=m*(0.35+1.8*(pressure+snap+grain))
+                for idx in 0..<512 {
+                    let (u0,w0)=coords[idx]
+                    warpField[idx]+=amount*exp(-(pow(u0-cx,2)+pow(w0-cy,2))/0.012)
+                }
+            }
+            warpBuffer=warpField
+            warpHue += dt*(0.02+0.05*flow)+0.015*unit((leadAngle-bassAngle)/Double.pi)
+        }
         var rgb=[UInt8]();rgb.reserveCapacity(1536)
-        for (u0,w0) in coords {
+        for (idx,(u0,w0)) in coords.enumerated() {
             var u=u0,w=w0,d=0.0,hue=0.0,sat=0.86
             let r=hypot(u,w),angle=atan2(w,u),s=sin(z)
             switch scene {
@@ -206,11 +307,16 @@ public final class CohesiveRenderer {
                 let onArm=(proj>0 && proj<0.78) ? exp(-pow(perp/0.05,2)):0.0
                 let bob=exp(-pow(toBob/(0.17+0.09*pressure),2))
                 d=max(onArm*0.6,bob)*(0.75+0.25*grain);hue=0.58+0.22*unit(proj)+0.10*snap
+            case .warp:
+                d=warpField[idx];hue=warpHue+0.12*r+0.04*cent
             default: break
             }
             // Musical structure changes the scene's own palette and material.
             // No separate shapes or global flash. The preview cap is not an electrical limiter.
-            hue += 0.045*toneX+0.03*toneY+0.025*phase+0.025*noise
+            // Bass/lead pitch and the recall bias are new, subtle "layers" cues
+            // shared by every scene; brightnessStage warms the palette slightly
+            // in sections the mix has been opening up.
+            hue += 0.045*toneX+0.03*toneY+0.025*phase+0.025*noise+0.035*bassToneX+0.02*leadToneY+0.015*(brightnessStage-1)+0.02*recallBias
             let value=unit(d)*(0.04+0.50*e)*(0.10+active*(0.12+0.65*strength+0.13*nov))
             let hh=(hue-floor(hue))*6,i=Int(hh),ff=hh-Double(i),p=value*(1-sat),q=value*(1-sat*ff),tt=value*(1-sat*(1-ff))
             let color=[(value,tt,p),(q,value,p),(p,value,tt),(p,q,value),(tt,p,value),(value,p,q)][min(5,max(0,i))]
