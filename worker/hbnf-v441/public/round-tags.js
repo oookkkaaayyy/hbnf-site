@@ -753,7 +753,8 @@
     if(state.finalized&&finalizationIsCurrent())return{ok:true,alreadyFinalized:true,finalized:state.finalized};
     if(!(await waitForPendingSaves(6000))){showToast('Tag changes are still waiting to sync. Retry finalization after they save.','error');return{ok:false,reason:'sync'}}
     const warnings=rowWarnings(),unresolved=unresolvedRows().length;
-    if((warnings.length||unresolved)&&!options.skipArm&&Date.now()>state.finalizeArmedUntil){state.finalizeArmedUntil=Date.now()+7000;patchChrome(true);refreshFinal();return{ok:false,reason:'review',warnings:warnings.length,unresolved}}
+    if(unresolved){state.finalizeArmedUntil=0;patchChrome(true);refreshFinal();showToast(unresolved+' player'+(unresolved===1?'':'s')+' must confirm their tag before the round can finalize.','error');return{ok:false,reason:'unresolved',unresolved}}
+    if(warnings.length&&!options.skipArm&&Date.now()>state.finalizeArmedUntil){state.finalizeArmedUntil=Date.now()+7000;patchChrome(true);refreshFinal();return{ok:false,reason:'review',warnings:warnings.length,unresolved}}
     state.finalizing=true;patchChrome(true);refreshFinal();
     const projection=finalPreview(),finalMap=projection.projected||{},assignments=[];
     participants().forEach(p=>{
@@ -804,12 +805,10 @@
     if(!state.loaded||state.roundDate!==wanted){openModal();showToast('Round Tags could not load for this week. Reload and try again.','error');return{ok:false,reason:'load'}}
     if(state.finalized&&finalizationIsCurrent())return{ok:true,alreadyFinalized:true,finalized:state.finalized};
     const counts=statusCounts(),warnings=rowWarnings(),unresolved=unresolvedRows().length;
-    if(warnings.length||unresolved){
-      const parts=[];
-      if(unresolved)parts.push(unresolved+' unresolved player'+(unresolved===1?'':'s'));
-      if(warnings.length)parts.push(warnings.length+' tag warning'+(warnings.length===1?'':'s'));
-      const proceed=window.confirm('Round Tags has '+parts.join(' and ')+'. Finalize the week and tags anyway?');
-      if(!proceed){openModal();state.activeTab=unresolved?'confirm':'final';renderShell();showToast('Review Round Tags, then finalize the week again.','error');return{ok:false,reason:'review'}}
+    if(unresolved){openModal();state.activeTab='confirm';renderShell();showToast(unresolved+' player'+(unresolved===1?'':'s')+' must confirm their tag before the round can finalize.','error');return{ok:false,reason:'unresolved',unresolved}}
+    if(warnings.length){
+      const proceed=window.confirm('Round Tags has '+warnings.length+' tag warning'+(warnings.length===1?'':'s')+'. Finalize the week and tags anyway?');
+      if(!proceed){openModal();state.activeTab='final';renderShell();showToast('Review Round Tags, then finalize the week again.','error');return{ok:false,reason:'review'}}
     }
     return finalizeRound({skipArm:true});
   }
@@ -925,7 +924,7 @@
     const warnings=rowWarnings(),counts=statusCounts(),rows=finalRows(),available=finalAvailableNumbers(),armed=Date.now()<state.finalizeArmedUntil,unresolved=unresolvedRows().length,finalizedCurrent=finalizationIsCurrent(),finalizeLabel=state.closeoutMode?(state.finalized?'Re-finalize round + tags':'Finalize round + tags'):(state.finalized?'Re-finalize tags':'Finalize tags');
     const pendingNote=state.finalized&&state.finalized.handoff_pending;
     if(state.handoffMode){
-      return`<div class="rt-handoff-head"><div><span>FINAL TAGS</span><strong>${fmtDate(state.roundDate)}</strong></div><button type="button" data-rt-exit-handoff>Exit</button></div>${pendingNote?'<p class="rt-pending-handoff">Correction saved. Complete the physical exchange before confirming.</p>':''}${rows.length?finalListHtml(rows,true):'<div class="rt-empty-state">No tagged players are available.</div>'}<div class="rt-handoff-actions"><button type="button" data-rt-share-final>Copy / Share</button>${pendingNote?'<button type="button" class="rt-finalize-button" data-rt-confirm-handoff>Confirm physical exchange</button>':finalizedCurrent?'<span class="rt-finalized-pill">✓ Finalized</span>':'<button type="button" class="rt-finalize-button" data-rt-finalize>'+(state.finalizing?'Finalizing…':armed?'Tap again to finalize anyway':finalizeLabel)+'</button>'}</div>`;
+      return`<div class="rt-handoff-head"><div><span>FINAL TAGS</span><strong>${fmtDate(state.roundDate)}</strong></div><button type="button" data-rt-exit-handoff>Exit</button></div>${pendingNote?'<p class="rt-pending-handoff">Correction saved. Complete the physical exchange before confirming.</p>':''}${unresolved?'<p class="rt-pending-handoff">'+unresolved+' player'+(unresolved===1?'':'s')+' must confirm their tag before finalizing.</p>':''}${rows.length?finalListHtml(rows,true):'<div class="rt-empty-state">No tagged players are available.</div>'}<div class="rt-handoff-actions"><button type="button" data-rt-share-final>Copy / Share</button>${pendingNote?'<button type="button" class="rt-finalize-button" data-rt-confirm-handoff>Confirm physical exchange</button>':finalizedCurrent?'<span class="rt-finalized-pill">✓ Finalized</span>':unresolved?'<button type="button" class="rt-finalize-button" disabled>'+unresolved+' unresolved</button>':'<button type="button" class="rt-finalize-button" data-rt-finalize>'+(state.finalizing?'Finalizing…':armed?'Warnings remain — tap again to finalize anyway':finalizeLabel)+'</button>'}</div>`;
     }
     const reviewCount=warnings.length+unresolved;
     const warningDetails=[...(unresolved?[{text:unresolved+' player'+(unresolved===1?'':'s')+' still need confirmation.'}]:[]),...warnings];
@@ -934,7 +933,8 @@
       <div class="rt-warning-details ${state.warningsOpen?'open':''}">${warningDetails.map(w=>'<div>'+esc(w.text)+'</div>').join('')}</div>
       ${rows.length?finalListHtml(rows,false):'<div class="rt-empty-state"><strong>No projected assignments yet.</strong><span>Enter players and scores to generate the handoff list.</span></div>'}
       ${available.length?'<div class="rt-unassigned"><span>Unassigned after this round</span><strong>'+available.map(n=>'#'+n).join(', ')+'</strong></div>':''}
-      <div class="rt-final-actions"><button type="button" data-rt-share-final>Copy / Share</button>${pendingNote?'<button type="button" class="rt-finalize-button" data-rt-confirm-handoff>Confirm physical exchange</button>':finalizedCurrent?'<div class="rt-finalized-card"><strong>✓ Finalized</strong><span>'+esc(new Date(state.finalized.finalized_at||Date.now()).toLocaleString())+'</span></div>':'<button type="button" class="rt-finalize-button" data-rt-finalize>'+(state.finalizing?'Finalizing…':armed?'Warnings remain — tap again to finalize anyway':finalizeLabel)+'</button>'}</div>`;
+      ${unresolved?'<p class="rt-pending-handoff">'+unresolved+' player'+(unresolved===1?'':'s')+' must confirm their tag before finalizing.</p>':''}
+      <div class="rt-final-actions"><button type="button" data-rt-share-final>Copy / Share</button>${pendingNote?'<button type="button" class="rt-finalize-button" data-rt-confirm-handoff>Confirm physical exchange</button>':finalizedCurrent?'<div class="rt-finalized-card"><strong>✓ Finalized</strong><span>'+esc(new Date(state.finalized.finalized_at||Date.now()).toLocaleString())+'</span></div>':unresolved?'<button type="button" class="rt-finalize-button" disabled>'+unresolved+' unresolved</button>':'<button type="button" class="rt-finalize-button" data-rt-finalize>'+(state.finalizing?'Finalizing…':armed?'Warnings remain — tap again to finalize anyway':finalizeLabel)+'</button>'}</div>`;
   }
 
   function tabHtml(tab){if(tab==='all')return allTabHtml();if(tab==='holders')return holdersTabHtml();if(tab==='available')return availableTabHtml();if(tab==='final')return finalTabHtml();return confirmTabHtml()}

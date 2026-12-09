@@ -378,6 +378,7 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-07 | Owner | Add the iPad mini Cart tray failing to populate when opened from the Arcade screen to the Cart repair scope | Andrew
 
 2026-12-07 | Owner | iPad mini dropped HBNF-Cart Wi-Fi 4–5 times in under an hour at the course; Opal repeatedly failed to auto-connect the phone hotspot, which eventually connected after repeated Repeater attempts. Preserve prior solution and diagnose only to prevent recurrence. | Andrew
+2026-12-09 09:25 PT | Disk IO | Verdict DONE: reserve refilled to 78 percent, no stall or warning through the 12-08 round; no migration; a new Supabase Disk IO email is the tripwire for the D1 plan; recorder left stopped (not needed day to day) | Claude
 
 2026-12-07 PT | Cart new lanes | Owner's Mac music v0.3 unsigned Apple SDK build succeeded as recorded in #756 README; raw log not independently available in ChatGPT review. Owner requires complete, retrievable cross-chat records and is willing to do necessary exact minimal Mac steps. | Andrew
 2026-12-08 00:38 PT | Cart music | Andrew reports actual iPhone preview improved nuance and compelling looks substantially; sync sometimes early/late and drifts, within-look behavior repetitive; must preserve gains and add dynamic evolution. Not final acceptance. | Andrew

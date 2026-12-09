@@ -3,6 +3,20 @@
  "owner": "claude",
  "note": "Owner guide transcriptions. layout_hole = index in guide; physical numbers as written. Star markers kept as occurrence attributes. Par 3 unless the guide marks par 4.",
  "layouts": {
+  "2026-12-08": {
+   "name": "HB Glow Dubs 12.8.26",
+   "source": "Owner correction 2026-12-08 PT (live, post-round): hole 18 played to Practice 1, not Basket 9 as the guide/UDisc layout would otherwise suggest. Rest of tonight's 18-hole sequence not yet transcribed; do not infer it.",
+   "scored": false,
+   "notes": {
+    "18": "Owner-confirmed correction: thrown to Practice 1, not Basket 9. Apply this when tonight's round is ingested/scored."
+   },
+   "holes": [
+    null, null, null, null, null, null, null, null, null,
+    null, null, null, null, null, null, null,
+    null,
+    "to Practice 1"
+   ]
+  },
   "2025-11-11": {
    "name": "11:11 HB Glow Layout",
    "source": "Mac Desktop/Glow Layouts (preview image)",
