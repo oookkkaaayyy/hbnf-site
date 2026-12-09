@@ -384,3 +384,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 2026-12-08 | Cart harness geometry correction | Andrew states the battery cartridge has a vertical composite board BEHIND the three INIU banks, whose narrow/tall edges face the board and whose opposite sides are visible from the front; not a horizontal tray. | Andrew
 2026-12-08 | Cart harness | Andrew requires complete buy/build instructions with each diagram tied to its discrete step and materials; preserve edge-on battery cartridge and use existing composite/zip ties. | Andrew
+2026-12-09 | Cart harness | Andrew rejects generic strain-relief guide; requires explicit wire-by-wire fastening positions grounded in the actual wiring record, including individual wires and their endpoints. | Andrew
