@@ -11,9 +11,10 @@ private func unit(_ x: Double) -> Double { x.isFinite ? min(1,max(0,x)) : 0 }
 public final class FastAttackReader {
     private var low = 0.0, highLP = 0.0, lastEnd: Double?, lastRate: Double?
     private var floor = [0.008,0.008,0.008], prior = [0.0,0,0], pulse = [0.0,0,0]
+    private var refractoryUntil = [0.0,0,0]
     private var primed = false
     public init() {}
-    public func reset() { low=0; highLP=0; lastEnd=nil; lastRate=nil; floor=[0.008,0.008,0.008]; prior=[0,0,0]; pulse=[0,0,0]; primed=false }
+    public func reset() { low=0; highLP=0; lastEnd=nil; lastRate=nil; floor=[0.008,0.008,0.008]; prior=[0,0,0]; pulse=[0,0,0]; refractoryUntil=[0,0,0]; primed=false }
     public func push(_ pcm: [Float], rate: Double, end: Double) throws -> AttackFrame {
         guard rate.isFinite, (8000...192000).contains(rate), end.isFinite, !pcm.isEmpty, Double(pcm.count)/rate <= 0.06, pcm.allSatisfy({$0.isFinite}) else { reset(); throw CoreError.invalidSamples }
         let dt=Double(pcm.count)/rate
@@ -31,9 +32,39 @@ public final class FastAttackReader {
         }
         for j in 0..<3 {
             let level=sqrt(power[j]/Double(pcm.count)), baseline=max(0.008,floor[j])
-            let rise=level-prior[j], event=primed && level>0.012 && rise>max(0.008,baseline*0.55) ? unit(rise/(baseline*10)) : 0
+            let rise=level-prior[j], crossing=primed && level>0.012 && rise>max(0.008,baseline*0.55) && end>=refractoryUntil[j]
+            // An onset's rising edge usually spans more than one ~10ms chunk, so a
+            // plain threshold crossing re-fires on every chunk while the level keeps
+            // climbing, smearing a single hit into a short plateau of triggers. That
+            // plateau is what read as "not tight"/inconsistent timing and, once a
+            // beat estimate is built on top of it, as if it fired before the real
+            // next hit. Fire exactly once per onset, then hold off for a fixed
+            // ~70ms refractory window (long enough to cover a real attack's rise,
+            // short enough not to miss fast repeated hits). A level/floor-relative
+            // re-arm was tried first and rejected: the floor's own decay constant
+            // (1.8s) is slower than many real tempos, so after one loud hit the
+            // floor could stay elevated past the next beat and the detector would
+            // never re-arm at all - a synthetic click-track benchmark caught this
+            // before it reached the phone.
+            let event = crossing ? unit(rise/(baseline*10)) : 0
+            if crossing { refractoryUntil[j]=end+0.07 }
             pulse[j]=max(event,pulse[j]*exp(-dt/(j==0 ? 0.095:0.055)))
-            floor[j] += (level-floor[j])*(1-exp(-dt/(level>floor[j] ? 0.65:1.8)))
+            // The floor must track genuine ambient level, never the hits
+            // themselves. The original code let the floor rise toward ANY
+            // momentarily-higher level, including a hit's own transient, on a
+            // 0.65s time constant - faster than its 1.8s fall constant. On a
+            // synthetic click-track benchmark this produced a real, repeatable
+            // bug: each hit's own rise-phase climbed the floor further than the
+            // gap before the next hit could unwind, so the floor ratchets upward
+            // over a sustained, steady tempo. Because the reported intensity is
+            // normalized by 1/baseline, the SAME physical hit then reads as
+            // progressively weaker the longer the music plays - a strong, direct
+            // explanation for "drifts over time". Fix: never let the floor rise
+            // while `pulse[j]` shows a hit is still active or decaying (pulse
+            // already tracks exactly that); it may still fall at any time, so
+            // sensitivity still recovers quickly in a genuinely quiet passage.
+            if level>floor[j] { if pulse[j]<0.05 { floor[j] += (level-floor[j])*(1-exp(-dt/0.65)) } }
+            else { floor[j] += (level-floor[j])*(1-exp(-dt/1.8)) }
             prior[j]=level
         }
         primed=true
@@ -44,17 +75,46 @@ public final class FastAttackReader {
 // The three v0.1 looks are retained as explicit baselines. Each new scene is
 // a single material/geometry, with distinct mappings; no common instrument overlay.
 public enum SceneChoice: String, CaseIterable, Sendable {
-    case flow, prism, orbit, ribbon, vortex, cells, lattice, topography, caustic, canopy, shards, diffraction, dunes, filament, ink
+    case flow, prism, orbit, ribbon, vortex, cells, lattice, topography, caustic, canopy, shards, diffraction, dunes, filament, ink, bloom, tide, fracture, aurora, pendulum
     public var legacy: Pattern? { switch self {case .flow:return .flow;case .prism:return .prism;case .orbit:return .orbit;default:return nil} }
+}
+// Tracks the music's own slow structural development (section build/release),
+// independent of and much slower than beat/energy, so each scene can grow a
+// genuinely new look across a phrase instead of only playing the same look
+// faster or brighter. Evidence is sustained spectral novelty plus a rising
+// slow-energy trend; a transition requires that evidence to hold for a
+// minimum dwell (hysteresis), and the output always slews continuously
+// toward its target rather than snapping, so no scene ever cuts or pops.
+// One instance is shared by the renderer across all scenes and persists
+// across a scene switch: it reflects where the music is, not which picture
+// is currently chosen.
+private final class SectionEvolution {
+    private var slowEnergy=0.0, novelty=0.0, target=0.0, stage=0.0, sinceTransition=10.0
+    private func mix(_ a:Double,_ b:Double,_ t:Double)->Double{a+(b-a)*t}
+    func update(_ f: MusicFrame, dt: Double) -> Double {
+        guard dt>0, dt<1 else { return stage }
+        slowEnergy=mix(slowEnergy,f.energy,1-exp(-dt/4.5))
+        let evidence = f.active ? unit(0.6*unit(f.spectralFlux)+0.4*unit(abs(f.trend)*6)) : 0
+        novelty=mix(novelty,evidence,1-exp(-dt/2.2))
+        sinceTransition+=dt
+        if sinceTransition>3.0 {
+            if novelty>0.46 && slowEnergy>0.35 && target<2.0 {target+=1;sinceTransition=0}
+            else if novelty<0.16 && target>0.0 {target-=1;sinceTransition=0}
+        }
+        stage=mix(stage,target,1-exp(-dt/1.4))
+        return stage
+    }
 }
 public final class CohesiveRenderer {
     private let baseline=FrameRenderer()
+    private let evolution=SectionEvolution()
     private var clock=0.0, last:Double?, prior:SceneChoice?, toneX=0.0,toneY=0.0
     private var coords=[(Double,Double)]()
     public init(){for y in 0..<16 {for x in 0..<32 {coords.append(((Double(x)+0.5-16)/16,(Double(y)+0.5-8)/8))}}}
     public func frame(_ f:MusicFrame, attack:AttackFrame = .zero, time t:Double, controls c:Controls=Controls(), scene:SceneChoice = .ribbon)throws->[UInt8] {
         guard t.isFinite,f.levels.count==4,last.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
         let dt=last.map{min(0.1,t-$0)} ?? 0;last=t
+        let stage=evolution.update(f,dt:dt)
         let e=unit(c.energy),v=unit(c.variation),m=unit(c.motion),l=f.levels.map(unit)
         // Motion exclusively sets the autonomous clock. Energy scales musical
         // deformation and brightness; variation alters each native geometry.
@@ -76,50 +136,76 @@ public final class CohesiveRenderer {
             let r=hypot(u,w),angle=atan2(w,u),s=sin(z)
             switch scene {
             case .ribbon:
-                let center=0.36*sin(u*(2.8+2*v)+z)+0.22*shape*sin(u*6-z*0.6)
+                let center=0.36*sin(u*(2.8+2*v+0.6*stage)+z)+0.22*shape*sin(u*6-z*0.6)
                 let width=0.12+0.16*pressure+0.04*flow
                 d=exp(-pow((w-center-snap*0.10*sin(u*7))/width,2))*(0.72+0.28*cos(u*4+z+grain*1.4));hue=0.52+0.19*u+0.09*flow
             case .vortex:
-                let radius=r/(0.76+0.22*pressure),twist=angle+(2.2+2*v+shape)*radius+z*(1+flow*0.4)
+                let radius=r/(0.76+0.22*pressure),twist=angle+(2.2+2*v+shape+0.55*stage)*radius+z*(1+flow*0.4)
                 d=pow(0.5+0.5*cos(twist*(2+floor(3*v))+snap*sin(radius*7)),5)*exp(-pow((radius-0.62)/0.52,2));hue=0.74+0.21*radius+0.08*cent
             case .cells:
                 var n=0.0
                 for j in 0..<4 {let p=Double(j),cx=0.52*cos(z*(0.6+0.13*p)+p*1.57),cy=0.47*sin(z*(0.75+0.1*p)+p*2.1);n+=(0.045+0.055*pressure)/(0.035+pow(u-cx*(1+shape*0.25),2)+pow(w-cy,2))}
+                // A fifth cell center fades in continuously once the section has
+                // built enough (stage>1), so cells genuinely divide rather than the
+                // same four just pulsing harder.
+                let extra=unit(stage-1)
+                if extra>0 {let cx=0.5*cos(z*0.97+4.2),cy=0.46*sin(z*1.12+1.3);n+=extra*(0.045+0.055*pressure)/(0.035+pow(u-cx,2)+pow(w-cy,2))}
                 let boundary=0.75+v*0.33+snap*0.10;d=exp(-pow((n-boundary)*(2.5+grain),2))*0.9;hue=0.08+0.25*unit(n/2)+0.07*shape
             case .lattice:
                 u += 0.13*shape*sin(w*6+z);w += 0.12*snap*sin(u*5)
-                let scale=3.5+4*v+pressure*1.4,x=abs(sin((u+w*0.65)*scale+z*0.7)),y=abs(sin((u-w*0.65)*scale-z*0.4))
+                let scale=3.5+4*v+pressure*1.4+0.9*stage,x=abs(sin((u+w*0.65)*scale+z*0.7)),y=abs(sin((u-w*0.65)*scale-z*0.4))
                 d=pow(max(x,y),13)*(0.25+0.75*exp(-r*r*0.9));hue=0.10+0.12*x+0.2*shape
             case .topography:
-                let height=0.54*cos(u*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)
+                let height=0.54*cos(u*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)+0.28*stage*cos(r*5-z*0.3)
                 d=pow(0.5+0.5*cos(height*(10+12*v)+snap*1.5),9)*exp(-r*r*0.35);hue=0.32+0.26*height+0.1*cent
             case .caustic:
                 let x=u+0.25*sin(w*4+z+shape),y=w+0.24*sin(u*4-z+flow)
-                let ca=sin(x*(5+4*v)+z)+cos(y*(6+2*v)-z*0.8)+0.6*cos((x+y)*6+pressure*2+snap)
+                let ca=sin(x*(5+4*v)+z)+cos(y*(6+2*v)-z*0.8)+0.6*cos((x+y)*6+pressure*2+snap)+0.4*stage*cos((x-y)*4-z*0.2)
                 d=pow(unit(0.6-abs(ca)*0.43),2)*2.5*exp(-r*r*0.25);hue=0.47+0.14*sin(ca)+0.12*grain
             case .canopy:
-                let root=(w+1)/2,branch=sin(u*(5+5*v)/(0.5+root)+z+shape*root*2)
+                let root=(w+1)/2,branch=sin(u*(5+5*v+0.8*stage)/(0.5+root)+z+shape*root*2)
                 let width=0.10+pressure*0.09+grain*0.025
                 d=exp(-pow(branch/width,2))*pow(unit(root),0.7)*exp(-pow((u-0.1*s)/(0.6+0.18*flow),4));hue=0.25+0.16*root+0.07*shape
             case .shards:
                 let theta=angle+z*0.18+0.35*shape*r, count=4+floor(v*5),sector=abs(sin(theta*count/2))
-                let length=0.45+0.24*pressure+0.13*sin(theta*count+z)+snap*0.08
+                let length=0.45+0.24*pressure+0.13*sin(theta*count+z)+snap*0.08+0.10*stage
                 d=exp(-pow((r-length)/0.16,2))*pow(1-sector,3+grain*3);hue=0.02+0.20*unit(r)+0.12*cent
             case .diffraction:
-                let separation=0.35+0.22*flow, p=hypot(u-separation,w),q=hypot(u+separation,w)
+                let separation=0.35+0.22*flow+0.14*stage, p=hypot(u-separation,w),q=hypot(u+separation,w)
                 let waves=0.5+0.5*cos((p-q)*(9+9*v)+z+shape*2+snap*sin(w*6))
                 d=pow(waves,7)*exp(-pow((r-0.35-pressure*0.25)/0.65,2));hue=0.64+0.20*waves+0.06*grain
             case .dunes:
-                let y=w-0.22*sin(u*3-z+shape*2)-0.11*sin(u*8+z+snap)
+                let y=w-0.22*sin(u*3-z+shape*2)-0.11*sin(u*8+z+snap)-0.09*stage*sin(u*5+z*0.3)
                 d=pow(0.5+0.5*cos(y*(10+v*8)+z*(0.5+flow)),7)*exp(-pow((w+0.24)/(0.55+pressure*0.22),2));hue=0.04+0.12*y+0.09*cent
             case .filament:
                 let bend=0.14*sin(u*2.5+z+shape), gap=0.30+0.18*pressure
-                let twist=u*(3+v*4)+z+snap*0.5, line=abs(abs(w-bend)-abs(gap*sin(twist)))
+                let twist=u*(3+v*4+0.7*stage)+z+snap*0.5, line=abs(abs(w-bend)-abs(gap*sin(twist)))
                 d=exp(-pow(line/(0.095+0.025*grain),2))*exp(-u*u*0.6);hue=0.81+0.13*sin(twist)*sin(w*5)+0.08*flow
             case .ink:
                 let x=u*(1.7+v)+0.35*sin(w*4+z+shape),y=w*(1.9+v)+0.25*cos(u*4-z)
-                let field=sin(x*3+y)+sin(y*3-x+pressure*1.8)+0.35*cos(x*y*2+snap)
+                let field=sin(x*3+y)+sin(y*3-x+pressure*1.8)+0.35*cos(x*y*2+snap)+0.3*stage*cos(x*2-y*2+z*0.2)
                 d=pow(unit((field+0.6)/2.5),2.6)*exp(-r*r*0.38);hue=0.92+0.16*field+0.05*grain;sat=0.92
+            case .bloom:
+                let petals=4+floor(v*5),lobe=0.5+0.5*cos(angle*(petals+unit(stage))+shape*2.2)
+                let radius=0.18+0.34*pressure+0.10*lobe
+                d=exp(-pow((r-radius)/(0.09+0.05*grain),2))*pow(lobe,0.6+1.4*v);hue=0.0+0.09*lobe+0.10*flow
+            case .tide:
+                let phaseU=u*(6+4*v)+z*(0.4+1.6*flow),crest=0.5+0.5*cos(phaseU*(1+0.18*stage))
+                d=pow(crest,2+shape*6)*exp(-pow((w-0.18*sin(phaseU*0.5))/(0.42+0.22*pressure),2));hue=0.55+0.08*crest+0.07*cent
+            case .fracture:
+                let theta=angle+shape*1.3,count=3+floor(v*6)+0.8*stage,crack=abs(sin(theta*count+z*0.3))
+                let branch=pow(crack,0.15+0.4*(1-snap))
+                d=exp(-pow((r-0.1-0.5*branch)/(0.05+0.08*grain),2))*(0.6+0.4*pressure);hue=0.0+0.03*branch+0.15*pulse
+            case .aurora:
+                let curtain=sin(u*(3+2*v+0.6*stage)+0.6*sin(w*2+z)+shape*1.5+snap*1.3),band=0.5+0.5*cos(curtain*(3+0.5*stage)+z*0.5+grain*1.1)
+                d=pow(band,4)*exp(-pow((w-0.3*sin(u*2+z*0.3))/(0.5+0.25*flow+0.15*pressure),2))*(0.5+0.5*lead);hue=0.33+0.25*band+0.08*air
+            case .pendulum:
+                let swing=0.9*sin(z*(0.5+0.5*m)+shape*2)*(0.4+0.6*pressure+0.3*v+0.16*stage)
+                let bobX=sin(swing)*(0.58+0.22*v),bobY=0.2-cos(swing)*(0.58+0.22*v),toBob=hypot(u-bobX,w-bobY)
+                let dirX=sin(swing),dirY = -cos(swing),proj=u*dirX+w*dirY,perp=abs(u*dirY-w*dirX)
+                let onArm=(proj>0 && proj<0.78) ? exp(-pow(perp/0.05,2)):0.0
+                let bob=exp(-pow(toBob/(0.17+0.09*pressure),2))
+                d=max(onArm*0.6,bob)*(0.75+0.25*grain);hue=0.58+0.22*unit(proj)+0.10*snap
             default: break
             }
             // Musical structure changes the scene's own palette and material.
@@ -139,6 +225,14 @@ public final class CohesiveRenderer {
 /// contiguous blocks. No sockets or hardware clocks. Caller owns one serial queue.
 public struct StreamMusic: Sendable {
     public let music: MusicFrame, attack: AttackFrame, slowUpdated: Bool, discontinuity: Bool
+    // Sample-accurate time (endSample/rate): the exact clock the fast and slow
+    // analysis paths already use internally. The caller must drive the
+    // renderer's own clock from this value, not a separately-polled wall
+    // clock. Two independent clocks for "what the music is doing" and "what
+    // the picture is doing" is what let them drift apart over a session and
+    // let the picture's own poll jitter show up as inconsistent, or even
+    // seemingly-early, visual response.
+    public let time: Double
 }
 public final class StreamMusicProcessor {
     private let analyzer=AudioAnalyzer(), reader=MusicReader(), fast=FastAttackReader()
@@ -160,6 +254,6 @@ public final class StreamMusicProcessor {
         let t=Double(endSample)/rate, refresh=lastSlow.map{t-$0>=0.032} ?? true
         if refresh{music=try reader.step(analyzer.analyze(window,sampleRate:rate),time:t);lastSlow=t}
         guard let f=music else{return nil}
-        return StreamMusic(music:f,attack:attack,slowUpdated:refresh,discontinuity:gap || discontinuity)
+        return StreamMusic(music:f,attack:attack,slowUpdated:refresh,discontinuity:gap || discontinuity,time:t)
     }
 }

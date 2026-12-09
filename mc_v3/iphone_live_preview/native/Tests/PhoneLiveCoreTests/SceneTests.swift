@@ -2,14 +2,42 @@ import XCTest
 @testable import PhoneLiveCore
 final class SceneTests: XCTestCase {
     func music(_ levels:[Double]=[0.65,0.45,0.55,0.3],active:Bool=true)->MusicFrame{MusicFrame(levels:levels,energy:active ? 0.7:0,trend:0.1,pulse:0.4,bpm:120,phase:0.3,tempoConfidence:0.9,beat:false,active:active,centroidHz:1200,flatness:0.3,spectralFlux:0.1,chroma:[1,0,0,0,0,0,0,0,0,0,0,0])}
-    func testRepertoireAndBounds()throws{var images=Set<[UInt8]>();for scene in SceneChoice.allCases{let f=try CohesiveRenderer().frame(music(),time:0,scene:scene);XCTAssertEqual(f.count,1536);XCTAssertLessThanOrEqual(f.max()!,143);XCTAssertGreaterThan(f.max()!,10);images.insert(f)};XCTAssertEqual(images.count,15)}
+    func testRepertoireAndBounds()throws{var images=Set<[UInt8]>();for scene in SceneChoice.allCases{let f=try CohesiveRenderer().frame(music(),time:0,scene:scene);XCTAssertEqual(f.count,1536);XCTAssertLessThanOrEqual(f.max()!,143);XCTAssertGreaterThan(f.max()!,10);images.insert(f)};XCTAssertEqual(images.count,SceneChoice.allCases.count);XCTAssertGreaterThanOrEqual(SceneChoice.allCases.count,20)}
     func testSceneSpecificMusicalDeformation()throws{for scene in SceneChoice.allCases where scene.legacy==nil{let a=try CohesiveRenderer().frame(music(),attack:.zero,time:0,scene:scene),b=try CohesiveRenderer().frame(music(),attack:AttackFrame(low:1,mid:1,high:1),time:0,scene:scene);XCTAssertNotEqual(a,b,scene.rawValue);let c=try CohesiveRenderer().frame(music([0.2,0.2,0.9,0.5]),time:0,scene:scene);XCTAssertNotEqual(a,c,scene.rawValue)}}
     func testControlsAndSilence()throws{for scene in SceneChoice.allCases where scene.legacy==nil{let a=try CohesiveRenderer().frame(music(),time:0,controls:Controls(energy:1),scene:scene),b=try CohesiveRenderer().frame(music(),time:0,controls:Controls(energy:0),scene:scene);XCTAssertGreaterThan(a.map(Int.init).reduce(0,+),b.map(Int.init).reduce(0,+)*3);let c=try CohesiveRenderer().frame(music(),time:0,controls:Controls(variation:0),scene:scene),d=try CohesiveRenderer().frame(music(),time:0,controls:Controls(variation:1),scene:scene);XCTAssertNotEqual(c,d,scene.rawValue);let r=CohesiveRenderer(),fixed=Controls(motion:0);XCTAssertEqual(try r.frame(music(),time:0,controls:fixed,scene:scene),try r.frame(music(),time:0.1,controls:fixed,scene:scene));XCTAssertLessThanOrEqual(try CohesiveRenderer().frame(music(active:false),time:0,scene:scene).max()!,12)}}
     func testLegacyParity()throws{for scene in SceneChoice.allCases {guard let p=scene.legacy else{continue};XCTAssertEqual(try CohesiveRenderer().frame(music(),time:0,scene:scene),try FrameRenderer().frame(music(),time:0,controls:Controls(pattern:p)))}}
     func testFastAttackBandsAndGap()throws{for (hz,band) in [(70.0,0),(700.0,1),(7000.0,2)]{let a=FastAttackReader(),n=480;_ = try a.push(Array(repeating:0,count:n),rate:48000,end:0.01);let f=try a.push((0..<n).map{Float(0.12*sin(2*Double.pi*hz*Double($0)/48000))},rate:48000,end:0.02);let levels=[f.low,f.mid,f.high];XCTAssertGreaterThan(levels[band],0.4);XCTAssertEqual(levels.firstIndex(of:levels.max()!),band);let gap=try a.push(Array(repeating:0,count:n),rate:48000,end:1);XCTAssertEqual(gap.low+gap.mid+gap.high,0)}}
     func testFastAttackSteadyAndInvalid()throws{let a=FastAttackReader(),n=480;var last=AttackFrame.zero;for i in 1...60{last=try a.push((0..<n).map{Float(0.1*sin(2*Double.pi*400*Double($0+(i-1)*n)/48000))},rate:48000,end:Double(i)/100)};XCTAssertLessThan(last.low+last.mid+last.high,0.03);XCTAssertThrowsError(try a.push([.nan],rate:48000,end:0.61));XCTAssertThrowsError(try a.push([0],rate:48000,end:.infinity))}
-    func testLinuxPreviewPerformance()throws{let r=CohesiveRenderer(),start=Date();for i in 0..<450{_ = try r.frame(music(),attack:AttackFrame(low:0.5,mid:0.3,high:0.2),time:Double(i)/60,scene:SceneChoice.allCases[i%15])};let elapsed=Date().timeIntervalSince(start);print("450 scene frames Linux release seconds: \(elapsed)");XCTAssertLessThan(elapsed,10)}
+    func testLinuxPreviewPerformance()throws{let r=CohesiveRenderer(),start=Date(),n=SceneChoice.allCases.count;for i in 0..<450{_ = try r.frame(music(),attack:AttackFrame(low:0.5,mid:0.3,high:0.2),time:Double(i)/60,scene:SceneChoice.allCases[i%n])};let elapsed=Date().timeIntervalSince(start);print("450 scene frames Linux release seconds: \(elapsed)");XCTAssertLessThan(elapsed,10)}
     func testStreamingFastBeforeSlowRefresh()throws{let p=StreamMusicProcessor(),n=2048;let first=try p.ingest(window:Array(repeating:0,count:n),rate:48000,endSample:2048)!;XCTAssertTrue(first.slowUpdated);let w=(0..<n).map{i in i<1568 ? Float(0):Float(0.15*sin(2*Double.pi*70*Double(i)/48000))};let f=try p.ingest(window:w,rate:48000,endSample:2528)!;XCTAssertFalse(f.slowUpdated);XCTAssertGreaterThan(f.attack.low,0.2);XCTAssertNil(try p.ingest(window:w,rate:48000,endSample:2528));let gap=try p.ingest(window:w,rate:48000,endSample:9000)!;XCTAssertTrue(gap.discontinuity);XCTAssertTrue(gap.slowUpdated);XCTAssertEqual(gap.attack.low+gap.attack.mid+gap.attack.high,0)}
     func testStreamingInvalidAndExplicitDiscontinuity()throws{let p=StreamMusicProcessor(),w=Array(repeating:Float(0),count:2048);_ = try p.ingest(window:w,rate:48000,endSample:2048);XCTAssertThrowsError(try p.ingest(window:w,rate:48000,endSample:2047));_ = try p.ingest(window:w,rate:48000,endSample:2048);let f=try p.ingest(window:w,rate:48000,endSample:2528,discontinuity:true)!;XCTAssertTrue(f.discontinuity);XCTAssertTrue(f.slowUpdated);XCTAssertThrowsError(try p.ingest(window:[0],rate:48000,endSample:3000))}
     func testFastAttackVisibleBeforeSlowActivity()throws{let silent=music(active:false);let a=try CohesiveRenderer().frame(silent,time:0,scene:.ribbon),b=try CohesiveRenderer().frame(silent,attack:AttackFrame(low:1,mid:0,high:0),time:0,scene:.ribbon);XCTAssertGreaterThan(b.map(Int.init).reduce(0,+),a.map(Int.init).reduce(0,+)*3)}
+    // A real onset's rising edge usually spans several ~10ms chunks. Before the
+    // arm/disarm fix, each of those chunks re-crossed the threshold and re-maxed
+    // the pulse, smearing one hit into a short plateau that read as untight or
+    // even pre-emptive timing. This locks in a single clean spike per onset.
+    func testFastAttackFiresOnceAcrossMultiChunkRisingEdge()throws{
+        let a=FastAttackReader(),n=480,rate=48000.0
+        var t=0.0
+        for i in 0..<6{t=Double(i+1)*Double(n)/rate;_=try a.push((0..<n).map{Float(0.01*sin(2*Double.pi*400*Double($0)/rate))},rate:rate,end:t)}
+        var pulses=[Double]()
+        for amp in [0.05,0.09,0.12]{t+=Double(n)/rate;let f=try a.push((0..<n).map{Float(amp*sin(2*Double.pi*400*Double($0)/rate))},rate:rate,end:t);pulses.append(f.mid)}
+        XCTAssertGreaterThan(pulses[0],0.2)
+        XCTAssertLessThanOrEqual(pulses[1],pulses[0]+1e-9)
+        XCTAssertLessThanOrEqual(pulses[2],pulses[1]+1e-9)
+    }
+    // A sustained, energetic, spectrally-novel passage must grow a scene into a
+    // genuinely different look (owner complaint: "same design, just faster"),
+    // but every step along the way must be gradual, never a cut, even across a
+    // stage transition. motion:0 isolates structural growth from the scene's own
+    // ordinary animation clock.
+    func testStructuralEvolutionGrowsContinuously()throws{
+        let r=CohesiveRenderer()
+        let energetic=MusicFrame(levels:[0.7,0.6,0.6,0.5],energy:0.75,trend:0.3,pulse:0,bpm:120,phase:0,tempoConfidence:0.9,beat:false,active:true,centroidHz:1200,flatness:0.3,spectralFlux:0.6,chroma:[1,0,0,0,0,0,0,0,0,0,0,0])
+        let first=try r.frame(energetic,time:0,controls:Controls(motion:0),scene:.cells)
+        var previous=first,maxStep=0,t=0.0
+        for _ in 0..<220{t+=0.1;let f=try r.frame(energetic,time:t,controls:Controls(motion:0),scene:.cells);let step=zip(f,previous).map{abs(Int($0)-Int($1))}.max() ?? 0;maxStep=max(maxStep,step);previous=f}
+        XCTAssertLessThan(maxStep,60)
+        XCTAssertNotEqual(previous,first)
+    }
 }
