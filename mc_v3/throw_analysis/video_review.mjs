@@ -7,6 +7,7 @@ import {pathToFileURL} from 'node:url';
 import {track} from './tracking.mjs';
 import {normalizeJoints,candidates} from './pose_candidates.mjs';
 import {runReleaseChecks} from './release_checks.mjs';
+import {runReleaseChecks3D} from './release_checks_3d.mjs';
 const need=(x,m)=>{if(!x)throw Error(m)},integer=Number.isSafeInteger,finite=Number.isFinite;
 const LIMIT=100*1024*1024;
 function localFile(p){need(typeof p==='string'&&!p.includes('://'),'local file required');const path=realpathSync(p),s=statSync(path);need(['.mp4','.mov','.m4v'].includes(extname(path).toLowerCase()),'supported local MOV/MP4/M4V required');need(s.isFile()&&s.size>0&&s.size<=250*1024*1024,'unsupported input file size');return path}
@@ -37,7 +38,11 @@ export function decodeFrames(meta,indices,crop,{rgb=false}={}){
   return indices.map((frameIndex,i)=>({frameIndex,t:meta.pts[frameIndex]*a/b,pts:meta.pts[frameIndex],image:{width:c.width,height:c.height,pixels:result.stdout.subarray(i*bytes,(i+1)*bytes)}}));
 }
 function sameSource(meta,pose){return pose?.schema==='hbnf-vision-pose-v1'&&pose.sourceSHA256===meta.sha256&&pose.width===meta.width&&pose.height===meta.height&&pose.origin==='bottom-left'&&pose.timestampBasis===meta.timestampBasis&&Array.isArray(pose.frames)}
-export function reviewPose(meta,pose,setup){
+// 3D pose evidence has no width/height/origin-normalization concept (camera-
+// relative meters, not image-normalized), so it is bound to the source clip
+// by SHA256 alone, same identity guarantee as the 2D path uses.
+function sameSource3D(meta,pose3D){return pose3D?.schema==='hbnf-vision-pose3d-v1'&&pose3D.sourceSHA256===meta.sha256&&pose3D.origin==='camera-relative-meters'&&Array.isArray(pose3D.frames)}
+export function reviewPose(meta,pose,setup,pose3D){
   need(sameSource(meta,pose),'pose evidence is not bound to this video and coordinate system');
   need(pose.frames.length>0&&pose.frames.length<=1200,'unsupported pose evidence length');const [a,b]=meta.timeBase;let last=-1;const frames=pose.frames.map(f=>{need(integer(f.frameIndex)&&f.frameIndex>last&&f.frameIndex<meta.pts.length&&finite(f.t)&&Math.abs(f.t-meta.pts[f.frameIndex]*a/b)<1e-6,'pose frame identity or media timestamp mismatch');last=f.frameIndex;return {frameIndex:f.frameIndex,t:f.t,joints:f.status==='single-person'?normalizeJoints(f.joints,meta.width,meta.height,'bottom-left'):{}}});
   need(frames.length>0&&frames.length<=1200,'unsupported pose evidence length');
@@ -45,7 +50,13 @@ export function reviewPose(meta,pose,setup){
   // qualification. Pose timing candidates on imported video are diagnostics only.
   const release=setup?.releaseMediaTime,form=candidates(frames,release,setup);
   const releaseChecks=finite(release)?runReleaseChecks(frames,release,setup,form?.reachback):undefined;
-  return {status:'research-only',timestampBasis:meta.timestampBasis,frames,formCandidates:form,releaseChecks,publicMetrics:{},coaching:[],requiresCaptureTimeQualification:true,requiresHumanReview:true};
+  let releaseChecks3D;
+  if(pose3D!=null){
+    need(sameSource3D(meta,pose3D),'3D pose evidence is not bound to this video');
+    need(pose3D.frames.length>0&&pose3D.frames.length<=1200,'unsupported 3D pose evidence length');
+    if(finite(release))releaseChecks3D=runReleaseChecks3D(pose3D.frames,release);
+  }
+  return {status:'research-only',timestampBasis:meta.timestampBasis,frames,formCandidates:form,releaseChecks,releaseChecks3D,publicMetrics:{},coaching:[],requiresCaptureTimeQualification:true,requiresHumanReview:true};
 }
 const FONT={R:['110','101','110','101','101'],E:['111','100','110','100','111'],S:['111','100','111','001','111'],A:['010','101','111','101','101'],C:['111','100','100','100','111'],H:['101','101','111','101','101'],O:['111','101','101','101','111'],N:['101','111','111','111','101'],L:['100','100','100','100','111'],Y:['101','101','010','010','010'],T:['111','010','010','010','010'],K:['101','101','110','101','101'],D:['110','101','101','101','110'],' ':['000','000','000','000','000']};
 function put(p,w,h,x,y,color){x=Math.round(x);y=Math.round(y);if(x>=0&&x<w&&y>=0&&y<h){const j=(y*w+x)*3;p[j]=color[0];p[j+1]=color[1];p[j+2]=color[2]}}
@@ -77,10 +88,10 @@ export function reviewDiscClip(file,config){
   if(config.reviewMP4){const rgb=decodeFrames(meta,selected,crop,{rgb:true}),byIndex=new Map(observations.map(o=>[o.frameIndex,o]));report.review=writeReview(rgb,rgb.map(f=>({disc:byIndex.get(f.frameIndex)})),config.reviewMP4,{slow:config.slowFactor??4})}
   need(createHash('sha256').update(readFileSync(meta.path)).digest('hex')===meta.sha256,'source changed during review');return report;
 }
-export function reviewFormClip(file,poseEvidence,config){
-  need(config?.consentToLocalReview===true,'explicit local review consent required');const meta=probeClip(file),report=reviewPose(meta,poseEvidence,config.setup);
+export function reviewFormClip(file,poseEvidence,config,pose3DEvidence){
+  need(config?.consentToLocalReview===true,'explicit local review consent required');const meta=probeClip(file),report=reviewPose(meta,poseEvidence,config.setup,pose3DEvidence);
   const result={schema:'hbnf-form-video-review-v1',sourceSHA256:meta.sha256,sourceDimensions:[meta.width,meta.height],...report};
   if(config.reviewMP4){const a=report.frames;const first=config.firstPoseIndex??0,count=config.poseCount??Math.min(90,a.length-first);need(integer(first)&&first>=0&&integer(count)&&count>=2&&count<=180&&first+count<=a.length,'invalid pose review selection');const selected=a.slice(first,first+count),rgb=decodeFrames(meta,selected.map(f=>f.frameIndex),null,{rgb:true});result.review=writeReview(rgb,selected.map(f=>({pose:f})),config.reviewMP4,{slow:config.slowFactor??2})}
   need(createHash('sha256').update(readFileSync(meta.path)).digest('hex')===meta.sha256,'source changed during review');return result;
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const [file,configPath,output]=process.argv.slice(2);need(file&&configPath&&output&&!existsSync(output),'usage: node video_review.mjs clip.mov config.json new-report.json');const config=JSON.parse(readFileSync(configPath,'utf8'));const report=config.poseJSON?reviewFormClip(file,JSON.parse(readFileSync(config.poseJSON,'utf8')),config):reviewDiscClip(file,config);writeFileSync(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(report.track?`${report.track.status}: ${report.track.observations.length}/${report.frameIndices.length} candidate frames; no public measurements`:`${report.status}: ${report.frames.length} pose frames; no public measurements`)}catch(e){console.error(e.message);process.exitCode=1}}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const [file,configPath,output]=process.argv.slice(2);need(file&&configPath&&output&&!existsSync(output),'usage: node video_review.mjs clip.mov config.json new-report.json');const config=JSON.parse(readFileSync(configPath,'utf8'));const pose3D=config.pose3DJSON?JSON.parse(readFileSync(config.pose3DJSON,'utf8')):undefined;const report=config.poseJSON?reviewFormClip(file,JSON.parse(readFileSync(config.poseJSON,'utf8')),config,pose3D):reviewDiscClip(file,config);writeFileSync(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(report.track?`${report.track.status}: ${report.track.observations.length}/${report.frameIndices.length} candidate frames; no public measurements`:`${report.status}: ${report.frames.length} pose frames; no public measurements`)}catch(e){console.error(e.message);process.exitCode=1}}

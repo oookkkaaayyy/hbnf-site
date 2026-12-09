@@ -117,14 +117,22 @@ function wristStability(frames, release, hand) {
 // partly out-of-plane; shoulder-width foreshortening is used as a proxy.
 function rotationState(frames, release, hand) {
   const f = nearestFrame(frames, release);
-  const extFrame = frames.filter(f => f.t < release).sort((a, b) => a.t - b.t)[0];
-  if (!f || !extFrame) return withheld("missing release or early-swing frame");
+  if (!f) return withheld("missing release frame");
   const widthAt = fr => {
     const j = fr.joints ?? {};
     const ls = j.leftShoulder, rs = j.rightShoulder;
     return pt(ls) && pt(rs) ? Math.abs(ls.x - rs.x) : null;
   };
-  const wRelease = widthAt(f), wEarly = widthAt(extFrame);
+  // BUGFIX (2026-12-09): this used to take literally the first frame of the
+  // whole clip as the "early swing" reference, with no check that it had a
+  // detected person. A clip that opens before the thrower is in frame (as
+  // the real 5 test clips often do) made that frame empty, silently
+  // withholding this check even when a perfectly good early frame existed
+  // moments later. Now takes the earliest frame that actually has shoulders.
+  const earlyFrames = frames.filter(fr => fr.t < release).sort((a, b) => a.t - b.t);
+  let wEarly = null;
+  for (const ef of earlyFrames) { const w = widthAt(ef); if (w != null) { wEarly = w; break; } }
+  const wRelease = widthAt(f);
   if (wRelease == null || wEarly == null) return withheld("shoulder confidence too low");
   const ratio = wRelease / (wEarly || 1e-6);
   // Narrower apparent shoulder width at release than earlier in the swing
