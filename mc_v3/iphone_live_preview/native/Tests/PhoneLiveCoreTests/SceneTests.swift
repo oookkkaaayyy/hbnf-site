@@ -2,7 +2,15 @@ import XCTest
 @testable import PhoneLiveCore
 final class SceneTests: XCTestCase {
     func music(_ levels:[Double]=[0.65,0.45,0.55,0.3],active:Bool=true)->MusicFrame{MusicFrame(levels:levels,energy:active ? 0.7:0,trend:0.1,pulse:0.4,bpm:120,phase:0.3,tempoConfidence:0.9,beat:false,active:active,centroidHz:1200,flatness:0.3,spectralFlux:0.1,chroma:[1,0,0,0,0,0,0,0,0,0,0,0])}
-    func testRepertoireAndBounds()throws{var images=Set<[UInt8]>();for scene in SceneChoice.allCases{let f=try CohesiveRenderer().frame(music(),time:0,scene:scene);XCTAssertEqual(f.count,1536);XCTAssertLessThanOrEqual(f.max()!,143);XCTAssertGreaterThan(f.max()!,10);images.insert(f)};XCTAssertEqual(images.count,SceneChoice.allCases.count);XCTAssertGreaterThanOrEqual(SceneChoice.allCases.count,20)}
+    // Changed from the original 20 after an owner-directed curation pass
+    // (2026-12-09): 7 scenes were cut for being static/near-static (fails
+    // against the owner's "substantive movement caused by the music"
+    // principle - confirmed by direct frame-by-frame image inspection, not
+    // just these bounds checks, which a scene can pass while visibly
+    // barely moving) or redundant with another kept scene, and 2 genuinely
+    // new scenes (bars, sparks) were added. This is the new intentional
+    // floor, not a regression guard for the old count.
+    func testRepertoireAndBounds()throws{var images=Set<[UInt8]>();for scene in SceneChoice.allCases{let f=try CohesiveRenderer().frame(music(),time:0,scene:scene);XCTAssertEqual(f.count,1536);XCTAssertLessThanOrEqual(f.max()!,143);XCTAssertGreaterThan(f.max()!,10);images.insert(f)};XCTAssertEqual(images.count,SceneChoice.allCases.count);XCTAssertGreaterThanOrEqual(SceneChoice.allCases.count,16)}
     func testSceneSpecificMusicalDeformation()throws{for scene in SceneChoice.allCases where scene.legacy==nil{let a=try CohesiveRenderer().frame(music(),attack:.zero,time:0,scene:scene),b=try CohesiveRenderer().frame(music(),attack:AttackFrame(low:1,mid:1,high:1),time:0,scene:scene);XCTAssertNotEqual(a,b,scene.rawValue);let c=try CohesiveRenderer().frame(music([0.2,0.2,0.9,0.5]),time:0,scene:scene);XCTAssertNotEqual(a,c,scene.rawValue)}}
     func testControlsAndSilence()throws{for scene in SceneChoice.allCases where scene.legacy==nil{let a=try CohesiveRenderer().frame(music(),time:0,controls:Controls(energy:1),scene:scene),b=try CohesiveRenderer().frame(music(),time:0,controls:Controls(energy:0),scene:scene);XCTAssertGreaterThan(a.map(Int.init).reduce(0,+),b.map(Int.init).reduce(0,+)*3);let c=try CohesiveRenderer().frame(music(),time:0,controls:Controls(variation:0),scene:scene),d=try CohesiveRenderer().frame(music(),time:0,controls:Controls(variation:1),scene:scene);XCTAssertNotEqual(c,d,scene.rawValue);let r=CohesiveRenderer(),fixed=Controls(motion:0);XCTAssertEqual(try r.frame(music(),time:0,controls:fixed,scene:scene),try r.frame(music(),time:0.1,controls:fixed,scene:scene));XCTAssertLessThanOrEqual(try CohesiveRenderer().frame(music(active:false),time:0,scene:scene).max()!,12)}}
     func testLegacyParity()throws{for scene in SceneChoice.allCases {guard let p=scene.legacy else{continue};XCTAssertEqual(try CohesiveRenderer().frame(music(),time:0,scene:scene),try FrameRenderer().frame(music(),time:0,controls:Controls(pattern:p)))}}
