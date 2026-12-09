@@ -12,4 +12,32 @@ final class SceneTests: XCTestCase {
     func testStreamingFastBeforeSlowRefresh()throws{let p=StreamMusicProcessor(),n=2048;let first=try p.ingest(window:Array(repeating:0,count:n),rate:48000,endSample:2048)!;XCTAssertTrue(first.slowUpdated);let w=(0..<n).map{i in i<1568 ? Float(0):Float(0.15*sin(2*Double.pi*70*Double(i)/48000))};let f=try p.ingest(window:w,rate:48000,endSample:2528)!;XCTAssertFalse(f.slowUpdated);XCTAssertGreaterThan(f.attack.low,0.2);XCTAssertNil(try p.ingest(window:w,rate:48000,endSample:2528));let gap=try p.ingest(window:w,rate:48000,endSample:9000)!;XCTAssertTrue(gap.discontinuity);XCTAssertTrue(gap.slowUpdated);XCTAssertEqual(gap.attack.low+gap.attack.mid+gap.attack.high,0)}
     func testStreamingInvalidAndExplicitDiscontinuity()throws{let p=StreamMusicProcessor(),w=Array(repeating:Float(0),count:2048);_ = try p.ingest(window:w,rate:48000,endSample:2048);XCTAssertThrowsError(try p.ingest(window:w,rate:48000,endSample:2047));_ = try p.ingest(window:w,rate:48000,endSample:2048);let f=try p.ingest(window:w,rate:48000,endSample:2528,discontinuity:true)!;XCTAssertTrue(f.discontinuity);XCTAssertTrue(f.slowUpdated);XCTAssertThrowsError(try p.ingest(window:[0],rate:48000,endSample:3000))}
     func testFastAttackVisibleBeforeSlowActivity()throws{let silent=music(active:false);let a=try CohesiveRenderer().frame(silent,time:0,scene:.ribbon),b=try CohesiveRenderer().frame(silent,attack:AttackFrame(low:1,mid:0,high:0),time:0,scene:.ribbon);XCTAssertGreaterThan(b.map(Int.init).reduce(0,+),a.map(Int.init).reduce(0,+)*3)}
+    // A real onset's rising edge usually spans several ~10ms chunks. Before the
+    // arm/disarm fix, each of those chunks re-crossed the threshold and re-maxed
+    // the pulse, smearing one hit into a short plateau that read as untight or
+    // even pre-emptive timing. This locks in a single clean spike per onset.
+    func testFastAttackFiresOnceAcrossMultiChunkRisingEdge()throws{
+        let a=FastAttackReader(),n=480,rate=48000.0
+        var t=0.0
+        for i in 0..<6{t=Double(i+1)*Double(n)/rate;_=try a.push((0..<n).map{Float(0.01*sin(2*Double.pi*400*Double($0)/rate))},rate:rate,end:t)}
+        var pulses=[Double]()
+        for amp in [0.05,0.09,0.12]{t+=Double(n)/rate;let f=try a.push((0..<n).map{Float(amp*sin(2*Double.pi*400*Double($0)/rate))},rate:rate,end:t);pulses.append(f.mid)}
+        XCTAssertGreaterThan(pulses[0],0.2)
+        XCTAssertLessThanOrEqual(pulses[1],pulses[0]+1e-9)
+        XCTAssertLessThanOrEqual(pulses[2],pulses[1]+1e-9)
+    }
+    // A sustained, energetic, spectrally-novel passage must grow a scene into a
+    // genuinely different look (owner complaint: "same design, just faster"),
+    // but every step along the way must be gradual, never a cut, even across a
+    // stage transition. motion:0 isolates structural growth from the scene's own
+    // ordinary animation clock.
+    func testStructuralEvolutionGrowsContinuously()throws{
+        let r=CohesiveRenderer()
+        let energetic=MusicFrame(levels:[0.7,0.6,0.6,0.5],energy:0.75,trend:0.3,pulse:0,bpm:120,phase:0,tempoConfidence:0.9,beat:false,active:true,centroidHz:1200,flatness:0.3,spectralFlux:0.6,chroma:[1,0,0,0,0,0,0,0,0,0,0,0])
+        let first=try r.frame(energetic,time:0,controls:Controls(motion:0),scene:.cells)
+        var previous=first,maxStep=0,t=0.0
+        for _ in 0..<220{t+=0.1;let f=try r.frame(energetic,time:t,controls:Controls(motion:0),scene:.cells);let step=zip(f,previous).map{abs(Int($0)-Int($1))}.max() ?? 0;maxStep=max(maxStep,step);previous=f}
+        XCTAssertLessThan(maxStep,60)
+        XCTAssertNotEqual(previous,first)
+    }
 }
