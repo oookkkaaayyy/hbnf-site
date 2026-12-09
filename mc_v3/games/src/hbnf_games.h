@@ -924,8 +924,8 @@ class Putt : public Game {
     for(int j=y+h+1;j<13;j++) f.set(16,j,{90,90,100}); for(int x=4;x<28;x++) f.set(x,13,{0,38,14}); }
   void render(Frame& f) const override { f.clear(); basket(f);
     const Px disc=turn_?Px{255,125,0}:Px{0,160,255};
-    // wind: an arrow along the top, longer when stronger
-    if(wind_){ const int s=wind_>0?1:-1,L=wind_*s*2+1; const int x0=16-s*(L/2); for(int i=0;i<L;i++) f.set(x0+s*i,0,{150,220,255}); f.set(x0+s*(L-2),1,{150,220,255}); }
+    // wind: an arrow placed just above the basket (not pinned to the very top edge, where it read as a stray disconnected line), longer when stronger
+    if(wind_){ const int ay=topY()>2?topY()-2:0,ah=ay+1; const int s=wind_>0?1:-1,L=wind_*s*2+1; const int x0=16-s*(L/2); for(int i=0;i<L;i++) f.set(x0+s*i,ay,{150,220,255}); f.set(x0+s*(L-2),ah,{150,220,255}); }
     for(int i=0;i<10;i++){ const int y=2+i; if(i<n_[turn_]) f.set(0,y,{70,70,70}); if(i<made_[turn_]) f.set(31,11-i,{0,220,80}); }
     if(fly_){ const float t=(float)fly_/800.0f,reach=pow_/need(); const float x=16.0f+(landX()-16.0f)*t*t+aim_*0.1f*t*(1.0f-t); const float endY=(float)topY()+2.0f; float y=14.5f+(endY-14.5f)*t*(reach>1.4f?1.4f:reach)-4.5f*t*(1.0f-t)*reach; if(reach<0.88f) y+=t*t*(0.9f-reach)*12.0f;
       aaSpan(f,true,(int)(y<0?0:(y>15?15:y)),x-1.5f+t*0.7f,x+1.5f-t*0.7f,disc); }
