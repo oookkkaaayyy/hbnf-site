@@ -5,6 +5,7 @@
 // before the idle timeout. Plain BSD sockets: the same code runs on the ESP32 (lwIP) and on the host test.
 #pragma once
 #include "gb_logic.h"
+#include "gb_shortcuts.h"
 #include <sys/socket.h>
 #include <sys/select.h>
 #include <netinet/in.h>
@@ -16,17 +17,18 @@
 
 namespace gb {
 
-struct Conn { int fd = -1; uint8_t st = 0; uint32_t t0 = 0, tag = 0; uint8_t who = 0; char buf[1024]; int len = 0; };  // 1024: the Elite's reply is about 450 bytes and a 400-byte buffer truncated every one of them, so parseStatus always failed and cart stayed 0  // st: 0 none 1 connecting 2 open spare 3 waiting reply
+struct Conn { int fd = -1; uint8_t st = 0; uint32_t t0 = 0, tag = 0; uint8_t who = 0; bool power = false; char buf[1024]; int len = 0; };  // 1024: the Elite's reply is about 450 bytes and a 400-byte buffer truncated every one of them, so parseStatus always failed and cart stayed 0  // st: 0 none 1 connecting 2 open spare 3 waiting reply
 
 struct Net {
   Bridge& br; const char* host; int port;
   Conn c[4];
   uint32_t tag = 0, appliedTag = 0, lastApply = 0, lastPoll = 0, sent = 0, fails = 0;
   bool ok = false;
+  PendingPower powerPending; uint32_t powerSent=0,powerAcked=0,powerFailed=0;
   Net(Bridge& b, const char* h, int p) : br(b), host(h), port(p) {}
 
   void close_(Conn& k) { if (k.fd >= 0) ::close(k.fd); k = Conn(); }
-  void reset() { for (auto& k : c) close_(k); br.out.n = 0; ok = false; }
+  void reset() { for (auto& k : c) close_(k); br.out.n = 0; powerPending.clear(); ok = false; }
   void open_(Conn& k, uint32_t now) {
     int fd = ::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP); if (fd < 0) { fails++; return; }
     int fl = ::fcntl(fd, F_GETFL, 0); ::fcntl(fd, F_SETFL, fl | O_NONBLOCK);
@@ -50,6 +52,12 @@ struct Net {
     if (::send(k.fd, line, n, 0) != n) { close_(k); fails++; return false; }
     k.st = 3; k.t0 = now; k.tag = ++tag; k.who = r.who; k.len = 0; sent++; return true;
   }
+  bool sendPower_(Conn& k,Shortcut action,uint32_t now) {
+    char line[256];int n=powerHttp(line,sizeof line,host,action==Shortcut::AllOff);
+    if(n<=0||n>=(int)sizeof line||::send(k.fd,line,n,0)!=n){close_(k);powerFailed++;return false;}
+    k.st=3;k.t0=now;k.len=0;k.power=true;powerSent++;return true;
+  }
+  void finishPower_(Conn& k,bool ack){if(ack)powerAcked++;else powerFailed++;close_(k);}
   // active: a controller is connected and Wi-Fi is up. playing: our game is counting down or in play.
   void pump(uint32_t now, bool active, bool playing) {
     const int want = !active ? 0 : playing ? 3 : 1; int spares = 0;
@@ -61,6 +69,12 @@ struct Net {
         if (now - k.t0 > 2500) close_(k);
       } else if (k.st == 3) {
         int r = (int)::recv(k.fd, k.buf + k.len, sizeof k.buf - 1 - k.len, 0);
+        if(k.power){
+          if(r>0){k.len+=r;k.buf[k.len]=0;if(powerAck(k.buf))finishPower_(k,true);
+            else if(k.len>=(int)sizeof k.buf-1||now-k.t0>1500)finishPower_(k,false);}
+          else if(r==0||(errno!=EWOULDBLOCK&&errno!=EAGAIN)||now-k.t0>1500)finishPower_(k,false);
+          continue;
+        }
         // Root cause of "cart:0": the Elite's web server does not close the socket right after sending
         // its reply (it holds idle connections open for ~3 s, per the header comment above), so waiting
         // for EOF or a full buffer before parsing meant every single reply was discarded by our own
@@ -73,6 +87,10 @@ struct Net {
       }
       if (k.st == 1 || k.st == 2) spares++;
     }
+    bool powerBusy=false;Conn* powerSpare=nullptr;
+    for(auto& k:c){if(k.st==3&&k.power)powerBusy=true;if(k.st==2&&!powerSpare)powerSpare=&k;}
+    const Shortcut action=powerPending.take(now,powerBusy||!powerSpare,active&&ok&&now-lastApply<=2000u);
+    if(action!=Shortcut::None&&powerSpare){sendPower_(*powerSpare,action,now);spares--;}
     for (auto& k : c) { if (k.st != 2 || !br.out.n) continue; Req r; br.out.pop(r); send_(k, r, now); spares--; }
     const uint32_t every = br.ours() ? 300 : 900;
     if (active && !br.out.n && now - lastApply > every && now - lastPoll > every)
