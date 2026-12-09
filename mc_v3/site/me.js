@@ -170,23 +170,38 @@ function ask(n){var no=jget('hbme_no')||[];if(no.indexOf(norm(n))>=0||document.q
  k[0].onclick=function(e){e.stopPropagation();off();set(n);tagIfKnown(n)};k[1].onclick=function(e){e.stopPropagation();off();no.push(norm(n));ls('hbme_no',JSON.stringify(no.slice(-30)))};setTimeout(off,15000)}
 /* a player on tonight's live scorecard who has no verified tag yet: after they pick their name, ask for their tag number once, right here.
    round-tags.js (if loaded on this page) exposes window.HBNFRoundTags with isTagUnknown()/setDraftTag(); this is the one existing bridge to it. */
-function tagIfKnown(n){var RT=window.HBNFRoundTags;if(!RT||typeof RT.isTagUnknown!=='function'||typeof RT.setDraftTag!=='function')return;
- try{if(!RT.isTagUnknown(n))return}catch(e){return}
+function tagIfKnown(n){var RT=window.HBNFRoundTags;if(!RT||typeof RT.setDraftTag!=='function')return;
+ /* every player in a live round is asked for their tag number -- not only ones flagged "unknown" -- so a tag that
+    changed hands gets caught instead of quietly carrying over last week's holder. Pre-filled with whatever is on
+    file (round draft first, else the current official holder) so re-entering the same number is one tap.
+    setDraftTag() writes it as this round's incoming/starting tag however late in the round it's entered -- it does
+    not read as a mid-round change; that's the one existing write path and we reuse it unchanged. */
+ var cur=null;
+ try{var dm=typeof RT.getDraftMap==='function'?RT.getDraftMap():null;if(dm&&dm[n])cur=Number(dm[n])}catch(e){}
+ if(!cur){try{var cm=typeof RT.getCurrentMap==='function'?RT.getCurrentMap():null;if(cm&&cm[n])cur=Number(cm[n])}catch(e){}}
  style();pstyle();
  var b=document.createElement('div');b.className='hbmp';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tag number');
- b.innerHTML='<div class="hbmp-box"><div class="hbmp-top"><span>Your tag #, '+esc(n)+'</span><button type="button" class="hbmp-x" aria-label="Skip">×</button></div><input type="number" inputmode="numeric" min="1" step="1" placeholder="Tag number" aria-label="Tag number"><div class="hbmp-err" role="alert"></div><button type="button" class="hbmp-g" data-save="1">Save</button></div>';
+ b.innerHTML='<div class="hbmp-box"><div class="hbmp-top"><span>Your tag #, '+esc(n)+'</span><button type="button" class="hbmp-x" aria-label="Skip">×</button></div><input type="number" inputmode="numeric" min="1" step="1" placeholder="Tag number" aria-label="Tag number"'+(cur?' value="'+cur+'"':'')+'><div class="hbmp-err" role="alert"></div><button type="button" class="hbmp-g" data-save="1">Save</button></div>';
  document.body.appendChild(b);var i=b.querySelector('input'),err=b.querySelector('.hbmp-err');
  function close(){if(b.parentNode)b.parentNode.removeChild(b)}
- function save(){var t=Number(i.value)||0;if(!(t>0)){err.textContent='Enter the number on your tag.';return}var r=RT.setDraftTag(n,t);close();if(r&&r.ok===false)ask_err(r)}
- function ask_err(r){} /* round-tags.js shows its own toast on failure; nothing more to do here */
+ function save(){var t=Number(i.value)||0;if(!(t>0)){err.textContent='Enter the number on your tag.';return}RT.setDraftTag(n,t);close()} /* writes immediately; round-tags.js shows its own toast on failure */
  b.querySelector('.hbmp-x').onclick=close;b.querySelector('[data-save]').onclick=save;
  i.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();save()}};
- if(!('ontouchstart' in window))setTimeout(function(){try{i.focus()}catch(e){}},30)}
+ if(cur)setTimeout(function(){try{i.select()}catch(e){}},30);else if(!('ontouchstart' in window))setTimeout(function(){try{i.focus()}catch(e){}},30)}
 /* proactive: a known device shows up during a live round and hasn't picked a name yet -- ask once, don't wait for them to tap a link */
 var livePrompted=false;
-function liveNudge(){if(livePrompted||!HB||!resolved||NAME||guest||!live.length||pop)return;
- if(!/(^|\.)hbnightflyers\.com$/.test(location.hostname)&&location.hostname!=='192.168.77.1')return; /* HBNF home/round/cart only, not the other family sites */
- livePrompted=true;pick({live:live})}
+function liveHost(){return /(^|\.)hbnightflyers\.com$/.test(location.hostname)||location.hostname==='192.168.77.1'}
+function liveNudge(){
+ if(!HB||!resolved||guest||!live.length||pop||!liveHost())return;
+ if(!NAME){if(livePrompted)return;livePrompted=true;pick({live:live});return}
+ /* already named on this device from an earlier visit -- still ask for THIS round's tag number once,
+    every live round, since "already picked a name before" does not mean "already entered tonight's tag". */
+ roundTagNudge()}
+function roundTagNudge(){var RT=window.HBNFRoundTags;if(!RT||!NAME)return;
+ var d;try{d=typeof RT.getLoadedDate==='function'?RT.getLoadedDate():''}catch(e){d=''}
+ if(!d)return; /* round not loaded on this page yet -- round-tags.js will fire hbnf:incoming-tags-changed when it is, see listener below */
+ var key='hbme_tagasked_'+d+'_'+norm(NAME);if(ls(key))return;ls(key,'1');tagIfKnown(NAME)}
+document.addEventListener('hbnf:incoming-tags-changed',function(){roundTagNudge()});
 /* never played: repeated opens of one profile quietly feature that player */
 function opened(n){if(!known||NAME||guest||!n)return;
  if(live.some(function(x){return norm(x)===norm(n)}))ask(n);
