@@ -208,21 +208,52 @@ public final class CohesiveRenderer {
             // collapse to an exact identity, so the buffer is provably frozen
             // frame to frame, never merely "slow."
             let bassAngle=atan2(bassToneY,bassToneX), leadAngle=atan2(leadToneY,leadToneX)
-            let zoom=1.0-m*(0.010+0.035*pressure+0.015*snap), rotate=m*(0.015*(1+2*v)+0.03*flow)
-            let decay=1.0-m*0.035
-            let cosr=cos(rotate), sinr=sin(rotate)
+            // Differential (spiral) rotation: each sample's angle advances by
+            // an amount proportional to its own radius, instead of every
+            // pixel turning by the same global angle. Uniform whole-image
+            // rotation barely moves anything near the center, which is
+            // exactly where energy was being injected, so no visible swirl
+            // could ever form. A radius-dependent twist drags outer rings
+            // faster than inner ones, which is what actually produces a
+            // spiral smear (classic Milkdrop-style warp).
+            let zoom=1.0-m*(0.010+0.035*pressure+0.015*snap)
+            let twist=m*(0.34*(1+1.1*v)+0.55*flow)
+            // Decay must be fast relative to the twist rate, or the trailing
+            // tail survives long enough to wrap most of the way around and
+            // refill a complete ring, hiding the spiral under a donut again
+            // (confirmed by direct image inspection: the first attempt at
+            // this fix, decay=1-m*0.12 with twist up to ~1.3rad/frame, did
+            // exactly that). Tuned here so the tail fades to roughly a tenth
+            // of its injected brightness within less than one full rotation
+            // at typical twist values, leaving a visible comet-tail gap
+            // instead of a closed ring.
+            let decay=1.0-m*0.33
             for idx in 0..<512 {
                 let (u0,w0)=coords[idx]
-                let su=(u0*cosr-w0*sinr)*zoom, sw=(u0*sinr+w0*cosr)*zoom
+                let rad0=hypot(u0,w0), ang0=atan2(w0,u0)
+                let ang=ang0+twist*rad0
+                let su=cos(ang)*rad0*zoom, sw=sin(ang)*rad0*zoom
                 let sx=Int(((su*16)+16).rounded()), sy=Int(((sw*8)+8).rounded())
                 let sampled=(sx>=0 && sx<32 && sy>=0 && sy<16) ? warpBuffer[sy*32+sx] : 0
                 warpField[idx]=sampled*decay
             }
-            let injectCount=3+Int(v*4)
+            // Injection is 1-2 discrete blobs at a mid radius, not an evenly
+            // spaced ring: a full ring of blobs is rotationally symmetric, so
+            // spinning it produces no visible change at all. A small number
+            // of distinct blobs gives the spiral rotation something
+            // asymmetric to visibly drag into trailing arms.
+            // The injection angle itself must stay nearly fixed (tracking only
+            // the slow-moving bass pitch angle), not orbit on its own. An
+            // earlier version advanced it by z*0.3 every frame, which swept
+            // a full revolution every ~20 time units and kept repainting a
+            // complete ring on its own, independent of the warp's rotation,
+            // masking any spiral the twist produced. The spiral has to come
+            // from the feedback rotation above, not from spinning the source.
+            let injectCount=1+(v>0.55 ? 1 : 0)
             for k in 0..<injectCount {
-                let ang=Double(k)/Double(injectCount)*2*Double.pi+bassAngle+z*0.3
-                let rad=0.15+0.35*pressure, cx=cos(ang)*rad, cy=sin(ang)*rad
-                let amount=m*(0.35+1.8*(pressure+snap+grain))
+                let ang=Double(k)/Double(max(injectCount,1))*2*Double.pi*0.5+bassAngle
+                let rad=0.30+0.20*pressure, cx=cos(ang)*rad, cy=sin(ang)*rad
+                let amount=m*(0.78+0.30*(pressure+snap+grain))
                 for idx in 0..<512 {
                     let (u0,w0)=coords[idx]
                     warpField[idx]+=amount*exp(-(pow(u0-cx,2)+pow(w0-cy,2))/0.012)
@@ -308,7 +339,11 @@ public final class CohesiveRenderer {
                 let bob=exp(-pow(toBob/(0.17+0.09*pressure),2))
                 d=max(onArm*0.6,bob)*(0.75+0.25*grain);hue=0.58+0.22*unit(proj)+0.10*snap
             case .warp:
-                d=warpField[idx];hue=warpHue+0.12*r+0.04*cent
+                // Soft (exponential) compression rather than a hard clamp: a local
+                // peak above the typical steady state still glows brighter instead
+                // of clipping flat to the same value as everything else above it,
+                // which is what produced the flat-blob look before this fix.
+                d=1-exp(-1.3*warpField[idx]);hue=warpHue+0.12*r+0.04*cent
             default: break
             }
             // Musical structure changes the scene's own palette and material.
