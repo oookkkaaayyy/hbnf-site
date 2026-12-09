@@ -90,7 +90,7 @@ function state(){return{name:NAME,guest:guest,known:!!(NAME||guest)}}
 function keep(){ls('hbme_name',NAME);ls('hbme_guest',guest?'1':null);if(NAME)ls('hbnfname',NAME);else ls('hbnfname',null)}
 function emit(){var st=state();subs.forEach(function(f){f(st)});nudge()}
 function apply(n,g,at){NAME=n||null;guest=!n&&!!g;if(at!==undefined)ls('hbme_at',String(at));keep();if(!NAME)card=null;load();emit()}
-function done(){resolved=true;readyQ.splice(0).forEach(function(f){f(state())});emit()}
+function done(){resolved=true;readyQ.splice(0).forEach(function(f){f(state())});emit();liveNudge()}
 /* choose a name: shown at once, saved to the server now or at the next visit with signal */
 function set(n,cb){n=String(n||'').replace(/\s+/g,' ').trim();if(!n)return;ls('hbme_pend',n);xset();apply(n,false,Date.now());
  device(function(d){rpc('arcade_set_profile',{p_device:d,p_name:n}).then(function(r){if(ls('hbme_pend')===n)ls('hbme_pend',null);var p=r&&r.player;
@@ -128,11 +128,11 @@ function pick(opt){opt=opt||{};if(pop)pop.close();pstyle();
  var i=o.querySelector('input'),l=o.querySelector('.hbmp-list'),err=o.querySelector('.hbmp-err'),all=[],rec=[],MAX=8,valid=/^[A-Za-z0-9][A-Za-z0-9 .'-]{1,15}$/;
  function close(){if(o.parentNode)o.parentNode.removeChild(o);pop=null;nudge()}
  pop={close:close};
- function choose(n){close();if(!opt.keep)set(n);if(opt.done)opt.done(n)}
+ function choose(n){close();if(!opt.keep){set(n);tagIfKnown(n)}if(opt.done)opt.done(n)}
  function clean(){return i.value.replace(/\s+/g,' ').trim()}
  function rank(k){var a=[],b=[],c=[];all.forEach(function(n){var x=n.toLowerCase();if(x.indexOf(k)===0)a.push(n);else if((' '+x).indexOf(' '+k)>=0)b.push(n);else if(x.indexOf(k)>=0)c.push(n)});return a.concat(b,c)}
  function paint(){var v=clean(),k=v.toLowerCase(),exact=all.filter(function(n){return n.toLowerCase()===k})[0],m;
-  if(k)m=rank(k);else{m=rec.length?rec.slice():[];if(NAME)m=[NAME].concat(m.filter(function(n){return norm(n)!==norm(NAME)}))}
+  if(k)m=rank(k);else{m=opt.live&&opt.live.length?opt.live.slice():rec.length?rec.slice():[];if(NAME)m=[NAME].concat(m.filter(function(n){return norm(n)!==norm(NAME)}))}
   m=m.slice(0,MAX);
   l.innerHTML=(!exact&&valid.test(v)?'<button type="button" class="hbmp-add" data-n="'+esc(v)+'">Add '+esc(v)+'</button>':'')+m.map(function(n){return '<button type="button" data-n="'+esc(n)+'"'+(norm(n)===norm(NAME)?' class="on"':'')+'>'+esc(n)+'</button>'}).join('');
   err.textContent=v.length>1&&!exact&&!valid.test(v)?'Letters, numbers, spaces . - \' only':''}
@@ -167,7 +167,26 @@ window.addEventListener('click',carry,true);
 function ask(n){var no=jget('hbme_no')||[];if(no.indexOf(norm(n))>=0||document.querySelector('.hbme-ask'))return;style();
  var b=document.createElement('div');b.className='hbme hbme-ask';b.innerHTML='<b>Playing as '+esc(n)+'?</b><button type="button">Yes</button><button type="button">No</button>';document.body.appendChild(b);
  var k=b.querySelectorAll('button');function off(){if(b.parentNode)b.parentNode.removeChild(b)}
- k[0].onclick=function(e){e.stopPropagation();off();set(n)};k[1].onclick=function(e){e.stopPropagation();off();no.push(norm(n));ls('hbme_no',JSON.stringify(no.slice(-30)))};setTimeout(off,15000)}
+ k[0].onclick=function(e){e.stopPropagation();off();set(n);tagIfKnown(n)};k[1].onclick=function(e){e.stopPropagation();off();no.push(norm(n));ls('hbme_no',JSON.stringify(no.slice(-30)))};setTimeout(off,15000)}
+/* a player on tonight's live scorecard who has no verified tag yet: after they pick their name, ask for their tag number once, right here.
+   round-tags.js (if loaded on this page) exposes window.HBNFRoundTags with isTagUnknown()/setDraftTag(); this is the one existing bridge to it. */
+function tagIfKnown(n){var RT=window.HBNFRoundTags;if(!RT||typeof RT.isTagUnknown!=='function'||typeof RT.setDraftTag!=='function')return;
+ try{if(!RT.isTagUnknown(n))return}catch(e){return}
+ style();pstyle();
+ var b=document.createElement('div');b.className='hbmp';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tag number');
+ b.innerHTML='<div class="hbmp-box"><div class="hbmp-top"><span>Your tag #, '+esc(n)+'</span><button type="button" class="hbmp-x" aria-label="Skip">×</button></div><input type="number" inputmode="numeric" min="1" step="1" placeholder="Tag number" aria-label="Tag number"><div class="hbmp-err" role="alert"></div><button type="button" class="hbmp-g" data-save="1">Save</button></div>';
+ document.body.appendChild(b);var i=b.querySelector('input'),err=b.querySelector('.hbmp-err');
+ function close(){if(b.parentNode)b.parentNode.removeChild(b)}
+ function save(){var t=Number(i.value)||0;if(!(t>0)){err.textContent='Enter the number on your tag.';return}var r=RT.setDraftTag(n,t);close();if(r&&r.ok===false)ask_err(r)}
+ function ask_err(r){} /* round-tags.js shows its own toast on failure; nothing more to do here */
+ b.querySelector('.hbmp-x').onclick=close;b.querySelector('[data-save]').onclick=save;
+ i.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();save()}};
+ if(!('ontouchstart' in window))setTimeout(function(){try{i.focus()}catch(e){}},30)}
+/* proactive: a known device shows up during a live round and hasn't picked a name yet -- ask once, don't wait for them to tap a link */
+var livePrompted=false;
+function liveNudge(){if(livePrompted||!HB||!resolved||NAME||guest||!live.length||pop)return;
+ if(!/(^|\.)hbnightflyers\.com$/.test(location.hostname)&&location.hostname!=='192.168.77.1')return; /* HBNF home/round/cart only, not the other family sites */
+ livePrompted=true;pick({live:live})}
 /* never played: repeated opens of one profile quietly feature that player */
 function opened(n){if(!known||NAME||guest||!n)return;
  if(live.some(function(x){return norm(x)===norm(n)}))ask(n);
@@ -338,7 +357,7 @@ function liveTab(){var info=null,tab='live',key='',busy=false,at=0,lastMap='',ta
  function poll(){draw();if(busy||document.hidden||Date.now()-at<(info?10000:30000))return;busy=true;at=Date.now();
   fetchLive(function(o){busy=false;if(o===undefined)return;if(o&&o.key!==key){key=o.key;tab='live'}info=o;draw()})}
  window.addEventListener('hashchange',draw);document.addEventListener('visibilitychange',function(){if(!document.hidden){at=0;poll()}});poll();setInterval(poll,2000)}
-function start(){home();cartTab();refresh();tab();window.addEventListener('hashchange',tab);rpc('arcade_live_names',{}).then(function(a){live=a||[]}).catch(function(){});
+function start(){home();cartTab();refresh();tab();window.addEventListener('hashchange',tab);rpc('arcade_live_names',{}).then(function(a){live=a||[];liveNudge()}).catch(function(){});
  new MutationObserver(function(){nudge()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  sitesButton();var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;mark();sitesButton()},600)}).observe(document.body,{childList:true,subtree:true})}
 window.HBMe={sites:sites,device:device,refresh:function(){load()},profile:state,ready:function(f){if(resolved)f(state());else readyQ.push(f)},on:function(f){subs.push(f)},set:set,guest:setGuest,pick:pick,names:names,nudge:nudge};
