@@ -106,15 +106,15 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior: _20261206
 ## 5. AKS
 ### Live now
 - GameBridge source at mc_v3/gamebridge/gamebridge/. Build toolchain on Mac ~/local-roots/work/gbbuf/toolchain/ (arduino-cli + bluepad32, esptool shim); OTA via curl to 192.168.77.30/update with gamebridge/.otakey.
-- Canonical memory since 11-21; AGENTS/CLAUDE/hooks/PR template/auto-log/Drive pointers. Conductor disabled; PR689 closed. 12-05: LEDGER compacted (PR696, archive _20261205.md); tiered boot in START_HERE/PERMISSIONS/HANDOFF/OWNER_RULES/CLAUDE/AGENTS; scripts/memory_check.cjs enforces records, file index, append-only history, LEDGER cap 20,000 (PR692).
-- Guard speedup/cleanup/boot archives; t_arcade/t_arc2/t_arc3 deleted; 3 MC messages text fixes unpublished.
+- Canonical memory since 11-21 (AGENTS/CLAUDE/hooks/PR/auto-log/Drive); conductor disabled; #689 closed. #696 compacted LEDGER (archive _20261205); #692 tiered boot + scripts/memory_check.cjs (records, index, append-only, 20k cap).
+- Guard/boot cleanup; t_arcade/t_arc2/t_arc3 deleted; 3 MC text fixes unpublished.
 ### Open
 - Measure boot size next 3 chats vs prior ~330k-char read.
 - 12-09: "Actions outage" was quota exhaustion (OWNER_RULES.md); workflows now workflow_dispatch-only, local checks are the real gate. All 4 repos (hbnf-site/good-work/hbnf-disc-dye-preview/hbnf-w1-qualification) now public (Andrew approval), closing the shared-pool problem for good.
-- LEDGER regrown/recompacted twice (archives _20261206.md, _20261209.md); GitHub Free can't require checks (API 403), enforcement is the merge rule in START_HERE. Check cap before merging, not before opening PR.
+- LEDGER regrowth: archives _20261206.md, _20261209.md; required checks unavailable on Free private repos (403); follow START_HERE merge rule, check cap before merge.
 - LR drafts/issues lane-owned; hbnf-site33 superseded; verify state first. Publish MC messages fix if applicable, scoped check.
 ### Blocked
-- No rollout/delegation/new integration; savings unmeasured; rollback prior main/archive.
+- #701 closed unmerged; savings unmeasured; Claude owns integration. 12-09 historical quality review only; no rollout. Rollback prior main/archive.
 
 ## 6. Good Work
 ### Live now
