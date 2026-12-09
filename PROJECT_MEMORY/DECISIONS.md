@@ -383,3 +383,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-08 | Cart harness | Andrew requires reuse of composite board and zip ties, no unnecessary bolts or sealing; three INIU banks already form one edge-standing composite cartridge, must remain independently removable. Wants compact full-box arrangement and accessible cables/maintenance. | Andrew
 
 2026-12-08 | Cart harness geometry correction | Andrew states the battery cartridge has a vertical composite board BEHIND the three INIU banks, whose narrow/tall edges face the board and whose opposite sides are visible from the front; not a horizontal tray. | Andrew
+2026-12-08 | Cart harness | Andrew requires complete buy/build instructions with each diagram tied to its discrete step and materials; preserve edge-on battery cartridge and use existing composite/zip ties. | Andrew
