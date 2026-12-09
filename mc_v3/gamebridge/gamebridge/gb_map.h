@@ -14,7 +14,7 @@ namespace gb {
 // 8 minus 9 plus 10 L3 11 R3 12 up 13 down 14 left 15 right 16 home
 struct Snap { double x = 0, y = 0; bool b[17] = {}; };
 
-struct Status { int s = 0, g = 0, n = 1, l = 0, me = -1, b = 0, r = 0, p1 = 0, p2 = 0, w = 0; uint32_t e = 0; };
+struct Status { int s = 0, g = 0, n = 1, l = 0, me = -1, b = 0, r = 0, p1 = 0, p2 = 0, w = 0; uint32_t e = 0; bool pauseSupported=false; };
 
 static const char* const NAMES[22] = {"", "snake", "pong", "breakout", "tetris", "flappy", "snake2", "tetris2", "breakout2", "flappy2",
   "invaders", "invaders2", "frogger", "maze", "moto", "racer", "four", "dino", "tron", "hockey", "putt", "lander"};

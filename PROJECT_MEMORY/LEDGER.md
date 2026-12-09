@@ -15,7 +15,6 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior: _20261206
 - LR | localrootsdg.com Pages, #459 dashboard, Builder v91 | prior Pages deployments (Archive).
 - D&U DB | wtymjsxcneufjlkkywyg, stencil-gen v10/dye v12/owner-dashboard v6 | stencil v8 unavailable, dashboard v5, integrity v14.
 - Good Work | v152 goodworkgreatjob.com; source b200a1256b5e7fe983441ce9f9c089a1ba6bbf2; rollback v151 appgver_3080a4f705c8a19193c94993eacae23; ingest v16/digest v7; backend fixes open.
-- 11-22 historical workers archived; 12-04 deleted edge prev..prev8.
 - AKS | private PROJECT_MEMORY canonical, conductor disabled | prior main/archive.
 
 ## 1. HBNF
@@ -51,11 +50,11 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior: _20261206
 
 ## 2. Cart
 ### Live now
-- Handoff closeout receipt PR #751 merged to main as 3c68fd404644af4a2af4207ff437fdbdcfa13bdd; checks passed. Drive Cart STATE appended with PR #750 outcome.
+- #751 Cart handoff merged; Drive Cart STATE updated.
 - PR #750 merged 2026-12-07 as 6022c7ce83b5b100df1fd68b5f206863528d016; checks passed. Candidate sources, r4 + rollback binaries, hashes, build limits, handoff, 214-commit index on main. No deployment/install; physical acceptance pending.
 - Elite last verified WLED16.0.1 g164 over Ethernet; API marker fw=g163 stale. Preserve g164 binary, Matrix, pairing/NVS, Opal, UV. Rollback g164 SHA256 aab448b6a4c3f3f3357785862f86b41ae65a125378669cc495384f27a7237ea.
 - Opal Frontier 5GHz sta1/ch44 and HBNF-Cart 2.4GHz wlan0/ch4 retained. 20/20 upstream pings, 20/20 paced Elite API reads (Dec7).
-- 2026-12-07 20:45 PT restore auto=1/smart=1/switch_interval=45 live, verified clean then. 21:12 PT owner reports Wi-Fi still dropping (Mac+iPad); Mac moved to home Wi-Fi pending real fix. NOT actually fixed; do not re-claim fixed without a live drop captured in logs. Rollback /root/opal_network_rollback_20261207_201500.
+- 12-07 20:45 restore auto=1/smart=1/45; 21:12 drops again, not accepted. Rollback /root/opal_network_rollback_20261207_201500.
 - GameBridge installed r3 gb8-bp32-rbguard-r3, OTA stable, IDs [770301,770302] retained. PR #748 9cdc44b; #749 1276df7; r2/stable-seq rollback in r3 artifact folder.
 - Arcade polling repair deployed to Opal 12-07 13:12 PT; live cache v142; rollback /root/cart-arcade-rollback-20261207-eaed3d7/. Official host http://arcade.hbnightflyers.com/; do not use router IP.
 - Matrix output restored after owner reseated data wire. Preserve working output and UV safety.
@@ -63,7 +62,7 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior: _20261206
 - Music v0.3 #756 MERGED 2026-12-09 f2b8cd9 (detail SESSION_LOG/archive): sample-accurate clock, single-fire FastAttackReader, floor-ratchet fix, SectionEvolution (0-2 stage) wired into all 17 scenes. 26/26 tests.
 ### Open
 - iPad mini Cart tray defect: arcade.hbnightflyers.com HTTP now uses same-origin /index.html (Opal redirects to local Cart); LAN/public HTTPS retained. Branch codex/ipad-mini-cart-tray-20261207; rollback = revert PR. PR #753 checks green; not merged, pending iPad preview acceptance. 12-08: proper fix (proxy_pass not 302, avoids iOS Safari cross-origin iframe refusal) staged on live Opal, committed as PR #770; swap not yet executed (no network path to 192.168.77.1); do not merge until swapped and verified live. STILL OPEN.
-- Opal Wi-Fi dropout on iPad mini STILL OPEN; see Live-now note, no live drop captured in logs yet.
+- Opal drop OPEN: 12-09 owner reports all non-Mac clients repeatedly drop. Prior restore not accepted; live LAN inaccessible here. Capture actual drop before changing settings.
 - Pause functionality on controllers STILL OPEN: candidate Start/Pause/Resume + Home/Quit source/test complete, not released, packaged with rollback in mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/ (OTA SHA256 in BUILD.md). Do NOT install alone: Elite lacks pause API.
 - Elite build base mismatch: g102_s57 has 361 dirty/untracked paths, not frozen. Pinned candidate overflowed IRAM by 5956 bytes; unchanged g164 overflowed by 5236 bytes. Recover exact g164 build base first. Detail in mc_v3/firmware_g165_pause/BUILD.md.
 - Targeted pause tests: state 7/7, Elite contract 6/6, GameBridge/Arcade checks PASS. Physical acceptance remains; do not claim verified from host tests.
@@ -105,7 +104,7 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior: _20261206
 
 ## 5. AKS
 ### Live now
-- GameBridge source at mc_v3/gamebridge/gamebridge/. Build toolchain on Mac ~/local-roots/work/gbbuf/toolchain/ (arduino-cli + bluepad32, esptool shim); OTA via curl to 192.168.77.30/update with gamebridge/.otakey.
+- GameBridge tooling in INVENTORY. Global power/Arcade/scores draft: 39/39 host C++, 17/17 mocked browser checks. No full firmware compile, live install, or physical acceptance.
 - Canonical memory since 11-21; AGENTS/CLAUDE/hooks/PR template/auto-log/Drive pointers. Conductor disabled; PR689 closed. 12-05: LEDGER compacted (PR696, archive _20261205.md); tiered boot in START_HERE/PERMISSIONS/HANDOFF/OWNER_RULES/CLAUDE/AGENTS; scripts/memory_check.cjs enforces records, file index, append-only history, LEDGER cap 20,000 (PR692).
 - Guard speedup/cleanup/boot archives; t_arcade/t_arc2/t_arc3 deleted; 3 MC messages text fixes unpublished.
 ### Open

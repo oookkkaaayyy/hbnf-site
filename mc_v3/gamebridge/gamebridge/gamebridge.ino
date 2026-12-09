@@ -38,7 +38,7 @@ extern "C" void __wrap_uni_hid_device_delete(uni_hid_device_t* d) {
   __real_uni_hid_device_delete(d);
 }
 
-#define GB_VERSION "gb8-bp32-rbguard-r4-pause"
+#define GB_VERSION "gb8-bp32-rbguard-r5-global-shortcuts"
 
 // Arduino-ESP32 normally accepts an OTA image inside initArduino(), before
 // GameBridge can check Wi-Fi, controllers, or the cart. The linker wrapper
@@ -57,6 +57,7 @@ static WebServer web(80);
 static HTTPUpdateServer updater;
 static gb::Bridge bridge;
 static gb::Menu menu;
+static gb::ShortcutInput shortcuts[2];
 static uint32_t menuBoot=0;
 static bool otaPending=false, otaAccepted=false;
 static uint32_t otaHealthyAt=0, otaRetryAt=0;
@@ -127,11 +128,12 @@ static gb::Snap snapOf(ControllerPtr c) {
 // ---------- status page for Mission Control ----------
 static void cors() { web.sendHeader("Access-Control-Allow-Origin", "*"); web.sendHeader("Cache-Control", "no-store"); }
 static void handleStatus() {
-  char j[640];
+  char j[768];
   int len=snprintf(j, sizeof j, "{\"v\":\"%s\",\"ota\":\"%s\",\"c\":[%d,%d],\"bat\":[%d,%d],\"ids\":[%lu,%lu],\"cart\":%d,\"rssi\":%d,\"sent\":%lu,\"fail\":%lu,\"drop\":%lu,\"rb\":%lu",
            GB_VERSION, otaPending ? (otaAccepted ? "valid" : "pending") : "stable", seat[0] ? 1 : 0, seat[1] ? 1 : 0, seat[0] ? seat[0]->battery() : 0, seat[1] ? seat[1]->battery() : 0,
            (unsigned long)gb::CID[0], (unsigned long)gb::CID[1], net.ok ? 1 : 0, WiFi.RSSI(), (unsigned long)net.sent, (unsigned long)net.fails, (unsigned long)bridge.out.dropped, (unsigned long)rumbles);
   const uint32_t now=millis();
+  len+=snprintf(j+len,sizeof j-len,",\"pw\":[%lu,%lu,%lu]",(unsigned long)net.powerSent,(unsigned long)net.powerAcked,(unsigned long)net.powerFailed);
   const String arg=web.arg("nav");
   bool valid=arg.length()>0&&arg.length()<=9;
   for(unsigned i=0;i<arg.length();++i)if(arg[i]<'0'||arg[i]>'9')valid=false;
@@ -241,6 +243,12 @@ void loop() {
     for (int i = 0; i < 2; i++) if (conn[i]) s[i] = snapOf(seat[i]);
     menu.frame(net.ok&&bridge.S.s==0,conn,s,now);
     bridge.frame(conn, s, (double)now);
+    const bool shortcutReady=WiFi.status()==WL_CONNECTED&&net.ok&&now-net.lastApply<=2000u;
+    gb::Shortcut chosen=gb::Shortcut::None;
+    for(uint8_t i=0;i<2;i++)chosen=gb::prioritize(chosen,shortcuts[i].frame(shortcutReady&&conn[i],bridge.S.s==0,s[i],now));
+    if(chosen==gb::Shortcut::AllOff||chosen==gb::Shortcut::Resume)net.powerPending.push(chosen,now);
+    else if(menu.active(now)&&chosen==gb::Shortcut::Arcade)menu.push('x',now);
+    else if(menu.active(now)&&chosen==gb::Shortcut::Scores)menu.push('y',now);
   }
   const bool active = WiFi.status() == WL_CONNECTED && (conn[0] || conn[1]);
   if (WiFi.status() == WL_CONNECTED) net.pump(millis(), active, bridge.ours() && bridge.S.s >= 2);
