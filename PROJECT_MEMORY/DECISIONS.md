@@ -379,3 +379,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 2026-12-07 | Owner | iPad mini dropped HBNF-Cart Wi-Fi 4–5 times in under an hour at the course; Opal repeatedly failed to auto-connect the phone hotspot, which eventually connected after repeated Repeater attempts. Preserve prior solution and diagnose only to prevent recurrence. | Andrew
 - 2026-12-08 | Cart | Andrew reports wires repeatedly pulling out of controllers and requests a solid, compact, durable, clean mechanical harness. Advice only; no purchase or hardware mutation authorized.
+2026-12-08 23:25 PT | Cart harness | Andrew rejects oversized panel/duct approach. Requires smallest practical DIY unit, durable strain relief for every wire, maintenance access, low cost, stacked components acceptable based on months of observed cool operation. Smaller outer box is separate future scope. | Andrew
