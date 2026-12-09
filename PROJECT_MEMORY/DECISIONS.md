@@ -381,3 +381,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - 2026-12-08 | Cart | Andrew reports wires repeatedly pulling out of controllers and requests a solid, compact, durable, clean mechanical harness. Advice only; no purchase or hardware mutation authorized.
 2026-12-08 23:25 PT | Cart harness | Andrew rejects oversized panel/duct approach. Requires smallest practical DIY unit, durable strain relief for every wire, maintenance access, low cost, stacked components acceptable based on months of observed cool operation. Smaller outer box is separate future scope. | Andrew
 2026-12-08 | Cart harness | Andrew requires reuse of composite board and zip ties, no unnecessary bolts or sealing; three INIU banks already form one edge-standing composite cartridge, must remain independently removable. Wants compact full-box arrangement and accessible cables/maintenance. | Andrew
+
+2026-12-08 | Cart harness geometry correction | Andrew states the battery cartridge has a vertical composite board BEHIND the three INIU banks, whose narrow/tall edges face the board and whose opposite sides are visible from the front; not a horizontal tray. | Andrew
