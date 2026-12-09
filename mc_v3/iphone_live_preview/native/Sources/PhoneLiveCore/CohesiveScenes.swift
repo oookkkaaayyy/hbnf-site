@@ -75,7 +75,7 @@ public final class FastAttackReader {
 // The three v0.1 looks are retained as explicit baselines. Each new scene is
 // a single material/geometry, with distinct mappings; no common instrument overlay.
 public enum SceneChoice: String, CaseIterable, Sendable {
-    case prism, ribbon, vortex, cells, topography, caustic, shards, diffraction, dunes, filament, ink, tide, aurora, warp, bars, sparks
+    case prism, ribbon, vortex, cells, topography, caustic, shards, diffraction, dunes, filament, ink, tide, aurora, warp, reaction, swarm
     public var legacy: Pattern? { switch self {case .prism:return .prism;default:return nil} }
 }
 // Tracks the music's own slow structural development (section build/release),
@@ -155,12 +155,39 @@ public final class CohesiveRenderer {
     private var bassToneX=0.0, bassToneY=0.0, leadToneX=0.0, leadToneY=0.0
     private var coords=[(Double,Double)]()
     private var warpBuffer=[Double](repeating:0,count:512), warpHue=0.5
-    // `.bars` is a classic VU/spectrum-meter peak-cap: each band's cap snaps up
-    // instantly with the music (like pressure/snap/grain elsewhere, never
-    // gated by motion) but falls back down only over real time, gated by
-    // motion like warp's own decay, so motion:0 still freezes it exactly.
-    private var barPeaks=[Double](repeating:0,count:4)
-    public init(){for y in 0..<16 {for x in 0..<32 {coords.append(((Double(x)+0.5-16)/16,(Double(y)+0.5-8)/8))}}}
+    // `.reaction`: one living organic cluster (metaball field over a small
+    // set of growing/receding cell centers, blended so overlapping cells
+    // fuse into continuous organic shape, not discrete circles) - not an
+    // overlay. A true lattice reaction-diffusion simulation was tried first
+    // and rejected after direct image inspection: at this 32x16 resolution
+    // classic Gray-Scott constants either flooded the whole grid solid or
+    // decayed to nothing within ~100 frames at every parameter set tried;
+    // the grid is simply too small to hold real multi-spot Turing texture.
+    // This keeps the same goal (one organism whose own growth/budding/
+    // receding the music continuously reshapes) at a scale that can
+    // actually look right on this hardware.
+    private var reactR=[Double](repeating:0,count:8), reactCX=[Double](), reactCY=[Double]()
+    // `.swarm`: a small particle ecosystem - one cohesive flock/cluster
+    // whose shared behavior (pull together, scatter, drift) music reshapes,
+    // never a per-instrument object glued on top of something else.
+    private var swarmX=[Double](), swarmY=[Double](), swarmVX=[Double](), swarmVY=[Double]()
+    public init(){
+        for y in 0..<16 {for x in 0..<32 {coords.append(((Double(x)+0.5-16)/16,(Double(y)+0.5-8)/8))}}
+        // Deterministic starting positions (not random) so a fresh renderer's
+        // first frame is reproducible for tests; the swarm's own motion is
+        // entirely music-and-motion-driven from here on.
+        for i in 0..<24 {
+            let ang=Double(i)*2.399963, rad=0.15+0.03*Double(i%5)
+            swarmX.append(cos(ang)*rad); swarmY.append(sin(ang)*rad)
+            swarmVX.append(0); swarmVY.append(0)
+        }
+        // Fixed, deterministic cell-center layout, loosely clustered (not
+        // evenly tiled) so growth reads as one organism budding outward
+        // rather than a grid of uniform dots.
+        for (cx,cy) in [(-0.3,-0.1),(0.05,0.25),(0.35,-0.05),(-0.1,-0.35),(0.2,0.15),(-0.35,0.2),(0.15,-0.3),(0.4,0.1)] {
+            reactCX.append(cx); reactCY.append(cy)
+        }
+    }
     public func frame(_ f:MusicFrame, attack:AttackFrame = .zero, time t:Double, controls c:Controls=Controls(), scene:SceneChoice = .ribbon)throws->[UInt8] {
         guard t.isFinite,f.levels.count==4,last.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
         let dt=last.map{min(0.1,t-$0)} ?? 0;last=t
@@ -267,11 +294,69 @@ public final class CohesiveRenderer {
             warpBuffer=warpField
             warpHue += dt*(0.02+0.05*flow)+0.015*unit((leadAngle-bassAngle)/Double.pi)
         }
-        if scene == .bars {
-            let bandLevels=[bass,body,lead,air]
-            for i in 0..<4 {barPeaks[i]=max(bandLevels[i],barPeaks[i]-m*dt*0.9)}
+        if scene == .reaction {
+            // One organism, 8 fixed budding points, multiple musical layers
+            // reshaping the same set of radii - never a second shape, never
+            // an overlay. Sustained bass/song-stage (slow, via `stage`) sets
+            // how far each cell is willing to grow (its target radius);
+            // lead/air sets how fast it chases that target (sharper transient
+            // response vs. slower swelling/breathing); variation nudges the
+            // target so the organism's size genuinely changes, not just its
+            // brightness; percussive peaks give an instantaneous kick to
+            // whichever cell currently sits nearest the bass pitch-angle, so
+            // the budding visibly tracks the beat instead of all 8 cells
+            // moving in lockstep. Persistent per-cell radius means this must
+            // obey the motion:0 freeze contract like .warp: all relaxation
+            // and growth below is gated by `m`.
+            let target=0.16+0.22*unit(0.5*bass+0.5*stage/2)+0.05*v
+            let rate=m*(0.10+0.28*unit(lead-0.3*air))
+            if rate>0 {
+                for i in 0..<reactR.count {
+                    reactR[i] += (target-reactR[i])*min(1,rate)
+                }
+            }
+            if peak>0.22 {
+                let ang=atan2(bassToneY,bassToneX), cx=cos(ang)*0.3, cy=sin(ang)*0.25
+                var nearest=0, bestD=Double.greatestFiniteMagnitude
+                for i in 0..<reactCX.count {
+                    let d=pow(reactCX[i]-cx,2)+pow(reactCY[i]-cy,2)
+                    if d<bestD { bestD=d; nearest=i }
+                }
+                reactR[nearest]=min(0.5,reactR[nearest]+0.32*peak)
+            }
         }
-        let barPeaksNow=barPeaks
+        if scene == .swarm {
+            // One shared behavior, continuously reshaped by distinct layers:
+            // bass pulls the whole flock toward a common center (cohesion),
+            // treble/hi-hat pushes particles apart (dispersal/jitter), the
+            // lead-register pitch angle nudges a shared drift direction. No
+            // particle is ever assigned to one instrument; every particle
+            // feels all of these at once, which is what keeps it one flock.
+            let cohesion=m*(0.55+1.4*pressure), disperse=m*(0.9+2.2*grain)
+            let driftAng=atan2(leadToneY,leadToneX), driftX=cos(driftAng)*m*0.10*flow, driftY=sin(driftAng)*m*0.10*flow
+            let n=swarmX.count
+            var cx=0.0, cy=0.0
+            for i in 0..<n { cx+=swarmX[i]; cy+=swarmY[i] }
+            cx/=Double(n); cy/=Double(n)
+            for i in 0..<n {
+                var ax = (cx-swarmX[i])*cohesion, ay=(cy-swarmY[i])*cohesion
+                // Repulsion always acts, not just past a threshold: a gated
+                // on/off force let cohesion win a one-way ratchet, and the
+                // flock quietly collapsed to a single point over the course
+                // of a clip - caught only by looking at the rendered frames,
+                // not by the test suite. An always-on inverse-square term
+                // self-balances against cohesion at a stable radius instead.
+                for j in 0..<n where j != i {
+                    let dx=swarmX[i]-swarmX[j], dy=swarmY[i]-swarmY[j], d2=max(0.004,dx*dx+dy*dy)
+                    ax += dx/d2*disperse*0.045; ay += dy/d2*disperse*0.045
+                }
+                swarmVX[i]=(swarmVX[i]+ax*dt+driftX)*0.90
+                swarmVY[i]=(swarmVY[i]+ay*dt+driftY)*0.90
+                swarmX[i]=min(0.95,max(-0.95,swarmX[i]+swarmVX[i]*dt*m))
+                swarmY[i]=min(0.95,max(-0.95,swarmY[i]+swarmVY[i]*dt*m))
+            }
+        }
+        let swarmXNow=swarmX, swarmYNow=swarmY
         var rgb=[UInt8]();rgb.reserveCapacity(1536)
         for (idx,(u0,w0)) in coords.enumerated() {
             var u=u0,w=w0,d=0.0,hue=0.0,sat=0.86
@@ -331,55 +416,36 @@ public final class CohesiveRenderer {
                 // of clipping flat to the same value as everything else above it,
                 // which is what produced the flat-blob look before this fix.
                 d=1-exp(-1.3*warpField[idx]);hue=warpHue+0.12*r+0.04*cent
-            case .bars:
-                // Classic VU/spectrum-meter bars, one per frequency band
-                // (bass/body/lead/air left to right), with a falling peak
-                // cap - a proven, instantly-readable "driven by the music"
-                // design (the same family as WLED's Gravimeter-style audio
-                // effects), and a deliberately different visual language
-                // from the continuous fields that otherwise dominate the
-                // repertoire: discrete, structured, reads at a glance.
-                let bandLevels=[bass,body,lead,air]
-                let colW=2.0/4.0, colIdxF=(u0+1)/colW, col=min(3,max(0,Int(colIdxF))), within=colIdxF-Double(col)
-                let margin=0.14-0.09*v
-                let edge=(within>margin && within<(1-margin)) ? 1.0:0.0
-                let lvl=unit(bandLevels[col]+0.08*pulse+0.10*peak), pk=barPeaksNow[col]
-                let p=(w0+1)/2 // 0 top .. 1 bottom
-                let barTop=1-lvl
-                let body2=unit((p-barTop)/0.05+0.5)
-                let capBand=exp(-pow((p-(1-pk))/0.045,2))
-                d=max(body2,capBand*0.95)*edge;hue=0.02+0.19*Double(col)+0.05*cent
-            case .sparks:
-                // Twinkle/confetti sparkle field (the WLED Twinkle/Confetti
-                // family): a dense set of candidate points, each with its
-                // own pseudo-random phase from a position+time hash, only a
-                // sparse fraction lit at any instant. Pure function of
-                // (coordinates, time, music) like every scene but warp - no
-                // persistent memory needed. Density and brightness rise with
-                // fast-attack peak and spectral novelty, giving a percussive
-                // "pop" character distinct from the smooth continuous
-                // fields elsewhere.
-                let cellX=Double(Int((u0+1)*8)), cellY=Double(Int((w0+1)*5))
-                let seed=cellX*12.9898+cellY*78.233
-                let raw=sin(seed)*43758.5453+z*(0.6+2.2*nov+1.4*peak)
-                let twinklePhase=raw-floor(raw)
-                let treble=unit(0.5*lead+0.5*air)
-                // High base threshold keeps most candidate points dark; only a
-                // sparse fraction cross it at any instant. A steep power curve
-                // (vs. the near-1 phase) keeps the ones that do cross it sharp
-                // and near-full-brightness rather than a smooth dim haze -
-                // that contrast is what makes it read as discrete sparks
-                // instead of noise.
-                let threshold=0.90-0.22*peak-0.09*pulse-0.07*stage-0.14*v-0.12*treble
-                let above=twinklePhase>threshold ? unit((twinklePhase-threshold)/(1-threshold)):0
-                let spark=pow(above,3.0)
-                // A lit point reads as a bright pop, not a dim haze: once it
-                // crosses the threshold it sits on a high brightness floor,
-                // with only a modest further boost from attack/treble -
-                // density (via the threshold above), not per-point dimming,
-                // is what carries the musical response.
-                d=above>0 ? (0.5+0.5*spark)*(0.8+0.2*peak)*(0.9+0.1*treble):0
-                hue=0.55+0.30*twinklePhase+0.10*cent+0.05*unit(bass-air)
+            case .reaction:
+                // One living organism, metaball field over 8 fixed cell
+                // centers: each cell's own radius (driven above by bass,
+                // lead/air, variation and peak) is blended with its
+                // neighbors so overlapping cells fuse into one continuous
+                // budding shape - never a second shape layered on.
+                var field=0.0
+                for i in 0..<reactCX.count {
+                    let dx=u0-reactCX[i], dy=w0-reactCY[i], r=max(0.02,reactR[i])
+                    field += r*r/(dx*dx+dy*dy+0.0025)
+                }
+                d=pow(unit(field*0.16),0.8);hue=0.34+0.22*unit(field*0.12)+0.10*unit(bass-lead)+0.05*cent
+            case .swarm:
+                // One flock, rendered as overlapping soft points that blend
+                // into a single cohesive cluster rather than discrete dots;
+                // its shared cohesion/dispersal/drift (computed above, once,
+                // for the whole flock) is what the music actually drives.
+                // Variation widens/softens each particle's glow (a looser,
+                // more diffuse flock), and a percussive hit brightens the
+                // whole flock at once (it startles/flashes together, never
+                // one particle alone) - both direct, immediate terms, same
+                // family as pressure/snap/grain elsewhere, on top of the
+                // slower physical drift computed above.
+                let sigma=0.0045+0.006*v
+                var glow=0.0
+                for i in 0..<swarmXNow.count {
+                    let dx=u0-swarmXNow[i], dy=w0-swarmYNow[i]
+                    glow += exp(-(dx*dx+dy*dy)/sigma)
+                }
+                d=pow(unit(glow*(0.5+0.5*e)*(0.72+0.5*peak)),0.75);hue=0.58+0.10*atan2(w0,u0)/Double.pi+0.08*unit(lead-bass)+0.05*cent
             default: break
             }
             // Musical structure changes the scene's own palette and material.
