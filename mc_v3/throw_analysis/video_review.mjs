@@ -6,6 +6,7 @@ import {resolve,extname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {track} from './tracking.mjs';
 import {normalizeJoints,candidates} from './pose_candidates.mjs';
+import {runReleaseChecks} from './release_checks.mjs';
 const need=(x,m)=>{if(!x)throw Error(m)},integer=Number.isSafeInteger,finite=Number.isFinite;
 const LIMIT=100*1024*1024;
 function localFile(p){need(typeof p==='string'&&!p.includes('://'),'local file required');const path=realpathSync(p),s=statSync(path);need(['.mp4','.mov','.m4v'].includes(extname(path).toLowerCase()),'supported local MOV/MP4/M4V required');need(s.isFile()&&s.size>0&&s.size<=250*1024*1024,'unsupported input file size');return path}
@@ -43,7 +44,8 @@ export function reviewPose(meta,pose,setup){
   // Even genuine original footage needs independent capture clock / identity
   // qualification. Pose timing candidates on imported video are diagnostics only.
   const release=setup?.releaseMediaTime,form=candidates(frames,release,setup);
-  return {status:'research-only',timestampBasis:meta.timestampBasis,frames,formCandidates:form,publicMetrics:{},coaching:[],requiresCaptureTimeQualification:true,requiresHumanReview:true};
+  const releaseChecks=finite(release)?runReleaseChecks(frames,release,setup,form?.reachback):undefined;
+  return {status:'research-only',timestampBasis:meta.timestampBasis,frames,formCandidates:form,releaseChecks,publicMetrics:{},coaching:[],requiresCaptureTimeQualification:true,requiresHumanReview:true};
 }
 const FONT={R:['110','101','110','101','101'],E:['111','100','110','100','111'],S:['111','100','111','001','111'],A:['010','101','111','101','101'],C:['111','100','100','100','111'],H:['101','101','111','101','101'],O:['111','101','101','101','111'],N:['101','111','111','111','101'],L:['100','100','100','100','111'],Y:['101','101','010','010','010'],T:['111','010','010','010','010'],K:['101','101','110','101','101'],D:['110','101','101','101','110'],' ':['000','000','000','000','000']};
 function put(p,w,h,x,y,color){x=Math.round(x);y=Math.round(y);if(x>=0&&x<w&&y>=0&&y<h){const j=(y*w+x)*3;p[j]=color[0];p[j+1]=color[1];p[j+2]=color[2]}}
