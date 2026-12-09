@@ -8,6 +8,7 @@
 - Do not push blockers onto him; find a way to enable yourself (browsers, connectors, computer control). Standing permission: terminal and computer control on his Mac for this work.
 - Do not ask him for facts retrievable from Drive, GitHub, Supabase, Cloudflare or this folder. He is a layman for the stack: any manual step needs click-by-click instructions matching his real screen; describe hardware by color and place.
 - Do not decide personal things for him (e.g. telling him to go to bed).
+- NONNEGOTIABLE (Andrew 2026-12-08): communicate in plain layman's terms, not technical jargon; every update must be actionable, stating any manual steps he needs to take.
 
 ## Standing approvals
 - Blanket approval (2026-11-11): on this work, expand scope and proceed to completion; assume recommendations are approved; provided no added cost and no external communication.
@@ -15,6 +16,12 @@
 - Still required: no added monthly cost (no Supabase Pro etc.), no external communication, no buying hardware he has not approved, no data deletion by any automated action unless deletion is the actual intent (updating scores or tags).
 
 - Chat length (2026-11-23): Andrew will not start new chats on his own for fear of losing work. Chats must monitor their own length, do the full handoff audit themselves, and then prompt him with a ready new-chat prompt (HANDOFF_PROTOCOL.md). Codex via GitHub issues and PRs is approved as a partner (same access as Claude); no copy-paste courier role for Andrew.
+
+## Deploys (nonnegotiable, Andrew 2026-12-08)
+- GitHub Actions is BANNED as a deploy path for hbnf-site. Never run it, trigger it, or recommend it for shipping a change, even as a fallback. Andrew is constantly hitting GitHub Actions usage limits; any Actions run for deploy purposes burns quota he does not have to spare.
+- The only sanctioned deploy method is `wrangler deploy` run directly from Andrew's Mac, using the Mac's own authenticated Wrangler setup (not a token in this session). This is how every prior successful deploy has actually happened.
+- `.github/workflows/deploy.yml` exists in this repo but is workflow_dispatch-only and must stay that way. Do not change it to run on push, and do not invoke it manually.
+- Before any deploy: verify `wrangler.jsonc` (or whichever config is live on the Mac) targets the real worker name, the real current source file, and the real assets directory; a stale or misconfigured config is the actual risk, not the deploy method itself.
 
 ## Public surfaces (nonnegotiable)
 - No explanatory sentences, summaries, taglines, how-it-works blurbs, helper captions or instructional filler on any public site, tool, page or brand material. Data and short factual labels only. Violation risks him cancelling.
