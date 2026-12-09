@@ -85,9 +85,9 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior: _20261206
 - Owner dashboard #441-459 edgev6 signed in; visits, not bot-contaminated uniques, owner exclusion since Dec4.
 - 12-09 Layout Builder: drag-to-reorder holes, merged to main (PR #465, squash 7818dcf9687c78d673a04663cb2333984f184631) and live. See HBNF Open above.
 ### Open
-- Events lane #162/#10, drafts #163/#123; integrity request2924 unread; other events not rechecked. La Mirada reflag, Cowtown no readable2026 source, Eldo audit; verify.
-- Real iOS; visits/cache readback; Home Screen letter tile; mark iPhone/iPad Pro/mini localrootsdg.com/?me=owner. Menu-open guard omitted; responsive-overrides.css dead.
-- Patches ~60 six-up prints, no-sew heat-activated adhesive trial one logo+URL; peel/durability after cure unconfirmed, no purchase/build.
+- Events lane #162/#10, drafts #163/#123; integrity request2924 unread; other events not rechecked. La Mirada reflag, Cowtown no readable2026 source, Eldo audit.
+- Real iOS; visits/cache readback; Home Screen letter tile; mark iPhone/iPad Pro/mini ?me=owner. Menu guard omitted; responsive-overrides.css dead.
+- Patches ~60 six-up prints, no-sew heat-adhesive trial one logo+URL; peel/durability unconfirmed, no purchase/build.
 ### Blocked
 - conejo,dog_haus,ladgc_cdgs_series,murrieta,nadgt,riverside_parks_martha,san_diego_aces,ventura disabled: data/permission; other agent owns pipeline. No unapproved extraction/outreach.
 - Rollback integrityv14; dashboardv2 bd26d7a4,v3,v4,v5; revert #454/#456; cron.alter_job prior commands; patch docs revert.
@@ -97,7 +97,7 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior: _20261206
 - Gallery/Stencil/photo/gestures/170mm #300, Dye lab/admin spend/downloads #312, stencil-genv10 (v9 superseded). Disc panel #395 fd0b0a0 (#394 reverted), physical iPhone pending. Accuracyv12 #325/#4, controlled photos pending #62. du-notify due-only cron.
 ### Open
 - C2 gallery stencils/C4 device checks. Rig frame done, no braces; laser rail pending. IMG_3788/3789/3790 DNG unreadable, JPEG/PNG/HEIC needed. Fixture 11in opening/spindle datum/hinge pins/stop; build/test sacrificial disc, Oracal bubbles/edge lift.
-- Controlled actual-disc swatches, preserve glow, replace estimates with photos; palette purchases not accepted. Onyx trial 8.50g/197.50g acetone unvalidated; barrel/tip/prime, syringe reuse unverified.
+- Controlled actual-disc swatches, preserve glow, replace estimates with photos; no palette purchases. Onyx trial 8.50g/197.50g acetone unvalidated; barrel/tip/prime, syringe reuse unverified
 - Heating HANJION75W ~8.5in reflector, LUCKY HERP250W red separate; four more not bought/tested, fixture rating unknown.
 - Owner test: one 75W reflector dyed Floetrol stencil center but not outer rim despite full wet coverage; cause NOT measured, assess temp/lamp spread before buying/rebuilding.
 ### Blocked
@@ -109,10 +109,10 @@ Recompacted (narrative verbatim in LEDGER_ARCHIVE_20261209.md). Prior: _20261206
 - Canonical memory since 11-21; AGENTS/CLAUDE/hooks/PR template/auto-log/Drive pointers. Conductor disabled; PR689 closed. 12-05: LEDGER compacted (PR696, archive _20261205.md); tiered boot in START_HERE/PERMISSIONS/HANDOFF/OWNER_RULES/CLAUDE/AGENTS; scripts/memory_check.cjs enforces records, file index, append-only history, LEDGER cap 20,000 (PR692).
 - Guard speedup/cleanup/boot archives; t_arcade/t_arc2/t_arc3 deleted; 3 MC messages text fixes unpublished.
 ### Open
-- Measure boot size on next three chats vs. prior ~330k-char read.
-- 12-09: "Actions outage" was quota exhaustion (OWNER_RULES.md); workflows now workflow_dispatch-only, local checks are the real gate.
-- LEDGER regrown over cap twice, recompacted each time (archives _20261206.md, _20261209.md); GitHub Free can't require checks (API 403), so enforcement is the merge rule in START_HERE. Check the cap before pushing a merge, not just before opening the PR.
-- LR drafts/issues lane-owned; hbnf-site33 superseded; verify current state before action. Publish MC messages fix if applicable, scoped check.
+- Measure boot size next 3 chats vs prior ~330k-char read.
+- 12-09: "Actions outage" was quota exhaustion (OWNER_RULES.md); workflows now workflow_dispatch-only, local checks are the real gate. All 4 repos (hbnf-site/good-work/hbnf-disc-dye-preview/hbnf-w1-qualification) now public (Andrew approval), closing the shared-pool problem for good.
+- LEDGER regrown/recompacted twice (archives _20261206.md, _20261209.md); GitHub Free can't require checks (API 403), enforcement is the merge rule in START_HERE. Check cap before merging, not before opening PR.
+- LR drafts/issues lane-owned; hbnf-site33 superseded; verify state first. Publish MC messages fix if applicable, scoped check.
 ### Blocked
 - No rollout/delegation/new integration; savings unmeasured; rollback prior main/archive.
 
