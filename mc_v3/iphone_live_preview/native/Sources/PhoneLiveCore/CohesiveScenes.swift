@@ -75,8 +75,8 @@ public final class FastAttackReader {
 // The three v0.1 looks are retained as explicit baselines. Each new scene is
 // a single material/geometry, with distinct mappings; no common instrument overlay.
 public enum SceneChoice: String, CaseIterable, Sendable {
-    case flow, prism, orbit, ribbon, vortex, cells, lattice, topography, caustic, canopy, shards, diffraction, dunes, filament, ink, bloom, tide, fracture, aurora, pendulum, warp
-    public var legacy: Pattern? { switch self {case .flow:return .flow;case .prism:return .prism;case .orbit:return .orbit;default:return nil} }
+    case prism, ribbon, vortex, cells, topography, caustic, shards, diffraction, dunes, filament, ink, tide, aurora, warp, bars, sparks
+    public var legacy: Pattern? { switch self {case .prism:return .prism;default:return nil} }
 }
 // Tracks the music's own slow structural development (section build/release),
 // independent of and much slower than beat/energy, so each scene can grow a
@@ -155,6 +155,11 @@ public final class CohesiveRenderer {
     private var bassToneX=0.0, bassToneY=0.0, leadToneX=0.0, leadToneY=0.0
     private var coords=[(Double,Double)]()
     private var warpBuffer=[Double](repeating:0,count:512), warpHue=0.5
+    // `.bars` is a classic VU/spectrum-meter peak-cap: each band's cap snaps up
+    // instantly with the music (like pressure/snap/grain elsewhere, never
+    // gated by motion) but falls back down only over real time, gated by
+    // motion like warp's own decay, so motion:0 still freezes it exactly.
+    private var barPeaks=[Double](repeating:0,count:4)
     public init(){for y in 0..<16 {for x in 0..<32 {coords.append(((Double(x)+0.5-16)/16,(Double(y)+0.5-8)/8))}}}
     public func frame(_ f:MusicFrame, attack:AttackFrame = .zero, time t:Double, controls c:Controls=Controls(), scene:SceneChoice = .ribbon)throws->[UInt8] {
         guard t.isFinite,f.levels.count==4,last.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
@@ -262,6 +267,11 @@ public final class CohesiveRenderer {
             warpBuffer=warpField
             warpHue += dt*(0.02+0.05*flow)+0.015*unit((leadAngle-bassAngle)/Double.pi)
         }
+        if scene == .bars {
+            let bandLevels=[bass,body,lead,air]
+            for i in 0..<4 {barPeaks[i]=max(bandLevels[i],barPeaks[i]-m*dt*0.9)}
+        }
+        let barPeaksNow=barPeaks
         var rgb=[UInt8]();rgb.reserveCapacity(1536)
         for (idx,(u0,w0)) in coords.enumerated() {
             var u=u0,w=w0,d=0.0,hue=0.0,sat=0.86
@@ -283,10 +293,6 @@ public final class CohesiveRenderer {
                 let extra=unit(stage-1)
                 if extra>0 {let cx=0.5*cos(z*0.97+4.2),cy=0.46*sin(z*1.12+1.3);n+=extra*(0.045+0.055*pressure)/(0.035+pow(u-cx,2)+pow(w-cy,2))}
                 let boundary=0.75+v*0.33+snap*0.10;d=exp(-pow((n-boundary)*(2.5+grain),2))*0.9;hue=0.08+0.25*unit(n/2)+0.07*shape
-            case .lattice:
-                u += 0.13*shape*sin(w*6+z);w += 0.12*snap*sin(u*5)
-                let scale=3.5+4*v+pressure*1.4+0.9*stage,x=abs(sin((u+w*0.65)*scale+z*0.7)),y=abs(sin((u-w*0.65)*scale-z*0.4))
-                d=pow(max(x,y),13)*(0.25+0.75*exp(-r*r*0.9));hue=0.10+0.12*x+0.2*shape
             case .topography:
                 let height=0.54*cos(u*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)+0.28*stage*cos(r*5-z*0.3)
                 d=pow(0.5+0.5*cos(height*(10+12*v)+snap*1.5),9)*exp(-r*r*0.35);hue=0.32+0.26*height+0.1*cent
@@ -294,10 +300,6 @@ public final class CohesiveRenderer {
                 let x=u+0.25*sin(w*4+z+shape),y=w+0.24*sin(u*4-z+flow)
                 let ca=sin(x*(5+4*v)+z)+cos(y*(6+2*v)-z*0.8)+0.6*cos((x+y)*6+pressure*2+snap)+0.4*stage*cos((x-y)*4-z*0.2)
                 d=pow(unit(0.6-abs(ca)*0.43),2)*2.5*exp(-r*r*0.25);hue=0.47+0.14*sin(ca)+0.12*grain
-            case .canopy:
-                let root=(w+1)/2,branch=sin(u*(5+5*v+0.8*stage)/(0.5+root)+z+shape*root*2)
-                let width=0.10+pressure*0.09+grain*0.025
-                d=exp(-pow(branch/width,2))*pow(unit(root),0.7)*exp(-pow((u-0.1*s)/(0.6+0.18*flow),4));hue=0.25+0.16*root+0.07*shape
             case .shards:
                 let theta=angle+z*0.18+0.35*shape*r, count=4+floor(v*5),sector=abs(sin(theta*count/2))
                 let length=0.45+0.24*pressure+0.13*sin(theta*count+z)+snap*0.08+0.10*stage
@@ -317,33 +319,67 @@ public final class CohesiveRenderer {
                 let x=u*(1.7+v)+0.35*sin(w*4+z+shape),y=w*(1.9+v)+0.25*cos(u*4-z)
                 let field=sin(x*3+y)+sin(y*3-x+pressure*1.8)+0.35*cos(x*y*2+snap)+0.3*stage*cos(x*2-y*2+z*0.2)
                 d=pow(unit((field+0.6)/2.5),2.6)*exp(-r*r*0.38);hue=0.92+0.16*field+0.05*grain;sat=0.92
-            case .bloom:
-                let petals=4+floor(v*5),lobe=0.5+0.5*cos(angle*(petals+unit(stage))+shape*2.2)
-                let radius=0.18+0.34*pressure+0.10*lobe
-                d=exp(-pow((r-radius)/(0.09+0.05*grain),2))*pow(lobe,0.6+1.4*v);hue=0.0+0.09*lobe+0.10*flow
             case .tide:
                 let phaseU=u*(6+4*v)+z*(0.4+1.6*flow),crest=0.5+0.5*cos(phaseU*(1+0.18*stage))
                 d=pow(crest,2+shape*6)*exp(-pow((w-0.18*sin(phaseU*0.5))/(0.42+0.22*pressure),2));hue=0.55+0.08*crest+0.07*cent
-            case .fracture:
-                let theta=angle+shape*1.3,count=3+floor(v*6)+0.8*stage,crack=abs(sin(theta*count+z*0.3))
-                let branch=pow(crack,0.15+0.4*(1-snap))
-                d=exp(-pow((r-0.1-0.5*branch)/(0.05+0.08*grain),2))*(0.6+0.4*pressure);hue=0.0+0.03*branch+0.15*pulse
             case .aurora:
                 let curtain=sin(u*(3+2*v+0.6*stage)+0.6*sin(w*2+z)+shape*1.5+snap*1.3),band=0.5+0.5*cos(curtain*(3+0.5*stage)+z*0.5+grain*1.1)
                 d=pow(band,4)*exp(-pow((w-0.3*sin(u*2+z*0.3))/(0.5+0.25*flow+0.15*pressure),2))*(0.5+0.5*lead);hue=0.33+0.25*band+0.08*air
-            case .pendulum:
-                let swing=0.9*sin(z*(0.5+0.5*m)+shape*2)*(0.4+0.6*pressure+0.3*v+0.16*stage)
-                let bobX=sin(swing)*(0.58+0.22*v),bobY=0.2-cos(swing)*(0.58+0.22*v),toBob=hypot(u-bobX,w-bobY)
-                let dirX=sin(swing),dirY = -cos(swing),proj=u*dirX+w*dirY,perp=abs(u*dirY-w*dirX)
-                let onArm=(proj>0 && proj<0.78) ? exp(-pow(perp/0.05,2)):0.0
-                let bob=exp(-pow(toBob/(0.17+0.09*pressure),2))
-                d=max(onArm*0.6,bob)*(0.75+0.25*grain);hue=0.58+0.22*unit(proj)+0.10*snap
             case .warp:
                 // Soft (exponential) compression rather than a hard clamp: a local
                 // peak above the typical steady state still glows brighter instead
                 // of clipping flat to the same value as everything else above it,
                 // which is what produced the flat-blob look before this fix.
                 d=1-exp(-1.3*warpField[idx]);hue=warpHue+0.12*r+0.04*cent
+            case .bars:
+                // Classic VU/spectrum-meter bars, one per frequency band
+                // (bass/body/lead/air left to right), with a falling peak
+                // cap - a proven, instantly-readable "driven by the music"
+                // design (the same family as WLED's Gravimeter-style audio
+                // effects), and a deliberately different visual language
+                // from the continuous fields that otherwise dominate the
+                // repertoire: discrete, structured, reads at a glance.
+                let bandLevels=[bass,body,lead,air]
+                let colW=2.0/4.0, colIdxF=(u0+1)/colW, col=min(3,max(0,Int(colIdxF))), within=colIdxF-Double(col)
+                let margin=0.14-0.09*v
+                let edge=(within>margin && within<(1-margin)) ? 1.0:0.0
+                let lvl=unit(bandLevels[col]+0.08*pulse+0.10*peak), pk=barPeaksNow[col]
+                let p=(w0+1)/2 // 0 top .. 1 bottom
+                let barTop=1-lvl
+                let body2=unit((p-barTop)/0.05+0.5)
+                let capBand=exp(-pow((p-(1-pk))/0.045,2))
+                d=max(body2,capBand*0.95)*edge;hue=0.02+0.19*Double(col)+0.05*cent
+            case .sparks:
+                // Twinkle/confetti sparkle field (the WLED Twinkle/Confetti
+                // family): a dense set of candidate points, each with its
+                // own pseudo-random phase from a position+time hash, only a
+                // sparse fraction lit at any instant. Pure function of
+                // (coordinates, time, music) like every scene but warp - no
+                // persistent memory needed. Density and brightness rise with
+                // fast-attack peak and spectral novelty, giving a percussive
+                // "pop" character distinct from the smooth continuous
+                // fields elsewhere.
+                let cellX=Double(Int((u0+1)*8)), cellY=Double(Int((w0+1)*5))
+                let seed=cellX*12.9898+cellY*78.233
+                let raw=sin(seed)*43758.5453+z*(0.6+2.2*nov+1.4*peak)
+                let twinklePhase=raw-floor(raw)
+                let treble=unit(0.5*lead+0.5*air)
+                // High base threshold keeps most candidate points dark; only a
+                // sparse fraction cross it at any instant. A steep power curve
+                // (vs. the near-1 phase) keeps the ones that do cross it sharp
+                // and near-full-brightness rather than a smooth dim haze -
+                // that contrast is what makes it read as discrete sparks
+                // instead of noise.
+                let threshold=0.90-0.22*peak-0.09*pulse-0.07*stage-0.14*v-0.12*treble
+                let above=twinklePhase>threshold ? unit((twinklePhase-threshold)/(1-threshold)):0
+                let spark=pow(above,3.0)
+                // A lit point reads as a bright pop, not a dim haze: once it
+                // crosses the threshold it sits on a high brightness floor,
+                // with only a modest further boost from attack/treble -
+                // density (via the threshold above), not per-point dimming,
+                // is what carries the musical response.
+                d=above>0 ? (0.5+0.5*spark)*(0.8+0.2*peak)*(0.9+0.1*treble):0
+                hue=0.55+0.30*twinklePhase+0.10*cent+0.05*unit(bass-air)
             default: break
             }
             // Musical structure changes the scene's own palette and material.
