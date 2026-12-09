@@ -40,4 +40,36 @@ final class SceneTests: XCTestCase {
         XCTAssertLessThan(maxStep,60)
         XCTAssertNotEqual(previous,first)
     }
+
+    // Same no-pop, genuine-growth contract as structural evolution above, but
+    // isolating the two NEW movement axes: energy/trend/spectralFlux are kept
+    // flat (so the original energy-stage contributes ~nothing) while density
+    // and brightnessTrend alone must still visibly, gradually reshape the scene.
+    func testDensityAndBrightnessStagesGrowContinuously()throws{
+        let r=CohesiveRenderer()
+        let dense=MusicFrame(levels:[0.6,0.6,0.6,0.6],energy:0.5,trend:0,pulse:0,bpm:120,phase:0,tempoConfidence:0.9,beat:false,active:true,centroidHz:3200,flatness:0.3,spectralFlux:0,chroma:Array(repeating:1.0/12,count:12),bassChroma:Array(repeating:0,count:12),leadChroma:Array(repeating:0,count:12),density:0.9,brightnessTrend:0.3)
+        let first=try r.frame(dense,time:0,controls:Controls(motion:0),scene:.cells)
+        var previous=first,maxStep=0,t=0.0
+        for _ in 0..<220{t+=0.1;let f=try r.frame(dense,time:t,controls:Controls(motion:0),scene:.cells);let step=zip(f,previous).map{abs(Int($0)-Int($1))}.max() ?? 0;maxStep=max(maxStep,step);previous=f}
+        XCTAssertLessThan(maxStep,60)
+        XCTAssertNotEqual(previous,first)
+    }
+
+    // `.warp` is the one scene with real cross-frame feedback memory: after
+    // many frames of real input it must look different from a single fresh
+    // frame under identical inputs (proof it actually accumulates), yet it
+    // must obey the same "motion freezes everything" contract as every other
+    // scene -- two calls at different `time` with motion:0 must be identical.
+    func testWarpSceneAccumulatesFeedbackButFreezesWithMotionZero()throws{
+        let energetic=MusicFrame(levels:[0.7,0.6,0.6,0.5],energy:0.75,trend:0.1,pulse:0.4,bpm:120,phase:0,tempoConfidence:0.9,beat:false,active:true,centroidHz:1500,flatness:0.3,spectralFlux:0.2,chroma:[0,1,0,0,0,0,0,0,0,0,0,0],bassChroma:[0,1,0,0,0,0,0,0,0,0,0,0],leadChroma:[0,0,0,1,0,0,0,0,0,0,0,0])
+        let warmed=CohesiveRenderer()
+        var last=try warmed.frame(energetic,time:0,scene:.warp)
+        for i in 1..<40 { last = try warmed.frame(energetic,time:Double(i)/20,scene:.warp) }
+        let cold=try CohesiveRenderer().frame(energetic,time:0,scene:.warp)
+        XCTAssertNotEqual(last,cold)
+        let frozen=CohesiveRenderer()
+        let a=try frozen.frame(energetic,time:0,controls:Controls(motion:0),scene:.warp)
+        let b=try frozen.frame(energetic,time:0.1,controls:Controls(motion:0),scene:.warp)
+        XCTAssertEqual(a,b)
+    }
 }
