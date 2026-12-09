@@ -107,9 +107,4 @@ Recompacted from main 65a20f42 (narrative moved verbatim to LEDGER_ARCHIVE_20261
 - Site project appgprj_6b089e02a9f48191b46d5b0c4a314d4d; saved IDs append "~appgver_": v146 903f97354e5081918166fe98c3e76759; v145 6d3bf94ec908819192f2595f099c66c2; v144 to v62 saved IDs in LEDGER_ARCHIVE_20261206.md (Good Work Rollbacks). v107 source9c935a2cb6003e3c8e533ca0b502e2aaca6d2733; v138 rollback deployment appgdep_6b134fe1f634819187b7bc25433f7e63. No safe pre-v53 bundle.
 - v151 rollback appgver_3080a4f705c8819193c94993ea8cae23; deployment appgdep_6b15ddebea148191b33bb058053cbc9e.
 - Ingestv15/v9/v5; digest30c44ef; drop good_work_home_work; revoke authenticated EXECUTE supabase/rollback/20261204232600_good_work_activity_overview.sql; 20261203173500_good_work_owner_account_activity.sql; GRANT EXECUTE authenticated. HBNF restore functions from D&U/migration history and retired schema data. Cutover folder1kEsNo7YYOWNVab2lnauHoY6XtYfmIqaL, archive1kO4dM65fqvXw0FC5oIUE3n4_-hcyzUNM.
-
-
-
-
-
-
+- 2026-12-08 Glow round-day check done: crons firing, activeWeek correct; empty pre-round UDisc export records SYNC_FAILED (parseUdiscWorkbook has no EMPTY_EXPORT_NO_SCORES code). Open: one-line fix, deploy at Andrew's call.
