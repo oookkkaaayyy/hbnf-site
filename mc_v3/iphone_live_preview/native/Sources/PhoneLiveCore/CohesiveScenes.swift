@@ -818,8 +818,21 @@ public struct StreamMusic: Sendable {
 public final class StreamMusicProcessor {
     private let analyzer=AudioAnalyzer(), reader=MusicReader(), fast=FastAttackReader()
     private var lastEnd:Int64?, lastRate:Double?, lastSlow:Double?, music:MusicFrame?
+    // Second, longer-window pitch refinement. The default 2048-sample FFT's
+    // bin spacing (~23Hz at 48kHz) is coarse for resolving an actual note in
+    // the bass register, where adjacent semitones can sit under 20Hz apart;
+    // an 8192-sample window (~5.9Hz bins) resolves pitch far more cleanly at
+    // the cost of needing ~4x longer to accumulate (~170ms) and ~4-5x the
+    // compute per run - acceptable because it runs at a much slower cadence
+    // (~6/sec, not ~30/sec) and feeds only chroma/bassChroma/leadChroma, never
+    // the fast ≤10ms attack path or the responsive rms/bands/centroid/flux
+    // fields, which stay on the original fast window so loudness/onset
+    // response doesn't inherit this window's extra latency.
+    private let longSize=8192, longAnalyzer=AudioAnalyzer(size:8192)
+    private var longBuf=[Float](), lastLong:Double?
+    private var longChroma:(c:[Double],b:[Double],l:[Double])?
     public init() {}
-    public func reset(){analyzer.reset();reader.reset();fast.reset();lastEnd=nil;lastRate=nil;lastSlow=nil;music=nil}
+    public func reset(){analyzer.reset();reader.reset();fast.reset();longAnalyzer.reset();lastEnd=nil;lastRate=nil;lastSlow=nil;music=nil;longBuf=[];lastLong=nil;longChroma=nil}
     public func ingest(window:[Float], rate:Double, endSample:Int64, discontinuity:Bool=false)throws->StreamMusic? {
         guard window.count==AudioAnalyzer.size,rate.isFinite,(8000...192000).contains(rate),endSample>=Int64(window.count),window.allSatisfy({$0.isFinite}) else{reset();throw CoreError.invalidSamples}
         if discontinuity || lastRate != nil && lastRate != rate {reset()}
@@ -830,10 +843,24 @@ public final class StreamMusicProcessor {
         // On discontinuity, do not play a burst of older onset events.
         let chunk=max(1,Int(rate/100)),count=lastEnd.map{Int(endSample-$0)} ?? min(chunk,window.count)
         let start=window.count-count;var attack=AttackFrame.zero,offset=start
+        let newAudio=Array(window[start...])
+        longBuf.append(contentsOf:newAudio)
+        if longBuf.count>longSize{longBuf.removeFirst(longBuf.count-longSize)}
         while offset<window.count{let next=min(window.count,offset+chunk);let end=endSample-Int64(window.count-next);attack=try fast.push(Array(window[offset..<next]),rate:rate,end:Double(end)/rate);offset=next}
         lastEnd=endSample;lastRate=rate
         let t=Double(endSample)/rate, refresh=lastSlow.map{t-$0>=0.032} ?? true
-        if refresh{music=try reader.step(analyzer.analyze(window,sampleRate:rate),time:t);lastSlow=t}
+        if refresh{
+            var feat=try analyzer.analyze(window,sampleRate:rate)
+            let longDue=lastLong.map{t-$0>=0.16} ?? true
+            if longDue && longBuf.count>=longSize {
+                let lf=try longAnalyzer.analyze(longBuf,sampleRate:rate)
+                longChroma=(lf.chroma,lf.bassChroma,lf.leadChroma);lastLong=t
+            }
+            if let lc=longChroma {
+                feat=AudioFeatures(rms:feat.rms,bands:feat.bands,centroidHz:feat.centroidHz,flatness:feat.flatness,chroma:lc.c,spectralFlux:feat.spectralFlux,bassChroma:lc.b,leadChroma:lc.l,clipping:feat.clipping)
+            }
+            music=try reader.step(feat,time:t);lastSlow=t
+        }
         guard let f=music else{return nil}
         return StreamMusic(music:f,attack:attack,slowUpdated:refresh,discontinuity:gap || discontinuity,time:t)
     }

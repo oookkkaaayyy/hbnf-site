@@ -16,8 +16,15 @@ public struct AudioFeatures: Sendable {
     // leaks across the split.
     public let bassChroma: [Double]
     public let leadChroma: [Double]
-    public init(rms: Double, bands: [Double], centroidHz: Double, flatness: Double, chroma: [Double], spectralFlux: Double, bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12)) {
-        self.rms = rms; self.bands = bands; self.centroidHz = centroidHz; self.flatness = flatness; self.chroma = chroma; self.spectralFlux = spectralFlux; self.bassChroma = bassChroma; self.leadChroma = leadChroma
+    // True when this block's own samples hit full scale (|x|>=0.999) often
+    // enough to indicate real input clipping (mic/gain saturation), not an
+    // occasional true-peak sample. A README-named gap: previously a clipped,
+    // distorted input silently read as "very loud" with no way to tell it
+    // apart from genuine loud-but-clean dynamics. Informational only - no
+    // scene currently reacts to it.
+    public let clipping: Bool
+    public init(rms: Double, bands: [Double], centroidHz: Double, flatness: Double, chroma: [Double], spectralFlux: Double, bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12), clipping: Bool = false) {
+        self.rms = rms; self.bands = bands; self.centroidHz = centroidHz; self.flatness = flatness; self.chroma = chroma; self.spectralFlux = spectralFlux; self.bassChroma = bassChroma; self.leadChroma = leadChroma; self.clipping = clipping
     }
 }
 public enum CoreError: Error { case invalidSamples, invalidClock, invalidFrame, invalidSequence, invalidMapping }
@@ -28,21 +35,29 @@ private func lerp(_ a: Double, _ b: Double, _ t: Double) -> Double { a + (b-a)*t
 /// normalized spectral shape and relative features are not instrument/source separation.
 public final class AudioAnalyzer {
     public static let size = 2048
+    public let size: Int
     private let window: [Double]
-    private var previous = Array(repeating: 0.0, count: size/2)
+    private var previous: [Double]
     private var primed = false
-    public init() {
-        window = (0..<Self.size).map { i in
-            let a = 2*Double.pi*Double(i)/Double(Self.size)
+    // `size` lets a caller run a second, longer-window instance (finer
+    // frequency resolution, slower cadence) alongside the default fast one -
+    // see `StreamMusicProcessor`'s long-window pitch refinement. Must be a
+    // power of two; the FFT below is a plain radix-2 Cooley-Tukey and does
+    // not depend on which power-of-two size it's given.
+    public init(size: Int = AudioAnalyzer.size) {
+        self.size = size
+        window = (0..<size).map { i in
+            let a = 2*Double.pi*Double(i)/Double(size)
             return 0.42 - 0.5*cos(a) + 0.08*cos(2*a)
         }
+        previous = Array(repeating: 0.0, count: size/2)
     }
-    public func reset() { previous = Array(repeating: 0, count: Self.size/2); primed = false }
+    public func reset() { previous = Array(repeating: 0, count: size/2); primed = false }
     public func analyze(_ pcm: [Float], sampleRate: Double) throws -> AudioFeatures {
-        let n=Self.size
+        let n=size
         guard pcm.count==n, sampleRate.isFinite, (8000...192000).contains(sampleRate) else { throw CoreError.invalidSamples }
-        var real=Array(repeating:0.0,count:n), imag=real, squared=0.0
-        for i in 0..<n { let x=clamp(Double(pcm[i]),-1,1); squared += x*x; real[i]=x*window[i] }
+        var real=Array(repeating:0.0,count:n), imag=real, squared=0.0, clipped=0
+        for i in 0..<n { let raw=Double(pcm[i]); if abs(raw)>=0.999 { clipped+=1 }; let x=clamp(raw,-1,1); squared += x*x; real[i]=x*window[i] }
         var j=0
         for i in 1..<n { var bit=n>>1; while j&bit != 0 { j ^= bit; bit >>= 1 }; j ^= bit; if i<j { real.swapAt(i,j); imag.swapAt(i,j) } }
         var len=2
@@ -91,7 +106,7 @@ public final class AudioAnalyzer {
         let norm=mass>1e-8 ? magnitude.map{$0/mass} : Array(repeating:0.0,count:n/2)
         let flux=primed ? zip(norm,previous).reduce(0){$0+max(0,$1.0-$1.1)} : 0
         previous=norm;primed=true
-        return AudioFeatures(rms:rms,bands:bands,centroidHz:mass>1e-8 ? weighted/mass:0,flatness:count>0 && power>1e-8 ? clamp(exp(logPower/Double(count))/(power/Double(count))):0,chroma:chroma,spectralFlux:clamp(flux),bassChroma:bassChroma,leadChroma:leadChroma)
+        return AudioFeatures(rms:rms,bands:bands,centroidHz:mass>1e-8 ? weighted/mass:0,flatness:count>0 && power>1e-8 ? clamp(exp(logPower/Double(count))/(power/Double(count))):0,chroma:chroma,spectralFlux:clamp(flux),bassChroma:bassChroma,leadChroma:leadChroma,clipping:Double(clipped)/Double(n)>0.001)
     }
 }
 public struct MusicFrame: Sendable {
@@ -110,17 +125,20 @@ public struct MusicFrame: Sendable {
     public let leadChroma: [Double]
     public let density: Double
     public let brightnessTrend: Double
-    public init(levels: [Double], energy: Double, trend: Double, pulse: Double, bpm: Double, phase: Double, tempoConfidence: Double, beat: Bool, active: Bool, centroidHz: Double, flatness: Double, spectralFlux: Double, chroma: [Double], bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12), density: Double = 0, brightnessTrend: Double = 0) {
-        self.levels=levels; self.energy=energy; self.trend=trend; self.pulse=pulse; self.bpm=bpm; self.phase=phase; self.tempoConfidence=tempoConfidence; self.beat=beat; self.active=active; self.centroidHz=centroidHz; self.flatness=flatness; self.spectralFlux=spectralFlux; self.chroma=chroma; self.bassChroma=bassChroma; self.leadChroma=leadChroma; self.density=density; self.brightnessTrend=brightnessTrend
+    // Debounced: true only once clipping has been seen on a short recent
+    // majority of frames, so one stray full-scale sample doesn't flicker it.
+    public let clipping: Bool
+    public init(levels: [Double], energy: Double, trend: Double, pulse: Double, bpm: Double, phase: Double, tempoConfidence: Double, beat: Bool, active: Bool, centroidHz: Double, flatness: Double, spectralFlux: Double, chroma: [Double], bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12), density: Double = 0, brightnessTrend: Double = 0, clipping: Bool = false) {
+        self.levels=levels; self.energy=energy; self.trend=trend; self.pulse=pulse; self.bpm=bpm; self.phase=phase; self.tempoConfidence=tempoConfidence; self.beat=beat; self.active=active; self.centroidHz=centroidHz; self.flatness=flatness; self.spectralFlux=spectralFlux; self.chroma=chroma; self.bassChroma=bassChroma; self.leadChroma=leadChroma; self.density=density; self.brightnessTrend=brightnessTrend; self.clipping=clipping
     }
 }
 public final class MusicReader {
     private var levels=[0.0,0,0,0],peaks=[0.008,0.008,0.008,0.008],prior=[0.0,0,0,0]
     private var fluxAvg=0.012,lastBeat = -100.0,intervals=[Double](),bpm=0.0,pulse=0.0,energy=0.0,slow=0.0,quiet=0.0,confidence=0.0
-    private var brightFast=0.0,brightSlow=0.0,densitySmooth=0.0
+    private var brightFast=0.0,brightSlow=0.0,densitySmooth=0.0,clipSmooth=0.0
     private var lastTime: Double?
     public init() {}
-    public func reset(){levels=[0,0,0,0];peaks=[0.008,0.008,0.008,0.008];prior=[0,0,0,0];fluxAvg=0.012;lastBeat = -100;intervals=[];bpm=0;pulse=0;energy=0;slow=0;quiet=0;confidence=0;brightFast=0;brightSlow=0;densitySmooth=0;lastTime=nil}
+    public func reset(){levels=[0,0,0,0];peaks=[0.008,0.008,0.008,0.008];prior=[0,0,0,0];fluxAvg=0.012;lastBeat = -100;intervals=[];bpm=0;pulse=0;energy=0;slow=0;quiet=0;confidence=0;brightFast=0;brightSlow=0;densitySmooth=0;clipSmooth=0;lastTime=nil}
     public func step(_ f: AudioFeatures, time t: Double) throws -> MusicFrame {
         guard t.isFinite, f.bands.count==4, f.chroma.count==12, lastTime.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
         if let last=lastTime,t-last>1 { reset() }
@@ -151,8 +169,13 @@ public final class MusicReader {
         let bandActivity = active ? Double(norm.filter{$0>0.28}.count)/4.0 : 0
         let densityTarget = clamp(0.55*spread+0.45*bandActivity)
         densitySmooth=lerp(densitySmooth,densityTarget,1-exp(-dt/1.1))
+        // Debounce: require clipping on a recent majority (not just one
+        // momentary full-scale sample) before reporting it, and let it clear
+        // just as quickly once clean - a short, responsive indicator, not a
+        // sticky alarm.
+        clipSmooth=lerp(clipSmooth,f.clipping ? 1:0,1-exp(-dt/0.5))
         if t-lastBeat>2.5 || quiet>0.7 {bpm=0;confidence=0;intervals=[]}
-        return MusicFrame(levels:levels,energy:energy,trend:energy-slow,pulse:pulse,bpm:bpm,phase:bpm>0 ? ((t-lastBeat)*bpm/60).truncatingRemainder(dividingBy:1):0,tempoConfidence:confidence,beat:beat,active:active,centroidHz:active ? f.centroidHz:0,flatness:active ? f.flatness:0,spectralFlux:active ? f.spectralFlux:0,chroma:active ? f.chroma:Array(repeating:0,count:12),bassChroma:active ? f.bassChroma:Array(repeating:0,count:12),leadChroma:active ? f.leadChroma:Array(repeating:0,count:12),density:densitySmooth,brightnessTrend:brightnessTrend)
+        return MusicFrame(levels:levels,energy:energy,trend:energy-slow,pulse:pulse,bpm:bpm,phase:bpm>0 ? ((t-lastBeat)*bpm/60).truncatingRemainder(dividingBy:1):0,tempoConfidence:confidence,beat:beat,active:active,centroidHz:active ? f.centroidHz:0,flatness:active ? f.flatness:0,spectralFlux:active ? f.spectralFlux:0,chroma:active ? f.chroma:Array(repeating:0,count:12),bassChroma:active ? f.bassChroma:Array(repeating:0,count:12),leadChroma:active ? f.leadChroma:Array(repeating:0,count:12),density:densitySmooth,brightnessTrend:brightnessTrend,clipping:clipSmooth>0.5)
     }
 }
 public enum Pattern: String, CaseIterable, Sendable {case flow, prism, orbit}
