@@ -52,7 +52,14 @@ private final class PreviewWorker: @unchecked Sendable {
             guard let f=try processor.ingest(window:snap.samples,rate:sampleRate,endSample:snap.endSample,discontinuity:gap) else{return}
             // Process each new audio block, render at most 60Hz; no frame queue.
             guard start-lastRender>=1.0/60 else{return};lastRender=start
-            let rgb=try renderer.frame(f.music,attack:f.attack,time:t,controls:controls.load(),scene:scene.load()),end=ProcessInfo.processInfo.systemUptime
+            // Drive the renderer's own clock from f.time (endSample/rate), the same
+            // sample-accurate clock the fast/slow analysis already uses internally,
+            // not from this poll's wall time. The 8ms worker timer and the audio
+            // render thread run on independent schedules; using poll time here gave
+            // the music and the picture two different, separately-jittery clocks,
+            // which is what let the visuals drift out of lock with the audio over a
+            // session even though each hit was detected on time.
+            let rgb=try renderer.frame(f.music,attack:f.attack,time:f.time,controls:controls.load(),scene:scene.load()),end=ProcessInfo.processInfo.systemUptime
             output.store(Output(rgb:rgb,music:f.music,revision:snap.revision,renderMilliseconds:(end-start)*1000,publishedAt:end))
         }catch{processor.reset();output.store(nil)}
     }

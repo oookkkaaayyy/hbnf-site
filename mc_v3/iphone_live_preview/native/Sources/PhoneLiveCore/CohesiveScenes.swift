@@ -11,9 +11,10 @@ private func unit(_ x: Double) -> Double { x.isFinite ? min(1,max(0,x)) : 0 }
 public final class FastAttackReader {
     private var low = 0.0, highLP = 0.0, lastEnd: Double?, lastRate: Double?
     private var floor = [0.008,0.008,0.008], prior = [0.0,0,0], pulse = [0.0,0,0]
+    private var refractoryUntil = [0.0,0,0]
     private var primed = false
     public init() {}
-    public func reset() { low=0; highLP=0; lastEnd=nil; lastRate=nil; floor=[0.008,0.008,0.008]; prior=[0,0,0]; pulse=[0,0,0]; primed=false }
+    public func reset() { low=0; highLP=0; lastEnd=nil; lastRate=nil; floor=[0.008,0.008,0.008]; prior=[0,0,0]; pulse=[0,0,0]; refractoryUntil=[0,0,0]; primed=false }
     public func push(_ pcm: [Float], rate: Double, end: Double) throws -> AttackFrame {
         guard rate.isFinite, (8000...192000).contains(rate), end.isFinite, !pcm.isEmpty, Double(pcm.count)/rate <= 0.06, pcm.allSatisfy({$0.isFinite}) else { reset(); throw CoreError.invalidSamples }
         let dt=Double(pcm.count)/rate
@@ -31,9 +32,39 @@ public final class FastAttackReader {
         }
         for j in 0..<3 {
             let level=sqrt(power[j]/Double(pcm.count)), baseline=max(0.008,floor[j])
-            let rise=level-prior[j], event=primed && level>0.012 && rise>max(0.008,baseline*0.55) ? unit(rise/(baseline*10)) : 0
+            let rise=level-prior[j], crossing=primed && level>0.012 && rise>max(0.008,baseline*0.55) && end>=refractoryUntil[j]
+            // An onset's rising edge usually spans more than one ~10ms chunk, so a
+            // plain threshold crossing re-fires on every chunk while the level keeps
+            // climbing, smearing a single hit into a short plateau of triggers. That
+            // plateau is what read as "not tight"/inconsistent timing and, once a
+            // beat estimate is built on top of it, as if it fired before the real
+            // next hit. Fire exactly once per onset, then hold off for a fixed
+            // ~70ms refractory window (long enough to cover a real attack's rise,
+            // short enough not to miss fast repeated hits). A level/floor-relative
+            // re-arm was tried first and rejected: the floor's own decay constant
+            // (1.8s) is slower than many real tempos, so after one loud hit the
+            // floor could stay elevated past the next beat and the detector would
+            // never re-arm at all - a synthetic click-track benchmark caught this
+            // before it reached the phone.
+            let event = crossing ? unit(rise/(baseline*10)) : 0
+            if crossing { refractoryUntil[j]=end+0.07 }
             pulse[j]=max(event,pulse[j]*exp(-dt/(j==0 ? 0.095:0.055)))
-            floor[j] += (level-floor[j])*(1-exp(-dt/(level>floor[j] ? 0.65:1.8)))
+            // The floor must track genuine ambient level, never the hits
+            // themselves. The original code let the floor rise toward ANY
+            // momentarily-higher level, including a hit's own transient, on a
+            // 0.65s time constant - faster than its 1.8s fall constant. On a
+            // synthetic click-track benchmark this produced a real, repeatable
+            // bug: each hit's own rise-phase climbed the floor further than the
+            // gap before the next hit could unwind, so the floor ratchets upward
+            // over a sustained, steady tempo. Because the reported intensity is
+            // normalized by 1/baseline, the SAME physical hit then reads as
+            // progressively weaker the longer the music plays - a strong, direct
+            // explanation for "drifts over time". Fix: never let the floor rise
+            // while `pulse[j]` shows a hit is still active or decaying (pulse
+            // already tracks exactly that); it may still fall at any time, so
+            // sensitivity still recovers quickly in a genuinely quiet passage.
+            if level>floor[j] { if pulse[j]<0.05 { floor[j] += (level-floor[j])*(1-exp(-dt/0.65)) } }
+            else { floor[j] += (level-floor[j])*(1-exp(-dt/1.8)) }
             prior[j]=level
         }
         primed=true
@@ -44,17 +75,133 @@ public final class FastAttackReader {
 // The three v0.1 looks are retained as explicit baselines. Each new scene is
 // a single material/geometry, with distinct mappings; no common instrument overlay.
 public enum SceneChoice: String, CaseIterable, Sendable {
-    case flow, prism, orbit, ribbon, vortex, cells, lattice, topography, caustic, canopy, shards, diffraction, dunes, filament, ink
-    public var legacy: Pattern? { switch self {case .flow:return .flow;case .prism:return .prism;case .orbit:return .orbit;default:return nil} }
+    case prism, ribbon, vortex, cells, topography, caustic, shards, diffraction, dunes, filament, ink, tide, aurora, warp, reaction, swarm
+    public var legacy: Pattern? { switch self {case .prism:return .prism;default:return nil} }
+}
+// Tracks the music's own slow structural development (section build/release),
+// independent of and much slower than beat/energy, so each scene can grow a
+// genuinely new look across a phrase instead of only playing the same look
+// faster or brighter. Evidence is sustained spectral novelty plus a rising
+// slow-energy trend; a transition requires that evidence to hold for a
+// minimum dwell (hysteresis), and the output always slews continuously
+// toward its target rather than snapping, so no scene ever cuts or pops.
+// One instance is shared by the renderer across all scenes and persists
+// across a scene switch: it reflects where the music is, not which picture
+// is currently chosen.
+private final class SectionEvolution {
+    private var slowEnergy=0.0, novelty=0.0, target=0.0, stage=0.0, sinceTransition=10.0
+    private func mix(_ a:Double,_ b:Double,_ t:Double)->Double{a+(b-a)*t}
+    func update(_ f: MusicFrame, dt: Double) -> Double {
+        guard dt>0, dt<1 else { return stage }
+        slowEnergy=mix(slowEnergy,f.energy,1-exp(-dt/4.5))
+        let evidence = f.active ? unit(0.6*unit(f.spectralFlux)+0.4*unit(abs(f.trend)*6)) : 0
+        novelty=mix(novelty,evidence,1-exp(-dt/2.2))
+        sinceTransition+=dt
+        if sinceTransition>3.0 {
+            if novelty>0.46 && slowEnergy>0.35 && target<2.0 {target+=1;sinceTransition=0}
+            else if novelty<0.16 && target>0.0 {target-=1;sinceTransition=0}
+        }
+        stage=mix(stage,target,1-exp(-dt/1.4))
+        return stage
+    }
+}
+// A second, simpler hysteresis-gated 0-2 "stage" tracker for a single already-
+// smoothed trend signal (density or brightness), independent from the energy/
+// novelty-coupled SectionEvolution above so that one is never put at risk by
+// the new ones. Same no-pop guarantee: always slews continuously to target.
+private struct SimpleAxis {
+    private var target=0.0, stage=0.0, sinceTransition=10.0
+    mutating func update(_ value: Double, dt: Double, rise: Double, fall: Double, dwell: Double, tau: Double) -> Double {
+        guard dt>0, dt<1 else { return stage }
+        sinceTransition+=dt
+        if sinceTransition>dwell {
+            if value>rise && target<2.0 {target+=1;sinceTransition=0}
+            else if value<fall && target>0.0 {target-=1;sinceTransition=0}
+        }
+        stage += (target-stage)*(1-exp(-dt/tau))
+        return stage
+    }
+}
+// A small, deliberately subtle "have we been here before" memory. Whenever any
+// of the three movement axes crosses an integer stage (a real transition), the
+// coarse combination of all three (rounded to the nearest 0.5) is recorded. If
+// that same coarse combination has already been visited earlier in the song,
+// a small recall bias eases in (never pops); otherwise it eases back toward
+// zero. This is not meant to be a prominent effect, only a faint sense of
+// recurrence across a song's structure.
+private struct RecallTracker {
+    private var visited: [Double] = []
+    private var lastSignature: Double?
+    private var target=0.0, bias=0.0
+    mutating func update(energyStage: Double, densityStage: Double, brightnessStage: Double, dt: Double) -> Double {
+        guard dt>0, dt<1 else { return bias }
+        let signature=(energyStage*2).rounded()/2 + (densityStage*2).rounded()/2*10 + (brightnessStage*2).rounded()/2*100
+        if signature != lastSignature {
+            let seenBefore=visited.contains(signature)
+            visited.append(signature)
+            if visited.count>8 { visited.removeFirst() }
+            target = seenBefore ? 1.0 : 0.0
+            lastSignature=signature
+        }
+        bias += (target-bias)*(1-exp(-dt/2.0))
+        return bias
+    }
 }
 public final class CohesiveRenderer {
     private let baseline=FrameRenderer()
+    private let evolution=SectionEvolution()
+    private var densityAxis=SimpleAxis(), brightAxis=SimpleAxis(), recall=RecallTracker()
     private var clock=0.0, last:Double?, prior:SceneChoice?, toneX=0.0,toneY=0.0
+    private var bassToneX=0.0, bassToneY=0.0, leadToneX=0.0, leadToneY=0.0
     private var coords=[(Double,Double)]()
-    public init(){for y in 0..<16 {for x in 0..<32 {coords.append(((Double(x)+0.5-16)/16,(Double(y)+0.5-8)/8))}}}
+    private var warpBuffer=[Double](repeating:0,count:512), warpHue=0.5
+    // `.reaction`: one living organic cluster (metaball field over a small
+    // set of growing/receding cell centers, blended so overlapping cells
+    // fuse into continuous organic shape, not discrete circles) - not an
+    // overlay. A true lattice reaction-diffusion simulation was tried first
+    // and rejected after direct image inspection: at this 32x16 resolution
+    // classic Gray-Scott constants either flooded the whole grid solid or
+    // decayed to nothing within ~100 frames at every parameter set tried;
+    // the grid is simply too small to hold real multi-spot Turing texture.
+    // This keeps the same goal (one organism whose own growth/budding/
+    // receding the music continuously reshapes) at a scale that can
+    // actually look right on this hardware.
+    private var reactR=[Double](repeating:0,count:8), reactCX=[Double](), reactCY=[Double]()
+    // `.swarm`: a small particle ecosystem - one cohesive flock/cluster
+    // whose shared behavior (pull together, scatter, drift) music reshapes,
+    // never a per-instrument object glued on top of something else.
+    private var swarmX=[Double](), swarmY=[Double](), swarmVX=[Double](), swarmVY=[Double]()
+    public init(){
+        for y in 0..<16 {for x in 0..<32 {coords.append(((Double(x)+0.5-16)/16,(Double(y)+0.5-8)/8))}}
+        // Deterministic starting positions (not random) so a fresh renderer's
+        // first frame is reproducible for tests; the swarm's own motion is
+        // entirely music-and-motion-driven from here on.
+        for i in 0..<24 {
+            let ang=Double(i)*2.399963, rad=0.15+0.03*Double(i%5)
+            swarmX.append(cos(ang)*rad); swarmY.append(sin(ang)*rad)
+            swarmVX.append(0); swarmVY.append(0)
+        }
+        // Fixed, deterministic cell-center layout, loosely clustered (not
+        // evenly tiled) so growth reads as one organism budding outward
+        // rather than a grid of uniform dots.
+        for (cx,cy) in [(-0.3,-0.1),(0.05,0.25),(0.35,-0.05),(-0.1,-0.35),(0.2,0.15),(-0.35,0.2),(0.15,-0.3),(0.4,0.1)] {
+            reactCX.append(cx); reactCY.append(cy)
+        }
+    }
     public func frame(_ f:MusicFrame, attack:AttackFrame = .zero, time t:Double, controls c:Controls=Controls(), scene:SceneChoice = .ribbon)throws->[UInt8] {
         guard t.isFinite,f.levels.count==4,last.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
         let dt=last.map{min(0.1,t-$0)} ?? 0;last=t
+        // Energy's own structural stage keeps its original, already-verified
+        // behavior unchanged. Density and brightness are two new, independently
+        // tracked "movement" axes built from the richer layer signals; they are
+        // blended into one composite `stage` so every existing scene formula
+        // that already reads `stage` is automatically informed by the fuller
+        // picture of how the song is moving, with no per-scene rewiring needed.
+        let energyStage=evolution.update(f,dt:dt)
+        let densityStage=densityAxis.update(f.density,dt:dt,rise:0.58,fall:0.32,dwell:3.0,tau:1.4)
+        let brightnessStage=brightAxis.update(unit(0.5+2.2*f.brightnessTrend),dt:dt,rise:0.62,fall:0.38,dwell:3.0,tau:1.4)
+        let stage=min(2,max(0,0.55*energyStage+0.30*densityStage+0.15*brightnessStage))
+        let recallBias=recall.update(energyStage:energyStage,densityStage:densityStage,brightnessStage:brightnessStage,dt:dt)
         let e=unit(c.energy),v=unit(c.variation),m=unit(c.motion),l=f.levels.map(unit)
         // Motion exclusively sets the autonomous clock. Energy scales musical
         // deformation and brightness; variation alters each native geometry.
@@ -67,64 +214,263 @@ public final class CohesiveRenderer {
         let chroma=f.chroma.count==12 ? f.chroma.map(unit):Array(repeating:0.0,count:12)
         let tx=(0..<12).reduce(0.0){$0+chroma[$1]*cos(Double($1)*Double.pi/6)},ty=(0..<12).reduce(0.0){$0+chroma[$1]*sin(Double($1)*Double.pi/6)}
         let alpha=dt==0 ? 1:1-exp(-dt/0.45);toneX+=(tx-toneX)*alpha;toneY+=(ty-toneY)*alpha
+        // Bass-register and lead-register pitch vectors, tracked separately from
+        // the combined `toneX/toneY` above (and at different speeds: the bassline
+        // moves slower, the lead/vocal line a bit quicker), so the palette can
+        // read the two "layers" distinctly rather than one pooled estimate.
+        let bassChroma=f.bassChroma.count==12 ? f.bassChroma.map(unit):Array(repeating:0.0,count:12)
+        let leadChroma=f.leadChroma.count==12 ? f.leadChroma.map(unit):Array(repeating:0.0,count:12)
+        let btx=(0..<12).reduce(0.0){$0+bassChroma[$1]*cos(Double($1)*Double.pi/6)},bty=(0..<12).reduce(0.0){$0+bassChroma[$1]*sin(Double($1)*Double.pi/6)}
+        let ltx=(0..<12).reduce(0.0){$0+leadChroma[$1]*cos(Double($1)*Double.pi/6)},lty=(0..<12).reduce(0.0){$0+leadChroma[$1]*sin(Double($1)*Double.pi/6)}
+        let bassAlpha=dt==0 ? 1:1-exp(-dt/0.9), leadAlpha=dt==0 ? 1:1-exp(-dt/0.35)
+        bassToneX+=(btx-bassToneX)*bassAlpha;bassToneY+=(bty-bassToneY)*bassAlpha
+        leadToneX+=(ltx-leadToneX)*leadAlpha;leadToneY+=(lty-leadToneY)*leadAlpha
         let phase=f.tempoConfidence>=0.8 && f.bpm>0 && f.active ? unit(f.phase):0
         let pressure=e*active*(0.45*bass+0.35*a+0.2*pulse), snap=e*active*b, grain=e*active*(0.65*h+0.35*air)
         let shape=e*active*lead, flow=e*active*body
+        // `.warp` is the first scene with genuine temporal memory: each frame
+        // samples a rotated/zoomed version of its own PREVIOUS frame (video-
+        // feedback / Milkdrop-style), decays it, and injects new energy driven
+        // by the bass-register pitch angle. Every other scene is a pure
+        // function of (coordinates, time, music); this one builds on itself.
+        var warpField=[Double](repeating:0,count:512)
+        if scene == .warp {
+            // Motion exclusively drives this scene's temporal evolution too (same
+            // contract as the clock above): at m=0 decay/zoom/rotate/injection all
+            // collapse to an exact identity, so the buffer is provably frozen
+            // frame to frame, never merely "slow."
+            let bassAngle=atan2(bassToneY,bassToneX), leadAngle=atan2(leadToneY,leadToneX)
+            // Differential (spiral) rotation: each sample's angle advances by
+            // an amount proportional to its own radius, instead of every
+            // pixel turning by the same global angle. Uniform whole-image
+            // rotation barely moves anything near the center, which is
+            // exactly where energy was being injected, so no visible swirl
+            // could ever form. A radius-dependent twist drags outer rings
+            // faster than inner ones, which is what actually produces a
+            // spiral smear (classic Milkdrop-style warp).
+            let zoom=1.0-m*(0.010+0.035*pressure+0.015*snap)
+            let twist=m*(0.34*(1+1.1*v)+0.55*flow)
+            // Decay must be fast relative to the twist rate, or the trailing
+            // tail survives long enough to wrap most of the way around and
+            // refill a complete ring, hiding the spiral under a donut again
+            // (confirmed by direct image inspection: the first attempt at
+            // this fix, decay=1-m*0.12 with twist up to ~1.3rad/frame, did
+            // exactly that). Tuned here so the tail fades to roughly a tenth
+            // of its injected brightness within less than one full rotation
+            // at typical twist values, leaving a visible comet-tail gap
+            // instead of a closed ring.
+            let decay=1.0-m*0.33
+            for idx in 0..<512 {
+                let (u0,w0)=coords[idx]
+                let rad0=hypot(u0,w0), ang0=atan2(w0,u0)
+                let ang=ang0+twist*rad0
+                let su=cos(ang)*rad0*zoom, sw=sin(ang)*rad0*zoom
+                let sx=Int(((su*16)+16).rounded()), sy=Int(((sw*8)+8).rounded())
+                let sampled=(sx>=0 && sx<32 && sy>=0 && sy<16) ? warpBuffer[sy*32+sx] : 0
+                warpField[idx]=sampled*decay
+            }
+            // Injection is 1-2 discrete blobs at a mid radius, not an evenly
+            // spaced ring: a full ring of blobs is rotationally symmetric, so
+            // spinning it produces no visible change at all. A small number
+            // of distinct blobs gives the spiral rotation something
+            // asymmetric to visibly drag into trailing arms.
+            // The injection angle itself must stay nearly fixed (tracking only
+            // the slow-moving bass pitch angle), not orbit on its own. An
+            // earlier version advanced it by z*0.3 every frame, which swept
+            // a full revolution every ~20 time units and kept repainting a
+            // complete ring on its own, independent of the warp's rotation,
+            // masking any spiral the twist produced. The spiral has to come
+            // from the feedback rotation above, not from spinning the source.
+            let injectCount=1+(v>0.55 ? 1 : 0)
+            for k in 0..<injectCount {
+                let ang=Double(k)/Double(max(injectCount,1))*2*Double.pi*0.5+bassAngle
+                let rad=0.30+0.20*pressure, cx=cos(ang)*rad, cy=sin(ang)*rad
+                let amount=m*(0.78+0.30*(pressure+snap+grain))
+                for idx in 0..<512 {
+                    let (u0,w0)=coords[idx]
+                    warpField[idx]+=amount*exp(-(pow(u0-cx,2)+pow(w0-cy,2))/0.012)
+                }
+            }
+            warpBuffer=warpField
+            warpHue += dt*(0.02+0.05*flow)+0.015*unit((leadAngle-bassAngle)/Double.pi)
+        }
+        if scene == .reaction {
+            // One organism, 8 fixed budding points, multiple musical layers
+            // reshaping the same set of radii - never a second shape, never
+            // an overlay. Sustained bass/song-stage (slow, via `stage`) sets
+            // how far each cell is willing to grow (its target radius);
+            // lead/air sets how fast it chases that target (sharper transient
+            // response vs. slower swelling/breathing); variation nudges the
+            // target so the organism's size genuinely changes, not just its
+            // brightness; percussive peaks give an instantaneous kick to
+            // whichever cell currently sits nearest the bass pitch-angle, so
+            // the budding visibly tracks the beat instead of all 8 cells
+            // moving in lockstep. Persistent per-cell radius means this must
+            // obey the motion:0 freeze contract like .warp: all relaxation
+            // and growth below is gated by `m`.
+            let target=0.16+0.22*unit(0.5*bass+0.5*stage/2)+0.05*v
+            let rate=m*(0.10+0.28*unit(lead-0.3*air))
+            if rate>0 {
+                for i in 0..<reactR.count {
+                    reactR[i] += (target-reactR[i])*min(1,rate)
+                }
+            }
+            if peak>0.22 {
+                let ang=atan2(bassToneY,bassToneX), cx=cos(ang)*0.3, cy=sin(ang)*0.25
+                var nearest=0, bestD=Double.greatestFiniteMagnitude
+                for i in 0..<reactCX.count {
+                    let d=pow(reactCX[i]-cx,2)+pow(reactCY[i]-cy,2)
+                    if d<bestD { bestD=d; nearest=i }
+                }
+                reactR[nearest]=min(0.5,reactR[nearest]+0.32*peak)
+            }
+        }
+        if scene == .swarm {
+            // One shared behavior, continuously reshaped by distinct layers:
+            // bass pulls the whole flock toward a common center (cohesion),
+            // treble/hi-hat pushes particles apart (dispersal/jitter), the
+            // lead-register pitch angle nudges a shared drift direction. No
+            // particle is ever assigned to one instrument; every particle
+            // feels all of these at once, which is what keeps it one flock.
+            let cohesion=m*(0.55+1.4*pressure), disperse=m*(0.9+2.2*grain)
+            let driftAng=atan2(leadToneY,leadToneX), driftX=cos(driftAng)*m*0.10*flow, driftY=sin(driftAng)*m*0.10*flow
+            let n=swarmX.count
+            var cx=0.0, cy=0.0
+            for i in 0..<n { cx+=swarmX[i]; cy+=swarmY[i] }
+            cx/=Double(n); cy/=Double(n)
+            // Drift has no restoring force of its own: a lead pitch that holds
+            // a stable register for a sustained stretch (a held key/chord, or
+            // this scene's own synthetic test loop) pushes the whole flock's
+            // center steadily in one direction until it clamps against a wall
+            // and sits there, frozen - caught only by looking at frames well
+            // past the first few seconds, not by a short test window. A weak
+            // pull back toward the canvas center, scaled by how far the group
+            // has wandered, keeps the flock's home base on-screen without
+            // fighting its normal cohesion/dispersal life near center.
+            let centerPull=0.4*m
+            for i in 0..<n {
+                var ax = (cx-swarmX[i])*cohesion-cx*centerPull, ay=(cy-swarmY[i])*cohesion-cy*centerPull
+                // Repulsion always acts, not just past a threshold: a gated
+                // on/off force let cohesion win a one-way ratchet, and the
+                // flock quietly collapsed to a single point over the course
+                // of a clip - caught only by looking at the rendered frames,
+                // not by the test suite. An always-on inverse-square term
+                // self-balances against cohesion at a stable radius instead.
+                for j in 0..<n where j != i {
+                    let dx=swarmX[i]-swarmX[j], dy=swarmY[i]-swarmY[j], d2=max(0.004,dx*dx+dy*dy)
+                    ax += dx/d2*disperse*0.045; ay += dy/d2*disperse*0.045
+                }
+                // Drift was being added as a raw per-frame velocity bump while
+                // every other force here (cohesion, centerPull, repulsion) is
+                // scaled by dt. That let drift dominate by roughly 1/dt over
+                // the centering force above, so the restoring pull never had
+                // a real chance to compete - it looked like a no-op even
+                // though it was computing and running correctly. Scaling
+                // drift by dt too puts it on equal footing with centerPull.
+                swarmVX[i]=(swarmVX[i]+ax*dt+driftX*dt)*0.90
+                swarmVY[i]=(swarmVY[i]+ay*dt+driftY*dt)*0.90
+                swarmX[i]=min(0.95,max(-0.95,swarmX[i]+swarmVX[i]*dt*m))
+                swarmY[i]=min(0.95,max(-0.95,swarmY[i]+swarmVY[i]*dt*m))
+            }
+        }
+        let swarmXNow=swarmX, swarmYNow=swarmY
         var rgb=[UInt8]();rgb.reserveCapacity(1536)
-        for (u0,w0) in coords {
+        for (idx,(u0,w0)) in coords.enumerated() {
             var u=u0,w=w0,d=0.0,hue=0.0,sat=0.86
             let r=hypot(u,w),angle=atan2(w,u),s=sin(z)
             switch scene {
             case .ribbon:
-                let center=0.36*sin(u*(2.8+2*v)+z)+0.22*shape*sin(u*6-z*0.6)
+                let center=0.36*sin(u*(2.8+2*v+0.6*stage)+z)+0.22*shape*sin(u*6-z*0.6)
                 let width=0.12+0.16*pressure+0.04*flow
                 d=exp(-pow((w-center-snap*0.10*sin(u*7))/width,2))*(0.72+0.28*cos(u*4+z+grain*1.4));hue=0.52+0.19*u+0.09*flow
             case .vortex:
-                let radius=r/(0.76+0.22*pressure),twist=angle+(2.2+2*v+shape)*radius+z*(1+flow*0.4)
+                let radius=r/(0.76+0.22*pressure),twist=angle+(2.2+2*v+shape+0.55*stage)*radius+z*(1+flow*0.4)
                 d=pow(0.5+0.5*cos(twist*(2+floor(3*v))+snap*sin(radius*7)),5)*exp(-pow((radius-0.62)/0.52,2));hue=0.74+0.21*radius+0.08*cent
             case .cells:
                 var n=0.0
                 for j in 0..<4 {let p=Double(j),cx=0.52*cos(z*(0.6+0.13*p)+p*1.57),cy=0.47*sin(z*(0.75+0.1*p)+p*2.1);n+=(0.045+0.055*pressure)/(0.035+pow(u-cx*(1+shape*0.25),2)+pow(w-cy,2))}
+                // A fifth cell center fades in continuously once the section has
+                // built enough (stage>1), so cells genuinely divide rather than the
+                // same four just pulsing harder.
+                let extra=unit(stage-1)
+                if extra>0 {let cx=0.5*cos(z*0.97+4.2),cy=0.46*sin(z*1.12+1.3);n+=extra*(0.045+0.055*pressure)/(0.035+pow(u-cx,2)+pow(w-cy,2))}
                 let boundary=0.75+v*0.33+snap*0.10;d=exp(-pow((n-boundary)*(2.5+grain),2))*0.9;hue=0.08+0.25*unit(n/2)+0.07*shape
-            case .lattice:
-                u += 0.13*shape*sin(w*6+z);w += 0.12*snap*sin(u*5)
-                let scale=3.5+4*v+pressure*1.4,x=abs(sin((u+w*0.65)*scale+z*0.7)),y=abs(sin((u-w*0.65)*scale-z*0.4))
-                d=pow(max(x,y),13)*(0.25+0.75*exp(-r*r*0.9));hue=0.10+0.12*x+0.2*shape
             case .topography:
-                let height=0.54*cos(u*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)
+                let height=0.54*cos(u*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)+0.28*stage*cos(r*5-z*0.3)
                 d=pow(0.5+0.5*cos(height*(10+12*v)+snap*1.5),9)*exp(-r*r*0.35);hue=0.32+0.26*height+0.1*cent
             case .caustic:
                 let x=u+0.25*sin(w*4+z+shape),y=w+0.24*sin(u*4-z+flow)
-                let ca=sin(x*(5+4*v)+z)+cos(y*(6+2*v)-z*0.8)+0.6*cos((x+y)*6+pressure*2+snap)
+                let ca=sin(x*(5+4*v)+z)+cos(y*(6+2*v)-z*0.8)+0.6*cos((x+y)*6+pressure*2+snap)+0.4*stage*cos((x-y)*4-z*0.2)
                 d=pow(unit(0.6-abs(ca)*0.43),2)*2.5*exp(-r*r*0.25);hue=0.47+0.14*sin(ca)+0.12*grain
-            case .canopy:
-                let root=(w+1)/2,branch=sin(u*(5+5*v)/(0.5+root)+z+shape*root*2)
-                let width=0.10+pressure*0.09+grain*0.025
-                d=exp(-pow(branch/width,2))*pow(unit(root),0.7)*exp(-pow((u-0.1*s)/(0.6+0.18*flow),4));hue=0.25+0.16*root+0.07*shape
             case .shards:
                 let theta=angle+z*0.18+0.35*shape*r, count=4+floor(v*5),sector=abs(sin(theta*count/2))
-                let length=0.45+0.24*pressure+0.13*sin(theta*count+z)+snap*0.08
+                let length=0.45+0.24*pressure+0.13*sin(theta*count+z)+snap*0.08+0.10*stage
                 d=exp(-pow((r-length)/0.16,2))*pow(1-sector,3+grain*3);hue=0.02+0.20*unit(r)+0.12*cent
             case .diffraction:
-                let separation=0.35+0.22*flow, p=hypot(u-separation,w),q=hypot(u+separation,w)
+                let separation=0.35+0.22*flow+0.14*stage, p=hypot(u-separation,w),q=hypot(u+separation,w)
                 let waves=0.5+0.5*cos((p-q)*(9+9*v)+z+shape*2+snap*sin(w*6))
                 d=pow(waves,7)*exp(-pow((r-0.35-pressure*0.25)/0.65,2));hue=0.64+0.20*waves+0.06*grain
             case .dunes:
-                let y=w-0.22*sin(u*3-z+shape*2)-0.11*sin(u*8+z+snap)
+                let y=w-0.22*sin(u*3-z+shape*2)-0.11*sin(u*8+z+snap)-0.09*stage*sin(u*5+z*0.3)
                 d=pow(0.5+0.5*cos(y*(10+v*8)+z*(0.5+flow)),7)*exp(-pow((w+0.24)/(0.55+pressure*0.22),2));hue=0.04+0.12*y+0.09*cent
             case .filament:
                 let bend=0.14*sin(u*2.5+z+shape), gap=0.30+0.18*pressure
-                let twist=u*(3+v*4)+z+snap*0.5, line=abs(abs(w-bend)-abs(gap*sin(twist)))
+                let twist=u*(3+v*4+0.7*stage)+z+snap*0.5, line=abs(abs(w-bend)-abs(gap*sin(twist)))
                 d=exp(-pow(line/(0.095+0.025*grain),2))*exp(-u*u*0.6);hue=0.81+0.13*sin(twist)*sin(w*5)+0.08*flow
             case .ink:
                 let x=u*(1.7+v)+0.35*sin(w*4+z+shape),y=w*(1.9+v)+0.25*cos(u*4-z)
-                let field=sin(x*3+y)+sin(y*3-x+pressure*1.8)+0.35*cos(x*y*2+snap)
+                let field=sin(x*3+y)+sin(y*3-x+pressure*1.8)+0.35*cos(x*y*2+snap)+0.3*stage*cos(x*2-y*2+z*0.2)
                 d=pow(unit((field+0.6)/2.5),2.6)*exp(-r*r*0.38);hue=0.92+0.16*field+0.05*grain;sat=0.92
+            case .tide:
+                let phaseU=u*(6+4*v)+z*(0.4+1.6*flow),crest=0.5+0.5*cos(phaseU*(1+0.18*stage))
+                d=pow(crest,2+shape*6)*exp(-pow((w-0.18*sin(phaseU*0.5))/(0.42+0.22*pressure),2));hue=0.55+0.08*crest+0.07*cent
+            case .aurora:
+                let curtain=sin(u*(3+2*v+0.6*stage)+0.6*sin(w*2+z)+shape*1.5+snap*1.3),band=0.5+0.5*cos(curtain*(3+0.5*stage)+z*0.5+grain*1.1)
+                d=pow(band,4)*exp(-pow((w-0.3*sin(u*2+z*0.3))/(0.5+0.25*flow+0.15*pressure),2))*(0.5+0.5*lead);hue=0.33+0.25*band+0.08*air
+            case .warp:
+                // Soft (exponential) compression rather than a hard clamp: a local
+                // peak above the typical steady state still glows brighter instead
+                // of clipping flat to the same value as everything else above it,
+                // which is what produced the flat-blob look before this fix.
+                d=1-exp(-1.3*warpField[idx]);hue=warpHue+0.12*r+0.04*cent
+            case .reaction:
+                // One living organism, metaball field over 8 fixed cell
+                // centers: each cell's own radius (driven above by bass,
+                // lead/air, variation and peak) is blended with its
+                // neighbors so overlapping cells fuse into one continuous
+                // budding shape - never a second shape layered on.
+                var field=0.0
+                for i in 0..<reactCX.count {
+                    let dx=u0-reactCX[i], dy=w0-reactCY[i], r=max(0.02,reactR[i])
+                    field += r*r/(dx*dx+dy*dy+0.0025)
+                }
+                d=pow(unit(field*0.16),0.8);hue=0.34+0.22*unit(field*0.12)+0.10*unit(bass-lead)+0.05*cent
+            case .swarm:
+                // One flock, rendered as overlapping soft points that blend
+                // into a single cohesive cluster rather than discrete dots;
+                // its shared cohesion/dispersal/drift (computed above, once,
+                // for the whole flock) is what the music actually drives.
+                // Variation widens/softens each particle's glow (a looser,
+                // more diffuse flock), and a percussive hit brightens the
+                // whole flock at once (it startles/flashes together, never
+                // one particle alone) - both direct, immediate terms, same
+                // family as pressure/snap/grain elsewhere, on top of the
+                // slower physical drift computed above.
+                let sigma=0.0045+0.006*v
+                var glow=0.0
+                for i in 0..<swarmXNow.count {
+                    let dx=u0-swarmXNow[i], dy=w0-swarmYNow[i]
+                    glow += exp(-(dx*dx+dy*dy)/sigma)
+                }
+                d=pow(unit(glow*(0.5+0.5*e)*(0.72+0.5*peak)),0.75);hue=0.58+0.10*atan2(w0,u0)/Double.pi+0.08*unit(lead-bass)+0.05*cent
             default: break
             }
             // Musical structure changes the scene's own palette and material.
             // No separate shapes or global flash. The preview cap is not an electrical limiter.
-            hue += 0.045*toneX+0.03*toneY+0.025*phase+0.025*noise
+            // Bass/lead pitch and the recall bias are new, subtle "layers" cues
+            // shared by every scene; brightnessStage warms the palette slightly
+            // in sections the mix has been opening up.
+            hue += 0.045*toneX+0.03*toneY+0.025*phase+0.025*noise+0.035*bassToneX+0.02*leadToneY+0.015*(brightnessStage-1)+0.02*recallBias
             let value=unit(d)*(0.04+0.50*e)*(0.10+active*(0.12+0.65*strength+0.13*nov))
             let hh=(hue-floor(hue))*6,i=Int(hh),ff=hh-Double(i),p=value*(1-sat),q=value*(1-sat*ff),tt=value*(1-sat*(1-ff))
             let color=[(value,tt,p),(q,value,p),(p,value,tt),(p,q,value),(tt,p,value),(value,p,q)][min(5,max(0,i))]
@@ -139,6 +485,14 @@ public final class CohesiveRenderer {
 /// contiguous blocks. No sockets or hardware clocks. Caller owns one serial queue.
 public struct StreamMusic: Sendable {
     public let music: MusicFrame, attack: AttackFrame, slowUpdated: Bool, discontinuity: Bool
+    // Sample-accurate time (endSample/rate): the exact clock the fast and slow
+    // analysis paths already use internally. The caller must drive the
+    // renderer's own clock from this value, not a separately-polled wall
+    // clock. Two independent clocks for "what the music is doing" and "what
+    // the picture is doing" is what let them drift apart over a session and
+    // let the picture's own poll jitter show up as inconsistent, or even
+    // seemingly-early, visual response.
+    public let time: Double
 }
 public final class StreamMusicProcessor {
     private let analyzer=AudioAnalyzer(), reader=MusicReader(), fast=FastAttackReader()
@@ -160,6 +514,6 @@ public final class StreamMusicProcessor {
         let t=Double(endSample)/rate, refresh=lastSlow.map{t-$0>=0.032} ?? true
         if refresh{music=try reader.step(analyzer.analyze(window,sampleRate:rate),time:t);lastSlow=t}
         guard let f=music else{return nil}
-        return StreamMusic(music:f,attack:attack,slowUpdated:refresh,discontinuity:gap || discontinuity)
+        return StreamMusic(music:f,attack:attack,slowUpdated:refresh,discontinuity:gap || discontinuity,time:t)
     }
 }

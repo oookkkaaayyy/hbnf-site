@@ -1,12 +1,13 @@
 name: Layout guard
 # Fails the PR when any page overlaps, clips, overflows, is cut off, or has tiny/touching controls (see scripts/layout_guard/README.md).
-# Minutes control (2026-11-25, free allowance of $12 per month was exhausted): runs once when a non-draft PR is opened, reopened or marked ready,
-# or when the label `guard` is added (re-run after fixes). It does NOT run on every push. Docs and data changes skip the browser steps.
-# Between runs use the local guard: npm run guard:layout (the pre-push hook does this on the Mac).
+# Manual-dispatch only (2026-12-09): the Nov-25 path/draft gating below cut the
+# count of runs but not the recurring exhaustion of the $12/month account-wide
+# Actions allowance (shared across every private repo Andrew owns); this was
+# the second-largest line item after memory-check.yml. The real gate is
+# `npm run guard:layout` locally (the pre-push hook already runs it on the
+# Mac). Trigger this manually (Actions tab or `gh workflow run`) when a
+# hosted, from-clean-checkout confirmation is specifically wanted.
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, reopened, ready_for_review, labeled]
   workflow_dispatch:
 concurrency:
   group: layout-guard-${{ github.ref }}

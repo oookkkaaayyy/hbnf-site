@@ -8,6 +8,7 @@
 - Do not push blockers onto him; find a way to enable yourself (browsers, connectors, computer control). Standing permission: terminal and computer control on his Mac for this work.
 - Do not ask him for facts retrievable from Drive, GitHub, Supabase, Cloudflare or this folder. He is a layman for the stack: any manual step needs click-by-click instructions matching his real screen; describe hardware by color and place.
 - Do not decide personal things for him (e.g. telling him to go to bed).
+- NONNEGOTIABLE (Andrew 2026-12-08): communicate in plain layman's terms, not technical jargon; every update must be actionable, stating any manual steps he needs to take.
 
 ## Standing approvals
 - Blanket approval (2026-11-11): on this work, expand scope and proceed to completion; assume recommendations are approved; provided no added cost and no external communication.
@@ -15,6 +16,26 @@
 - Still required: no added monthly cost (no Supabase Pro etc.), no external communication, no buying hardware he has not approved, no data deletion by any automated action unless deletion is the actual intent (updating scores or tags).
 
 - Chat length (2026-11-23): Andrew will not start new chats on his own for fear of losing work. Chats must monitor their own length, do the full handoff audit themselves, and then prompt him with a ready new-chat prompt (HANDOFF_PROTOCOL.md). Codex via GitHub issues and PRs is approved as a partner (same access as Claude); no copy-paste courier role for Andrew.
+
+## Deploys (updated 2026-12-09, supersedes the 2026-12-08 Mac-terminal-only rule below for the method, not the reasoning)
+- PERMANENT, EXPLICIT APPROVAL (Andrew 2026-12-09 00:52 PT): Claude may deploy hbnf directly through the Cloudflare API (the Cloudflare_API MCP connection, already authenticated as his account, not a session-scoped token) without routing through his Mac terminal or asking him to run a command. This was tested live in this session: the connection can read the worker's full script, bindings and secrets (`GET /accounts/{account}/workers/scripts/hbnf/settings`), and can PUT a new version the same way `wrangler deploy` does (multipart upload to `/accounts/{account}/workers/scripts/{name}`, metadata + bindings + modules). Use this going forward for hbnf, hbnf-edge, hbnf-arcade, hbnf-oneoff and any other worker in this account, in place of asking Andrew to run wrangler.
+- Before using this path for a real deploy: GET the current script settings first and diff bindings/secrets against what the new upload would send, so a deploy never silently drops a secret or binding that isn't in the local source tree (secrets in particular are write-only and will not round-trip through a GET of the worker content).
+- This does not change the GitHub Actions ban below, which is about Actions-minutes quota, not deploy safety; the new approval is for the Cloudflare API MCP path, never for re-enabling or triggering `.github/workflows/deploy.yml`.
+- Still log every such deploy in LEDGER.md with the new Version ID and a rollback Version ID, the same as a terminal deploy, in the same session it happens.
+- Still run the layout guard and whatever test suite applies before a UI-affecting deploy, exactly as before; this approval removes the terminal step, not the verification steps.
+
+## Deploys, original rule (Andrew 2026-12-08, reasoning stands)
+- GitHub Actions is BANNED as a deploy path for hbnf-site. Never run it, trigger it, or recommend it for shipping a change, even as a fallback. Andrew is constantly hitting GitHub Actions usage limits; any Actions run for deploy purposes burns quota he does not have to spare.
+
+## GitHub Actions quota (2026-12-09, corrects prior "outage" diagnosis)
+- Confirmed via github.com/settings/billing: this is GitHub Free, personal account, no payment method. The $12/month included Actions compute is pooled account-wide across EVERY private repo Andrew owns (hbnf-site, good-work, hbnf-disc-dye-preview, hbnf-w1-qualification), not per-repo. hbnf-site's own CI (memory-check.yml on every PR, layout-guard.yml's Playwright matrix) was consuming nearly the entire pool well before each monthly reset, so every repo's Actions went dark for most of each cycle. Prior sessions mischaracterized the resulting instant 0-steps failures as a GitHub infrastructure outage; it was quota exhaustion, by design (no payment method means no overage, so Actions just stops running until reset, same as documented 2026-11-25/12-03).
+- Fix applied 2026-12-09: both memory-check.yml and layout-guard.yml converted to workflow_dispatch-only (no automatic PR trigger). The actual gate is running `node scripts/memory_check.cjs <base> HEAD` and `npm run guard:layout` locally before every merge, which every session already does and must keep doing; GitHub-hosted runs are now opt-in only, for when a from-clean-checkout hosted confirmation is specifically wanted. This applies the same pattern repo-wide and should be mirrored in good-work, hbnf-disc-dye-preview and hbnf-w1-qualification if/when they grow their own PR-triggered workflows.
+- A PR showing no checks at all (not red, just absent) is now normal and not a sign anything is broken.
+- local-roots is already public, which makes GitHub Actions on it free and unmetered regardless of plan; it only shows up in the billing usage as a minor Codespaces/other-product line, not Actions.
+- DECIDED AND EXECUTED (Andrew 2026-12-09, explicit approval "make any/all Github things public if that resolves the actions limit issue"): hbnf-site, good-work, hbnf-disc-dye-preview and hbnf-w1-qualification were all flipped to public via GitHub Settings -> Danger Zone, after a precautionary secret scan of each (clean: no committed credentials, keys, or real env files). All four repos Andrew owns are now public, so the entire shared Actions-minutes pool problem is permanently closed at zero added cost: every repo's Actions are now unmetered regardless of plan. This is no longer an open decision; do not re-raise repo visibility as a pending choice.
+- `wrangler deploy` run directly from Andrew's Mac, using the Mac's own authenticated Wrangler setup, remains a sanctioned method; it is simply no longer the only one (see above).
+- `.github/workflows/deploy.yml` exists in this repo but is workflow_dispatch-only and must stay that way. Do not change it to run on push, and do not invoke it manually.
+- Before any deploy by any method: verify the config (wrangler.jsonc, or the bindings/settings read from the Cloudflare API) targets the real worker name, the real current source file, and the real assets directory; a stale or misconfigured config is the actual risk, not the deploy method itself.
 
 ## Public surfaces (nonnegotiable)
 - No explanatory sentences, summaries, taglines, how-it-works blurbs, helper captions or instructional filler on any public site, tool, page or brand material. Data and short factual labels only. Violation risks him cancelling.
