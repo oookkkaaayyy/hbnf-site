@@ -70,10 +70,10 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Elite build base mismatch: g102_s57 has 361 dirty/untracked paths, not frozen. Pinned candidate overflowed IRAM by 5956 bytes; unchanged g164 overflowed by 5236 bytes. Recover exact g164 build base first. Detail in mc_v3/firmware_g165_pause/BUILD.md.
 - Targeted pause tests: state 7/7, Elite contract 6/6, GameBridge/Arcade checks PASS. Physical acceptance remains; do not claim verified from host tests.
 - Cold-start handoff + 214-commit index: CLAUDE_HANDOFF_CART_20261207.md, handoffs/NEXT_SESSION.md, handoffs/MAIN_CHANGE_INDEX_20261204_07.md; older chronology CART_CONTROLLER_HANDOFF_20261207.md.
-- Music v0.3 #756 rebase: resolved append-only conflict in DECISIONS.md/SESSION_LOG.md vs main, main-first then branch appended, per memory_check.cjs. LEDGER recompacted after (full content LEDGER_ARCHIVE_20261209.md).
-- Music v0.3 phone install DONE 2026-12-09: rebuilt in Xcode, signed with Andrew's personal team, ran live on his iPhone. Superseded by v0.4 install below.
-- Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG): band-split bass/lead chroma, density/brightness axes blended into shared `stage`, new scene `.warp` (cross-frame feedback, motion-gated freeze). 30/30 tests. Installed on phone 2026-12-09 (post #783, `.reaction`/`.swarm` roster) via Xcode, Andrew confirmed. Real-music A/B still pending.
+- Music v0.3 #756 DONE 2026-12-09 (Xcode, iPhone), superseded by v0.4 below. Full narrative LEDGER_ARCHIVE_20261209.md.
+- Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG): band-split chroma, density/brightness axes, new scene `.warp`. 30/30 tests. Installed on phone (post #783 roster) via Xcode, Andrew confirmed. Real-music A/B still pending.
 - Music #781-783: .warp fixed, 7 redundant scenes cut, .bars/.sparks reverted (owner preference), .reaction/.swarm added; 16 scenes, 30/30 tests, #783 merged 1bc5db9. Full narrative in LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md.
+- `.swarm` second bug, found via new independent Linux-toolchain self-review (no Mac/Xcode): drift was added to velocity with no dt scaling while other forces were, so it dominated and walked the flock into a wall over a full clip (invisible to a short window). Fixed by scaling drift by dt too. PR #797 MERGED. 30/30 tests, re-verified via time-strip.
 ### Rollbacks
 - GameBridge r3/r2/stable-seq rollback binaries/hashes: mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/ (full set).
 - Music v0.3 #756 rollback: revert squash merge commit f2b8cd9 on main.
