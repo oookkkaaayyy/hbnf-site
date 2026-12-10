@@ -20,7 +20,7 @@
 - Six untracked, unreviewed scratch files sit in the Mac/sandbox clone of `oookkkaaayyy/hbnf-site` (arcade/pause/wind test scripts, listed in `WHERE_THINGS_ARE.md` 2026-12-10 entry). Not from this session, left uncommitted deliberately rather than landed blind. Review and either commit via a real PR or delete before starting related work.
 
 ## Ordered open items
-1. **Andrew wants ALL cart devices remotely flashable**, not just Elite (now also GameBridge, done 12-10 ~22:43 PT via generalized `hbnf_fw2.lua`). Still open: SP803E (unconfirmed whether it has any custom-firmware path at all, vs. being a locked commercial controller only ever sent settings - check before promising anything) and the Opal itself (flagged higher-risk: a bad self-update could cut off the very remote channel used to fix it; needs a specific safety plan with real rollback, not a quiet build). See opal/README.md.
+1. **Andrew wants ALL cart devices remotely flashable**, not just Elite (now also GameBridge, done 12-10 ~22:43 PT via generalized `hbnf_fw2.lua`). SP803E checked 12-10 ~23:10 PT: currently OFFLINE on the cart network (likely just unpowered), but its existing config vocabulary strongly suggests it's already WLED like Elite - re-check `/json/info` once it's powered to confirm, then build its OTA path the same way as GameBridge. Opal self-update: safety plan given to Andrew 12-10 ~23:10 PT (script/service updates on the Opal are already safely remote today; a full OS/sysupgrade flash is high-risk and should stay a physically-attended, owner-scheduled operation, not automated). See opal/README.md and WHERE_THINGS_ARE.md 12-10 ~23:10 PT entry.
 2. **Pause during games** — Elite candidate now links clean (see above); still needs GameBridge r4 integration, an OTA flash, install under rollback protection, and one physical acceptance pass before it's usable.
 3. **Brightness-step and scene-cycle controller buttons** — approved with constraints (brightness: few buttons; scene-cycle: not D-pad). Not designed or built yet.
 4. **Confirm the remote-OTA flash works over hotspot/cellular backhaul specifically** for both Elite and GameBridge now, not just home Wi-Fi.
@@ -28,7 +28,7 @@
 6. **Untracked scratch files** (above) — review/commit/delete before next pause or arcade work in that clone.
 7. **Andrew's Mac is nearly out of disk** (was 381MB free, now ~1.7GB after this session freed its own build output) — worth telling him; no further cleanup attempted without his say on what else is safe to remove.
 
-Resolved 12-10: agent-watchdog cron install, a real bug in that same watchdog's threshold (was falsely restarting hbnf-agent every ~5min all night - fixed), the Elite pause build-base mismatch, and GameBridge remote flashing. Detail in LEDGER.md, WHERE_THINGS_ARE.md, opal/README.md.
+Resolved 12-10: agent-watchdog cron install, a real bug in that same watchdog's threshold (was falsely restarting hbnf-agent every ~5min all night - fixed), the Elite pause build-base mismatch, GameBridge remote flashing, and the SP803E check + Opal safety plan (see item 1). Detail in LEDGER.md, WHERE_THINGS_ARE.md, opal/README.md.
 
 ## Gotchas learned this session, not elsewhere in DECISIONS/INVENTORY
 - `cart-shortcuts.js`'s relative `/gb/s` fetch only works if something proxies GameBridge's HTTP server into the Mission Control page's origin — there is no such proxy today. Don't assume "the browser file is there" means "the feature works."
