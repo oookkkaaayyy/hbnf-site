@@ -1,4 +1,8 @@
-# Next session: Cart Arcade pause build and physical acceptance
+# Next session: Cart continuity (latest December 9 checkpoint)
+
+**READ FIRST:** [CART_GB10_SHORTCUTS_20261209.md](CART_GB10_SHORTCUTS_20261209.md), then current LEDGER. The controller was updated to gb10-rearm-scan-shortcuts-r1 on Dec9; the older r3 and Dec7 Opal instructions below are HISTORICAL ONLY, not current install authority. Claude's Dec9 16:15 Opal repair supersedes earlier config recommendations. No flash or reset without verifying actual latest live source. X/Y UI pending; lighting accepted. Recover actual Mac binaries/build report into private Drive before subsequent firmware changes.
+
+## Historical December 7 handoff (do not execute blindly)
 
 Updated 2026-12-07 PT. PR #750 is merged to main as `6022c7683b5b100df1fd68b8fe3206863528d016`; required PROJECT_MEMORY and Layout guard checks passed. Continue from `PROJECT_MEMORY/CLAUDE_HANDOFF_CART_20261207.md`; use `PROJECT_MEMORY/LEDGER.md` as live-state authority and the exact 4-day commit/path index `PROJECT_MEMORY/handoffs/MAIN_CHANGE_INDEX_20261204_07.md` for other work. Do not re-run completed investigations or redo released work.
 

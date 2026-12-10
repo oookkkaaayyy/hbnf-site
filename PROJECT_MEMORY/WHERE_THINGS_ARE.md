@@ -213,3 +213,5 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | Music Mac staged project | `/Users/andrew/HBNF-iPhone-Live/native/iOS/PhoneLive.xcodeproj` | Owner-reported unsigned SDK build via helper; no current direct Mac access from ChatGPT, use exact Git source if local path differs. |
 | Throw v0.6 capture app + v0.4 measurement pipeline | main `28b50925e093c68dd969c71866a5f1b22a91ed5f`, `mc_v3/throw_analysis/` | README, native/ios_app, four test suites and evidence. #758 / #746; no installed version. |
 | Launch and recovery instructions | `PROJECT_MEMORY/handoffs/CART_NEW_LANES_20261207.md` | Read latest section first; no prior chat or attachment required. |
+
+- 2026-12-09 Cart controller installed gb10-rearm-scan-shortcuts-r1: handoffs/CART_GB10_SHORTCUTS_20261209.md points to private checksum-verified Drive ZIP (file ID 1iXVglFurfp1BptBtl71xia0Q324BullU) and README (ID 1NGDPU73lPhLwz90N6GQvvtF-KrtwwOoO), source manifests, actual Mac binary paths/hashes, historical build failure and successful recipe dependencies. Older r3 artifacts retained as history only.
