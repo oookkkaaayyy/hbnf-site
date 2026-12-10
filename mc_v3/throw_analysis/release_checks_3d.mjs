@@ -12,11 +12,26 @@
 //
 // AXIS CONVENTION: Apple's docs describe the origin as root-relative but do
 // not spell out which axis is "up". Inferred from the real sample data itself
-// (not assumed): hips sit near y=0, the head is at positive y, the ankles are
-// strongly negative y -> y is vertical. x/z form the horizontal (transverse)
-// plane. This inference should be re-checked against a second real clip
-// (ideally one with the player at a different orientation to the camera)
-// before being treated as certain across all capture angles.
+// (not assumed): hips sit near y=0, the ankles are strongly negative y ->
+// y is vertical (feet-down). x/z form the horizontal (transverse) plane.
+// CONFIRMED 2026-12-09 against a second real clip, shot from a materially
+// different outdoor camera angle/distance than the original indoor clip
+// (clip_1778965480, 359 raw frames / 311 with a detected person): hip y
+// stayed pinned near 0 and both ankles sat consistently ~-0.46 to -0.17
+// across all 311 frames, matching the original clip's pattern exactly.
+// rotationState3D/wristStability3D below only use the horizontal (x,z)
+// plane or a sign-agnostic 3D vector angle, so this convention was never
+// load-bearing for either check's current math; it matters for any future
+// check that reasons about vertical direction directly.
+// OBSERVATION (not yet understood, does not affect current checks): in the
+// same confirmation clip, human_center_head_3D sat *below* human_center_
+// shoulder_3D in y on all 311 frames (head mean y=0.107, shoulder mean
+// y=0.274 - a stable ~0.17 gap, not dynamic posture). Neither check here
+// reads head/top_head joints, so this doesn't block anything today, but
+// flag it before any future check uses those two joints together.
+// A third real clip (clip_1773796714) was also run but returned a person
+// in only 2 of 180 frames (camera too far/small in frame for Vision's
+// detector) - too sparse to use for confirmation either way.
 
 const pt3 = p => p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z);
 const withheld = reason => ({ status: "withheld", reason, value: null });
