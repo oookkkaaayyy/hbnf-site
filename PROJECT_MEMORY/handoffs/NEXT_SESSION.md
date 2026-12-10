@@ -18,12 +18,13 @@
 - Six untracked, unreviewed scratch files sit in the Mac/sandbox clone of `oookkkaaayyy/hbnf-site` (arcade/pause/wind test scripts, listed in `WHERE_THINGS_ARE.md` 2026-12-10 entry). Not from this session, left uncommitted deliberately rather than landed blind. Review and either commit via a real PR or delete before starting related work.
 
 ## Ordered open items
-1. **Ask Andrew to approve the agent-watchdog cron line** (one `crontab` edit on the Opal, script already written and staged, see above) — this is a direct ask, not something to work around.
-2. **Pause during games** — approved and wanted (12-10 21:26 PT). Blocked on the Elite build-base mismatch below; recover the exact g164 build base before any pause candidate can link without IRAM overflow.
-3. **Brightness-step and scene-cycle controller buttons** — approved with constraints (brightness: few buttons; scene-cycle: not D-pad). Not designed or built yet.
-4. **Confirm the remote-OTA flash works over hotspot/cellular backhaul specifically**, not just home Wi-Fi (the one unverified dimension of an otherwise-proven pipeline).
-5. **Physical acceptance session, next time Andrew is at the cart** (~30-45 min): confirm the Opal captive-portal fix holds (silent join, no Log In sheet), confirm the Cart tray now loads for real on the iPad, X/Y press test, pause-candidate questions below once built, Opal sustained/failover check, aux controller re-pairing durability.
-6. **Untracked scratch files** (above) — review/commit/delete before next pause or arcade work in that clone.
+1. **Pause during games** — approved and wanted (12-10 21:26 PT). Blocked on the Elite build-base mismatch below; recover the exact g164 build base before any pause candidate can link without IRAM overflow.
+2. **Brightness-step and scene-cycle controller buttons** — approved with constraints (brightness: few buttons; scene-cycle: not D-pad). Not designed or built yet.
+3. **Confirm the remote-OTA flash works over hotspot/cellular backhaul specifically**, not just home Wi-Fi (the one unverified dimension of an otherwise-proven pipeline).
+4. **Physical acceptance session, next time Andrew is at the cart** (~30-45 min): confirm the Opal captive-portal fix holds (silent join, no Log In sheet), confirm the Cart tray now loads for real on the iPad, X/Y press test, pause-candidate questions below once built, Opal sustained/failover check, aux controller re-pairing durability.
+5. **Untracked scratch files** (above) — review/commit/delete before next pause or arcade work in that clone.
+
+Resolved 12-10 ~22:15 PT: agent-watchdog cron line was approved by Andrew ("Yes, install. And proceed with all other scoped work.") and installed on the Opal. First run was clean (no false restart, both agents healthy). See LEDGER.md A2/A3 bullet and WHERE_THINGS_ARE.md 12-10 entry.
 
 ## Gotchas learned this session, not elsewhere in DECISIONS/INVENTORY
 - `cart-shortcuts.js`'s relative `/gb/s` fetch only works if something proxies GameBridge's HTTP server into the Mission Control page's origin — there is no such proxy today. Don't assume "the browser file is there" means "the feature works."
