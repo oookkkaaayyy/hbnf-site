@@ -157,3 +157,78 @@ export function runReleaseChecks3D(frames3D, release) {
     rotationStateAtRelease3D: rotationState3D(frames3D, release),
   };
 }
+
+// Candidate release-TIME estimator (not a form check). Does not require any
+// 2D disc or wrist tracking (core.mjs's releaseCandidate) or Apple Vision 2D
+// joints - only the 3D joints already produced by PoseExtractCLI's `3d` mode,
+// so it runs on any clip that already has a pose3d_*.json. Heuristic basis:
+// peak hand (wrist) speed as a proxy for release is a standard throwing-
+// biomechanics signal (the hand reaches its highest linear speed at or near
+// release in most overhand/sidearm throwing motions), not a measurement of
+// the disc leaving the hand itself. NEVER ground-truth validated here - no
+// clip run through this function has a confirmed true release timestamp to
+// check against (TechDisc exports in hand so far don't carry a per-frame
+// release time, only aggregate throw stats). status is always "research-only"
+// to match core.mjs's vocabulary for unvalidated heuristics; this function
+// must never be wired into anything shown to a player (requiresHumanReview
+// stays true downstream regardless of which release-time source is used).
+function jointBySuffix(frame, suffix) {
+  const j = frame.joints ?? {};
+  for (const key in j) if (key.toLowerCase().includes(suffix)) return j[key];
+  return undefined;
+}
+
+function wristSpeedSeries3D(frames3D, side) {
+  const suffix = side + "_wrist";
+  const pts = [];
+  for (const f of frames3D) {
+    const w = jointBySuffix(f, suffix);
+    if (pt3(w) && Number.isFinite(f.t)) pts.push({ t: f.t, x: w.x, y: w.y, z: w.z });
+  }
+  pts.sort((a, b) => a.t - b.t);
+  const series = [];
+  for (let i = 1; i < pts.length; i++) {
+    const dt = pts[i].t - pts[i - 1].t;
+    if (dt <= 0 || dt > 0.2) continue; // skip gaps too large for a sane finite difference
+    const dist = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y, pts[i].z - pts[i - 1].z);
+    series.push({ t: (pts[i].t + pts[i - 1].t) / 2, speed: dist / dt });
+  }
+  return series;
+}
+
+export function peakWristSpeedRelease3D(frames3D) {
+  if (!Array.isArray(frames3D) || frames3D.length < 3) {
+    return withheld("insufficient 3D frames for wrist-speed release estimate");
+  }
+  const sides = ["right", "left"].map(side => ({ side, series: wristSpeedSeries3D(frames3D, side) }));
+  const all = sides.flatMap(s => s.series.map(p => ({ ...p, side: s.side })));
+  if (all.length < 5) return withheld("left/right wrist joints missing in 3D data");
+  const speeds = all.map(p => p.speed).slice().sort((a, b) => a - b);
+  const median = speeds[Math.floor(speeds.length / 2)] || 1e-6;
+  let peak = all[0];
+  for (const p of all) if (p.speed > peak.speed) peak = p;
+  // Absolute floor first: with a near-still wrist the median speed rounds
+  // toward 0, which can make even sub-centimeter-per-frame pose jitter look
+  // like a huge ratio-to-baseline. A real disc-golf release wrist speed is
+  // several m/s at minimum, so a peak below this floor is pose noise, not a
+  // throw, whatever the ratio says.
+  if (peak.speed < 1) {
+    return withheld("peak wrist speed too low to be a plausible release candidate");
+  }
+  const ratio = peak.speed / (median || 1e-6);
+  if (!Number.isFinite(ratio) || ratio < 2) {
+    return withheld("no distinct wrist-speed peak - ambiguous release candidate");
+  }
+  const clusterWindow = all.filter(p => p.side === peak.side && Math.abs(p.t - peak.t) <= 0.3 && p.speed >= peak.speed * 0.7);
+  return {
+    status: "research-only",
+    release: Math.round(peak.t * 1000) / 1000,
+    side: peak.side,
+    peakSpeedMps: Math.round(peak.speed * 100) / 100,
+    baselineMedianMps: Math.round(median * 100) / 100,
+    ratioToBaseline: Math.round(ratio * 100) / 100,
+    nearbyHighSamples: clusterWindow.length,
+    reason: "peak 3D wrist speed heuristic - not ground-truth validated; use only as a candidate release-time estimate pending real validation against a known-true release timestamp",
+    source: "peak Euclidean 3D wrist speed (finite difference) across both wrists",
+  };
+}
