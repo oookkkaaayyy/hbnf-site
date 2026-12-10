@@ -28,6 +28,6 @@ while true do
     rpc("hbnf_cart_job_done_v1")
   else
     idle = idle + 1
-    sh(idle > 60 and "sleep 15" or "sleep 2")
+    sh(idle > 60 and "sleep 300" or "sleep 2")
   end
 end
