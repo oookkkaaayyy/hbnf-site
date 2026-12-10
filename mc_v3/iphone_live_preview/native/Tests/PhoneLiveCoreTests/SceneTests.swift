@@ -140,7 +140,7 @@ final class SceneTests: XCTestCase {
     // reused unchanged for cells/ribbon/aurora).
     func testStructuralSplitScenesEvolveUnderSustainedHighEnergy()throws{
         let energetic=MusicFrame(levels:[0.7,0.6,0.6,0.5],energy:0.75,trend:0.3,pulse:0,bpm:120,phase:0,tempoConfidence:0.9,beat:false,active:true,centroidHz:1200,flatness:0.3,spectralFlux:0.6,chroma:[1,0,0,0,0,0,0,0,0,0,0,0])
-        for scene in [SceneChoice.vortex,.cells,.ribbon,.aurora] {
+        for scene in [SceneChoice.vortex,.cells,.ribbon,.aurora,.topography,.caustic,.shards,.diffraction,.dunes,.filament,.ink,.tide] {
             let r=CohesiveRenderer()
             let first=try r.frame(energetic,time:0,controls:Controls(motion:0),scene:scene)
             var previous=first,maxStep=0,t=0.0
