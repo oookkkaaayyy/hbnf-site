@@ -116,4 +116,23 @@ final class SceneTests: XCTestCase {
         let b=try frozen.frame(energetic,time:0.1,controls:Controls(motion:0),scene:.warp)
         XCTAssertEqual(a,b)
     }
+
+    // README "Next design" (2026-12-08) specified vortex may divide/rejoin/
+    // reverse past a high structural-evolution stage; this was never built -
+    // the later stage-wiring pass only sped up the single existing spiral.
+    // Same no-pop, genuine-growth contract as testStructuralEvolutionGrowsContinuously
+    // above, scoped to `.vortex`: this is a regression guard against the split
+    // mechanism going dead or snapping, not a proof of its visual shape (that
+    // was confirmed separately, off the same sustained-energy input, by
+    // instrumenting `split` directly: it reaches ~0.75 by t~18s here, versus
+    // ~0.1 before this fix - see the inline comment at the split ramp above).
+    func testVortexEvolvesUnderSustainedHighEnergy()throws{
+        let energetic=MusicFrame(levels:[0.7,0.6,0.6,0.5],energy:0.75,trend:0.3,pulse:0,bpm:120,phase:0,tempoConfidence:0.9,beat:false,active:true,centroidHz:1200,flatness:0.3,spectralFlux:0.6,chroma:[1,0,0,0,0,0,0,0,0,0,0,0])
+        let r=CohesiveRenderer()
+        let first=try r.frame(energetic,time:0,controls:Controls(motion:0),scene:.vortex)
+        var previous=first,maxStep=0,t=0.0
+        for _ in 0..<220{t+=0.1;let f=try r.frame(energetic,time:t,controls:Controls(motion:0),scene:.vortex);let step=zip(f,previous).map{abs(Int($0)-Int($1))}.max() ?? 0;maxStep=max(maxStep,step);previous=f}
+        XCTAssertLessThan(maxStep,60)
+        XCTAssertNotEqual(previous,first)
+    }
 }
