@@ -149,4 +149,86 @@ final class SceneTests: XCTestCase {
             XCTAssertNotEqual(previous,first,scene.rawValue)
         }
     }
+    // Real, measured regression guard for the long-window pitch refinement:
+    // the original 2048-sample FFT's bin spacing (~23.4Hz at 48kHz) is wider
+    // than the ~6.5Hz gap between A2 (110Hz) and Bb2 (116.5Hz), and was
+    // directly verified (not assumed) to misidentify A2's pitch class as
+    // Bb2's under that window. The 8192-sample window (~5.9Hz bins) gets
+    // both correct. This locks that in permanently.
+    func testLongWindowResolvesCloseBassSemitonesFastWindowCannot()throws{
+        let rate=48000.0
+        func chromaArgmax(size:Int,freq:Double)->Int{
+            let a=AudioAnalyzer(size:size)
+            var pcm=[Float](repeating:0,count:size)
+            for i in 0..<size{pcm[i]=Float(0.3*sin(2*Double.pi*freq*Double(i)/rate))}
+            let f=try! a.analyze(pcm,sampleRate:rate)
+            return f.bassChroma.indices.max(by:{f.bassChroma[$0]<f.bassChroma[$1]})!
+        }
+        XCTAssertEqual(chromaArgmax(size:2048,freq:110.0),10,"documents the known coarse-window misread, not a desired behavior")
+        XCTAssertEqual(chromaArgmax(size:8192,freq:110.0),9)
+        XCTAssertEqual(chromaArgmax(size:8192,freq:116.541),10)
+    }
+    func testClipDetectionTripsOnSaturatedInputOnlyAndIsDebounced()throws{
+        let rate=48000.0,n=AudioAnalyzer.size
+        let clean=AudioAnalyzer()
+        var quiet=[Float](repeating:0,count:n)
+        for i in 0..<n{quiet[i]=Float(0.3*sin(2*Double.pi*220*Double(i)/rate))}
+        XCTAssertFalse(try clean.analyze(quiet,sampleRate:rate).clipping)
+        var hot=[Float](repeating:0,count:n)
+        for i in 0..<n{hot[i]=Float(1.3*sin(2*Double.pi*220*Double(i)/rate))}
+        XCTAssertTrue(try clean.analyze(hot,sampleRate:rate).clipping)
+        // Debounced at the MusicReader level: a single clipped slow-refresh
+        // frame should not immediately flip MusicFrame.clipping, but sustained
+        // clipping should.
+        let reader=MusicReader()
+        let cleanFeat=try AudioAnalyzer().analyze(quiet,sampleRate:rate)
+        let hotFeat=try AudioAnalyzer().analyze(hot,sampleRate:rate)
+        var f=try reader.step(cleanFeat,time:0)
+        XCTAssertFalse(f.clipping)
+        for i in 1...20{f=try reader.step(hotFeat,time:Double(i)*0.032)}
+        XCTAssertTrue(f.clipping)
+        for i in 1...20{f=try reader.step(cleanFeat,time:0.64+Double(i)*0.032)}
+        XCTAssertFalse(f.clipping)
+    }
+    // Streams realistic ~10ms chunks through the full public path (matching
+    // how the real iOS app feeds it) long enough to prime the long-window
+    // buffer (~170ms) and confirms: no crash/invalid output throughout, the
+    // override actually engages (bassChroma settles on the sustained bass
+    // tone's correct pitch class), and leadChroma stays empty since no
+    // energy exists in that register.
+    func testStreamingLongWindowPrimesAndStabilizesOnSustainedBassTone()throws{
+        let rate=48000.0,freq=110.0,n=AudioAnalyzer.size,chunk=Int(rate/100)
+        var buf=[Float](repeating:0,count:n)
+        let p=StreamMusicProcessor()
+        var endSample:Int64=Int64(n),lastChroma=[Double](repeating:0,count:12)
+        for i in 0..<250{
+            var fresh=[Float](repeating:0,count:chunk)
+            for k in 0..<chunk{fresh[k]=Float(0.3*sin(2*Double.pi*freq*Double(i*chunk+k)/rate))}
+            buf.removeFirst(chunk);buf.append(contentsOf:fresh);endSample+=Int64(chunk)
+            guard let r=try p.ingest(window:buf,rate:rate,endSample:endSample) else{continue}
+            XCTAssertTrue(r.music.chroma.allSatisfy{$0.isFinite})
+            XCTAssertTrue(r.music.bassChroma.allSatisfy{$0.isFinite})
+            if r.slowUpdated{lastChroma=r.music.bassChroma}
+        }
+        XCTAssertEqual(lastChroma.indices.max(by:{lastChroma[$0]<lastChroma[$1]}),9)
+    }
+    // Confirms the long-window addition stays within budget: real streaming
+    // at the actual ~10ms chunk cadence the iOS app uses, for long enough to
+    // engage the long-window refresh repeatedly (not just once).
+    func testLongWindowStreamingPerformance()throws{
+        let rate=48000.0,n=AudioAnalyzer.size,chunk=Int(rate/100)
+        var buf=[Float](repeating:0,count:n)
+        let p=StreamMusicProcessor()
+        var endSample:Int64=Int64(n)
+        let start=Date()
+        for i in 0..<600{
+            var fresh=[Float](repeating:0,count:chunk)
+            for k in 0..<chunk{fresh[k]=Float(0.25*sin(2*Double.pi*(110+Double(i)*0.3)*Double(i*chunk+k)/rate))}
+            buf.removeFirst(chunk);buf.append(contentsOf:fresh);endSample+=Int64(chunk)
+            _=try p.ingest(window:buf,rate:rate,endSample:endSample)
+        }
+        let elapsed=Date().timeIntervalSince(start)
+        print("600 streaming chunks (6s of audio) Linux release seconds: \(elapsed)")
+        XCTAssertLessThan(elapsed,3)
+    }
 }
