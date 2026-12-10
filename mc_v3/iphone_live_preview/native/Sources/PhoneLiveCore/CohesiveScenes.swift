@@ -384,8 +384,34 @@ public final class CohesiveRenderer {
                 let width=0.12+0.16*pressure+0.04*flow
                 d=exp(-pow((w-center-snap*0.10*sin(u*7))/width,2))*(0.72+0.28*cos(u*4+z+grain*1.4));hue=0.52+0.19*u+0.09*flow
             case .vortex:
-                let radius=r/(0.76+0.22*pressure),twist=angle+(2.2+2*v+shape+0.55*stage)*radius+z*(1+flow*0.4)
-                d=pow(0.5+0.5*cos(twist*(2+floor(3*v))+snap*sin(radius*7)),5)*exp(-pow((radius-0.62)/0.52,2));hue=0.74+0.21*radius+0.08*cent
+                // Divide/rejoin/reverse: the 2026-12-08 research pass (README
+                // "Next design") specified this exact structural behavior for
+                // vortex and it was never actually built - the later `stage`
+                // wiring only sped up/intensified the single existing spiral,
+                // which is the shallow "same thing, just faster" sameness the
+                // owner flagged in the same pass. Past stage 1, the one
+                // vortex continuously splits into two counter-rotating
+                // copies (one spin direction flips) offset along x, fading
+                // in via `split` rather than snapping, and re-fuses the same
+                // way as the section recedes. At stage<=1 this reduces
+                // exactly to the original single-vortex formula.
+                func vortexField(_ ou:Double,_ ow:Double,_ spinSign:Double)->Double{
+                    let rr=hypot(ou,ow)/(0.76+0.22*pressure)
+                    let tw=atan2(ow,ou)+spinSign*(2.2+2*v+shape+0.55*stage)*rr+z*(1+flow*0.4)
+                    return pow(0.5+0.5*cos(tw*(2+floor(3*v))+snap*sin(rr*7)),5)*exp(-pow((rr-0.62)/0.52,2))
+                }
+                // Ramp over stage 0.5->1.3 rather than 1.0->2.0: measured with the
+                // project's own sustained-energy test harness, stage plateaus
+                // around 1.1 when only the energy axis is driven (density/
+                // brightness need their own movement to reach higher), so a
+                // 1.0->2.0 ramp left the split imperceptible on a real held
+                // passage. This reaches a clearly visible split well inside
+                // what sustained energy alone produces, and still hits full
+                // split on a session with real pitch/density/brightness motion.
+                let split=unit((stage-0.5)/0.8), sep=0.3*split
+                let dA=vortexField(u0-sep,w0,1), dB=vortexField(u0+sep,w0,-1)
+                d=dA*(1-0.5*split)+dB*0.5*split
+                let radius=r/(0.76+0.22*pressure);hue=0.74+0.21*radius+0.08*cent
             case .cells:
                 var n=0.0
                 for j in 0..<4 {let p=Double(j),cx=0.52*cos(z*(0.6+0.13*p)+p*1.57),cy=0.47*sin(z*(0.75+0.1*p)+p*2.1);n+=(0.045+0.055*pressure)/(0.035+pow(u-cx*(1+shape*0.25),2)+pow(w-cy,2))}

@@ -72,11 +72,10 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Elite build base mismatch: g102_s57 has 361 dirty/untracked paths, not frozen. Pinned candidate overflowed IRAM by 5956 bytes; unchanged g164 overflowed by 5236 bytes. Recover exact g164 build base first. Detail in mc_v3/firmware_g165_pause/BUILD.md.
 - Targeted pause tests: state 7/7, Elite contract 6/6, GameBridge/Arcade checks PASS. Physical acceptance remains; do not claim verified from host tests.
 - Cold-start handoff + 214-commit index: CLAUDE_HANDOFF_CART_20261207.md, handoffs/NEXT_SESSION.md, handoffs/MAIN_CHANGE_INDEX_20261204_07.md; older chronology CART_CONTROLLER_HANDOFF_20261207.md.
-- Music v0.3 #756 DONE 2026-12-09 (Xcode/iPhone), superseded by v0.4 below (LEDGER_ARCHIVE_20261209.md).
-- Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG): band-split chroma, density/brightness axes, new scene `.warp`. Installed on phone (post #783 roster) via Xcode, Andrew confirmed. Real-music A/B still pending.
+- Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG, v0.3 history in LEDGER_ARCHIVE_20261209.md): band-split chroma, density/brightness axes, new scene `.warp`. Installed on phone (post #783 roster) via Xcode, Andrew confirmed. Real-music A/B still pending.
 - Music #781-783: .warp fixed, 7 redundant scenes cut, .bars/.sparks reverted (owner pref), .reaction/.swarm added; 16 scenes, #783 merged 1bc5db9. Narrative: LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md.
-- `.swarm` second bug (drift missing dt scaling, walked flock into a wall over a full clip, invisible to a short window): fixed, PR #797 MERGED.
-- New permanent regression test `testNoSceneFreezesOrFloodsOverSustainedClip` (all 16 scenes, sustained-pitch input over 400 frames) generalizes the swarm lesson so this bug class can't silently resurface in any scene. 31/31 tests. PR not yet opened.
+- `.swarm` second bug (drift missing dt scaling) fixed PR #797 MERGED; `testNoSceneFreezesOrFloodsOverSustainedClip` (all 16 scenes) generalizes it, PR #801 MERGED.
+- `.vortex` divide/rejoin/reverse (README 2026-12-08 "Next design", never built by the stage-wiring pass): implemented, split ramp tuned 0.5-1.3 stage (was 1.0-2.0, measured imperceptible: split maxed ~0.1 under sustained energy alone vs ~0.75 now). 32/32 tests. PR pending.
 - Throw analysis: PR #776 (not merged, `feat/throw-analysis-capture-app-20261207`) has Phase 1's 2D+3D five-check engine, confidence-floor fix, and a human-review HTML renderer (review_render.mjs; refuses reports missing requiresHumanReview:true). 3D extraction runs on a real clip. Open: confirm y=vertical axis on a second real clip, then merge once checks are green. Detail: SESSION_LOG.md.
 ### Rollbacks
 - GameBridge r3/r2/stable-seq rollback binaries/hashes: mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/ (full set).
