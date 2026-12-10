@@ -11,7 +11,7 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Opal | MC 96e29a9 + Arcade host 27b3cae; Frontier 5GHz sta1 BSSID d8:47:32:27:87:ff ch44, WAN 192.168.68.90; repeater auto=1/smart_reconnect=0 (changed 12-09 16:15 PT, see Cart lane); HBNF-Cart wlan0 2.4GHz ch4, wlan1 5GHz (shares radio1 with Frontier uplink/sta1). Rollback /root/opal_network_rollback_20261209_1613/. 12-09 16:15 PT: root cause identified and fixed, live-verified clean restart with no client drops (see Cart lane for full detail); sustained multi-hour field verification still pending.
 - Opal captive-portal "Log In" sheet DISABLED 12-10 ~21:30 PT: root cause was the 11-25 guest-Welcome gate whitelisting by IP in tmpfs, wiped by reboots, retriggering per join (Wi-Fi association itself healthy). `hbnf-cp-probe.lua` now always answers success, permanently. Verified live. Detail: WHERE_THINGS_ARE.md 12-10 entry.
 - GameBridge | gb10-rearm-scan-shortcuts-r1, OTA valid, both pads/cart connected, IDs preserved; owner verified Minus hold/tap all lighting incl UV after Aux restart (12-09 ~15:52). Private recovery archive and exact hashes: handoffs/CART_GB10_SHORTCUTS_20261209.md. Earlier r3 obsolete as live identity; verify current device before any change.
-- Aux | SP803E 192.168.77.11 online; GND reseated, boot preset 1 (UV full on), cfg def.ps=1 | preset 250 fallback.
+- Aux | SP803E 192.168.77.11 OFFLINE as of 12-10 23:04 (ping 100% loss, ARP incomplete) - likely just unpowered (cart off); GND reseated, boot preset 1 (UV full on), cfg def.ps=1 | preset 250 fallback.
 - HBNF DB | phcpbvuqibyarfrftgx, one-off guards + consolidated crons | backups above; cron_consolidate_matrix_cycle_on_demand.
 - LR | localrootsdg.com Pages, #459 dashboard, Builder v91 | prior Pages deployments (Archive).
 - D&U DB | wtymjsxcneufjlkkywyg, stencil-gen v10/dye v12/owner-dashboard v6 | stencil v8 unavailable, dashboard v5, integrity v14.
@@ -62,8 +62,8 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Matrix output restored after owner reseated data wire. Preserve working output and UV safety.
 - Throw v0.6 #758 merged; 86 tests, pose CLI Mac build reported.
 ### Open
-- Remote OTA: Elite + GameBridge VERIFIED 12-10 (hbnf_fw2.lua, generic URL+auth). Andrew wants ALL devices flashable; Opal/SP803E not covered yet (SP803E unconfirmed; Opal higher-risk). Not proven on hotspot/cellular. Detail: opal/README.md.
-- Watchdog bug fixed 12-10: 90s threshold falsely restarted hbnf-agent every ~5min (normal 300s idle backoff, not a hang). Raised to 420s/120s; original "hung agent" finding may never have been real. Detail: opal/README.md.
+- Remote OTA: Elite + GameBridge VERIFIED 12-10. Opal safety plan given 12-10 23:10 (OS flash vs script update split); SP803E likely WLED but OFFLINE, can't verify yet. Not proven on hotspot/cellular. Detail: opal/README.md, WHERE_THINGS_ARE.md.
+- Watchdog bug fixed 12-10: 90s threshold falsely restarted hbnf-agent (300s idle backoff, not a hang). Raised to 420s/120s. Detail: opal/README.md.
 - iPad mini Cart tray defect DONE 12-10 ~22:10 PT: PR #770 (proxy_pass, not 302) swapped live on the Opal, nginx -t clean, restarted, verified 200 on both /index.html and /stats/index.html with correct no-store/CSP headers. Merged. Old PR #753 superseded, left unmerged.
 - Opal 12-09 repair installed, one clean restart; sustained field connectivity + true automatic hotspot failover still unverified.
 - X/Y browser bridge SOFTWARE SIDE LIVE 12-10 ~21:10 PT, physical press pending. GameBridge's `/s` handler and Opal's `/gb/` proxy both predate this session; only gap was serving `cart-shortcuts.js`, now live (page/JS/proxy all 200). Detail in WHERE_THINGS_ARE.md 12-10 entry.
