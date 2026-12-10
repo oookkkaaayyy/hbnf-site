@@ -126,13 +126,27 @@ final class SceneTests: XCTestCase {
     // was confirmed separately, off the same sustained-energy input, by
     // instrumenting `split` directly: it reaches ~0.75 by t~18s here, versus
     // ~0.1 before this fix - see the inline comment at the split ramp above).
-    func testVortexEvolvesUnderSustainedHighEnergy()throws{
+    // README "Next design" (2026-12-08) proposals - vortex divide/rejoin/
+    // reverse, cells grow/merge/divide/dissolve, ribbon branch/fold/
+    // recombine, aurora curtains emerge/intertwine/recede - were never
+    // actually built by the 12-09 stage-wiring pass (it only sped up each
+    // scene's existing single pattern). All four now implement a real
+    // structural split/emerge past a stage threshold. Same no-pop,
+    // genuine-growth contract as testStructuralEvolutionGrowsContinuously,
+    // across all four scenes: a regression guard against the mechanism
+    // going dead or snapping, not a proof of exact visual shape (that was
+    // confirmed separately for vortex by instrumenting `split` directly -
+    // see the inline comment at its ramp - and the same threshold/ramp is
+    // reused unchanged for cells/ribbon/aurora).
+    func testStructuralSplitScenesEvolveUnderSustainedHighEnergy()throws{
         let energetic=MusicFrame(levels:[0.7,0.6,0.6,0.5],energy:0.75,trend:0.3,pulse:0,bpm:120,phase:0,tempoConfidence:0.9,beat:false,active:true,centroidHz:1200,flatness:0.3,spectralFlux:0.6,chroma:[1,0,0,0,0,0,0,0,0,0,0,0])
-        let r=CohesiveRenderer()
-        let first=try r.frame(energetic,time:0,controls:Controls(motion:0),scene:.vortex)
-        var previous=first,maxStep=0,t=0.0
-        for _ in 0..<220{t+=0.1;let f=try r.frame(energetic,time:t,controls:Controls(motion:0),scene:.vortex);let step=zip(f,previous).map{abs(Int($0)-Int($1))}.max() ?? 0;maxStep=max(maxStep,step);previous=f}
-        XCTAssertLessThan(maxStep,60)
-        XCTAssertNotEqual(previous,first)
+        for scene in [SceneChoice.vortex,.cells,.ribbon,.aurora] {
+            let r=CohesiveRenderer()
+            let first=try r.frame(energetic,time:0,controls:Controls(motion:0),scene:scene)
+            var previous=first,maxStep=0,t=0.0
+            for _ in 0..<220{t+=0.1;let f=try r.frame(energetic,time:t,controls:Controls(motion:0),scene:scene);let step=zip(f,previous).map{abs(Int($0)-Int($1))}.max() ?? 0;maxStep=max(maxStep,step);previous=f}
+            XCTAssertLessThan(maxStep,60,scene.rawValue)
+            XCTAssertNotEqual(previous,first,scene.rawValue)
+        }
     }
 }
