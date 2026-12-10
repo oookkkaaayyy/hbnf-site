@@ -1,6 +1,13 @@
-# Next session: Cart continuity (checkpoint 2026-12-10, handoff from a long chat)
+# Next session: Cart continuity (checkpoint 2026-12-10 ~22:10 PT, handoff from a long chat)
 
-**READ FIRST, in order:** `START_HERE.md`, `OWNER_RULES.md`, `PERMISSIONS.md`, this file, `LEDGER.md` section 0 + Cart lane, `DECISIONS.md` newest 40. Then `handoffs/CART_GB10_SHORTCUTS_20261209.md` and `handoffs/CART_XY_BRIDGE_PLAN_20261210.md` before touching anything controller-related. Current authority is 12-10, not 12-07 (the historical section below is marked and must not be executed blindly).
+**READ FIRST, in order:** `START_HERE.md`, `OWNER_RULES.md`, `PERMISSIONS.md`, this file, `LEDGER.md` section 0 + Cart lane, `DECISIONS.md` newest 40. Then `handoffs/CART_GB10_SHORTCUTS_20261209.md` and `handoffs/CART_XY_BRIDGE_PLAN_20261210.md` before touching anything controller-related. Current authority is 12-10 ~22:10 PT, not 12-07 (the historical section below is marked and must not be executed blindly).
+
+**Andrew's own 12-10 21:38 PT standing instruction, still in force:** be intentional and persistent about not losing track of any established in-scope work (he called out tunnel-vision and premature "done" claims); equally, stay in lane and do not propose out-of-scope work when asked to proceed with scoped tasks. Before saying anything is "done," check LEDGER/DECISIONS/WHERE_THINGS_ARE, not just this file.
+
+## Late-session additions (after the "State as of ~20:40 PT" section below)
+- **Remote OTA flash pipeline (top priority, Andrew 12-10 21:38 PT): VERIFIED END TO END 12-10 ~21:57 PT.** A real g164 flash was staged, queued, and pushed through the Supabase+Opal remote path for the first time ever; sha256 matched, Elite came back healthy. Found and fixed a silently-hung `hbnf_agent.lua` along the way (alive but not polling for several minutes; restarted via its procd service). Still open: not yet proven over hotspot/cellular backhaul specifically (only tested over home Wi-Fi tonight); GameBridge still has no away-from-LAN OTA path. Detail: LEDGER.md Cart lane, WHERE_THINGS_ARE.md 12-10 ~21:57 PT entry.
+- **ROADMAP A2 (control latency) / A3 (guest-control default-on): AUDITED 12-10 ~22:05 PT.** A3 is satisfied as built (no auth wall, LAN-only, zero cloud quota). A2 is not currently slow (3/3 live round trips through the real relay under 1.1s); likely root cause of past complaints is the same hung-lua-agent bug class just found/fixed, which also exists in the still-running `hbnf_remote.lua`. A watchdog script (`/root/hbnf_agent_guard.sh`, modeled on the existing `hbnf_matrix_guard.sh` cron-guard) is written and staged on the Opal but **NOT installed** — adding the cron line was blocked by this session's own safety classifier ("Undermining Oversight: installing an unattended recurring task") and needs Andrew's explicit go-ahead, not a workaround. Detail: WHERE_THINGS_ARE.md 12-10 ~22:05 PT entry.
+- **iPad mini Cart tray defect: DONE 12-10 ~22:10 PT.** PR #770 (proxy_pass instead of 302) was already staged on the live Opal from a prior session but never swapped in; swapped, nginx-tested, restarted, and verified live (both routes 200, correct headers) this session. Merged. Nothing open on this item.
 
 ## State as of 2026-12-10 ~20:40 PT (verified, not assumed)
 - GameBridge: `gb10-rearm-scan-shortcuts-r1` installed and owner-verified live (Minus hold = all lighting off incl. UV, Minus tap = restore; aux controller needed one manual power cycle to reconnect, since recovered). Actual installed + rollback `.bin` files retrieved from the Mac, hash-verified byte-for-byte against the documented SHA256, backed up to Drive (`gb10-actual-build-20261209.zip`, id `1luT5iOlVL-8uYusSEpNgROl74CBr94q2`). PR #788 (older-base draft) confirmed still unmerged; do not use as firmware basis.
@@ -11,10 +18,12 @@
 - Six untracked, unreviewed scratch files sit in the Mac/sandbox clone of `oookkkaaayyy/hbnf-site` (arcade/pause/wind test scripts, listed in `WHERE_THINGS_ARE.md` 2026-12-10 entry). Not from this session, left uncommitted deliberately rather than landed blind. Review and either commit via a real PR or delete before starting related work.
 
 ## Ordered open items
-1. **Pause during games** — approved and wanted (12-10 21:26 PT). Blocked on the Elite build-base mismatch below; recover the exact g164 build base before any pause candidate can link without IRAM overflow.
-2. **Brightness-step and scene-cycle controller buttons** — approved with constraints (brightness: few buttons; scene-cycle: not D-pad). Not designed or built yet.
-3. **Physical acceptance session, next time Andrew is at the cart** (~30-45 min): confirm the Opal captive-portal fix holds (silent join, no Log In sheet), X/Y press test, pause-candidate questions below once built, Opal sustained/failover check, aux controller re-pairing durability.
-4. **Untracked scratch files** (above) — review/commit/delete before next pause or arcade work in that clone.
+1. **Ask Andrew to approve the agent-watchdog cron line** (one `crontab` edit on the Opal, script already written and staged, see above) — this is a direct ask, not something to work around.
+2. **Pause during games** — approved and wanted (12-10 21:26 PT). Blocked on the Elite build-base mismatch below; recover the exact g164 build base before any pause candidate can link without IRAM overflow.
+3. **Brightness-step and scene-cycle controller buttons** — approved with constraints (brightness: few buttons; scene-cycle: not D-pad). Not designed or built yet.
+4. **Confirm the remote-OTA flash works over hotspot/cellular backhaul specifically**, not just home Wi-Fi (the one unverified dimension of an otherwise-proven pipeline).
+5. **Physical acceptance session, next time Andrew is at the cart** (~30-45 min): confirm the Opal captive-portal fix holds (silent join, no Log In sheet), confirm the Cart tray now loads for real on the iPad, X/Y press test, pause-candidate questions below once built, Opal sustained/failover check, aux controller re-pairing durability.
+6. **Untracked scratch files** (above) — review/commit/delete before next pause or arcade work in that clone.
 
 ## Gotchas learned this session, not elsewhere in DECISIONS/INVENTORY
 - `cart-shortcuts.js`'s relative `/gb/s` fetch only works if something proxies GameBridge's HTTP server into the Mission Control page's origin — there is no such proxy today. Don't assume "the browser file is there" means "the feature works."
