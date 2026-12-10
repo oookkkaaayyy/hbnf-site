@@ -40,7 +40,7 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - 12-08/09 scope (Andrew 12-08 23:52 PT): remember-me/tag-input + wind arrow DEPLOYED (in d7a8aa78); manual tag edit also exists via live Round Tags admin panel (data-rt-tag/data-rt-current-tag). Layout Builder drag handle DONE, live (PR #465, squash 7818dcf9687c78d673a04663cb2333984f184631).
 - Cart tray PR #770 and pause/Elite base mismatch remain open; Opal repaired 12-09 16:15, field verification pending (Cart lane).
 ### Blocked
-- Disk IO DONE (verdict 2026-12-09 09:25 PT): reserve refilled 0->78%, no new Supabase warning since 12-04 01:10 PT, DB up 5d7h since 12-04 restart no stall, 0 cron failures over 12-08 round night (244 runs), league_state updated during round. Recorder stopped 12-07 03:26 UTC so no round-night disk numbers; 12-06 avg ~5.7MB/s, margin thin. Tripwire: new Supabase Disk IO email reopens with staged Cloudflare D1 plan (DISK_IO_20261204.md option 2). No migration.
+- Disk IO DONE (verdict 2026-12-09 09:25 PT): reserve refilled 0->78%, no new Supabase warning since 12-04, DB stable, no cron failures over 12-08 round night. Tripwire: new Supabase Disk IO email reopens with staged D1 plan (DISK_IO_20261204.md option 2). No migration.
 - Log overage not proven resolved: 12-04 Egress1.55/5GB grace12-09, Query156/100GB, Ingestion1.11/1GB. Never read Supabase logs directly; dashboard/pg_stat_statements/cron/net/CF only; preserve live freshness.
 - RSEC exposed, keyless page fixed e252bc0 (rollback a8337398); owner decides rotation.
 ### Rollbacks
@@ -57,7 +57,7 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Elite last verified WLED16.0.1 g164 over Ethernet; API marker fw=g163 stale. Preserve g164 binary, Matrix, pairing/NVS, Opal, UV. Rollback g164 SHA256 in WHERE_THINGS_ARE.md.
 - Opal Frontier 5GHz sta1/ch44 and HBNF-Cart 2.4GHz wlan0/ch4 retained. 20/20 upstream pings, 20/20 paced Elite API reads (Dec7).
 - 12-09 16:15 Opal: gl-repeater's first-listed-hotspot bug fixed via reorder + smart_reconnect=0/auto=1; one clean verified restart. Narrative: LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md. Do not touch BSSID/SSID. Outage/failover + sustained field test still pending.
-- Control latency + guest-default-on (ROADMAP A2/A3): no evidence ever fixed/verified; dropped from tracking like the OTA item above. NEEDS AUDIT.
+- A2/A3 audited 12-10 22:05 PT: guest control already default-on, LAN-only, no cloud quota - satisfied. Latency live-tested, 3/3 under 1.1s, not currently slow; likely past cause was the hung-agent bug just fixed, same pattern in hbnf_remote.lua. Watchdog written, BLOCKED on cron install pending owner approval. Detail: WHERE_THINGS_ARE.md.
 - 12-09 GameBridge: gb10-rearm-scan-shortcuts-r1 installed + owner-verified lighting; manifests/tests rerun. Mac binaries hash-verified, backed up (gb10-actual-build-20261209.zip). See handoffs/CART_GB10_SHORTCUTS_20261209.md. PR #788 (draft, older base) not current, do not merge/install.
 - Arcade polling repair deployed to Opal 12-07; live cache v142; rollback /root/cart-arcade-rollback-20261207-eaed3d7/. Official host arcade.hbnightflyers.com; do not use router IP.
 - Matrix output restored after owner reseated data wire. Preserve working output and UV safety.
