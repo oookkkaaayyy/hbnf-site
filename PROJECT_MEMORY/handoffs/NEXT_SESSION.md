@@ -20,14 +20,15 @@
 - Six untracked, unreviewed scratch files sit in the Mac/sandbox clone of `oookkkaaayyy/hbnf-site` (arcade/pause/wind test scripts, listed in `WHERE_THINGS_ARE.md` 2026-12-10 entry). Not from this session, left uncommitted deliberately rather than landed blind. Review and either commit via a real PR or delete before starting related work.
 
 ## Ordered open items
-1. **Pause during games** — Elite candidate now links clean (see above); still needs GameBridge r4 integration, an OTA flash, install under rollback protection, and one physical acceptance pass before it's usable.
-2. **Brightness-step and scene-cycle controller buttons** — approved with constraints (brightness: few buttons; scene-cycle: not D-pad). Not designed or built yet.
-3. **Confirm the remote-OTA flash works over hotspot/cellular backhaul specifically**, not just home Wi-Fi (the one unverified dimension of an otherwise-proven pipeline).
-4. **Physical acceptance session, next time Andrew is at the cart** (~30-45 min): confirm the Opal captive-portal fix holds (silent join, no Log In sheet), confirm the Cart tray now loads for real on the iPad, X/Y press test, pause-candidate questions below once built, Opal sustained/failover check, aux controller re-pairing durability.
-5. **Untracked scratch files** (above) — review/commit/delete before next pause or arcade work in that clone.
-6. **Andrew's Mac is nearly out of disk** (was 381MB free, now ~1.7GB after this session freed its own build output) — worth telling him; no further cleanup attempted without his say on what else is safe to remove.
+1. **Andrew wants ALL cart devices remotely flashable**, not just Elite (now also GameBridge, done 12-10 ~22:43 PT via generalized `hbnf_fw2.lua`). Still open: SP803E (unconfirmed whether it has any custom-firmware path at all, vs. being a locked commercial controller only ever sent settings - check before promising anything) and the Opal itself (flagged higher-risk: a bad self-update could cut off the very remote channel used to fix it; needs a specific safety plan with real rollback, not a quiet build). See opal/README.md.
+2. **Pause during games** — Elite candidate now links clean (see above); still needs GameBridge r4 integration, an OTA flash, install under rollback protection, and one physical acceptance pass before it's usable.
+3. **Brightness-step and scene-cycle controller buttons** — approved with constraints (brightness: few buttons; scene-cycle: not D-pad). Not designed or built yet.
+4. **Confirm the remote-OTA flash works over hotspot/cellular backhaul specifically** for both Elite and GameBridge now, not just home Wi-Fi.
+5. **Physical acceptance session, next time Andrew is at the cart** (~30-45 min): confirm the Opal captive-portal fix holds (silent join, no Log In sheet), confirm the Cart tray now loads for real on the iPad, X/Y press test, pause-candidate questions below once built, Opal sustained/failover check, aux controller re-pairing durability.
+6. **Untracked scratch files** (above) — review/commit/delete before next pause or arcade work in that clone.
+7. **Andrew's Mac is nearly out of disk** (was 381MB free, now ~1.7GB after this session freed its own build output) — worth telling him; no further cleanup attempted without his say on what else is safe to remove.
 
-Resolved 12-10: agent-watchdog cron (Andrew approved, installed, clean first run) and the Elite pause build-base mismatch (see above). Detail in LEDGER.md and WHERE_THINGS_ARE.md.
+Resolved 12-10: agent-watchdog cron install, a real bug in that same watchdog's threshold (was falsely restarting hbnf-agent every ~5min all night - fixed), the Elite pause build-base mismatch, and GameBridge remote flashing. Detail in LEDGER.md, WHERE_THINGS_ARE.md, opal/README.md.
 
 ## Gotchas learned this session, not elsewhere in DECISIONS/INVENTORY
 - `cart-shortcuts.js`'s relative `/gb/s` fetch only works if something proxies GameBridge's HTTP server into the Mission Control page's origin — there is no such proxy today. Don't assume "the browser file is there" means "the feature works."
