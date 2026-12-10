@@ -338,8 +338,18 @@ public final class CohesiveRenderer {
             var cx=0.0, cy=0.0
             for i in 0..<n { cx+=swarmX[i]; cy+=swarmY[i] }
             cx/=Double(n); cy/=Double(n)
+            // Drift has no restoring force of its own: a lead pitch that holds
+            // a stable register for a sustained stretch (a held key/chord, or
+            // this scene's own synthetic test loop) pushes the whole flock's
+            // center steadily in one direction until it clamps against a wall
+            // and sits there, frozen - caught only by looking at frames well
+            // past the first few seconds, not by a short test window. A weak
+            // pull back toward the canvas center, scaled by how far the group
+            // has wandered, keeps the flock's home base on-screen without
+            // fighting its normal cohesion/dispersal life near center.
+            let centerPull=0.4*m
             for i in 0..<n {
-                var ax = (cx-swarmX[i])*cohesion, ay=(cy-swarmY[i])*cohesion
+                var ax = (cx-swarmX[i])*cohesion-cx*centerPull, ay=(cy-swarmY[i])*cohesion-cy*centerPull
                 // Repulsion always acts, not just past a threshold: a gated
                 // on/off force let cohesion win a one-way ratchet, and the
                 // flock quietly collapsed to a single point over the course
@@ -350,8 +360,15 @@ public final class CohesiveRenderer {
                     let dx=swarmX[i]-swarmX[j], dy=swarmY[i]-swarmY[j], d2=max(0.004,dx*dx+dy*dy)
                     ax += dx/d2*disperse*0.045; ay += dy/d2*disperse*0.045
                 }
-                swarmVX[i]=(swarmVX[i]+ax*dt+driftX)*0.90
-                swarmVY[i]=(swarmVY[i]+ay*dt+driftY)*0.90
+                // Drift was being added as a raw per-frame velocity bump while
+                // every other force here (cohesion, centerPull, repulsion) is
+                // scaled by dt. That let drift dominate by roughly 1/dt over
+                // the centering force above, so the restoring pull never had
+                // a real chance to compete - it looked like a no-op even
+                // though it was computing and running correctly. Scaling
+                // drift by dt too puts it on equal footing with centerPull.
+                swarmVX[i]=(swarmVX[i]+ax*dt+driftX*dt)*0.90
+                swarmVY[i]=(swarmVY[i]+ay*dt+driftY*dt)*0.90
                 swarmX[i]=min(0.95,max(-0.95,swarmX[i]+swarmVX[i]*dt*m))
                 swarmY[i]=min(0.95,max(-0.95,swarmY[i]+swarmVY[i]*dt*m))
             }
