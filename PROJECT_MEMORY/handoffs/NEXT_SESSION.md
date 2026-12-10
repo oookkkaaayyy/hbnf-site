@@ -1,6 +1,6 @@
 # Next session: Cart continuity (latest December 9 checkpoint)
 
-**READ FIRST:** [CART_GB10_SHORTCUTS_20261209.md](CART_GB10_SHORTCUTS_20261209.md), then current LEDGER. The controller was updated to gb10-rearm-scan-shortcuts-r1 on Dec9; the older r3 and Dec7 Opal instructions below are HISTORICAL ONLY, not current install authority. Claude's Dec9 16:15 Opal repair supersedes earlier config recommendations. No flash or reset without verifying actual latest live source. X/Y UI pending; lighting accepted. Recover actual Mac binaries/build report into private Drive before subsequent firmware changes.
+**READ FIRST:** [CART_GB10_SHORTCUTS_20261209.md](CART_GB10_SHORTCUTS_20261209.md), then current LEDGER. The controller was updated to gb10-rearm-scan-shortcuts-r1 on Dec9; the older r3 and Dec7 Opal instructions below are HISTORICAL ONLY, not current install authority. Claude's Dec9 16:15 Opal repair supersedes earlier config recommendations. No flash or reset without verifying actual latest live source. Lighting accepted; actual Mac binaries hash-verified and backed up to Drive (gb10-actual-build-20261209.zip) 12-10. Remaining: X/Y browser-bridge completion (cart-shortcuts.js not installed) and sustained Opal field verification (real hotspot failover untested).
 
 ## Historical December 7 handoff (do not execute blindly)
 
