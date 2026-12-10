@@ -382,7 +382,19 @@ public final class CohesiveRenderer {
             case .ribbon:
                 let center=0.36*sin(u*(2.8+2*v+0.6*stage)+z)+0.22*shape*sin(u*6-z*0.6)
                 let width=0.12+0.16*pressure+0.04*flow
-                d=exp(-pow((w-center-snap*0.10*sin(u*7))/width,2))*(0.72+0.28*cos(u*4+z+grain*1.4));hue=0.52+0.19*u+0.09*flow
+                // README "Next design" (2026-12-08) specified ribbon may
+                // branch/fold/recombine; the prior version only sped up the
+                // single ribbon's own wiggle via stage, never actually split
+                // it. Past a stage threshold the ribbon branches into two
+                // offset copies, blended the same continuous way as
+                // vortex/cells (same measured 0.5-1.3 ramp), folding back
+                // together as stage recedes. At branch=0 this reduces
+                // exactly to the original single-ribbon formula.
+                let branch=unit((stage-0.5)/0.8), branchOffset=0.22*branch*sin(u*2+z*0.4)
+                let wobble=snap*0.10*sin(u*7), shade=0.72+0.28*cos(u*4+z+grain*1.4)
+                let dA=exp(-pow((w-center-branchOffset-wobble)/width,2))*shade
+                let dB=exp(-pow((w-center+branchOffset-wobble)/width,2))*shade
+                d=dA*(1-0.5*branch)+dB*0.5*branch;hue=0.52+0.19*u+0.09*flow
             case .vortex:
                 // Divide/rejoin/reverse: the 2026-12-08 research pass (README
                 // "Next design") specified this exact structural behavior for
@@ -415,11 +427,25 @@ public final class CohesiveRenderer {
             case .cells:
                 var n=0.0
                 for j in 0..<4 {let p=Double(j),cx=0.52*cos(z*(0.6+0.13*p)+p*1.57),cy=0.47*sin(z*(0.75+0.1*p)+p*2.1);n+=(0.045+0.055*pressure)/(0.035+pow(u-cx*(1+shape*0.25),2)+pow(w-cy,2))}
-                // A fifth cell center fades in continuously once the section has
-                // built enough (stage>1), so cells genuinely divide rather than the
-                // same four just pulsing harder.
-                let extra=unit(stage-1)
-                if extra>0 {let cx=0.5*cos(z*0.97+4.2),cy=0.46*sin(z*1.12+1.3);n+=extra*(0.045+0.055*pressure)/(0.035+pow(u-cx,2)+pow(w-cy,2))}
+                // README "Next design" (2026-12-08) specified cells may
+                // grow/merge/divide/dissolve; the prior version of this case
+                // only faded in an independent fifth point at an unrelated
+                // location, which reads as "a new cell appeared", not a
+                // division of an existing one. It also used the same
+                // stage-1.0..2.0 ramp measured (on .vortex, same test
+                // harness) to cap near split~0.1 under sustained energy
+                // alone - imperceptible. Fixed both: the extra cell is now
+                // born exactly at cell 0's own position (so at onset it
+                // perfectly overlaps cell 0, reading as a literal split) and
+                // drifts away as `extra` grows, using the same 0.5-1.3 ramp
+                // tuned for vortex. At extra=0 this is identical to the
+                // original 4-cell field.
+                let extra=unit((stage-0.5)/0.8)
+                if extra>0 {
+                    let baseCx=0.52*cos(z*0.6)*(1+shape*0.25), baseCy=0.47*sin(z*0.75)
+                    let driftAngle=z*1.4+2.1, cx=baseCx+extra*0.30*cos(driftAngle), cy=baseCy+extra*0.30*sin(driftAngle)
+                    n+=extra*(0.045+0.055*pressure)/(0.035+pow(u-cx,2)+pow(w-cy,2))
+                }
                 let boundary=0.75+v*0.33+snap*0.10;d=exp(-pow((n-boundary)*(2.5+grain),2))*0.9;hue=0.08+0.25*unit(n/2)+0.07*shape
             case .topography:
                 let height=0.54*cos(u*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)+0.28*stage*cos(r*5-z*0.3)
@@ -452,7 +478,20 @@ public final class CohesiveRenderer {
                 d=pow(crest,2+shape*6)*exp(-pow((w-0.18*sin(phaseU*0.5))/(0.42+0.22*pressure),2));hue=0.55+0.08*crest+0.07*cent
             case .aurora:
                 let curtain=sin(u*(3+2*v+0.6*stage)+0.6*sin(w*2+z)+shape*1.5+snap*1.3),band=0.5+0.5*cos(curtain*(3+0.5*stage)+z*0.5+grain*1.1)
-                d=pow(band,4)*exp(-pow((w-0.3*sin(u*2+z*0.3))/(0.5+0.25*flow+0.15*pressure),2))*(0.5+0.5*lead);hue=0.33+0.25*band+0.08*air
+                let dA=pow(band,4)*exp(-pow((w-0.3*sin(u*2+z*0.3))/(0.5+0.25*flow+0.15*pressure),2))*(0.5+0.5*lead)
+                // README "Next design" (2026-12-08) specified curtains may
+                // emerge/intertwine/recede; the prior version only sped up
+                // the single curtain's own wave via stage. Past a stage
+                // threshold a second curtain (phase- and position-offset so
+                // it visibly crosses the first rather than riding alongside
+                // it) emerges additively - intertwine reads as two bands
+                // overlapping, unlike vortex/ribbon/cells' either-or blend -
+                // and recedes the same way as stage falls. At emerge=0 this
+                // reduces exactly to the original single-curtain formula.
+                let emerge=unit((stage-0.5)/0.8)
+                let curtain2=sin(u*(3+2*v+0.6*stage)+Double.pi+0.6*sin(w*2+z+1.7)+shape*1.5+snap*1.3),band2=0.5+0.5*cos(curtain2*(3+0.5*stage)+z*0.5+grain*1.1)
+                let dB=pow(band2,4)*exp(-pow((w+0.3*sin(u*2+z*0.3+0.8))/(0.5+0.25*flow+0.15*pressure),2))*(0.5+0.5*lead)
+                d=dA+emerge*dB*0.85;hue=0.33+0.25*band+0.08*air
             case .warp:
                 // Soft (exponential) compression rather than a hard clamp: a local
                 // peak above the typical steady state still glows brighter instead

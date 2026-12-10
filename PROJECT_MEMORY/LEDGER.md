@@ -52,8 +52,7 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 
 ## 2. Cart
 ### Live now
-- Handoff closeout receipt PR #751 merged; checks passed. Drive Cart STATE appended with PR #750 outcome.
-- PR #750 merged 2026-12-07 as 6022c7ce83b5b100df1fd68b5f206863528d016; checks passed. Candidate sources, r4 + rollback binaries, hashes, build limits, handoff, 214-commit index on main. No deployment/install; physical acceptance pending.
+- PR #751/#750 merged 2026-12-07 (6022c7ce); candidate sources, r4+rollback binaries, 214-commit index on main. No deployment/install; physical acceptance pending.
 - Elite last verified WLED16.0.1 g164 over Ethernet; API marker fw=g163 stale. Preserve g164 binary, Matrix, pairing/NVS, Opal, UV. Rollback g164 SHA256 in WHERE_THINGS_ARE.md.
 - Opal Frontier 5GHz sta1/ch44 and HBNF-Cart 2.4GHz wlan0/ch4 retained. 20/20 upstream pings, 20/20 paced Elite API reads (Dec7).
 - 12-09 16:15 Opal: gl-repeater's first-listed-hotspot bug fixed via reorder + smart_reconnect=0/auto=1; one clean verified restart. Narrative: LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md. Do not touch BSSID/SSID. Outage/failover + sustained field test still pending.
@@ -62,7 +61,6 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Arcade polling repair deployed to Opal 12-07; live cache v142; rollback /root/cart-arcade-rollback-20261207-eaed3d7/. Official host arcade.hbnightflyers.com; do not use router IP.
 - Matrix output restored after owner reseated data wire. Preserve working output and UV safety.
 - Throw v0.6 #758 merged; 86 tests, pose CLI Mac build reported.
-- Music v0.3 #756 MERGED 2026-12-09 f2b8cd9 (detail SESSION_LOG/archive): sample-accurate clock, single-fire FastAttackReader, floor-ratchet fix, SectionEvolution (0-2 stage) wired into all 17 scenes. 26/26 tests.
 ### Open
 - Remote OTA flash pipeline VERIFIED END-TO-END 12-10 ~21:57 PT: real g164 flash staged/queued/pushed via Supabase+Opal, sha256 matched, Elite rebooted healthy. Fixed a hung hbnf_agent.lua (restarted via procd) that was silently blocking all jobs. Elite-only; GameBridge still needs LAN; not yet proven on hotspot/cellular. Detail: WHERE_THINGS_ARE.md.
 - iPad mini Cart tray defect DONE 12-10 ~22:10 PT: PR #770 (proxy_pass, not 302) swapped live on the Opal, nginx -t clean, restarted, verified 200 on both /index.html and /stats/index.html with correct no-store/CSP headers. Merged. Old PR #753 superseded, left unmerged.
@@ -75,11 +73,11 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG, v0.3 history in LEDGER_ARCHIVE_20261209.md): band-split chroma, density/brightness axes, new scene `.warp`. Installed on phone (post #783 roster) via Xcode, Andrew confirmed. Real-music A/B still pending.
 - Music #781-783: .warp fixed, 7 redundant scenes cut, .bars/.sparks reverted (owner pref), .reaction/.swarm added; 16 scenes, #783 merged 1bc5db9. Narrative: LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md.
 - `.swarm` second bug (drift missing dt scaling) fixed PR #797 MERGED; `testNoSceneFreezesOrFloodsOverSustainedClip` (all 16 scenes) generalizes it, PR #801 MERGED.
-- `.vortex` divide/rejoin/reverse (README 2026-12-08 "Next design", never built by the stage-wiring pass): implemented, split ramp tuned 0.5-1.3 stage (was 1.0-2.0, measured imperceptible: split maxed ~0.1 under sustained energy alone vs ~0.75 now). 32/32 tests. PR pending.
+- `.vortex` divide/rejoin/reverse MERGED PR #806 (README 2026-12-08 "Next design"): split ramp 0.5-1.3 stage (was 1.0-2.0, measured imperceptible: split maxed ~0.1 under sustained energy vs ~0.75 now). Synced to Mac, hash-verified.
+- Same README proposals extended to `.cells` (grow/merge/divide/dissolve: extra cell now born at cell 0's own position and drifts out, not an unrelated point popping in; same 0.5-1.3 ramp fix), `.ribbon` (branch/fold/recombine: splits into two offset copies), `.aurora` (curtains emerge/intertwine/recede: second curtain emerges additively, phase-offset to visibly cross the first). All reduce exactly to original at low stage. 32/32 tests (new combined regression test). PR pending. Lattice proposal moot - cut in #781-783 curation.
 - Throw analysis: PR #776 (not merged, `feat/throw-analysis-capture-app-20261207`) has Phase 1's 2D+3D five-check engine, confidence-floor fix, and a human-review HTML renderer (review_render.mjs; refuses reports missing requiresHumanReview:true). 3D extraction runs on a real clip. Open: confirm y=vertical axis on a second real clip, then merge once checks are green. Detail: SESSION_LOG.md.
 ### Rollbacks
 - GameBridge r3/r2/stable-seq rollback binaries/hashes: mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/ (full set).
-- Music v0.3 #756 rollback: revert squash merge commit f2b8cd9 on main.
 - Opal 12-09 rollback: /root/opal_network_rollback_20261209_1613/ (repeater.current, wireless.current; exact hashes in LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md); follow that folder's own notes.
 
 ## 3. Local Roots
