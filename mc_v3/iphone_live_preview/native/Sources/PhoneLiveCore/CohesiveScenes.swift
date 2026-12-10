@@ -75,7 +75,7 @@ public final class FastAttackReader {
 // The three v0.1 looks are retained as explicit baselines. Each new scene is
 // a single material/geometry, with distinct mappings; no common instrument overlay.
 public enum SceneChoice: String, CaseIterable, Sendable {
-    case prism, ribbon, vortex, cells, topography, caustic, shards, diffraction, dunes, filament, ink, tide, aurora, warp, reaction, swarm
+    case prism, ribbon, vortex, cells, topography, caustic, shards, diffraction, dunes, filament, ink, tide, aurora, warp, reaction, swarm, branch, moire
     public var legacy: Pattern? { switch self {case .prism:return .prism;default:return nil} }
 }
 // Tracks the music's own slow structural development (section build/release),
@@ -171,6 +171,22 @@ public final class CohesiveRenderer {
     // whose shared behavior (pull together, scatter, drift) music reshapes,
     // never a per-instrument object glued on top of something else.
     private var swarmX=[Double](), swarmY=[Double](), swarmVX=[Double](), swarmVY=[Double]()
+    // Downbeat pulse: a decaying envelope that spikes once per confirmed
+    // beat cycle (gated by the same tempoConfidence>=0.8 requirement already
+    // used for `phase`), rather than a continuous value. Existing scenes
+    // only ever used beat phase as one small shared hue nudge (a generic
+    // overlay, not scene-specific behavior); this gives new scenes a real
+    // discrete event to react to - each in its own distinct way, per the
+    // scene-identity rule - instead of every scene flashing identically.
+    private var downbeatPulse=0.0, lastPhase=0.0
+    // `.branch`: persistent L-system-style growth, not a static fractal
+    // redrawn faster. A small set of branches each grow outward from the
+    // center along their own curving path (sampled-polyline distance field,
+    // the standard shader-art approximation for rendering a parametric
+    // curve without a vector rasterizer) and each downbeat fires a fresh
+    // growth pulse - exactly the "branch/fold" vocabulary the README
+    // proposed, applied to a scene whose subject literally is branching.
+    private var branchGrowth=[Double](repeating:0,count:6), branchAngle=[Double](), branchCurve=[Double]()
     public init(){
         for y in 0..<16 {for x in 0..<32 {coords.append(((Double(x)+0.5-16)/16,(Double(y)+0.5-8)/8))}}
         // Deterministic starting positions (not random) so a fresh renderer's
@@ -186,6 +202,13 @@ public final class CohesiveRenderer {
         // rather than a grid of uniform dots.
         for (cx,cy) in [(-0.3,-0.1),(0.05,0.25),(0.35,-0.05),(-0.1,-0.35),(0.2,0.15),(-0.35,0.2),(0.15,-0.3),(0.4,0.1)] {
             reactCX.append(cx); reactCY.append(cy)
+        }
+        // Six base branches spread around the center, each with its own fixed
+        // curvature so they read as distinct limbs rather than copies at
+        // different rotations.
+        for i in 0..<6 {
+            branchAngle.append(Double(i)/6*2*Double.pi+0.3)
+            branchCurve.append([1.1,-0.7,1.6,-1.2,0.5,-1.8][i])
         }
     }
     public func frame(_ f:MusicFrame, attack:AttackFrame = .zero, time t:Double, controls c:Controls=Controls(), scene:SceneChoice = .ribbon)throws->[UInt8] {
@@ -226,6 +249,14 @@ public final class CohesiveRenderer {
         bassToneX+=(btx-bassToneX)*bassAlpha;bassToneY+=(bty-bassToneY)*bassAlpha
         leadToneX+=(ltx-leadToneX)*leadAlpha;leadToneY+=(lty-leadToneY)*leadAlpha
         let phase=f.tempoConfidence>=0.8 && f.bpm>0 && f.active ? unit(f.phase):0
+        // A beat-phase wrap (large phase -> small phase in one frame, only
+        // meaningful once confidence/bpm gating above already holds) is a
+        // genuine downbeat event, fired once per cycle rather than every
+        // frame. Decays exponentially afterward so scenes get a real pulse
+        // envelope to shape a response around, not just an instant spike.
+        if phase>0 && phase<lastPhase-0.5 { downbeatPulse=1 }
+        lastPhase=phase
+        if dt>0 { downbeatPulse*=exp(-dt/0.22) }
         let pressure=e*active*(0.45*bass+0.35*a+0.2*pulse), snap=e*active*b, grain=e*active*(0.65*h+0.35*air)
         let shape=e*active*lead, flow=e*active*body
         // `.warp` is the first scene with genuine temporal memory: each frame
@@ -373,7 +404,21 @@ public final class CohesiveRenderer {
                 swarmY[i]=min(0.95,max(-0.95,swarmY[i]+swarmVY[i]*dt*m))
             }
         }
+        if scene == .branch {
+            // Sustained energy/stage sets how far out each branch is allowed
+            // to reach (its target growth); a downbeat fires an immediate
+            // outward kick on top of that, like a new shoot bursting out on
+            // the beat, then settles back toward the sustained target - real
+            // L-system growth-pulse behavior, not six copies of one shape.
+            let target=0.5+0.45*unit(0.5*bass+0.5*stage/2)
+            let rate=m*(0.06+0.20*unit(lead))
+            for i in 0..<branchGrowth.count {
+                if rate>0 { branchGrowth[i] += (target-branchGrowth[i])*min(1,rate) }
+                branchGrowth[i] = min(1,branchGrowth[i]+downbeatPulse*0.35*m)
+            }
+        }
         let swarmXNow=swarmX, swarmYNow=swarmY
+        let branchGrowthNow=branchGrowth
         var rgb=[UInt8]();rgb.reserveCapacity(1536)
         for (idx,(u0,w0)) in coords.enumerated() {
             var u=u0,w=w0,d=0.0,hue=0.0,sat=0.86
@@ -610,6 +655,46 @@ public final class CohesiveRenderer {
                     glow += exp(-(dx*dx+dy*dy)/sigma)
                 }
                 d=pow(unit(glow*(0.5+0.5*e)*(0.72+0.5*peak)),0.75);hue=0.58+0.10*atan2(w0,u0)/Double.pi+0.08*unit(lead-bass)+0.05*cent
+            case .branch:
+                // Sampled-polyline distance field: each branch is a curving
+                // parametric path P(s) = s*len*(cos(angle0+curve*s),
+                // sin(angle0+curve*s)), evaluated at a handful of points and
+                // taking the nearest sample - the standard shader-art way to
+                // render a curve without a vector rasterizer. `len` is each
+                // branch's own persistent growth (updated above, once per
+                // frame, with its own downbeat-fired growth pulse), so the
+                // branches genuinely lengthen/retract across a phrase rather
+                // than a fixed fractal just spinning or brightening.
+                var best=Double.greatestFiniteMagnitude
+                for i in 0..<branchGrowthNow.count {
+                    let len=0.95*branchGrowthNow[i]
+                    for k in 1...20 {
+                        let s=Double(k)/20*len
+                        let a=branchAngle[i]+z*0.05+branchCurve[i]*s*(1+0.4*shape+0.35*v)
+                        let dd=hypot(u0-s*cos(a),w0-s*sin(a))
+                        if dd<best { best=dd }
+                    }
+                }
+                let width=0.08+0.06*pressure+0.04*downbeatPulse
+                d=exp(-pow(best/width,2));hue=0.30+0.5*unit(r)+0.08*shape+0.06*cent
+            case .moire:
+                // Two overlapping line gratings - the real optical-physics
+                // moire phenomenon, distinct from every wave-interference
+                // scene already in the roster (those sum waves; this
+                // overlays two independent periodic *geometric* gratings and
+                // reads their product, which is what actually produces a
+                // moire beat pattern). The gratings' relative rotation
+                // widens with lead energy, changing the beat frequency
+                // itself - genuine structural change, not just speed - and a
+                // downbeat gives one grating a brief extra turn that eases
+                // back, rather than an instant snap (keeps frame-to-frame
+                // deltas bounded, same contract as every other scene).
+                let rot1=0.0, rot2=0.25+0.9*shape+0.5*downbeatPulse
+                let freq=10+6*v
+                let g1=cos(u0*freq*cos(rot1)+w0*freq*sin(rot1)+z*0.6)
+                let g2=cos(u0*freq*cos(rot2)+w0*freq*sin(rot2)+z*0.6*1.08)
+                let beat=0.5+0.5*cos((g1-g2)*(2.5+1.5*pressure))
+                d=pow(beat,3+grain*3)*exp(-r*r*0.3);hue=0.62+0.14*g1+0.10*downbeatPulse+0.05*cent
             default: break
             }
             // Musical structure changes the scene's own palette and material.
