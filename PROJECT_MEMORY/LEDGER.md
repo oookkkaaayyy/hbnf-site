@@ -72,10 +72,11 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Elite build base mismatch: g102_s57 has 361 dirty/untracked paths, not frozen. Pinned candidate overflowed IRAM by 5956 bytes; unchanged g164 overflowed by 5236 bytes. Recover exact g164 build base first. Detail in mc_v3/firmware_g165_pause/BUILD.md.
 - Targeted pause tests: state 7/7, Elite contract 6/6, GameBridge/Arcade checks PASS. Physical acceptance remains; do not claim verified from host tests.
 - Cold-start handoff + 214-commit index: CLAUDE_HANDOFF_CART_20261207.md, handoffs/NEXT_SESSION.md, handoffs/MAIN_CHANGE_INDEX_20261204_07.md; older chronology CART_CONTROLLER_HANDOFF_20261207.md.
-- Music v0.3 #756 DONE 2026-12-09 (Xcode, iPhone), superseded by v0.4 below. Full narrative LEDGER_ARCHIVE_20261209.md.
-- Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG): band-split chroma, density/brightness axes, new scene `.warp`. 30/30 tests. Installed on phone (post #783 roster) via Xcode, Andrew confirmed. Real-music A/B still pending.
-- Music #781-783: .warp fixed, 7 redundant scenes cut, .bars/.sparks reverted (owner preference), .reaction/.swarm added; 16 scenes, 30/30 tests, #783 merged 1bc5db9. Narrative: LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md.
-- `.swarm` second bug, found via new independent Linux-toolchain self-review (no Mac/Xcode): drift was added to velocity with no dt scaling while other forces were, so it dominated and walked the flock into a wall over a full clip (invisible to a short window). Fixed by scaling drift by dt too. PR #797 MERGED. 30/30 tests, re-verified via time-strip.
+- Music v0.3 #756 DONE 2026-12-09 (Xcode/iPhone), superseded by v0.4 below (LEDGER_ARCHIVE_20261209.md).
+- Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG): band-split chroma, density/brightness axes, new scene `.warp`. Installed on phone (post #783 roster) via Xcode, Andrew confirmed. Real-music A/B still pending.
+- Music #781-783: .warp fixed, 7 redundant scenes cut, .bars/.sparks reverted (owner pref), .reaction/.swarm added; 16 scenes, #783 merged 1bc5db9. Narrative: LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md.
+- `.swarm` second bug (drift missing dt scaling, walked flock into a wall over a full clip, invisible to a short window): fixed, PR #797 MERGED.
+- New permanent regression test `testNoSceneFreezesOrFloodsOverSustainedClip` (all 16 scenes, sustained-pitch input over 400 frames) generalizes the swarm lesson so this bug class can't silently resurface in any scene. 31/31 tests. PR not yet opened.
 ### Rollbacks
 - GameBridge r3/r2/stable-seq rollback binaries/hashes: mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/ (full set).
 - Music v0.3 #756 rollback: revert squash merge commit f2b8cd9 on main.

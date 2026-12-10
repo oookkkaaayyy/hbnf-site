@@ -19,6 +19,42 @@ final class SceneTests: XCTestCase {
     func testLinuxPreviewPerformance()throws{let r=CohesiveRenderer(),start=Date(),n=SceneChoice.allCases.count;for i in 0..<450{_ = try r.frame(music(),attack:AttackFrame(low:0.5,mid:0.3,high:0.2),time:Double(i)/60,scene:SceneChoice.allCases[i%n])};let elapsed=Date().timeIntervalSince(start);print("450 scene frames Linux release seconds: \(elapsed)");XCTAssertLessThan(elapsed,10)}
     func testStreamingFastBeforeSlowRefresh()throws{let p=StreamMusicProcessor(),n=2048;let first=try p.ingest(window:Array(repeating:0,count:n),rate:48000,endSample:2048)!;XCTAssertTrue(first.slowUpdated);let w=(0..<n).map{i in i<1568 ? Float(0):Float(0.15*sin(2*Double.pi*70*Double(i)/48000))};let f=try p.ingest(window:w,rate:48000,endSample:2528)!;XCTAssertFalse(f.slowUpdated);XCTAssertGreaterThan(f.attack.low,0.2);XCTAssertNil(try p.ingest(window:w,rate:48000,endSample:2528));let gap=try p.ingest(window:w,rate:48000,endSample:9000)!;XCTAssertTrue(gap.discontinuity);XCTAssertTrue(gap.slowUpdated);XCTAssertEqual(gap.attack.low+gap.attack.mid+gap.attack.high,0)}
     func testStreamingInvalidAndExplicitDiscontinuity()throws{let p=StreamMusicProcessor(),w=Array(repeating:Float(0),count:2048);_ = try p.ingest(window:w,rate:48000,endSample:2048);XCTAssertThrowsError(try p.ingest(window:w,rate:48000,endSample:2047));_ = try p.ingest(window:w,rate:48000,endSample:2048);let f=try p.ingest(window:w,rate:48000,endSample:2528,discontinuity:true)!;XCTAssertTrue(f.discontinuity);XCTAssertTrue(f.slowUpdated);XCTAssertThrowsError(try p.ingest(window:[0],rate:48000,endSample:3000))}
+    // The `.swarm` scene shipped two bugs in a row that this file's existing
+    // tests never caught, because they only ever check single frames or
+    // short time offsets: a gated on/off repulsion collapsed the flock to a
+    // point over the length of a real clip, and later a drift force missing
+    // dt-scaling walked the flock into a wall and froze it there - both only
+    // visible by rendering hundreds of frames under a sustained (held-pitch)
+    // input and looking at the end of the clip, not the start. This test
+    // generalizes that check to every scene: a long run under one sustained
+    // musical input should not go visually dead (frozen/converged) or flood
+    // solid by the end, relative to how it looked early on. `.warp` is
+    // exempted from the freeze check: motion-gated freeze on zero motion is
+    // its documented, intentional behavior, not a bug.
+    func testNoSceneFreezesOrFloodsOverSustainedClip()throws{
+        // A sustained note is never literally bit-identical frame to frame -
+        // the beat clock and its pulse keep ticking even while pitch holds
+        // level, which is exactly the real condition that caused the swarm
+        // bug (steady lead pitch, running dt). A fully frozen input would
+        // unfairly flag a scene that correctly settles to a steady state
+        // given truly zero new information, so phase/pulse/trend keep
+        // oscillating here the way a held note over a running clock does.
+        func sustained(_ t:Double)->MusicFrame{let ph=(t/0.5).truncatingRemainder(dividingBy:1),pulse=0.5+0.4*sin(2*Double.pi*ph);return MusicFrame(levels:[0.65,0.45,0.55,0.3],energy:0.7,trend:0.1,pulse:pulse,bpm:120,phase:ph,tempoConfidence:0.9,beat:false,active:true,centroidHz:1200,flatness:0.3,spectralFlux:0.1,chroma:[1,0,0,0,0,0,0,0,0,0,0,0])}
+        for scene in SceneChoice.allCases where scene.legacy==nil{
+            let r=CohesiveRenderer();var frames=[[UInt8]]()
+            for i in 0..<400{frames.append(try r.frame(sustained(Double(i)/60),time:Double(i)/60,scene:scene))}
+            func motion(_ a:[UInt8],_ b:[UInt8])->Int{zip(a,b).reduce(0){$0+abs(Int($1.0)-Int($1.1))}}
+            let early=stride(from:40,to:140,by:10).map{motion(frames[$0],frames[$0+10])}
+            let late=stride(from:290,to:390,by:10).map{motion(frames[$0],frames[$0+10])}
+            let avgEarly=Double(early.reduce(0,+))/Double(early.count)
+            let avgLate=Double(late.reduce(0,+))/Double(late.count)
+            if scene != .warp {
+                XCTAssertGreaterThan(avgLate,avgEarly*0.15,"\(scene.rawValue) motion collapsed late in a sustained clip (froze/converged): early=\(avgEarly) late=\(avgLate)")
+            }
+            let lastBrightness=frames.last!.map(Int.init).reduce(0,+)
+            XCTAssertLessThan(lastBrightness,frames.last!.count*200,"\(scene.rawValue) flooded near-solid by the end of a sustained clip")
+        }
+    }
     func testFastAttackVisibleBeforeSlowActivity()throws{let silent=music(active:false);let a=try CohesiveRenderer().frame(silent,time:0,scene:.ribbon),b=try CohesiveRenderer().frame(silent,attack:AttackFrame(low:1,mid:0,high:0),time:0,scene:.ribbon);XCTAssertGreaterThan(b.map(Int.init).reduce(0,+),a.map(Int.init).reduce(0,+)*3)}
     // A real onset's rising edge usually spans several ~10ms chunks. Before the
     // arm/disarm fix, each of those chunks re-crossed the threshold and re-maxed
