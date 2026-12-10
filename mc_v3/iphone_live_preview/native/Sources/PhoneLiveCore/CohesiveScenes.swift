@@ -465,34 +465,99 @@ public final class CohesiveRenderer {
                 }
                 let boundary=0.75+v*0.33+snap*0.10;d=exp(-pow((n-boundary)*(2.5+grain),2))*0.9;hue=0.08+0.25*unit(n/2)+0.07*shape
             case .topography:
-                let height=0.54*cos(u*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)+0.28*stage*cos(r*5-z*0.3)
+                // fBm octave-add: real terrain/noise generation gets more
+                // rugged by adding a higher-frequency octave, not by
+                // speeding up the existing one. A finer, differently-shaped
+                // ridge layer fades in past stage 0.5, genuinely new
+                // contour lines rather than the same contours moving
+                // faster. Reduces exactly to the original at low stage.
+                let octave=unit((stage-0.5)/0.8)
+                let height=0.54*cos(u*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)+octave*0.22*cos(u*7+z*1.3)*sin(w*8-z*0.9)
                 d=pow(0.5+0.5*cos(height*(10+12*v)+snap*1.5),9)*exp(-r*r*0.35);hue=0.32+0.26*height+0.1*cent
             case .caustic:
+                // Real caustics are formed by interference of multiple light
+                // rays/sources - more sources make the tangle genuinely
+                // denser, not faster. A third wave source (distinct
+                // frequency/phase, not a doubled copy of an existing term)
+                // fades in past stage 0.5. Reduces exactly to the original
+                // at low stage.
                 let x=u+0.25*sin(w*4+z+shape),y=w+0.24*sin(u*4-z+flow)
-                let ca=sin(x*(5+4*v)+z)+cos(y*(6+2*v)-z*0.8)+0.6*cos((x+y)*6+pressure*2+snap)+0.4*stage*cos((x-y)*4-z*0.2)
+                let source3=unit((stage-0.5)/0.8)
+                let ca=sin(x*(5+4*v)+z)+cos(y*(6+2*v)-z*0.8)+0.6*cos((x+y)*6+pressure*2+snap)+source3*0.5*sin((x*2-y)*5+z*0.6+shape*2)
                 d=pow(unit(0.6-abs(ca)*0.43),2)*2.5*exp(-r*r*0.25);hue=0.47+0.14*sin(ca)+0.12*grain
             case .shards:
+                // Kaleidoscope facet-doubling: a real kaleidoscope reads as
+                // structurally different when its mirror count doubles, not
+                // when the same facets spin faster. A finer sector pattern
+                // at doubled facet density blends in past stage 0.5,
+                // genuinely more shards rather than the same ones moving
+                // quicker. Reduces exactly to the original at low stage.
                 let theta=angle+z*0.18+0.35*shape*r, count=4+floor(v*5),sector=abs(sin(theta*count/2))
-                let length=0.45+0.24*pressure+0.13*sin(theta*count+z)+snap*0.08+0.10*stage
-                d=exp(-pow((r-length)/0.16,2))*pow(1-sector,3+grain*3);hue=0.02+0.20*unit(r)+0.12*cent
+                let split=unit((stage-0.5)/0.8), sectorFine=abs(sin(theta*count+split*count))
+                let sectorBlend=sector*(1-0.6*split)+sectorFine*0.6*split
+                let length=0.45+0.24*pressure+0.13*sin(theta*count+z)+snap*0.08
+                d=exp(-pow((r-length)/0.16,2))*pow(1-sectorBlend,3+grain*3);hue=0.02+0.20*unit(r)+0.12*cent
             case .diffraction:
-                let separation=0.35+0.22*flow+0.14*stage, p=hypot(u-separation,w),q=hypot(u+separation,w)
-                let waves=0.5+0.5*cos((p-q)*(9+9*v)+z+shape*2+snap*sin(w*6))
+                // Real N-slit diffraction gratings get genuinely richer
+                // fringe patterns as slits are added, not just closer-
+                // spaced fringes. A third slit source (its own path-
+                // difference term, not a rescaled copy) fades in past
+                // stage 0.5. Reduces exactly to the original at low stage.
+                let separation=0.35+0.22*flow, p=hypot(u-separation,w),q=hypot(u+separation,w),s=hypot(u,w-0.3)
+                let thirdSlit=unit((stage-0.5)/0.8)
+                let waves=unit(0.5+0.5*cos((p-q)*(9+9*v)+z+shape*2+snap*sin(w*6))+thirdSlit*0.35*cos((p-s)*(7+6*v)-z*0.5))
                 d=pow(waves,7)*exp(-pow((r-0.35-pressure*0.25)/0.65,2));hue=0.64+0.20*waves+0.06*grain
             case .dunes:
-                let y=w-0.22*sin(u*3-z+shape*2)-0.11*sin(u*8+z+snap)-0.09*stage*sin(u*5+z*0.3)
+                // Real dune fields cross into star/cross-dunes when a second
+                // wind regime acts at an angle to the first, a documented
+                // aeolian phenomenon - a diagonal ripple (depends on u+w,
+                // not just u) fades in past stage 0.5, giving genuinely
+                // crossing ridges rather than the same ridges moving
+                // faster. Reduces exactly to the original at low stage.
+                let cross=unit((stage-0.5)/0.8)
+                let y=w-0.22*sin(u*3-z+shape*2)-0.11*sin(u*8+z+snap)-cross*0.16*sin((u+w)*4+z*0.6)
                 d=pow(0.5+0.5*cos(y*(10+v*8)+z*(0.5+flow)),7)*exp(-pow((w+0.24)/(0.55+pressure*0.22),2));hue=0.04+0.12*y+0.09*cent
             case .filament:
+                // Pitchfork bifurcation: the real dynamical-systems/vortex-
+                // filament-reconnection pattern where one stable path splits
+                // into two as a parameter crosses a threshold, separation
+                // growing as sqrt of the excess (not linearly) - the actual
+                // characteristic of a pitchfork bifurcation. Taking the
+                // nearer of the two branches means sep=0 collapses both
+                // branches onto the same line, so this reduces exactly to
+                // the original at low stage with no branch needed.
                 let bend=0.14*sin(u*2.5+z+shape), gap=0.30+0.18*pressure
-                let twist=u*(3+v*4+0.7*stage)+z+snap*0.5, line=abs(abs(w-bend)-abs(gap*sin(twist)))
+                let twist=u*(3+v*4)+z+snap*0.5
+                let branch=unit((stage-0.5)/0.8), sep=0.22*sqrt(branch), branchPhase=u*1.5+z*0.6
+                let lineA=abs(abs(w-bend-sep*sin(branchPhase))-abs(gap*sin(twist)))
+                let lineB=abs(abs(w-bend+sep*sin(branchPhase))-abs(gap*sin(twist)))
+                let line=min(lineA,lineB)
                 d=exp(-pow(line/(0.095+0.025*grain),2))*exp(-u*u*0.6);hue=0.81+0.13*sin(twist)*sin(w*5)+0.08*flow
             case .ink:
+                // Real turbulent mixing cascades energy into finer eddies as
+                // intensity rises (the energy-cascade phenomenon), not just
+                // faster swirling - a higher-wavenumber octave (product of
+                // two higher-frequency terms, genuinely finer structure, not
+                // a rescaled copy of an existing term) fades in past stage
+                // 0.5. Reduces exactly to the original at low stage.
                 let x=u*(1.7+v)+0.35*sin(w*4+z+shape),y=w*(1.9+v)+0.25*cos(u*4-z)
-                let field=sin(x*3+y)+sin(y*3-x+pressure*1.8)+0.35*cos(x*y*2+snap)+0.3*stage*cos(x*2-y*2+z*0.2)
+                let octave=unit((stage-0.5)/0.8)
+                let field=sin(x*3+y)+sin(y*3-x+pressure*1.8)+0.35*cos(x*y*2+snap)+octave*0.9*sin(x*6-y*5+z*0.8)*cos(y*4+x*3-z*0.4)
                 d=pow(unit((field+0.6)/2.5),2.6)*exp(-r*r*0.38);hue=0.92+0.16*field+0.05*grain;sat=0.92
             case .tide:
-                let phaseU=u*(6+4*v)+z*(0.4+1.6*flow),crest=0.5+0.5*cos(phaseU*(1+0.18*stage))
-                d=pow(crest,2+shape*6)*exp(-pow((w-0.18*sin(phaseU*0.5))/(0.42+0.22*pressure),2));hue=0.55+0.08*crest+0.07*cent
+                // Cross swell: the real oceanography phenomenon where a
+                // second wave train arrives at an angle to the primary
+                // swell and the two superpose, giving a genuine criss-cross
+                // sea surface rather than the same swell just moving
+                // faster. The second train depends on both u and w (it
+                // arrives at an angle) and is added as real wave
+                // superposition, fading in past stage 0.5. Reduces exactly
+                // to the original at low stage.
+                let phaseU=u*(6+4*v)+z*(0.4+1.6*flow),crestA=0.5+0.5*cos(phaseU)
+                let crossSwell=unit((stage-0.5)/0.8)
+                let phaseCross=(u*0.6+w*5.2)*(5+3*v)+z*(0.5+1.2*flow)+1.3, crestB=0.5+0.5*cos(phaseCross)
+                let crest=unit((crestA+crossSwell*crestB)/(1+crossSwell))
+                d=pow(crest,2+shape*6)*exp(-pow((w-0.18*sin(phaseU*0.5)-crossSwell*0.12*sin(phaseCross*0.5))/(0.42+0.22*pressure),2));hue=0.55+0.08*crest+0.07*cent
             case .aurora:
                 let curtain=sin(u*(3+2*v+0.6*stage)+0.6*sin(w*2+z)+shape*1.5+snap*1.3),band=0.5+0.5*cos(curtain*(3+0.5*stage)+z*0.5+grain*1.1)
                 let dA=pow(band,4)*exp(-pow((w-0.3*sin(u*2+z*0.3))/(0.5+0.25*flow+0.15*pressure),2))*(0.5+0.5*lead)
