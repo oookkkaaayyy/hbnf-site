@@ -64,7 +64,7 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Throw v0.6 #758 merged; 86 tests, pose CLI Mac build reported.
 - Music v0.3 #756 MERGED 2026-12-09 f2b8cd9 (detail SESSION_LOG/archive): sample-accurate clock, single-fire FastAttackReader, floor-ratchet fix, SectionEvolution (0-2 stage) wired into all 17 scenes. 26/26 tests.
 ### Open
-- TOP PRIORITY (Andrew 12-10 21:38 PT): remote OTA flash, away from home Wi-Fi. PARTIALLY BUILT 11-25/26, had dropped out of tracking, restored 12-10. Live-reverified: Supabase cart_blobs/cart_jobs exist, Opal's hbnf_agent.lua/hbnf_fw.lua present and running. Never run end to end; staged blob stale, behind g164. Elite-only; GameBridge still needs LAN. Untested on hotspot/cellular. Detail in WHERE_THINGS_ARE.md.
+- Remote OTA flash pipeline VERIFIED END-TO-END 12-10 ~21:57 PT: real g164 flash staged/queued/pushed via Supabase+Opal, sha256 matched, Elite rebooted healthy. Fixed a hung hbnf_agent.lua (restarted via procd) that was silently blocking all jobs. Elite-only; GameBridge still needs LAN; not yet proven on hotspot/cellular. Detail: WHERE_THINGS_ARE.md.
 - iPad mini Cart tray defect: arcade.hbnightflyers.com HTTP uses same-origin /index.html (Opal redirects to local Cart); LAN/public HTTPS retained. Branch codex/ipad-mini-cart-tray-20261207, PR #753 green, not merged. 12-08 proper fix (proxy_pass not 302) staged, PR #770; swap not executed, now reachable via SSH (confirmed working this session). Do not merge until swapped and verified live.
 - Opal 12-09 repair installed, one clean restart; sustained field connectivity + true automatic hotspot failover still unverified.
 - X/Y browser bridge SOFTWARE SIDE LIVE 12-10 ~21:10 PT, physical press pending. GameBridge's `/s` handler and Opal's `/gb/` proxy both predate this session; only gap was serving `cart-shortcuts.js`, now live (page/JS/proxy all 200). Detail in WHERE_THINGS_ARE.md 12-10 entry.
@@ -72,11 +72,12 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Elite build base mismatch: g102_s57 has 361 dirty/untracked paths, not frozen. Pinned candidate overflowed IRAM by 5956 bytes; unchanged g164 overflowed by 5236 bytes. Recover exact g164 build base first. Detail in mc_v3/firmware_g165_pause/BUILD.md.
 - Targeted pause tests: state 7/7, Elite contract 6/6, GameBridge/Arcade checks PASS. Physical acceptance remains; do not claim verified from host tests.
 - Cold-start handoff + 214-commit index: CLAUDE_HANDOFF_CART_20261207.md, handoffs/NEXT_SESSION.md, handoffs/MAIN_CHANGE_INDEX_20261204_07.md; older chronology CART_CONTROLLER_HANDOFF_20261207.md.
-- Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG): band-split chroma, density/brightness axes, new scene `.warp`. 30/30 tests. Installed on phone (post #783 roster) via Xcode, Andrew confirmed. Real-music A/B still pending.
-- Music #781-783: .warp fixed, 7 redundant scenes cut, .bars/.sparks reverted (owner preference), .reaction/.swarm added; 16 scenes, 30/30 tests, #783 merged 1bc5db9. Narrative: LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md.
-- `.swarm` second bug, found via new independent Linux-toolchain self-review (no Mac/Xcode): drift was added to velocity with no dt scaling while other forces were, so it dominated and walked the flock into a wall over a full clip (invisible to a short window). Fixed by scaling drift by dt too. PR #797 MERGED. 30/30 tests, re-verified via time-strip.
+- Music v0.3 #756 DONE 2026-12-09 (Xcode/iPhone), superseded by v0.4 below (LEDGER_ARCHIVE_20261209.md).
+- Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG): band-split chroma, density/brightness axes, new scene `.warp`. Installed on phone (post #783 roster) via Xcode, Andrew confirmed. Real-music A/B still pending.
+- Music #781-783: .warp fixed, 7 redundant scenes cut, .bars/.sparks reverted (owner pref), .reaction/.swarm added; 16 scenes, #783 merged 1bc5db9. Narrative: LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md.
+- `.swarm` second bug (drift missing dt scaling, walked flock into a wall over a full clip, invisible to a short window): fixed, PR #797 MERGED.
+- New permanent regression test `testNoSceneFreezesOrFloodsOverSustainedClip` (all 16 scenes, sustained-pitch input over 400 frames) generalizes the swarm lesson so this bug class can't silently resurface in any scene. 31/31 tests. PR not yet opened.
 - Throw analysis: PR #776 (not merged, `feat/throw-analysis-capture-app-20261207`) has Phase 1's 2D+3D five-check engine, confidence-floor fix, and a human-review HTML renderer (review_render.mjs; refuses reports missing requiresHumanReview:true). 3D extraction runs on a real clip. Open: confirm y=vertical axis on a second real clip, then merge once checks are green. Detail: SESSION_LOG.md.
-
 ### Rollbacks
 - GameBridge r3/r2/stable-seq rollback binaries/hashes: mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/ (full set).
 - Music v0.3 #756 rollback: revert squash merge commit f2b8cd9 on main.

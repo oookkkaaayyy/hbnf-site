@@ -23,3 +23,9 @@ Nothing here is lost; SESSION_LOG.md has the full chronological detail.
 
 - Complete cold-start handoff and 214-commit changed-path index: `PROJECT_MEMORY/CLAUDE_HANDOFF_CART_20261207.md`, `PROJECT_MEMORY/handoffs/NEXT_SESSION.md`, `PROJECT_MEMORY/handoffs/MAIN_CHANGE_INDEX_20261204_07.md`. Older detailed controller chronology: `CART_CONTROLLER_HANDOFF_20261207.md`; pre-update ledger archived as `LEDGER_ARCHIVE_20261207_PRE_PAUSE.md`.
 
+
+## Older duplicate music bullets removed 2026-12-10 (second main-rebase pass); newer condensed versions of the same topics, added by main's own #801 commit, were kept in LEDGER.md:
+
+- Music v0.4 #779 MERGED 2026-12-09 a02e6b2 (detail SESSION_LOG): band-split chroma, density/brightness axes, new scene `.warp`. 30/30 tests. Installed on phone (post #783 roster) via Xcode, Andrew confirmed. Real-music A/B still pending.
+- Music #781-783: .warp fixed, 7 redundant scenes cut, .bars/.sparks reverted (owner preference), .reaction/.swarm added; 16 scenes, 30/30 tests, #783 merged 1bc5db9. Narrative: LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md.
+- `.swarm` second bug, found via new independent Linux-toolchain self-review (no Mac/Xcode): drift was added to velocity with no dt scaling while other forces were, so it dominated and walked the flock into a wall over a full clip (invisible to a short window). Fixed by scaling drift by dt too. PR #797 MERGED. 30/30 tests, re-verified via time-strip.
