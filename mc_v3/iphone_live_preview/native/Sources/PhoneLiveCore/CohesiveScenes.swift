@@ -380,20 +380,37 @@ public final class CohesiveRenderer {
             let r=hypot(u,w),angle=atan2(w,u),s=sin(z)
             switch scene {
             case .ribbon:
-                let center=0.36*sin(u*(2.8+2*v+0.6*stage)+z)+0.22*shape*sin(u*6-z*0.6)
                 let width=0.12+0.16*pressure+0.04*flow
                 // README "Next design" (2026-12-08) specified ribbon may
-                // branch/fold/recombine; the prior version only sped up the
-                // single ribbon's own wiggle via stage, never actually split
-                // it. Past a stage threshold the ribbon branches into two
-                // offset copies, blended the same continuous way as
-                // vortex/cells (same measured 0.5-1.3 ramp), folding back
-                // together as stage recedes. At branch=0 this reduces
-                // exactly to the original single-ribbon formula.
-                let branch=unit((stage-0.5)/0.8), branchOffset=0.22*branch*sin(u*2+z*0.4)
-                let wobble=snap*0.10*sin(u*7), shade=0.72+0.28*cos(u*4+z+grain*1.4)
-                let dA=exp(-pow((w-center-branchOffset-wobble)/width,2))*shade
-                let dB=exp(-pow((w-center+branchOffset-wobble)/width,2))*shade
+                // branch/fold/recombine. The prior "offset duplicate" attempt
+                // (two copies of the same curve pushed apart by a separate
+                // sine term) was an ad hoc trick with a tuning knob, not a
+                // real technique, and read weakly even after that knob was
+                // raised. Replaced with a harmonograph/Lissajous-style
+                // divergence: a single clean curve at `branch`=0 (the old
+                // stage-driven frequency creep is dropped - that was the
+                // same shallow "faster" pattern, now superseded by the real
+                // structural change below), and a second curve whose
+                // frequency ratio to the first pulls away from 1 as branch
+                // grows. Two near-identical frequencies beating against each
+                // other is the actual mathematical basis of real harmonograph
+                // "braid"/"flower" patterns, not a bespoke formula - the two
+                // curves cross at points that drift continuously rather than
+                // a fixed-period pinch, which is what branch/fold/recombine
+                // over a changing section should look like.
+                // Divergence tuned against the scene's own 32x16 grid and
+                // curve width: the original 0.35 frequency-ratio spread put
+                // the two curves' peak separation below the gaussian width,
+                // so they blurred into one line even at full branch - raised
+                // until the two strands clear the width at the grid's own
+                // resolution (verified by rendering), without changing the
+                // underlying technique.
+                let branch=unit((stage-0.5)/0.8), freqRatio=1.0+0.9*branch
+                let baseFreq=2.8+2*v, wobble=snap*0.10*sin(u*7), shade=0.72+0.28*cos(u*4+z+grain*1.4)
+                let centerA=0.36*sin(u*baseFreq+z)+0.22*shape*sin(u*6-z*0.6)
+                let centerB=0.36*sin(u*baseFreq*freqRatio+z*freqRatio+1.1*branch)+0.22*shape*sin(u*6*freqRatio-z*0.6*freqRatio)
+                let dA=exp(-pow((w-centerA-wobble)/width,2))*shade
+                let dB=exp(-pow((w-centerB-wobble)/width,2))*shade
                 d=dA*(1-0.5*branch)+dB*0.5*branch;hue=0.52+0.19*u+0.09*flow
             case .vortex:
                 // Divide/rejoin/reverse: the 2026-12-08 research pass (README
