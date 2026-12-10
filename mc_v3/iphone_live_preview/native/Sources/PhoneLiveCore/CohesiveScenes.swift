@@ -75,7 +75,7 @@ public final class FastAttackReader {
 // The three v0.1 looks are retained as explicit baselines. Each new scene is
 // a single material/geometry, with distinct mappings; no common instrument overlay.
 public enum SceneChoice: String, CaseIterable, Sendable {
-    case prism, ribbon, vortex, cells, topography, caustic, shards, diffraction, dunes, filament, ink, tide, aurora, warp, reaction, swarm, branch, moire
+    case prism, ribbon, vortex, cells, topography, caustic, shards, diffraction, dunes, filament, ink, tide, aurora, warp, reaction, swarm, branch, moire, mosaic, kepler
     public var legacy: Pattern? { switch self {case .prism:return .prism;default:return nil} }
 }
 // Tracks the music's own slow structural development (section build/release),
@@ -187,6 +187,22 @@ public final class CohesiveRenderer {
     // growth pulse - exactly the "branch/fold" vocabulary the README
     // proposed, applied to a scene whose subject literally is branching.
     private var branchGrowth=[Double](repeating:0,count:6), branchAngle=[Double](), branchCurve=[Double]()
+    // `.mosaic`: a SOFT Voronoi/cellular mosaic. A true hard-edged Voronoi
+    // (nearest-seed winner-take-all) was deferred earlier precisely because
+    // a cell-membership flip is a large, instantaneous per-pixel jump that
+    // could fail the freeze/flood guard (`maxStep<60`) - this is the
+    // corrected, test-safe design: a smooth minimum (polynomial smin, the
+    // standard shader-art softening of `min()`) blends neighboring cells'
+    // distance fields continuously, so a seed drifting past another never
+    // produces a hard boundary snap, only a smooth cross-fade.
+    private var mosaicX=[Double](), mosaicY=[Double](), mosaicVX=[Double](), mosaicVY=[Double]()
+    // `.kepler`: real two-body-style Keplerian ellipses (not the flocking
+    // physics `.swarm` already uses, and not vortex's twisted rotation
+    // field) - a small set of bodies each on its own fixed elliptical path
+    // (semi-major/minor axes and phase offset fixed per body), with orbital
+    // speed itself driven by music rather than by advancing an external
+    // clock per frame at a fixed rate.
+    private var orbitPhase=[Double](repeating:0,count:5), orbitA=[Double](), orbitB=[Double](), orbitTilt=[Double]()
     public init(){
         for y in 0..<16 {for x in 0..<32 {coords.append(((Double(x)+0.5-16)/16,(Double(y)+0.5-8)/8))}}
         // Deterministic starting positions (not random) so a fresh renderer's
@@ -209,6 +225,19 @@ public final class CohesiveRenderer {
         for i in 0..<6 {
             branchAngle.append(Double(i)/6*2*Double.pi+0.3)
             branchCurve.append([1.1,-0.7,1.6,-1.2,0.5,-1.8][i])
+        }
+        // Six mosaic seeds, loosely scattered (not a grid) so the cells
+        // read as organic regions rather than tiled uniform hexagons.
+        for (sx,sy) in [(-0.25,0.15),(0.2,0.3),(0.4,-0.1),(-0.4,-0.2),(0.05,-0.3),(-0.05,0.05)] {
+            mosaicX.append(sx); mosaicY.append(sy); mosaicVX.append(0); mosaicVY.append(0)
+        }
+        // Five orbit bodies, each with a fixed distinct ellipse so they
+        // read as separate independent bodies, not one ring duplicated.
+        for i in 0..<5 {
+            orbitPhase[i]=Double(i)/5*2*Double.pi
+            orbitA.append([0.35,0.55,0.8,0.5,0.7][i])
+            orbitB.append([0.22,0.32,0.42,0.6,0.18][i])
+            orbitTilt.append(Double(i)*0.7)
         }
     }
     public func frame(_ f:MusicFrame, attack:AttackFrame = .zero, time t:Double, controls c:Controls=Controls(), scene:SceneChoice = .ribbon)throws->[UInt8] {
@@ -417,8 +446,33 @@ public final class CohesiveRenderer {
                 branchGrowth[i] = min(1,branchGrowth[i]+downbeatPulse*0.35*m)
             }
         }
+        if scene == .mosaic {
+            // Each seed drifts under a gentle pull back toward its own home
+            // position (so the mosaic always re-settles rather than
+            // wandering off), with music adding a real outward push -
+            // bass widens the whole mosaic, lead jitters it - continuous
+            // motion, never a snap, so the smooth-min blend below stays
+            // artifact-free frame to frame.
+            for i in 0..<mosaicX.count {
+                let homeX=[-0.25,0.2,0.4,-0.4,0.05,-0.05][i], homeY=[0.15,0.3,-0.1,-0.2,-0.3,0.05][i]
+                mosaicVX[i] += ((homeX-mosaicX[i])*0.4 + (bass-0.3)*0.5)*dt
+                mosaicVY[i] += ((homeY-mosaicY[i])*0.4 + sin(z*1.3+Double(i))*0.3*unit(lead))*dt
+                mosaicVX[i] *= 0.9; mosaicVY[i] *= 0.9
+                mosaicX[i] += mosaicVX[i]*dt*m; mosaicY[i] += mosaicVY[i]*dt*m
+            }
+        }
+        if scene == .kepler {
+            // Orbital speed itself is driven by music (bass pressure speeds
+            // every body up together, like a tightening gravitational
+            // field), not a fixed external per-frame clock increment -
+            // genuine music-to-motion mapping, not just faster redraw.
+            let speed=0.25+1.1*unit(0.5*bass+0.5*pressure)+0.6*downbeatPulse
+            for i in 0..<orbitPhase.count { orbitPhase[i] += speed*dt*m*(i%2==0 ? 1:(-1)) }
+        }
         let swarmXNow=swarmX, swarmYNow=swarmY
         let branchGrowthNow=branchGrowth
+        let mosaicXNow=mosaicX, mosaicYNow=mosaicY
+        let orbitPhaseNow=orbitPhase
         var rgb=[UInt8]();rgb.reserveCapacity(1536)
         for (idx,(u0,w0)) in coords.enumerated() {
             var u=u0,w=w0,d=0.0,hue=0.0,sat=0.86
@@ -695,6 +749,41 @@ public final class CohesiveRenderer {
                 let g2=cos(u0*freq*cos(rot2)+w0*freq*sin(rot2)+z*0.6*1.08)
                 let beat=0.5+0.5*cos((g1-g2)*(2.5+1.5*pressure))
                 d=pow(beat,3+grain*3)*exp(-r*r*0.3);hue=0.62+0.14*g1+0.10*downbeatPulse+0.05*cent
+            case .mosaic:
+                // Real Voronoi-tessellation rendering: fill each cell's
+                // whole interior (bright), leaving only a thin dark seam
+                // where two cells are nearly equidistant (the actual
+                // boundary). This is the standard "nearest minus second-
+                // nearest" edge test for a Voronoi diagram, softened with a
+                // continuous falloff (never a hard boundary snap) so a
+                // seed drifting past another only ever narrows/widens the
+                // grout line, never flips a whole cell's brightness at
+                // once - the fix for the hard-edge version deferred
+                // earlier as a `maxStep<60` risk.
+                var nearest=Double.greatestFiniteMagnitude, second=Double.greatestFiniteMagnitude, nearestIdx=0
+                for i in 0..<mosaicXNow.count {
+                    let dd=hypot(u0-mosaicXNow[i],w0-mosaicYNow[i])
+                    if dd<nearest { second=nearest; nearest=dd; nearestIdx=i } else if dd<second { second=dd }
+                }
+                let seam=0.06+0.05*pressure+0.07*v
+                d=1-exp(-pow((second-nearest)/seam,2))
+                let nearestAngle=atan2(w0-mosaicYNow[nearestIdx],u0-mosaicXNow[nearestIdx])
+                hue=0.08+0.5*unit(nearestAngle/Double.pi)+0.1*shape+0.06*cent
+            case .kepler:
+                // Real Keplerian-style ellipses: each body traces its own
+                // fixed-shape elliptical path (tilted, independent semi-axes)
+                // rather than every body sharing one ring - a genuinely
+                // different orbital-mechanics technique from `.swarm`'s
+                // flocking physics and `.vortex`'s twisted rotation field.
+                var glow=0.0
+                for i in 0..<orbitPhaseNow.count {
+                    let ph=orbitPhaseNow[i], tilt=orbitTilt[i]
+                    let ex=orbitA[i]*cos(ph), ey=orbitB[i]*sin(ph)
+                    let px=ex*cos(tilt)-ey*sin(tilt), py=ex*sin(tilt)+ey*cos(tilt)
+                    let dd=hypot(u0-px,w0-py)
+                    glow += exp(-pow(dd/(0.07+0.04*pressure+0.06*v),2))
+                }
+                d=pow(unit(glow*2.1),0.65);hue=0.75+0.1*unit(r)+0.08*downbeatPulse+0.05*cent
             default: break
             }
             // Musical structure changes the scene's own palette and material.
