@@ -1,0 +1,81 @@
+{
+  "schema": "hbnf-pose-vs-techdisc-validation-v1",
+  "generatedAt": "2026-12-11T22:44:53.965Z",
+  "n": 8,
+  "pearsonRealMphVsPosePeakWristMps": 0.9090987288962915,
+  "note": "research-only heuristic vs. real sensor ground truth; not a precision/accuracy claim, a directional sanity check",
+  "rows": [
+    {
+      "id": "1776629477",
+      "primaryThrowType": "Forehand",
+      "realSpeedMph": 10.34,
+      "realSpinRpm": 247.8,
+      "poseSide": "right",
+      "posePeakSpeedMps": 6.23,
+      "poseRatioToBaseline": 22.19
+    },
+    {
+      "id": "1769896764",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 15.15,
+      "realSpinRpm": 243.7,
+      "poseSide": "right",
+      "posePeakSpeedMps": 3.12,
+      "poseRatioToBaseline": 6.64
+    },
+    {
+      "id": "1769895657",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 53.4,
+      "realSpinRpm": 1075.5,
+      "poseSide": "right",
+      "posePeakSpeedMps": 9.81,
+      "poseRatioToBaseline": 15.22
+    },
+    {
+      "id": "1783195053",
+      "primaryThrowType": "Forehand",
+      "realSpeedMph": 55.81,
+      "realSpinRpm": 723,
+      "poseSide": "right",
+      "posePeakSpeedMps": 14.12,
+      "poseRatioToBaseline": 28.62
+    },
+    {
+      "id": "1778969014",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 60.61,
+      "realSpinRpm": 959.2,
+      "poseSide": "left",
+      "posePeakSpeedMps": 12.09,
+      "poseRatioToBaseline": 7.28
+    },
+    {
+      "id": "1768696024",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 62.4,
+      "realSpinRpm": 1005.8,
+      "poseSide": "right",
+      "posePeakSpeedMps": 12.13,
+      "poseRatioToBaseline": 17.4
+    },
+    {
+      "id": "1780212674",
+      "primaryThrowType": "Forehand",
+      "realSpeedMph": 67.01,
+      "realSpinRpm": 1106.9,
+      "poseSide": "left",
+      "posePeakSpeedMps": 12.8,
+      "poseRatioToBaseline": 37.16
+    },
+    {
+      "id": "1778965480",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 73.6,
+      "realSpinRpm": 1310,
+      "poseSide": "left",
+      "posePeakSpeedMps": 12.9,
+      "poseRatioToBaseline": 11.26
+    }
+  ]
+}
