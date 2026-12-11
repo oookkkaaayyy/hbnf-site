@@ -60,3 +60,19 @@ Andrew wants a safe, fast on-cart test path so real Matrix visual quality can be
 - `mc_v3/iphone_live_preview/native/Sources/PhoneLiveCore/TransportReference.swift` — offline-only DDP/lease reference models for the eventual real transport, not installed
 - `mc_v3/firmware_g165_pause/BUILD.md` and `build_candidate.sh` — the established pattern for building/flashing real Matrix firmware with rollback, to reuse for the on-cart test path
 - Andrew's Mac: `~/HBNF-iPhone-Live/native/iOS/` and `~/hbnf-site/mc_v3/iphone_live_preview/native/iOS/` both hold synced copies of the Xcode project (keep them in sync; both were fixed for the stale-cache/signing issues on 2026-12-11, see LEDGER.md)
+
+## 2026-12-11 ~21:25 PT addendum: the 3 root causes are fixed in source, Mac build still needed
+PR #845 (branch `fix/phonelive-audio-root-causes-20261211`) fixes all three root causes listed above in the actual source (PCMWindow.append's lock.try() buffer-drop, the 0.35s single-tick session-kill, MusicReader.step's hard reset-to-zero on >1s gap). Verified on Linux: `swift test -c release` 38/38 pass, `swiftc -frontend -parse` clean. This session's `device_bash` on Andrew's Mac returned "too little free disk space" (needs ~17GB free) and could not run; Terminal/Xcode are click-only under direct computer-use from this session, so no Apple SDK compile or on-device test was possible here.
+
+**Andrew: exact steps to pick this up**
+1. Free roughly 17GB+ on your Mac if device_bash should be used again this session (check Storage in About This Mac; a session can suggest what's safe to delete from Trash/old builds once it can run commands).
+2. In Terminal.app, pull this branch into your synced copy and build:
+```
+cd ~/HBNF-iPhone-Live
+git fetch origin fix/phonelive-audio-root-causes-20261211
+git checkout fix/phonelive-audio-root-causes-20261211
+bash native/tools/build_apple_preview.sh
+```
+   (If `~/HBNF-iPhone-Live` isn't a git checkout, do the same in `~/hbnf-site` instead, then copy `mc_v3/iphone_live_preview/native/` over to `~/HBNF-iPhone-Live/native/` as usual.)
+3. Report back: did it say BUILD SUCCEEDED, and if not, paste the exact error text.
+4. Once it builds clean, run it on your phone the same way as 1211-02 (Xcode Run with the phone selected) and do the same real-world test: Spotify over Bluetooth to the cart speakers, UDisc foregrounded, switch scenes a few times, let it run several minutes.
