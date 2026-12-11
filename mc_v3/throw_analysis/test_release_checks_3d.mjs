@@ -1,5 +1,36 @@
 import assert from 'node:assert/strict';
-import { runReleaseChecks3D, peakWristSpeedRelease3D } from './release_checks_3d.mjs';
+import { runReleaseChecks3D, peakWristSpeedRelease3D, kineticChainSequencing3D, bracePlantTiming3D } from './release_checks_3d.mjs';
+
+// Builds a synthetic throw where hip, shoulder and elbow rotation each follow
+// an independent sigmoid (centered at the given times) so their peak angular
+// velocities land at those centers with no geometric coupling between
+// segments (segments do not share a parent joint in this construction, only
+// in a real skeleton) - this isolates the sequencing MATH from any
+// particular kinematic chain's geometry.
+function syntheticKineticChainFrames({ hipT = 0.25, shoulderT = 0.35, elbowT = 0.45, n = 100, dt = 1 / 60 } = {}) {
+  const sigmoidAngle = (t, center, amp) => (amp * Math.PI / 180) / (1 + Math.exp(-(t - center) / 0.04));
+  const frames = [];
+  for (let i = 0; i < n; i++) {
+    const t = i * dt;
+    const hipA = sigmoidAngle(t, hipT, 40), shA = sigmoidAngle(t, shoulderT, 60), elA = (20 * Math.PI / 180) + sigmoidAngle(t, elbowT, 140);
+    frames.push({
+      t,
+      joints: {
+        human_left_hip_3D: { x: 0.1 * Math.cos(hipA), y: -0.9, z: 0.1 * Math.sin(hipA) },
+        human_right_hip_3D: { x: -0.1 * Math.cos(hipA), y: -0.9, z: -0.1 * Math.sin(hipA) },
+        human_left_shoulder_3D: { x: 0.2 * Math.cos(shA), y: 0.3, z: 0.2 * Math.sin(shA) },
+        human_right_shoulder_3D: { x: -0.2 * Math.cos(shA), y: 0.3, z: -0.2 * Math.sin(shA) },
+        human_right_elbow_3D: { x: -0.2, y: 0.2, z: 0 },
+        human_right_wrist_3D: { x: -0.2 + 0.25 * Math.cos(elA), y: 0.2, z: 0.25 * Math.sin(elA) },
+        human_left_elbow_3D: { x: -1, y: 0.2, z: 0 },
+        human_left_wrist_3D: { x: -1.3, y: 0.2, z: 0 },
+        human_right_ankle_3D: { x: 0, y: -1.5, z: 0 },
+        human_left_ankle_3D: { x: 0, y: -1.5, z: 0 },
+      },
+    });
+  }
+  return frames;
+}
 const results = [];
 const test = (name, fn) => { try { fn(); results.push({ name, pass: true }); } catch (e) { results.push({ name, pass: false, error: String(e) }); } };
 
@@ -100,6 +131,78 @@ test('runReleaseChecks3D still unaffected by the new export (no signature change
   const out = runReleaseChecks3D(frames, 0.5);
   assert.equal(out.schema, 'hbnf-release-checks-3d-v1');
   assert.ok('wristStabilityAtRelease3D' in out && 'rotationStateAtRelease3D' in out);
+});
+
+test('kineticChainSequencing3D: hip before shoulder before elbow before wrist is detected as in-order', () => {
+  const frames = syntheticKineticChainFrames({ hipT: 0.25, shoulderT: 0.35, elbowT: 0.45 });
+  const r = kineticChainSequencing3D(frames, 0.6, 'right');
+  assert.equal(r.status, 'ok');
+  assert.equal(r.inProximodistalOrder, true);
+  assert.deepEqual(r.observedOrder, ['hip', 'shoulder', 'elbow', 'wrist']);
+});
+
+test('kineticChainSequencing3D: shoulder/elbow swapped relative to hip timing is detected as out-of-order', () => {
+  // Elbow fires BEFORE shoulder here (reversed from the proximodistal case above).
+  const frames = syntheticKineticChainFrames({ hipT: 0.25, shoulderT: 0.50, elbowT: 0.35 });
+  const r = kineticChainSequencing3D(frames, 0.6, 'right');
+  assert.equal(r.status, 'ok');
+  assert.equal(r.inProximodistalOrder, false);
+});
+
+test('kineticChainSequencing3D: withheld on an invalid side argument', () => {
+  const r = kineticChainSequencing3D(syntheticKineticChainFrames(), 0.6, 'up');
+  assert.equal(r.status, 'withheld');
+});
+
+test('kineticChainSequencing3D: withheld on too few frames', () => {
+  const r = kineticChainSequencing3D(syntheticKineticChainFrames({ n: 3 }), 0.6, 'right');
+  assert.equal(r.status, 'withheld');
+});
+
+// Front ankle settles (plant) well before throw-side wrist accelerates: braced correctly.
+function syntheticBraceFrames({ plantAt = 0.2, throwAccelAt = 0.5, n = 100, dt = 1 / 60 } = {}) {
+  const frames = [];
+  let ankleY = -1.5, wristX = -0.3;
+  for (let i = 0; i < n; i++) {
+    const t = i * dt;
+    // Ankle drops then settles flat at plantAt (sigmoid settle, not a hard step,
+    // so the "vy near zero for 3 samples" settle detector has something to find).
+    const ankleVy = 0.6 * Math.exp(-Math.pow((t - (plantAt - 0.08)) / 0.05, 2));
+    ankleY += (t < plantAt ? ankleVy : ankleVy * 0.02) * dt;
+    // Wrist speed spikes sharply at throwAccelAt (acceleration onset = derivative of this speed).
+    const speed = 0.2 + 6 * Math.exp(-Math.pow((t - throwAccelAt) / 0.06, 2));
+    wristX += speed * dt;
+    frames.push({
+      t,
+      joints: {
+        human_left_ankle_3D: { x: 0, y: ankleY, z: 0 },
+        human_right_wrist_3D: { x: wristX, y: 0.1, z: 0 },
+        human_left_wrist_3D: { x: -0.3, y: 0.1, z: 0 },
+      },
+    });
+  }
+  return frames;
+}
+
+test('bracePlantTiming3D: plant well before throw acceleration is braced correctly', () => {
+  const frames = syntheticBraceFrames({ plantAt: 0.2, throwAccelAt: 0.5 });
+  const r = bracePlantTiming3D(frames, 0.6, 'left', 'right');
+  assert.equal(r.status, 'ok');
+  assert.equal(r.plantBeforeThrow, true);
+  assert.ok(r.gapSec > 0.1, `expected a clear positive gap, got ${r.gapSec}`);
+});
+
+test('bracePlantTiming3D: throw acceleration before plant settles is a brace-timing fault', () => {
+  const frames = syntheticBraceFrames({ plantAt: 0.5, throwAccelAt: 0.2 });
+  const r = bracePlantTiming3D(frames, 0.6, 'left', 'right');
+  assert.equal(r.status, 'ok');
+  assert.equal(r.plantBeforeThrow, false);
+  assert.match(r.label, /throwing before fully planted/);
+});
+
+test('bracePlantTiming3D: withheld on invalid side arguments', () => {
+  const r = bracePlantTiming3D(syntheticBraceFrames(), 0.6, 'front', 'right');
+  assert.equal(r.status, 'withheld');
 });
 
 console.log(JSON.stringify({ kind: 'synthetic unit tests for peakWristSpeedRelease3D heuristic only - not field-validated', total: results.length, passed: results.filter(r => r.pass).length, results }, null, 2));
