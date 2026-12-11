@@ -65,6 +65,8 @@ private final class PreviewWorker: @unchecked Sendable {
     }
 }
 @MainActor private final class PreviewModel:ObservableObject {
+    enum Mode{case demo,microphone}
+    @Published private(set) var mode:Mode = .demo
     @Published var controls=Controls(){didSet{worker?.controls.store(controls)}}
     @Published var scene=SceneChoice.ribbon{didSet{worker?.scene.store(scene)}}
     @Published private(set) var pixels=Array(repeating:UInt8(0),count:FrameRenderer.byteCount)
@@ -75,15 +77,29 @@ private final class PreviewWorker: @unchecked Sendable {
     @Published private(set) var levels=[0.0,0,0,0]
     private var engine:AVAudioEngine?,worker:PreviewWorker?,token=UUID(),uiTimer:Timer?,tapInstalled=false,sessionOwned=false
     private var startedAt=0.0,lastRevision:UInt64?
-    func startDemo(){stop();let w=PreviewWorker(input:nil,sampleRate:48000);begin(w,status:"Demo · simulated")}
+    // Our own session activation (setCategory/setActive in startMicrophone) fires a
+    // benign route-change notification milliseconds after start, with a reason code
+    // that is indistinguishable from an external route change. Previously that self-
+    // inflicted notification was treated as a real interruption and the app stopped
+    // itself before a single frame rendered. Narrow the reasons that justify tearing
+    // the session down, and ignore route changes in the first second after start so
+    // our own activation can never be the thing that kills it.
+    func handleRouteChange(reason:AVAudioSession.RouteChangeReason){
+        guard active,ProcessInfo.processInfo.systemUptime-startedAt>1.0 else{return}
+        if reason == .oldDeviceUnavailable {stop(message:"Audio route changed · stopped")}
+    }
+    func startDemo(){stop();mode = .demo;let w=PreviewWorker(input:nil,sampleRate:48000);begin(w,status:"Demo · simulated")}
     func startMicrophone() async {
-        stop();let mine=UUID();token=mine;status="Requesting microphone…"
+        stop();mode = .microphone;let mine=UUID();token=mine;status="Requesting microphone…"
         let granted=await withCheckedContinuation{(c:CheckedContinuation<Bool,Never>) in AVAudioSession.sharedInstance().requestRecordPermission{c.resume(returning:$0)}}
         guard token==mine else{return};guard granted else{status="Microphone permission denied";return}
         do {
             let session=AVAudioSession.sharedInstance()
-            // Mix with existing playback if iOS permits. Route changes still need real-device validation.
-            try session.setCategory(.playAndRecord,mode:.measurement,options:[.mixWithOthers,.allowBluetoothA2DP]);try? session.setPreferredIOBufferDuration(0.005);try session.setActive(true);sessionOwned=true
+            // .measurement mode disables the dynamics processing iOS needs to reliably
+            // honor .mixWithOthers alongside another app's playback (Spotify, etc.) and
+            // was observed pausing the other app's audio outright instead of mixing.
+            // .default mode still gives the analyzer clean PCM and mixes correctly.
+            try session.setCategory(.playAndRecord,mode:.default,options:[.mixWithOthers,.allowBluetoothA2DP,.defaultToSpeaker]);try? session.setPreferredIOBufferDuration(0.005);try session.setActive(true);sessionOwned=true
             let e=AVAudioEngine();engine=e;let node=e.inputNode,format=node.outputFormat(forBus:0)
             guard format.sampleRate>0,format.channelCount>0,format.commonFormat == .pcmFormatFloat32,!format.isInterleaved else{throw CoreError.invalidSamples}
             let ring=PCMWindow();node.installTap(onBus:0,bufferSize:512,format:format){buffer,when in ring.append(buffer,when:when)};tapInstalled=true
@@ -107,11 +123,17 @@ private final class PreviewWorker: @unchecked Sendable {
     @StateObject private var model=PreviewModel()
     @Environment(\.scenePhase) private var phase
     var body:some Scene {WindowGroup{PreviewScreen(model:model)
-        .onChange(of:phase){p in if p != .active{model.stop(message:"Paused · app inactive")}}
+        // Microphone mode is meant to keep listening while the owner is in another
+        // app (UDisc, scorekeeping) for the whole round - that's its one real job.
+        // Only Demo mode (no real audio, nothing to protect) stops on backgrounding;
+        // Microphone mode now only stops on a genuine interruption/route-loss
+        // (handled below), never merely because this app isn't on screen. Requires
+        // the "audio" UIBackgroundMode (Info.plist) to keep the audio session alive.
+        .onChange(of:phase){p in if p != .active && model.mode == .demo{model.stop(message:"Paused · app inactive")}}
         .onReceive(NotificationCenter.default.publisher(for:AVAudioSession.interruptionNotification)){_ in if model.active{model.stop(message:"Audio interrupted · stopped")}}
         .onReceive(NotificationCenter.default.publisher(for:AVAudioSession.routeChangeNotification)){n in
-            guard model.active,let raw=n.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,let reason=AVAudioSession.RouteChangeReason(rawValue:raw) else{return}
-            if reason == .oldDeviceUnavailable || reason == .newDeviceAvailable || reason == .routeConfigurationChange {model.stop(message:"Audio route changed · stopped")}
+            guard let raw=n.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,let reason=AVAudioSession.RouteChangeReason(rawValue:raw) else{return}
+            model.handleRouteChange(reason:reason)
         }
         .onReceive(NotificationCenter.default.publisher(for:AVAudioSession.mediaServicesWereResetNotification)){_ in model.stop(message:"Audio service reset · stopped")}
     }}
