@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { runReleaseChecks3D, peakWristSpeedRelease3D, kineticChainSequencing3D, bracePlantTiming3D } from './release_checks_3d.mjs';
+import { runReleaseChecks3D, peakWristSpeedRelease3D, kineticChainSequencing3D, bracePlantTiming3D, xStepGeometry3D, headStability3D } from './release_checks_3d.mjs';
 
 // Builds a synthetic throw where hip, shoulder and elbow rotation each follow
 // an independent sigmoid (centered at the given times) so their peak angular
@@ -203,6 +203,153 @@ test('bracePlantTiming3D: throw acceleration before plant settles is a brace-tim
 test('bracePlantTiming3D: withheld on invalid side arguments', () => {
   const r = bracePlantTiming3D(syntheticBraceFrames(), 0.6, 'front', 'right');
   assert.equal(r.status, 'withheld');
+});
+
+// X-step crossover geometry. Hip center fixed at origin; ankles move in the
+// horizontal (x,z) plane only. The right ankle sweeps from one side of the
+// hip center to the other (a real crossover), the left ankle stays put at an
+// asymmetric position (not mirrored) so the cross-product sign genuinely
+// depends on the crossover, not on construction symmetry that would cancel.
+function syntheticXStepFrames({ crossovers = [0.3], n = 100, dt = 1 / 60, leftAnkle = { x: 0.1, z: -0.05 } } = {}) {
+  const frames = [];
+  for (let i = 0; i < n; i++) {
+    const t = i * dt;
+    let phase = -0.5;
+    for (const c of crossovers) phase += 1 / (1 + Math.exp(-(t - c) / 0.03));
+    const rx = -0.3 + 0.6 * Math.max(0, Math.min(1, phase + 0.5));
+    const rz = rx; // move diagonally through the hip center for a clean single-sign-change path
+    frames.push({
+      t,
+      joints: {
+        human_left_hip_3D: { x: 0, y: -0.9, z: 0 },
+        human_right_hip_3D: { x: 0, y: -0.9, z: 0 },
+        human_left_ankle_3D: { x: leftAnkle.x, y: -1.5, z: leftAnkle.z },
+        human_right_ankle_3D: { x: rx, y: -1.5, z: rz },
+      },
+    });
+  }
+  return frames;
+}
+
+test('xStepGeometry3D: a clean single crossover is detected', () => {
+  const frames = syntheticXStepFrames({ crossovers: [0.3] });
+  const r = xStepGeometry3D(frames, 0.6);
+  assert.equal(r.status, 'ok');
+  assert.equal(r.crossoverCount, 1);
+  assert.ok(Math.abs(r.crossoverTimeSec - 0.3) < 0.05, `expected ~0.3, got ${r.crossoverTimeSec}`);
+});
+
+test('xStepGeometry3D: stationary well-separated ankles show no crossover', () => {
+  const frames = [];
+  for (let i = 0; i < 100; i++) {
+    const t = i / 60;
+    frames.push({
+      t,
+      joints: {
+        human_left_hip_3D: { x: 0, y: -0.9, z: 0 },
+        human_right_hip_3D: { x: 0, y: -0.9, z: 0 },
+        human_left_ankle_3D: { x: 0.1, y: -1.5, z: 0.3 },
+        human_right_ankle_3D: { x: -0.1, y: -1.5, z: -0.3 },
+      },
+    });
+  }
+  const r = xStepGeometry3D(frames, 0.6);
+  assert.equal(r.status, 'ok');
+  assert.equal(r.crossoverCount, 0);
+});
+
+test('xStepGeometry3D: a shuffle (cross then cross back) is flagged as multiple flips', () => {
+  // Build directly: right ankle crosses at 0.25, crosses back at 0.45.
+  const frames = [];
+  for (let i = 0; i < 100; i++) {
+    const t = i / 60;
+    const phase1 = 1 / (1 + Math.exp(-(t - 0.25) / 0.03));
+    const phase2 = 1 / (1 + Math.exp(-(t - 0.45) / 0.03));
+    const r = -0.3 + 0.6 * phase1 - 0.6 * phase2;
+    frames.push({
+      t,
+      joints: {
+        human_left_hip_3D: { x: 0, y: -0.9, z: 0 },
+        human_right_hip_3D: { x: 0, y: -0.9, z: 0 },
+        human_left_ankle_3D: { x: 0.1, y: -1.5, z: -0.05 },
+        human_right_ankle_3D: { x: r, y: -1.5, z: r },
+      },
+    });
+  }
+  const r = xStepGeometry3D(frames, 0.6);
+  assert.equal(r.status, 'ok');
+  assert.equal(r.crossoverCount, 2);
+  assert.match(r.label, /multiple crossover flips/);
+});
+
+test('xStepGeometry3D: withheld on insufficient frames', () => {
+  const r = xStepGeometry3D([{ t: 0.5, joints: {} }], 0.6);
+  assert.equal(r.status, 'withheld');
+});
+
+// Head-position stability. Early-setup window (t < release-0.6) establishes
+// a quiet baseline; the swing window (t >= release-0.6) is where the
+// vertical shift or bounce is injected.
+function syntheticHeadFrames({ n = 150, dt = 1 / 60, release = 1.2, yFn } = {}) {
+  const frames = [];
+  for (let i = 0; i < n; i++) {
+    const t = i * dt;
+    frames.push({ t, joints: { human_center_head_3D: { x: 0, y: yFn(t, i, release), z: 0 } } });
+  }
+  return frames;
+}
+
+test('headStability3D: small jitter around a constant height is stable', () => {
+  const release = 1.2;
+  const frames = syntheticHeadFrames({ release, yFn: (t, i) => 0.30 + 0.005 * Math.sin(i * 2) });
+  const r = headStability3D(frames, release);
+  assert.equal(r.status, 'ok');
+  assert.equal(r.label, 'head position stable through the swing');
+});
+
+test('headStability3D: a sustained rise during the swing window is detected', () => {
+  const release = 1.2;
+  const frames = syntheticHeadFrames({
+    release,
+    yFn: (t, i, rel) => 0.30 + 0.005 * Math.sin(i * 2) + (t < rel - 0.6 ? 0 : 0.25 * ((t - (rel - 0.6)) / 0.6)),
+  });
+  const r = headStability3D(frames, release);
+  assert.equal(r.status, 'ok');
+  assert.match(r.label, /rising through the swing/);
+  assert.ok(r.verticalShiftMeters > 0.1, `expected a clear positive shift, got ${r.verticalShiftMeters}`);
+});
+
+test('headStability3D: a sustained drop during the swing window is detected', () => {
+  const release = 1.2;
+  const frames = syntheticHeadFrames({
+    release,
+    yFn: (t, i, rel) => 0.30 + 0.005 * Math.sin(i * 2) - (t < rel - 0.6 ? 0 : 0.25 * ((t - (rel - 0.6)) / 0.6)),
+  });
+  const r = headStability3D(frames, release);
+  assert.equal(r.status, 'ok');
+  assert.match(r.label, /dropping through the swing/);
+});
+
+test('headStability3D: amplified jitter with no net shift is flagged as unstable/bouncing', () => {
+  const release = 1.2;
+  const frames = syntheticHeadFrames({
+    release,
+    yFn: (t, i, rel) => 0.30 + (t < rel - 0.6 ? 0.005 : 0.08) * Math.sin(i * 2),
+  });
+  const r = headStability3D(frames, release);
+  assert.equal(r.status, 'ok');
+  assert.match(r.label, /unstable\/bouncing/);
+});
+
+test('headStability3D: withheld on insufficient head-joint frames', () => {
+  const r = headStability3D([{ t: 0.5, joints: {} }], 0.6);
+  assert.equal(r.status, 'withheld');
+});
+
+test('runReleaseChecks3D includes the new xStep and head-stability keys', () => {
+  const frames = syntheticFrames(0.5);
+  const out = runReleaseChecks3D(frames, 0.5);
+  assert.ok('xStepGeometry3D' in out && 'headStability3D' in out);
 });
 
 console.log(JSON.stringify({ kind: 'synthetic unit tests for peakWristSpeedRelease3D heuristic only - not field-validated', total: results.length, passed: results.filter(r => r.pass).length, results }, null, 2));
