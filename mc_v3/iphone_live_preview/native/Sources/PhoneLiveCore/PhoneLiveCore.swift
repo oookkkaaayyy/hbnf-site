@@ -218,7 +218,23 @@ public final class MusicReader {
     public func reset(){levels=[0,0,0,0];peaks=[0.008,0.008,0.008,0.008];prior=[0,0,0,0];fluxAvg=0.012;lastBeat = -100;intervals=[];bpm=0;pulse=0;energy=0;slow=0;quiet=0;confidence=0;brightFast=0;brightSlow=0;densitySmooth=0;clipSmooth=0;harmonicitySmooth=1;lastTime=nil}
     public func step(_ f: AudioFeatures, time t: Double) throws -> MusicFrame {
         guard t.isFinite, f.bands.count==4, f.chroma.count==12, lastTime.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
-        if let last=lastTime,t-last>1 { reset() }
+        // A gap over 1s (Bluetooth stutter, a dropped buffer upstream, a
+        // scene switch) used to hard-reset every smoothed feature (levels,
+        // peaks, bpm, energy, confidence) to its zeroed baseline here. That
+        // is the actual mechanism behind "warped/stretched/squeezed instead
+        // of driven": the picture was smoothly following the music, then
+        // snapped to zero, then ramped back up from scratch, over and over,
+        // every time real-world audio hiccuped - which on Bluetooth A2DP
+        // contention is often. There is no real reason to throw away musical
+        // state just because the clock skipped forward; the very next line
+        // already clamps dt to at most 0.2s, so a long gap simply advances
+        // every smoothing filter as if only 0.2s had passed and the state
+        // held steady through the gap, then resumes catching up to the new
+        // samples exactly like a normal frame-to-frame update. No separate
+        // "resume" branch is needed. `reset()` is still used, deliberately,
+        // for discontinuities that make the smoothed state actively wrong
+        // (stream restart, rate change, explicit caller reset) - just not
+        // for an ordinary timing gap.
         let dt=lastTime.map{clamp(t-$0,0,0.2)} ?? 1/30;lastTime=t
         let active=clamp(f.rms)>=0.003;quiet=active ? 0:quiet+dt
         var norm=[Double]();for i in 0..<4 {let v=clamp(f.bands[i]);peaks[i]=max(v,0.005,peaks[i]*exp(-dt/3.5));norm.append(active ? clamp(v/peaks[i]):0)}

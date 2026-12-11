@@ -9,7 +9,22 @@ private final class PCMWindow: @unchecked Sendable {
     private let lock=NSLock()
     private var samples=Array(repeating:Float(0),count:AudioAnalyzer.size),index=0,filled=0,revision:UInt64=0,epoch:UInt64=0,total:Int64=0,expected:Int64?,receivedAt=0.0
     func append(_ buffer:AVAudioPCMBuffer,when:AVAudioTime){
-        guard let channels=buffer.floatChannelData,lock.try() else{return};defer{lock.unlock()}
+        guard let channels=buffer.floatChannelData else{return}
+        // Was lock.try(): if the reader thread held the lock for even an
+        // instant, the ENTIRE incoming buffer was silently dropped rather
+        // than waited for. Under real Bluetooth A2DP output contention
+        // (confirmed on owner's phone 12-11) this drops repeatedly, which is
+        // what produced the ~15-20s "Audio unavailable" session-kill and fed
+        // the discontinuity/gap resets that warped the visuals. snapshot()
+        // and append() only ever contend with each other, each doing a tiny
+        // fixed amount of array copying, so a short bounded wait here is
+        // safe and cannot itself cause a real overrun: one buffer at 512
+        // samples/48kHz is ~10.7ms, far longer than the few microseconds the
+        // other side ever holds this lock. Only fall back to dropping if the
+        // lock is still unavailable after that wait (true pathological
+        // contention), rather than on first contact.
+        guard lock.lock(before: Date(timeIntervalSinceNow: 0.004)) else { return }
+        defer{lock.unlock()}
         let count=Int(buffer.frameLength),channelCount=Int(buffer.format.channelCount)
         guard channelCount>0,count>0,when.isSampleTimeValid else{filled=0;index=0;total=0;expected=nil;epoch &+= 1;return}
         if expected != when.sampleTime {filled=0;index=0;total=0;epoch &+= 1}
@@ -76,7 +91,7 @@ private final class PreviewWorker: @unchecked Sendable {
     @Published private(set) var active=false
     @Published private(set) var levels=[0.0,0,0,0]
     private var engine:AVAudioEngine?,worker:PreviewWorker?,token=UUID(),uiTimer:Timer?,tapInstalled=false,sessionOwned=false
-    private var startedAt=0.0,lastRevision:UInt64?
+    private var startedAt=0.0,lastRevision:UInt64?,staleSince:TimeInterval?
     // Our own session activation (setCategory/setActive in startMicrophone) fires a
     // benign route-change notification milliseconds after start, with a reason code
     // that is indistinguishable from an external route change. Previously that self-
@@ -124,7 +139,22 @@ private final class PreviewWorker: @unchecked Sendable {
         uiTimer=Timer.scheduledTimer(withTimeInterval:1/60,repeats:true){[weak self] _ in Task{@MainActor in self?.refresh()}}
     }
     private func refresh(){guard let w=worker else{return};let now=ProcessInfo.processInfo.systemUptime
-        guard let o=w.output.load(),now-o.publishedAt<0.35 else{if now-startedAt>1{stop(message:"Audio unavailable · stopped")};return}
+        // 0.35s remains the right threshold for "is this frame fresh enough
+        // to show right now" (below), but it was ALSO being used as the
+        // threshold for "the session is dead" - one missed 8ms worker tick
+        // past that point, even a single transient Bluetooth hiccup, killed
+        // the whole microphone session outright. That is the measured
+        // 15-20s "Audio unavailable · stopped" symptom: ordinary real-world
+        // staleness accumulating past one 0.35s instant, not a real audio
+        // outage. A real outage is still worth stopping for, so track how
+        // long staleness has been continuous and only stop once that is a
+        // genuine multi-second outage (2.5s), not a single stale poll.
+        guard let o=w.output.load(),now-o.publishedAt<0.35 else{
+            if staleSince==nil{staleSince=now}
+            if now-startedAt>1 && now-(staleSince ?? now)>2.5{stop(message:"Audio unavailable · stopped")}
+            return
+        }
+        staleSince=nil
         guard o.revision != lastRevision else{return};lastRevision=o.revision;pixels=o.rgb;bpm=o.music.bpm;levels=o.music.levels;renderMilliseconds=o.renderMilliseconds
     }
     func stop(message:String="Stopped") {token=UUID();uiTimer?.invalidate();uiTimer=nil;worker?.stop();worker=nil
