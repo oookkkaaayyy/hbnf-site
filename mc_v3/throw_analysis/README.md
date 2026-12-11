@@ -1,3 +1,6 @@
+## v1.0 vision and roadmap reset (2026-12-11)
+Andrew rejected the direction below as shallow and under-expert. `VISION_ROADMAP_20261211.md` in this folder is the current plan, grounded in real markerless-biomechanics, Sportsbox AI, and disc-golf-specific literature (cited). Read it before extending anything in this file. Code below (`core.mjs`, `calibration.mjs`, `release_checks_3d.mjs`, etc.) is still largely reusable; the roadmap/claims are not.
+
 # HBNF Throw Analysis — offline candidate v0.4 (2026-12-07)
 
 Separate from music PR [#721](https://github.com/oookkkaaayyy/hbnf-site/pull/721). Owner authorized actual independent build work, durable Claude continuity; no device/production changes or purchase. Form-first, ordinary-disc field use, speed/spin only if validated; daylight acceptable. Controller-first optional interaction, Matrix displays qualified single metrics only; video playback/export with consent. Existing cart scoring/game/UV priority must remain unchanged. Read PROJECT_MEMORY and PR721 README sections "owner exploratory direction" and "form-first" for complete requirements and source research.
