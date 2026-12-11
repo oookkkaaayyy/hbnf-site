@@ -149,6 +149,26 @@ function rotationState(frames, release, hand) {
 
 // 5. Elbow angle at deepest reach-back, and reach-back-to-plant timing.
 // Reuses the reachback timestamp pose_candidates.mjs already computes.
+//
+// BUGFIX (2026-12-11, vision-roadmap Phase C): this check was the one "ok"
+// check in this file with no approximate2D flag, despite measuring an
+// out-of-plane angle. At deepest reach-back in a backhand throw the arm
+// swings substantially BEHIND the body, toward/away from a side-on camera's
+// depth (z) axis - geometrically the same out-of-plane problem that already
+// correctly marks wristStability/rotationState as approximate2D, not the
+// in-plane case the file header describes for forearmAngle/torsoLean (those
+// genuinely stay in the camera's 2D plane at release; reach-back does not).
+// A 2D camera foreshortens an out-of-plane angle, so elbowDeg here is not a
+// camera-invariant measurement - the PitcherNet finding cited in
+// VISION_ROADMAP_20261211.md Section 1 is explicit that only relative,
+// joint-to-joint comparisons are robust to viewpoint; a bare absolute angle
+// like this is exactly the kind of reading that finding warns is unreliable.
+// Previously this rendered in review_render.mjs with no "2D approximate"
+// badge at all (verified: it is the only check3D-less, non-approximate2D
+// entry in CHECK_META) - a human reviewer had no way to know this number
+// carries more camera-angle risk than forearmAngle/torsoLean do. The fixed
+// 60/130deg thresholds are also not yet sourced to disc-golf literature
+// (Phase D's job, not this one) - flagged here, not silently left as-is.
 function powerPocket(frames, release, hand, reachbackCandidate) {
   if (!reachbackCandidate || reachbackCandidate.status !== "research-only")
     return withheld("no qualified reachback timestamp available");
@@ -167,8 +187,8 @@ function powerPocket(frames, release, hand, reachbackCandidate) {
   if (elbowDeg < 60) label = "collapsed power pocket (elbow too bent)";
   else if (elbowDeg > 130) label = "overextended reach-back (elbow too straight)";
   if (timingSec < 0.1) label += "; rushed from reach-back to plant";
-  return { status: "ok", elbowAngleDeg: Math.round(elbowDeg), reachbackToReleaseSec: Math.round(timingSec * 1000) / 1000, label,
-    source: "elbow angle at reach-back + reach-back-to-release timing; power-pocket rule" };
+  return { status: "ok", approximate2D: true, elbowAngleDeg: Math.round(elbowDeg), reachbackToReleaseSec: Math.round(timingSec * 1000) / 1000, label,
+    source: "elbow angle at reach-back (out-of-plane for a side camera; see BUGFIX note above) + reach-back-to-release timing; power-pocket rule" };
 }
 
 export function runReleaseChecks(frames, release, setup, reachbackCandidate) {
