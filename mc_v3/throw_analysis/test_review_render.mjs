@@ -87,5 +87,48 @@ const baseReport = {
   check('no-checks report still carries research banner', html.includes('RESEARCH ONLY'));
 }
 
+// 6. The 4 new 3D-only checks (no 2D equivalent at all) render when present,
+//    each tagged with the 3D badge and no demoted "2D-only cross-check" note
+//    (since there is nothing to demote for a check with no 2D path).
+{
+  const report = {
+    ...baseReport,
+    releaseChecks3D: {
+      schema: 'hbnf-release-checks-3d-v1',
+      kineticChainSequencing3D: { status: 'ok', approximate2D: false, inProximodistalOrder: true, label: 'kinetic chain sequenced correctly (hip before shoulder before elbow before wrist)', source: 'x' },
+      bracePlantTiming3D: { status: 'ok', approximate2D: false, plantBeforeThrow: false, label: 'throwing before fully planted (brace timing fault)', source: 'x' },
+      xStepGeometry3D: { status: 'ok', approximate2D: false, crossoverCount: 1, label: 'clean single crossover step detected', source: 'x' },
+      headStability3D: { status: 'ok', approximate2D: false, label: 'head position stable through the swing', source: 'x' },
+    },
+  };
+  const html = renderReviewHTML(report);
+  check('kinetic chain sequencing label rendered', html.includes('kinetic chain sequenced correctly'));
+  check('brace/plant timing label rendered', html.includes('throwing before fully planted'));
+  check('x-step geometry label rendered', html.includes('clean single crossover step detected'));
+  check('head stability label rendered', html.includes('head position stable through the swing'));
+  check('all 4 new checks get the 3D badge (plus any other 3D checks present)', (html.match(/class="badge badge-3d"/g) || []).length === 4);
+  check('no spurious 2D-only cross-check note for checks with no 2D equivalent', !html.includes('2D-only cross-check'));
+}
+
+// 7. A withheld 3D-only check (e.g. insufficient frames) shows its real
+//    reason, not the generic "check not run" fallback meant for checks that
+//    were never computed at all.
+{
+  const report = {
+    ...baseReport,
+    releaseChecks3D: {
+      schema: 'hbnf-release-checks-3d-v1',
+      xStepGeometry3D: { status: 'withheld', reason: 'insufficient 3D ankle/hip frames in approach window', value: null },
+    },
+  };
+  const html = renderReviewHTML(report);
+  check('withheld 3D-only check shows its real withheld reason', html.includes('insufficient 3D ankle/hip frames in approach window'));
+  // The other 7 unset checks correctly still show the generic placeholder -
+  // this only asserts the X-STEP row itself carries its real reason, not a
+  // blanket absence of the placeholder text elsewhere on the page.
+  const xStepRowMatch = html.match(/X-step footwork<\/div>[\s\S]*?check-note">([^<]*)</);
+  check('the X-step row itself does not use the generic placeholder', xStepRowMatch && xStepRowMatch[1] === 'insufficient 3D ankle/hip frames in approach window');
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;
