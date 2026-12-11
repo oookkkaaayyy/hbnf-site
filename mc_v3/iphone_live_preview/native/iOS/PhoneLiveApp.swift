@@ -107,7 +107,13 @@ private final class PreviewWorker: @unchecked Sendable {
             // as a real interruption and killed the session immediately. This was the
             // actual bug, not fixed by the first pass at this.
             startedAt=ProcessInfo.processInfo.systemUptime
-            try session.setCategory(.playAndRecord,mode:.default,options:[.mixWithOthers,.allowBluetoothA2DP,.defaultToSpeaker]);try? session.setPreferredIOBufferDuration(0.005);try session.setActive(true);sessionOwned=true
+            // 0.005 (5ms) is an aggressive low-latency request that fights Bluetooth A2DP
+            // output's much larger inherent latency - on real hardware with Bluetooth
+            // speakers playing at the same time, this produced audio fuzzing/dropouts and
+            // visibly laggy/stuttering animation (confirmed on owner's phone 12-11). 0.02
+            // (20ms) still analyzes audio responsively but gives iOS room to actually keep
+            // the Bluetooth route and the mic tap running together without fighting.
+            try session.setCategory(.playAndRecord,mode:.default,options:[.mixWithOthers,.allowBluetoothA2DP,.defaultToSpeaker]);try? session.setPreferredIOBufferDuration(0.02);try session.setActive(true);sessionOwned=true
             let e=AVAudioEngine();engine=e;let node=e.inputNode,format=node.outputFormat(forBus:0)
             guard format.sampleRate>0,format.channelCount>0,format.commonFormat == .pcmFormatFloat32,!format.isInterleaved else{throw CoreError.invalidSamples}
             let ring=PCMWindow();node.installTap(onBus:0,bufferSize:512,format:format){buffer,when in ring.append(buffer,when:when)};tapInstalled=true
@@ -150,7 +156,7 @@ private struct PreviewScreen:View {
     @ObservedObject var model:PreviewModel
     private func corrected(_ value:UInt8)->Double{pow(Double(value)/255,0.62)}
     var body:some View {ScrollView{VStack(alignment:.leading,spacing:12){
-        Text("iPhone Live").font(.title2.bold()).foregroundStyle(.orange);Text("build 1211-01").font(.caption2).foregroundStyle(.orange);Text(model.status).font(.subheadline)
+        Text("iPhone Live").font(.title2.bold()).foregroundStyle(.orange);Text("build 1211-02").font(.caption2).foregroundStyle(.orange);Text(model.status).font(.subheadline)
         Canvas{context,size in let rgb=model.pixels,w=size.width/32,h=size.height/16
             for y in 0..<16{for x in 0..<32{let i=(y*32+x)*3;context.fill(Path(CGRect(x:CGFloat(x)*w,y:CGFloat(y)*h,width:w+0.1,height:h+0.1)),with:.color(Color(red:corrected(rgb[i]),green:corrected(rgb[i+1]),blue:corrected(rgb[i+2]))))}}
         }.aspectRatio(2,contentMode:.fit).background(.black).accessibilityLabel("32 by 16 LED animation preview")
