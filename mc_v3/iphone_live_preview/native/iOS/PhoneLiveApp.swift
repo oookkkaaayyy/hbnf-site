@@ -65,6 +65,8 @@ private final class PreviewWorker: @unchecked Sendable {
     }
 }
 @MainActor private final class PreviewModel:ObservableObject {
+    enum Mode{case demo,microphone}
+    @Published private(set) var mode:Mode = .demo
     @Published var controls=Controls(){didSet{worker?.controls.store(controls)}}
     @Published var scene=SceneChoice.ribbon{didSet{worker?.scene.store(scene)}}
     @Published private(set) var pixels=Array(repeating:UInt8(0),count:FrameRenderer.byteCount)
@@ -86,9 +88,9 @@ private final class PreviewWorker: @unchecked Sendable {
         guard active,ProcessInfo.processInfo.systemUptime-startedAt>1.0 else{return}
         if reason == .oldDeviceUnavailable {stop(message:"Audio route changed · stopped")}
     }
-    func startDemo(){stop();let w=PreviewWorker(input:nil,sampleRate:48000);begin(w,status:"Demo · simulated")}
+    func startDemo(){stop();mode = .demo;let w=PreviewWorker(input:nil,sampleRate:48000);begin(w,status:"Demo · simulated")}
     func startMicrophone() async {
-        stop();let mine=UUID();token=mine;status="Requesting microphone…"
+        stop();mode = .microphone;let mine=UUID();token=mine;status="Requesting microphone…"
         let granted=await withCheckedContinuation{(c:CheckedContinuation<Bool,Never>) in AVAudioSession.sharedInstance().requestRecordPermission{c.resume(returning:$0)}}
         guard token==mine else{return};guard granted else{status="Microphone permission denied";return}
         do {
@@ -121,7 +123,13 @@ private final class PreviewWorker: @unchecked Sendable {
     @StateObject private var model=PreviewModel()
     @Environment(\.scenePhase) private var phase
     var body:some Scene {WindowGroup{PreviewScreen(model:model)
-        .onChange(of:phase){p in if p != .active{model.stop(message:"Paused · app inactive")}}
+        // Microphone mode is meant to keep listening while the owner is in another
+        // app (UDisc, scorekeeping) for the whole round - that's its one real job.
+        // Only Demo mode (no real audio, nothing to protect) stops on backgrounding;
+        // Microphone mode now only stops on a genuine interruption/route-loss
+        // (handled below), never merely because this app isn't on screen. Requires
+        // the "audio" UIBackgroundMode (Info.plist) to keep the audio session alive.
+        .onChange(of:phase){p in if p != .active && model.mode == .demo{model.stop(message:"Paused · app inactive")}}
         .onReceive(NotificationCenter.default.publisher(for:AVAudioSession.interruptionNotification)){_ in if model.active{model.stop(message:"Audio interrupted · stopped")}}
         .onReceive(NotificationCenter.default.publisher(for:AVAudioSession.routeChangeNotification)){n in
             guard let raw=n.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,let reason=AVAudioSession.RouteChangeReason(rawValue:raw) else{return}
