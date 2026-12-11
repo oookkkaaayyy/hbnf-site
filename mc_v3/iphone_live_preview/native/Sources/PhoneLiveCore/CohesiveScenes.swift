@@ -288,6 +288,13 @@ public final class CohesiveRenderer {
         if dt>0 { downbeatPulse*=exp(-dt/0.22) }
         let pressure=e*active*(0.45*bass+0.35*a+0.2*pulse), snap=e*active*b, grain=e*active*(0.65*h+0.35*air)
         let shape=e*active*lead, flow=e*active*body
+        // Shared bass/lead pitch-angle, available to any scene (not just
+        // `.warp`/`.reaction`/`.swarm`, which previously computed their own
+        // local copies). Extending which scenes key real structural
+        // decisions off these - not just the shared post-switch hue nudge
+        // every scene already gets - is what makes a scene's response to
+        // pitch native instead of generic.
+        let bassAngle=atan2(bassToneY,bassToneX), leadAngle=atan2(leadToneY,leadToneX)
         // `.warp` is the first scene with genuine temporal memory: each frame
         // samples a rotated/zoomed version of its own PREVIOUS frame (video-
         // feedback / Milkdrop-style), decays it, and injects new energy driven
@@ -299,7 +306,6 @@ public final class CohesiveRenderer {
             // contract as the clock above): at m=0 decay/zoom/rotate/injection all
             // collapse to an exact identity, so the buffer is provably frozen
             // frame to frame, never merely "slow."
-            let bassAngle=atan2(bassToneY,bassToneX), leadAngle=atan2(leadToneY,leadToneX)
             // Differential (spiral) rotation: each sample's angle advances by
             // an amount proportional to its own radius, instead of every
             // pixel turning by the same global angle. Uniform whole-image
@@ -536,8 +542,14 @@ public final class CohesiveRenderer {
                 // passage. This reaches a clearly visible split well inside
                 // what sustained energy alone produces, and still hits full
                 // split on a session with real pitch/density/brightness motion.
+                // Split axis now genuinely tracks the bass pitch-angle
+                // instead of a fixed horizontal offset: the two
+                // counter-rotating copies separate along whichever
+                // direction the bassline currently sits at (native
+                // positional mapping, not just a hue nudge).
                 let split=unit((stage-0.5)/0.8), sep=0.3*split
-                let dA=vortexField(u0-sep,w0,1), dB=vortexField(u0+sep,w0,-1)
+                let sepX=sep*cos(bassAngle), sepY=sep*sin(bassAngle)
+                let dA=vortexField(u0-sepX,w0-sepY,1), dB=vortexField(u0+sepX,w0+sepY,-1)
                 d=dA*(1-0.5*split)+dB*0.5*split
                 let radius=r/(0.76+0.22*pressure);hue=0.74+0.21*radius+0.08*cent
             case .cells:
@@ -559,7 +571,12 @@ public final class CohesiveRenderer {
                 let extra=unit((stage-0.5)/0.8)
                 if extra>0 {
                     let baseCx=0.52*cos(z*0.6)*(1+shape*0.25), baseCy=0.47*sin(z*0.75)
-                    let driftAngle=z*1.4+2.1, cx=baseCx+extra*0.30*cos(driftAngle), cy=baseCy+extra*0.30*sin(driftAngle)
+                    // Drift direction now genuinely points toward the
+                    // lead-register pitch angle (with a slow residual spin so
+                    // it's never perfectly still), instead of spinning purely
+                    // on its own clock: the dividing cell visibly escapes
+                    // toward wherever the lead/vocal line currently sits.
+                    let driftAngle=leadAngle+z*0.4, cx=baseCx+extra*0.30*cos(driftAngle), cy=baseCy+extra*0.30*sin(driftAngle)
                     n+=extra*(0.045+0.055*pressure)/(0.035+pow(u-cx,2)+pow(w-cy,2))
                 }
                 let boundary=0.75+v*0.33+snap*0.10;d=exp(-pow((n-boundary)*(2.5+grain),2))*0.9;hue=0.08+0.25*unit(n/2)+0.07*shape
@@ -571,7 +588,14 @@ public final class CohesiveRenderer {
                 // contour lines rather than the same contours moving
                 // faster. Reduces exactly to the original at low stage.
                 let octave=unit((stage-0.5)/0.8)
-                let height=0.54*cos(u*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)+octave*0.22*cos(u*7+z*1.3)*sin(w*8-z*0.9)
+                // Primary ridge axis now genuinely orients along the bass
+                // pitch-angle (ridges literally run in the bassline's
+                // direction) rather than being fixed to the u/w grid; the
+                // finer octave and the secondary ripple stay in the base
+                // frame so the rotation reads as the dominant terrain
+                // feature turning, not the whole image spinning.
+                let ur=u*cos(bassAngle)+w*sin(bassAngle)
+                let height=0.54*cos(ur*3+z)+0.37*sin(w*4-z*0.7)+0.24*sin(u*w*5+shape*3)+pressure*0.3*cos(r*5)+octave*0.22*cos(u*7+z*1.3)*sin(w*8-z*0.9)
                 d=pow(0.5+0.5*cos(height*(10+12*v)+snap*1.5),9)*exp(-r*r*0.35);hue=0.32+0.26*height+0.1*cent
             case .caustic:
                 // Real caustics are formed by interference of multiple light

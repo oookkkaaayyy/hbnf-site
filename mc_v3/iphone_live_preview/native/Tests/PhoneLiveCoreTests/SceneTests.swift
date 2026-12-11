@@ -190,6 +190,59 @@ final class SceneTests: XCTestCase {
         for i in 1...20{f=try reader.step(cleanFeat,time:0.64+Double(i)*0.032)}
         XCTAssertFalse(f.clipping)
     }
+    // `.vortex`'s split axis, `.cells`'s dividing-cell drift, and
+    // `.topography`'s ridge orientation were extended this session to key
+    // off the real bass/lead pitch-angle (bassChroma/leadChroma) instead of
+    // only the one shared post-switch hue nudge every scene already got.
+    // Confirms each one actually changes with the angle, at full stage
+    // (so the split/extra/octave terms that gate these edits are engaged),
+    // not just with time/other params (already covered elsewhere).
+    func testAngleDrivenScenesRespondToPitchAngleNotJustTime()throws{
+        func chromaFrame(_ peakIdx:Int)->MusicFrame{
+            var c=Array(repeating:0.0,count:12);c[peakIdx]=1
+            return MusicFrame(levels:[0.65,0.45,0.55,0.3],energy:0.9,trend:0.1,pulse:0.4,bpm:120,phase:0.3,tempoConfidence:0.9,beat:false,active:true,centroidHz:1200,flatness:0.3,spectralFlux:0.1,chroma:[1,0,0,0,0,0,0,0,0,0,0,0],bassChroma:c,leadChroma:c)
+        }
+        for scene:SceneChoice in [.vortex,.cells,.topography] {
+            // Full stage needs sustained energy over real time, not a single
+            // frame, so render a short lead-in on each renderer before the
+            // compared frame (matches the pattern `testStructuralSplitScenesEvolveUnderSustainedHighEnergy`
+            // already uses elsewhere in this file for the same scenes).
+            let rA=CohesiveRenderer(), rB=CohesiveRenderer()
+            var a=[UInt8](), b=[UInt8]()
+            for i in 0...40 {
+                let t=Double(i)*0.25
+                a=try rA.frame(chromaFrame(0),time:t,scene:scene)
+                b=try rB.frame(chromaFrame(6),time:t,scene:scene)
+            }
+            XCTAssertNotEqual(a,b,"\(scene.rawValue) should respond to pitch-angle, not just time/stage")
+        }
+    }
+    // HPSS (harmonic/percussive separation, median-filtering) regression
+    // guard. A sustained tone is stable across recent time frames (harmonic
+    // by definition); genuinely broadband noise - the realistic model for a
+    // drum/cymbal hit - is not. Confirms the new `harmonicity` signal
+    // actually discriminates: near-1.0 once primed on a clean sustained
+    // tone, and meaningfully lower the instant broadband noise with
+    // comparable total energy is added, with no invalid output either way.
+    // (White/broadband noise contaminates every pitch-class bin roughly
+    // equally, so this does not assert the chroma argmax is unchanged under
+    // it - that would overclaim what masking a genuinely flat spectrum can
+    // do; `harmonicity` is the real, usable new signal this proves.)
+    func testHarmonicityDiscriminatesSustainedToneFromBroadbandBurst()throws{
+        let rate=48000.0,n=AudioAnalyzer.size
+        func tone(_ amp:Double)->[Float]{(0..<n).map{Float(amp*sin(2*Double.pi*110*Double($0)/rate))}}
+        let a=AudioAnalyzer()
+        var last=try a.analyze(tone(0.3),sampleRate:rate)
+        for _ in 0..<8 { last=try a.analyze(tone(0.3),sampleRate:rate) }
+        XCTAssertGreaterThan(last.harmonicity,0.95)
+        var rng=SystemRandomNumberGenerator()
+        var burst=tone(0.3)
+        for i in 0..<n { burst[i]+=Float(Double.random(in:-0.5...0.5,using:&rng)) }
+        let f=try a.analyze(burst,sampleRate:rate)
+        XCTAssertTrue(f.harmonicity.isFinite && f.harmonicity>=0 && f.harmonicity<=1)
+        XCTAssertLessThan(f.harmonicity,0.8,"a comparable-energy broadband burst should read as markedly less harmonic than the sustained tone it's layered on")
+        XCTAssertTrue(f.bassChroma.allSatisfy{$0.isFinite})
+    }
     // Streams realistic ~10ms chunks through the full public path (matching
     // how the real iOS app feeds it) long enough to prime the long-window
     // buffer (~170ms) and confirms: no crash/invalid output throughout, the
