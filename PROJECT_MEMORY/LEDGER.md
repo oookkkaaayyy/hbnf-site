@@ -54,17 +54,17 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 ### Live now
 - PR #751/#750 merged 2026-12-07 (6022c7ce); candidate sources, r4+rollback binaries, 214-commit index on main. No install; physical acceptance pending.
 - Elite last verified WLED16.0.1 g164 over Ethernet; API marker fw=g163 stale. Preserve g164 binary, Matrix, pairing/NVS, UV. Rollback SHA256 in WHERE_THINGS_ARE.md.
-- Opal Frontier 5GHz sta1/ch44 and HBNF-Cart 2.4GHz wlan0/ch4 retained. 20/20 upstream pings, 20/20 paced Elite reads (Dec7).
+- Opal Frontier 5GHz sta1/ch44 and HBNF-Cart 2.4GHz wlan0/ch4 retained.
 - 12-09 Opal: gl-repeater first-listed-hotspot bug fixed (reorder+smart_reconnect=0/auto=1), one clean restart verified. Do not touch BSSID/SSID.
 - A2/A3 audited 12-10: guest control default-on/LAN-only satisfied; latency 3/3 under 1.1s, past slowness was hung-agent. Watchdog INSTALLED, clean first run.
-- 12-09 GameBridge: gb10-rearm-scan-shortcuts-r1 installed + owner-verified lighting; Mac binaries hash-verified/backed up. See handoffs/CART_GB10_SHORTCUTS_20261209.md. PR #788 (stale draft) do not merge.
+- 12-09 GameBridge: gb10-rearm-scan-shortcuts-r1 installed + owner-verified lighting; binaries hash-verified/backed up. See handoffs/CART_GB10_SHORTCUTS_20261209.md. PR #788 (stale draft) do not merge.
 - Arcade polling repair deployed to Opal 12-07; live cache v142; rollback /root/cart-arcade-rollback-20261207-eaed3d7/. Official host arcade.hbnightflyers.com, not router IP.
 - Matrix output restored after owner reseated data wire. Preserve output and UV safety.
 - Throw v0.6 #758 merged; 86 tests, pose CLI Mac build OK.
 ### Open
-- Remote OTA: Elite + GameBridge VERIFIED. Opal plan REJECTED - power-cycle-safe only. SP803E likely WLED, unconfirmed.
+- Remote OTA: Elite+GameBridge VERIFIED. Opal: power-cycle-safe only. SP803E likely WLED, unconfirmed.
 - iPad mini Cart tray defect DONE 12-10 ~22:10 PT: PR #770 (proxy_pass, not 302) swapped live on Opal, nginx -t clean, restarted, 200 verified on /index.html and /stats/index.html with correct headers. Merged; old PR #753 superseded, left unmerged.
-- Opal 12-09 repair installed, one clean restart; sustained field connectivity + automatic hotspot failover still unverified.
+- Opal 12-09 repair installed, one clean restart; sustained field/failover unverified.
 - X/Y browser bridge SOFTWARE SIDE LIVE 12-10 ~21:10 PT, physical press pending. `/s` handler + `/gb/` proxy predate this session; only gap was serving `cart-shortcuts.js`, now live (all 200). Detail: WHERE_THINGS_ARE.md 12-10.
 - Pause: build-base mismatch RESOLVED 12-10 (real base layers/b160_tree_20261202.tgz, not dirty g102_s57; IRAM fix added). Candidate clean (source/fw_g165_pause_candidate.bin). Open: GameBridge r4 integration, flash, install, physical test. Do NOT install alone. Detail: BUILD.md.
 - Targeted pause tests: state 7/7, Elite contract 6/6, GameBridge/Arcade PASS. Physical acceptance remains; do not claim verified from host tests.
@@ -78,7 +78,8 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - 12-10 (cont.): built real HPSS in AudioAnalyzer -> new `harmonicity` field; extended native bass/lead-angle mapping to vortex/cells/topography (only 3/20 scenes + 1/20 feedback real native, rest shared-hue-nudge). 38/38 tests, PR #824 MERGED c45a8c4, synced/hash-verified. Full narrative: SESSION_LOG.md.
 - 12-10 ~20:47 PT: "lame/static" - was Demo mode, never real audio. Mic self-killed via benign routeChange from own setActive. Auto-stop narrowed to oldDeviceUnavailable+1s grace; mode .measurement->.default (was pausing Spotify). PR #827 MERGED c8ecb93.
 - 12-11 ~00:30: STILL "route changed-stopped" - #827 grace never worked (`startedAt` set in `begin()` after startup, routeChange fires earlier). Fixed: set before `setActive`. Tag added. PR #831 MERGED cacc098.
-- 12-11 ~00:45-01:05: fix STILL not landing - 3 stale .xcodeproj copies; Xcode had stale one open, deleted. Remaining copy then failed to open ("file missing") - corrupt UserInterfaceState.xcuserstate, deleted. Signing Team: None (set Andrew Zarnich Personal Team). Separately: mic+Bluetooth contention (fuzzy/lag), 5ms fights A2DP, fixed 0.02s PR #837. Build 1211-02 genuinely Running HBNFHotspot. NOT owner-tested.
+- 12-11 ~00:45-01:05: fix STILL not landing - 3 stale .xcodeproj copies; Xcode had stale one open, deleted. Remaining copy then failed to open ("file missing") - corrupt UserInterfaceState.xcuserstate, deleted. Signing Team: None (set Andrew Zarnich Personal Team). Separately: mic+Bluetooth contention (fuzzy/lag), 5ms fights A2DP, fixed 0.02s PR #837. Build 1211-02 genuinely Running HBNFHotspot.
+- 12-11 ~01:40 OWNER-TESTED, STILL BROKEN: 1211-02 fuzzed on dropdown switch, hard-stopped ~15-20s "Audio unavailable", visuals warped/stretched/squeezed by sound not driven by it, every time (not a volume/distance/mic-quality issue). Root cause unfixed: lock.try() drops whole PCM buffers under contention; 0.35s staleness kills session; processor.reset() on any >1s gap zeroes smoothed state (= the warp/squeeze). Architecture correction: phone mic+analysis is meant to feed the REAL Matrix firmware; on-screen phone rendering is an acknowledged stand-in only, not a Matrix-quality proxy - mic reliability is core, in-scope work regardless. Full handoff: `handoffs/PHONELIVE_HANDOFF_20261211.md`.
 - 12-10 ~22:25 PT: UDisc foregrounded all round; scenePhase stopped mic on bg. Fixed: `UIBackgroundModes: audio` + stop only in Demo, never Mic. PR #828 MERGED b47c781.
 - Throw: PR #776 MERGED. 4 joint-math checks (#830/#832): kineticChain/bracePlant/xStep/headStability3D, 43 tests. Rendered in review_render.mjs + wiring test. Validated vs 2 real clips: sparse withheld 4/6, dense ran all 6 but inherits release-time imprecision; noisy-wrist-speed lead found, not fixed. No per-clip hand/plantFoot metadata. README v0.7 docs all 6. Full: SESSION_LOG.md. Grip undetectable. Open: more truth + hand/plantFoot.
 ### Rollbacks

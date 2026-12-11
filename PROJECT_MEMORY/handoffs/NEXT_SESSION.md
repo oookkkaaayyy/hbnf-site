@@ -1,5 +1,7 @@
 # Next session: Cart continuity (checkpoint 2026-12-10 ~22:10 PT, handoff from a long chat)
 
+**SEPARATE LANE NOTICE (2026-12-11 ~02:00 PT):** PhoneLive/Matrix music-reactive animation work has its own dedicated handoff at `handoffs/PHONELIVE_HANDOFF_20261211.md` — read that instead of this file if resuming that lane. This file (below) covers the Cart/Arcade/GameBridge/Opal lane only, which is unaffected.
+
 **READ FIRST, in order:** `START_HERE.md`, `OWNER_RULES.md`, `PERMISSIONS.md`, this file, `LEDGER.md` section 0 + Cart lane, `DECISIONS.md` newest 40. Then `handoffs/CART_GB10_SHORTCUTS_20261209.md` and `handoffs/CART_XY_BRIDGE_PLAN_20261210.md` before touching anything controller-related. Current authority is 12-10 ~22:10 PT, not 12-07 (the historical section below is marked and must not be executed blindly).
 
 **Andrew's own 12-10 21:38 PT standing instruction, still in force:** be intentional and persistent about not losing track of any established in-scope work (he called out tunnel-vision and premature "done" claims); equally, stay in lane and do not propose out-of-scope work when asked to proceed with scoped tasks. Before saying anything is "done," check LEDGER/DECISIONS/WHERE_THINGS_ARE, not just this file.
