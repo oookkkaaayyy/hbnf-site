@@ -54,6 +54,19 @@
 //                            order comparison, the single most directly
 //                            detectable fault from the Overthrow 3,130-review
 //                            dataset ("throwing before the foot is planted").
+//   xStepGeometry3D         - crossover-step detection via the signed
+//                            horizontal cross-product of hip-center-to-ankle
+//                            vectors (camera-orientation-independent, unlike
+//                            a raw x-coordinate comparison); counts sign
+//                            flips during the approach window and reports
+//                            the stagger distance at the first one.
+//   headStability3D        - head-joint's own vertical range/shift (early
+//                            baseline vs. swing window) plus horizontal
+//                            drift; deliberately never compared against the
+//                            shoulder joint (see the head/shoulder-offset
+//                            OBSERVATION above - that offset is fixed, not
+//                            postural, so cross-joint comparison would be
+//                            wrong here).
 // NOT MEASURABLE from this joint set, documented rather than silently
 // skipped: grip (no hand/finger joints exist in Apple Vision's 3D output
 // here - grip can only be inferred indirectly via its correlation with
@@ -355,6 +368,118 @@ export function bracePlantTiming3D(frames3D, release, plantSide, throwSide) {
   };
 }
 
+// 7 (3D). X-step crossover geometry (Overthrow #3 most common fault: trailing
+// foot should cross STRAIGHT THROUGH past the lead foot, not detour behind
+// and drag the hips backward). Measured, not described: at each frame, the
+// signed horizontal cross-product z-component of (hipCenter->leftAnkle) and
+// (hipCenter->rightAnkle) tells which ankle is "ahead" in rotational order
+// around the hip center, independent of the camera's actual x/z orientation
+// (unlike a raw x-coordinate comparison, which would silently break if the
+// thrower or camera is angled differently from clip to clip). A proper
+// crossover step shows this sign flip exactly once during the approach
+// window, with a clean (not excessive) lateral separation at the moment of
+// the flip. Zero flips means no crossover happened at all; 2+ flips means
+// the feet crossed back and forth (a double-shuffle / detour), the specific
+// failure mode named in the source material.
+function hipCenter3D(f) {
+  const lh = joint3D(f, "left_hip"), rh = joint3D(f, "right_hip");
+  return (pt3(lh) && pt3(rh)) ? { x: (lh.x + rh.x) / 2, y: (lh.y + rh.y) / 2, z: (lh.z + rh.z) / 2 } : null;
+}
+function ankleCrossSignSeries(frames3D) {
+  const pts = [];
+  for (const f of frames3D) {
+    if (!Number.isFinite(f.t)) continue;
+    const hc = hipCenter3D(f), la = joint3D(f, "left_ankle"), ra = joint3D(f, "right_ankle");
+    if (!hc || !pt3(la) || !pt3(ra)) continue;
+    const lv = { x: la.x - hc.x, z: la.z - hc.z }, rv = { x: ra.x - hc.x, z: ra.z - hc.z };
+    const cross = lv.x * rv.z - lv.z * rv.x; // z-component of 3D cross product, horizontal plane only
+    const sep = Math.hypot(la.x - ra.x, la.z - ra.z);
+    pts.push({ t: f.t, cross, sep });
+  }
+  pts.sort((a, b) => a.t - b.t);
+  return pts;
+}
+export function xStepGeometry3D(frames3D, release) {
+  const window = frames3D.filter(f => f.t >= release - 0.9 && f.t < release - 0.1);
+  const series = ankleCrossSignSeries(window);
+  if (series.length < 8) return withheld("insufficient 3D ankle/hip frames in approach window");
+  // Ignore near-zero crossings (ankles passing almost directly under the
+  // hip center briefly, a measurement-noise zero-crossing, not a real
+  // footwork crossover) - require the sign to clear a small deadband on
+  // both sides of zero before counting a flip, scaled to this clip's own
+  // signal range rather than a fixed absolute unit.
+  const crossMag = series.map(p => Math.abs(p.cross));
+  const scale = Math.max(...crossMag, 1e-6);
+  const deadband = scale * 0.08;
+  const flips = [];
+  let lastSign = 0;
+  for (const p of series) {
+    if (Math.abs(p.cross) < deadband) continue;
+    const sign = p.cross > 0 ? 1 : -1;
+    if (lastSign !== 0 && sign !== lastSign) flips.push(p);
+    lastSign = sign;
+  }
+  if (flips.length === 0) {
+    return {
+      status: "ok", approximate2D: false,
+      crossoverCount: 0,
+      label: "no ankle crossover detected in the approach window (x-step may be absent, truncated, or outside the sampled window)",
+      source: "signed horizontal cross-product of hip-center-to-ankle vectors, approach window",
+    };
+  }
+  const first = flips[0];
+  return {
+    status: "ok", approximate2D: false,
+    crossoverCount: flips.length,
+    crossoverTimeSec: Math.round(first.t * 1000) / 1000,
+    staggerAtCrossoverMeters: Math.round(first.sep * 1000) / 1000,
+    label: flips.length === 1
+      ? "clean single crossover step detected"
+      : "multiple crossover flips detected (feet crossed back and forth; possible detour/shuffle in the x-step)",
+    source: "signed horizontal cross-product of hip-center-to-ankle vectors, approach window",
+  };
+}
+
+// 8 (3D). Head-position / swing-plane stability (Overthrow #5 most common
+// fault: standing up out of posture during the swing breaks the swing plane
+// toward anhyzer and bleeds power). Measured directly as the vertical (y)
+// range of the head joint across the swing window relative to its own
+// early-window baseline range, plus horizontal (x,z) drift of the head's
+// mean position - both computed from the head joint's own coordinates over
+// time only (never compared against the shoulder joint's absolute position,
+// per the file-header OBSERVATION above that head sits below shoulder by a
+// stable, non-dynamic offset in this joint set - comparing the two directly
+// would conflate that fixed offset with real postural movement).
+export function headStability3D(frames3D, release) {
+  const window = frames3D.filter(f => f.t >= release - 0.9 && f.t <= release + 0.05).sort((a, b) => a.t - b.t);
+  const headPts = window.map(f => { const h = joint3D(f, "center_head"); return pt3(h) ? { t: f.t, x: h.x, y: h.y, z: h.z } : null; }).filter(Boolean);
+  if (headPts.length < 8) return withheld("insufficient 3D head-joint frames in swing window");
+  const earlyPts = headPts.filter(p => p.t < release - 0.6);
+  const latePts = headPts.filter(p => p.t >= release - 0.6);
+  if (earlyPts.length < 3 || latePts.length < 3) return withheld("insufficient early/late head samples to compare baseline vs. swing");
+  const range = pts => Math.max(...pts.map(p => p.y)) - Math.min(...pts.map(p => p.y));
+  const mean = (pts, k) => pts.reduce((s, p) => s + p[k], 0) / pts.length;
+  const earlyY = mean(earlyPts, "y"), lateY = mean(latePts, "y");
+  const verticalShift = lateY - earlyY;
+  const earlyRange = Math.max(range(earlyPts), 1e-4);
+  const lateRange = range(latePts);
+  const driftXZ = Math.hypot(mean(latePts, "x") - mean(earlyPts, "x"), mean(latePts, "z") - mean(earlyPts, "z"));
+  const shiftRatio = Math.abs(verticalShift) / earlyRange;
+  let label = "head position stable through the swing";
+  if (shiftRatio > 1.5 && verticalShift > 0) label = "head rising through the swing (standing up out of posture; swing-plane/anhyzer risk)";
+  else if (shiftRatio > 1.5 && verticalShift < 0) label = "head dropping through the swing (posture collapsing)";
+  else if (lateRange / earlyRange > 2.5) label = "head position unstable/bouncing through the swing";
+  return {
+    status: "ok", approximate2D: false,
+    verticalShiftMeters: Math.round(verticalShift * 1000) / 1000,
+    earlyVerticalRangeMeters: Math.round(earlyRange * 1000) / 1000,
+    swingVerticalRangeMeters: Math.round(lateRange * 1000) / 1000,
+    horizontalDriftMeters: Math.round(driftXZ * 1000) / 1000,
+    label,
+    source: "head-joint vertical position shift and horizontal drift, early-setup baseline vs. swing window (own-joint comparison only, no cross-joint offset)",
+  };
+}
+
 export function runReleaseChecks3D(frames3D, release, setup) {
   const hand = setup?.hand === "R" ? "right" : setup?.hand === "L" ? "left" : undefined;
   const plantFoot = setup?.plantFoot === "R" ? "right" : setup?.plantFoot === "L" ? "left" : undefined;
@@ -364,6 +489,8 @@ export function runReleaseChecks3D(frames3D, release, setup) {
     rotationStateAtRelease3D: rotationState3D(frames3D, release),
     kineticChainSequencing3D: hand ? kineticChainSequencing3D(frames3D, release, hand) : withheld("setup.hand (R/L) not provided"),
     bracePlantTiming3D: (plantFoot && hand) ? bracePlantTiming3D(frames3D, release, plantFoot, hand) : withheld("setup.plantFoot and/or setup.hand (R/L) not provided"),
+    xStepGeometry3D: xStepGeometry3D(frames3D, release),
+    headStability3D: headStability3D(frames3D, release),
   };
 }
 
