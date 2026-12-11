@@ -99,6 +99,14 @@ private final class PreviewWorker: @unchecked Sendable {
             // honor .mixWithOthers alongside another app's playback (Spotify, etc.) and
             // was observed pausing the other app's audio outright instead of mixing.
             // .default mode still gives the analyzer clean PCM and mixes correctly.
+            // startedAt must be set BEFORE setActive, not after engine startup finishes in
+            // begin() - the self-inflicted routeChange notification from setActive below
+            // fires within milliseconds, almost always before begin() ever runs. Setting
+            // it only in begin() left the 1s grace period starting too late to ever
+            // actually cover the real self-inflicted notification, so it still got treated
+            // as a real interruption and killed the session immediately. This was the
+            // actual bug, not fixed by the first pass at this.
+            startedAt=ProcessInfo.processInfo.systemUptime
             try session.setCategory(.playAndRecord,mode:.default,options:[.mixWithOthers,.allowBluetoothA2DP,.defaultToSpeaker]);try? session.setPreferredIOBufferDuration(0.005);try session.setActive(true);sessionOwned=true
             let e=AVAudioEngine();engine=e;let node=e.inputNode,format=node.outputFormat(forBus:0)
             guard format.sampleRate>0,format.channelCount>0,format.commonFormat == .pcmFormatFloat32,!format.isInterleaved else{throw CoreError.invalidSamples}
@@ -142,7 +150,7 @@ private struct PreviewScreen:View {
     @ObservedObject var model:PreviewModel
     private func corrected(_ value:UInt8)->Double{pow(Double(value)/255,0.62)}
     var body:some View {ScrollView{VStack(alignment:.leading,spacing:12){
-        Text("iPhone Live").font(.title2.bold());Text(model.status).font(.subheadline)
+        Text("iPhone Live").font(.title2.bold()).foregroundStyle(.orange);Text("build 1211-01").font(.caption2).foregroundStyle(.orange);Text(model.status).font(.subheadline)
         Canvas{context,size in let rgb=model.pixels,w=size.width/32,h=size.height/16
             for y in 0..<16{for x in 0..<32{let i=(y*32+x)*3;context.fill(Path(CGRect(x:CGFloat(x)*w,y:CGFloat(y)*h,width:w+0.1,height:h+0.1)),with:.color(Color(red:corrected(rgb[i]),green:corrected(rgb[i+1]),blue:corrected(rgb[i+2]))))}}
         }.aspectRatio(2,contentMode:.fit).background(.black).accessibilityLabel("32 by 16 LED animation preview")
