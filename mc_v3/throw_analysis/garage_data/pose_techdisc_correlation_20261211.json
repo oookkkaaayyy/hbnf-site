@@ -1,0 +1,16 @@
+{
+  "note": "Corrects a prior-session finding: 'IDs do not currently correlate to the pose clips' was wrong. The video/pose filename IS the TechDisc throw id (coordinator_video_shared files are literally named by throw id, pose3d_* likewise). 6 of 6 existing 2D pose clips with usable video have a real matching TechDisc CSV row (ground truth speed/spin/launch/nose/hyzer angle). The 3 newest 3D pose clips (post release_checks_3d.mjs work) have no CSV row because throws-2.csv predates them; a fresh TechDisc export covering 2026-12-11 would close this.",
+  "generated": "2026-12-11",
+  "source_csv": "garage_data/throws-2.csv (as staged from Andrew's Mac, TechDisc Clips/throws-2.csv)",
+  "paired_2d": [
+    {"id": "1768696024", "throwType": "Backhand", "speedMph": 62.40, "spinRpm": 1005.8, "launchAngle": 2.73, "noseAngle": 1.35, "hyzerAngle": 15.10, "video": "ok", "pose": "1768696024_coordinator_video_shared.json"},
+    {"id": "1768696054", "throwType": "Backhand", "speedMph": 65.10, "spinRpm": 1030.6, "launchAngle": -0.58, "noseAngle": 5.26, "hyzerAngle": 13.94, "video": "ok", "pose": "1768696054_coordinator_video_shared.json"},
+    {"id": "1768696344", "throwType": "Backhand", "speedMph": 64.91, "spinRpm": 1061.5, "launchAngle": -0.33, "noseAngle": 6.81, "hyzerAngle": 17.84, "video": "ok", "pose": "1768696344_coordinator_video_shared.json"},
+    {"id": "1768696375", "throwType": "Backhand", "speedMph": 65.40, "spinRpm": 1034.3, "launchAngle": 1.78, "noseAngle": 4.04, "hyzerAngle": 5.38, "video": "ok", "pose": "1768696375_coordinator_video_shared.json"},
+    {"id": "1768696777", "throwType": "Forehand", "speedMph": 62.61, "spinRpm": 724.6, "launchAngle": -3.31, "noseAngle": 7.62, "hyzerAngle": 7.04, "video": "ok", "pose": "1768696777_coordinator_video_shared.json"},
+    {"id": "1768697063", "throwType": "Forehand", "speedMph": 62.20, "spinRpm": 754.5, "launchAngle": -1.05, "noseAngle": 5.00, "hyzerAngle": 6.09, "video": "ok", "pose": "1768697063_coordinator_video_shared.json"}
+  ],
+  "video_recorded_but_empty_0_bytes": ["1768696146", "1768696752", "1768696904", "1768696993"],
+  "pose3d_clips_awaiting_csv_export": ["1771296840", "1773793121", "1773797049"],
+  "action_needed_from_andrew": "Export a fresh TechDisc CSV (same format as throws-2.csv) that includes 2026-12-11's throws, so the 3 pose3d_* clips get real paired ground truth too. Drop it in the same TechDisc Clips folder; next session will pick it up and extend this correlation file."
+}
