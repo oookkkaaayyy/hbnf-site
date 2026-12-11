@@ -25,17 +25,27 @@ const CHECK_META = {
   wristStabilityAtRelease: { title: "Wrist stability at release", unit3D: true, key3D: "wristStabilityAtRelease3D" },
   rotationStateAtRelease: { title: "Rotation timing at release", unit3D: true, key3D: "rotationStateAtRelease3D" },
   powerPocket: { title: "Power pocket (reach-back)", unit3D: false },
+  // 3D-only checks (release_checks_3d.mjs): no 2D equivalent exists for any
+  // of these, so there is no checks2D[name] to look up at all - key2D:null
+  // marks that explicitly rather than silently looking up an unrelated key
+  // that happens to share a name by coincidence.
+  kineticChainSequencing: { title: "Kinetic chain sequencing (coil)", unit3D: true, key3D: "kineticChainSequencing3D", key2D: null },
+  bracePlantTiming: { title: "Brace / plant timing", unit3D: true, key3D: "bracePlantTiming3D", key2D: null },
+  xStepGeometry: { title: "X-step footwork", unit3D: true, key3D: "xStepGeometry3D", key2D: null },
+  headStability: { title: "Head position / swing plane", unit3D: true, key3D: "headStability3D", key2D: null },
 };
 
 // Prefer the 3D result for a check when one was computed for it; the 2D
 // result for that same check becomes the fallback note instead of a second
 // row, so a coach sees one verdict per check, not two disagreeing ones.
+// For a check with no 2D equivalent at all (key2D:null), there is nothing
+// to fall back to or cross-check against - 3D result or withheld, no 2D path.
 function pickResult(checks2D, checks3D, name, meta) {
-  const r2 = checks2D?.[name];
+  const r2 = meta.key2D === null ? undefined : checks2D?.[name];
   const r3 = meta.key3D ? checks3D?.[meta.key3D] : undefined;
   if (r3 && r3.status === "ok") return { result: r3, source3D: true, fallback2D: r2 };
   if (r2) return { result: r2, source3D: false, fallback2D: undefined };
-  return { result: { status: "withheld", reason: "check not run" }, source3D: false, fallback2D: undefined };
+  return { result: { status: "withheld", reason: r3?.reason ?? "check not run" }, source3D: false, fallback2D: undefined };
 }
 
 function renderCheckRow(title, picked) {
