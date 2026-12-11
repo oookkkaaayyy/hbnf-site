@@ -32,6 +32,32 @@
 // A third real clip (clip_1773796714) was also run but returned a person
 // in only 2 of 180 frames (camera too far/small in frame for Vision's
 // detector) - too sparse to use for confirmation either way.
+//
+// CHECKS IN THIS FILE, what each actually measures (no synthesis/description-
+// only checks; every one below is a literal vector/angle/derivative computed
+// from real joint coordinates):
+//   rotationState3D       - hip-shoulder separation angle ("X-factor") at
+//                            release vs. early in swing (two-point snapshot).
+//   wristStability3D       - forearm-vector angular jitter at release vs. a
+//                            pre-release baseline (proxy for wrist-roll OAT).
+//   kineticChainSequencing3D - proximodistal summation-of-speed check: finds
+//                            each segment's (hip/shoulder/elbow/wrist) own
+//                            peak angular (or linear, for wrist) velocity
+//                            TIME via finite differencing, and verifies they
+//                            occur in hip->shoulder->elbow->wrist order. This
+//                            is the actual mechanical content behind "coil"
+//                            and "arm moving independently of the body" -
+//                            numeric peak-timing order, not a description.
+//   bracePlantTiming3D     - front-ankle vertical-speed settling time (plant)
+//                            vs. throw-side wrist-acceleration onset time
+//                            (2nd derivative of wrist speed); a pure frame-
+//                            order comparison, the single most directly
+//                            detectable fault from the Overthrow 3,130-review
+//                            dataset ("throwing before the foot is planted").
+// NOT MEASURABLE from this joint set, documented rather than silently
+// skipped: grip (no hand/finger joints exist in Apple Vision's 3D output
+// here - grip can only be inferred indirectly via its correlation with
+// TechDisc's nose-angle number, never observed directly from pose).
 
 const pt3 = p => p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z);
 const withheld = reason => ({ status: "withheld", reason, value: null });
@@ -150,11 +176,194 @@ export function wristStability3D(frames3D, release) {
   };
 }
 
-export function runReleaseChecks3D(frames3D, release) {
+// 5 (3D). Kinetic-chain sequencing ("proximodistal summation of speed":
+// Putnam 1993 and the throwing/pitching-biomechanics literature generally -
+// each body segment should reach its own peak angular velocity AFTER the
+// segment proximal to it, hip before shoulder before elbow before wrist).
+// This is the actual mechanical content behind "coil" and "arm independent
+// of the body" as literal, numeric peak-timing order, not a description.
+//
+// Each segment's signal:
+//   hip / shoulder: signed horizontal-plane angle of that segment's own
+//     left-right joint vector (same atan2 construction as rotationState3D,
+//     applied to ONE segment instead of their difference), differentiated
+//     to angular velocity; peak = time of max |angular velocity|.
+//   elbow: three-point angle at the elbow (shoulder-elbow-wrist, law of
+//     cosines on the two forearm/upperarm vectors), differentiated the same
+//     way; peak = time of max |extension angular velocity|.
+//   wrist: peak linear speed (existing wristSpeedSeries3D for the throwing
+//     side only, not both sides, since this check needs one arm's own
+//     sequence, not a global speed peak that could land on the off-arm).
+function angleSeries(frames3D, vecFn) {
+  const pts = [];
+  for (const f of frames3D) {
+    if (!Number.isFinite(f.t)) continue;
+    const v = vecFn(f);
+    if (!v) continue;
+    pts.push({ t: f.t, angle: horizontalAngleDeg(v.ax, v.az, 1, 0) });
+  }
+  pts.sort((a, b) => a.t - b.t);
+  return pts;
+}
+function peakAngularVelocity(series) {
+  if (series.length < 3) return null;
+  let best = null, bestAbs = -1;
+  for (let i = 1; i < series.length; i++) {
+    const dt = series[i].t - series[i - 1].t;
+    if (dt <= 0 || dt > 0.2) continue;
+    const dAngle = normalizeAngle(series[i].angle - series[i - 1].angle);
+    const omega = dAngle / dt;
+    const tMid = (series[i].t + series[i - 1].t) / 2;
+    if (Math.abs(omega) > bestAbs) { bestAbs = Math.abs(omega); best = { t: tMid, omega }; }
+  }
+  return best;
+}
+function elbowAngleSeries3D(frames3D, side) {
+  const pts = [];
+  for (const f of frames3D) {
+    if (!Number.isFinite(f.t)) continue;
+    const sh = joint3D(f, side + "_shoulder"), el = joint3D(f, side + "_elbow"), wr = joint3D(f, side + "_wrist");
+    if (![sh, el, wr].every(pt3)) continue;
+    const upper = { x: sh.x - el.x, y: sh.y - el.y, z: sh.z - el.z };
+    const fore = { x: wr.x - el.x, y: wr.y - el.y, z: wr.z - el.z };
+    const dot = upper.x * fore.x + upper.y * fore.y + upper.z * fore.z;
+    const mag = Math.hypot(upper.x, upper.y, upper.z) * Math.hypot(fore.x, fore.y, fore.z) || 1e-6;
+    const angle = Math.acos(Math.max(-1, Math.min(1, dot / mag))) * 180 / Math.PI;
+    pts.push({ t: f.t, angle });
+  }
+  pts.sort((a, b) => a.t - b.t);
+  return pts;
+}
+function peakAngularSpeed(series) {
+  if (series.length < 3) return null;
+  let best = null, bestAbs = -1;
+  for (let i = 1; i < series.length; i++) {
+    const dt = series[i].t - series[i - 1].t;
+    if (dt <= 0 || dt > 0.2) continue;
+    const omega = (series[i].angle - series[i - 1].angle) / dt;
+    const tMid = (series[i].t + series[i - 1].t) / 2;
+    if (Math.abs(omega) > bestAbs) { bestAbs = Math.abs(omega); best = { t: tMid, omega }; }
+  }
+  return best;
+}
+export function kineticChainSequencing3D(frames3D, release, side) {
+  if (!["left", "right"].includes(side)) return withheld("side not specified (left/right)");
+  const window = frames3D.filter(f => f.t >= release - 0.6 && f.t <= release + 0.05);
+  if (window.length < 8) return withheld("insufficient 3D frames around swing window");
+  const hipSeries = angleSeries(window, f => {
+    const lh = joint3D(f, "left_hip"), rh = joint3D(f, "right_hip");
+    return pt3(lh) && pt3(rh) ? { ax: lh.x - rh.x, az: lh.z - rh.z } : null;
+  });
+  const shoulderSeries = angleSeries(window, f => {
+    const ls = joint3D(f, "left_shoulder"), rs = joint3D(f, "right_shoulder");
+    return pt3(ls) && pt3(rs) ? { ax: ls.x - rs.x, az: ls.z - rs.z } : null;
+  });
+  const elbowSeries = elbowAngleSeries3D(window, side);
+  const wristSeries = wristSpeedSeries3D(window, side);
+  const hipPeak = peakAngularVelocity(hipSeries);
+  const shoulderPeak = peakAngularVelocity(shoulderSeries);
+  const elbowPeak = peakAngularSpeed(elbowSeries);
+  let wristPeak = null, wristBestSpeed = -1;
+  for (const p of wristSeries) if (p.speed > wristBestSpeed) { wristBestSpeed = p.speed; wristPeak = p; }
+  if (!hipPeak || !shoulderPeak || !elbowPeak || !wristPeak) {
+    return withheld("one or more segment angular-velocity peaks not computable from available joints");
+  }
+  const order = [
+    { segment: "hip", t: hipPeak.t },
+    { segment: "shoulder", t: shoulderPeak.t },
+    { segment: "elbow", t: elbowPeak.t },
+    { segment: "wrist", t: wristPeak.t },
+  ];
+  const sorted = [...order].sort((a, b) => a.t - b.t);
+  const inOrder = sorted.every((seg, i) => seg.segment === order[i].segment);
+  return {
+    status: "ok", approximate2D: false,
+    peakTimesSec: Object.fromEntries(order.map(o => [o.segment, Math.round(o.t * 1000) / 1000])),
+    expectedOrder: order.map(o => o.segment),
+    observedOrder: sorted.map(o => o.segment),
+    inProximodistalOrder: inOrder,
+    label: inOrder
+      ? "kinetic chain sequenced correctly (hip before shoulder before elbow before wrist)"
+      : "kinetic chain out of sequence (a distal segment peaked before a proximal one; likely arm/shoulder moving independently of hip-driven rotation)",
+    source: "peak angular velocity timing per segment (Putnam proximodistal summation-of-speed principle), hip/shoulder horizontal rotation + elbow extension + wrist linear speed",
+  };
+}
+
+// 6 (3D). Brace/plant timing: front-foot plant must complete BEFORE the
+// throwing arm's acceleration begins (Overthrow Disc Golf's #4 most common
+// fault by frequency: "throwing before the foot is planted"). Plant frame =
+// front ankle's vertical speed settling near zero; throw-start frame = wrist
+// acceleration (second derivative of wrist speed) crossing above a baseline
+// floor. Pure frame-order arithmetic on data already extracted; no new
+// tooling required.
+export function bracePlantTiming3D(frames3D, release, plantSide, throwSide) {
+  if (!["left", "right"].includes(plantSide) || !["left", "right"].includes(throwSide)) {
+    return withheld("plant/throw side not specified (left/right)");
+  }
+  const window = frames3D.filter(f => f.t >= release - 0.6 && f.t <= release + 0.05).sort((a, b) => a.t - b.t);
+  if (window.length < 8) return withheld("insufficient 3D frames around swing window");
+  // Front ankle vertical speed series.
+  const anklePts = window.map(f => { const a = joint3D(f, plantSide + "_ankle"); return pt3(a) ? { t: f.t, y: a.y } : null; }).filter(Boolean);
+  if (anklePts.length < 5) return withheld(plantSide + " ankle joint missing in 3D window");
+  const ankleVy = [];
+  for (let i = 1; i < anklePts.length; i++) {
+    const dt = anklePts[i].t - anklePts[i - 1].t;
+    if (dt <= 0 || dt > 0.2) continue;
+    ankleVy.push({ t: (anklePts[i].t + anklePts[i - 1].t) / 2, vy: Math.abs(anklePts[i].y - anklePts[i - 1].y) / dt });
+  }
+  if (ankleVy.length < 4) return withheld("insufficient ankle-speed samples");
+  const vyPeak = Math.max(...ankleVy.map(p => p.vy), 1e-6);
+  const settleFloor = vyPeak * 0.15;
+  // Settling only counts AFTER the ankle has actually been in fast motion
+  // (its own velocity peak), not a near-zero sample sitting before the foot
+  // ever lifts (pre-swing stillness would otherwise be misread as "plant").
+  let peakIdx = 0;
+  for (let i = 1; i < ankleVy.length; i++) if (ankleVy[i].vy > ankleVy[peakIdx].vy) peakIdx = i;
+  let plantT = null;
+  for (let i = peakIdx; i < ankleVy.length; i++) {
+    if (ankleVy[i].vy <= settleFloor && ankleVy.slice(i, Math.min(i + 3, ankleVy.length)).every(p => p.vy <= settleFloor)) { plantT = ankleVy[i].t; break; }
+  }
+  if (plantT == null) return withheld("no clear ankle-settling (plant) point found");
+  // Throw-side wrist acceleration series (second derivative of speed).
+  const wristSeries = wristSpeedSeries3D(window, throwSide);
+  if (wristSeries.length < 5) return withheld(throwSide + " wrist speed series too sparse");
+  const accel = [];
+  for (let i = 1; i < wristSeries.length; i++) {
+    const dt = wristSeries[i].t - wristSeries[i - 1].t;
+    if (dt <= 0 || dt > 0.2) continue;
+    accel.push({ t: (wristSeries[i].t + wristSeries[i - 1].t) / 2, a: (wristSeries[i].speed - wristSeries[i - 1].speed) / dt });
+  }
+  if (accel.length < 3) return withheld("insufficient wrist-acceleration samples");
+  const aPeak = Math.max(...accel.map(p => Math.abs(p.a)), 1e-6);
+  const onsetFloor = aPeak * 0.3;
+  let throwStartT = null;
+  for (const p of accel) if (p.a >= onsetFloor) { throwStartT = p.t; break; }
+  if (throwStartT == null) return withheld("no clear throw-acceleration onset found");
+  const gapSec = throwStartT - plantT;
+  return {
+    status: "ok", approximate2D: false,
+    plantTimeSec: Math.round(plantT * 1000) / 1000,
+    throwAccelOnsetTimeSec: Math.round(throwStartT * 1000) / 1000,
+    gapSec: Math.round(gapSec * 1000) / 1000,
+    plantBeforeThrow: gapSec >= 0,
+    label: gapSec >= 0.02
+      ? "braced correctly (plant completed before throw acceleration)"
+      : gapSec >= 0
+        ? "marginal brace timing (plant and throw acceleration nearly simultaneous)"
+        : "throwing before fully planted (brace timing fault)",
+    source: "front-ankle vertical-speed settling vs. throw-side wrist-acceleration onset, frame-order comparison",
+  };
+}
+
+export function runReleaseChecks3D(frames3D, release, setup) {
+  const hand = setup?.hand === "R" ? "right" : setup?.hand === "L" ? "left" : undefined;
+  const plantFoot = setup?.plantFoot === "R" ? "right" : setup?.plantFoot === "L" ? "left" : undefined;
   return {
     schema: "hbnf-release-checks-3d-v1",
     wristStabilityAtRelease3D: wristStability3D(frames3D, release),
     rotationStateAtRelease3D: rotationState3D(frames3D, release),
+    kineticChainSequencing3D: hand ? kineticChainSequencing3D(frames3D, release, hand) : withheld("setup.hand (R/L) not provided"),
+    bracePlantTiming3D: (plantFoot && hand) ? bracePlantTiming3D(frames3D, release, plantFoot, hand) : withheld("setup.plantFoot and/or setup.hand (R/L) not provided"),
   };
 }
 

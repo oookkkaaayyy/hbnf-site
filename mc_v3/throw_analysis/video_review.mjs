@@ -54,7 +54,7 @@ export function reviewPose(meta,pose,setup,pose3D){
   if(pose3D!=null){
     need(sameSource3D(meta,pose3D),'3D pose evidence is not bound to this video');
     need(pose3D.frames.length>0&&pose3D.frames.length<=1200,'unsupported 3D pose evidence length');
-    if(finite(release))releaseChecks3D=runReleaseChecks3D(pose3D.frames,release);
+    if(finite(release))releaseChecks3D=runReleaseChecks3D(pose3D.frames,release,setup);
   }
   return {status:'research-only',timestampBasis:meta.timestampBasis,frames,formCandidates:form,releaseChecks,releaseChecks3D,publicMetrics:{},coaching:[],requiresCaptureTimeQualification:true,requiresHumanReview:true};
 }
