@@ -23,13 +23,35 @@ public struct AudioFeatures: Sendable {
     // apart from genuine loud-but-clean dynamics. Informational only - no
     // scene currently reacts to it.
     public let clipping: Bool
-    public init(rms: Double, bands: [Double], centroidHz: Double, flatness: Double, chroma: [Double], spectralFlux: Double, bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12), clipping: Bool = false) {
-        self.rms = rms; self.bands = bands; self.centroidHz = centroidHz; self.flatness = flatness; self.chroma = chroma; self.spectralFlux = spectralFlux; self.bassChroma = bassChroma; self.leadChroma = leadChroma; self.clipping = clipping
+    // Fraction (0-1) of this block's analyzed energy that median-filtering
+    // HPSS classified as harmonic (steady/pitched) rather than percussive
+    // (a broadband transient, not time-stable) - see `AudioAnalyzer`'s
+    // harmonic/percussive mask. 1.0 means purely tonal/sustained, 0.0 means
+    // purely a drum hit/noise burst right now. Defaults to 1.0 (treat as
+    // harmonic) so every existing direct-construction call site, tests
+    // included, keeps compiling and behaving unchanged.
+    public let harmonicity: Double
+    public init(rms: Double, bands: [Double], centroidHz: Double, flatness: Double, chroma: [Double], spectralFlux: Double, bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12), clipping: Bool = false, harmonicity: Double = 1.0) {
+        self.rms = rms; self.bands = bands; self.centroidHz = centroidHz; self.flatness = flatness; self.chroma = chroma; self.spectralFlux = spectralFlux; self.bassChroma = bassChroma; self.leadChroma = leadChroma; self.clipping = clipping; self.harmonicity = harmonicity
     }
 }
 public enum CoreError: Error { case invalidSamples, invalidClock, invalidFrame, invalidSequence, invalidMapping }
 private func clamp(_ x: Double, _ a: Double = 0, _ b: Double = 1) -> Double { min(b, max(a, x.isFinite ? x : 0)) }
 private func lerp(_ a: Double, _ b: Double, _ t: Double) -> Double { a + (b-a)*t }
+// In-place insertion-sort median of the first `count` elements of `buf`
+// (buf may be larger; only that prefix is read/sorted/used). Insertion sort
+// is the right choice here, not a complexity tradeoff: these windows are
+// always small (single digits to ~11), and this is called once per
+// frequency bin per analyze() call, so avoiding Array.sort's generic/closure
+// overhead and any new allocation matters far more than asymptotic order.
+private func insertionMedian(_ buf: inout [Double], _ count: Int) -> Double {
+    for i in 1..<count {
+        let v=buf[i]; var j=i
+        while j>0 && buf[j-1]>v { buf[j]=buf[j-1]; j-=1 }
+        buf[j]=v
+    }
+    return buf[count/2]
+}
 
 /// Single serial worker owns analyzer state. 2048-sample Blackman FFT;
 /// normalized spectral shape and relative features are not instrument/source separation.
@@ -39,6 +61,19 @@ public final class AudioAnalyzer {
     private let window: [Double]
     private var previous: [Double]
     private var primed = false
+    // Causal harmonic/percussive separation (Fitzgerald 2010, median-
+    // filtering HPSS) - a classic DSP technique, not a trained model, and
+    // proven real-time-capable (e.g. the published causal "Real-Time-HPSS"
+    // implementation). Used here only to clean up PITCH estimates, not to
+    // reconstruct separated audio: a real note is stable across recent time
+    // frames (harmonic), while a drum hit is a broadband spike at one instant
+    // across nearby frequencies (percussive) but not stable over time. Without
+    // this, a loud drum hit's broadband energy pollutes the pitch-class
+    // histogram with content that has no real musical pitch - a genuine
+    // accuracy gap distinct from (and complementary to) the coarse bass/lead
+    // frequency-register split, which still leaves it in.
+    private var magHistory: [[Double]] = []
+    private let historyDepth = 6
     // `size` lets a caller run a second, longer-window instance (finer
     // frequency resolution, slower cadence) alongside the default fast one -
     // see `StreamMusicProcessor`'s long-window pitch refinement. Must be a
@@ -52,7 +87,7 @@ public final class AudioAnalyzer {
         }
         previous = Array(repeating: 0.0, count: size/2)
     }
-    public func reset() { previous = Array(repeating: 0, count: size/2); primed = false }
+    public func reset() { previous = Array(repeating: 0, count: size/2); primed = false; magHistory = [] }
     public func analyze(_ pcm: [Float], sampleRate: Double) throws -> AudioFeatures {
         let n=size
         guard pcm.count==n, sampleRate.isFinite, (8000...192000).contains(sampleRate) else { throw CoreError.invalidSamples }
@@ -73,22 +108,58 @@ public final class AudioAnalyzer {
             }; len <<= 1
         }
         let spacing=sampleRate/Double(n), scale=2.0/Double(n)
-        var magnitude=Array(repeating:0.0,count:n/2), chroma=Array(repeating:0.0,count:12)
+        var magnitude=Array(repeating:0.0,count:n/2)
+        for i in 1..<(n/2) { magnitude[i]=hypot(real[i],imag[i])*scale }
+        // Harmonic-enhanced (median across recent time frames, since a real
+        // note is stable over time) vs percussive-enhanced (median across a
+        // frequency neighborhood of THIS instant, since a drum hit is
+        // broadband but not time-stable) magnitude, combined into a soft
+        // per-bin harmonic/percussive mask (Wiener-style ratio of squared
+        // enhanced magnitudes). Only engages once enough time history has
+        // accumulated (primes over ~historyDepth calls); before that every
+        // bin is treated as fully harmonic (mask 1.0), the same safe
+        // graceful-fallback pattern used elsewhere in this file.
+        magHistory.append(magnitude)
+        if magHistory.count>historyDepth { magHistory.removeFirst(magHistory.count-historyDepth) }
+        var harmonicMask=Array(repeating:1.0,count:n/2)
+        if magHistory.count>=3 {
+            // Reused scratch buffers (no per-bin array allocation) for the two
+            // small in-place insertion-sort medians below; `count` elements of
+            // each buffer are the ones considered, so capacity only needs to
+            // cover the largest window either axis ever uses.
+            let halfWin=5, winLen=2*halfWin+1
+            var timeScratch=Array(repeating:0.0,count:max(historyDepth,winLen))
+            let hc=magHistory.count
+            for i in 0..<(n/2) {
+                for k in 0..<hc { timeScratch[k]=magHistory[k][i] }
+                let hEnhanced=insertionMedian(&timeScratch,hc)
+                let lo=max(0,i-halfWin),hi=min(n/2-1,i+halfWin),fc=hi-lo+1
+                for k in 0..<fc { timeScratch[k]=magnitude[lo+k] }
+                let pEnhanced=insertionMedian(&timeScratch,fc)
+                let hp=hEnhanced*hEnhanced,pp=pEnhanced*pEnhanced
+                harmonicMask[i] = hp+pp>1e-18 ? hp/(hp+pp) : 1.0
+            }
+        }
+        var chroma=Array(repeating:0.0,count:12)
         // Bass-register (~80-320Hz, roughly a bassline/kick-fundamental range) and
         // lead-register (~320-2500Hz, roughly vocal/lead-instrument range) pitch-class
         // histograms, pooled from the same already-filtered bins as `chroma`. This is
         // a coarse register split, not real source separation: a loud note that
         // overlaps the boundary still leaks into the neighboring register's estimate.
+        // Each bin's contribution is also weighted by `harmonicMask` above, so a
+        // drum hit's broadband energy - which has no real pitch - no longer
+        // pollutes the pitch-class histogram just because it happens to fall in
+        // this register's frequency range.
         var bassChroma=Array(repeating:0.0,count:12), leadChroma=Array(repeating:0.0,count:12)
-        var weighted=0.0, mass=0.0, logPower=0.0, power=0.0, count=0
+        var weighted=0.0, mass=0.0, logPower=0.0, power=0.0, count=0, harmonicPower=0.0
         for i in 1..<(n/2) {
-            let f=Double(i)*spacing, a=hypot(real[i],imag[i])*scale
-            magnitude[i]=a
-            if f>=45 && f<min(9000,sampleRate/2) { weighted+=f*a;mass+=a;let p=a*a+1e-12;logPower+=log(p);power+=p;count+=1 }
+            let f=Double(i)*spacing, a=magnitude[i]
+            if f>=45 && f<min(9000,sampleRate/2) { weighted+=f*a;mass+=a;let p=a*a+1e-12;logPower+=log(p);power+=p;count+=1;harmonicPower+=p*harmonicMask[i] }
             if f>=80 && f<2500 {
                 let pitch=Int((69+12*log2(f/440)).rounded()),idx=(pitch%12+12)%12
-                chroma[idx]+=a*a
-                if f<320 { bassChroma[idx]+=a*a } else { leadChroma[idx]+=a*a }
+                let weightedPower=a*a*harmonicMask[i]
+                chroma[idx]+=weightedPower
+                if f<320 { bassChroma[idx]+=weightedPower } else { leadChroma[idx]+=weightedPower }
             }
         }
         let ranges=[(45.0,180.0),(180.0,650.0),(650.0,2500.0),(2500.0,9000.0)]
@@ -106,7 +177,8 @@ public final class AudioAnalyzer {
         let norm=mass>1e-8 ? magnitude.map{$0/mass} : Array(repeating:0.0,count:n/2)
         let flux=primed ? zip(norm,previous).reduce(0){$0+max(0,$1.0-$1.1)} : 0
         previous=norm;primed=true
-        return AudioFeatures(rms:rms,bands:bands,centroidHz:mass>1e-8 ? weighted/mass:0,flatness:count>0 && power>1e-8 ? clamp(exp(logPower/Double(count))/(power/Double(count))):0,chroma:chroma,spectralFlux:clamp(flux),bassChroma:bassChroma,leadChroma:leadChroma,clipping:Double(clipped)/Double(n)>0.001)
+        let harmonicity=power>1e-8 ? clamp(harmonicPower/power) : 1.0
+        return AudioFeatures(rms:rms,bands:bands,centroidHz:mass>1e-8 ? weighted/mass:0,flatness:count>0 && power>1e-8 ? clamp(exp(logPower/Double(count))/(power/Double(count))):0,chroma:chroma,spectralFlux:clamp(flux),bassChroma:bassChroma,leadChroma:leadChroma,clipping:Double(clipped)/Double(n)>0.001,harmonicity:harmonicity)
     }
 }
 public struct MusicFrame: Sendable {
@@ -128,17 +200,22 @@ public struct MusicFrame: Sendable {
     // Debounced: true only once clipping has been seen on a short recent
     // majority of frames, so one stray full-scale sample doesn't flicker it.
     public let clipping: Bool
-    public init(levels: [Double], energy: Double, trend: Double, pulse: Double, bpm: Double, phase: Double, tempoConfidence: Double, beat: Bool, active: Bool, centroidHz: Double, flatness: Double, spectralFlux: Double, chroma: [Double], bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12), density: Double = 0, brightnessTrend: Double = 0, clipping: Bool = false) {
-        self.levels=levels; self.energy=energy; self.trend=trend; self.pulse=pulse; self.bpm=bpm; self.phase=phase; self.tempoConfidence=tempoConfidence; self.beat=beat; self.active=active; self.centroidHz=centroidHz; self.flatness=flatness; self.spectralFlux=spectralFlux; self.chroma=chroma; self.bassChroma=bassChroma; self.leadChroma=leadChroma; self.density=density; self.brightnessTrend=brightnessTrend; self.clipping=clipping
+    // Smoothed harmonicity (see AudioFeatures.harmonicity): how tonal/pitched
+    // vs. percussive/noisy the music sounds right now. Defaults to 1.0 so
+    // existing direct-construction call sites keep compiling/behaving
+    // unchanged.
+    public let harmonicity: Double
+    public init(levels: [Double], energy: Double, trend: Double, pulse: Double, bpm: Double, phase: Double, tempoConfidence: Double, beat: Bool, active: Bool, centroidHz: Double, flatness: Double, spectralFlux: Double, chroma: [Double], bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12), density: Double = 0, brightnessTrend: Double = 0, clipping: Bool = false, harmonicity: Double = 1.0) {
+        self.levels=levels; self.energy=energy; self.trend=trend; self.pulse=pulse; self.bpm=bpm; self.phase=phase; self.tempoConfidence=tempoConfidence; self.beat=beat; self.active=active; self.centroidHz=centroidHz; self.flatness=flatness; self.spectralFlux=spectralFlux; self.chroma=chroma; self.bassChroma=bassChroma; self.leadChroma=leadChroma; self.density=density; self.brightnessTrend=brightnessTrend; self.clipping=clipping; self.harmonicity=harmonicity
     }
 }
 public final class MusicReader {
     private var levels=[0.0,0,0,0],peaks=[0.008,0.008,0.008,0.008],prior=[0.0,0,0,0]
     private var fluxAvg=0.012,lastBeat = -100.0,intervals=[Double](),bpm=0.0,pulse=0.0,energy=0.0,slow=0.0,quiet=0.0,confidence=0.0
-    private var brightFast=0.0,brightSlow=0.0,densitySmooth=0.0,clipSmooth=0.0
+    private var brightFast=0.0,brightSlow=0.0,densitySmooth=0.0,clipSmooth=0.0,harmonicitySmooth=1.0
     private var lastTime: Double?
     public init() {}
-    public func reset(){levels=[0,0,0,0];peaks=[0.008,0.008,0.008,0.008];prior=[0,0,0,0];fluxAvg=0.012;lastBeat = -100;intervals=[];bpm=0;pulse=0;energy=0;slow=0;quiet=0;confidence=0;brightFast=0;brightSlow=0;densitySmooth=0;clipSmooth=0;lastTime=nil}
+    public func reset(){levels=[0,0,0,0];peaks=[0.008,0.008,0.008,0.008];prior=[0,0,0,0];fluxAvg=0.012;lastBeat = -100;intervals=[];bpm=0;pulse=0;energy=0;slow=0;quiet=0;confidence=0;brightFast=0;brightSlow=0;densitySmooth=0;clipSmooth=0;harmonicitySmooth=1;lastTime=nil}
     public func step(_ f: AudioFeatures, time t: Double) throws -> MusicFrame {
         guard t.isFinite, f.bands.count==4, f.chroma.count==12, lastTime.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
         if let last=lastTime,t-last>1 { reset() }
@@ -174,8 +251,9 @@ public final class MusicReader {
         // just as quickly once clean - a short, responsive indicator, not a
         // sticky alarm.
         clipSmooth=lerp(clipSmooth,f.clipping ? 1:0,1-exp(-dt/0.5))
+        harmonicitySmooth=lerp(harmonicitySmooth,active ? f.harmonicity:1,1-exp(-dt/0.25))
         if t-lastBeat>2.5 || quiet>0.7 {bpm=0;confidence=0;intervals=[]}
-        return MusicFrame(levels:levels,energy:energy,trend:energy-slow,pulse:pulse,bpm:bpm,phase:bpm>0 ? ((t-lastBeat)*bpm/60).truncatingRemainder(dividingBy:1):0,tempoConfidence:confidence,beat:beat,active:active,centroidHz:active ? f.centroidHz:0,flatness:active ? f.flatness:0,spectralFlux:active ? f.spectralFlux:0,chroma:active ? f.chroma:Array(repeating:0,count:12),bassChroma:active ? f.bassChroma:Array(repeating:0,count:12),leadChroma:active ? f.leadChroma:Array(repeating:0,count:12),density:densitySmooth,brightnessTrend:brightnessTrend,clipping:clipSmooth>0.5)
+        return MusicFrame(levels:levels,energy:energy,trend:energy-slow,pulse:pulse,bpm:bpm,phase:bpm>0 ? ((t-lastBeat)*bpm/60).truncatingRemainder(dividingBy:1):0,tempoConfidence:confidence,beat:beat,active:active,centroidHz:active ? f.centroidHz:0,flatness:active ? f.flatness:0,spectralFlux:active ? f.spectralFlux:0,chroma:active ? f.chroma:Array(repeating:0,count:12),bassChroma:active ? f.bassChroma:Array(repeating:0,count:12),leadChroma:active ? f.leadChroma:Array(repeating:0,count:12),density:densitySmooth,brightnessTrend:brightnessTrend,clipping:clipSmooth>0.5,harmonicity:harmonicitySmooth)
     }
 }
 public enum Pattern: String, CaseIterable, Sendable {case flow, prism, orbit}
