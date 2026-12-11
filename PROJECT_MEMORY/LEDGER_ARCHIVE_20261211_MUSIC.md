@@ -1,0 +1,14 @@
+# LEDGER archive: Cart Music per-PR narrative, pre-2026-12-11 02:30 PT compaction
+Full per-PR detail for Music v0.4 PRs #779-#837 (scene additions, HPSS/harmonicity, downbeat envelope, mic-crash/routeChange/Bluetooth-buffer fixes, stale-Xcode-project saga). Current truth summary kept in LEDGER.md Cart lane. Full narrative remains in SESSION_LOG.md regardless.
+
+- Music v0.4 #779 MERGED (band-split chroma, density/brightness, `.warp`), confirmed on phone. #781-783 curated to 16 scenes.
+- `.swarm` 2nd bug fixed PR #797; `testNoSceneFreezesOrFloodsOverSustainedClip` generalizes it, PR #801 MERGED.
+- README 12-08 structural proposals (divide-split-emerge + 8 more additive/bifurcation terms) all MERGED PR #806/#807/#812/#816, verified by render each time (ribbon's weak draft replaced with harmonograph/Lissajous). Lattice moot.
+- 12-10: added genuine `downbeatPulse` envelope, `.branch`+`.moire` - 18 scenes, PR #821 MERGED 267ae15, synced/hash-verified. Owner then had me drive his Mac/Xcode directly: Simulator-destination build SUCCEEDED (physical-device dest stalled, env not code). In-window Xcode popups are left_click-able; menu bar/typing stay hard-blocked.
+- Owner corrected scene-count baseline to 20. Added `.mosaic`/`.kepler` (renamed from `.orbit`, collided with legacy `Pattern.orbit`) - 20 scenes. 32/32 tests, PR #822 MERGED d64c8b0, synced/hash-verified.
+- 12-10: vDSP evaluated+skipped; 2nd slow long-window FFT (8192pt) for chroma, fixes A2/Bb2 bass misread; clip detection added. 36/36 tests, PR #823 MERGED e9da0ac, synced/hash-verified.
+- 12-10 (cont.): built real HPSS in AudioAnalyzer -> new `harmonicity` field; extended native bass/lead-angle mapping to vortex/cells/topography (only 3/20 scenes + 1/20 feedback real native, rest shared-hue-nudge). 38/38 tests, PR #824 MERGED c45a8c4, synced/hash-verified.
+- 12-10 ~20:47 PT: "lame/static" - was Demo mode, never real audio. Mic self-killed via benign routeChange from own setActive. Auto-stop narrowed to oldDeviceUnavailable+1s grace; mode .measurement->.default (was pausing Spotify). PR #827 MERGED c8ecb93.
+- 12-10 ~22:25 PT: UDisc foregrounded all round; scenePhase stopped mic on bg. Fixed: `UIBackgroundModes: audio` + stop only in Demo, never Mic. PR #828 MERGED b47c781.
+- 12-11 ~00:30: STILL "route changed-stopped" - #827 grace never worked (`startedAt` set in `begin()` after startup, routeChange fires earlier). Fixed: set before `setActive`. Tag added. PR #831 MERGED cacc098.
+- 12-11 ~00:45-01:05: fix STILL not landing - 3 stale .xcodeproj copies; Xcode had stale one open, deleted. Remaining copy then failed to open ("file missing") - corrupt UserInterfaceState.xcuserstate, deleted. Signing Team: None (set Andrew Zarnich Personal Team). Separately: mic+Bluetooth contention (fuzzy/lag), 5ms fights A2DP, fixed 0.02s PR #837. Build 1211-02 genuinely Running HBNFHotspot. NOT owner-tested.
