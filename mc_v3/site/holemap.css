@@ -31,6 +31,14 @@
 .hmp-nm{grid-column:1/-1;display:flex;align-items:center;gap:.6em;padding:.25em .6em;border-top:1px solid var(--line);font-size:.8em;color:var(--text);min-width:0}
 .hmp-nm span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hmp-ex.hmp-ed{right:auto;left:.4em;display:inline-flex;align-items:center;text-decoration:none}
+.hmp-ly{position:absolute;bottom:.4em;left:.4em;z-index:800;display:flex;gap:.3em}
+.hmp-lyb{min-width:2.3em;min-height:2.3em;padding:0 .5em;border-radius:1.1em;border:1px solid var(--line);background:rgba(20,22,20,.88);color:var(--text);font:700 .78em/1 Cabin,Arial,sans-serif;display:flex;align-items:center;justify-content:center;opacity:.55}
+.hmp-lyb svg{width:16px;height:16px}
+.hmp-lyb[aria-pressed=true]{opacity:1;border-color:#8fcf8f}
+.hmp.full .hmp-ly{bottom:.5em;left:.5em}
+.hmp-pin.mk span{width:16px;height:16px;border-radius:50%;border-width:1.5px;background:rgba(20,22,20,.78);box-shadow:none;font-size:10px;color:#f4e9d6}
+.hmp-pin.mk.tree span{background:none;border:0}
+.hmp-pin.mk.ob span,.hmp-pin.mk.mando span{border-color:#e2a066}
 .hmp-c.all{padding:0 .8em}
 .live.hm .lst{touch-action:pan-y;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:3.2em}
 

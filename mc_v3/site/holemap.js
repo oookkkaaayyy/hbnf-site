@@ -5,7 +5,39 @@
 (function(){
 var API="https://hbnf-udisc-layout.azworker.workers.dev/?event=";
 var TILE="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
-var M=window.HoleMap={L:null,cur:-1,sel:-1,man:false,exp:false,ev:"",P:null,map:null,leaf:"./leaflet.js?v=1",edit:"https://layout.hbnightflyers.com",zoomed:false};
+var M=window.HoleMap={L:null,cur:-1,sel:-1,man:false,exp:false,ev:"",P:null,map:null,leaf:"./leaflet.js?v=1",edit:"https://layout.hbnightflyers.com",zoomed:false,marks:[]};
+/* Trees/OB/mando course marks: fetched once (course-wide, not per-event) from the same table Layout Builder edits. Two independent hideable layers (trees; OB+mando); the shot-shape lines they inform stay visible either way. */
+var LYK="hmp_layers_v1";M.showTrees=true;M.showMarks=true;
+(function(){try{var o=JSON.parse(localStorage.getItem(LYK)||"{}");if(o.trees===false)M.showTrees=false;if(o.marks===false)M.showMarks=false}catch(e){}})();
+function saveLayers(){try{localStorage.setItem(LYK,JSON.stringify({trees:M.showTrees,marks:M.showMarks}))}catch(e){}}
+var TREE_SVG='<svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><circle cx="11" cy="8.5" r="7" fill="#2f5d3a" stroke="#f4e9d6" stroke-width="1.2"/><rect x="9.6" y="14" width="2.8" height="6" fill="#5a4330"/></svg>';
+var MARKICON={tree:TREE_SVG,ob:"OB",mando:"M"};
+var marksLoaded=false;
+function loadMarks(){if(marksLoaded)return;marksLoaded=true;var x=new XMLHttpRequest();x.open("POST","https://hbnightflyers.com/_sb/rest/v1/rpc/hbnf_course_marks",true);
+ x.setRequestHeader("apikey","sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC");x.setRequestHeader("Authorization","Bearer sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC");
+ x.setRequestHeader("Content-Type","application/json");x.timeout=10000;
+ x.onload=function(){try{var d=JSON.parse(x.responseText);if(Array.isArray(d)){M.marks=d;if(M.map)render()}}catch(e){}};x.onerror=function(){marksLoaded=false};x.send("{}")}
+/* Local flat-plane projection (meters) around an origin lat/lon, good at course scale. */
+function proj(o,k){return function(a){return[(a[1]-o[1])*111320*k,(a[0]-o[0])*111320]}}
+function unproj(o,k){return function(p){return[o[0]+p[1]/111320,o[1]+p[0]/(111320*k)]}}
+/* Distance from point p to segment a-b, all in projected meters. */
+function distSeg(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy,t=L2?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2)):0,qx=a[0]+dx*t,qy=a[1]+dy*t;return Math.hypot(p[0]-qx,p[1]-qy)}
+/* Natural shot-shape curve from tee to basket, tee/basket as [lat,lon]. hand: "R" (RHBH, standard/prominent) or "L" (LHBH, secondary). trees: nearby tree [lat,lon] marks only (OB/mando don't bend the line).
+   Distance bands (feet): <35 putt, straight. 35-150 slight hyzer fade. 150-300 moderate hyzer line. 300+ full turn-then-fade S-curve. LHBH is the exact mirror. Trees push the curve further from themselves in its existing direction, capped so it stays smooth rather than a zigzag. */
+function shotCurve(tee,basket,trees,hand){
+ var k=Math.cos(tee[0]*Math.PI/180),toXY=proj(tee,k),toLL=unproj(tee,k);
+ var A=[0,0],B=toXY(basket),dx=B[0]-A[0],dy=B[1]-A[1],dist=Math.hypot(dx,dy);
+ if(!dist)return[tee,basket];
+ var ux=dx/dist,uy=dy/dist,nx=-uy,ny=ux,mir=hand==="L"?-1:1,ft=dist*3.28084,bandMax;
+ if(ft<35)bandMax=0;else if(ft<150)bandMax=dist*.05;else if(ft<300)bandMax=dist*.09;else bandMax=dist*.14;
+ var n=10,pts=[],i,t,lat;
+ for(i=0;i<=n;i++){t=i/n;if(!bandMax)lat=0;else if(ft<300)lat=(-.3*Math.sin(Math.PI*t)*mir+Math.pow(t,2)*.8*mir)*bandMax;else lat=(-.6*Math.sin(Math.PI*t)*mir+Math.pow(t,3)*mir)*bandMax;
+  pts.push([A[0]+ux*dist*t+nx*lat,A[1]+uy*dist*t+ny*lat])}
+ (trees||[]).forEach(function(tr){var T=toXY(tr),tp=((T[0]-A[0])*ux+(T[1]-A[1])*uy)/dist;if(tp<.05||tp>.95)return;
+  var tlat=(T[0]-A[0])*nx+(T[1]-A[1])*ny,idx=Math.max(0,Math.min(n,Math.round(tp*n))),cur=pts[idx],curlat=(cur[0]-A[0])*nx+(cur[1]-A[1])*ny,gap=curlat-tlat,buf=6;
+  if(Math.abs(gap)<buf){var away=gap>=0?1:-1,shift=Math.min(bandMax*.6+buf,buf-Math.abs(gap)+buf),j,w;
+   for(j=0;j<=n;j++){w=Math.exp(-Math.pow((j-idx)/2.2,2));pts[j][0]+=nx*away*shift*w*.6;pts[j][1]+=ny*away*shift*w*.6}}});
+ return pts.map(toLL)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e}
 function sgn(x){return(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(1)}
 function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
@@ -48,19 +80,27 @@ function len(g,h,pts,col){var k=Math.cos(pts[0][0]*Math.PI/180),d=[],T=0,i,e,n;f
  var ft=h.ft||Math.round(T*3.28084);if(!T||!ft)return;var at=T/2;for(i=0;i<d.length-1&&at>d[i][2];i++)at-=d[i][2];var s=d[i],f=s[2]?at/s[2]:0,a=pts[i],b=pts[i+1],txt=ft+" ft",
  nx=s[1]/s[2],ny=s[0]/s[2];if(nx<0||(nx===0&&ny>0)){nx=-nx;ny=-ny}var off=9+nx*txt.length*3.8+Math.abs(ny)*9;
  L.marker([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],{icon:L.divIcon({className:"hmp-ft",html:"<span style=\"position:absolute;left:"+Math.round(nx*off)+"px;top:"+Math.round(ny*off)+"px;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);white-space:nowrap;font-weight:700;font-size:14px;line-height:16px;color:"+col+";text-shadow:-1px -1px 2px #14100b,1px -1px 2px #14100b,-1px 1px 2px #14100b,1px 1px 2px #14100b,0 0 6px #14100b\">"+txt+"</span>",iconSize:[0,0]}),interactive:false,keyboard:false,zIndexOffset:500}).addTo(g)}
-/* h {p,b,dog,col,n}; o {sel,dim,ghost,pad,cup (extra classes),on (click),hit,dx,dy,dragPad,dragCup} */
+/* h {p,b,dog,col,n}; o {sel,dim,ghost,pad,cup (extra classes),on (click),hit,dx,dy,dragPad,dragCup,marks (nearby tree/ob/mando marks for this hole)} */
 M.hole=function(g,h,o){var sel=!!o.sel,dim=!!o.dim,col=o.ghost?COL.ghost:h.col,pts=[ll(h.p)].concat((h.dog||[]).map(ll)).concat([ll(h.b)]),on=o.on?function(e){if(e&&e.originalEvent)L.DomEvent.stopPropagation(e);o.on()}:null;
  if(!dim&&!o.ghost)L.polyline(pts,{color:sel?"#f4e9d6":"#1d1812",weight:sel?11:7,opacity:.9,lineCap:"round",interactive:false}).addTo(g);
  L.polyline(pts,{color:col,weight:sel?6:4,opacity:dim?.3:.95,dashArray:o.ghost?"8 6":null,lineCap:"round",interactive:false}).addTo(g);
  if(on&&o.hit!==false)L.polyline(pts,{color:"#000",weight:24,opacity:0,lineCap:"round",bubblingMouseEvents:false}).addTo(g).on("click",on);
+ if(sel&&!dim&&!o.ghost&&o.curveTrees){
+  L.polyline(shotCurve(ll(h.p),ll(h.b),o.curveTrees,"R"),{color:"#f4e9d6",weight:3,opacity:.85,lineCap:"round",interactive:false}).addTo(g);
+  L.polyline(shotCurve(ll(h.p),ll(h.b),o.curveTrees,"L"),{color:"#f4e9d6",weight:2,opacity:.4,dashArray:"2 7",lineCap:"round",interactive:false}).addTo(g)}
+ if(sel&&!dim&&!o.ghost&&o.markIcons){
+  o.markIcons.forEach(function(m){if(m.kind==="tree"&&!M.showTrees)return;if(m.kind!=="tree"&&!M.showMarks)return;
+   pin(g,"mk "+m.kind,"<span>"+MARKICON[m.kind]+"</span>",18,[m.lat,m.lon],{interactive:false})})}
  var cs=(dim?" dim":"")+(sel?" sel":"")+(o.ghost?" gh":"");
  var cup=pin(g,"cup"+cs+(o.cup||""),sel?"<span style=\"border-color:"+col+"\">"+h.n+"</span>":"<span style=\"border-color:"+col+"\"></span>",sel?30:18,ll(h.b),{on:on,z:sel?900:0,drag:o.dragCup,interactive:!o.ghost});
  var pad=pin(g,"pad"+cs+(o.pad||""),"<span style=\"background:"+col+"\">"+h.n+"</span>",sel?30:24,ll(h.p),{on:on,z:sel?1000:100,drag:o.dragPad,dx:o.dx,dy:o.dy,interactive:!o.ghost});
  if(sel&&!dim&&!o.ghost&&!o.noft)len(g,h,pts,col);
  return{pad:pad,cup:cup}};
-function render(){var P=M.P;if(!P||!M.map||!M.L)return;var r=rows(),m=M.map;m.invalidateSize();M.g.clearLayers();
- r.forEach(function(x){var sel=x.i===M.sel,cur=x.i===M.cur,dim=!M.exp&&M.sel>=0&&!sel,live=M.glow&&!M.done&&x.n===M.cur,now=cur&&!M.done?" now":"";
-  M.hole(M.g,x,{sel:sel,dim:dim,noft:M.exp&&!M.zoomed,on:function(){pick(x.i)},pad:now+(live&&free(x,x.pk)?" pull":""),cup:now+(live&&free(x,x.bk)?" pull":"")})});
+function nearbyMarks(x){if(!M.marks.length)return[];var k=Math.cos(x.p[0]*Math.PI/180),toXY=proj(x.p,k),a=[0,0],b=toXY(x.b);
+ return M.marks.filter(function(m){return distSeg(toXY([m.lat,m.lon]),a,b)<12})}
+function render(){var P=M.P;if(!P||!M.map||!M.L)return;var r=rows(),m=M.map;m.invalidateSize();M.g.clearLayers();loadMarks();
+ r.forEach(function(x){var sel=x.i===M.sel,cur=x.i===M.cur,dim=!M.exp&&M.sel>=0&&!sel,live=M.glow&&!M.done&&x.n===M.cur,now=cur&&!M.done?" now":"",nb=sel?nearbyMarks(x):null;
+  M.hole(M.g,x,{sel:sel,dim:dim,noft:M.exp&&!M.zoomed,on:function(){pick(x.i)},pad:now+(live&&free(x,x.pk)?" pull":""),cup:now+(live&&free(x,x.bk)?" pull":""),markIcons:nb,curveTrees:nb?nb.filter(function(q){return q.kind==="tree"}).map(function(q){return[q.lat,q.lon]}):null})});
  var key=((M.exp&&!M.zoomed)?"x":"c"+M.sel)+"|"+M.ev;
  if(M._fk!==key){M._fk=key;var pts2=[];if((M.exp&&!M.zoomed)||M.sel<0){r.forEach(function(x){pts2.push(ll(x.p),ll(x.b));x.dog.forEach(function(q){pts2.push(ll(q))})})}else{var x=r[M.sel];if(x){pts2.push(ll(x.p),ll(x.b));x.dog.forEach(function(q){pts2.push(ll(q))})}}
   if(pts2.length)m.fitBounds(L.latLngBounds(pts2),(M.exp&&!M.zoomed)?{padding:[30,30],maxZoom:19,animate:false}:m.getSize().y<220?{paddingTopLeft:[96,18],paddingBottomRight:[96,14],maxZoom:19,animate:false}:{paddingTopLeft:[40,60],paddingBottomRight:[40,44],maxZoom:19,animate:false})}
@@ -90,7 +130,13 @@ function getLayout(ev,cb){if(/^quick:/.test(ev))return getQuickLayout(cb);
  var k="hbnf_ul_"+ev,c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(c)cb(c);
  var x=new XMLHttpRequest();x.open("GET",API+encodeURIComponent(ev),true);x.timeout=15000;x.onload=function(){try{var d=JSON.parse(x.responseText);if(d&&d.holes){try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}if(!c||JSON.stringify(c)!==JSON.stringify(d))cb(d)}}catch(e){}};x.send()}
 M.attach=function(card,before){if(M.P)return;if(M.map){try{M.map.remove()}catch(e){}M.map=null;M.g=null;M.mx=null;M._fk=""}var w=el("div","hmp"),mp=el("div","hmp-map"),ex=el("button","hmp-ex","Expand"),ch=el("div","hmp-ch"),dt=el("div","hmp-dt");ex.type="button";w.hidden=true;if(!document.querySelector(".dash"))w.classList.add("page");
- var ed=el("a","hmp-ex hmp-ed","Layout");ed.href=M.edit;w.appendChild(mp);w.appendChild(ed);w.appendChild(ex);w.appendChild(ch);w.appendChild(dt);card.insertBefore(w,before);M.P={w:w,map:mp,ch:ch,dt:dt,ex:ex,card:card};
+ var ed=el("a","hmp-ex hmp-ed","Layout");ed.href=M.edit;
+ var ly=el("div","hmp-ly"),lyt=el("button","hmp-lyb",""),lym=el("button","hmp-lyb","");
+ lyt.type="button";lym.type="button";lyt.innerHTML=TREE_SVG;lym.textContent="OB";lyt.title="Trees";lym.title="OB / mando";
+ function syncLy(){lyt.setAttribute("aria-pressed",String(M.showTrees));lym.setAttribute("aria-pressed",String(M.showMarks))}
+ lyt.onclick=function(){M.showTrees=!M.showTrees;syncLy();saveLayers();render()};lym.onclick=function(){M.showMarks=!M.showMarks;syncLy();saveLayers();render()};
+ syncLy();ly.appendChild(lyt);ly.appendChild(lym);
+ w.appendChild(mp);w.appendChild(ed);w.appendChild(ly);w.appendChild(ex);w.appendChild(ch);w.appendChild(dt);card.insertBefore(w,before);M.P={w:w,map:mp,ch:ch,dt:dt,ex:ex,card:card};
  function full(on){M.exp=on;M.zoomed=false;if(on){M.home=w.parentNode;M.nx=w.nextSibling;document.body.appendChild(w);document.documentElement.classList.add("hmfull")}else{document.documentElement.classList.remove("hmfull");if(M.home)M.home.insertBefore(w,M.nx&&M.nx.parentNode===M.home?M.nx:null)}
   w.classList.toggle("full",on);ex.textContent=on?"✕":"Expand";ex.setAttribute("aria-label",on?"Close":"Expand");inter(on);M._fk="";setTimeout(function(){if(M.map)M.map.invalidateSize();render()},60)}
  M.full=full;ex.onclick=function(){full(!M.exp)};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&M.exp)full(false)});
