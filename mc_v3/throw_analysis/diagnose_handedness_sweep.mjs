@@ -48,8 +48,37 @@ function sweepDeg(frames3D, release, side) {
   return normalize(a1 - a0);
 }
 
-const CONFIRMED = { "1780212674": "left", "1780212615": "left", "1771716142": "right", "1778038544": "left" };
-const EXCLUDE_NOT_ANDREW = new Set(["1778965480", "1778965585", "1778969014", "1778970129"]);
+// Ground truth confirmed by a human reviewer with direct knowledge of each
+// thrower (not identity-tracking - just real labels, same as any other
+// manually-labeled training data). First 4 from direct video-frame
+// inspection (2026-12-11); next 9 confirmed directly by a reviewer who
+// knows each thrower, after the frame-extraction script's chosen release
+// times turned out NOT to show the actual release moment - see
+// UNRELIABLE_RELEASE_TIME below.
+const CONFIRMED = {
+  "1780212674": "left", "1780212615": "left", "1771716142": "right", "1778038544": "left",
+  "1768696024": "right", "1769895657": "right", "1769896749": "right", "1769896764": "right",
+  "1771716344": "right", "1776629477": "right", "1778969014": "right", "1778969373": "right",
+  "1783195053": "left",
+};
+// These 3 clips showed a different thrower at a separate event in earlier
+// frame inspection (2026-12-11) - kept separate from CONFIRMED since no
+// direct per-clip handedness review was done for them specifically.
+const SEPARATE_EVENT_UNREVIEWED = new Set(["1778965480", "1778965585", "1778970129"]);
+// Flag, not an exclusion list: the automated release-time estimate used to
+// pick extraction frames was confirmed WRONG for these 9 clips (frames were
+// "nowhere near representative" of each throw - not just wrong on
+// handedness, wrong on timing). The CONFIRMED labels above are still good
+// (a human read the handedness straight off the actual person in frame,
+// independent of which split-second was captured), but releaseTime itself
+// - computed the same way peakWristSpeedRelease3D() computes it in
+// production - needs its own investigation before being trusted for
+// anything timing-sensitive (throw-type detection will need a correct
+// release time, not just a correct side).
+const RELEASE_TIME_CONFIRMED_WRONG = new Set([
+  "1768696024", "1769895657", "1769896749", "1769896764",
+  "1771716344", "1776629477", "1778969014", "1778969373", "1783195053",
+]);
 
 const dir = "garage_data/pose3d_new";
 const files = readdirSync(dir).filter(f => f.endsWith(".json"));
@@ -78,9 +107,10 @@ for (const file of files) {
 console.log("id              peakSpeedSide  sweepSide   lSweepDeg  rSweepDeg  lPeak  rPeak  note");
 let peakCorrect = 0, sweepCorrect = 0, scored = 0;
 for (const r of results) {
-  const excluded = EXCLUDE_NOT_ANDREW.has(r.id);
+  const separateEvent = SEPARATE_EVENT_UNREVIEWED.has(r.id);
   const truth = CONFIRMED[r.id];
-  let note = excluded ? "NOT ANDREW (excluded)" : (truth ? `truth=${truth}` : "unconfirmed");
+  let note = separateEvent ? "separate event, not individually reviewed" : (truth ? `truth=${truth}` : "unconfirmed");
+  if (truth && RELEASE_TIME_CONFIRMED_WRONG.has(r.id)) note += " [release-time was wrong for frame extraction - see comment]";
   if (truth) {
     scored++;
     if (r.peakSpeedSide === truth) peakCorrect++;
