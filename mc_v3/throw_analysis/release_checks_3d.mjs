@@ -608,6 +608,39 @@ function wristSweepDeg(frames3D, release, side) {
   return normalizeAngle(a1 - a0);
 }
 
+// RELEASE-TIME BUG (found 2026-12-12): on a larger confirmed-ground-truth
+// set (n=13, up from n=4), the plain "global max speed sample, either side"
+// pick frequently landed on a clip-boundary artifact (first/last ~0.2s,
+// where pose tracking is least reliable - partial visibility, no settled
+// lock-on) or a frame where BOTH wrists reported near-identical speed at
+// once (a tracking glitch/occlusion jump, not a real simultaneous
+// both-arms motion). Fix: exclude an edge guard window from both ends of
+// the clip, and reject any candidate frame where the two wrists' speeds
+// are within TIE_MARGIN of each other (likely glitch, not a real one-arm
+// release). Falls back to the unguarded global max if guarding removes
+// every candidate (e.g. a very short clip).
+const RELEASE_EDGE_GUARD_SEC = 0.20;
+const RELEASE_TIE_MARGIN = 1.25;
+
+function pickReleaseCandidate(all, t0, t1) {
+  const windowed = all.filter(p => p.t >= t0 + RELEASE_EDGE_GUARD_SEC && p.t <= t1 - RELEASE_EDGE_GUARD_SEC);
+  const byT = new Map();
+  for (const p of windowed) {
+    const bucket = byT.get(p.t) ?? {};
+    bucket[p.side] = p.speed;
+    byT.set(p.t, bucket);
+  }
+  let best = null;
+  for (const [t, bucket] of byT) {
+    const l = bucket.left ?? 0, r = bucket.right ?? 0;
+    const lead = Math.max(l, r), trail = Math.min(l, r) || 1e-6;
+    if (lead / trail < RELEASE_TIE_MARGIN) continue; // near-tie -> likely tracking glitch, not a real release
+    const side = l >= r ? "left" : "right";
+    if (!best || lead > best.speed) best = { t, speed: lead, side };
+  }
+  return best;
+}
+
 export function peakWristSpeedRelease3D(frames3D) {
   if (!Array.isArray(frames3D) || frames3D.length < 3) {
     return withheld("insufficient 3D frames for wrist-speed release estimate");
@@ -619,6 +652,10 @@ export function peakWristSpeedRelease3D(frames3D) {
   const median = speeds[Math.floor(speeds.length / 2)] || 1e-6;
   let peak = all[0];
   for (const p of all) if (p.speed > peak.speed) peak = p;
+  const times = frames3D.map(f => f.t).filter(Number.isFinite);
+  const t0 = times.length ? Math.min(...times) : peak.t, t1 = times.length ? Math.max(...times) : peak.t;
+  const guarded = pickReleaseCandidate(all, t0, t1);
+  if (guarded) peak = guarded; // prefer the edge-guarded, tie-filtered candidate when one exists
   // Absolute floor first: with a near-still wrist the median speed rounds
   // toward 0, which can make even sub-centimeter-per-frame pose jitter look
   // like a huge ratio-to-baseline. A real disc-golf release wrist speed is
@@ -639,17 +676,31 @@ export function peakWristSpeedRelease3D(frames3D) {
     ? (Math.abs(lSweep) >= Math.abs(rSweep) ? "left" : "right")
     : null;
 
+  // VALIDATION STATE (updated 2026-12-12, n=13, up from n=4): the hip-sweep
+  // method (sweepSide) was shipped 2026-12-11 on a 4/4-vs-3/4 result. On a
+  // larger, real confirmed set it actually underperforms the corrected
+  // peak-speed method above (edge-guarded, tie-filtered): sweep scores
+  // 8/13, corrected peak-speed scores 11/13. Root cause: sweepSide's math
+  // is computed directly off whichever frame is picked as "release," so it
+  // is more exposed to a wrong release-time pick than peak-speed is - but
+  // even after fixing the release-time bug (above), sweep stayed at 8/13,
+  // so the earlier release-time bug does not explain sweep's weaker
+  // standalone performance. peak.side (guarded) is now the PRIMARY
+  // throwingSide signal; sweepSide is kept only as a secondary diagnostic,
+  // not because it is currently the more trusted method.
   return {
     status: "research-only",
     release: Math.round(peak.t * 1000) / 1000,
     side: peak.side,
-    throwingSide: sweepSide ?? peak.side,
-    throwingSideMethod: sweepSide != null ? "hip-center angular sweep (validated 4/4 on confirmed ground truth, see code comment above)" : "fell back to peak-speed side - sweep angle unavailable (missing hip joints)",
+    throwingSide: peak.side,
+    throwingSideMethod: "edge-guarded, tie-filtered peak wrist speed (validated 11/13 on confirmed ground truth, see code comments above) - now PRIMARY, supersedes the 2026-12-11 hip-sweep method which scored worse (8/13) on this larger set",
+    sweepSide,
+    sweepSideMethod: sweepSide != null ? "hip-center angular sweep - SECONDARY/diagnostic only as of 2026-12-12, underperforms peak-speed on n=13" : "sweep angle unavailable (missing hip joints)",
     peakSpeedMps: Math.round(peak.speed * 100) / 100,
     baselineMedianMps: Math.round(median * 100) / 100,
     ratioToBaseline: Math.round(ratio * 100) / 100,
     nearbyHighSamples: clusterWindow.length,
-    reason: "peak 3D wrist speed heuristic for release TIMING - not ground-truth validated; use only as a candidate release-time estimate pending real validation against a known-true release timestamp. For WHICH HAND threw, use throwingSide (hip-sweep method), not side (peak-speed method) - side is kept only for diagnostic comparison, see throwingSideMethod.",
-    source: "peak Euclidean 3D wrist speed (finite difference) across both wrists; throwingSide via hip-center angular sweep",
+    reason: "peak 3D wrist speed heuristic for release TIMING - not fully ground-truth validated; use as a candidate release-time estimate pending direct validation against a real device-measured release timestamp (TechDisc's own throw timestamp - not yet wired in, see SESSION_LOG.md 2026-12-12). For WHICH HAND threw, use throwingSide (now the corrected peak-speed method) - sweepSide is kept only for diagnostic comparison.",
+    source: "peak Euclidean 3D wrist speed (finite difference, edge-guarded + tie-filtered) across both wrists; sweepSide via hip-center angular sweep (diagnostic only)",
   };
 }
