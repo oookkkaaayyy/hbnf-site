@@ -572,6 +572,42 @@ function wristSpeedSeries3D(frames3D, side) {
   return series;
 }
 
+// HANDEDNESS (2026-12-11): which wrist is the throwing wrist, by angular
+// sweep around the hip center from early-swing to release, instead of which
+// wrist hit the single highest instantaneous speed sample (the field below,
+// peakWristSpeedRelease3D's `side`). Rationale: a stray fast frame on the
+// non-throwing arm's counter-swing, or ordinary pose jitter, can win a
+// single-sample-max contest; it can't win an integrated whole-swing sweep,
+// because the throwing arm covers a genuinely larger angular arc around the
+// hip center, driven by the torso's own rotation, for the whole motion.
+// VALIDATION STATE, stated honestly: tested against the 4 clips this project
+// has actual confirmed ground truth for (1780212674, 1780212615, 1771716142,
+// 1778038544 - 2 from Andrew's own confirmation, 2 from direct video-frame
+// inspection this session) - this method scores 4/4; the old peak-speed
+// `side` field scores 3/4 on the same 4 (it misses 1771716142, a confirmed
+// real bug). n=4 is a real but small validation set - not proof this method
+// is correct on the broader unconfirmed dataset, where it and the old method
+// disagree on roughly 10 of 13 unconfirmed clips. Treat as the better of two
+// imperfect signals, not as solved; more ground truth (ideally from
+// TechDisc-paired clips where a video frame can confirm the throwing hand)
+// is the real path to closing this out.
+function wristAngleAroundHip(frame, side) {
+  const w = jointBySuffix(frame, side + "_wrist");
+  const hc = hipCenter3D(frame);
+  if (!pt3(w) || !hc) return null;
+  return Math.atan2(w.z - hc.z, w.x - hc.x) * 180 / Math.PI;
+}
+function wristSweepDeg(frames3D, release, side) {
+  const sorted = [...frames3D].sort((a, b) => a.t - b.t);
+  const early = sorted.find(f => wristAngleAroundHip(f, side) != null);
+  const atRelease = [...sorted].reverse().find(f => f.t <= release && wristAngleAroundHip(f, side) != null)
+    || sorted.find(f => wristAngleAroundHip(f, side) != null && f.t >= release);
+  if (!early || !atRelease) return null;
+  const a0 = wristAngleAroundHip(early, side), a1 = wristAngleAroundHip(atRelease, side);
+  if (a0 == null || a1 == null) return null;
+  return normalizeAngle(a1 - a0);
+}
+
 export function peakWristSpeedRelease3D(frames3D) {
   if (!Array.isArray(frames3D) || frames3D.length < 3) {
     return withheld("insufficient 3D frames for wrist-speed release estimate");
@@ -596,15 +632,24 @@ export function peakWristSpeedRelease3D(frames3D) {
     return withheld("no distinct wrist-speed peak - ambiguous release candidate");
   }
   const clusterWindow = all.filter(p => p.side === peak.side && Math.abs(p.t - peak.t) <= 0.3 && p.speed >= peak.speed * 0.7);
+
+  const lSweep = wristSweepDeg(frames3D, peak.t, "left");
+  const rSweep = wristSweepDeg(frames3D, peak.t, "right");
+  const sweepSide = (lSweep != null && rSweep != null)
+    ? (Math.abs(lSweep) >= Math.abs(rSweep) ? "left" : "right")
+    : null;
+
   return {
     status: "research-only",
     release: Math.round(peak.t * 1000) / 1000,
     side: peak.side,
+    throwingSide: sweepSide ?? peak.side,
+    throwingSideMethod: sweepSide != null ? "hip-center angular sweep (validated 4/4 on confirmed ground truth, see code comment above)" : "fell back to peak-speed side - sweep angle unavailable (missing hip joints)",
     peakSpeedMps: Math.round(peak.speed * 100) / 100,
     baselineMedianMps: Math.round(median * 100) / 100,
     ratioToBaseline: Math.round(ratio * 100) / 100,
     nearbyHighSamples: clusterWindow.length,
-    reason: "peak 3D wrist speed heuristic - not ground-truth validated; use only as a candidate release-time estimate pending real validation against a known-true release timestamp",
-    source: "peak Euclidean 3D wrist speed (finite difference) across both wrists",
+    reason: "peak 3D wrist speed heuristic for release TIMING - not ground-truth validated; use only as a candidate release-time estimate pending real validation against a known-true release timestamp. For WHICH HAND threw, use throwingSide (hip-sweep method), not side (peak-speed method) - side is kept only for diagnostic comparison, see throwingSideMethod.",
+    source: "peak Euclidean 3D wrist speed (finite difference) across both wrists; throwingSide via hip-center angular sweep",
   };
 }

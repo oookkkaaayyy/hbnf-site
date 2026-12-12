@@ -1,0 +1,23 @@
+{
+  "_purpose": "TechDisc device's own primaryThrowType label (Forehand/Backhand) for every local pose3d clip that matches an account-history row. This is free, real ground truth for building/validating a pose-based forehand-vs-backhand detector - not yet built. Use this file to test any future throwTypeFromPose3D() candidate before shipping it, same discipline used for the handedness sweep-angle method.",
+  "_generated": "2026-12-11",
+  "labels": {
+    "1768696024": "Backhand",
+    "1769895657": "Backhand",
+    "1769896749": "Backhand",
+    "1769896764": "Backhand",
+    "1771716142": "Backhand",
+    "1771716344": "Backhand",
+    "1774398748": "Backhand",
+    "1776629477": "Forehand",
+    "1778038544": "Forehand",
+    "1778965480": "Backhand",
+    "1778965585": "Backhand",
+    "1778969014": "Backhand",
+    "1778969373": "Backhand",
+    "1778970129": "Backhand",
+    "1780212615": "Forehand",
+    "1780212674": "Forehand",
+    "1783195053": "Forehand"
+  }
+}
