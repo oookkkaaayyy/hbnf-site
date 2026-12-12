@@ -130,6 +130,21 @@ export function rotationState3D(frames3D, release) {
   // the hips and shoulders are already square to the target (rotated-through
   // early); separation that is still as large as early in the swing (or
   // larger) means the body is still side-on at release.
+  // PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): this is
+  // disc golf's analog of golf's "X-Factor". Golf literature gives real
+  // numeric X-Factor values (TPI average ~42deg; NISMAT proficient golfers
+  // 56+-6deg at top of backswing vs 36+-5deg at impact; McLean 1992 long- vs
+  // short-hitters 38deg vs 24deg) and discus throwing (Leigh & Yu, ISBS 2005)
+  // found hip-shoulder/shoulder-arm leading angles correlate with throw
+  // performance - real evidence the underlying mechanic (separation
+  // collapsing toward release = power already spent) matters for rotational
+  // throws generally. But golf's stance-rooted swing and discus's different
+  // release geometry are adjacent analogs, not disc-golf-confirmed numbers;
+  // importing them directly would repeat the baseball-overreliance mistake
+  // the roadmap flagged. Using a relative collapsed-fraction (this clip's own
+  // early-vs-release ratio) instead of an absolute degree cutoff already
+  // avoids that trap. The 0.6/0.15 fraction cutoffs below are this project's
+  // own tuning, not literature-sourced.
   const collapsedFraction = 1 - Math.abs(atRelease) / (Math.abs(atEarly) || 1e-6);
   let label = "release timing looks on-time";
   if (collapsedFraction > 0.6) label = "early release tendency (rounding; hips/shoulders already square at release)";
@@ -180,6 +195,8 @@ export function wristStability3D(frames3D, release) {
   for (let i = 1; i < earlier.length; i++) earlierDeltas.push(angleBetween(earlier[i], earlier[i - 1]));
   const baseline = earlierDeltas.reduce((a, b) => a + b, 0) / earlierDeltas.length || 1e-6;
   const ratio = maxDelta / baseline;
+  // PHASE D (2026-12-11): self-calibrating by design (this clip's own baseline),
+  // not an absolute literature cutoff. See PHASE_D_THRESHOLD_SOURCING_20261211.md.
   const label = ratio > 1.8 ? "unstable at release (possible off-axis wobble)" : "stable at release";
   return {
     status: "ok", approximate2D: false,
@@ -207,6 +224,13 @@ export function wristStability3D(frames3D, release) {
 //   wrist: peak linear speed (existing wristSpeedSeries3D for the throwing
 //     side only, not both sides, since this check needs one arm's own
 //     sequence, not a global speed peak that could land on the off-arm).
+// PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): this check
+// needed no re-sourcing - it tests peak-timing ORDER, not a magnitude cutoff,
+// so there is no number to source. Jackson & Tanner document proximodistal
+// (shoulder-then-elbow-then-wrist) sequencing directly in disc golf drives,
+// and Putnam's proximodistal summation-of-speed principle is the general
+// mechanical basis (both cited in VISION_ROADMAP_20261211.md). This is the
+// correctly-built case Phase C already identified as needing no fix.
 function angleSeries(frames3D, vecFn) {
   const pts = [];
   for (const f of frames3D) {
@@ -309,6 +333,13 @@ export function kineticChainSequencing3D(frames3D, release, side) {
 // acceleration (second derivative of wrist speed) crossing above a baseline
 // floor. Pure frame-order arithmetic on data already extracted; no new
 // tooling required.
+// PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): Overthrow's
+// review-dataset fault ranking (cited above and in the roadmap) sources the
+// DIRECTION this check exists for - plant-before-throw-acceleration is the
+// right thing to check, and violating it is a common, real fault. No source
+// gives a numeric settle-floor (0.15x peak ankle speed), onset-floor (0.3x
+// peak wrist accel), or minimum-gap (0.02s) value; all three remain this
+// project's own signal-processing tuning, unsourced.
 export function bracePlantTiming3D(frames3D, release, plantSide, throwSide) {
   if (!["left", "right"].includes(plantSide) || !["left", "right"].includes(throwSide)) {
     return withheld("plant/throw side not specified (left/right)");
@@ -400,6 +431,11 @@ function ankleCrossSignSeries(frames3D) {
   return pts;
 }
 export function xStepGeometry3D(frames3D, release) {
+  // PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): the
+  // deadband below is a noise-floor parameter for the zero-crossing detector,
+  // not a biomechanical cutoff - nothing in the literature to source. The
+  // underlying check (crossover-step presence/count) is grounded in
+  // Overthrow's #3 fault ranking (cited in the roadmap).
   const window = frames3D.filter(f => f.t >= release - 0.9 && f.t < release - 0.1);
   const series = ankleCrossSignSeries(window);
   if (series.length < 8) return withheld("insufficient 3D ankle/hip frames in approach window");
@@ -451,6 +487,10 @@ export function xStepGeometry3D(frames3D, release) {
 // stable, non-dynamic offset in this joint set - comparing the two directly
 // would conflate that fixed offset with real postural movement).
 export function headStability3D(frames3D, release) {
+  // PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): Overthrow's
+  // #5 fault ("standing up out of posture") sources the DIRECTION this check
+  // exists for; no source gives a numeric shift-ratio (1.5x) or range-ratio
+  // (2.5x) cutoff. Both remain this project's own tuning, unsourced.
   const window = frames3D.filter(f => f.t >= release - 0.9 && f.t <= release + 0.05).sort((a, b) => a.t - b.t);
   const headPts = window.map(f => { const h = joint3D(f, "center_head"); return pt3(h) ? { t: f.t, x: h.x, y: h.y, z: h.z } : null; }).filter(Boolean);
   if (headPts.length < 8) return withheld("insufficient 3D head-joint frames in swing window");

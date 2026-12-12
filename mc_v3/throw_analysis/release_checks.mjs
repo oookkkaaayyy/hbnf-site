@@ -44,6 +44,9 @@ function nearestFrame(frames, t) {
 // 1. Forearm-to-ground angle at release. Coaching rule: disc parallel to
 // forearm avoids nose-up releases (Ultiworld's "Maintaining Consistent
 // Release Angles"). In-plane for a side camera: reliable even in 2D.
+// PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): the
+// disc-parallel-to-forearm DIRECTION is sourced to Ultiworld above; the +-8deg
+// tolerance band is this project's own working number, not literature-sourced.
 function forearmAngle(frames, release, hand) {
   const f = nearestFrame(frames, release);
   if (!f) return withheld("no frame at release");
@@ -62,6 +65,9 @@ function forearmAngle(frames, release, hand) {
 
 // 2. Torso lean angle at release. Rule: acute lean = hyzer, upright = flat,
 // backward lean = anhyzer. In-plane for a side camera: reliable in 2D.
+// PHASE D (2026-12-11): no disc-golf or closely-analogous source found
+// stating a numeric lean-angle cutoff. The 10deg threshold below is this
+// project's own heuristic, unsourced. See PHASE_D_THRESHOLD_SOURCING_20261211.md.
 function torsoLean(frames, release, hand) {
   const f = nearestFrame(frames, release);
   if (!f) return withheld("no frame at release");
@@ -85,6 +91,10 @@ function torsoLean(frames, release, hand) {
 // release is the leading cause of off-axis torque (wobble). 2D-approximate:
 // true wrist roll is largely out-of-plane for a side camera; this measures
 // positional jitter as a proxy, not roll itself.
+// PHASE D (2026-12-11): the 1.8x ratio-to-baseline cutoff is self-calibrating
+// by design (this clip's own release-window jitter vs. this clip's own
+// earlier-swing baseline), not an absolute literature number, so there is no
+// cutoff to source here - flagged for completeness in PHASE_D_THRESHOLD_SOURCING_20261211.md.
 function wristStability(frames, release, hand) {
   const window = frames.filter(f => f.t >= release - 0.04 && f.t <= release + 0.02);
   if (window.length < 3) return withheld("insufficient frames around release");
@@ -115,6 +125,10 @@ function wristStability(frames, release, hand) {
 // 4. Shoulder/hip rotation state at release: early (rounding) vs. late
 // (griplock). 2D-approximate: rotation toward/away from a side camera is
 // partly out-of-plane; shoulder-width foreshortening is used as a proxy.
+// PHASE D (2026-12-11): the 0.75/1.15 ratio cutoffs are this project's own
+// tuning of the 2D foreshortening proxy, unsourced. rotationState3D below is
+// the literature-grounded real version (X-factor/hip-shoulder separation);
+// prefer it when 3D frames are available. See PHASE_D_THRESHOLD_SOURCING_20261211.md.
 function rotationState(frames, release, hand) {
   const f = nearestFrame(frames, release);
   if (!f) return withheld("missing release frame");
@@ -167,8 +181,15 @@ function rotationState(frames, release, hand) {
 // badge at all (verified: it is the only check3D-less, non-approximate2D
 // entry in CHECK_META) - a human reviewer had no way to know this number
 // carries more camera-angle risk than forearmAngle/torsoLean do. The fixed
-// 60/130deg thresholds are also not yet sourced to disc-golf literature
-// (Phase D's job, not this one) - flagged here, not silently left as-is.
+// 60/130deg thresholds are also not yet sourced to disc-golf literature.
+// PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): checked
+// directly. Jackson & Tanner's disc-golf drive study sources the DIRECTION
+// this check exists for - elite throwers release at/near the elbow's own
+// peak angular velocity simultaneous with wrist snap, novices release before
+// it - but no disc-golf or closely-analogous source gives a numeric elbow-
+// angle range for "collapsed" vs. "overextended" at reach-back. 60/130 remain
+// this project's own unsourced heuristic, flagged rather than silently left
+// looking research-backed.
 function powerPocket(frames, release, hand, reachbackCandidate) {
   if (!reachbackCandidate || reachbackCandidate.status !== "research-only")
     return withheld("no qualified reachback timestamp available");
