@@ -320,12 +320,30 @@ var LCSS='#hbltabs{display:grid;grid-template-columns:1fr 1fr;grid-gap:4px;margi
  +'#hbl .card{width:auto;margin:0 0 8px}#hbl .hbl-tags{margin:0 4px 8px;color:#cbbf9f;font-size:14px}'
  +'#hbltabs,#hbl{grid-column:1 / -1;flex-basis:100%;align-self:start}'
  +'html:root:root:root:root:root:root body #hblmap .hmp:not(.full) .hmp-map{flex:none!important;height:clamp(260px,42vh,420px)!important;min-height:260px!important}'
- +'@media(min-width:860px){html:root:root:root:root:root:root body #hblmap .hmp:not(.full) .hmp-map{height:clamp(320px,60vh,640px)!important}body.hbl-on #hbl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-gap:12px;align-items:start}}';
-function liveTab(){var info=null,tab='live',key='',busy=false,at=0,lastMap='',tabs,box,mapbox,card,mirrored=false;
+ +'@media(min-width:860px){html:root:root:root:root:root:root body #hblmap .hmp:not(.full) .hmp-map{height:clamp(320px,60vh,640px)!important}body.hbl-on #hbl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-gap:12px;align-items:start}}'
+ +'#hblstart{grid-column:1 / -1;flex-basis:100%;margin:8px 8px 0}'
+ +'#hblstartbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:38px;margin:0;border:1px solid rgba(140,149,106,.34);border-radius:14px;background:#292119;color:#cbbf9f;font:700 15px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif;cursor:pointer}'
+ +'#hblstartbox{display:flex;gap:6px;margin-top:6px}'
+ +'#hblstartbox input{flex:1;min-width:0;min-height:38px;padding:0 10px;border:1px solid rgba(140,149,106,.34);border-radius:10px;background:#1c1710;color:#f4e9d6;font:400 15px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif}'
+ +'#hblstartbox button{min-height:38px;padding:0 14px;border:1px solid #aebb8b;border-radius:10px;background:#484c34;color:#f4e9d6;font:700 15px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif;cursor:pointer}'
+ +'#hblstartbox button:disabled{opacity:.5}';
+function liveTab(){var info=null,tab='live',key='',busy=false,at=0,lastMap='',tabs,box,mapbox,card,mirrored=false,startEl=null;
  var st=document.createElement('style');st.textContent=LCSS;document.head.appendChild(st);
  function today(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})}catch(e){return''}}
  function rpc(fn,cb){var x=new XMLHttpRequest();x.open('POST',SBU+'/rest/v1/rpc/'+fn);x.timeout=10000;x.setRequestHeader('apikey',SBK);x.setRequestHeader('Authorization','Bearer '+SBK);x.setRequestHeader('Content-Type','application/json');
   x.onloadend=function(){var j=null;try{if(x.status===200)j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.send('{}')}
+ function rpcBody(fn,body,cb){var x=new XMLHttpRequest();x.open('POST',SBU+'/rest/v1/rpc/'+fn);x.timeout=10000;x.setRequestHeader('apikey',SBK);x.setRequestHeader('Authorization','Bearer '+SBK);x.setRequestHeader('Content-Type','application/json');
+  x.onloadend=function(){var j=null;try{if(x.status===200)j=JSON.parse(x.responseText||'null')}catch(e){}cb(j)};x.send(JSON.stringify(body||{}))}
+ function startBar(){if(!startEl){startEl=document.createElement('div');startEl.id='hblstart';
+   startEl.innerHTML='<button type="button" id="hblstartbtn">Quick Round</button><div id="hblstartbox" hidden><input id="hblnames" placeholder="Players" autocomplete="off"><button type="button" id="hblstartgo">Start</button></div>';
+   var m=document.querySelector('main.wrap'),sta=document.getElementById('status');if(!m||!sta)return;sta.parentNode.insertBefore(startEl,sta.nextSibling);
+   startEl.querySelector('#hblstartbtn').onclick=function(){var b=startEl.querySelector('#hblstartbox');b.hidden=!b.hidden;if(!b.hidden)startEl.querySelector('#hblnames').focus()};
+   startEl.querySelector('#hblstartgo').onclick=function(){var inp=startEl.querySelector('#hblnames'),go=startEl.querySelector('#hblstartgo');
+    var names=inp.value.split(/[,\n]/).map(function(s){return s.replace(/^\s+|\s+$/g,'')}).filter(Boolean);if(!names.length)return;
+    go.disabled=true;rpcBody('hbnf_quick_round_upsert',{p_id:null,p_players:names,p_holes:[],p_scores:{},p_status:'live'},function(id){go.disabled=false;if(!id)return;
+     inp.value='';startEl.querySelector('#hblstartbox').hidden=true;at=0;poll()})}}
+  startEl.style.display=''}
+ function startBarOff(){if(startEl)startEl.style.display='none'}
  function board(ev,cb){if(/^scorecard_/.test(ev)||/^quick:/.test(ev))return cb(null);var x=new XMLHttpRequest();x.open('GET','https://hbnf-udisc-layout.azworker.workers.dev/?board=1&event='+encodeURIComponent(ev));x.timeout=12000;
   x.onloadend=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j&&j.rows&&j.rows.length?j.rows:null)};x.send()}
  function parse(f){var o={hole:0,rows:[]};((f&&f.entries)||[]).forEach(function(e){var h=/^HOLE (\d+)$/.exec(e),r=/^(.*) (\+\d+|-\d+|0|E)$/.exec(e);if(h)o.hole=+h[1];else if(r)o.rows.push({name:r[1],sc:r[2]==='E'?0:+r[2]})});
@@ -365,7 +383,9 @@ function liveTab(){var info=null,tab='live',key='',busy=false,at=0,lastMap='',ta
   var h='<div class="hblv">'+HBBoard.head(head,'Par','')+(info.rows.length?info.rows.map(function(r){return HBBoard.row({style:'cursor:default',rank:r.rk||'',tie:r.tie,names:String(r.name).split(/\s*[&\/]\s*/),sub:r.thru==='F'||+r.thru>=18?'Final':'thru '+(r.thru||0),score:r.sc})}).join(''):HBBoard.row({style:'cursor:default',rank:'',names:['Waiting for scores'],text:''}))+'</div>'+(info.tags?'<p class="hbl-tags">'+esc(info.tags)+'</p>':'');
   if(card.__h===h)return;card.__h=h;card.innerHTML=h;if(info.rows.length)[].forEach.call(card.querySelectorAll('.nm b'),function(b){b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')})}
  function draw(){var away=/^#(stats|tags|p\/)/.test(location.hash);
-  if(!info||!window.HBBoard){if(tabs&&tabs.isConnected){mapOff();tabs.style.display='none';document.body.classList.remove('hbl-on')}return}
+  if(!window.HBBoard){startBarOff();return}
+  if(!info){if(tabs&&tabs.isConnected){mapOff();tabs.style.display='none';document.body.classList.remove('hbl-on')}if(away)startBarOff();else startBar();return}
+  startBarOff();
   if(!build())return;var show=!away&&tab==='live';tabs.style.display=away?'none':'';
   [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-t')===tab))});
   if(document.body.classList.contains('hbl-on')!==show)document.body.classList.toggle('hbl-on',show);
