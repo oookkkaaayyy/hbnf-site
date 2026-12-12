@@ -31,8 +31,19 @@ public struct AudioFeatures: Sendable {
     // harmonic) so every existing direct-construction call site, tests
     // included, keeps compiling and behaving unchanged.
     public let harmonicity: Double
-    public init(rms: Double, bands: [Double], centroidHz: Double, flatness: Double, chroma: [Double], spectralFlux: Double, bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12), clipping: Bool = false, harmonicity: Double = 1.0) {
-        self.rms = rms; self.bands = bands; self.centroidHz = centroidHz; self.flatness = flatness; self.chroma = chroma; self.spectralFlux = spectralFlux; self.bassChroma = bassChroma; self.leadChroma = leadChroma; self.clipping = clipping; self.harmonicity = harmonicity
+    // 2026-12-12: 16 log-spaced magnitude bands (45Hz-9000Hz, same RMS-of-range
+    // formula as `bands`'s 4 ranges, just finer) for the on-cart Matrix's existing
+    // external audio feed (`HBF1` UDP packets, port 21400 - see
+    // mc_v3/firmware_g165_pause/source/g165.cpp's hbnfFeedPoll). The Matrix
+    // firmware already renders its own 28 kernels reactively from either its own
+    // onboard mic or this external 16-band+volume+peak feed, with a 1.5s fallback
+    // to its mic if the feed goes stale - this already-tuned, already-replay-tested
+    // rendering path is the real target, not the phone's own on-screen scenes
+    // (CohesiveRenderer/CohesiveScenes), which are a debug preview only. Defaults
+    // to 16 zeros so every existing direct-construction call site keeps compiling.
+    public let bands16: [Double]
+    public init(rms: Double, bands: [Double], centroidHz: Double, flatness: Double, chroma: [Double], spectralFlux: Double, bassChroma: [Double] = Array(repeating: 0, count: 12), leadChroma: [Double] = Array(repeating: 0, count: 12), clipping: Bool = false, harmonicity: Double = 1.0, bands16: [Double] = Array(repeating: 0, count: 16)) {
+        self.rms = rms; self.bands = bands; self.centroidHz = centroidHz; self.flatness = flatness; self.chroma = chroma; self.spectralFlux = spectralFlux; self.bassChroma = bassChroma; self.leadChroma = leadChroma; self.clipping = clipping; self.harmonicity = harmonicity; self.bands16 = bands16
     }
 }
 public enum CoreError: Error { case invalidSamples, invalidClock, invalidFrame, invalidSequence, invalidMapping }
@@ -167,6 +178,16 @@ public final class AudioAnalyzer {
             let a=max(1,Int(ceil(lo/spacing))),b=min(n/2,Int(ceil(hi/spacing)))
             guard b>a else{return 0};return sqrt(magnitude[a..<b].reduce(0){$0+$1*$1}/Double(b-a))
         }
+        // Same RMS-of-range formula as `bands` above, just 16 log-spaced ranges
+        // across the same 45Hz-9000Hz span instead of 4, to fill the Matrix
+        // firmware's 16-bin external feed with the real measured spectrum rather
+        // than a fake interpolation of the coarser 4-band split.
+        let loHz16=45.0, hiHz16=9000.0, ratio16=hiHz16/loHz16
+        let bands16=(0..<16).map { i -> Double in
+            let lo=loHz16*pow(ratio16,Double(i)/16.0), hi=loHz16*pow(ratio16,Double(i+1)/16.0)
+            let a=max(1,Int(ceil(lo/spacing))),b=min(n/2,Int(ceil(hi/spacing)))
+            guard b>a else{return 0};return sqrt(magnitude[a..<b].reduce(0){$0+$1*$1}/Double(b-a))
+        }
         let rms=sqrt(squared/Double(n)), totalChroma=chroma.reduce(0,+)
         if totalChroma>1e-10 { chroma=chroma.map{$0/totalChroma} } else {chroma=Array(repeating:0,count:12)}
         let bassTotal=bassChroma.reduce(0,+)
@@ -178,7 +199,7 @@ public final class AudioAnalyzer {
         let flux=primed ? zip(norm,previous).reduce(0){$0+max(0,$1.0-$1.1)} : 0
         previous=norm;primed=true
         let harmonicity=power>1e-8 ? clamp(harmonicPower/power) : 1.0
-        return AudioFeatures(rms:rms,bands:bands,centroidHz:mass>1e-8 ? weighted/mass:0,flatness:count>0 && power>1e-8 ? clamp(exp(logPower/Double(count))/(power/Double(count))):0,chroma:chroma,spectralFlux:clamp(flux),bassChroma:bassChroma,leadChroma:leadChroma,clipping:Double(clipped)/Double(n)>0.001,harmonicity:harmonicity)
+        return AudioFeatures(rms:rms,bands:bands,centroidHz:mass>1e-8 ? weighted/mass:0,flatness:count>0 && power>1e-8 ? clamp(exp(logPower/Double(count))/(power/Double(count))):0,chroma:chroma,spectralFlux:clamp(flux),bassChroma:bassChroma,leadChroma:leadChroma,clipping:Double(clipped)/Double(n)>0.001,harmonicity:harmonicity,bands16:bands16)
     }
 }
 public struct MusicFrame: Sendable {
@@ -312,5 +333,39 @@ public final class FrameRenderer {
             let rgb=hsv(hue,0.87,clamp(intensity*(0.12+0.65*pattern+(0.22+0.08*change)*pulse+(0.18+0.14*novelty)*dust),0,0.56)),i=(y*32+x)*3
             out[i]=rgb.0;out[i+1]=rgb.1;out[i+2]=rgb.2
         }};return out
+    }
+}
+
+// 2026-12-12: pure, portable encoder for the Matrix firmware's external audio
+// feed packet (`HBF1`, read by `hbnfFeedPoll` in
+// mc_v3/firmware_g165_pause/source/g165.cpp at UDP port 21400). This is the
+// REAL integration target for this project - the Matrix already renders its
+// own 28 kernels from this exact 25-byte packet (or its own onboard mic if the
+// feed goes stale for >1.5s), already tuned and replay-tested via the g75
+// harness. The phone's job is only to compute better features (16-band
+// spectrum + volume + peak, from the same AudioAnalyzer already built and
+// fixed in PR #845/#858) and forward them in this format; it does not need to
+// render anything itself for this to work. Deliberately kept free of any
+// networking/Foundation-socket code so it stays testable on Linux - the
+// actual UDP send is an iOS-app-layer concern (Network framework), not this
+// portable core.
+public enum HBF1Feed {
+    public static let port: UInt16 = 21400
+    // Exact bytes to UDP-send: b[0..4)="HBF1", b[4..20)=16 magnitude bytes
+    // (0-255, log-ish perceptual scaling already applied by the caller),
+    // b[20..24)=little-endian Float32 volume, b[24]=1 if a peak/attack is
+    // happening right now else 0. Matches the firmware's own parse exactly:
+    // `memcpy(hbnfSynthFft,b+4,16); float v; memcpy(&v,b+20,4); vol=v; peak=b[24]!=0`.
+    public static func encode(bands16: [Double], volume: Double, peak: Bool) -> [UInt8] {
+        var out = Array("HBF1".utf8)
+        precondition(out.count == 4)
+        for i in 0..<16 {
+            let v = i < bands16.count ? bands16[i] : 0
+            out.append(UInt8(clamp(v) * 255.0 + 0.5))
+        }
+        var volF = Float(clamp(volume))
+        withUnsafeBytes(of: &volF) { out.append(contentsOf: $0) }
+        out.append(peak ? 1 : 0)
+        return out
     }
 }
