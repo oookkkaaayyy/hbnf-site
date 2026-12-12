@@ -1,0 +1,866 @@
+# AUTO_LOG (generated 2026-12-12 05:58 UTC, do not edit)
+
+## hbnf-site commits (main, last 14 days)
+- 2026-12-12 e56864a Throw Analysis: re-investigate hand-detection side bug (#854)
+- 2026-12-12 8e01bc5 LEDGER: Throw Phase D line, PR #852 merged not pending (#853)
+- 2026-12-12 8d231a0 Throw Analysis Phase D: threshold sourcing audit (no invented numbers) (#852)
+- 2026-12-12 a90fad6 Throw Analysis Phase E batch 2: 16 clips, r=0.812; side-detection finding (#851)
+- 2026-12-11 75e5aa0 Throw Analysis Phase E: first real external validation (r=0.909) (#850)
+- 2026-12-11 c64771b Throw Analysis Phase C: fix powerPocket missing approximate2D flag (#849)
+- 2026-12-11 f4746bd Throw Analysis: pull real TechDisc account history, resolve Phase B blocker (#848)
+- 2026-12-11 329a855 Throw Analysis: directly check public TechDisc/social footage claims (#847)
+- 2026-12-11 3162743 Throw Analysis: correct ground-truth framing with real public dataset (#846)
+- 2026-12-11 acdb612 PhoneLive: fix 3 root causes behind mic-pipeline fuzz/kill/warp (#845)
+- 2026-12-11 023a613 Throw Analysis Phase B: garage TechDisc/pose correlation fixed (#844)
+- 2026-12-11 b78b480 PhoneLive handoff: owner-tested failure, architecture correction, fresh-chat prep (#842)
+- 2026-12-11 f2640c2 Throw Analysis: v1.0 vision/roadmap reset grounded in real research (#841)
+- 2026-12-11 57b28a1 Document corrupt Xcode cache + unset signing team fix (#840)
+- 2026-12-11 6d1acf6 Fix Bluetooth/mic buffer contention; fix stale LEDGER cap (#837)
+- 2026-12-11 3602529 Merge pull request #839 from oookkkaaayyy/throw-memory-where-things-catchup
+- 2026-12-11 898db1e PROJECT_MEMORY: refresh stale Throw quick-reference row in WHERE_THINGS_ARE.md
+- 2026-12-11 cbe993d Merge pull request #838 from oookkkaaayyy/throw-memory-inventory-catchup
+- 2026-12-11 026b32b PROJECT_MEMORY: catch up INVENTORY.md for Throw PRs #776, #830-#836
+- 2026-12-11 0cebec1 Merge pull request #836 from oookkkaaayyy/throw-analysis-reviewpose-3d-wiring-test
+- 2026-12-11 503e27f PROJECT_MEMORY: log reviewPose 3D-wiring regression test
+- 2026-12-11 cbd6908 Throw: add regression test for setup.hand/plantFoot wiring through reviewPose
+- 2026-12-11 8fba651 Merge pull request #835 from oookkkaaayyy/throw-analysis-render-new-checks
+- 2026-12-11 1094cc0 PROJECT_MEMORY: log render fix for the 4 new 3D-only checks
+- 2026-12-11 3f192ac Throw: render the 4 new 3D-only checks in the human-review HTML
+- 2026-12-11 bf91037 Merge pull request #834 from oookkkaaayyy/throw-analysis-readme-v07
+- 2026-12-11 1c8d75d Throw: add v0.7 README section documenting all 6 real 3D checks
+- 2026-12-11 d7dd872 Merge pull request #833 from oookkkaaayyy/throw-analysis-real-clip-validation
+- 2026-12-11 36e9bea Throw: validate new checks against real ground-truthed clips (log only)
+- 2026-12-11 8b2e362 Merge pull request #832 from oookkkaaayyy/throw-analysis-xstep-head-stability
+- 2026-12-11 3ad1466 Throw: add x-step crossover geometry + head-stability checks
+- 2026-12-11 cacc098 Fix routeChange grace-period timing, add visible build tag (#831)
+- 2026-12-11 5b5462c Merge pull request #830 from oookkkaaayyy/throw-analysis-kinetic-chain-brace-timing
+- 2026-12-11 9b85b16 Merge remote-tracking branch 'origin/main' into throw-analysis-kinetic-chain-brace-timing
+- 2026-12-11 c7ab20e Throw: add kinetic-chain sequencing + brace/plant timing checks (real joint math)
+- 2026-12-11 6581b01 LEDGER: note PR #828 merged and installed (#829)
+- 2026-12-11 b47c781 Add background audio mode so mic mode survives backgrounding (#828)
+- 2026-12-11 c8ecb93 Fix mic-mode self-stop on own routeChange + Spotify pause (#827)
+- 2026-12-11 e658e14 Log first ground-truth check of peakWristSpeedRelease3D() (#825)
+- 2026-12-11 c45a8c4 Add real HPSS harmonic/percussive separation + extend native pitch-angle mapping to 3 more scenes (#824)
+- 2026-12-10 e9da0ac Add long-window pitch refinement and clip detection (#823)
+- 2026-12-10 d64c8b0 Add .mosaic and .kepler scenes, reach 20-scene historical baseline (#822)
+- 2026-12-10 267ae15 Add .branch and .moire scenes + genuine downbeat-pulse signal (18 scenes) (#821)
+- 2026-12-10 bacf144 Document UV reliability bug and Andrew's Opal-plan rejection (#820)
+- 2026-12-10 e031e14 SP803E firmware check + Opal self-update safety plan (#819)
+- 2026-12-10 d95d854 Add peakWristSpeedRelease3D() real function + unit tests (#817)
+- 2026-12-10 e39f7c4 Cart: extend real structural dynamism to the 8 scenes README didn't name (#816)
+- 2026-12-10 f171fa2 Extend remote OTA flashing to GameBridge; fix watchdog threshold bug (#815)
+- 2026-12-10 6c3d0cd Record real human-review demo render and release-detection gap (#813)
+- 2026-12-10 edf6947 Cart: replace ribbon's weak offset-split with a harmonograph/Lissajous divergence (#812)
+- 2026-12-10 b78e427 Log first confirmed real Xcode compile of ThrowCaptureApp.swift (#811)
+- 2026-12-10 86c7054 Cart: recover Elite pause build base, candidate links clean (#810)
+- 2026-12-10 52862ba Confirm throw-analysis y=vertical axis convention on second real clip (#808)
+- 2026-12-10 4d116a4 Cart: extend structural-split research to cells, ribbon, aurora (#807)
+- 2026-12-10 db0a230 Cart: implement vortex divide/rejoin/reverse, retune split ramp (#806)
+- 2026-12-10 e8ab9c0 Cart: agent watchdog cron installed (Andrew approved) (#805)
+- 2026-12-10 78768c1 Cart: close out iPad tray fix (PR #770 swapped+verified live), update handoff (#804)
+- 2026-12-10 d84ab0f Opal cart-tray: proxy index.html/stats instead of 302 redirect (#770)
+- 2026-12-10 59f95cb Cart: audit ROADMAP A2/A3, write agent watchdog (cron install blocked) (#803)
+- 2026-12-10 bfb7a12 Record PR #776 merge in SESSION_LOG
+- 2026-12-10 dbc50ed Throw analysis: fix detector confidence gate, add five-check rules engine + 3D checks + human-review renderer
+- 2026-12-10 60ff2f4 Add permanent regression test for scene freeze/flood over a sustained clip (#801)
+- 2026-12-10 06369b5 Cart: verify remote OTA flash pipeline end to end, fix hung agent (#800)
+- 2026-12-10 3ce166b Cart: flag ROADMAP A2/A3 (control latency, guest-default) as unverified (#799)
+- 2026-12-10 5299bb0 Cart: restore remote-OTA scope tracking, record priority/discipline decision (#798)
+- 2026-12-10 f5d9734 Fix .swarm scene freeze: drift force missing dt scaling (#797)
+- 2026-12-10 80197f0 Cart: disable Opal captive-portal gate; record controller-button decisions (#796)
+- 2026-12-10 72ca541 Cart: X/Y browser bridge software side live, correcting the 12-10 plan (#795)
+- 2026-12-10 c5a0b39 Record owner feedback on controller-button ideas
+- 2026-12-09 507765b Record owner rejection of two button ideas, task next session with real ones
+- 2026-12-10 8da2095 Handoff audit: rewrite NEXT_SESSION.md for chat handoff
+- 2026-12-09 f1f5fad Handoff audit: rewrite NEXT_SESSION.md, log untracked scratch files
+- 2026-12-10 d6fc668 Document actual X/Y browser-bridge gap and completion plan
+- 2026-12-09 a722048 Document actual X/Y browser-bridge gap and completion plan; recompact LEDGER
+- 2026-12-09 bc48433 Document actual X/Y browser-bridge gap and completion plan
+- 2026-12-10 187ad15 Cart gb10 reconciliation: retrieve and back up actual Mac binaries
+- 2026-12-09 bba747a Cart gb10 reconciliation: merge PR #790, retrieve and back up actual Mac binaries
+- 2026-12-10 c377c86 Record Dec 9 installed gb10 shortcuts and verified private recovery archive
+- 2026-12-10 a7aa7c9 Record installed gb10 shortcuts and private recovery archive; preserve later Opal repair
+- 2026-12-10 5812a5e Opal network: document root cause and fix (iPad/radio1 contention), supersede 12-07 restore note
+- 2026-12-10 5d023cf Record Cart music v0.4 phone install (post #783 scene audit) (#789)
+- 2026-12-09 1267e70 Record all-4-repos-public change resolving Actions quota pool (#786)
+- 2026-12-09 837f122 Stop GitHub Actions auto-triggering on PRs: quota exhaustion, not an outage (#785)
+- 2026-12-09 c6b7661 Record PR #783 merge in LEDGER/SESSION_LOG (#784)
+- 2026-12-09 1bc5db9 Revert .bars/.sparks, replace with .reaction/.swarm (#783)
+- 2026-12-09 669e1dd Curate Matrix scene repertoire: cut 7 static/redundant, add bars+sparks (#782)
+- 2026-12-09 33aa5de Fix .warp scene: spiral rotation instead of uniform rotation (#781)
+- 2026-12-09 a5e3ede Record PR #779 merge in LEDGER/SESSION_LOG (#780)
+- 2026-12-09 a02e6b2 Cart music v0.4: bass/lead layer tracking, density/brightness movement, warp scene (#779)
+- 2026-12-09 97e8cb3 Record PR #756 merge in LEDGER/SESSION_LOG
+- 2026-12-09 f2b8cd9 Cart music v0.3: 20-scene repertoire, timing/drift fixes, structural evolution
+- 2026-12-09 0f0fa38 Record Disk IO verdict: done after round night (#777)
+- 2026-12-09 6f539a5 OWNER_RULES: Andrew permanently approves direct Cloudflare/GitHub API deploys, no terminal step required going forward
+- 2026-12-09 292117e LEDGER: record live deploy of Version ID d7a8aa78 (wind arrow + every-player tag prompt)
+- 2026-12-09 31ab3fb LEDGER: note PR #775 (every player, every round, prefilled tag prompt) and that manual edit already exists via the live Round Tags admin panel
+- 2026-12-09 8aaebb3 me.js: ask every live-round player for their tag number, every round (#775)
+- 2026-12-09 7c2c633 LEDGER: note PR #774 (remember-me + live-round tag input) merged
+- 2026-12-09 fc1856b me.js: proactive name prompt + tag entry during a live round (#774)
+- 2026-12-09 0eb988d LEDGER: restore full content (previous commit accidentally wrote a placeholder) plus wind arrow / Layout Builder drag-reorder status
+- 2026-12-09 0d831be LEDGER: wind arrow fix merged+live; Layout Builder drag-reorder merged+live; status on remaining 12-08/09 scope items
+- 2026-12-09 d331993 Putting game: fix wind arrow position (was pinned to top edge) (#773)
+- 2026-12-09 a070e52 LEDGER: tag-confirm + live-scorecard deployed and merged (Version 6fcd9ce4), PR #772
+- 2026-12-09 346be93 Mandatory tag confirmation hard gate + live-at-scorecard-creation (deployed, Version 6fcd9ce4)
+- 2026-12-09 41bb22a Ban GitHub Actions as a deploy path; wrangler from Andrew's Mac is the only sanctioned deploy method
+- 2026-12-09 e1f464d Record mandatory tag confirmation + live-at-scorecard code complete (PR #772)
+- 2026-12-09 a8c8f62 Document 12-08 tag bug fix, hole 18 correction, open tag/live-trigger feature work
+- 2026-12-09 d45fd24 Record 12-08 hole 18 correction: Practice 1, not Basket 9
+- 2026-12-09 12a4211 LEDGER: record 12-08 owner-device deploy status and Opal cart-tray nginx fix PR
+- 2026-12-09 11eb6a5 Log UDisc sync resolution, owner-device identity deploy status
+- 2026-12-09 3c9def2 Owner devices share one profile identity (#768)
+- 2026-12-08 28b5092 Throw analysis: add iOS capture app so field work is not blocked on a clip (#758)
+- 2026-12-08 1b57e5f Fix iPad Arcade Cart tray route (#753)
+- 2026-12-07 b238844 Merge remote-tracking branch 'origin/main' into codex/ipad-mini-cart-tray-20261207
+- 2026-12-07 13305ff Fix PROJECT_MEMORY append-only violations in DECISIONS.md and SESSION_LOG.md
+- 2026-12-08 8bf4f57 Throw analysis: first real Apple SDK compile succeeds (#757)
+- 2026-12-07 6c9c7a7 Merge remote-tracking branch 'origin/main' into codex/ipad-mini-cart-tray-20261207
+- 2026-12-07 70b74d5 Confirm Opal failover fix restored and verified live by owner
+- 2026-12-07 ee23c23 Correct Opal failover finding: real fix is auto=1/smart=1, not auto=0
+- 2026-12-08 af8cd29 Throw analysis: reverify 86/86 tests, diagnose Apple SDK bridge blocker (#755)
+- 2026-12-08 f7c6300 Record merged music source and final regular Claude retrieval checkpoint (#754)
+- 2026-12-08 76c5638 Cart: isolated iPhone Live animation preview and native engine (#721)
+- 2026-12-07 029b422 Reconcile Opal Wi-Fi failover evidence; verify PR #753 checks
+- 2026-12-07 bca42ae Document Opal Wi-Fi failover handoff
+- 2026-12-07 4bbefd1 Fix local Cart tray route on iPad Arcade
+- 2026-12-08 334369f Record Cart handoff closeout receipt (#752)
+- 2026-12-08 3c68fd4 Record merged Cart pause handoff and closeout (#751)
+- 2026-12-08 6022c76 Prepare Cart Arcade pause candidate and Claude handoff (#750)
+- 2026-12-08 1276df7 Record installed GameBridge solo-seat correction (#749)
+- 2026-12-08 9cdc44b Fix second-seat control in solo GameBridge games (#748)
+- 2026-12-07 252c445 Record GameBridge post-OTA physical acceptance evidence
+- 2026-12-07 bfd3add Record GameBridge menu firmware OTA installation
+- 2026-12-07 50b616c Checkpoint GameBridge both-seat menu firmware artifact
+- 2026-12-07 3d1a98f Allow either GameBridge seat to navigate Arcade
+- 2026-12-07 5cde455 Record both-lane completed offline checkpoints and Xcode mitigation (#747)
+- 2026-12-07 0987b6d Connect throw analysis to local video and add native capture/pose candidates (#746)
+- 2026-12-07 0314c85 Record Opal 5 GHz uplink recovery
+- 2026-12-07 112839a Record merged disc tracker checkpoint and qualification limits (#745)
+- 2026-12-07 fdd8663 Add abstaining seeded disc image tracker and diagnostic crops (#744)
+- 2026-12-07 90eef9a Record merged throw core and cross-client continuation pointers (#743)
+- 2026-12-07 72eeba0 Throw analysis offline measurement and validation core (#742)
+- 2026-12-07 743381b Route local Arcade cart status through same-origin proxy
+- 2026-12-07 3989e06 Record scoped Arcade asset deployment
+- 2026-12-07 922f236 Record Arcade polling fix deployment
+- 2026-12-07 eaed3d7 Harden Cart Arcade status polling
+- 2026-12-07 872dd8c Record paired controller recovery acceptance
+- 2026-12-07 2af5247 Record Matrix wire repair and controller status
+- 2026-12-07 ba0807c Record Cart controller and Wi-Fi acceptance evidence
+- 2026-12-07 122fedb docs(D&U): record 75W curing-edge coverage observation (#741)
+- 2026-12-07 1fc65fc Record corrected GameBridge parser installation (#740)
+- 2026-12-07 d672bde Record stable GameBridge rollback baseline (#739)
+- 2026-12-07 db1c986 Fix Switch setup retry and reply validation (#738)
+- 2026-12-07 3623fcf Clarify pending firmware acceptance steps (#736)
+- 2026-12-07 693f7ec Record overnight rollback-gated GameBridge install (#735)
+- 2026-12-07 ba1ff19 Defer GameBridge OTA acceptance until controller health (#734)
+- 2026-12-07 8d7291b Record GameBridge controller firmware install (#733)
+- 2026-12-07 1884e26 Merge pull request #732 from oookkkaaayyy/codex/cart-bp32-merge-log
+- 2026-12-07 0b40a0a Record controller repair checkpoint merge
+- 2026-12-07 c57bf82 Merge pull request #731 from oookkkaaayyy/codex/cart-bluepad32-v37-repair
+- 2026-12-07 e076ba1 Complete reviewed Bluepad32 controller candidate
+- 2026-12-07 ed0c669 Checkpoint reviewed Bluepad32 controller patch
+- 2026-12-07 b61e07e Merge pull request #730 from oookkkaaayyy/codex/cart-bp32-checkpoint-20261207
+- 2026-12-07 c8e37c0 Trim Cart ledger to current truth
+- 2026-12-07 0305e09 Checkpoint Cart controller Bluepad32 repair
+- 2026-12-07 43a21c5 Use Cart LAN Arcade hostname over HTTP (#728)
+- 2026-12-07 2e4ad7f Record same-domain Arcade preview deployment (#727)
+- 2026-12-07 6c719d4 Serve Arcade previews on the actual site domain (#726)
+- 2026-12-07 ae250df Record Cart preview merge and blocked release gate (#725)
+- 2026-12-07 b99f9f7 Arcade: restore iPad mini game preview layout (legacy CSS only) (#720)
+- 2026-12-07 d9b0a3f Merge pull request #724 from oookkkaaayyy/codex/cart-putt-memory-merge-20261206
+- 2026-12-07 73e7c2f docs: record Cart Putt firmware merge
+- 2026-12-07 c588651 Merge pull request #722 from oookkkaaayyy/codex/cart-controller-input-fix-20261206
+- 2026-12-07 6fab908 feat: charge Putt speed by holding A
+- 2026-12-06 3489488 docs: append Cart owner statements
+- 2026-12-06 a4b86e4 docs: record Cart recovery acceptance and blocker
+- 2026-12-06 df1ed99 fix: preserve paired controller input and soften putts
+- 2026-12-07 6e30aa4 fix: keep Cart controller menu responsive (#719)
+- 2026-12-06 abfeff6 docs: append Cart recovery session log
+- 2026-12-07 240967e Cart: real GameBridge menu navigation and paired-state recovery (#718)
+- 2026-12-07 05ed080 Record verified Cart Job 4 installation (#717)
+- 2026-12-07 27b3cae Cart Job 4: recover Opal vhost after access-module rejection (#715)
+- 2026-12-06 f26e427 Record Good Work v152 release and backend gate
+- 2026-12-06 96e29a9 Cart Job 4: repair arcade status and help sheet (#713)
+- 2026-12-06 67cc275 PROJECT_MEMORY: 5258e81 published to relay and Opal, verified live (#712)
+- 2026-12-06 2f70771 Record 12-06 Supabase usage check (#711)
+- 2026-12-06 78755b5 PROJECT_MEMORY: recompact LEDGER (archive 20261206) and merge-on-green rule (#710)
+- 2026-12-06 65a20f4 PROJECT_MEMORY: one-arcade-address + controller nav merged, publish blocked (#709)
+- 2026-12-06 5258e81 Arcade: one address for cart and phone, controller menu navigation (#708)
+- 2026-12-06 7a7eb27 PROJECT_MEMORY: GameBridge cart:0 actually fixed, toolchain documented (#707)
+- 2026-12-06 f28a4b7 GameBridge: fix cart:0 at the root (apply reply on header terminator, not EOF) (#706)
+- 2026-12-06 06d4f71 Record Good Work regression integration and review artifact
+- 2026-12-06 2ef0663 GameBridge: enlarge the reply buffer so the Elite's response is not truncated (#705)
+- 2026-12-06 9fb6ab9 PROJECT_MEMORY: owner rule, Claude never defers work (#704)
+- 2026-12-06 3679682 PROJECT_MEMORY: GameBridge fault is firmware, cart state, handoff (#703)
+- 2026-12-06 7ad6b5c PROJECT_MEMORY: Opal stable on 5 GHz, retry-loop postmortem, gb3 rollback (#702)
+- 2026-12-05 763c6a5 Arcade: draw previews straight into the visible canvas (iOS 12 canvas cap); cart guide panel (#700)
+- 2026-12-05 7fd95e0 GameBridge: correct the pairing instructions, record the owner reference (#699)
+- 2026-12-05 41ad655 PROJECT_MEMORY: UV fixed, owner wiring statement (#698)
+- 2026-12-05 d08b3fb PROJECT_MEMORY: Aux boot preset fix, rim UV isolated (#697)
+- 2026-12-05 cc317db AKS: tiered boot read and PROJECT_MEMORY PR check with LEDGER cap (#692)
+- 2026-12-05 eb6e2e6 PROJECT_MEMORY: compact LEDGER (archive 20261205) (#696)
+- 2026-12-05 ca584f7 PROJECT_MEMORY: UV root cause, loose Aux left GND wire (#695)
+- 2026-12-05 3822789 PROJECT_MEMORY: UV fault narrowed to the TOBSUN 5 V feed (#694)
+- 2026-12-05 7c5ebc6 PROJECT_MEMORY: UV restore now runs from Opal cron (#693)
+- 2026-12-05 8047be3 PROJECT_MEMORY: next-session handoff (#691)
+- 2026-12-05 7aeeb1a PROJECT_MEMORY: arcade iOS 12 live both surfaces, /gb proxy, UV power fault (#690)
+- 2026-12-05 a8cd294 PROJECT_MEMORY: GameBridge board unpowered (shared 5 V feed); Opal fixes verified after restart; gb4 staged for USB flash (#688)
+- 2026-12-05 70e64b4 Fix stale live one-off rounds (UDisc finished/deleted, end timers, read-time guard) (#687)
+- 2026-12-05 7023150 PROJECT_MEMORY: UV dim diagnosis, MC 26f1bed live (#686)
+- 2026-12-05 2971bd7 PROJECT_MEMORY: GameBridge 18:35 check, board offline, local link watcher (#685)
+- 2026-12-05 abda9c0 PROJECT_MEMORY: arcade iOS 12 round 2 (PR 682), blocked deploys (#684)
+- 2026-12-05 553e609 GameBridge gb4: reach the Elite through the Opal; Opal isolation fix files; PROJECT_MEMORY (#683)
+- 2026-12-05 26f1bed Arcade iOS 12: flex-gap fallbacks (generated), GameBridge via same-origin /gb, controller chip always shown on the cart page (#682)
+- 2026-12-05 ebc6c00 PROJECT_MEMORY: MC 585c9fa live on Opal (#681)
+- 2026-12-05 899414c GameBridge gb3: controller vibration per game (#676)
+- 2026-12-05 54b5892 GameBridge gb2: P1/P2 by Bluetooth address; Mac flasher on PlatformIO Python (no venv) (#666)
+- 2026-12-05 46c68a8 PROJECT_MEMORY: iOS 12 arcade previews (PR 679), publish retry, bar UV PWM1 (#680)
+- 2026-12-05 585c9fa Arcade: iOS 12 preview height and inset fallbacks (iPad mini) (#679)
+- 2026-12-05 c288d57 PROJECT_MEMORY: g164 live, 7451ade live, gb3 live, Opal isolation blocker, handoff (#678)
+- 2026-12-05 3e2689f PROJECT_MEMORY: g164 flash staged, rules PR 675, GameBridge gb3 vibration (#677)
+- 2026-12-05 7451ade Arcade: Grand Prix 3 laps and Pong to 7 for every engine (cart g164) (#675)
+- 2026-12-05 4c9250a PROJECT_MEMORY: box plan v2 (direct-to-terminal pigtails, 5-way lever) (#674)
+- 2026-12-05 5c0c352 PROJECT_MEMORY: g164 build, controller vibration request, handoff (#673)
+- 2026-12-05 2bc950d PROJECT_MEMORY: arcade and cart live on 6ada786 (#672)
+- 2026-12-05 6ada786 Arcade: Grand Prix in mph, controller wording for serve cue; records (#671)
+- 2026-12-05 602c683 PROJECT_MEMORY: box work plan for UV pigtail swap and GameBridge power (#670)
+- 2026-12-05 763477e PROJECT_MEMORY: GameBridge gb2 flashed, Mission Control 52badf6 on Opal (#669)
+- 2026-12-05 52badf6 Arcade feel: sound, haptics, shorter Grand Prix and Pong, uniform gesture marks (#668)
+- 2026-12-05 14dd1be Record Disk IO test result; schedule post-round verdict (#667)
+- 2026-12-04 879f66a GameBridge Mac kit: LaunchAgent watcher, boot smoke test, BOOT prompt, Opal-ping join (#665)
+- 2026-12-04 82c052b PROJECT_MEMORY: GameBridge check moved to 12-05 18:30 PT; timestamp fix (#664)
+- 2026-12-04 f64e89f PROJECT_MEMORY: GameBridge staged bundle 654757a, scheduled check (#663)
+- 2026-12-04 654757a GameBridge gb1 firmware, tests and Mac flash kit; Mission Control Controllers launch (v=129) (#662)
+- 2026-12-04 8a2915a Arcade: layout-neutral controller buttons; record GameBridge module and MOVONE controllers (deployed) (#661)
+- 2026-12-04 4afa78c Arcade: two Bluetooth controllers, one per player (deployed) (#660)
+- 2026-12-04 5e07625 Record Good Work v147 posting context release
+- 2026-12-04 b2e3608 Record Good Work v147 posting context release
+- 2026-12-04 589547c Record Good Work v147 posting context release
+- 2026-12-04 68a4325 Record Good Work v147 posting context release
+- 2026-12-04 d18871c Record Good Work v146 document quality release
+- 2026-12-04 340f104 Record Good Work v146 document quality release
+- 2026-12-04 b0ec34c Record Good Work v146 document quality release
+- 2026-12-04 a512eeb Record Good Work v146 document quality release
+- 2026-12-04 85b579c Log dashboard traffic fix (#659)
+- 2026-12-04 2fc138b Record Good Work v145 live document correction
+- 2026-12-04 e263848 Record Good Work v145 live document correction
+- 2026-12-04 eb33ac5 Record Good Work v145 live document correction
+- 2026-12-04 16c50a7 Record Good Work v145 live document correction
+- 2026-12-04 63b3322 Record resumed Good Work release attempt
+- 2026-12-04 eacf48b Correct Good Work release status and rollback target
+- 2026-12-04 5313c00 Correct Good Work follow-up rollback target
+- 2026-12-04 d695ffe Correct Good Work follow-up rollback target
+- 2026-12-04 36dc2d0 Record Good Work quality follow-up status
+- 2026-12-04 9eada95 Record Good Work quality follow-up status
+- 2026-12-04 73c40e7 Record Good Work quality follow-up status
+- 2026-12-04 41b6ca3 Record Good Work quality follow-up status
+- 2026-12-04 307f26f Record Good Work live QA evidence
+- 2026-12-04 27f1e34 Record Good Work live QA evidence
+- 2026-12-04 874154a Record Good Work live QA evidence
+- 2026-12-04 6996b4f Record Good Work live QA evidence
+- 2026-12-04 c204305 Record Good Work v143 release
+- 2026-12-04 e4a153e Record Good Work v143 release
+- 2026-12-04 6aed8cd Record Good Work v143 release
+- 2026-12-04 c3d1916 Record Good Work v143 release
+- 2026-12-04 35c4bb3 Arcade audit: HUD labels, win targets, game-over reasons (deployed) (#658)
+- 2026-12-04 c7a498f Record Good Work v140 deployment
+- 2026-12-04 4f78d5e Record Good Work v140 deployment
+- 2026-12-04 4c4fb4b Record Good Work v140 deployment
+- 2026-12-04 3f90c0a Record Good Work v140 deployment
+- 2026-12-04 d4b57c8 Grand Prix: lap progress bar with finish marker (#656)
+- 2026-12-04 28b6886 PROJECT_MEMORY: instructions deploy (#655)
+- 2026-12-04 490c0c4 Arcade: rewrite all game instructions in plain language (#654)
+- 2026-12-04 d1aa555 PROJECT_MEMORY: briefing deploy (#653)
+- 2026-12-04 b12dd24 Arcade briefing: collapse scoring and details, one-line win rule (#652)
+- 2026-12-04 9914056 PROJECT_MEMORY: arcade UX overhaul deployed (#651)
+- 2026-12-04 dc7637f Arcade UX overhaul: tap Pause sheet, per-game rules, racer stage messages, challenge landing and share text (#650)
+- 2026-12-04 bf1d1bf PROJECT_MEMORY: owner dashboard insight pass (#649)
+- 2026-12-04 7ce83cd Record Good Work Site v139 rollback
+- 2026-12-04 a594e58 Record Good Work Site v139 rollback
+- 2026-12-04 cdd71e8 Record Good Work Site v139 rollback
+- 2026-12-04 c49b413 Record Good Work Site v139 rollback
+- 2026-12-04 e6e84fd Record Good Work Site v139 deployment
+- 2026-12-04 3956042 Record Good Work Site v139 deployment
+- 2026-12-04 8bdce36 Record Good Work Site v139 deployment
+- 2026-12-04 3115233 Record Good Work Site v139 deployment
+- 2026-12-04 ac871c8 Record Good Work home status RPC
+- 2026-12-04 2f86df2 Record Good Work home status RPC
+- 2026-12-04 fd9f8e4 Record Good Work home status RPC
+- 2026-12-04 bc4087f Record Good Work home status RPC
+- 2026-12-04 f247452 Record Good Work Edge v16 retrieval fix
+- 2026-12-04 06654c2 Record Good Work Edge v16 retrieval fix
+- 2026-12-04 9c1aa5a Record Good Work Edge v16 retrieval fix
+- 2026-12-04 d4b894b Record Good Work Edge v16 retrieval fix
+- 2026-12-04 c71edf3 Record Good Work Site v138 deployment
+- 2026-12-04 972ced1 Record Good Work Site v138 deployment
+- 2026-12-04 06ad717 Record Good Work Site v138 deployment
+- 2026-12-04 770e64c Record Good Work Site v138 deployment
+- 2026-12-04 b013ec2 Record Good Work D&U activity migration
+- 2026-12-04 3175cf1 Record Good Work D&U activity migration
+- 2026-12-04 a4b448e Record Good Work D&U activity migration
+- 2026-12-04 a3ede8c Record Good Work D&U activity migration
+- 2026-12-04 5866319 Record Good Work Site v137 and open quality scope
+- 2026-12-04 c0876dd Record Good Work Site v137 and open quality scope
+- 2026-12-04 782f06f Record Good Work Site v137 and open quality scope
+- 2026-12-04 aa56642 Record Good Work Site v137 and open quality scope
+- 2026-12-04 755b563 PROJECT_MEMORY: owner dashboard polish (#648)
+- 2026-12-04 b6a40ab PROJECT_MEMORY: owner dashboard visits only (#647)
+- 2026-12-04 1d99ae5 Update Good Work project memory for document release
+- 2026-12-04 221d93b Update Good Work project memory for document release
+- 2026-12-04 cbd44a8 Update Good Work project memory for document release
+- 2026-12-04 fdcc4b1 Update Good Work project memory for document release
+- 2026-12-04 0dc70a9 PROJECT_MEMORY: owner dashboard v2 (uniques, menu, icon path) (#646)
+- 2026-12-04 1e71a67 Record the legacy HBNF admin page removal and the compacted admin header
+- 2026-12-04 75681e1 Record the dashboard daily/interactive rebuild and the third icon fix
+- 2026-12-04 811351c Record the second Home Screen icon cause
+- 2026-12-04 ee2dd53 Record the Home Screen icon fix
+- 2026-12-04 6964c04 Owner exclusion on cart hosts: me.js escaping fix and PROJECT_MEMORY records (#645)
+- 2026-12-04 a54f654 Record Disk IO midpoint reading (#644)
+- 2026-12-04 71ad889 Record hbnf daily cron verification (#643)
+- 2026-12-04 580d9d6 Remove merge markers from PROJECT_MEMORY logs (#642)
+- 2026-12-04 5d7872b Record name picker live and LR header fixes (#641)
+- 2026-12-04 5f064dd Inventory Good Work v132 release
+- 2026-12-04 f1b514f Log Good Work v132 verification
+- 2026-12-04 4dc0d49 Record Good Work preview consistency decision
+- 2026-12-04 3dde3d4 Record Good Work v132 final document release
+- 2026-12-04 52157be Inventory Good Work v131 source and rollback
+- 2026-12-04 2e5c765 Log Good Work v131 research and verification
+- 2026-12-04 663a60e Record Good Work document decision
+- 2026-12-04 cc23a10 Record Good Work v131 document release
+- 2026-12-04 7cfe44f Record name picker live and LR header fixes (#640)
+- 2026-12-04 182becf Name picker: search first, recent players, fewer prompts (#638)
+- 2026-12-04 c345458 Move Disk IO result check to morning; recorder running (#639)
+- 2026-12-04 d221c45 Record Disk IO test start (2026-12-04) (#637)
+- 2026-12-04 052739f Record idle guard live (#636)
+- 2026-12-04 9fe9627 Record worker cleanup and staged idle guard (#635)
+- 2026-12-04 4c76b31 Record Disk IO warning review; fold PR 618; rewrite handoff (#634)
+- 2026-12-04 dd9d707 Matt merge, picker aliases, Supabase logs rule (#633)
+- 2026-12-04 2d13f36 Add verified Cricut glow vinyl overlays (reconciled) (#632)
+- 2026-12-04 db5d99d Record cron consolidation and gating (#630)
+- 2026-12-04 83006bd Record usage audit and league names speedup (#629)
+- 2026-12-04 dfe035b Record arcade guides release (627, hbnf-arcade 59089dbe) (#628)
+- 2026-12-04 3a98441 Arcade: guides mirror the originals' instruction formats (#627)
+- 2026-12-03 197586e Record dashboard Cloudflare connection and scaling (#626)
+- 2026-12-03 6e168f2 Record arcade instruction feedback and task handoff (#620)
+- 2026-12-03 f7782fd HBNF: record marker mat detection troubleshooting (#625)
+- 2026-12-03 4c8a420 HBNF: record Fine-Point Mylar cutting guidance (#624)
+- 2026-12-03 894dc06 HBNF: increase marker spacing in Cricut SVG v2 (#623)
+- 2026-12-03 8284990 HBNF: document and preserve 21-marker Cricut SVG v1 (#622)
+- 2026-12-03 dda40d8 Record owner dashboard; add layout guard site 'owner' (#621)
+- 2026-12-03 795eb09 Record Opal duplicate-IP fix and admin dashboard request (#619)
+- 2026-12-03 8d75515 Record Opal connect fix and cart updates (#617)
+- 2026-12-03 9a6e367 Record 615 merge and cart script update to 21563ab (#616)
+- 2026-12-03 21563ab Mission Control assets v128; record arcade release (#615)
+- 2026-12-03 c17a0e3 Arcade: game guides, starred opponents, challenge beside Play (#614)
+- 2026-12-03 f957462 Record hbnf v441 deployment (#613)
+- 2026-12-03 e4da04a Record repaired hbnf version v441 and its source; record arcade requests (#612)
+- 2026-12-03 4fad838 Limit hbnf cron to Glow days; record step 2 findings (#611)
+- 2026-12-03 6970ae7 Log cleanup of temporary release artifacts
+- 2026-12-03 ed0eb09 Inventory Good Work resume release
+- 2026-12-03 0252acc Log Good Work résumé release and QA
+- 2026-12-03 f1b77df Record approved scoped UI verification policy
+- 2026-12-03 db766a1 Record Good Work résumé format release
+- 2026-12-03 46914ee Scope layout guard policy by change impact
+- 2026-12-03 53adc7c Scope UI checks to affected surfaces
+- 2026-12-03 43daa99 one-off wake trigger; record hbnf version hazard (#610)
+- 2026-12-03 f985875 keep live rounds live (#609)
+- 2026-12-03 d5536cd record permanent usage cuts (#608)
+- 2026-12-03 75a5715 Document Good Work v125 session durability
+- 2026-12-03 7a7498b Document Good Work v125 session durability
+- 2026-12-03 5d1cc76 Document Good Work v125 session durability
+- 2026-12-03 8325b6a Document Good Work v125 session durability
+- 2026-12-03 67e1a82 Record Good Work sign-in recovery v124
+- 2026-12-03 430a99a Record Good Work sign-in recovery v124
+- 2026-12-03 6cc4c72 Record Good Work sign-in recovery v124
+- 2026-12-03 f6c171e Record Good Work sign-in recovery v124
+- 2026-12-03 368d1e9 record usage reduction (#607)
+- 2026-12-03 3ef3795 layout tests never reach live Supabase websockets; record usage (#606)
+- 2026-12-03 a1f8628 record usage check; online 2-player not built (#605)
+- 2026-12-03 c665311 Record Good Work Site v123 release
+- 2026-12-03 8e43fac Record Good Work Site v123 release
+- 2026-12-03 6206524 Record Good Work Site v123 release
+- 2026-12-03 f5a4a7e Record Good Work Site v123 release
+- 2026-12-03 e86e155 g163 cart firmware fits fast memory; records (#604)
+- 2026-12-03 ae9fe19 Record Good Work v122 release
+- 2026-12-03 0813fad Record Good Work v122 release
+- 2026-12-03 8bfe0ff Record Good Work v122 release
+- 2026-12-03 0bc151f Record Good Work v122 release
+- 2026-12-03 b14a7ec Arcade: add Air Hockey, disc golf Putting and Lunar Lander; cart usermod g163 (#603)
+- 2026-12-03 d3a635d Records: three new games live on phone, cart g162 staged (#602)
+- 2026-12-03 7a16598 Arcade: add Connect Four, Dino Run and Tron (tap and slide), cart usermod g162 (#601)
+- 2026-12-03 37c2699 Record Good Work Site v120 document overhaul
+- 2026-12-03 8d246fd Record Good Work Site v120 document overhaul
+- 2026-12-03 80d53c9 Record Good Work Site v120 document overhaul
+- 2026-12-03 64c83e5 Record Good Work Site v120 document overhaul
+- 2026-12-03 68369ec Record arcade controls release (#600)
+- 2026-12-03 9fe6d42 Asset version 125 (#599)
+- 2026-12-03 68ffeac Arcade: remove Dirt Track, tap and slide controls for every game (#598)
+- 2026-12-03 f032c9c Record Good Work D&U v12 and live QA
+- 2026-12-03 c433730 Record Good Work D&U v12 and live QA
+- 2026-12-03 96f5c5f Record Good Work D&U v12 and live QA
+- 2026-12-03 e68eab9 Record Good Work D&U v12 and live QA
+- 2026-12-03 0295952 Inventory Good Work v117
+- 2026-12-03 8725bd0 Record v117 QA
+- 2026-12-03 42e4820 Record search QA finding
+- 2026-12-03 59a4d3e Good Work v117 release and live QA
+- 2026-12-03 a5e8b8a Records: prove and document cart firmware rebuild, fix stale handoff (#597)
+- 2026-12-03 e84c613 Record Good Work release artifact cleanup
+- 2026-12-03 a36921b Record Good Work v116 release in SESSION_LOG
+- 2026-12-03 82e2e67 Record Good Work v116 release in INVENTORY
+- 2026-12-03 c871603 Record Good Work v116 release in DECISIONS
+- 2026-12-03 01a1bf8 Record Good Work v116 release in LEDGER
+- 2026-12-03 6956df1 Cleanup never removes firmware libraries; log restore (#596)
+- 2026-12-03 db33b18 Faster layout guard, end-of-run cleanup, trimmed boot files (#595)
+- 2026-12-03 4254b00 Record Good Work v115 inventory
+- 2026-12-03 a66f6f2 Log Good Work v115 session
+- 2026-12-03 4810920 Record Good Work discovery UX decision
+- 2026-12-03 d89d920 Log Good Work Site v115 release
+- 2026-12-03 3e37edd Record Good Work v114 inventory
+- 2026-12-03 4266098 Log Good Work v114 session
+- 2026-12-03 018f82b Record Good Work UX decision
+- 2026-12-03 bd217ec Log Good Work Site v114 release
+- 2026-12-03 a1482d7 Record Good Work v113 listing UX release
+- 2026-12-03 020a597 Record Good Work v113 listing UX release
+- 2026-12-03 7bd97fc Record Good Work v113 listing UX release
+- 2026-12-03 e85572b Record Good Work v113 listing UX release
+- 2026-12-03 2825803 Record arcade publish and handoff: faster verification, self-cleaning runs (#594)
+- 2026-12-03 9920589 Arcade lobby overhaul: cabinets with real game frames (#593)
+- 2026-12-02 fd957af Record 14-inch cart lid and transport height constraint (#592)
+- 2026-12-02 5d9752e Record cart rear photo and folded load constraints (#591)
+- 2026-12-02 a2f72cd Record complete cart post replacement scope (#590)
+- 2026-12-02 90ffafd PROJECT_MEMORY: handoff ready (#589)
+- 2026-12-02 44b2d7b PROJECT_MEMORY: arcade challenges, games, push, cart g161, handoff (#588)
+- 2026-12-02 b4d4cd7 firmware g161: fix game status lock (comment swallowed portEXIT_CRITICAL) (#586)
+- 2026-12-02 acd763a Record physical cart photos and withdraw single-pivot concept (#585)
+- 2026-12-02 e68078d Simplify cart handle concept to a straight crossbar (#584)
+- 2026-12-02 8787dfb Withdraw prior cart handle proposal and record build constraints (#583)
+- 2026-12-02 be052e0 Arcade: rebuilt touch controls, challenge hub with head to head, opt-in push; g161 countdown status fix (#582)
+- 2026-12-02 c155f66 Correct Rogue Iron cart version and handle plan (#581)
+- 2026-12-02 16b2ebe Record Rogue Iron folding handle design review (#580)
+- 2026-12-02 ffe14a1 Record Good Work v109 privacy copy in INVENTORY.md
+- 2026-12-02 5483540 Record Good Work v109 privacy copy in SESSION_LOG.md
+- 2026-12-02 fb031f3 Record Good Work v109 privacy copy in LEDGER.md
+- 2026-12-02 6b16d85 Record Good Work URL preparation release in INVENTORY.md
+- 2026-12-02 1923173 Record Good Work URL preparation release in SESSION_LOG.md
+- 2026-12-02 78dd854 Record Good Work URL preparation release in DECISIONS.md
+- 2026-12-02 19b6e19 Record Good Work URL preparation release in LEDGER.md
+- 2026-12-02 7200836 Inventory Good Work v107 management artifacts
+- 2026-12-02 1256900 Record Good Work account management deployment
+- 2026-12-02 fd53b4a Record Good Work account management decision
+- 2026-12-02 9a06d92 Record Good Work v107 account management release
+- 2026-12-02 9ce90a2 Record D&U heat lamp replacement specifications (#579)
+- 2026-12-02 3fc9858 Arcade challenges, Night Maze, Dirt Track, Grand Prix; firmware g161 source (#578)
+- 2026-12-02 d646498 Inventory Good Work v106 artifacts
+- 2026-12-02 ade5d54 Log Good Work v106 session
+- 2026-12-02 3275cdf Record Good Work job-link decision
+- 2026-12-02 0ef62f2 Record Good Work Site v106 release
+- 2026-12-02 991107a Handoff: challenges first, one pass; iMessage out of scope (#577)
+- 2026-12-02 2aa168a Queue arcade challenge links (#576)
+- 2026-12-02 79688a2 Restore truncated PROJECT_MEMORY history (#575)
+- 2026-12-02 ac75f83 PROJECT_MEMORY: names, arcade, g160, next games handoff (#574)
+- 2026-12-02 67a3b2a Arcade: clear Frogger goal slots, score as text above the pad, quieter matrix HUD; g160 IRAM fit (#572)
+- 2026-12-02 5243381 Index Good Work v105 source and rollback
+- 2026-12-02 6a5ca3e Log Good Work v105 dashboard release
+- 2026-12-02 63ec20d Record Good Work dashboard decision
+- 2026-12-02 6c9fbe7 Record Good Work Site v105 release
+- 2026-12-02 abffcca Arcade: retune all games, Tetris drop button, hide idle matrix box, menu-only header; firmware g160 source (#571)
+- 2026-12-02 93ef439 Inventory Good Work v104 resilience release
+- 2026-12-02 0cba0d2 Log Good Work v104 release
+- 2026-12-02 3c0b205 Record Good Work resilience requirement
+- 2026-12-02 c429d5b Record Good Work v104 live state
+- 2026-12-02 b134acd Live map defaults to the hole after the latest entered score; UDisc handles resolve to league names (#570)
+- 2026-12-02 ac36ded Record Good Work v103 account activity
+- 2026-12-02 e652cab Record Good Work v103 account activity
+- 2026-12-02 5202bab Record Good Work v103 account activity
+- 2026-12-02 94ebc24 Record Good Work v103 account activity
+- 2026-12-02 00023f4 PROJECT_MEMORY: matrix bars mitigation (#569)
+- 2026-12-02 9b15975 Good Work v102 sign-in recovery: update INVENTORY.md
+- 2026-12-02 0cb121f Good Work v102 sign-in recovery: update SESSION_LOG.md
+- 2026-12-02 ef24ebf Good Work v102 sign-in recovery: update DECISIONS.md
+- 2026-12-02 59d6bef Good Work v102 sign-in recovery: update LEDGER.md
+- 2026-12-02 ead431b PROJECT_MEMORY: refresh backlog (#568)
+- 2026-12-02 4c2bec2 PROJECT_MEMORY: recorder live (#567)
+- 2026-12-02 f524f82 Add database recorder (#566)
+- 2026-12-02 66fa255 PROJECT_MEMORY: database freeze root cause attempt (#565)
+- 2026-12-02 f0ef287 Memory: Cloudflare request overrun, migration paused (#564)
+- 2026-12-02 20f0283 Memory: Supabase two-project usage review (#563)
+- 2026-12-02 5969b7d Memory: disk IO findings and durable load fix (#562)
+- 2026-12-02 a6889d1 Memory: print, Tags, first-load fixes and database outage 2026-12-02 (#561)
+- 2026-12-02 4a57693 Tags link opens the Tags tab; name picker falls back to saved league copy (#560)
+- 2026-12-02 313fab2 Memory: Stats rebuild 2026-12-02 (#559)
+- 2026-12-02 b4de9e5 Stats: one sortable table per tab, far less on screen (#558)
+- 2026-12-02 d676342 Memory: Stats redesign 2026-12-02 (#557)
+- 2026-12-02 6d80495 Stats: keep the marker hbnf-edge requires to serve hbmore.js (#556)
+- 2026-12-02 5de1a54 Stats page: season first, visual charts, every round and value links to its view (#555)
+- 2026-12-02 d5bc430 Home tab: no dead duplicate map after leaving Live (#554)
+- 2026-12-02 c496cde PROJECT_MEMORY: player window clipping fix (#553)
+- 2026-12-02 fad322c Player window: sections keep their height, so round summary values show (#552)
+- 2026-12-02 2f5d376 PROJECT_MEMORY: Live tab, tray, hole length (#551)
+- 2026-12-02 821d0d2 Show the selected hole's length on the map line (#549)
+- 2026-12-02 a358504 Home Live tab for live rounds; Cart tray holds cart controls only (#548)
+- 2026-12-02 20467c0 Memory: 2026-12-02 live casual round and full-width home (#547)
+- 2026-12-02 1c4b707 Home: no reserved column for the Cart tray; show a live casual round (Start on Cart) (#546)
+- 2026-12-02 7fb9309 Memory: 2026-12-02 phone fixes and Start on Cart v2 (#545)
+- 2026-12-02 2c319ff Phone cart tray on right edge, remove legacy scorecard links and home Layout button, record edge browser-display patch (#544)
+- 2026-12-02 20f1b06 PROJECT_MEMORY: handoff 2026-12-02 (#543)
+- 2026-12-02 61839fb Tag number on home icon; readable player stats (#542)
+- 2026-12-01 60d61ad Player rounds as rows with hole results; replace Best round (strokes) with Birdies per round; hide Cart handle under windows (#541)
+- 2026-12-01 4ece1f8 Icon menu, compact menu, home Stats and Tags buttons (#540)
+- 2026-12-01 0bef265 Cart tray closes on an outside tap (#539)
+- 2026-12-01 f887574 PROJECT_MEMORY: home restored, Sites menu rebuilt (#538)
+- 2026-12-01 74e1452 Sites menu above the Cart handle (#537)
+- 2026-12-01 0aff4a9 Restore established home design; rebuild Sites menu in the same visual language; larger header identity line (#536)
+- 2026-12-01 6233a1b PROJECT_MEMORY: home redesign, Cart tray, Opal framing fix (#535)
+- 2026-12-01 ae65658 Home redesign, Cart pull-out tray, live board on home, framed cart sizing (#534)
+- 2026-12-01 0194890 PROJECT_MEMORY: handoff, drawer framing defect (#533)
+- 2026-12-01 6ea5f72 PROJECT_MEMORY: cart drawer shipped, relay fix (#532)
+- 2026-12-01 2874c1b Cart drawer above the name pill (#531)
+- 2026-12-01 c5a5036 Cart drawer behind an edge tab; drop Cart from Sites; one cart controls page; relay patch note (#530)
+- 2026-12-01 ee258b8 Log Sites menu deploy (#529)
+- 2026-12-01 a85db7b Sites menu: two grouped families on HBNF and cart hosts (#528)
+- 2026-12-01 3c5b2bf Record 2026-12-01 releases; guard mocks answer credentialed requests (#527)
+- 2026-12-01 ad23f85 Shared player profile, arcade pick/add/guest, Sites menu on every page, arcade icons (#526)
+- 2026-12-01 2167e47 PROJECT_MEMORY: handoff, tie work closed, next-chat task list (#525)
+- 2026-12-01 79b941b PROJECT_MEMORY: historical tiebreak winners 1/20 and 3/3 (#524)
+- 2026-12-01 72ec39a Record historical tiebreak winners: 1/20 Andrew+Matt, 3/3 Ben+Dylan; one winner per round in HBSeason and HBStats (#523)
+- 2026-12-01 c23fce1 PROJECT_MEMORY: fix Good Work entry formatting
+- 2026-12-01 73de442 PROJECT_MEMORY: Good Work v89 search quality
+- 2026-12-01 32ad3f5 PROJECT_MEMORY: tiebreak 1st-place rule (#520)
+- 2026-12-01 ef9a1d6 HBStats: recorded tiebreak winner is the round winner (one win, one payout); other tied teams place 2nd (#519)
+- 2026-12-01 2a7148a Recorded tiebreak winner takes 1st; other tied teams become 2nd (#518)
+- 2026-12-01 f91637e PROJECT_MEMORY: tie labels (#517)
+- 2026-12-01 f777bbc Show ties (T1, T3) in every ranked list; HBSeason sets tie flags (#516)
+- 2026-12-01 ad693af Document Good Work v88 release
+- 2026-12-01 e09c7c3 Record Good Work v87 iPad icon fix
+- 2026-12-01 ae85245 Record Good Work v87 iPad icon fix
+- 2026-12-01 9518a01 Record Good Work v87 iPad icon fix
+- 2026-12-01 c1846ff Record Good Work v87 iPad icon fix
+- 2026-12-01 a122ec5 Record Good Work v85 release and findings
+- 2026-12-01 307d18e Record Good Work v85 release and findings
+- 2026-12-01 6204a6b Record Good Work v85 release and findings
+- 2026-12-01 d2cb0a9 Record Good Work v85 release and findings
+- 2026-12-01 d480049 PROJECT_MEMORY: DB outage runbook, edge proxy source, handoff and inventory for 2026-12-01 (#514)
+- 2026-12-01 19aa5f0 Close Layout Builder lane; refresh handoff (#513)
+- 2026-12-01 83fb916 PROJECT_MEMORY: season standings single source (#512)
+- 2026-12-01 8ea4f4f HBSeason: single shared season standings module; hbstats delegates (#511)
+- 2026-12-01 22bfe8a PROJECT_MEMORY: DB permanence and standings alignment final state (#510)
+- 2026-12-01 fcd499f Route shared Supabase reads through hbnf-edge cached proxy (/_sb/) (#509)
+- 2026-12-01 55dd8e2 PROJECT_MEMORY: LR season page aligned, parallel implementations finding (#508)
+- 2026-12-01 308d70f Record repeat prompt, plain numbers, one-tap Apply; extend regressions (#507)
+- 2026-12-01 ec8b89b Season minimum is 40% of rounds (#506)
+- 2026-12-01 712c5f3 Docs: Glow standings by average to par (ledger, decision, edge patch source) (#505)
+- 2026-12-01 1dbd2e1 Stats: season standings by average vs par with minimum rounds (#504)
+- 2026-12-01 7e2c61f Record Details pop-up redesign; update regressions (#503)
+- 2026-12-01 cad96f5 Record plain-language rule; update studio regressions (#502)
+- 2026-12-01 d21d9a1 Record Layout Builder guided hierarchy; update studio regressions (#501)
+- 2026-12-01 64340a9 Record auto build reuse and recency rules (#500)
+- 2026-12-01 465cfdc Record Layout Builder auto build rules and release; extend studio regressions (#499)
+- 2026-12-01 9c0cba0 Record home Stats merge, tag icons and map fixes; avatar test knows location (#498)
+- 2026-12-01 45f5fb2 Stats labels and logo order: record edge CSS, no logo 404 on the public site, guard allows unreachable cart (#497)
+- 2026-12-01 0305ba4 Home Stats takes /standings and /live; tag numbers in player icons; home map fixes (#496)
+- 2026-12-01 abe4c46 Layout Builder overhaul: guard updates and record (#495)
+- 2026-12-01 db80efa Record removal of old Glow/Skins links (hbnf-edge a35858b4) (#494)
+- 2026-12-01 efbc03b Arcade: Mission Control, Round and Site buttons; title returns to games (#493)
+- 2026-12-01 8c5a31d Move phone arcade to arcade.hbnightflyers.com (#492)
+- 2026-12-01 0ab7294 Record phone arcade and personalization; trim name line to fit (#491)
+- 2026-12-01 1f7a83e Record verified offline Stats and merge handoff (#490)
+- 2026-12-01 7b0e880 Phone arcade (cart games on own device) and view-only personalization (#489)
+- 2026-12-01 6c3c0c1 Offline Stats loads the Opal's own board.js; reject redirect pages (#488)
+- 2026-12-01 4d0cfbe Record Stats publish and Opal rollback (#487)
+- 2026-12-01 bc0a99f Offline Stats shows the public Stats page itself (saved copy on the Opal); remove local.html (#486)
+- 2026-12-01 5eebf9e Handoff 2026-12-01: Alejandro rename, open items (#485)
+- 2026-12-01 89de99e Finish HBNF unification and iPhone fixes (#484)
+- 2026-11-30 a58ce88 Document D&U stencil fixture design recommendation (#483)
+- 2026-11-30 1d5061d Matrix g159: layer stage frame-rate fix; PROJECT_MEMORY g132-g159 (#482)
+- 2026-11-30 adba4b2 One shared hole map, one league name resolver, drift check (#481)
+- 2026-11-30 4e5c832 PROJECT_MEMORY: unification rule, map pan, Players tiles (#480)
+- 2026-11-30 1fd59b0 PROJECT_MEMORY: removed router-address redirect from hbnf-cart-remote (#479)
+- 2026-11-30 5990fb6 Mission Control phone round view (v118) and Start on Cart over internet (#478)
+- 2026-11-30 0df08b6 Start on Cart: open the control address (#477)
+- 2026-11-30 97e14fa docs: Start on Cart status (#476)
+- 2026-11-30 f8d9d5b Mission Control: start a UDisc round from the iPhone share menu (#475)
+- 2026-11-30 d2fa110 PROJECT_MEMORY: g156-g158 log, bar root-cause correction, handoff (#474)
+- 2026-11-30 594f03a Log g148-g155 matrix layer aspects and edge-bar fix (#473)
+- 2026-11-30 a4260b8 Log g147 rejection and g148 layer aspects build (#472)
+- 2026-11-30 990f90a memory: g147 (#471)
+- 2026-11-30 978c6d0 memory: g144-g146 (#470)
+- 2026-11-30 22c444d memory: g131-g143 ledger, decisions, session log (#469)
+- 2026-11-30 ab9cd99 notes: g133-g140 matrix fluidity work (#468)
+- 2026-11-30 cfbe9c4 notes: g132 matrix look-change smoothing (#467)
+- 2026-11-30 75bb0a7 PROJECT_MEMORY: matrix g131 (#466)
+- 2026-11-30 70f8b25 PROJECT_MEMORY: matrix g128 smooth layers (#465)
+- 2026-11-30 3e428b5 PROJECT_MEMORY: matrix g126-g127 (#464)
+- 2026-11-30 24b9b1c PROJECT_MEMORY: matrix g123-g125 (#463)
+- 2026-11-30 1a93dda PROJECT_MEMORY: matrix g124 vocal gate (#462)
+- 2026-11-30 709de3d PROJECT_MEMORY: 2026-11-30 evidence refresh run (#461)
+- 2026-11-30 f423abe PROJECT_MEMORY: g123 live acoustic result (#460)
+- 2026-11-30 a7c934d PROJECT_MEMORY: matrix g123 (kernel cost, part churn) (#459)
+- 2026-11-30 5a9304a Matrix layers g122g: heap/503 root-cause fix, analysis on core 0, sources and PROJECT_MEMORY (#458)
+- 2026-11-30 447cefb PROJECT_MEMORY: LR UDisc re-verification 2026-11-30 (#457)
+- 2026-11-29 c5466bd Opal holedata v6 (alias-merged stats); PROJECT_MEMORY for alias fix (#456)
+- 2026-11-29 54f85e3 Pipeline: apply owner pad/basket merges (aliases.json) so merged places share one hole id (#455)
+- 2026-11-29 d918b0f Handoff: target positions lane (#454)
+- 2026-11-29 2e4e43a Glow pipeline: active basket positions and position-weighted stats (incl. per player) (#453)
+- 2026-11-29 1946224 PROJECT_MEMORY: holes page stats (#451)
+- 2026-11-29 c6fc0a4 PROJECT_MEMORY: Matrix layered response and song-part plan (owner requirement 2026-11-29) (#450)
+- 2026-11-29 ec001c1 PROJECT_MEMORY: v59 to v61 (#449)
+- 2026-11-29 60e5723 Opal holedata v5 with position-weighted stats, guard scroller fix, docs (#448)
+- 2026-11-29 0d9954a PROJECT_MEMORY: v58 positions, cron removed (#447)
+- 2026-11-29 7c1545d PROJECT_MEMORY: positions v56/v57 update (#446)
+- 2026-11-29 c093e52 Merge pull request #445 from oookkkaaayyy/memory/du-photo-inspection-requirement-20261129
+- 2026-11-29 85a1080 Record photo inspection and clarification requirement
+- 2026-11-29 8e118b3 Memory: target positions per hole, round-time positions, sync worker (#444)
+- 2026-11-29 620793d Merge pull request #443 from oookkkaaayyy/memory/du-retract-solid-carrier-pegs-20261129
+- 2026-11-29 25ede32 Retract incomplete locator peg guidance for solid carrier
+- 2026-11-29 06e986d Merge pull request #442 from oookkkaaayyy/memory/du-center-registration-correction-20261129
+- 2026-11-29 ed22956 Record centered-disc prerequisite and stencil registration gap
+- 2026-11-29 f1b952c Document builder v53 text containment (PR 406)
+- 2026-11-29 ea8f82c Index Good Work search UX change
+- 2026-11-29 8a2949d Log Good Work search UX release v84
+- 2026-11-29 afee653 Record Good Work search UX requirements
+- 2026-11-29 6defc97 Record Good Work search UX release v84
+- 2026-11-29 b991f47 Index Good Work onboarding changes
+- 2026-11-29 dd3e2c6 Log Good Work onboarding release v83
+- 2026-11-29 d78b92d Record Good Work first-use flow
+- 2026-11-29 6dc212d Record Good Work onboarding release v83
+- 2026-11-29 a2782b2 Document builder v50 to v52 (PRs 403 to 405)
+- 2026-11-29 3b339f7 Document builder full-screen edit (PR 402, v49)
+- 2026-11-29 37bf695 Index Good Work Site icon assets
+- 2026-11-29 20c4407 Log Good Work icon release v82
+- 2026-11-29 298ef7c Record Good Work icon decision
+- 2026-11-29 4315f76 Record Good Work icon release v82
+- 2026-11-29 0344ea6 Document Layout Builder map shell and print work
+- 2026-11-29 029c3eb Merge pull request #441 from oookkkaaayyy/memory/du-hinged-carrier-installed-20261129
+- 2026-11-29 525271c Record installed hinged stencil carrier on record player
+- 2026-11-29 a5451ff Document pull tag restricted to Glow rounds
+- 2026-11-29 723732e PROJECT_MEMORY: PERMISSIONS.md boot checklist and 2026-11-29 log (#440)
+- 2026-11-29 05914b4 Inventory Good Work v81 release and migration
+- 2026-11-29 d5742ce Log Good Work v81 audit and release
+- 2026-11-29 fc55396 Record Good Work invitation and build safety decisions
+- 2026-11-29 4c55785 Good Work v81 production and audit state
+- 2026-11-29 5168add PROJECT_MEMORY: live guard sweep and 40px tap targets (#439)
+- 2026-11-29 6eb34b0 PROJECT_MEMORY: Browser Cache TTL change, layout guard CI cause (#438)
+- 2026-11-29 c126ef9 PROJECT_MEMORY: portrait iPad dashboard, live score age, review results (#437)
+- 2026-11-29 c6ea131 PROJECT_MEMORY: nav grid on /standings and /live, review results (#436)
+- 2026-11-29 96eba78 docs: record Good Work rollback version ID
+- 2026-11-29 bc122c8 docs: correct Good Work release inventory
+- 2026-11-29 4c63926 docs: record Good Work v76 profile repair
+- 2026-11-29 7ddba46 docs: record Good Work v76 profile repair
+- 2026-11-29 e535724 docs: record Good Work v76 profile repair
+- 2026-11-29 d9e65a2 docs: record Good Work v76 profile repair
+- 2026-11-29 5e0c754 PROJECT_MEMORY: cart stats page now routes to the public Stats view (#435)
+- 2026-11-29 1383b73 PROJECT_MEMORY: map-card flash fix, layout builder toolbar reflow, stats avatars (#434)
+- 2026-11-29 fef66dd PROJECT_MEMORY: phone profile Overview fills the screen (#433)
+- 2026-11-29 ebd9542 PROJECT_MEMORY: phone alignment, flash and top-shift fixes (#432)
+- 2026-11-29 1bbcf39 PROJECT_MEMORY: Lane B iPhone dashboard, Stats detail popups, compact profile (#431)
+- 2026-11-29 6ca9976 Document league stats and par fix\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VUXCiCoAduXdT7VaLYknwZ (#430)
+- 2026-11-29 fed51d5 Document older Safari compatibility and Stats cards\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VUXCiCoAduXdT7VaLYknwZ (#429)
+- 2026-11-29 80cb595 Document banner centering\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VUXCiCoAduXdT7VaLYknwZ (#428)
+- 2026-11-29 a7f8026 Document expanded chip fix\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VUXCiCoAduXdT7VaLYknwZ (#427)
+- 2026-11-29 281f77b Document Lane B polish deploy\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VUXCiCoAduXdT7VaLYknwZ (#426)
+- 2026-11-29 dc655ec Record Good Work Site v70 release (#425)
+- 2026-11-29 25276c6 Document Lane B dashboard layout deploy\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VUXCiCoAduXdT7VaLYknwZ (#424)
+- 2026-11-29 bd1a41a Document Lane B redesign deploy\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VUXCiCoAduXdT7VaLYknwZ (#423)
+- 2026-11-29 926763d Lane B: log staged HBNF redesign (not deployed) (#422)
+- 2026-11-29 64ec5c2 hblive: final gate fixes for large text (Bag Tags table, cart label fit) (#421)
+- 2026-11-29 abcbe7c Lane C: light guide regression checks, route rule, LANE_C record (#420)
+- 2026-11-29 ecd68d7 docs: Lane B hbnf-edge version 5a80b63a deployed (#419)
+- 2026-11-29 a2a08e3 PROJECT_MEMORY: Lane C LR log, PR 390 and cleanup (#418)
+- 2026-11-29 6ae9ac3 docs: Lane B edge version staged, not deployed (#417)
+- 2026-11-29 3c2ae8a docs: Lane B live reconcile finding, deploy of live-snapshot not safe (#416)
+- 2026-11-29 3dd0be9 PROJECT_MEMORY: Lane C LR log, PR 389 and final state (#415)
+- 2026-11-29 3009e39 docs: Lane B ledger, decisions and session log entries (pending fold) (#414)
+- 2026-11-29 00a0543 PROJECT_MEMORY: Lane C Local Roots audit log 2026-11-29 (#413)
+- 2026-11-29 028ee27 docs: Lane B hblive closeout (PR 410 merged, full guard green) (#412)
+- 2026-11-29 a98cbfd docs: fold MC v117 deploy into LEDGER, SESSION_LOG, DECISIONS (#411)
+- 2026-11-29 2abf103 Layout guard: hblive heading line-height and iOS 12 inset fallbacks (#410)
+- 2026-11-29 c13e758 Cart ambient mode: g120 final (temporal smoothing, smoothstep look crossfade, verified handoff)
+- 2026-11-29 7ed04c0 Cart ambient mode: g116 current (24 s rotation across all 28 looks, per-look speed table, softer pulses)
+- 2026-11-29 d77fcbd docs: MC v117 Opal deploy, PR 364 live test, layout guard results (#409)
+- 2026-11-29 e41d0c6 Cart ambient mode: g113 is current (calm virtual music, no beat reactions, no sparkle)
+- 2026-11-29 fc3db59 Cart ambient mode: current state g110 (virtual calm music), Opal footprint, rollback
+- 2026-11-29 fac2413 Align Good Work migration records
+- 2026-11-29 0265d39 Align Good Work migration records
+- 2026-11-29 994d5b8 Align Good Work migration records
+- 2026-11-29 cc4e7b2 Record Good Work invite regression check
+- 2026-11-29 166c7d6 Record Good Work invite regression check
+- 2026-11-29 c72c223 Record Good Work invite regression check
+- 2026-11-29 7f02411 Record Good Work invite regression check
+- 2026-11-29 1ad9acd Record Good Work invite validation fix
+- 2026-11-29 ae43302 Record Good Work invite validation fix
+- 2026-11-29 b49ee5d Record Good Work invite validation fix
+- 2026-11-29 d6fac11 Record Good Work invite validation fix
+- 2026-11-29 412f508 PROJECT_MEMORY: v117 merged, Layout Builder v41 live
+- 2026-11-29 f73f4fd Finalize Good Work audit records
+- 2026-11-29 be10462 Finalize Good Work audit records
+- 2026-11-29 6642471 Finalize Good Work audit records
+- 2026-11-29 d1bb918 Finalize Good Work audit records
+- 2026-11-29 9078f96 Record Good Work release artifacts
+- 2026-11-29 84aa55c Log Good Work final audit
+- 2026-11-29 ab24565 Record Good Work final decisions
+- 2026-11-29 593c71d Record Good Work final review
+- 2026-11-29 2e8ed83 MC v117: round start guard (PR 364 port) + round map popup audit fixes (#404)
+- 2026-11-29 1f095ec Cart g105: self-driven ambient flow for quiet room (PROJECT_MEMORY)
+- 2026-11-29 0cdd80f Document heat-activated hook backing for no-sew LR patches (#408)
+- 2026-11-29 132fac0 PROJECT_MEMORY: guard now every minute and tested; g104 quiet-room floor (2026-11-29)
+- 2026-11-29 8265492 PROJECT_MEMORY: matrix layout loss, restore, and Opal guard (2026-11-29)
+- 2026-11-29 42cc46b Record Local Roots no-sew patch priority and limits (#407)
+- 2026-11-29 901eec2 Record unbuilt Local Roots muslin patch conversion guide (#406)
+- 2026-11-29 137138a Record confirmed 15x15 borrowed heat press for LR flags (#405)
+- 2026-11-28 3056266 Record Good Work v64 and search budget hardening
+- 2026-11-28 8d4349b Inventory Good Work Site v62 release
+- 2026-11-28 5747f18 Log Good Work Site v62 production review
+- 2026-11-28 8b579e4 Record Good Work review authorization
+- 2026-11-28 7652746 Record Good Work Site v62 review
+- 2026-11-28 5f0d45d Record Good Work Site v60 release
+- 2026-11-28 cfa3cb6 PROJECT_MEMORY: record Good Work v59 release and D&U checks
+- 2026-11-28 31d3e36 PROJECT_MEMORY: fold 2026-11-28 work into LEDGER, DECISIONS, SESSION_LOG, INVENTORY; refresh NEXT_SESSION; drop START_HERE pointer
+- 2026-11-28 8a12788 PROJECT_MEMORY: Layout Builder v40 historical rounds need no name
+- 2026-11-28 eda9c01 PROJECT_MEMORY: log HBNF search_path fix and advisor review (2026-11-28)
+- 2026-11-28 13ae956 PROJECT_MEMORY: Cloudflare redirect for hbnf-cart.html added (owner approved)
+- 2026-11-28 91270f3 PROJECT_MEMORY: live audit of LEDGER OPEN items 2026-11-28 (profile popups, maps, Supabase health, cart all off)
+- 2026-11-28 99cbfd1 PROJECT_MEMORY: HBNF Good Work cleanup done (owner approved 2026-11-28)
+- 2026-11-28 f890626 PROJECT_MEMORY: Good Work live on D&U (site v53), HBNF digest disabled
+- 2026-11-28 62cf0bd PROJECT_MEMORY: Opal poll backoff deployed, HBNF digest job 15 disabled
+- 2026-11-28 09af648 Log Good Work Site v53 release
+- 2026-11-28 372855e Inventory Good Work Site v53 release
+- 2026-11-28 ebd78af Record Good Work D&U release authorization
+- 2026-11-28 b57cb40 Record Good Work Site v53 D&U release
+- 2026-11-28 5bd6e3f PROJECT_MEMORY: START_HERE pointer to 2026-11-28 Good Work migration and usage audit notes
+- 2026-11-28 de9c7e8 Record Good Work D&U release
+- 2026-11-28 799fa04 Log Good Work release
+- 2026-11-28 39d7464 Record Good Work release decision
+- 2026-11-28 7c18bff Index Good Work release artifacts
+- 2026-11-28 318c33f Record Good Work D&U release state
+- 2026-11-28 9f9899c PROJECT_MEMORY: Supabase usage audit 2026-11-28 (log ingestion 95%, polling sources, cron stagger)
+- 2026-11-28 4fb4068 PROJECT_MEMORY: Good Work D&U migration complete on backend (ledger, decisions, inventory, session)
+- 2026-11-28 8542bf5 PROJECT_MEMORY: Good Work migration to D&U progress
+- 2026-11-28 6fb0047 Record Good Work D&U cutover preparation (#403)
+- 2026-11-28 4100a73 PROJECT_MEMORY: HBNF DB incident, Supabase quota finding, Good Work migration decision and progress
+- 2026-11-28 39e9e7f MC v116: tap a leaderboard name on the round page and Mission Control to open the player profile (#402)
+- 2026-11-28 d62ab22 PROJECT_MEMORY: 2026-11-28 late session ledger, decisions, session log, rollback
+- 2026-11-28 94076ac MC v115: no-round landscape layout fills width; guard updates for Layout Builder merge flow (#401)
+- 2026-11-28 95cf8c8 Mission Control v114: round page, thru, header links (#400)
+- 2026-11-28 0f50438 Record 2026-11-28 Elite matrix layout loss incident and restore
+- 2026-11-28 3012bdb Mission Control v113 (#399)
+- 2026-11-28 05c84dc PROJECT_MEMORY: v112 (#398)
+- 2026-11-28 713691d v112: no status text without a round, compact Round card, no-round layouts use the space (#397)
+- 2026-11-28 3b55ade PROJECT_MEMORY: URL unification (#396)
+- 2026-11-28 6cca0f5 PROJECT_MEMORY: v111 (#395)
+- 2026-11-28 e8a9c85 Mission Control v111 (#394)
+- 2026-11-28 918c2dd PROJECT_MEMORY: v110, control redirect (#393)
+- 2026-11-28 aeeca9b Mission Control v110: compact colors, Round widens during a round, Layout link to Layout Builder (#392)
+- 2026-11-28 bcd1213 PROJECT_MEMORY: v106-v108, certificate (#391)
+- 2026-11-28 5c82a37 Mission Control v108: six distinct colors, Arcade page stays on http (#390)
+- 2026-11-28 9c5042a Mission Control v106: full-screen map as body-level popup, larger hole chips, relay Arcade pill when cart reachable (#389)
+- 2026-11-28 82e700b Mission Control v105: use exact spot option when a throw point snaps (#387)
+- 2026-11-28 0b33f22 PROJECT_MEMORY: v104 (#386)
+- 2026-11-28 78676f3 Mission Control v104: working throw from/to pick, full-screen map, pick banner at bottom, stats label and profile heading (#385)
+- 2026-11-28 cd76480 PROJECT_MEMORY: v103 location and suggestions (#384)
+- 2026-11-28 196ca59 Mission Control v103: location marker, bull's-eye, long-press suggestions (#383)
+- 2026-11-27 2218881 PROJECT_MEMORY: v102 pathways, relay sync script (#382)
+- 2026-11-27 63a3185 Mission Control: one view for everyone, guest page retired, Join sheet, stats tag-number icons, v102 (#381)
+- 2026-11-27 c4e05d1 PROJECT_MEMORY: v100 (#380)
+- 2026-11-27 9183f41 Mission Control v100: UV card, hole names, difficulty rank, zoom to hole, layout link (#379)
+- 2026-11-27 1ff9780 PROJECT_MEMORY: v99 MC deploy and g103 firmware (#378)
+- 2026-11-27 5a08500 Mission Control: Leaflet satellite hole map mirroring Layout Builder, hole details, uniform label sizes, plain Round title (#377)
+
+## hbnf-site merged PRs
+- 2026-12-12T04:59 #854 Throw Analysis: re-investigate hand-detection side bug
+- 2026-12-12T04:55 #853 LEDGER fixup: Phase D PR #852 merged status
+- 2026-12-12T04:54 #852 Throw Analysis Phase D: threshold sourcing audit
+- 2026-12-12T04:45 #851 Throw Analysis Phase E batch 2: 16 clips, r=0.812; side-detection finding
+- 2026-12-11T22:46 #850 Throw Analysis Phase E: first real external validation (r=0.909)
+- 2026-12-11T22:11 #849 Throw Analysis Phase C: fix powerPocket missing approximate2D flag
+- 2026-12-11T22:06 #848 Throw Analysis: pull real TechDisc account history, resolve Phase B blocker
+- 2026-12-11T21:42 #847 Throw Analysis: directly check public TechDisc/social footage claims
+- 2026-12-11T21:28 #846 Throw Analysis: correct ground-truth framing with real public dataset (AthletePose3D)
+- 2026-12-11T21:24 #845 PhoneLive: fix 3 root causes behind mic-pipeline fuzz/kill/warp
+- 2026-12-11T10:10 #844 Throw Analysis Phase B: garage TechDisc/pose correlation fixed
+- 2026-12-11T10:08 #842 PhoneLive handoff: owner-tested failure, architecture correction, fresh-chat prep
+- 2026-12-11T10:03 #841 Throw Analysis: v1.0 vision/roadmap reset grounded in real research
+- 2026-12-11T09:10 #840 Document: corrupt Xcode cache + unset signing team fixed, build 1211-02 running
+- 2026-12-11T08:54 #837 Fix Bluetooth/mic buffer contention; fix stale LEDGER cap
+- 2026-12-11T08:54 #839 PROJECT_MEMORY: refresh stale Throw row in WHERE_THINGS_ARE.md
+- 2026-12-11T08:53 #838 PROJECT_MEMORY: catch up INVENTORY.md for Throw PRs #776, #830-#836
+- 2026-12-11T08:52 #836 Throw: regression test for reviewPose setup wiring to 3D checks
+- 2026-12-11T08:50 #835 Throw: render the 4 new 3D-only checks in the human-review HTML
+- 2026-12-11T08:48 #834 Throw: add v0.7 README section documenting all 6 real 3D checks
+- 2026-12-11T08:46 #833 Throw: validate new checks against real ground-truthed clips (log only)
+- 2026-12-11T08:39 #832 Throw: x-step crossover geometry + head-stability checks
+- 2026-12-11T08:36 #831 Fix routeChange grace-period timing, add visible build tag
+- 2026-12-11T08:15 #830 Throw: kinetic-chain sequencing + brace/plant timing (real joint math)
+- 2026-12-11T06:30 #829 LEDGER: note PR #828 merged and installed
+- 2026-12-11T06:27 #828 Add background audio mode so mic mode survives backgrounding
+- 2026-12-11T04:52 #827 Fix mic-mode self-stop on own routeChange + Spotify pause
+- 2026-12-11T02:21 #825 Log first ground-truth check of peakWristSpeedRelease3D()
+- 2026-12-11T00:56 #824 Add real HPSS harmonic/percussive separation + extend native pitch-angle mapping to 3 more scenes
+- 2026-12-10T23:51 #823 Add long-window pitch refinement and clip detection
+- 2026-12-10T23:29 #822 Add .mosaic and .kepler scenes, reach 20-scene historical baseline
+- 2026-12-10T22:56 #821 Add .branch and .moire scenes + genuine downbeat-pulse signal (18 scenes)
+- 2026-12-10T07:19 #820 Document UV reliability bug and Opal-plan rejection
+- 2026-12-10T07:08 #819 SP803E firmware check + Opal self-update safety plan (v2)
+- 2026-12-10T07:02 #817 Add peakWristSpeedRelease3D() real function + unit tests
+- 2026-12-10T06:54 #816 Cart: extend real structural dynamism to the 8 scenes README didn't name
+- 2026-12-10T06:52 #815 Remote OTA extended to GameBridge; watchdog threshold bug fixed (v2)
+- 2026-12-10T06:47 #813 Record real human-review demo render and release-detection gap
+- 2026-12-10T06:43 #812 Cart: replace ribbon's weak offset-split with a harmonograph/Lissajous divergence
+- 2026-12-10T06:41 #811 Log first confirmed real Xcode compile of ThrowCaptureApp.swift
+- 2026-12-10T06:34 #810 Cart: recover Elite pause build base, candidate links clean
+- 2026-12-10T06:31 #808 Confirm throw-analysis y=vertical axis convention on second real clip
+- 2026-12-10T06:27 #807 Cart: extend structural-split research to cells, ribbon, aurora
+- 2026-12-10T06:22 #806 Cart: implement vortex divide/rejoin/reverse, retune split ramp
+- 2026-12-10T06:19 #805 Cart: agent watchdog cron installed (Andrew approved)
+
+## local-roots merged PRs (public repo)
+- 2026-12-12T02:17 #467 Fix drag-grip icon size/style in Layout Builder
+- 2026-12-12T02:14 #466 Add Quick Round to Layout Builder
+- 2026-12-09T08:18 #465 Layout Builder: drag handle to reorder holes
+- 2026-12-09T01:16 #464 Layout Builder: force one card to start on hole 1 (2+ cards)
+- 2026-12-09T00:21 #462 Layout Builder: bump studio.js cache-bust version
+- 2026-12-09T00:14 #461 Layout Builder: fix print button not working on iPad/iOS
+- 2026-12-05T06:09 #459 Owner dashboard: daily visits in own request with retry
+- 2026-12-05T02:38 #458 Owner dashboard: term definitions
+- 2026-12-05T01:16 #457 Owner dashboard: owner-free data, actionable alerts, top pages
+- 2026-12-04T23:15 #456 Owner dashboard: polish
+- 2026-12-04T22:45 #455 Owner dashboard: visits only
+- 2026-12-04T22:28 #454 Owner dashboard: unique visitors, admin menu, admin icon path
+- 2026-12-04T21:53 #453 Admin header: one scrollable row on phones, dashboard controls on one line
+- 2026-12-04T21:27 #452 Dashboard: daily visits chart, site drill-down, interactive rows everywhere
+- 2026-12-04T21:24 #451 Dashboard install: drop the manifest icon list so iOS uses apple-touch-icon
+- 2026-12-04T20:40 #450 Dashboard install: PNG-only manifest icons and trailing-slash scope
+- 2026-12-04T20:30 #449 Home Screen icons: link the approved PNG by URL, not as a data URL
+- 2026-12-04T20:05 #448 Trailing slash route metadata
+- 2026-12-04T19:59 #447 Admin dashboard icon and favicon
+- 2026-12-04T18:06 #446 Dashboard reorganization and owner-excluded stats
+- 2026-12-04T09:53 #445 Header, controls and caret sizing
+- 2026-12-04T07:51 #444 Owner dashboard: larger on big screens
+- 2026-12-04T07:46 #443 Owner dashboard: natural scaling
+- 2026-12-04T07:40 #442 Owner dashboard: scale to screen
+- 2026-12-04T05:18 #441 Owner dashboard in /admin
+- 2026-12-02T11:50 #440 Layout Builder printing: one-page sheets, no print popup, 2-person guide fills the page
+- 2026-12-02T09:09 #439 Layout Builder: hole length on the map line
+- 2026-12-02T04:49 #438 Printable documents sit above the shared name prompt
+- 2026-12-02T04:43 #437 Layout Builder: light guides, players' sheet, Print and Back
+- 2026-12-02T04:34 #436 Local Roots icons, shared profile and Sites menu
+- 2026-12-02T01:00 #435 Layout builder v86: normal layout definition
+- 2026-12-02T00:48 #434 Layout builder: early-round parking and lateral avoidance (v85)
+- 2026-12-01T22:32 #433 HBNF season page: standings from the shared HBSeason module
+- 2026-12-01T21:55 #432 HBNF season page: mirror home page round building
+- 2026-12-01T21:53 #431 HBNF season page reads through hbnf-edge cached proxy
+- 2026-12-01T21:21 #430 HBNF season page: 40% minimum (at least 3), 2-decimal averages
+- 2026-12-01T21:12 #429 Layout Builder: repeated holes, plain numbers, one-tap Apply
+- 2026-12-01T20:49 #428 Layout Builder: clean Details pop-up
+- 2026-12-01T20:35 #427 Layout Builder: plain main views, Details pop-up
+- 2026-12-01T20:16 #426 Layout Builder: guided hierarchy and hole mode
+- 2026-12-01T19:39 #425 Layout Builder: recency ranking
+- 2026-12-01T19:34 #424 Layout Builder: basket reuse with spacing
+- 2026-12-01T19:09 #423 Layout Builder: auto build overhaul
+- 2026-12-01T11:48 #422 Layout Builder: singular round
+- 2026-12-01T11:45 #421 Layout Builder: rebuilt workflow for new users
+- 2026-12-01T08:02 #420 Layout Builder uses the shared hole map; editing is a layer
+- 2026-11-30T07:34 #419 Merge alias pads into canonical holes (fix wrong last-used and stats)
+- 2026-11-30T07:07 #418 Holes page: position-weighted player to-par
+- 2026-11-30T06:59 #417 Holes page: position-weighted stats
