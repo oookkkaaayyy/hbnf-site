@@ -2,6 +2,43 @@
 // Xcode compiles the exact package source files directly; no package resolver or network code.
 import SwiftUI
 import AVFoundation
+import Network
+
+// 2026-12-12: the real on-course integration target - send HBF1Feed.encode()
+// packets to the Matrix's existing external audio feed (UDP port 21400,
+// mc_v3/firmware_g165_pause/source/g165.cpp hbnfFeedPoll), which already
+// renders its own 28 kernels from this feed with a 1.5s fallback to its own
+// mic. This replaces the fragile "phone screen stays open and renders" path
+// as the thing actually relied on during a round; the on-screen preview
+// (PreviewScreen below) is debug-only from here on. Fire-and-forget UDP: a
+// dropped packet just means the Matrix uses slightly staler data for one
+// tick, never a crash or a stall, and NWConnection reconnects on its own if
+// the network blips - there is deliberately no retry/backoff logic here, to
+// match the "never block the audio-analysis tick on network state" lesson
+// from this week's mic-pipeline fixes.
+private final class HBF1Sender: @unchecked Sendable {
+    private var connection: NWConnection?
+    private let queue = DispatchQueue(label: "hbnf.phone-live.feed")
+    private let host: NWEndpoint.Host
+    init(host: String) { self.host = NWEndpoint.Host(host) }
+    func start() {
+        queue.async { [self] in
+            guard connection == nil else { return }
+            let c = NWConnection(host: host, port: NWEndpoint.Port(rawValue: HBF1Feed.port)!, using: .udp)
+            c.stateUpdateHandler = { _ in } // fire-and-forget: no UI, no retry
+            c.start(queue: queue)
+            connection = c
+        }
+    }
+    func stop() { queue.async { [self] in connection?.cancel(); connection = nil } }
+    func send(bands16: [Double], volume: Double, peak: Bool) {
+        queue.async { [self] in
+            guard let c = connection else { return }
+            let packet = HBF1Feed.encode(bands16: bands16, volume: volume, peak: peak)
+            c.send(content: Data(packet), completion: .idempotent)
+        }
+    }
+}
 
 // Fixed-size newest-audio window. No audio-file writes; a contended tap drops its buffer.
 private struct PCMSnapshot:Sendable {let revision:UInt64,epoch:UInt64,endSample:Int64,samples:[Float],receivedAt:TimeInterval}
@@ -46,10 +83,13 @@ private final class PreviewWorker: @unchecked Sendable {
     private var timer:DispatchSourceTimer?,lastRevision:UInt64?,lastEpoch:UInt64?,lastRender=0.0,staleSince:TimeInterval?
     private let startTime=ProcessInfo.processInfo.systemUptime
     private let input:PCMWindow?,sampleRate:Double
+    // Only real mic audio is ever sent to the Matrix - demo mode's synthetic
+    // test tone has no business reaching real hardware. nil in demo mode.
+    private let feed:HBF1Sender?
     let controls=LatestBox(Controls()),scene=LatestBox(SceneChoice.ribbon),output=LatestBox<Output?>(nil)
-    init(input:PCMWindow?,sampleRate:Double){self.input=input;self.sampleRate=sampleRate}
-    func start(){queue.async{[self] in guard timer==nil else{return};let t=DispatchSource.makeTimerSource(queue:queue);t.schedule(deadline:.now(),repeating:.milliseconds(8),leeway:.milliseconds(1));t.setEventHandler{[weak self] in self?.tick()};timer=t;t.resume()}}
-    func stop(){queue.async{[self] in timer?.cancel();timer=nil;output.store(nil)}}
+    init(input:PCMWindow?,sampleRate:Double){self.input=input;self.sampleRate=sampleRate;self.feed=input != nil ? HBF1Sender(host:"192.168.77.10") : nil}
+    func start(){queue.async{[self] in guard timer==nil else{return};feed?.start();let t=DispatchSource.makeTimerSource(queue:queue);t.schedule(deadline:.now(),repeating:.milliseconds(8),leeway:.milliseconds(1));t.setEventHandler{[weak self] in self?.tick()};timer=t;t.resume()}}
+    func stop(){queue.async{[self] in timer?.cancel();timer=nil;output.store(nil);feed?.stop()}}
     private func tick(){
         let start=ProcessInfo.processInfo.systemUptime,t=start-startTime
         let snap:PCMSnapshot
@@ -65,6 +105,15 @@ private final class PreviewWorker: @unchecked Sendable {
         let gap=lastEpoch != snap.epoch;staleSince=nil;lastRevision=snap.revision;lastEpoch=snap.epoch
         do{
             guard let f=try processor.ingest(window:snap.samples,rate:sampleRate,endSample:snap.endSample,discontinuity:gap) else{return}
+            // Send the Matrix feed on every new analysis chunk (~10ms), not
+            // gated by the 60Hz render throttle below - the on-screen preview
+            // and the real on-course feed are two independent consumers of
+            // the same analysis, and the feed should never inherit the
+            // screen's own cadence or its render-time hiccups.
+            if let feed {
+                let peak=max(f.attack.low,f.attack.mid,f.attack.high)>0.08 || f.music.active
+                feed.send(bands16:f.bands16,volume:f.music.energy,peak:peak)
+            }
             // Process each new audio block, render at most 60Hz; no frame queue.
             guard start-lastRender>=1.0/60 else{return};lastRender=start
             // Drive the renderer's own clock from f.time (endSample/rate), the same
@@ -132,7 +181,7 @@ private final class PreviewWorker: @unchecked Sendable {
             let e=AVAudioEngine();engine=e;let node=e.inputNode,format=node.outputFormat(forBus:0)
             guard format.sampleRate>0,format.channelCount>0,format.commonFormat == .pcmFormatFloat32,!format.isInterleaved else{throw CoreError.invalidSamples}
             let ring=PCMWindow();node.installTap(onBus:0,bufferSize:512,format:format){buffer,when in ring.append(buffer,when:when)};tapInstalled=true
-            e.prepare();try e.start();begin(PreviewWorker(input:ring,sampleRate:format.sampleRate),status:"Microphone · preview only")
+            e.prepare();try e.start();begin(PreviewWorker(input:ring,sampleRate:format.sampleRate),status:"Microphone · feeding Matrix + preview")
         }catch{stop(message:"Microphone unavailable: \(error.localizedDescription)")}
     }
     private func begin(_ w:PreviewWorker,status:String){worker=w;w.controls.store(controls);w.scene.store(scene);w.start();startedAt=ProcessInfo.processInfo.systemUptime;lastRevision=nil;active=true;self.status=status
@@ -196,6 +245,6 @@ private struct PreviewScreen:View {
         Slider(value:$model.controls.variation,in:0...1){Text("Variation")};Text("Variation \(Int(model.controls.variation*100))%")
         Slider(value:$model.controls.motion,in:0...1){Text("Motion")};Text("Motion \(Int(model.controls.motion*100))%")
         HStack{Text(model.bpm>0 ? "\(Int(model.bpm.rounded())) BPM estimate":"Tempo unavailable");Spacer();Text(String(format:"%.1f ms processing",model.renderMilliseconds))}.font(.caption)
-        Text("Preview only. No cart connection. Audio stays on device.").font(.caption)
+        Text("Microphone mode sends live audio features to the Matrix (192.168.77.10). This screen is a preview only; it is not required for the Matrix to react.").font(.caption)
     }.padding()}.preferredColorScheme(.dark)}
 }

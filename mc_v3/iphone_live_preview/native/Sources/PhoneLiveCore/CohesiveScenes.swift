@@ -890,10 +890,17 @@ public struct StreamMusic: Sendable {
     // let the picture's own poll jitter show up as inconsistent, or even
     // seemingly-early, visual response.
     public let time: Double
+    // 2026-12-12: the real, measured 16-band spectrum from the most recent
+    // slow-path refresh (see AudioFeatures.bands16), for the Matrix firmware's
+    // external HBF1 feed (HBF1Feed.encode) - the actual on-course integration
+    // target, not the on-screen scenes. Holds steady between refreshes, same
+    // as `music` does, rather than going to zero.
+    public let bands16: [Double]
 }
 public final class StreamMusicProcessor {
     private let analyzer=AudioAnalyzer(), reader=MusicReader(), fast=FastAttackReader()
     private var lastEnd:Int64?, lastRate:Double?, lastSlow:Double?, music:MusicFrame?
+    private var bands16=Array(repeating:0.0,count:16)
     // Second, longer-window pitch refinement. The default 2048-sample FFT's
     // bin spacing (~23Hz at 48kHz) is coarse for resolving an actual note in
     // the bass register, where adjacent semitones can sit under 20Hz apart;
@@ -908,7 +915,7 @@ public final class StreamMusicProcessor {
     private var longBuf=[Float](), lastLong:Double?
     private var longChroma:(c:[Double],b:[Double],l:[Double])?
     public init() {}
-    public func reset(){analyzer.reset();reader.reset();fast.reset();longAnalyzer.reset();lastEnd=nil;lastRate=nil;lastSlow=nil;music=nil;longBuf=[];lastLong=nil;longChroma=nil}
+    public func reset(){analyzer.reset();reader.reset();fast.reset();longAnalyzer.reset();lastEnd=nil;lastRate=nil;lastSlow=nil;music=nil;longBuf=[];lastLong=nil;longChroma=nil;bands16=Array(repeating:0,count:16)}
     public func ingest(window:[Float], rate:Double, endSample:Int64, discontinuity:Bool=false)throws->StreamMusic? {
         guard window.count==AudioAnalyzer.size,rate.isFinite,(8000...192000).contains(rate),endSample>=Int64(window.count),window.allSatisfy({$0.isFinite}) else{reset();throw CoreError.invalidSamples}
         if discontinuity || lastRate != nil && lastRate != rate {reset()}
@@ -933,11 +940,17 @@ public final class StreamMusicProcessor {
                 longChroma=(lf.chroma,lf.bassChroma,lf.leadChroma);lastLong=t
             }
             if let lc=longChroma {
-                feat=AudioFeatures(rms:feat.rms,bands:feat.bands,centroidHz:feat.centroidHz,flatness:feat.flatness,chroma:lc.c,spectralFlux:feat.spectralFlux,bassChroma:lc.b,leadChroma:lc.l,clipping:feat.clipping)
+                // Previously omitted harmonicity/bands16 here, so both silently
+                // reset to their defaults (harmonicity=1.0, bands16=all-zero) on
+                // every refresh once the long-window chroma became available
+                // (~170ms into a session) - a pre-existing bug, found while
+                // wiring bands16 through for the HBF1 feed, fixed in the same
+                // pass since it's the identical one-line omission.
+                feat=AudioFeatures(rms:feat.rms,bands:feat.bands,centroidHz:feat.centroidHz,flatness:feat.flatness,chroma:lc.c,spectralFlux:feat.spectralFlux,bassChroma:lc.b,leadChroma:lc.l,clipping:feat.clipping,harmonicity:feat.harmonicity,bands16:feat.bands16)
             }
-            music=try reader.step(feat,time:t);lastSlow=t
+            music=try reader.step(feat,time:t);lastSlow=t;bands16=feat.bands16
         }
         guard let f=music else{return nil}
-        return StreamMusic(music:f,attack:attack,slowUpdated:refresh,discontinuity:gap || discontinuity,time:t)
+        return StreamMusic(music:f,attack:attack,slowUpdated:refresh,discontinuity:gap || discontinuity,time:t,bands16:bands16)
     }
 }
