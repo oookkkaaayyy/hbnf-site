@@ -1,0 +1,731 @@
+{
+  "frames" : [
+    {
+      "frameIndex" : 0,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0
+    },
+    {
+      "frameIndex" : 4,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.03333333333333333
+    },
+    {
+      "frameIndex" : 8,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.06666666666666667
+    },
+    {
+      "frameIndex" : 12,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.1
+    },
+    {
+      "frameIndex" : 16,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.13333333333333333
+    },
+    {
+      "frameIndex" : 20,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.16666666666666666
+    },
+    {
+      "frameIndex" : 24,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.2
+    },
+    {
+      "frameIndex" : 28,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.23333333333333334
+    },
+    {
+      "frameIndex" : 32,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.26666666666666666
+    },
+    {
+      "frameIndex" : 36,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.3
+    },
+    {
+      "frameIndex" : 40,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.3333333333333333
+    },
+    {
+      "frameIndex" : 44,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.36666666666666664
+    },
+    {
+      "frameIndex" : 48,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.4
+    },
+    {
+      "frameIndex" : 52,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.43333333333333335
+    },
+    {
+      "frameIndex" : 56,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.4666666666666667
+    },
+    {
+      "frameIndex" : 60,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.5
+    },
+    {
+      "frameIndex" : 64,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.5333333333333333
+    },
+    {
+      "frameIndex" : 68,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.5666666666666667
+    },
+    {
+      "frameIndex" : 72,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.6
+    },
+    {
+      "frameIndex" : 76,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.6333333333333333
+    },
+    {
+      "frameIndex" : 80,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.6666666666666666
+    },
+    {
+      "frameIndex" : 84,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.7
+    },
+    {
+      "frameIndex" : 88,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.7333333333333333
+    },
+    {
+      "frameIndex" : 92,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.7666666666666667
+    },
+    {
+      "frameIndex" : 96,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.8
+    },
+    {
+      "frameIndex" : 100,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.8333333333333334
+    },
+    {
+      "frameIndex" : 104,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.8666666666666667
+    },
+    {
+      "frameIndex" : 108,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.9
+    },
+    {
+      "frameIndex" : 112,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.9333333333333333
+    },
+    {
+      "frameIndex" : 116,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 0.9666666666666667
+    },
+    {
+      "frameIndex" : 120,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1
+    },
+    {
+      "frameIndex" : 124,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.0333333333333334
+    },
+    {
+      "frameIndex" : 128,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.0666666666666667
+    },
+    {
+      "frameIndex" : 132,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.1
+    },
+    {
+      "frameIndex" : 136,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.1333333333333333
+    },
+    {
+      "frameIndex" : 140,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.1666666666666667
+    },
+    {
+      "frameIndex" : 144,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.2
+    },
+    {
+      "frameIndex" : 148,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.2333333333333334
+    },
+    {
+      "frameIndex" : 152,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.2666666666666666
+    },
+    {
+      "frameIndex" : 156,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.3
+    },
+    {
+      "frameIndex" : 160,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.3333333333333333
+    },
+    {
+      "frameIndex" : 164,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.3666666666666667
+    },
+    {
+      "frameIndex" : 168,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.4
+    },
+    {
+      "frameIndex" : 172,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.4333333333333333
+    },
+    {
+      "frameIndex" : 176,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.4666666666666666
+    },
+    {
+      "frameIndex" : 180,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.5
+    },
+    {
+      "frameIndex" : 184,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.5333333333333334
+    },
+    {
+      "frameIndex" : 188,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.5666666666666667
+    },
+    {
+      "frameIndex" : 192,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.6
+    },
+    {
+      "frameIndex" : 196,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.6333333333333333
+    },
+    {
+      "frameIndex" : 200,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.6666666666666667
+    },
+    {
+      "frameIndex" : 204,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.7
+    },
+    {
+      "frameIndex" : 208,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.7333333333333334
+    },
+    {
+      "frameIndex" : 212,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.7666666666666666
+    },
+    {
+      "frameIndex" : 216,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.8
+    },
+    {
+      "frameIndex" : 220,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.8333333333333333
+    },
+    {
+      "frameIndex" : 224,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.8666666666666667
+    },
+    {
+      "frameIndex" : 228,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.9
+    },
+    {
+      "frameIndex" : 232,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.9333333333333333
+    },
+    {
+      "frameIndex" : 236,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 1.9666666666666666
+    },
+    {
+      "frameIndex" : 240,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2
+    },
+    {
+      "frameIndex" : 244,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.033333333333333
+    },
+    {
+      "frameIndex" : 248,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.066666666666667
+    },
+    {
+      "frameIndex" : 252,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.1
+    },
+    {
+      "frameIndex" : 256,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.1333333333333333
+    },
+    {
+      "frameIndex" : 260,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.1666666666666665
+    },
+    {
+      "frameIndex" : 264,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.2
+    },
+    {
+      "frameIndex" : 268,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.2333333333333334
+    },
+    {
+      "frameIndex" : 272,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.2666666666666666
+    },
+    {
+      "frameIndex" : 276,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.3
+    },
+    {
+      "frameIndex" : 280,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.3333333333333335
+    },
+    {
+      "frameIndex" : 284,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.3666666666666667
+    },
+    {
+      "frameIndex" : 288,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.4
+    },
+    {
+      "frameIndex" : 292,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.433333333333333
+    },
+    {
+      "frameIndex" : 296,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.466666666666667
+    },
+    {
+      "frameIndex" : 300,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.5
+    },
+    {
+      "frameIndex" : 304,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.533333333333333
+    },
+    {
+      "frameIndex" : 308,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.566666666666667
+    },
+    {
+      "frameIndex" : 312,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.6
+    },
+    {
+      "frameIndex" : 316,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.6333333333333333
+    },
+    {
+      "frameIndex" : 320,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.6666666666666665
+    },
+    {
+      "frameIndex" : 324,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.7
+    },
+    {
+      "frameIndex" : 328,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.7333333333333334
+    },
+    {
+      "frameIndex" : 332,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.7666666666666666
+    },
+    {
+      "frameIndex" : 336,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.8
+    },
+    {
+      "frameIndex" : 340,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.8333333333333335
+    },
+    {
+      "frameIndex" : 344,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.8666666666666667
+    },
+    {
+      "frameIndex" : 348,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.9
+    },
+    {
+      "frameIndex" : 352,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.933333333333333
+    },
+    {
+      "frameIndex" : 356,
+      "joints" : {
+
+      },
+      "status" : "no-person",
+      "t" : 2.966666666666667
+    }
+  ],
+  "height" : 1080,
+  "origin" : "camera-relative-meters",
+  "requiresCompileVerification" : true,
+  "requiresIdentityReview" : true,
+  "schema" : "hbnf-vision-pose3d-v1",
+  "sourceSHA256" : "6b209d0a2a3e11ac09bb2633ba92261f37b785f16a6bf89d3d8c9171b9984d90",
+  "width" : 1920
+}

@@ -130,6 +130,21 @@ export function rotationState3D(frames3D, release) {
   // the hips and shoulders are already square to the target (rotated-through
   // early); separation that is still as large as early in the swing (or
   // larger) means the body is still side-on at release.
+  // PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): this is
+  // disc golf's analog of golf's "X-Factor". Golf literature gives real
+  // numeric X-Factor values (TPI average ~42deg; NISMAT proficient golfers
+  // 56+-6deg at top of backswing vs 36+-5deg at impact; McLean 1992 long- vs
+  // short-hitters 38deg vs 24deg) and discus throwing (Leigh & Yu, ISBS 2005)
+  // found hip-shoulder/shoulder-arm leading angles correlate with throw
+  // performance - real evidence the underlying mechanic (separation
+  // collapsing toward release = power already spent) matters for rotational
+  // throws generally. But golf's stance-rooted swing and discus's different
+  // release geometry are adjacent analogs, not disc-golf-confirmed numbers;
+  // importing them directly would repeat the baseball-overreliance mistake
+  // the roadmap flagged. Using a relative collapsed-fraction (this clip's own
+  // early-vs-release ratio) instead of an absolute degree cutoff already
+  // avoids that trap. The 0.6/0.15 fraction cutoffs below are this project's
+  // own tuning, not literature-sourced.
   const collapsedFraction = 1 - Math.abs(atRelease) / (Math.abs(atEarly) || 1e-6);
   let label = "release timing looks on-time";
   if (collapsedFraction > 0.6) label = "early release tendency (rounding; hips/shoulders already square at release)";
@@ -180,6 +195,8 @@ export function wristStability3D(frames3D, release) {
   for (let i = 1; i < earlier.length; i++) earlierDeltas.push(angleBetween(earlier[i], earlier[i - 1]));
   const baseline = earlierDeltas.reduce((a, b) => a + b, 0) / earlierDeltas.length || 1e-6;
   const ratio = maxDelta / baseline;
+  // PHASE D (2026-12-11): self-calibrating by design (this clip's own baseline),
+  // not an absolute literature cutoff. See PHASE_D_THRESHOLD_SOURCING_20261211.md.
   const label = ratio > 1.8 ? "unstable at release (possible off-axis wobble)" : "stable at release";
   return {
     status: "ok", approximate2D: false,
@@ -207,6 +224,13 @@ export function wristStability3D(frames3D, release) {
 //   wrist: peak linear speed (existing wristSpeedSeries3D for the throwing
 //     side only, not both sides, since this check needs one arm's own
 //     sequence, not a global speed peak that could land on the off-arm).
+// PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): this check
+// needed no re-sourcing - it tests peak-timing ORDER, not a magnitude cutoff,
+// so there is no number to source. Jackson & Tanner document proximodistal
+// (shoulder-then-elbow-then-wrist) sequencing directly in disc golf drives,
+// and Putnam's proximodistal summation-of-speed principle is the general
+// mechanical basis (both cited in VISION_ROADMAP_20261211.md). This is the
+// correctly-built case Phase C already identified as needing no fix.
 function angleSeries(frames3D, vecFn) {
   const pts = [];
   for (const f of frames3D) {
@@ -309,6 +333,13 @@ export function kineticChainSequencing3D(frames3D, release, side) {
 // acceleration (second derivative of wrist speed) crossing above a baseline
 // floor. Pure frame-order arithmetic on data already extracted; no new
 // tooling required.
+// PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): Overthrow's
+// review-dataset fault ranking (cited above and in the roadmap) sources the
+// DIRECTION this check exists for - plant-before-throw-acceleration is the
+// right thing to check, and violating it is a common, real fault. No source
+// gives a numeric settle-floor (0.15x peak ankle speed), onset-floor (0.3x
+// peak wrist accel), or minimum-gap (0.02s) value; all three remain this
+// project's own signal-processing tuning, unsourced.
 export function bracePlantTiming3D(frames3D, release, plantSide, throwSide) {
   if (!["left", "right"].includes(plantSide) || !["left", "right"].includes(throwSide)) {
     return withheld("plant/throw side not specified (left/right)");
@@ -400,6 +431,11 @@ function ankleCrossSignSeries(frames3D) {
   return pts;
 }
 export function xStepGeometry3D(frames3D, release) {
+  // PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): the
+  // deadband below is a noise-floor parameter for the zero-crossing detector,
+  // not a biomechanical cutoff - nothing in the literature to source. The
+  // underlying check (crossover-step presence/count) is grounded in
+  // Overthrow's #3 fault ranking (cited in the roadmap).
   const window = frames3D.filter(f => f.t >= release - 0.9 && f.t < release - 0.1);
   const series = ankleCrossSignSeries(window);
   if (series.length < 8) return withheld("insufficient 3D ankle/hip frames in approach window");
@@ -451,6 +487,10 @@ export function xStepGeometry3D(frames3D, release) {
 // stable, non-dynamic offset in this joint set - comparing the two directly
 // would conflate that fixed offset with real postural movement).
 export function headStability3D(frames3D, release) {
+  // PHASE D (2026-12-11, see PHASE_D_THRESHOLD_SOURCING_20261211.md): Overthrow's
+  // #5 fault ("standing up out of posture") sources the DIRECTION this check
+  // exists for; no source gives a numeric shift-ratio (1.5x) or range-ratio
+  // (2.5x) cutoff. Both remain this project's own tuning, unsourced.
   const window = frames3D.filter(f => f.t >= release - 0.9 && f.t <= release + 0.05).sort((a, b) => a.t - b.t);
   const headPts = window.map(f => { const h = joint3D(f, "center_head"); return pt3(h) ? { t: f.t, x: h.x, y: h.y, z: h.z } : null; }).filter(Boolean);
   if (headPts.length < 8) return withheld("insufficient 3D head-joint frames in swing window");
@@ -532,6 +572,42 @@ function wristSpeedSeries3D(frames3D, side) {
   return series;
 }
 
+// HANDEDNESS (2026-12-11): which wrist is the throwing wrist, by angular
+// sweep around the hip center from early-swing to release, instead of which
+// wrist hit the single highest instantaneous speed sample (the field below,
+// peakWristSpeedRelease3D's `side`). Rationale: a stray fast frame on the
+// non-throwing arm's counter-swing, or ordinary pose jitter, can win a
+// single-sample-max contest; it can't win an integrated whole-swing sweep,
+// because the throwing arm covers a genuinely larger angular arc around the
+// hip center, driven by the torso's own rotation, for the whole motion.
+// VALIDATION STATE, stated honestly: tested against the 4 clips this project
+// has actual confirmed ground truth for (1780212674, 1780212615, 1771716142,
+// 1778038544 - 2 from Andrew's own confirmation, 2 from direct video-frame
+// inspection this session) - this method scores 4/4; the old peak-speed
+// `side` field scores 3/4 on the same 4 (it misses 1771716142, a confirmed
+// real bug). n=4 is a real but small validation set - not proof this method
+// is correct on the broader unconfirmed dataset, where it and the old method
+// disagree on roughly 10 of 13 unconfirmed clips. Treat as the better of two
+// imperfect signals, not as solved; more ground truth (ideally from
+// TechDisc-paired clips where a video frame can confirm the throwing hand)
+// is the real path to closing this out.
+function wristAngleAroundHip(frame, side) {
+  const w = jointBySuffix(frame, side + "_wrist");
+  const hc = hipCenter3D(frame);
+  if (!pt3(w) || !hc) return null;
+  return Math.atan2(w.z - hc.z, w.x - hc.x) * 180 / Math.PI;
+}
+function wristSweepDeg(frames3D, release, side) {
+  const sorted = [...frames3D].sort((a, b) => a.t - b.t);
+  const early = sorted.find(f => wristAngleAroundHip(f, side) != null);
+  const atRelease = [...sorted].reverse().find(f => f.t <= release && wristAngleAroundHip(f, side) != null)
+    || sorted.find(f => wristAngleAroundHip(f, side) != null && f.t >= release);
+  if (!early || !atRelease) return null;
+  const a0 = wristAngleAroundHip(early, side), a1 = wristAngleAroundHip(atRelease, side);
+  if (a0 == null || a1 == null) return null;
+  return normalizeAngle(a1 - a0);
+}
+
 export function peakWristSpeedRelease3D(frames3D) {
   if (!Array.isArray(frames3D) || frames3D.length < 3) {
     return withheld("insufficient 3D frames for wrist-speed release estimate");
@@ -556,15 +632,24 @@ export function peakWristSpeedRelease3D(frames3D) {
     return withheld("no distinct wrist-speed peak - ambiguous release candidate");
   }
   const clusterWindow = all.filter(p => p.side === peak.side && Math.abs(p.t - peak.t) <= 0.3 && p.speed >= peak.speed * 0.7);
+
+  const lSweep = wristSweepDeg(frames3D, peak.t, "left");
+  const rSweep = wristSweepDeg(frames3D, peak.t, "right");
+  const sweepSide = (lSweep != null && rSweep != null)
+    ? (Math.abs(lSweep) >= Math.abs(rSweep) ? "left" : "right")
+    : null;
+
   return {
     status: "research-only",
     release: Math.round(peak.t * 1000) / 1000,
     side: peak.side,
+    throwingSide: sweepSide ?? peak.side,
+    throwingSideMethod: sweepSide != null ? "hip-center angular sweep (validated 4/4 on confirmed ground truth, see code comment above)" : "fell back to peak-speed side - sweep angle unavailable (missing hip joints)",
     peakSpeedMps: Math.round(peak.speed * 100) / 100,
     baselineMedianMps: Math.round(median * 100) / 100,
     ratioToBaseline: Math.round(ratio * 100) / 100,
     nearbyHighSamples: clusterWindow.length,
-    reason: "peak 3D wrist speed heuristic - not ground-truth validated; use only as a candidate release-time estimate pending real validation against a known-true release timestamp",
-    source: "peak Euclidean 3D wrist speed (finite difference) across both wrists",
+    reason: "peak 3D wrist speed heuristic for release TIMING - not ground-truth validated; use only as a candidate release-time estimate pending real validation against a known-true release timestamp. For WHICH HAND threw, use throwingSide (hip-sweep method), not side (peak-speed method) - side is kept only for diagnostic comparison, see throwingSideMethod.",
+    source: "peak Euclidean 3D wrist speed (finite difference) across both wrists; throwingSide via hip-center angular sweep",
   };
 }

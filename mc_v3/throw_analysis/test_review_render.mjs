@@ -64,7 +64,7 @@ const baseReport = {
       torsoLeanAtRelease: { status: 'ok', deviationFromUprightDeg: 1, label: 'upright (flat tendency)', source: 'x' },
       wristStabilityAtRelease: { status: 'ok', approximate2D: true, jitterRatioToBaseline: 2.5, label: 'unstable at release (possible off-axis wobble)', source: 'x' },
       rotationStateAtRelease: { status: 'ok', approximate2D: true, shoulderWidthRatio: 1.3, label: 'late release tendency (griplock; for RHBH, shanked-right miss signature)', source: 'x' },
-      powerPocket: { status: 'ok', elbowAngleDeg: 90, reachbackToReleaseSec: 0.3, label: 'solid power pocket', source: 'x' },
+      powerPocket: { status: 'ok', approximate2D: true, elbowAngleDeg: 90, reachbackToReleaseSec: 0.3, label: 'solid power pocket', source: 'x' },
     },
     releaseChecks3D: {
       schema: 'hbnf-release-checks-3d-v1',
@@ -78,6 +78,11 @@ const baseReport = {
   check('3D badge shown for both upgraded checks', (html.match(/class="badge badge-3d"/g) || []).length === 2);
   check('demoted 2D results kept as cross-check notes', html.includes('2D-only cross-check'));
   check('power pocket (2D-only check) still rendered unchanged', html.includes('solid power pocket'));
+  // BUGFIX 2026-12-11 (vision-roadmap Phase C): powerPocket measures an
+  // out-of-plane reach-back angle and now correctly carries approximate2D
+  // like wristStability/rotationState do - it has no 3D equivalent (unit3D:
+  // false in CHECK_META) so this is the only place its own badge can show.
+  check('power pocket now also gets its own 2D-approximate badge', (html.match(/class="badge badge-2d"/g) || []).length === 1);
 }
 
 // 5. No checks at all (no release timestamp set): must not crash, must say so plainly.
