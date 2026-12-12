@@ -143,7 +143,7 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | HBNF, arcade, cart screens | mc_v3/site/me.js (ownGet/ownSet/ownClear + beacon block); live in hbnf-arcade 8e9ddf82 and on the relay |
 | Local Roots and D&U | local-roots app/src/owner-analytics.ts, called first in app/src/main.tsx |
 | Mark a device | open https://localrootsdg.com/?me=owner once per device (hops to hbnightflyers.com, cookie hbo=1 covers both domains for 2 years); undo with ?me=everyone |
-| Relay-only asset push | on the Mac: KEY=$(cat ~/local-roots/work/_mc/.rk); curl -X POST -H "X-K: $KEY" --data-binary @<file> "https://control.hbnightflyers.com/admin/put?p=/<path>" |
+| Relay-only asset push | does NOT need device_bash/the Mac shell: it's one small key file plus a plain HTTPS POST. If device_bash is down (e.g. low Mac disk space), device_stage_files on ~/local-roots/work/_mc/.rk still works (it doesn't start the sandbox), then run the same curl from the cloud Bash tool instead. On the Mac directly: KEY=$(cat ~/local-roots/work/_mc/.rk); curl -X POST -H "X-K: $KEY" --data-binary @<file> "https://control.hbnightflyers.com/admin/put?p=/<path>" |
 | Admin dashboard icon | local-roots app/public/brand/local-roots-admin-icon.svg and -32/-180/-192/-512.png; /admin-manifest.webmanifest |
 | Phone arcade live (UX overhaul) | Cloudflare hbnf-arcade V ux1x9to4w8 | repo mc_v3/site (PR #650); deploy method: Cloudflare API script PUT with keep_bindings secret_text, patch of live bundle; rollback via Workers version history |
 
