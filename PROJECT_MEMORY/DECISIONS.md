@@ -1,7 +1,4 @@
 Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
-2026-12-11 15:40 PT | Quick Round scoring | Manual tap-entry only; UDisc may run in parallel to log activity with scoring off, but Quick Round never talks to UDisc | Andrew
-2026-12-11 15:40 PT | Quick Round new spots | A tapped/held-down new tee or basket is staged for owner review, not auto-added; pre-populate a suggested name following established naming conventions | Andrew
-2026-12-11 15:40 PT | Quick Round identity | No manual naming; every round auto-saves, titled date-first then players, browsable later via a list showing date/time/hole count/feet/par (Claude's call on exact card shape, following existing list conventions) | Andrew
 2026-12-04 12:20 PT | Relay deploys | A single shared asset (me.js) may be pushed to the relay with the same admin/put call mc_v3/publish.sh uses, without running the full publish, when the Opal is unreachable; the Opal copy then lags until the next publish | Claude, under standing delegation
 
 2026-12-03 17:37 PT | UI verification | Andrew approved replacing the blanket full-layout-matrix rule with scope-based checks: scoped page/state/viewports for isolated changes; full matrix for shared styles/components/tokens, guard tooling, or multi-site changes. Unrelated findings do not block isolated releases; report them separately. For sites absent from the guard, use targeted tests plus phone and desktop visual inspection. | Andrew
@@ -401,3 +398,6 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-10 22:13 PT | Cart agent watchdog, "proceed with all other scoped work" | Andrew approved installing the cron watchdog line and said to proceed with all other scoped work without checking in further. | Andrew
 
 2026-12-11 ~02:20 PT | Throw Analysis vision reset | Andrew rejected the entire prior Throw Analysis direction as shallow and under-expert; directed Claude to become genuinely expert in markerless sports biomechanics via real research before proposing anything, then produce a new state-of-the-art roadmap with no inherited assumptions from the prior session. | Andrew
+2026-12-11 15:40 PT | Quick Round scoring | Manual tap-entry only; UDisc may run in parallel to log activity with scoring off, but Quick Round never talks to UDisc | Andrew
+2026-12-11 15:40 PT | Quick Round new spots | A tapped/held-down new tee or basket is staged for owner review, not auto-added; pre-populate a suggested name following established naming conventions | Andrew
+2026-12-11 15:40 PT | Quick Round identity | No manual naming; every round auto-saves, titled date-first then players, browsable later via a list showing date/time/hole count/feet/par (Claude's call on exact card shape, following existing list conventions) | Andrew

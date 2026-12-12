@@ -1,5 +1,5 @@
-# LEDGER: current truth, 2026-12-09 PT
-Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md (base 5812a5e01f427681cb62d5a52121c806ece36b9b). Prior archives retained. Verify device state before mutation.
+# LEDGER: current truth, 2026-12-11 PT
+Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md (base 5812a5e01f427681cb62d5a52121c806ece36b9b). Rollback/recovery detail per lane moved to LEDGER_ARCHIVE_20261211_ROLLBACKS.md (12-11, size cap) - current status stays here, only rollback steps moved. Prior archives retained. Verify device state before mutation.
 
 ## 0. Live snapshot
 - hbnf | hbnightflyers.com v441, Version ID d7a8aa78-3dee-451c-9e79-694115ca3d5b (12-09, wind arrow fix + every-player tag prompt, deployed from main 31ab3fb) | rollback prior 6fcd9ce4-cc0f-495e-9276-3db90080a29e, then 5d2dc545, then 1fedce2a (v438); only sanctioned deploy is `wrangler deploy -c worker/hbnf-v441/hbnf.jsonc` from Andrew's own Mac terminal OR directly via the Cloudflare API MCP connection (approved 2026-12-09, see OWNER_RULES.md); GitHub Actions is BANNED as a deploy path.
@@ -44,14 +44,6 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Disk IO DONE (verdict 2026-12-09 09:25 PT): reserve refilled 0->78%, no new Supabase warning since 12-04, DB stable, no cron failures over 12-08 round night. Tripwire: new Supabase Disk IO email reopens with staged D1 plan (DISK_IO_20261204.md option 2). No migration.
 - Log overage not proven resolved: 12-04 Egress1.55/5GB grace12-09, Query156/100GB, Ingestion1.11/1GB. Never read Supabase logs directly; dashboard/pg_stat_statements/cron/net/CF only; preserve live freshness.
 - RSEC exposed, keyless page fixed e252bc0 (rollback a8337398); owner decides rotation.
-### Rollbacks
-- Origin historical v397/9e9b27a1/9d549e5c; PUT workers/scripts/hbnf/schedules [{cron:'* * * * *'}]. Full oneoff/edge ID list in LEDGER_ARCHIVE_20261206.md. hbnf 12-09 rollback: redeploy prior Version ID 6fcd9ce4-cc0f-495e-9276-3db90080a29e via wrangler deploy on commit 41bb22a (pre-PR773/774/775), or `wrangler rollback` to that Version ID from Andrew's Mac.
-- Builder revert #224/prior Doc, layout150408 restore17; SVGv1/#622. Opal opal_backup_pre_<ID>.tgz list for 12-01/02 in LEDGER_ARCHIVE_20261206.md. /root/nginx_pre_frame_20261201.tgz; remove hbnf-frame.conf and restart nginx.
-- 12-09 wind arrow rollback: revert PR #773 (squash d331993f519ac0c9ae5c46cc272dddc042904bd2) and redeploy prior Version ID.
-- 12-09 Layout Builder drag-reorder rollback: revert PR #465 on oookkkaaayyy/local-roots (squash 7818dcf9687c78d673a04663cb2333984f184631).
-- 12-09 remember-me/tag-input rollback: revert PR #774/#775 (squash fc1856bd9e24c1135ed53ed4c70dce0df68ad97d, 8aaebb3f314dd15cdccc8a8c7969d952db019d73) and redeploy prior Version ID.
-- 12-11 Quick Round rollback: drop the four new tables/functions listed above in project phcpbvuqibyarpfrftgx (nothing else reads them, so dropping is harmless), or just leave unused; close/do not merge local-roots PR #466 (branch quick-round-foundation-20261211), or revert its squash commit if merged.
-
 ## 2. Cart
 ### Live now
 - PR #751/#750 merged 2026-12-07 (6022c7ce); candidate sources, r4+rollback binaries, 214-commit index on main. No install; physical acceptance pending.
@@ -74,10 +66,6 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Music v0.4: scenes at 20 (PR #779-#824, HPSS/harmonicity, downbeat envelope), mic-crash/routeChange/Bluetooth-buffer fixes (#827/#828/#831/#837). 12-11 ~01:40 OWNER-TESTED, STILL BROKEN at that point: fuzz on dropdown switch, hard-stop ~15-20s "Audio unavailable", visuals warped/squeezed by sound not driven by it, every time.
 - 12-11 ~21:25: PR #845 (not yet merged, branch fix/phonelive-audio-root-causes-20261211) fixes all three identified root causes: PCMWindow.append lock.try() buffer-drop under contention (now blocks up to 4ms), 0.35s single-tick session-kill (now requires 2.5s continuous staleness), MusicReader.step hard reset-to-zero of smoothed state on >1s gap (the warp mechanism; removed, graceful hold via existing dt-clamp). Verified Linux swift test 38/38 + clean parse only. NOT verified: Apple SDK compile/on-device - device_bash on Andrew's Mac needs ~17GB free it doesn't have, and Terminal/Xcode are click-only under direct computer-use, so xcodebuild could not run from this session. Andrew must run the Mac build himself before this counts as field-verified; exact command in PHONELIVE_HANDOFF_20261211.md addendum below. Still open after that: dropdown-switch-fuzz symptom (not yet investigated), the on-cart test/rollback switch Andrew requested (not yet built). Phone mic+analysis feeds the REAL Matrix firmware; phone-screen rendering is a stand-in only. Handoff: `handoffs/PHONELIVE_HANDOFF_20261211.md`. Full per-PR detail: LEDGER_ARCHIVE_20261211_MUSIC.md and SESSION_LOG.md.
 - Throw: PR #776 MERGED. 2026-12-11 Andrew rejected prior shallow direction; `mc_v3/throw_analysis/VISION_ROADMAP_20261211.md` is now the plan (MERGED PR #841). Phase B DONE: TechDisc account pull resolved all 9 garage pairings; account holds 1026 own throws with real video+sensor ground truth (`garage_data/throws_account_history_with_video_20261211.csv`). Phase C DONE for now: `release_checks_3d.mjs` already correct; fixed `release_checks.mjs`'s `powerPocket` missing its `approximate2D` badge. Phase E STARTED: 8 fresh real clips (full speed/type range) extracted on Andrew's own Mac (this cloud session cannot run Swift/Vision, confirmed again); `peakWristSpeedRelease3D()` vs real TechDisc speed gives Pearson r=0.909 (`garage_data/wrist_speed_vs_techdisc_validation_20261211.json`) - first real external signal the pipeline measures something real, not yet an accuracy-in-mph/degrees number (that's the still-pending AthletePose3D fine-tune). Open curiosity: 3 of 8 clips' wrist-side detection said "left", only 1 confirmed actually left-handed - not yet investigated. Full detail: VISION_ROADMAP_20261211.md + SESSION_LOG.md.
-### Rollbacks
-- GameBridge r3/r2/stable-seq rollback binaries/hashes: mc_v3/firmware_g165_pause/artifacts/gamebridge-r4-pause-20261207/ (full set).
-- Opal 12-09 rollback: /root/opal_network_rollback_20261209_1613/ (repeater.current, wireless.current; exact hashes in LEDGER_ARCHIVE_20261209_1836_PRE_GB10.md); follow that folder's own notes.
-
 ## 3. Local Roots
 ### Live now
 - Events completeness/provenance/coverage/integrity #315/316; 11-30 five UDisc series rechecked, Dog Haus 12-01/08 added. Weather18+ #302/304; a11y #314/318, CSS #308.
@@ -125,6 +113,3 @@ Recompacted; exact pre-checkpoint ledger at LEDGER_ARCHIVE_20261209_1836_PRE_GB1
 - Activity/home-work RPC auth/isolation and owner readback, staged migration source durability. First digest pending (zero opted-in); no test email yet. HBNF job-search-ingest-public remains; retired schema drop ~12-28 if D&U healthy/authorized.
 ### Blocked
 - Persistence/digest migration rejected twice for SQL syntax; offline PostgreSQL parsing required before a new live attempt. No owner action needed.
-### Rollbacks
-- Site project appgprj_6b089e02a9f48191b46d5b0c4a314d4e; v146 appgver_903f97354e5081918166f98c3e76759; v145 6d3bf94ec908819192f2595f099c66c2; v144-v62 in LEDGER_ARCHIVE_20261206.md. v151 rollback appgver_3080a4f705c8a19193c94993eacae23, deployment appgdep_6b15ddebea148191b33bb058053cbc9e.
-- Ingest v15/v9/v5; digest 30c44ef; drop good_work_home_work; revoke EXECUTE on supabase/rollback/20261204232600_good_work_activity_overview.sql, 20261203173500_good_work_owner_account_activity.sql. HBNF restore functions from D&U/migration history.
