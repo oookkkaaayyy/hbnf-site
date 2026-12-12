@@ -81,7 +81,13 @@ function det(r){var P=M.P,x=r[M.sel>=0?M.sel:Math.max(M.cur,0)];P.dt.innerHTML="
  var pw=pulls(x);if(pw)P.dt.appendChild(pw);
  if(!M.glow||!x.label)return;var nb=el("div","hmp-nm"),t=el("span","",x.label);nb.appendChild(t);P.dt.appendChild(nb)}
 function pick(i){M.sel=i;M.man=true;M.zoomed=true;render()}
-function getLayout(ev,cb){var k="hbnf_ul_"+ev,c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(c)cb(c);
+/* Quick Round layout: no UDisc event behind it, so pull tee/basket positions straight from Supabase (same proxy path as me.js's rpc()) instead of the UDisc worker. */
+function getQuickLayout(cb){var x=new XMLHttpRequest();x.open("POST","https://hbnightflyers.com/_sb/rest/v1/rpc/hbnf_quick_round_layout",true);
+ x.setRequestHeader("apikey","sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC");x.setRequestHeader("Authorization","Bearer sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC");
+ x.setRequestHeader("Content-Type","application/json");x.timeout=10000;
+ x.onload=function(){try{var d=JSON.parse(x.responseText);if(d&&d.holes&&d.holes.length)cb(d)}catch(e){}};x.send("{}")}
+function getLayout(ev,cb){if(/^quick:/.test(ev))return getQuickLayout(cb);
+ var k="hbnf_ul_"+ev,c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(c)cb(c);
  var x=new XMLHttpRequest();x.open("GET",API+encodeURIComponent(ev),true);x.timeout=15000;x.onload=function(){try{var d=JSON.parse(x.responseText);if(d&&d.holes){try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}if(!c||JSON.stringify(c)!==JSON.stringify(d))cb(d)}}catch(e){}};x.send()}
 M.attach=function(card,before){if(M.P)return;if(M.map){try{M.map.remove()}catch(e){}M.map=null;M.g=null;M.mx=null;M._fk=""}var w=el("div","hmp"),mp=el("div","hmp-map"),ex=el("button","hmp-ex","Expand"),ch=el("div","hmp-ch"),dt=el("div","hmp-dt");ex.type="button";w.hidden=true;if(!document.querySelector(".dash"))w.classList.add("page");
  var ed=el("a","hmp-ex hmp-ed","Layout");ed.href=M.edit;w.appendChild(mp);w.appendChild(ed);w.appendChild(ex);w.appendChild(ch);w.appendChild(dt);card.insertBefore(w,before);M.P={w:w,map:mp,ch:ch,dt:dt,ex:ex,card:card};

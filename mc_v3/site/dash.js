@@ -1,4 +1,4 @@
-(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="./leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="./holemap.css?v=17";h.appendChild(l2);var a=document.createElement("script");a.src="./holedata.js?v=6";a.onload=function(){var m=document.createElement("script");m.src="./mapx.js?v=4";m.onload=m.onerror=function(){var q=document.createElement("script");q.src="./holemap.js?v=17";h.appendChild(q)};h.appendChild(m)};h.appendChild(a)}catch(e){}})();
+(function(){try{var h=document.head,l=document.createElement("link");l.rel="stylesheet";l.href="./leaflet.css?v=1";h.appendChild(l);var l2=document.createElement("link");l2.rel="stylesheet";l2.href="./holemap.css?v=17";h.appendChild(l2);var a=document.createElement("script");a.src="./holedata.js?v=6";a.onload=function(){var m=document.createElement("script");m.src="./mapx.js?v=4";m.onload=m.onerror=function(){var q=document.createElement("script");q.src="./holemap.js?v=18";h.appendChild(q)};h.appendChild(m)};h.appendChild(a)}catch(e){}})();
 /* Dashboard: live scores, quick actions, text and round sheets */
 (function(){
 var SBU="https://hbnightflyers.com/_sb/rest/v1/rpc/",SBK="sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC";
@@ -68,11 +68,15 @@ D.mount=function(root){var U=build(root);D.U=U;
    D.online=true;D.lastOk=Date.now();D.status=s||null;
    if(s&&s.event_id&&s.active)D.evt={event_id:s.event_id};
    var g=norm(f);if(f&&f.active&&g){D.entries=g.entries.slice(0,20);D.label=f.label||"SCORES"}else{D.entries=[];D.label=""}
-   paint()
+   paint();autoBoard()
   }).then(function(){if(!(D.status&&D.status.active))return sb("hbnf_glow_event_public").then(function(e){if(e&&e.event_id)D.evt=e}).catch(function(){})}).then(function(){paint()}).then(function(){var i=hmInfo();if(!i.active||!window.Board){D.bd=null;return}Board.get(i.event,function(d){D.bd=d?{ev:i.event,rows:d.rows}:null;paint()})})}
  D.load=load;load();(function tk(){setTimeout(function(){if(!document.hidden)load();tk()},(D.status&&D.status.active)||D.entries.length?10000:90000)})();document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});window.addEventListener("online",load);
  if(window.ResizeObserver)new ResizeObserver(function(){fit()}).observe(U.lst);window.addEventListener("resize",function(){setTimeout(function(){fit();phone()},50)});window.addEventListener("orientationchange",function(){setTimeout(function(){fit();phone()},300)});
  U.mx.onclick=function(){var e=D.entries.filter(function(x){return typeof x==="string"&&x.length<=63&&!/^HOLE\b/i.test(x)}).slice(0,12);if(!e.length)return Cart.toast("No scores to show",true);var lb=D.label==="GLOW"||D.label==="F9"||D.label==="B9"?D.label:"SCORES";board(e,22000,lb,"Showing scores")};
+ /* Auto-refresh: any active round (Glow, one-off, or Quick Round) pushes its own scores to the Matrix on every poll tick, same overlay the manual button sends, no tap needed. TTL (11-30s) always outlasts the 10s poll interval while a round is active, so the board never blanks between refreshes. */
+ function autoBoard(){if(!Cart.ready||!D.entries.length)return;var e=D.entries.filter(function(x){return typeof x==="string"&&x.length<=63&&!/^HOLE\b/i.test(x)}).slice(0,12);if(!e.length)return;
+  var lb=D.label==="GLOW"||D.label==="F9"||D.label==="B9"?D.label:"SCORES",ttl=Math.max(11000,Math.min(30000,6000+Math.ceil(e.length/2)*5000));
+  Cart.overlay({id:"sb-auto",kind:"scoreboard",ttlMs:ttl,label:lb,entries:e}).catch(function(){})}
  /* gate */
  Cart.subscribe(function(s,l){var on=l==="ok";[].forEach.call(document.querySelectorAll("[data-cele]"),function(b){b.disabled=!on});U.tb.disabled=!on;U.mx.disabled=!on||!D.entries.length;$("show").disabled=!on;$("tags").disabled=!on;$("allTags").disabled=!on});
  /* text sheet */
