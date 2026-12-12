@@ -1,8 +1,8 @@
 {
   "schema": "hbnf-pose-vs-techdisc-validation-v1",
-  "generatedAt": "2026-12-11T22:44:53.965Z",
-  "n": 8,
-  "pearsonRealMphVsPosePeakWristMps": 0.9090987288962915,
+  "generatedAt": "2026-12-12T04:43:50.784Z",
+  "n": 16,
+  "pearsonRealMphVsPosePeakWristMps": 0.8117516721068015,
   "note": "research-only heuristic vs. real sensor ground truth; not a precision/accuracy claim, a directional sanity check",
   "rows": [
     {
@@ -24,6 +24,15 @@
       "poseRatioToBaseline": 6.64
     },
     {
+      "id": "1769896749",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 18.65,
+      "realSpinRpm": 274.1,
+      "poseSide": "right",
+      "posePeakSpeedMps": 3.74,
+      "poseRatioToBaseline": 8.17
+    },
+    {
       "id": "1769895657",
       "primaryThrowType": "Backhand",
       "realSpeedMph": 53.4,
@@ -33,6 +42,24 @@
       "poseRatioToBaseline": 15.22
     },
     {
+      "id": "1771716142",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 53.45,
+      "realSpinRpm": 1070.3,
+      "poseSide": "left",
+      "posePeakSpeedMps": 13.92,
+      "poseRatioToBaseline": 20.45
+    },
+    {
+      "id": "1771716344",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 55.21,
+      "realSpinRpm": 1112.5,
+      "poseSide": "right",
+      "posePeakSpeedMps": 14.31,
+      "poseRatioToBaseline": 19.66
+    },
+    {
       "id": "1783195053",
       "primaryThrowType": "Forehand",
       "realSpeedMph": 55.81,
@@ -40,6 +67,24 @@
       "poseSide": "right",
       "posePeakSpeedMps": 14.12,
       "poseRatioToBaseline": 28.62
+    },
+    {
+      "id": "1778038544",
+      "primaryThrowType": "Forehand",
+      "realSpeedMph": 55.84,
+      "realSpinRpm": 688,
+      "poseSide": "left",
+      "posePeakSpeedMps": 13.67,
+      "poseRatioToBaseline": 14.66
+    },
+    {
+      "id": "1778970129",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 60.57,
+      "realSpinRpm": 1169.7,
+      "poseSide": "left",
+      "posePeakSpeedMps": 9.62,
+      "poseRatioToBaseline": 7.17
     },
     {
       "id": "1778969014",
@@ -60,6 +105,24 @@
       "poseRatioToBaseline": 17.4
     },
     {
+      "id": "1778969373",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 63.25,
+      "realSpinRpm": 1201.5,
+      "poseSide": "right",
+      "posePeakSpeedMps": 11.35,
+      "poseRatioToBaseline": 12.43
+    },
+    {
+      "id": "1780212615",
+      "primaryThrowType": "Forehand",
+      "realSpeedMph": 66.6,
+      "realSpinRpm": 1110.5,
+      "poseSide": "left",
+      "posePeakSpeedMps": 9.01,
+      "poseRatioToBaseline": 19.81
+    },
+    {
       "id": "1780212674",
       "primaryThrowType": "Forehand",
       "realSpeedMph": 67.01,
@@ -67,6 +130,15 @@
       "poseSide": "left",
       "posePeakSpeedMps": 12.8,
       "poseRatioToBaseline": 37.16
+    },
+    {
+      "id": "1778965585",
+      "primaryThrowType": "Backhand",
+      "realSpeedMph": 73.34,
+      "realSpinRpm": 1380.6,
+      "poseSide": "left",
+      "posePeakSpeedMps": 14.02,
+      "poseRatioToBaseline": 14.98
     },
     {
       "id": "1778965480",

@@ -60,10 +60,10 @@ const ids = readdirSync(POSE_DIR)
 const rows = [];
 for (const id of ids) {
   const truth = groundTruth[id];
-  if (!truth) { console.log(id, 'SKIPPED: no matching row in', CSV_PATH); continue; }
+  if (!truth) { console.error(id, 'SKIPPED: no matching row in', CSV_PATH); continue; }
   const frames = loadFrames(id);
   const peak = peakWristSpeedRelease3D(frames);
-  if (peak.status !== 'research-only') { console.log(id, 'SKIPPED:', peak.reason); continue; }
+  if (peak.status !== 'research-only') { console.error(id, 'SKIPPED:', peak.reason); continue; }
   rows.push({
     id, primaryThrowType: truth.primaryThrowType, realSpeedMph: Number(truth.speedMph),
     realSpinRpm: Number(truth.spinRpm), poseSide: peak.side, posePeakSpeedMps: peak.peakSpeedMps,
