@@ -30,7 +30,7 @@ function rpc(n,cb){var x=new XMLHttpRequest();x.open("POST",SB+n,true);x.timeout
  x.onload=function(){var d=null;try{d=JSON.parse(x.responseText)}catch(e){}cb(x.status<300?d:null)};x.onerror=x.ontimeout=function(){cb(null)};x.send("{}")}
 function last(){try{return localStorage.getItem(LK)||""}catch(e){return""}}
 function keep(e){try{localStorage.setItem(LK,e)}catch(x){}}
-var ev="",live=false,minH=0,bd=null,att=false,qf=null,starting=false;
+var ev="",live=false,minH=0,bd=null,att=false,qf=null,starting=false,anyLive=false;
 function paint(){var l=$("lst");l.innerHTML="";
  if(bd&&bd.rows.length){l.className="lst"+(bd.rows.length>8?" three":bd.rows.length>5?" two":"");Board.fill(l,bd.rows);$("out").textContent=bd.done?"Final":"Live";if(bd.event)$("ttl").textContent=bd.event}
  else{l.className="lst";$("out").textContent=""}
@@ -45,15 +45,18 @@ function sync(){if(!window.HoleMap||!ev)return;if(!att&&HoleMap.attach){HoleMap.
  var done=bd&&bd.done;HoleMap.sync({active:true,done:!!done,event:ev,glow:/glow/i.test(ev),cur:done?0:Math.max(0,Math.min(17,live&&st1?nextHole(st1).cur:(bd?bd.min:0)))})}
 function board(){startBar();if(!ev)return;if(/^quick:/.test(ev)){bd=quickBoard(qf);paint();return}Board.get(ev,function(d){bd=d;if(d&&!live)minH=d.min;paint()})}
 function load(){rpc("hbnf_oneoff_status",function(s){
- if(s&&s.event_id&&s.active){ev=s.event_id;live=true;st1=s;minH=s.min_holes|0;keep(ev);board();return}
+ if(s&&s.event_id&&s.active){ev=s.event_id;live=true;anyLive=true;st1=s;minH=s.min_holes|0;keep(ev);board();return}
  rpc("hbnf_matrix_feed_v2",function(f){
-  if(f&&f.active&&/^quickround-/.test(f.revision||'')){ev='quick:live:'+(f.holes||0);live=true;st1=null;qf=f;keep(ev);board();return}
-  live=false;rpc("hbnf_glow_event_public",function(e){ev=(e&&e.event_id)||last();if(ev)keep(ev);board()})
+  if(f&&f.active&&/^quickround-/.test(f.revision||'')){ev='quick:live:'+(f.holes||0);live=true;anyLive=true;st1=null;qf=f;keep(ev);board();return}
+  /* a scheduled/past Glow event_id is kept around to preview the course layout even when nothing is live right now -
+     that is separate from whether a round is actually in progress, which is what gates the start affordance */
+  var glowLive=!!(f&&f.active&&f.label==='GLOW'&&!/^oneoff-/.test(f.revision||''));
+  live=false;anyLive=glowLive;rpc("hbnf_glow_event_public",function(e){ev=(e&&e.event_id)||last();if(ev)keep(ev);board()})
  })})}
 function rpcBody(n,body,cb){var x=new XMLHttpRequest();x.open("POST",SB+n,true);x.timeout=12000;x.setRequestHeader("apikey",K);x.setRequestHeader("Content-Type","application/json");
  x.onload=function(){var d=null;try{d=JSON.parse(x.responseText)}catch(e){}cb(x.status<300?d:null)};x.onerror=x.ontimeout=function(){cb(null)};x.send(JSON.stringify(body||{}))}
 var startEl=null;
-function startBar(){if(ev)return startEl&&startEl.parentNode&&startEl.parentNode.removeChild(startEl);
+function startBar(){if(anyLive)return startEl&&startEl.parentNode&&startEl.parentNode.removeChild(startEl);
  if(!startEl){startEl=document.createElement("div");startEl.id="rvstart";
   startEl.innerHTML='<button type="button" id="rvstartbtn">Quick Round</button><div id="rvstartbox" hidden><input id="rvnames" placeholder="Players" autocomplete="off"><button type="button" id="rvstartgo">Start</button></div>';
   startEl.querySelector("#rvstartbtn").onclick=function(){var b=startEl.querySelector("#rvstartbox");b.hidden=!b.hidden;if(!b.hidden)startEl.querySelector("#rvnames").focus()};
