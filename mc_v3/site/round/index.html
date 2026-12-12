@@ -9,6 +9,12 @@
 @media (min-aspect-ratio:1/1){.rv .live.hm{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:.5em .8em}.rv .live.hm .hd{grid-column:1/-1}.rv .live.hm .hmp{grid-column:1;grid-row:2;height:auto;min-height:0;margin:0}.rv .live.hm .lst{grid-column:2;grid-row:2;height:auto;min-height:0}}
 .rv .lst{grid-template-columns:minmax(0,1fr)!important}
 .rv .lst:empty{display:none}.rv .live.hm.nolst .hmp{grid-column:1/-1}
+#rvstart{margin:8px}
+#rvstartbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:0;border:1px solid rgba(140,149,106,.34);border-radius:14px;background:#292119;color:#cbbf9f;font:700 16px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif;cursor:pointer}
+#rvstartbox{display:flex;gap:6px;margin-top:6px}
+#rvstartbox input{flex:1;min-width:0;min-height:44px;padding:0 10px;border:1px solid rgba(140,149,106,.34);border-radius:10px;background:#1c1710;color:#f4e9d6;font:400 16px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif}
+#rvstartbox button{min-height:44px;padding:0 14px;border:1px solid #aebb8b;border-radius:10px;background:#484c34;color:#f4e9d6;font:700 16px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif;cursor:pointer}
+#rvstartbox button:disabled{opacity:.5}
 </style>
 </head><body>
 <div class="app">
@@ -24,19 +30,38 @@ function rpc(n,cb){var x=new XMLHttpRequest();x.open("POST",SB+n,true);x.timeout
  x.onload=function(){var d=null;try{d=JSON.parse(x.responseText)}catch(e){}cb(x.status<300?d:null)};x.onerror=x.ontimeout=function(){cb(null)};x.send("{}")}
 function last(){try{return localStorage.getItem(LK)||""}catch(e){return""}}
 function keep(e){try{localStorage.setItem(LK,e)}catch(x){}}
-var ev="",live=false,minH=0,bd=null,att=false;
+var ev="",live=false,minH=0,bd=null,att=false,qf=null,starting=false;
 function paint(){var l=$("lst");l.innerHTML="";
  if(bd&&bd.rows.length){l.className="lst"+(bd.rows.length>8?" three":bd.rows.length>5?" two":"");Board.fill(l,bd.rows);$("out").textContent=bd.done?"Final":"Live";if(bd.event)$("ttl").textContent=bd.event}
  else{l.className="lst";$("out").textContent=""}
- $("card").classList.toggle("nolst",!l.firstChild);sync()}
+ $("card").classList.toggle("nolst",!l.firstChild);startBar();sync()}
 var st1=null;
 function nextHole(s){var me='';try{me=String(localStorage.getItem('hbme_name')||'').toLowerCase()}catch(e){}var p=s.players||[],q=p.filter(function(x){return(x.names||[]).some(function(n){return String(n).toLowerCase()===me})&&x.next})[0]||p.filter(function(x){return x.next})[0];return q?{cur:Math.min(17,q.next-1),fin:q.completed>=18}:{cur:Math.min(17,s.min_holes|0),fin:(s.min_holes|0)>=18}}
+/* Quick Round: same entries format ("HOLE n" / "name +n|-n|0") as the home page's Live tab; no UDisc board for these, build rows straight from the Matrix feed. */
+function qrParse(f){var o={hole:0,rows:[]};((f&&f.entries)||[]).forEach(function(e){var h=/^HOLE (\d+)$/.exec(e),r=/^(.*) (\+\d+|-\d+|0|E)$/.exec(e);if(h)o.hole=+h[1];else if(r)o.rows.push({name:r[1],sc:r[2]==='E'?0:+r[2],thru:0})});
+ o.rows.sort(function(a,b){return a.sc-b.sc});o.rows.forEach(function(p){var n=0,first=-1;o.rows.forEach(function(q,i){if(q.sc===p.sc){if(first<0)first=i;n++}});p.rk=first+1;p.tie=n>1});return o}
+function quickBoard(f){var p=qrParse(f);return{rows:p.rows,done:!p.hole,min:0,event:"Quick Round"}}
 function sync(){if(!window.HoleMap||!ev)return;if(!att&&HoleMap.attach){HoleMap.leaf="../leaflet.js?v=1";HoleMap.attach($("card"),$("lst"));att=true}
  var done=bd&&bd.done;HoleMap.sync({active:true,done:!!done,event:ev,glow:/glow/i.test(ev),cur:done?0:Math.max(0,Math.min(17,live&&st1?nextHole(st1).cur:(bd?bd.min:0)))})}
-function board(){if(!ev)return;Board.get(ev,function(d){bd=d;if(d&&!live)minH=d.min;paint()})}
+function board(){startBar();if(!ev)return;if(/^quick:/.test(ev)){bd=quickBoard(qf);paint();return}Board.get(ev,function(d){bd=d;if(d&&!live)minH=d.min;paint()})}
 function load(){rpc("hbnf_oneoff_status",function(s){
  if(s&&s.event_id&&s.active){ev=s.event_id;live=true;st1=s;minH=s.min_holes|0;keep(ev);board();return}
- live=false;rpc("hbnf_glow_event_public",function(e){ev=(e&&e.event_id)||last();if(ev)keep(ev);board()})})}
+ rpc("hbnf_matrix_feed_v2",function(f){
+  if(f&&f.active&&/^quickround-/.test(f.revision||'')){ev='quick:live:'+(f.holes||0);live=true;st1=null;qf=f;keep(ev);board();return}
+  live=false;rpc("hbnf_glow_event_public",function(e){ev=(e&&e.event_id)||last();if(ev)keep(ev);board()})
+ })})}
+function rpcBody(n,body,cb){var x=new XMLHttpRequest();x.open("POST",SB+n,true);x.timeout=12000;x.setRequestHeader("apikey",K);x.setRequestHeader("Content-Type","application/json");
+ x.onload=function(){var d=null;try{d=JSON.parse(x.responseText)}catch(e){}cb(x.status<300?d:null)};x.onerror=x.ontimeout=function(){cb(null)};x.send(JSON.stringify(body||{}))}
+var startEl=null;
+function startBar(){if(ev)return startEl&&startEl.parentNode&&startEl.parentNode.removeChild(startEl);
+ if(!startEl){startEl=document.createElement("div");startEl.id="rvstart";
+  startEl.innerHTML='<button type="button" id="rvstartbtn">Quick Round</button><div id="rvstartbox" hidden><input id="rvnames" placeholder="Players" autocomplete="off"><button type="button" id="rvstartgo">Start</button></div>';
+  startEl.querySelector("#rvstartbtn").onclick=function(){var b=startEl.querySelector("#rvstartbox");b.hidden=!b.hidden;if(!b.hidden)startEl.querySelector("#rvnames").focus()};
+  startEl.querySelector("#rvstartgo").onclick=function(){var inp=startEl.querySelector("#rvnames"),go=startEl.querySelector("#rvstartgo");
+   var names=inp.value.split(/[,\n]/).map(function(s){return s.replace(/^\s+|\s+$/g,"")}).filter(Boolean);if(!names.length||starting)return;
+   starting=true;go.disabled=true;rpcBody("hbnf_quick_round_upsert",{p_id:null,p_players:names,p_holes:[],p_scores:{},p_status:"live"},function(id){starting=false;go.disabled=false;if(!id)return;
+    inp.value="";startEl.querySelector("#rvstartbox").hidden=true;load()})}}
+ if(!startEl.parentNode)$("card").parentNode.insertBefore(startEl,$("card"))}
 (function w(){if(window.HoleMap&&HoleMap.attach){paint()}else setTimeout(w,300)})();
 load();(function tk(){setTimeout(function(){if(!document.hidden)load();tk()},live?10000:120000)})();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
