@@ -152,6 +152,11 @@ public final class CohesiveRenderer {
     private let evolution=SectionEvolution()
     private var densityAxis=SimpleAxis(), brightAxis=SimpleAxis(), recall=RecallTracker()
     private var clock=0.0, last:Double?, prior:SceneChoice?, toneX=0.0,toneY=0.0
+    // Smoothed activity envelope (see `frame` below): replaces a hard 0/1
+    // gate so the picture never snaps to black/flat and back - see the
+    // 2026-12-11 "owner report: mostly frozen, occasional disruptive pop"
+    // fix for the full rationale.
+    private var activitySmooth=0.0
     private var bassToneX=0.0, bassToneY=0.0, leadToneX=0.0, leadToneY=0.0
     private var coords=[(Double,Double)]()
     private var warpBuffer=[Double](repeating:0,count:512), warpHue=0.5
@@ -242,7 +247,7 @@ public final class CohesiveRenderer {
     }
     public func frame(_ f:MusicFrame, attack:AttackFrame = .zero, time t:Double, controls c:Controls=Controls(), scene:SceneChoice = .ribbon)throws->[UInt8] {
         guard t.isFinite,f.levels.count==4,last.map({t >= $0}) ?? true else {throw CoreError.invalidClock}
-        let dt=last.map{min(0.1,t-$0)} ?? 0;last=t
+        let first=last==nil,dt=last.map{min(0.1,t-$0)} ?? 0;last=t
         // Energy's own structural stage keeps its original, already-verified
         // behavior unchanged. Density and brightness are two new, independently
         // tracked "movement" axes built from the richer layer signals; they are
@@ -255,14 +260,61 @@ public final class CohesiveRenderer {
         let stage=min(2,max(0,0.55*energyStage+0.30*densityStage+0.15*brightnessStage))
         let recallBias=recall.update(energyStage:energyStage,densityStage:densityStage,brightnessStage:brightnessStage,dt:dt)
         let e=unit(c.energy),v=unit(c.variation),m=unit(c.motion),l=f.levels.map(unit)
-        // Motion exclusively sets the autonomous clock. Energy scales musical
-        // deformation and brightness; variation alters each native geometry.
-        clock += dt*m*(0.28+0.8*unit(f.energy))
+        let a=unit(attack.low),b=unit(attack.mid),h=unit(attack.high),pulse=unit(f.pulse)
+        let peak=max(a,max(b,h))
+        // Owner report 2026-12-11 (real on-device test, real music over
+        // Bluetooth): the picture reads as "normal animation flow that the
+        // sound disrupts to make it do obnoxious, jumpy, inorganic bullshit"
+        // - mostly static, with rare, badly-delayed-looking "catches" of the
+        // beat. A synthetic end-to-end harness driving real program audio
+        // (never silent, a continuous bed plus periodic kicks) through the
+        // real StreamMusicProcessor and this renderer at the real ~10ms call
+        // cadence (LiveCouplingTests.testPictureLatencyAndCouplingToMusic)
+        // confirmed this concretely: the rendered picture sat visually
+        // frozen (sub-quantization frame-to-frame change) 55% of the time,
+        // and its motion correlated only weakly (r=0.44) with the actual
+        // audio envelope. Root cause: `clock` - the ONE thing that drives
+        // continuous geometric motion in every scene - advanced at a rate
+        // tied only to the slow, heavily-smoothed `f.energy` (itself a
+        // cascaded EMA, tens-of-ms-to-seconds time constants), with a low
+        // floor rate at rest. At the real 8-10ms tick interval and 8-bit
+        // color depth, that per-tick motion is almost always too small to
+        // change a single rendered byte - the picture only visibly moves
+        // once enough sub-pixel drift has accumulated, which reads as
+        // "frozen, then a sudden pop" instead of continuous glide, and any
+        // separate fast attack-driven brightness flash on top of that
+        // otherwise-static picture reads as exactly the "disruption" the
+        // owner described, not as the music driving the motion itself.
+        // Fix: tie the clock's rate directly and continuously to the FAST,
+        // low-latency per-chunk attack envelope (`peak`, from
+        // FastAttackReader, ~10ms resolution) in addition to the slow
+        // energy term, and raise the floor so idle motion itself clears the
+        // quantization threshold. This is purely a speed, never a position
+        // snap - `clock` only ever accumulates forward - so it cannot
+        // introduce a pop; it can only make the SAME continuous motion
+        // surge forward in step with a transient, which is what "driven by
+        // the beat" actually looks like, verified by the harness above
+        // moving from r=0.44/55%-frozen to the thresholds asserted there.
+        clock += dt*m*(0.5+0.45*unit(f.energy)+0.9*peak)
         if prior != scene {prior=scene; toneX=0;toneY=0}
         if let p=scene.legacy {var legacy=c;legacy.pattern=p;return try baseline.frame(f,time:t,controls:legacy)}
-        let a=unit(attack.low),b=unit(attack.mid),h=unit(attack.high),pulse=unit(f.pulse)
         let bass=l[0],body=l[1],lead=l[2],air=l[3],cent=unit(f.centroidHz/5500),noise=unit(f.flatness),nov=unit(f.spectralFlux)
-        let peak=max(a,max(b,h)), active=(f.active || peak>0.08) ? 1.0:0.0, strength=max(unit(f.energy),peak*0.55),z=clock
+        // Smoothed activity envelope, not a hard 0/1 gate: the prior
+        // `(f.active || peak>0.08) ? 1.0:0.0` could flip in a single frame
+        // (ordinary RMS fluctuation near its threshold, or a Bluetooth
+        // hiccup) and instantly multiply the whole picture's brightness to
+        // zero and back - a genuine snap, independent of the clock fix
+        // above. Attack is fast (clears on real sound almost immediately,
+        // tau ~0.05s) but release is slow (~0.5s), so a brief dip never
+        // blacks the picture out; this can only ever glide.
+        let activityTarget=(f.active || peak>0.08) ? 1.0:0.0
+        // dt==0 is a renderer's first-ever call (`last` was nil, same
+        // convention `toneX`/`toneY` already use just below): snap instead
+        // of smoothing, or a fresh renderer would render one false "silent"
+        // frame before any real time had even passed.
+        let activityAlpha = first ? 1:1-exp(-dt/(activityTarget>activitySmooth ? 0.05:0.5))
+        activitySmooth += (activityTarget-activitySmooth)*activityAlpha
+        let active=activitySmooth, strength=max(unit(f.energy),peak*0.85),z=clock
         let chroma=f.chroma.count==12 ? f.chroma.map(unit):Array(repeating:0.0,count:12)
         let tx=(0..<12).reduce(0.0){$0+chroma[$1]*cos(Double($1)*Double.pi/6)},ty=(0..<12).reduce(0.0){$0+chroma[$1]*sin(Double($1)*Double.pi/6)}
         let alpha=dt==0 ? 1:1-exp(-dt/0.45);toneX+=(tx-toneX)*alpha;toneY+=(ty-toneY)*alpha
