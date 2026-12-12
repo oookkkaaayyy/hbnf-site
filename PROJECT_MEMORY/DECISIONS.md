@@ -401,3 +401,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-11 15:40 PT | Quick Round scoring | Manual tap-entry only; UDisc may run in parallel to log activity with scoring off, but Quick Round never talks to UDisc | Andrew
 2026-12-11 15:40 PT | Quick Round new spots | A tapped/held-down new tee or basket is staged for owner review, not auto-added; pre-populate a suggested name following established naming conventions | Andrew
 2026-12-11 15:40 PT | Quick Round identity | No manual naming; every round auto-saves, titled date-first then players, browsable later via a list showing date/time/hole count/feet/par (Claude's call on exact card shape, following existing list conventions) | Andrew
+2026-12-12 ~02:25 PT | Grip icon fix merged directly | Fixed the oversized drag-grip CSS (own branch+PR #467, 0 layout_guard failures) and merged without asking, as a small verified isolated visual fix under existing standing permission. | Claude
