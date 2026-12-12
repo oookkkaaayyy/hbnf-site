@@ -1,0 +1,185 @@
+{
+  "snapshot_utc": "2026-12-12T04:11:23.506Z",
+  "routes": [],
+  "domains": [
+    {
+      "hostname": "hbnightflyers.com",
+      "service": "hbnf-edge"
+    },
+    {
+      "hostname": "control.hbnightflyers.com",
+      "service": "hbnf-cart-remote"
+    },
+    {
+      "hostname": "round.hbnightflyers.com",
+      "service": "hbnf-cart-remote"
+    },
+    {
+      "hostname": "arcade.hbnightflyers.com",
+      "service": "hbnf-arcade"
+    }
+  ],
+  "workers": [
+    {
+      "name": "hbnf-edge",
+      "active": [
+        {
+          "version_id": "d7e84307-7d21-4f1e-9123-cd13877ef86b",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "d7e84307-7d21-4f1e-9123-cd13877ef86b",
+          "modules": [
+            "index.js",
+            "patch_home.mjs",
+            "patch_profile.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-cart-remote",
+      "active": [
+        {
+          "version_id": "a3043a30-32d9-4b38-be0b-481b297e61bd",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "a3043a30-32d9-4b38-be0b-481b297e61bd",
+          "modules": [
+            "worker.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-arcade",
+      "active": [
+        {
+          "version_id": "903af5e2-1035-498f-a735-3d833a70b916",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "903af5e2-1035-498f-a735-3d833a70b916",
+          "modules": [
+            "worker.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf",
+      "error": "ENOENT: no such file or directory, open 'live-backup/hbnf/d7a8aa78-3dee-451c-9e79-694115ca3d5b/public/admin.html'"
+    },
+    {
+      "name": "hbnf-oneoff",
+      "active": [
+        {
+          "version_id": "10535705-f1fe-480b-bf9d-fdf0b66fb9f3",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "10535705-f1fe-480b-bf9d-fdf0b66fb9f3",
+          "modules": [
+            "worker.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-edge-prev9",
+      "active": [
+        {
+          "version_id": "6bd68608-4703-4260-838a-ff407551db0b",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "6bd68608-4703-4260-838a-ff407551db0b",
+          "modules": [
+            "index.js",
+            "patch_home.mjs",
+            "patch_profile.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-udisc-layout",
+      "active": [
+        {
+          "version_id": "3ef28d1e-8a09-4a12-8813-f90f9d28eb13",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "3ef28d1e-8a09-4a12-8813-f90f9d28eb13",
+          "modules": [
+            "worker.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-positions",
+      "active": [
+        {
+          "version_id": "fba9f18a-77a4-418a-afcb-18b5901a99fb",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "fba9f18a-77a4-418a-afcb-18b5901a99fb",
+          "modules": [
+            "worker.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-cart-vpfix",
+      "active": [
+        {
+          "version_id": "023ed675-c1b1-4fa4-8007-7c53a19172c7",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "023ed675-c1b1-4fa4-8007-7c53a19172c7",
+          "modules": [
+            "w.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-cart2-private-stage-20261010",
+      "active": [
+        {
+          "version_id": "4f54513f-42aa-4e4a-9d6c-c4c30b098cac",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "4f54513f-42aa-4e4a-9d6c-c4c30b098cac",
+          "modules": [
+            "worker.js"
+          ]
+        }
+      ]
+    }
+  ]
+}
