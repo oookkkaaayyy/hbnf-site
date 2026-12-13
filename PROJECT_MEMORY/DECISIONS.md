@@ -387,3 +387,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-09 | Cart harness | Andrew rejects generic strain-relief guide; requires explicit wire-by-wire fastening positions grounded in the actual wiring record, including individual wires and their endpoints. | Andrew
 2026-12-12 | Cart harness | Andrew excludes USB bank plug photos and requires retrieval of Claude's most recent Bluetooth installation wiring records before teardown. | Andrew
 2026-12-12 | Cart harness | Andrew confirms no wires have moved since the documented arrangement. Requires concise step-by-step guide with accurate step graphics; no redundant photo requests. | Andrew
+2026-12-12 | Cart harness | Andrew requests actionable physical upper-cartridge mounting instructions rather than generic spacer/strap references. | Andrew
