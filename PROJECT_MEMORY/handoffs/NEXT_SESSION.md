@@ -1,4 +1,27 @@
 # Next session: Cart continuity (checkpoint 2026-12-10 ~22:10 PT, handoff from a long chat)
+**SEPARATE LANE NOTICE (2026-12-13 ~03:00 PT):** Quick Round / holemap.js map-widget work has its own handoff below this notice block — read that section instead of the rest of this file if resuming that lane (Cart/Arcade/GameBridge/Opal, below, is paused per Andrew and unaffected).
+
+---
+
+## QUICK ROUND / HOLEMAP.JS LANE (as of 2026-12-13 ~03:00 PT, usage-exhaustion handoff to Codex/next session)
+
+**State: everything committed and pushed. Nothing uncommitted, nothing in flight.**
+
+Done this session, all merged/pushed:
+1. local-roots PR #471 (squash 701188e on main): Quick Round zero-friction map-tap hole creation, including a fix for the swap-path render gate in app/public/hbnf-holes/studio/studio.js (qPlayHtml/qPickRef) so tapping an already-complete hole's tee/basket reopens the picker correctly.
+2. hbnf-site branch quick-round-foundation-20261211 (commit 292e915, pushed): holemap.js/css tree/OB-toggle-covers-hole-number fix, FULLY VERIFIED - full 1768-run guard matrix clean except 3 known pre-existing mc/round issues (see below). This included finding and fixing a SECOND real regression mid-session (`.hmp-lyb` vs `.hmp-ex.hmp-ed` "Layout" link collision on mc/dashboard + mc/classic-redirect, +large text only) via `#cc>.card.live.round .hmp-ly{display:none}` in holemap.css. Full detail in LEDGER.md HBNF section and SESSION_LOG.md (search "2026-12-13").
+
+Two stray now-superseded branches remain on local-roots remote (quickround-maptap-20261213, quickround-maptap-20261213-v2) - deletion was blocked by the Claude Code safety classifier (force-push/branch-delete both refused as destructive). Harmless; low priority cleanup only, do not force anything to remove them.
+
+**Not yet done - pick up here:**
+- Quick Round redesign is only complete on the map-tap studio entry point. Andrew wants ONE unified Quick Round flow everywhere ("build once, perfectly, have all pages represent it the same way"). Two entry points still have the OLD separate/un-redesigned Quick Round buttons, untouched: mc_v3/site/me.js's home Live tab start bar, and mc_v3/site/round/index.html's own start bar. This is the next task.
+- Follow-up, non-blocking, already flagged to Andrew: 3 pre-existing mc/round issues found during this session's investigation - player-name truncation on long names, mx-loc/hmp-ex "Expand" overlap specific to the rounddone scenario, and undersized/below-11px-font hmp-lyb tap target. Fix these in a dedicated pass, not urgent.
+- Hardware/relay/Opal-watchdog lane (see rest of this file below) stays PAUSED until Andrew finishes his wire-terminal harness rework and explicitly says resume - do not touch it.
+
+Before any further UI change to me.js/round/index.html: re-read OWNER_RULES.md UI_CHECKLIST (scoped guard for isolated change, full guard:layout:full if shared styles/holemap.js/multiple sites touched again), and do not call the holemap.js change above "unverified" - it already passed the full matrix clean, twice.
+
+---
+
 
 **SEPARATE LANE NOTICE (2026-12-11 ~02:00 PT):** PhoneLive/Matrix music-reactive animation work has its own dedicated handoff at `handoffs/PHONELIVE_HANDOFF_20261211.md` — read that instead of this file if resuming that lane. This file (below) covers the Cart/Arcade/GameBridge/Opal lane only, which is unaffected.
 
