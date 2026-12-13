@@ -136,7 +136,9 @@ M.attach=function(card,before){if(M.P)return;if(M.map){try{M.map.remove()}catch(
  function syncLy(){lyt.setAttribute("aria-pressed",String(M.showTrees));lym.setAttribute("aria-pressed",String(M.showMarks))}
  lyt.onclick=function(){M.showTrees=!M.showTrees;syncLy();saveLayers();render()};lym.onclick=function(){M.showMarks=!M.showMarks;syncLy();saveLayers();render()};
  syncLy();ly.appendChild(lyt);ly.appendChild(lym);
- w.appendChild(mp);w.appendChild(ed);w.appendChild(ly);w.appendChild(ex);w.appendChild(ch);w.appendChild(dt);card.insertBefore(w,before);M.P={w:w,map:mp,ch:ch,dt:dt,ex:ex,card:card};
+ /* ly anchors inside the map pane itself (not the outer card) so "bottom/left" means the bottom-left of the MAP, not the bottom of the whole card (which runs through the chip row and stat tiles below the map and was landing on top of them). */
+ mp.appendChild(ly);
+ w.appendChild(mp);w.appendChild(ed);w.appendChild(ex);w.appendChild(ch);w.appendChild(dt);card.insertBefore(w,before);M.P={w:w,map:mp,ch:ch,dt:dt,ex:ex,card:card};
  function full(on){M.exp=on;M.zoomed=false;if(on){M.home=w.parentNode;M.nx=w.nextSibling;document.body.appendChild(w);document.documentElement.classList.add("hmfull")}else{document.documentElement.classList.remove("hmfull");if(M.home)M.home.insertBefore(w,M.nx&&M.nx.parentNode===M.home?M.nx:null)}
   w.classList.toggle("full",on);ex.textContent=on?"✕":"Expand";ex.setAttribute("aria-label",on?"Close":"Expand");inter(on);M._fk="";setTimeout(function(){if(M.map)M.map.invalidateSize();render()},60)}
  M.full=full;ex.onclick=function(){full(!M.exp)};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&M.exp)full(false)});
