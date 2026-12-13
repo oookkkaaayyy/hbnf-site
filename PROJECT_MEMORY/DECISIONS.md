@@ -391,3 +391,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-12 | Cart harness | Andrew requires explicit routing/strain relief for Opal USB-C power, Opal LAN Ethernet and Elite RJ45 end; previous guide insufficient. | Andrew
 2026-12-12 | Cart harness | Andrew rejects prior suspended double-sided panel/rail proposal and requests a fresh compact expert-level build, preserving serviceability and the confirmed circuit. | Andrew
 2026-12-12 | Cart harness | Andrew rejects shelf/bracket/standoff construction and unnecessary buying. Wants compact existing-component arrangement and exact wire routes based on component measurements, not a new mechanical structure. | Andrew
+2026-12-12 22:49 PT | Cart harness | All electronics must come out together on their own board, not on factory grid; Andrew has abundant adhesive Velcro and wants it used; no shelf or additional purchases. | Andrew
