@@ -319,6 +319,7 @@ var LCSS='#hbltabs{display:grid;grid-template-columns:1fr 1fr;grid-gap:4px;margi
  +'html body.hbl-on #cols{display:none!important}#hbl{display:none;margin:8px 8px 0}body.hbl-on #hbl{display:block}'
  +'#hbl .card{width:auto;margin:0 0 8px}#hbl .hbl-tags{margin:0 4px 8px;color:#cbbf9f;font-size:14px}'
  +'#hbltabs,#hbl{grid-column:1 / -1;flex-basis:100%;align-self:start}'
+ +'#hbl .hbl-actions{margin:8px 4px 0}.hbl-edit{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #aebb8b;border-radius:12px;background:#484c34;color:#f4e9d6;text-decoration:none;font:700 16px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif}'
  +'html:root:root:root:root:root:root body #hblmap .hmp:not(.full) .hmp-map{flex:none!important;height:clamp(260px,42vh,420px)!important;min-height:260px!important}'
  +'@media(min-width:860px){html:root:root:root:root:root:root body #hblmap .hmp:not(.full) .hmp-map{height:clamp(320px,60vh,640px)!important}body.hbl-on #hbl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-gap:12px;align-items:start}}';
 /* One inline Quick Round start form shared by the home Live tab and /round/. */
@@ -378,6 +379,7 @@ function startBar(){var m=document.querySelector('main.wrap'),sta=document.getEl
  function ago(t){var s=Math.max(0,Math.round((Date.now()-Date.parse(t))/1000));return s<90?'':Math.round(s/60)+' min ago'}
  function list(){var head=info.err?'UDisc problem':info.fin?'Final':info.cur>=0?'Live, hole '+(info.cur+1):'Live';if(info.fetched&&ago(info.fetched))head+=', '+ago(info.fetched);
   var h='<div class="hblv">'+HBBoard.head(head,'Par','')+(info.rows.length?info.rows.map(function(r){return HBBoard.row({style:'cursor:default',rank:r.rk||'',tie:r.tie,names:String(r.name).split(/\s*[&\/]\s*/),sub:r.thru==='F'||+r.thru>=18?'Final':'thru '+(r.thru||0),score:r.sc})}).join(''):HBBoard.row({style:'cursor:default',rank:'',names:['Waiting for scores'],text:''}))+'</div>'+(info.tags?'<p class="hbl-tags">'+esc(info.tags)+'</p>':'');
+  if(info.quick)h+='<p class="hbl-actions"><a class="hbl-edit" href="https://layout.hbnightflyers.com" target="_blank" rel="noopener">Edit holes and enter scores</a></p>';
   if(card.__h===h)return;card.__h=h;card.innerHTML=h;if(info.rows.length)[].forEach.call(card.querySelectorAll('.nm b'),function(b){b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')})}
  function draw(){var away=/^#(stats|tags|p\/)/.test(location.hash);
   if(!window.HBBoard){startBarOff();return}
