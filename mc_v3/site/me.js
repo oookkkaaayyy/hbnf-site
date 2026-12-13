@@ -320,6 +320,7 @@ var LCSS='#hbltabs{display:grid;grid-template-columns:1fr 1fr;grid-gap:4px;margi
  +'#hbl .card{width:auto;margin:0 0 8px}#hbl .hbl-tags{margin:0 4px 8px;color:#cbbf9f;font-size:14px}'
  +'#hbltabs,#hbl{grid-column:1 / -1;flex-basis:100%;align-self:start}'
  +'#hbl .hbl-actions{margin:8px 4px 0}.hbl-edit{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #aebb8b;border-radius:12px;background:#484c34;color:#f4e9d6;text-decoration:none;font:700 16px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif}'
+ +'#hbqr-tray{position:fixed;inset:0;z-index:140;display:none;background:rgba(10,6,3,.58)}#hbqr-tray.open{display:flex;justify-content:flex-end}#hbqr-tray .hbqr-panel{width:min(100%,520px);height:100%;background:#292119;border-left:1px solid rgba(174,187,139,.5);box-shadow:-12px 0 40px #0009;display:flex;flex-direction:column}#hbqr-tray .hbqr-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(174,187,139,.35);color:#f4e9d6;font:700 19px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif}#hbqr-tray .hbqr-close{min-width:44px;min-height:44px;border:1px solid rgba(174,187,139,.45);border-radius:10px;background:transparent;color:#f4e9d6;font-size:24px}#hbqr-tray iframe{flex:1;width:100%;border:0;background:#150d07}'
  +'html:root:root:root:root:root:root body #hblmap .hmp:not(.full) .hmp-map{flex:none!important;height:clamp(260px,42vh,420px)!important;min-height:260px!important}'
  +'@media(min-width:860px){html:root:root:root:root:root:root body #hblmap .hmp:not(.full) .hmp-map{height:clamp(320px,60vh,640px)!important}body.hbl-on #hbl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-gap:12px;align-items:start}}';
 /* One inline Quick Round start form shared by the home Live tab and /round/. */
@@ -335,6 +336,8 @@ function qrStartMount(host,opts){opts=opts||{};var el=document.createElement('se
   x.send(JSON.stringify({p_id:null,p_players:p,p_holes:[],p_scores:{},p_status:'live'}))};
  host.appendChild(el);return{element:el,show:function(){el.hidden=false},hide:function(){el.hidden=true}}}
 window.HBQuickRoundStart={mount:qrStartMount};
+function qrTray(){var t=document.getElementById('hbqr-tray');if(t)return t; t=document.createElement('div');t.id='hbqr-tray';t.innerHTML='<section class="hbqr-panel" role="dialog" aria-label="Quick Round"><header class="hbqr-head"><span>Quick Round</span><button class="hbqr-close" type="button" aria-label="Close Quick Round">×</button></header><iframe title="Quick Round editor" src="https://layout.hbnightflyers.com"></iframe></section>';document.body.appendChild(t);t.addEventListener('click',function(e){if(e.target===t||e.target.closest('.hbqr-close'))t.classList.remove('open')});return t}
+function qrTrayOpen(){qrTray().classList.add('open')}
 function liveTab(){var info=null,tab='live',key='',busy=false,at=0,lastMap='',tabs,box,mapbox,card,mirrored=false,startEl=null,startWidget=null;
  var st=document.createElement('style');st.textContent=LCSS;document.head.appendChild(st);
  function today(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})}catch(e){return''}}
@@ -379,8 +382,8 @@ function startBar(){var m=document.querySelector('main.wrap'),sta=document.getEl
  function ago(t){var s=Math.max(0,Math.round((Date.now()-Date.parse(t))/1000));return s<90?'':Math.round(s/60)+' min ago'}
  function list(){var head=info.err?'UDisc problem':info.fin?'Final':info.cur>=0?'Live, hole '+(info.cur+1):'Live';if(info.fetched&&ago(info.fetched))head+=', '+ago(info.fetched);
   var h='<div class="hblv">'+HBBoard.head(head,'Par','')+(info.rows.length?info.rows.map(function(r){return HBBoard.row({style:'cursor:default',rank:r.rk||'',tie:r.tie,names:String(r.name).split(/\s*[&\/]\s*/),sub:r.thru==='F'||+r.thru>=18?'Final':'thru '+(r.thru||0),score:r.sc})}).join(''):HBBoard.row({style:'cursor:default',rank:'',names:['Waiting for scores'],text:''}))+'</div>'+(info.tags?'<p class="hbl-tags">'+esc(info.tags)+'</p>':'');
-  if(info.quick)h+='<p class="hbl-actions"><a class="hbl-edit" href="https://layout.hbnightflyers.com" target="_blank" rel="noopener">Edit holes and enter scores</a></p>';
-  if(card.__h===h)return;card.__h=h;card.innerHTML=h;if(info.rows.length)[].forEach.call(card.querySelectorAll('.nm b'),function(b){b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')})}
+  if(info.quick)h+='<p class="hbl-actions"><button class="hbl-edit" type="button" data-hbqr-open>Edit holes and enter scores</button></p>';
+  if(card.__h===h)return;card.__h=h;card.innerHTML=h;if(info.rows.length)[].forEach.call(card.querySelectorAll('.nm b'),function(b){b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')});var qb=card.querySelector('[data-hbqr-open]');if(qb)qb.onclick=qrTrayOpen}
  function draw(){var away=/^#(stats|tags|p\/)/.test(location.hash);
   if(!window.HBBoard){startBarOff();return}
   if(!info){if(tabs&&tabs.isConnected){mapOff();tabs.style.display='none';document.body.classList.remove('hbl-on')}if(away)startBarOff();else startBar();return}
