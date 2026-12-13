@@ -15,7 +15,7 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 - HBNF DB | phcpbvuqibyarfrftgx, one-off guards + consolidated crons | backups above; cron_consolidate_matrix_cycle_on_demand.
 - LR | localrootsdg.com Pages, #459 dashboard, Builder v91 | prior Pages deployments (Archive).
 - D&U DB | wtymjsxcneufjlkkywyg, stencil-gen v10/dye v12/owner-dashboard v6 | stencil v8 unavailable, dashboard v5, integrity v14.
-- Good Work | v152 goodworkgreatjob.com; source b200a1256b5e7fe983441ce9f9c089a1ba6bbf2; rollback v151 appgver_3080a4f705c8a19193c94993eacae23; ingest v16/digest v7; backend fixes open.
+- Good Work | Cloudflare Pages goodworkgreatjob.com; current bundle index-qcafyt_F.js (683053 bytes, SHA-256 57a0c73d1bb40b9cea613ee9277b7db1ab2d9fbc2b53e43cc4e1bac0628f77e3; CF revalidated 12-13). Two loaded signed-in tabs show the Director guide with role-specific questions and posting evidence; an older tab still holds index-CHn0BEZf.js and was left untouched. R01 functions v29/v26 match canonical Good Work main at 15/15 files. No code deploy or data write in this live-output check.
 - 11-22 historical workers archived; 12-04 deleted edge prev..prev8.
 - AKS | private PROJECT_MEMORY canonical, conductor disabled | prior main/archive.
 
@@ -115,7 +115,7 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 
 ## 6. Good Work
 ### Live now
-- 12-06: Site v152 deployed (source/rollback in Live snapshot above); live Jobs UI keeps stale/unreadable listings in review as unconfirmed; mirror main 4488d112; review ZIP unchanged. 31 review, 0 marked; no applicant data changed.
+- Current product: Cloudflare Pages project `good-work-cloudflare`, live at `https://goodworkgreatjob.com/`; the retired ChatGPT Sites v152 is retained only as a legacy rollback reference. Current repository main is `f42a29f` (documentation-only Good Work PR #7 after the live readback; product source unchanged); UI source `content-engine.js` matches R08 source commit `f38a3f0` (blob `e0a7c1629d10daf0482d3e4040e402553e31904a`). Live bundle and rendered Director guide evidence are recorded below and in the shared Good Work STATE document.
 - D&U cutover 11-28/v53; HBNF retired schema preserved, old cron/triggers/functions/secrets retired. Member/owner guards, SMTP, cron14 due-only digestv6/ingestv16 Workable API. v147 job description enrichment; v146 tailored summary + Oula PDF verified, v145 Git auth restored. good_work_home_work/activity_overview migrations live.
 ### Open
 - v152 freshness/review UI live. Open: exact employer persistence, digest parity, Becca/Jenny refresh, full authenticated/mobile usability, rendered-package retrieval.
