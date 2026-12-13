@@ -398,3 +398,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-10 22:13 PT | Cart agent watchdog, "proceed with all other scoped work" | Andrew approved installing the cron watchdog line and said to proceed with all other scoped work without checking in further. | Andrew
 
 2026-12-11 ~02:20 PT | Throw Analysis vision reset | Andrew rejected the entire prior Throw Analysis direction as shallow and under-expert; directed Claude to become genuinely expert in markerless sports biomechanics via real research before proposing anything, then produce a new state-of-the-art roadmap with no inherited assumptions from the prior session. | Andrew
+
+2026-12-13 PT | Good Work profile coverage | Owner clarified that Good Work improvements must be equally effective for all current and future user profiles; use shared profile-independent behavior and representative cross-profile regressions, not Andrew-only conclusions | Andrew
