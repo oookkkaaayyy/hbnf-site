@@ -412,4 +412,6 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 2026-12-13 PT | Quick Round tray guidance | Added plain-language tray guidance and an accessible dialog label describing create, reorder, and score actions; preserved the existing editor and live surfaces. | Codex
 
+2026-12-13 PT | Quick Round native tray | Replaced the iframe editor with a native HBNF tray component using active course references, normal tee/basket defaults, drag-dot reorder, clear/remove/par controls, player/score inputs, local persistence, and `hbnf_quick_round_upsert`. | Codex
+
 2026-12-13 PT | Layout Builder Quick Round picker | Andrew reported that alternate basket selection, cancel, suggestions, and hole labels were confusing. Corrective behavior: active course basket first for the selected tee, only active positions offered, explicit Cancel and Clear controls, and factual Main N / Basket X labels. | Andrew
