@@ -402,3 +402,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-13 PT | Good Work profile coverage | Owner clarified that Good Work improvements must be equally effective for all current and future user profiles; use shared profile-independent behavior and representative cross-profile regressions, not Andrew-only conclusions | Andrew
 
 2026-12-13 PT | Quick Round continuation | Andrew said "go" to continue the shared inline Quick Round start work after the initial guard blocker; proceed with scoped fixes and review preparation, keep Cart paused, no production deployment or round creation. | Andrew
+
+2026-12-13 PT | Quick Round release | Andrew authorized merge and deploy. Public hbnf-arcade and relay may be deployed without the physical Opal/cart; do not claim Opal installation or physical acceptance until the owner checks the connected cart. | Andrew
