@@ -931,7 +931,17 @@ public final class StreamMusicProcessor {
         if longBuf.count>longSize{longBuf.removeFirst(longBuf.count-longSize)}
         while offset<window.count{let next=min(window.count,offset+chunk);let end=endSample-Int64(window.count-next);attack=try fast.push(Array(window[offset..<next]),rate:rate,end:Double(end)/rate);offset=next}
         lastEnd=endSample;lastRate=rate
-        let t=Double(endSample)/rate, refresh=lastSlow.map{t-$0>=0.032} ?? true
+        // 12-12: this gate throttles how often bands16/rms/centroid/flux (the
+        // exact data sent to the Matrix over HBF1, per-tick, via HBF1Sender)
+        // get recomputed. At 0.032 (~31Hz) the feed could be up to 32ms stale
+        // on top of everything else in the pipeline (FFT window, 8ms worker
+        // tick, UDP/Wi-Fi, firmware smoothing) - a real, measured contributor
+        // to the lag_ms the g75 harness showed regressed vs the historical
+        // synthetic-injection baseline (issue #868). Tightened to 0.016
+        // (~60Hz): same 2048-sample window/frequency resolution, just polled
+        // twice as often - negligible extra CPU on a phone, cuts this gate's
+        // worst case in half.
+        let t=Double(endSample)/rate, refresh=lastSlow.map{t-$0>=0.016} ?? true
         if refresh{
             var feat=try analyzer.analyze(window,sampleRate:rate)
             let longDue=lastLong.map{t-$0>=0.16} ?? true
