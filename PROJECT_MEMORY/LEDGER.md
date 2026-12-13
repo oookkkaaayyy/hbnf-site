@@ -21,7 +21,7 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 
 ## 1. HBNF
 ### Live now
-- 12-13 Quick Round map foundation: local-roots PR #471 merged; hbnf-site PR #871 merged as `787c690d7d8db8ae8f6fa8453d22907e607a916b`. Shared `HBQuickRoundStart.mount()` serves home Live and `/round/`; guard green at 1325 runs, 0 failures. Public hbnf-arcade Version ID `457f99af-69ce-4ce1-b4cb-7c252ad966a2`; Opal/cart untouched; no live round.
+- 12-13 Quick Round foundation: PR #871 merged; shared start serves home and `/round/`; guard green. Public arcade Version `457f99af-69ce-4ce1-b4cb-7c252ad966a2`; Opal/cart untouched.
 - 12-13 UDisc Main reconciliation: owner-authorized UDisc Main table showed target A for holes 1-18. Updated only the 12 active HBNF basket rows whose labels differed to A; coordinates, IDs and active state were unchanged. Readback confirms all 18 active basket rows label A. Rollback labels: holes 1 C, 2 B, 3 C, 4 B, 6 B, 7 B, 9 D, 13 B, 15 B, 16 C, 17 C, 18 B.
 - Scoring, conflict-safe league_state, ace parity, stage/autoclose, provisional tags, backup/security audit done (#115/#147); B1 buyer tags DB done, caller pending.
 - Jan-Dec season average to par, min max(3,ceil(40% rounds)); shared hbseason.js (#511, LR #433); winners/ties #516/518/519/523. Finals recommended Jan5 2027 top8 incl ties.
@@ -29,7 +29,6 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 - One-off wake/end live; Glow cron WED0-7,TUE23,daily18 UTC verified 12-04; conditional Matrix cron/hourly checks/idle guard live.
 - Builder v91 geometry/stats/print; 107-point table, Glo sequence/guides optimized_glo_layout_2026-11-24.md / optimized_glo_light_guide_2026-11-24.md; layout150408 hole8 17 Short to Basket A physical8,274ft par3.
 - 12-08 mandatory tag confirmation + live-at-scorecard-creation: PR #772 (squash 346be9334af7ea6f2c67a944e011ec9c04b02ce6). Hard finalize gate (no unresolved players); round goes live at UDisc scorecard creation not first score.
-- 12-09 Putting wind arrow fix: PR #773 (squash d331993f); anchored above basket.
 - 12-09 remember-me/tag-input: PR #774 (squash fc1856bd) base flow; PR #775 (squash 8aaebb3f) widened to every player/round, prefilled, single-tap save.
 - 12-09 ~23:48 PT: DEPLOYED LIVE, Version ID d7a8aa78-3dee-451c-9e79-694115ca3d5b (main @ 31ab3fb, incl PR #772-775). Wrangler clean. NOT yet runtime-tested against a live round.
 ### Open
