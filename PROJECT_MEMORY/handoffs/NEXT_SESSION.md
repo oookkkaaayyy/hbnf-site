@@ -1,3 +1,14 @@
+# Next session: Quick Round shared start flow (checkpoint 2026-12-13)
+
+## QUICK ROUND / HOLEMAP.JS LANE
+
+Current authorized work: unify the inline Quick Round start flow on the HBNF home Live tab and `/round/`. Keep tee/basket placement in Layout Builder and preserve manual scoring; no UDisc connection.
+
+- Existing approved foundation: local-roots PR #471 merged (zero-friction map-tap hole creation); hbnf-site `quick-round-foundation-20261211` commit `292e915` fixes the shared holemap tree/OB toggle and Layout link collision. Full matrix previously passed at 1768 runs with three unrelated pre-existing MC/round findings. Do not redo that work.
+- Current continuation draft PR #871 (`https://github.com/oookkkaaayyy/hbnf-site/pull/871`), branch `codex/quick-round-unified-20261213` is based on `origin/main` `30ae6d4`; it ports the approved map foundation and implements a shared `window.HBQuickRoundStart.mount()` helper in `mc_v3/site/me.js`, wired to home Live and `/round/`. Static syntax, memory check, focused checks, and the full layout guard pass: 1325 cases, 0 failing runs / 0 failures, 13,596 warnings. No owner device review, merge or deploy yet. Latest implementation commit is being recorded with this handoff; owner preview/device check remains the next acceptance step. No production deployment or round creation authorized/performed.
+- Known product decisions: manual scoring only; staged new tee/basket points for owner review; no manual naming; auto-save, date-first round identity, and past-round browsing. See DECISIONS entries 2026-12-11 15:40 PT.
+- Cart hardware/relay/Opal lane below remains paused; do not resume it as part of Quick Round.
+
 # Next session: Cart continuity (checkpoint 2026-12-10 ~22:10 PT, handoff from a long chat)
 
 **SEPARATE LANE NOTICE (2026-12-11 ~02:00 PT):** PhoneLive/Matrix music-reactive animation work has its own dedicated handoff at `handoffs/PHONELIVE_HANDOFF_20261211.md` — read that instead of this file if resuming that lane. This file (below) covers the Cart/Arcade/GameBridge/Opal lane only, which is unaffected.

@@ -1,4 +1,6 @@
 .hmp{position:relative;flex:5 1 0;height:0;min-height:11em;margin:0 0 .4em;border:1px solid var(--line);border-radius:calc(var(--r,12px) - 4px);background:#1d1812;display:flex;flex-direction:column;overflow:hidden}
+.rv .hmp{min-height:20em}
+html body .rv .hmp{overflow:visible}
 .hmp[hidden]{display:none}
 .hmp-map{flex:1 1 0;min-height:0;min-width:0;position:relative;background:#1d1812}
 .hmp .leaflet-container{background:#1d1812;font:inherit;outline:0}
@@ -9,11 +11,13 @@
 .hmp-ch{display:flex;gap:.25em;overflow-x:auto;padding:.3em .4em;flex:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line);background:rgba(20,22,20,.55)}
 .hmp-c{flex:none;min-width:2.2em;min-height:2.2em;border-radius:1.1em;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:.85em;padding:0 .3em}
 .hmp-c.cur{color:#ffd400;border-color:#ffd40088}.hmp-c.sel{background:#dccfb6;color:#1d1812;border-color:#dccfb6}
-.hmp-dt{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:rgba(20,22,20,.78)}
+.hmp-dt{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);background:rgba(20,22,20,.78)}
 .hmp-k{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05em;padding:.3em .2em;min-width:0;text-align:center;border-left:1px solid var(--line)}
 .hmp-k:first-child{border-left:0}
 .hmp-k span{font-size:.68em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .hmp-k b{font-size:1.45em;line-height:1.1;font-weight:700;white-space:nowrap}
+.rv .hmp-k b{font-size:1.15em}
+@media (max-width:380px){.rv .hmp-k{padding-left:.1em;padding-right:.1em}.rv .hmp-k span{font-size:11px;letter-spacing:0}.rv .hmp-k b{font-size:.9em}}
 .hmp-k b i{font-style:normal;font-size:.55em;font-weight:600;color:var(--muted);margin-left:.2em}
 .hmp-k em{font-style:normal;font-size:.72em;color:var(--muted);min-height:1.1em;white-space:nowrap}
 .hmp-pin{background:none;border:0}
@@ -31,11 +35,24 @@
 .hmp-nm{grid-column:1/-1;display:flex;align-items:center;gap:.6em;padding:.25em .6em;border-top:1px solid var(--line);font-size:.8em;color:var(--text);min-width:0}
 .hmp-nm span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hmp-ex.hmp-ed{right:auto;left:.4em;display:inline-flex;align-items:center;text-decoration:none}
+.hmp-ly{position:absolute;bottom:.4em;left:.4em;z-index:800;display:flex;gap:.3em}
+.rv .hmp:not(.live):not(.full) .hmp-ly{display:none}/* a finished/no-card round shrinks the map to a compact summary strip (no flex-grow without .live) with no headroom for a bottom-left toggle without colliding with the zoom/expand controls; the toggle has nothing live to layer over here anyway */
+#cc>.card.live.round .hmp-ly{display:none}/* the dashboard's compact "Round" preview card (section is a direct child of #cc, unlike the dedicated round page which wraps it in .dash.rnd.rv) is a short, wide map strip with .hmp-ed "Layout" pinned top-left - too little headroom for a bottom-left toggle at larger text sizes without colliding; the full round page keeps the toggle via the .rv-scoped rule above */
+.hmp-lyb{min-width:2.3em;min-height:2.3em;padding:0 .5em;border-radius:1.1em;border:1px solid var(--line);background:rgba(20,22,20,.88);color:var(--text);font:700 .78em/1 Cabin,Arial,sans-serif;display:flex;align-items:center;justify-content:center;opacity:.55}
+/* Keep the shared layer toggles reliably tappable even when HoleMap moves its map node. */
+.hmp-lyb{box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;font-size:12px;line-height:1}
+.hmp-lyb svg{width:16px;height:16px}
+.hmp-lyb[aria-pressed=true]{opacity:1;border-color:#8fcf8f}
+.hmp.full .hmp-ly{bottom:5em;left:auto;right:.5em}/* bottom-left is Leaflet's own zoom control; stack comfortably above mx-loc on the right instead of fighting the zoom buttons for the same corner */
+.hmp-pin.mk span{width:16px;height:16px;border-radius:50%;border-width:1.5px;background:rgba(20,22,20,.78);box-shadow:none;font-size:10px;color:#f4e9d6}
+.hmp-pin.mk.tree span{background:none;border:0}
+.hmp-pin.mk.ob span,.hmp-pin.mk.mando span{border-color:#e2a066}
 .hmp-c.all{padding:0 .8em}
 .live.hm .lst{touch-action:pan-y;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:3.2em}
 
 .mx-loc{position:absolute;right:.5em;bottom:.5em;z-index:800;width:2.7em;height:2.7em;border-radius:50%;border:1px solid var(--line);background:rgba(20,22,20,.88);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
 .mx-loc.on{color:#5fd4c4;border-color:#5fd4c488}
+.rv .hmp:not(.full) .mx-loc{display:none}
 .mx-me{background:none;border:0}
 .mx-me b{position:absolute;left:7px;top:7px;width:20px;height:20px;border-radius:50%;background:#5fd4c4;border:3px solid #1d1812;box-shadow:0 0 0 2px #f4e9d6,0 0 8px #000a}
 .mx-me span{position:absolute;left:2px;top:2px;width:30px;height:30px;border-radius:50%;border:2px solid #5fd4c4;opacity:0;-webkit-animation:mxp 2.4s ease-out infinite;animation:mxp 2.4s ease-out infinite}
@@ -93,6 +110,8 @@ html.hmfull,html.hmfull body{overflow:hidden}
 .hmp .leaflet-control-zoom a{border:1px solid var(--line);border-radius:.6em;margin-bottom:6px;display:flex;align-items:center;justify-content:center;line-height:1;text-indent:0}
 .hmp .leaflet-control-zoom a:last-child{margin-bottom:0}
 
+.hmp-k{gap:.3em}
+.hmp-k span,.hmp-k b,.hmp-k em{display:block;line-height:1.2}
 .hmp-k span{font-size:11px}
 .hmp-k em{font-size:11px}
 .hmp.full .hmp-c{min-width:48px;min-height:48px;border-radius:24px}

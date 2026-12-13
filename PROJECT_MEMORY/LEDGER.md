@@ -21,6 +21,7 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 
 ## 1. HBNF
 ### Live now
+- 12-13 Quick Round map foundation: local-roots PR #471 merged; hbnf-site candidate `292e915` tree/OB toggle and Layout-link fixes passed full 1768-run guard (three unrelated known findings). Unified inline start flow is implemented on draft PR #871 (`codex/quick-round-unified-20261213`), based on main `30ae6d4`: shared `HBQuickRoundStart.mount()` in `mc_v3/site/me.js` serves home Live and `/round/`; final full guard is green at 1325 runs, 0 failing runs / 0 failures, with 13,596 warnings. Focused form and round checks are green. Not owner-device checked, merged or deployed. Rollback target `30ae6d4`; no live writes. See NEXT_SESSION top lane.
 - Scoring, conflict-safe league_state, ace parity, stage/autoclose, provisional tags, backup/security audit done (#115/#147); B1 buyer tags DB done, caller pending.
 - Jan-Dec season average to par, min max(3,ceil(40% rounds)); shared hbseason.js (#511, LR #433); winners/ties #516/518/519/523. Finals recommended Jan5 2027 top8 incl ties.
 - Shared home/offline Stats, Tags/profile/picker/menu/cart tray, /_sb cache-first, casual next-hole map live. Admin404; Glow/Skins links removed.
