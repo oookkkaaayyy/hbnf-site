@@ -33,6 +33,7 @@
 .hmp-ex.hmp-ed{right:auto;left:.4em;display:inline-flex;align-items:center;text-decoration:none}
 .hmp-ly{position:absolute;bottom:.4em;left:.4em;z-index:800;display:flex;gap:.3em}
 .rv .hmp:not(.live):not(.full) .hmp-ly{display:none}/* a finished/no-card round shrinks the map to a compact summary strip (no flex-grow without .live) with no headroom for a bottom-left toggle without colliding with the zoom/expand controls; the toggle has nothing live to layer over here anyway */
+#cc>.card.live.round .hmp-ly{display:none}/* the dashboard's compact "Round" preview card (section is a direct child of #cc, unlike the dedicated round page which wraps it in .dash.rnd.rv) is a short, wide map strip with .hmp-ed "Layout" pinned top-left - too little headroom for a bottom-left toggle at larger text sizes without colliding; the full round page keeps the toggle via the .rv-scoped rule above */
 .hmp-lyb{min-width:2.3em;min-height:2.3em;padding:0 .5em;border-radius:1.1em;border:1px solid var(--line);background:rgba(20,22,20,.88);color:var(--text);font:700 .78em/1 Cabin,Arial,sans-serif;display:flex;align-items:center;justify-content:center;opacity:.55}
 .hmp-lyb svg{width:16px;height:16px}
 .hmp-lyb[aria-pressed=true]{opacity:1;border-color:#8fcf8f}
