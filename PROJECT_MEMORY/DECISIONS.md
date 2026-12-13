@@ -398,3 +398,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-10 22:13 PT | Cart agent watchdog, "proceed with all other scoped work" | Andrew approved installing the cron watchdog line and said to proceed with all other scoped work without checking in further. | Andrew
 
 2026-12-11 ~02:20 PT | Throw Analysis vision reset | Andrew rejected the entire prior Throw Analysis direction as shallow and under-expert; directed Claude to become genuinely expert in markerless sports biomechanics via real research before proposing anything, then produce a new state-of-the-art roadmap with no inherited assumptions from the prior session. | Andrew
+
+2026-12-13 PT | Quick Round continuation | Andrew said "go" to continue the shared inline Quick Round start work after the initial guard blocker; proceed with scoped fixes and review preparation, keep Cart paused, no production deployment or round creation. | Andrew

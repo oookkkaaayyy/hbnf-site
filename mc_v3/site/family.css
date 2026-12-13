@@ -77,7 +77,7 @@ html,body{touch-action:manipulation}
 
 /* Style card 'Next look' button and UV rows: shared by every page that mounts CartControls */
 .hd .nx{min-height:var(--tap);height:auto;padding:0 1em;font-size:.95em;font-weight:700;color:var(--text);flex:none;margin-left:auto}
-.uvwrap{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15em,100%),1fr));gap:.5em .9em;align-content:stretch}
+.uvwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.5em .9em;align-content:stretch}
 .uvrow{display:grid;grid-template-columns:3.2em repeat(3,minmax(0,1fr));gap:.4em;align-items:stretch;grid-auto-flow:row;grid-auto-columns:auto}
 .uvrow .t{min-height:var(--tap)}
 .uvrow .lb{display:flex;align-items:center;color:var(--muted);font-weight:700}
