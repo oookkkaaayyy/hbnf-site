@@ -114,7 +114,7 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 
 ## 6. Good Work
 ### Live now
-- Current product: Cloudflare Pages project `good-work-cloudflare`, live at `https://goodworkgreatjob.com/`; the retired ChatGPT Sites v152 is retained only as a legacy rollback reference. Current repository main is `b43203f`; UI source `content-engine.js` matches R08 source commit `f38a3f0` (blob `e0a7c1629d10daf0482d3e4040e402553e31904a`). Live bundle and rendered Director guide evidence are recorded below and in the shared Good Work STATE document.
+- Current product: Cloudflare Pages project `good-work-cloudflare`, live at `https://goodworkgreatjob.com/`; the retired ChatGPT Sites v152 is retained only as a legacy rollback reference. Current repository main is `f42a29f` (documentation-only Good Work PR #7 after the live readback; product source unchanged); UI source `content-engine.js` matches R08 source commit `f38a3f0` (blob `e0a7c1629d10daf0482d3e4040e402553e31904a`). Live bundle and rendered Director guide evidence are recorded below and in the shared Good Work STATE document.
 - D&U cutover 11-28/v53; HBNF retired schema preserved, old cron/triggers/functions/secrets retired. Member/owner guards, SMTP, cron14 due-only digestv6/ingestv16 Workable API. v147 job description enrichment; v146 tailored summary + Oula PDF verified, v145 Git auth restored. good_work_home_work/activity_overview migrations live.
 ### Open
 - v152 freshness/review UI live. Open: exact employer persistence, digest parity, Becca/Jenny refresh, full authenticated/mobile usability, rendered-package retrieval.
