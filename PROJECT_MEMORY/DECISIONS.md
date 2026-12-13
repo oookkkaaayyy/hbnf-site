@@ -404,3 +404,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-13 PT | Quick Round continuation | Andrew said "go" to continue the shared inline Quick Round start work after the initial guard blocker; proceed with scoped fixes and review preparation, keep Cart paused, no production deployment or round creation. | Andrew
 
 2026-12-13 PT | Quick Round release | Andrew authorized merge and deploy. Public hbnf-arcade and relay may be deployed without the physical Opal/cart; do not claim Opal installation or physical acceptance until the owner checks the connected cart. | Andrew
+
+2026-12-13 PT | Layout Builder Quick Round picker | Andrew reported that alternate basket selection, cancel, suggestions, and hole labels were confusing. Corrective behavior: active course basket first for the selected tee, only active positions offered, explicit Cancel and Clear controls, and factual Main N / Basket X labels. | Andrew
