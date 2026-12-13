@@ -15,7 +15,7 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 - HBNF DB | phcpbvuqibyarfrftgx, one-off guards + consolidated crons | backups above; cron_consolidate_matrix_cycle_on_demand.
 - LR | localrootsdg.com Pages, #459 dashboard, Builder v91 | prior Pages deployments (Archive).
 - D&U DB | wtymjsxcneufjlkkywyg, stencil-gen v10/dye v12/owner-dashboard v6 | stencil v8 unavailable, dashboard v5, integrity v14.
-- Good Work | v152 goodworkgreatjob.com; source b200a1256b5e7fe983441ce9f9c089a1ba6bbf2; rollback v151 appgver_3080a4f705c8a19193c94993eacae23; ingest v16/digest v7; backend fixes open.
+- Good Work | goodworkgreatjob.com; R01 state guard live in job-search-ingest-public v29 / good-work-daily-digest v26; canonical source parity with main ba36eb0 (15/15 files). Broader R01 and R02-R10 remain open; release receipt and roadmap are in the Good Work repo.
 - 11-22 historical workers archived; 12-04 deleted edge prev..prev8.
 - AKS | private PROJECT_MEMORY canonical, conductor disabled | prior main/archive.
 
