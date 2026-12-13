@@ -22,7 +22,7 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 ## 1. HBNF
 ### Live now
 - 12-13 Quick Round foundation: PR #871 merged; shared start serves home and `/round/`; guard green. Public arcade Version `457f99af-69ce-4ce1-b4cb-7c252ad966a2`; Opal/cart untouched.
-- 12-13 UDisc Main reconciliation: owner-authorized UDisc Main table showed target A for holes 1-18. Updated only the 12 active HBNF basket rows whose labels differed to A; coordinates, IDs and active state were unchanged. Readback confirms all 18 active basket rows label A. Rollback labels: holes 1 C, 2 B, 3 C, 4 B, 6 B, 7 B, 9 D, 13 B, 15 B, 16 C, 17 C, 18 B.
+- 12-13 UDisc Main: owner-authorized target A for holes 1-18; updated 12 labels only. Coordinates/IDs/state unchanged; readback all A. Rollback labels retained in SQL history.
 - Scoring, conflict-safe league_state, ace parity, stage/autoclose, provisional tags, backup/security audit done (#115/#147); B1 buyer tags DB done, caller pending.
 - Jan-Dec season average to par, min max(3,ceil(40% rounds)); shared hbseason.js (#511, LR #433); winners/ties #516/518/519/523. Finals recommended Jan5 2027 top8 incl ties.
 - Shared home/offline Stats, Tags/profile/picker/menu/cart tray, /_sb cache-first, casual next-hole map live. Admin404; Glow/Skins links removed.
