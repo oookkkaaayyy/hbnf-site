@@ -114,3 +114,4 @@ html body .sp .seg+.hd{margin-top:1.1em}
 ::selection{background:var(--acc-bg)}
 /* v73: round icon controls are square boxes, the glyph is centred by absolute offset (no reliance on button flex/grid support) */
 html body .sp .sx{width:max(2.6em,var(--tap));height:max(2.6em,var(--tap));min-height:var(--tap);padding:0;line-height:1;overflow:visible}
+html body #mb,html body #ab{min-height:44px}
