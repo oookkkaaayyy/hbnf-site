@@ -33,7 +33,7 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 - 12-09 ~23:48 PT: DEPLOYED LIVE, Version ID d7a8aa78-3dee-451c-9e79-694115ca3d5b (main @ 31ab3fb, incl PR #772-775). Wrangler clean. NOT yet runtime-tested against a live round.
 ### Open
 - 12-13 Quick Round tray: PR #876 merged; hbnf-arcade Version `ee22fea1-55c3-4151-84e0-18a2f7ce3df8`, rollback `457f99af-69ce-4ce1-b4cb-7c252ad966a2`; routed/relay markers live; Opal/cart untouched.
-- 12-13 route repair: hbnf-arcade Version `9e793e4a-9f95-4c1b-b92d-398f18650b21`; custom `arcade.hbnightflyers.com/me.js` now returns 200 with tray markers. Rollback `ee22fea1-55c3-4151-84e0-18a2f7ce3df8`.
+- 12-13 route/UX: hbnf-arcade Version `6307c8b7-05e7-4beb-bb08-09d0b0f8fa23`; custom `/me.js` 200; tray header now explains create/reorder/score actions. Rollback `9e793e4a-9f95-4c1b-b92d-398f18650b21`.
 - 12-08 Glow verifies weekly sync, live board/map, DB load; next casual round end timings. Owner grades Stats/Tags/picker/first load/profile/live views; real iPhone Apply + print guide on course; confirm basket variants/lengths in UDisc, Path-by-16 approximate, not field-verified. Finals format owner-adjustable.
 - 12-08: UDisc sync stuck appearance self-resolved (export was empty, not a pipeline bug); pull-tags confirmed operational; owner-device shared identity (me.js hbnf-owner-device) merged PR #768, live on relay control.hbnightflyers.com/me.js; NOT yet on hbnf-arcade Worker (no CLOUDFLARE_API_TOKEN) or Opal's MC copy (no LAN path).
 - Staged laneb-g74 glow.html draft and scripts/buy-tag.mjs not deployed. hbnf_cart_bridge_report_v1 SECDEF_AUDIT_20261123.sql needs approval. DB hbnf_season_standings_v1 different round definition; reconcile.
