@@ -33,7 +33,7 @@ export default{async fetch(req,env,ctx){const u=new URL(req.url);let p=u.pathnam
  const jar=(h,d)=>{if(/(^|\\.)hbnightflyers\\.com$/.test(H)){if(!sub)h.append('set-cookie','hbme=; Path=/; Max-Age=0; Secure');h.append('set-cookie',ck(d)+'; Domain=hbnightflyers.com')}else h.append('set-cookie',ck(d));return h};
  const ck=d=>'hbme='+d+'; Path=/; Max-Age=34560000; Secure; HttpOnly; SameSite=Lax';
  if(!sub&&!pre)return fetch(req);
- if(sub&&!pre&&p!=='/'&&!/^\\/(apple-touch-icon[a-z-]*\\.png|favicon\\.(ico|png)|sw\\.js|manifest\\.webmanifest)$/.test(p))return Response.redirect('https://hbnightflyers.com'+p+u.search,302);
+ if(sub&&!pre&&p!=='/'&&p!=='/me.js'&&!/^\\/(apple-touch-icon[a-z-]*\\.png|favicon\\.(ico|png)|sw\\.js|manifest\\.webmanifest)$/.test(p))return Response.redirect('https://hbnightflyers.com'+p+u.search,302);
  p=(pre?p.slice(8):sub?p.slice(1):'')||'index.html';
  if(!sub&&H==='hbnightflyers.com'&&p!=='id'&&p!=='me.js'){const h=new Headers({location:'https://arcade.hbnightflyers.com/'+(p==='index.html'?'':'arcade/'+p)+u.search,'cache-control':'no-store'});return new Response(null,{status:301,headers:c?jar(h,c):h})}
  if(p==='id'){ // server-set cookie: the anonymous device id, so Safari keeps it
