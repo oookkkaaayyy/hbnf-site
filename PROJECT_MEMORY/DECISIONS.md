@@ -399,11 +399,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 2026-12-11 ~02:20 PT | Throw Analysis vision reset | Andrew rejected the entire prior Throw Analysis direction as shallow and under-expert; directed Claude to become genuinely expert in markerless sports biomechanics via real research before proposing anything, then produce a new state-of-the-art roadmap with no inherited assumptions from the prior session. | Andrew
 
-2026-12-13 PT | Good Work profile coverage | Owner clarified that Good Work improvements must be equally effective for all current and future user profiles; use shared profile-independent behavior and representative cross-profile regressions, not Andrew-only conclusions | Andrew
-
 2026-12-13 PT | Quick Round continuation | Andrew said "go" to continue the shared inline Quick Round start work after the initial guard blocker; proceed with scoped fixes and review preparation, keep Cart paused, no production deployment or round creation. | Andrew
-2026-12-13 PT | UDisc Main basket labels | Andrew explicitly authorized updating HBNF active basket references to match the target-letter column in the open UDisc Main layout. UDisc showed target A for every hole. Update labels only; preserve coordinates and one-active-basket-per-hole records. | Andrew
-
-2026-12-13 PT | Quick Round release | Andrew authorized merge and deploy. Public hbnf-arcade and relay may be deployed without the physical Opal/cart; do not claim Opal installation or physical acceptance until the owner checks the connected cart. | Andrew
-
-2026-12-13 PT | Layout Builder Quick Round picker | Andrew reported that alternate basket selection, cancel, suggestions, and hole labels were confusing. Corrective behavior: active course basket first for the selected tee, only active positions offered, explicit Cancel and Clear controls, and factual Main N / Basket X labels. | Andrew

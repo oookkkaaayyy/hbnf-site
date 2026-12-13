@@ -15,14 +15,13 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 - HBNF DB | phcpbvuqibyarfrftgx, one-off guards + consolidated crons | backups above; cron_consolidate_matrix_cycle_on_demand.
 - LR | localrootsdg.com Pages, #459 dashboard, Builder v91 | prior Pages deployments (Archive).
 - D&U DB | wtymjsxcneufjlkkywyg, stencil-gen v10/dye v12/owner-dashboard v6 | stencil v8 unavailable, dashboard v5, integrity v14.
-- Good Work | Cloudflare Pages goodworkgreatjob.com; current bundle index-qcafyt_F.js (683053 bytes, SHA-256 57a0c73d1bb40b9cea613ee9277b7db1ab2d9fbc2b53e43cc4e1bac0628f77e3; CF revalidated 12-13). Two loaded signed-in tabs show the Director guide with role-specific questions and posting evidence; an older tab still holds index-CHn0BEZf.js and was left untouched. R01 functions v29/v26 match canonical Good Work main at 15/15 files. No code deploy or data write in this live-output check.
+- Good Work | v152 goodworkgreatjob.com; source b200a1256b5e7fe983441ce9f9c089a1ba6bbf2; rollback v151 appgver_3080a4f705c8a19193c94993eacae23; ingest v16/digest v7; backend fixes open.
 - 11-22 historical workers archived; 12-04 deleted edge prev..prev8.
 - AKS | private PROJECT_MEMORY canonical, conductor disabled | prior main/archive.
 
 ## 1. HBNF
 ### Live now
-- 12-13 Quick Round map foundation: local-roots PR #471 merged; hbnf-site PR #871 merged as `787c690d7d8db8ae8f6fa8453d22907e607a916b`. Shared `HBQuickRoundStart.mount()` in `mc_v3/site/me.js` serves home Live and `/round/`; final full guard is green at 1325 runs, 0 failing runs / 0 failures, with 13,596 warnings. Public hbnf-arcade deployed Version ID `457f99af-69ce-4ce1-b4cb-7c252ad966a2`, rollback `~/local-roots/work/hbnf-arcade/worker_prev_quickround_787c690.js`; relay assets published and live GETs contain the new marker. Opal/cart was not touched because it was not connected; no live round was created. See NEXT_SESSION top lane.
-- 12-13 UDisc Main reconciliation: owner-authorized UDisc Main table showed target A for holes 1-18. Updated only the 12 active HBNF basket rows whose labels differed to A; coordinates, IDs and active state were unchanged. Readback confirms all 18 active basket rows label A. Rollback labels: holes 1 C, 2 B, 3 C, 4 B, 6 B, 7 B, 9 D, 13 B, 15 B, 16 C, 17 C, 18 B.
+- 12-13 Quick Round map foundation: local-roots PR #471 merged; hbnf-site candidate `292e915` tree/OB toggle and Layout-link fixes passed full 1768-run guard (three unrelated known findings). Unified inline start flow is in progress on `codex/quick-round-unified-20261213`, based on main `30ae6d4`: shared `HBQuickRoundStart.mount()` implemented in `mc_v3/site/me.js` for home Live and `/round/`; full guard after round map fixes: 1325 runs, 21 failing runs / 131 findings. Remaining failures: large-text MC round/map clipping (existing controls/content) and two dashboard tap targets. Focused no-live form and standard/large active round checks pass; no form-specific findings. Not owner-device checked, merged or deployed. Rollback target `30ae6d4`; no live writes. See NEXT_SESSION top lane.
 - Scoring, conflict-safe league_state, ace parity, stage/autoclose, provisional tags, backup/security audit done (#115/#147); B1 buyer tags DB done, caller pending.
 - Jan-Dec season average to par, min max(3,ceil(40% rounds)); shared hbseason.js (#511, LR #433); winners/ties #516/518/519/523. Finals recommended Jan5 2027 top8 incl ties.
 - Shared home/offline Stats, Tags/profile/picker/menu/cart tray, /_sb cache-first, casual next-hole map live. Admin404; Glow/Skins links removed.
@@ -116,7 +115,7 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 
 ## 6. Good Work
 ### Live now
-- Current product: Cloudflare Pages project `good-work-cloudflare`, live at `https://goodworkgreatjob.com/`; the retired ChatGPT Sites v152 is retained only as a legacy rollback reference. Current repository main is `f42a29f` (documentation-only Good Work PR #7 after the live readback; product source unchanged); UI source `content-engine.js` matches R08 source commit `f38a3f0` (blob `e0a7c1629d10daf0482d3e4040e402553e31904a`). Live bundle and rendered Director guide evidence are recorded below and in the shared Good Work STATE document.
+- 12-06: Site v152 deployed (source/rollback in Live snapshot above); live Jobs UI keeps stale/unreadable listings in review as unconfirmed; mirror main 4488d112; review ZIP unchanged. 31 review, 0 marked; no applicant data changed.
 - D&U cutover 11-28/v53; HBNF retired schema preserved, old cron/triggers/functions/secrets retired. Member/owner guards, SMTP, cron14 due-only digestv6/ingestv16 Workable API. v147 job description enrichment; v146 tailored summary + Oula PDF verified, v145 Git auth restored. good_work_home_work/activity_overview migrations live.
 ### Open
 - v152 freshness/review UI live. Open: exact employer persistence, digest parity, Becca/Jenny refresh, full authenticated/mobile usability, rendered-package retrieval.
