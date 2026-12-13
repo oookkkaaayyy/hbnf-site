@@ -410,4 +410,6 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 2026-12-13 PT | Quick Round custom-host route repair | Authorized release follow-up fixed the hbnf-arcade custom host so `/me.js` is served locally instead of redirected to a 404 path. Deployed without Opal/cart access; physical acceptance remains pending. | Codex
 
+2026-12-13 PT | Quick Round tray guidance | Added plain-language tray guidance and an accessible dialog label describing create, reorder, and score actions; preserved the existing editor and live surfaces. | Codex
+
 2026-12-13 PT | Layout Builder Quick Round picker | Andrew reported that alternate basket selection, cancel, suggestions, and hole labels were confusing. Corrective behavior: active course basket first for the selected tee, only active positions offered, explicit Cancel and Clear controls, and factual Main N / Basket X labels. | Andrew
