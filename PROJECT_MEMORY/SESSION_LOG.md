@@ -1151,3 +1151,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-14 | Codex social-media setup | Added PROJECT_MEMORY/social-review-board.html and SOCIAL_MEDIA_SETUP_20261214.md on codex/social-media-setup-20261214. Board has 14 actual-media proposals across Local Roots, HB Night Flyers and D&U, all READY FOR OWNER REVIEW. Meta visible content counts remain Published 0 / Scheduled 0 / Drafts 1. Next: complete six-account settings and developer access.
 
 2026-12-14 | Codex social-media verification | Meta Business settings readback completed for all six accounts and existing Local Roots Publishing app. IDs, ownership, access, and pairings recorded in SOCIAL_MEDIA_SETUP_20261214.md. App has no connected assets; permission-changing connection is the only remaining Meta setup action.
+
+2026-12-14 | Codex social-media API verification | Verified Local Roots Publishing app use cases and read-only Graph API access. `/me/accounts` returned all three Pages and paired Instagram accounts; `/me/permissions` returned granted pages/Instagram publishing permissions. No publish or schedule action. Canonical social record updated.
