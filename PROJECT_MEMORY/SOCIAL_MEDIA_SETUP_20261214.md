@@ -73,3 +73,23 @@ Portfolio name shown: Local Roots. Portfolio ID: 1358262479319343.
 - Connected assets: none currently shown
 
 The app connection is the final permission step required for programmatic publishing later. No content has been published or scheduled.
+
+
+## Programmatic access verification 2026-12-14
+
+- Existing app use cases are present: Manage messaging & content on Instagram and Manage everything on your Page.
+- Graph API Explorer read-only GET /me succeeded for app 2548184655591748.
+- Graph API Explorer read-only GET /me/accounts?fields=id,name,instagram_business_account{id,username} succeeded and returned all three Page/Instagram pairs:
+  - Local Roots Disc Golf 1125814650614636 -> localrootsdg 17841410328714832
+  - Dyedandunattached 1054433437756627 -> dyedandunattached 17841427253094101
+  - HB Night Flyers Disc Golf 901373199721772 -> hbnightflyers 17841447362243240
+- Read-only GET /me/permissions succeeded. Granted: pages_show_list, business_management, instagram_basic, instagram_content_publish, pages_read_engagement, pages_manage_posts, public_profile.
+- No publish, schedule, story, reel, message, response, or other public action was executed.
+- The Meta Business Settings Connect assets dialog exposed only Ad accounts and no available ad account. No asset connection was forced. Direct API access is verified through the existing app and granted permissions.
+
+## Final state
+
+- Account and programmatic access verification: COMPLETE.
+- Visual review board: COMPLETE, 14 items, owner-review status only.
+- Profile setup: existing HBNF profile readback showed factual bio and hbnightflyers.com link. Local Roots and D&U profile fields still require final field-by-field readback before claiming complete profile setup.
+- Publication safety: COMPLETE for the inspected Meta content surface, Published 0 and Scheduled 0.
