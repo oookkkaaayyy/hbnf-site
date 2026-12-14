@@ -458,3 +458,7 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: changing a tee or basket must immediately update the user-facing factual summary; score entry must not trigger a redraw that interrupts rapid input.
 ## 2026-12-14 — Preserve Quick Round modal semantics after panel replacement
 - Decision: the actual native tray panel must retain dialog role, modal state, and title association after any DOM replacement; initial wrapper semantics are not sufficient.
+# 2026-12-14 — Priority boundary and Layout Builder Quick parity
+- Owner direction: spend constrained usage on meaningful UX/functional improvements; record low-impact polish for Claude/surplus usage rather than treating it as current priority.
+- Decision: align Layout Builder Quick Round with the shared Quick Round mental model by adding explicit Build holes / Enter scores modes and direct left-handle hole reordering, while preserving its existing map/reference workflow.
+- Release: Local Roots PR #498 merged as `7785176141a6dfa052718629ca0fa29d24a83c53`. Full local TypeScript verification was unavailable because `tsc` is not installed; hosted build, domain, release-evidence and Pages checks passed.

@@ -4,7 +4,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 ## 0. Live snapshot
 - HBNF public surfaces: shared menu, Cart tray, Quick Round tray, Arcade, Stats, profile and layout-builder flows have current releases recorded in this ledger and INVENTORY. HBNF Worker/Arcade deploys use the Cloudflare API path authorized in OWNER_RULES. GitHub Actions is not a deploy path.
-- Local Roots/D&U: production custom domain `https://localrootsdg.com/`; current Pages asset readback after PR #496 is `index-Dh_z1LOK.js` and `index-DCu7PnGe.css`.
+- Local Roots/D&U: production custom domain `https://localrootsdg.com/`; current Pages asset readback after PR #498 is the Cloudflare deployment associated with merge `7785176141a6dfa052718629ca0fa29d24a83c53` (verify exact hashed asset on the next live browser pass).
 - Good Work: separate product; no source or data changes in this pass.
 
 ## 1. HBNF
@@ -27,6 +27,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Public navigation focus/close behavior, Weather, D&U studio download behavior, route identity, shared decision dialogs and admin workflows are released through PRs #488-#496.
 - PR #495 released shared `DecisionDialog` for review resolution and D&U destructive gallery actions. PR #496 merged `25e3b21d8a79b38fd5f6faa893acf7e7258dc453`: explicit `type="submit"` for actual login submission and `type="button"` for non-submit admin/D&U actions. Full `npm run build`, native prompt scan and CI checks passed. Current live assets: `index-Dh_z1LOK.js`, `index-DCu7PnGe.css`.
 - PR #497 merged `c425161d5942d1a4fac15fb272d1293bd8a074b`: completed explicit submit/non-submit semantics in the remaining Local Roots and D&U admin forms. Checks passed and custom-domain readback now serves `index-p39jujjl.js` with `index-DCu7PnGe.css`. Rollback: prior Pages deployment associated with `index-Dh_z1LOK.js`.
+- PR #498 merged `7785176141a6dfa052718629ca0fa29d24a83c53`: Layout Builder Quick now exposes explicit Build holes / Enter scores modes, and holes can be reordered from the left drag handle with score rows remapped alongside the move. Targeted HBNF/Layout Builder tests (5) and `node --check` passed; GitHub Domain tests/web build, Release evidence, and Cloudflare Pages checks passed. Full local TypeScript check was not runnable because `tsc` was not installed in the checkout. Rollback: prior Pages deployment serving the pre-#498 studio bundle.
 ### Open
 - Continue expert review by affected surface only. Preserve public-site no-filler copy, Cabin/earth palette, iOS 12 compatibility and no-new-page rule.
 ### Rollback
@@ -49,4 +50,9 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 ## 6. Release evidence
 - Local Roots PR #496: merged; merge SHA `25e3b21d8a79b38fd5f6faa893acf7e7258dc453`; rollback `310625b0.local-roots.pages.dev`.
+- Local Roots PR #498: merged; merge SHA `7785176141a6dfa052718629ca0fa29d24a83c53`; checks passed; exact current asset hash and owner-device acceptance remain to be read back. The prior Pages deployment is the rollback target.
+
+## 7. Priority boundary for Claude
+- Priority A complete in this pass: shared HBNF Quick Round tray parity, durable Build holes / Enter scores state, factual tee/basket summaries and dialog semantics; Local Roots Layout Builder Quick now uses the same two-mode mental model and direct drag reorder.
+- Priority B deferred intentionally: broad low-impact spacing/padding polish, minor menu density refinements, and any additional cosmetic inconsistencies that do not change a substantive workflow. Do not spend scarce usage on these until Priority A is fully graded and surplus usage is available.
 - Verification for current change: `git diff --check`; full `npm run build` in `local-roots/app`; native `alert|confirm|prompt` scan remained clean; GitHub Release evidence, Domain tests and web build, and Cloudflare Pages checks all passed; `curl https://localrootsdg.com/` returned current asset references.
