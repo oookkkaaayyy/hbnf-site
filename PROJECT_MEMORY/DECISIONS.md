@@ -478,3 +478,6 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - 2026-12-14 — Usage boundary for remaining UX work
 - Owner direction: prioritize changes that materially improve task completion, comprehension, accessibility, or workflow reliability. Preserve lower-impact spacing, padding, density, line-height, truncation, and visual polish findings for Claude or a surplus-usage pass. Every deferred item must remain discoverable in the handoff records and must not be presented as a release blocker.
 2026-12-14 | Social publishing approval | Andrew owns final approval for every live publication, individually or in an explicitly named batch. Approval applies only to exact items, account targets, content/assets and time; edits need new approval. No posts, stories, reels, messages or automated public responses without approval. | Andrew
+
+## 2026-12-14 — Meta developer app creation
+- Andrew approved accepting Meta Platform Terms and Developer Policies to create the Local Roots Publishing app under the existing Local Roots portfolio. App ID: 2548184655591748. This approval does not authorize granting the app access to account data or credentials; those permissions remain subject to action-time approval. No live social publication is authorized.
