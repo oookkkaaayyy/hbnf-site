@@ -78,3 +78,11 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-14 | social-media profile text | Instagram account switcher verified for @localrootsdg and @dyedandunattached; approved factual bios saved and independently read back. Desktop Instagram explicitly blocks website-link editing and photo upload was not completed. Remaining owner-only action is mobile Instagram profile links/photos; no public content action occurred.
 
 - 2026-12-14 | social-media public readback | @localrootsdg visibly shows `Southern California disc golf events`; @dyedandunattached visibly shows `Disc dyeing and stencils`. Website links and approved profile icons remain the exact mobile-only owner action.
+
+
+2026-12-14 | Social-media completion correction
+
+- Independently verified after owner mobile action: @localrootsdg shows the Local Roots bird/LR profile photo and approved factual bio; @dyedandunattached shows the Dyed & Unattached tombstone profile photo and approved factual bio.
+- The D&U website link is the owned branded domain https://dyedandunattached.com/ and it resolves to the live D&U page.
+- Repaired the review board markup. Verification: 14 article cards, 14 READY FOR OWNER REVIEW statuses, no template interpolation or duplicate script artifacts.
+- No public content action was taken.
