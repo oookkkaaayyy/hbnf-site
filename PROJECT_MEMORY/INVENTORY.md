@@ -597,3 +597,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 # 2026-12-14 | Social media review artifacts | `PROJECT_MEMORY/social-review-board.html` durable visual board; `PROJECT_MEMORY/SOCIAL_MEDIA_SETUP_20261214.md` evidence and configuration record; branch `codex/social-media-setup-20261214`; no secrets.
 
 # 2026-12-14 | Meta social configuration | Portfolio 1358262479319343; Pages 1125814650614636, 1054433437756627, 901373199721772; Instagram assets 17841410328714832, 17841427253094101, 17841447362243240; app Local Roots Publishing 2548184655591748. No secrets recorded.
+
+# 2026-12-14 | Social media API | Existing Meta app `Local Roots Publishing` ID 2548184655591748; use cases Instagram content and Pages API; verified read-only Graph API access and permissions; no credentials recorded.
