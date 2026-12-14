@@ -1159,3 +1159,11 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-14 PT | Codex | Social-media profile completion: switched authenticated Instagram session to @localrootsdg and @dyedandunattached; saved and read back approved bios. Desktop Instagram explicitly disabled website-link editing; profile-photo upload not completed. No posts, schedules, stories, reels, messages, or automated responses created.
 
 2026-12-14 PT | Codex | Public Instagram readback confirmed both approved bios. Website fields and profile photos remain incomplete because Instagram desktop explicitly disables those controls.
+
+
+2026-12-14 | Social-media completion correction
+
+- Independently verified after owner mobile action: @localrootsdg shows the Local Roots bird/LR profile photo and approved factual bio; @dyedandunattached shows the Dyed & Unattached tombstone profile photo and approved factual bio.
+- The D&U website link is the owned branded domain https://dyedandunattached.com/ and it resolves to the live D&U page.
+- Repaired the review board markup. Verification: 14 article cards, 14 READY FOR OWNER REVIEW statuses, no template interpolation or duplicate script artifacts.
+- No public content action was taken.
