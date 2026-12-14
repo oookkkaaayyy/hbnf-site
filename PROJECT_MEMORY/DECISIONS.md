@@ -458,3 +458,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: changing a tee or basket must immediately update the user-facing factual summary; score entry must not trigger a redraw that interrupts rapid input.
 ## 2026-12-14 — Preserve Quick Round modal semantics after panel replacement
 - Decision: the actual native tray panel must retain dialog role, modal state, and title association after any DOM replacement; initial wrapper semantics are not sufficient.
+
+2026-12-13 PT | D&U calibration | Andrew instructed that the prescribed red recipe counts as executed for calibration purposes; ordinary reproduction variation is normal, not a reason to exclude or downgrade the record. Use available garage photo now; add later photos to the same specimen. | Andrew
