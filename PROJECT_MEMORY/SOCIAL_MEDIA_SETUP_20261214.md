@@ -93,3 +93,12 @@ The app connection is the final permission step required for programmatic publis
 - Visual review board: COMPLETE, 14 items, owner-review status only.
 - Profile setup: existing HBNF profile readback showed factual bio and hbnightflyers.com link. Local Roots and D&U profile fields still require final field-by-field readback before claiming complete profile setup.
 - Publication safety: COMPLETE for the inspected Meta content surface, Published 0 and Scheduled 0.
+
+
+## Profile audit completion 2026-12-14
+
+- HBNF Instagram edit view: factual bio `HB Night Flyers disc golf`; website `hbnightflyers.com` plus one existing link; profile is connected to the HBNF Facebook Page.
+- Public Local Roots Instagram profile: display name `Local Roots Disc Golf`; 0 posts; no public bio or website was visible.
+- Public Dyed & Unattached Instagram profile: handle `dyedandunattached`; 0 posts; no public bio or website was visible.
+- No profile edits were made in this audit because the authenticated edit surface exposed only HBNF. No public change was made without an account-specific edit surface.
+- Exact remaining owner action: use the Instagram mobile account switcher to open Local Roots and Dyed & Unattached profile editing, then set the approved brand logos, factual website links, and minimal factual bios. This is required because Instagram web exposed only HBNF's edit controls in the authenticated session.
