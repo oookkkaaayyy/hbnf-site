@@ -548,4 +548,3 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Quick Round score-entry usability correction 2026-12-14: `mc_v3/site/me.js` score table rendering and `qrNative.wire` keyboard handler; hbnf-arcade Version `f87bfff5-e119-4c1d-853c-a3eaed029120`; no new files or secrets.
 - Quick Round modal focus-boundary correction 2026-12-14: `mc_v3/site/me.js` function `qrTray`; hbnf-arcade Version `e15c26c0-d786-41e9-bbbb-34ac33058eb2`; no new files or secrets.
 - Local Roots admin-menu focus correction 2026-12-14: `app/src/components/Shell.tsx` `AdminMenu`; PR #479 / merge `71988cf5`; production Pages deployment `60459737.local-roots.pages.dev`; no new files or secrets.
-- D&U design-detail dialog hardening 2026-12-14: `app/src/components/DyeDesignsPanel.tsx`; PR #480 / merge `1e96fd18`; production Pages deployment `f6399138.local-roots.pages.dev`; no new files or secrets.
