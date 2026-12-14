@@ -34,6 +34,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 ## 3. D&U
 ### Live now
+- 2026-12-13 PT: first owner Cicada/Mega Glo garage-photo color pair saved in existing D&U live calibration export as JOB-0019; two observed samples, same-disc undyed reference, red nominal recipe accepted. No predictor coefficients/deploy changed. Additional lighting views may supplement same specimen.
 - D&U public/admin surfaces share the Local Roots shell and controlled decision-dialog behavior. Gallery removal/deletion no longer uses native browser confirmation; generation and download controls use explicit in-surface actions.
 ### Open
 - Physical stencil quality, calibration and owner checks remain open and are not part of this web-only pass.
