@@ -475,3 +475,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 # 2026-12-14 — Stencil dialogs use the shared modal contract
 - Decision: D&U Stencil dialogs must use the same `.sheet`/`.card` structure as Dye Studio so spacing, close-control separation, focus entry/restoration and modal semantics do not diverge between tools.
 - Delivery: Local Roots PR #504 (`37ab3c159602ee110b0c2be7d405dfdcea571606`) merged; local full build, hosted checks and post-deploy scoped guard passed with 54 runs and 0 failures. Cosmetic warnings remain deferred.
+- 2026-12-14 — Usage boundary for remaining UX work
+- Owner direction: prioritize changes that materially improve task completion, comprehension, accessibility, or workflow reliability. Preserve lower-impact spacing, padding, density, line-height, truncation, and visual polish findings for Claude or a surplus-usage pass. Every deferred item must remain discoverable in the handoff records and must not be presented as a release blocker.
