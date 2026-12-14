@@ -1127,3 +1127,6 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 ## 2026-12-14 — HBNF admin merge confirmation
 - Replaced the native browser `confirm()` in `mc_v3/site/admin/index.html` with the in-surface `merge-confirm` dialog and `askMerge` flow.
 - Verification: no remaining `confirm(` in the admin page, Worker generation (`761683`, source `a2d4993441`), `git diff --check`, PR #967 merge, Worker deploy Version `a395a08d-f8fa-4d3d-9e91-e58bad7fccfc`, and live route readback passed.
+## 2026-12-14 — Local Roots/D&U decision-dialog standardization
+- Added shared `app/src/components/DecisionDialog.tsx`; Local Roots review resolution, D&U gallery image removal, and D&U gallery deletion now use controlled dialogs with explicit copy, Cancel/confirm actions, Escape cancellation, and focus entry.
+- Verification: native `alert|confirm|prompt` scan clean, full Local Roots `npm run build` passed, PR #495 merged, Cloudflare Pages/Domain tests/Release evidence checks passed, production deploy `310625b0.local-roots.pages.dev`, and custom-domain route readback passed.
