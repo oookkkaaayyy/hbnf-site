@@ -448,3 +448,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: every control that is not the form's primary submit action must explicitly be a non-submit button, preventing accidental saves or navigation when controls are activated inside forms.
 ## 2026-12-14 — Complete LR/D&U form-action semantics
 - Decision: the same explicit submit/non-submit rule applies to the remaining pairing, recovery, review, and utility controls; no admin action should rely on browser-default button behavior.
+## 2026-12-14 — Quick Round mode is durable state
+- Decision: Build holes / Enter scores is part of the native Quick Round state and must survive every redraw caused by hole edits, score entry, reference loading, clearing, removal, or reorder.
