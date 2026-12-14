@@ -76,3 +76,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-14 | social-media final profile audit | HBNF Instagram profile readback complete: factual bio and website present. Public LR and D&U profiles read: no public bio or website. No edits made because authenticated edit controls exposed only HBNF. Exact owner-only step recorded in SOCIAL_MEDIA_SETUP_20261214.md.
 
 - 2026-12-14 | social-media profile text | Instagram account switcher verified for @localrootsdg and @dyedandunattached; approved factual bios saved and independently read back. Desktop Instagram explicitly blocks website-link editing and photo upload was not completed. Remaining owner-only action is mobile Instagram profile links/photos; no public content action occurred.
+
+- 2026-12-14 | social-media public readback | @localrootsdg visibly shows `Southern California disc golf events`; @dyedandunattached visibly shows `Disc dyeing and stencils`. Website links and approved profile icons remain the exact mobile-only owner action.
