@@ -428,3 +428,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: all shared HBNF site-menu close paths return focus to the opening control, keeping keyboard and assistive-technology navigation anchored to the user’s originating action.
 ## 2026-12-14 — Contain keyboard focus in the HBNF site menu
 - Decision: the shared HBNF menu is a keyboard-contained dialog-like surface: focus enters its first control, wraps at both ends, and returns to the opener on close.
+## 2026-12-14 — Expose HBNF menu state to assistive technology
+- Decision: the shared HBNF menu opener exposes `aria-expanded`, and the open focus-contained overlay exposes modal semantics, with state reset on close.
