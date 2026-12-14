@@ -465,3 +465,6 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 # 2026-12-14 — Touch support is required for Quick Round reorder
 - Decision: the Layout Builder Quick Round reorder control must work on the owner’s iPhone/iPad workflow, not only desktop HTML5 drag. Added touch drag handling to the existing left-side handle; preserve the two-mode workflow and score remapping.
 - Release: Local Roots PR #499 merged as `05c9111971d2ef172d41f12bb13a813c4bc35fce`; hosted checks passed.
+# 2026-12-14 — Empty Live Round score age is not a live score
+- Decision: when HBNF Stats has no live scoring rows, the Live Round Score age metric must be neutral (`—`) rather than reporting the age of an unrelated/stale state timestamp. Active rows continue to show elapsed age and warning styling.
+- Delivery: PR #500 (`f13d8fd2929e22c4179c4cadb399e87de39a3e04`) plus PR #501 (`0a0602f64b9d4120154d1c51eda2c75465dcc007`) for cache-busted script delivery; live browser verified.
