@@ -3,7 +3,7 @@
 Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files. Verify live state before mutation. No Cart, Opal, Matrix, UV, firmware or Supabase-log work is in this pass.
 
 ## 0. Live snapshot
-- Meta social: portfolio 1358262479319343 (“Local Roots”) owns all six Page/Instagram assets; all three brand pairings verified. Batch B-001 is staged for owner review. No live profile or content changes.
+- Meta social: portfolio 1358262479319343 is preserved; all three Page/Instagram pairings and read-only API access are verified. B-001 is staged. Facebook profile fields and LR logo were configured; Meta generated public profile-photo timeline items on LR and D&U. No authored posts were published.
 - HBNF public surfaces: shared menu, Cart tray, Quick Round tray, Arcade, Stats, profile and layout-builder flows have current releases recorded in this ledger and INVENTORY. HBNF Worker/Arcade deploys use the Cloudflare API path authorized in OWNER_RULES. GitHub Actions is not a deploy path.
 - Local Roots/D&U: production custom domain `https://localrootsdg.com/`; current Pages asset readback is `index-E9AR76Et.css`, confirming propagation beyond the pre-PR-502/503 bundle. PR #502 and #503 are live; the scoped D&U/Stencils guard remains the acceptance evidence.
 - Good Work: separate product; no source or data changes in this pass.
