@@ -569,3 +569,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - HBNF Arcade route-manifest correction 2026-12-14: `mc_v3/games/worker.py` `files` manifest; PR #941; hbnf-arcade Version `dfc9fe13-eb4f-4599-95fa-0b0caba0e262`; rollback `73d98ad0-2d01-4f60-b6a9-00a4b01de048`. No new files or secrets.
 - HBNF Stats offline-fallback correction 2026-12-14: `mc_v3/site/stats/index.html` `local` fallback; PR #943; hbnf-arcade Version `97ca83d6-fe19-4dcc-ab05-b5206aa5b345`; rollback `dfc9fe13-eb4f-4599-95fa-0b0caba0e262`. No new files or secrets.
 - `mc_v3/site/me.js`: shared HBNF menu/Quick Round mutual-exclusion behavior; release follow-up 2026-12-14.
+- `mc_v3/site/me.js`: live-board Quick Round entry-point label; release follow-up 2026-12-14.

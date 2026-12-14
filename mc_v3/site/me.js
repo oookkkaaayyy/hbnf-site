@@ -400,7 +400,7 @@ function startBar(){var m=document.querySelector('main.wrap'),sta=document.getEl
  function ago(t){var s=Math.max(0,Math.round((Date.now()-Date.parse(t))/1000));return s<90?'':Math.round(s/60)+' min ago'}
  function list(){var head=info.err?'UDisc problem':info.fin?'Final':info.cur>=0?'Live, hole '+(info.cur+1):'Live';if(info.fetched&&ago(info.fetched))head+=', '+ago(info.fetched);
   var h='<div class="hblv">'+HBBoard.head(head,'Par','')+(info.rows.length?info.rows.map(function(r){return HBBoard.row({style:'cursor:default',rank:r.rk||'',tie:r.tie,names:String(r.name).split(/\s*[&\/]\s*/),sub:r.thru==='F'||+r.thru>=18?'Final':'thru '+(r.thru||0),score:r.sc})}).join(''):HBBoard.row({style:'cursor:default',rank:'',names:['Waiting for scores'],text:''}))+'</div>'+(info.tags?'<p class="hbl-tags">'+esc(info.tags)+'</p>':'');
-  if(info.quick)h+='<p class="hbl-actions"><button class="hbl-edit" type="button" data-hbqr-open>Edit holes and enter scores</button></p>';
+  if(info.quick)h+='<p class="hbl-actions"><button class="hbl-edit" type="button" data-hbqr-open>Open Quick Round</button></p>';
   if(card.__h===h)return;card.__h=h;card.innerHTML=h;if(info.rows.length)[].forEach.call(card.querySelectorAll('.nm b'),function(b){b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')});var qb=card.querySelector('[data-hbqr-open]');if(qb)qb.onclick=qrTrayOpen}
  function draw(){var away=/^#(stats|tags|p\/)/.test(location.hash);
   if(!window.HBBoard){return}

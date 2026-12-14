@@ -420,3 +420,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 ## 2026-12-14 — Keep HBNF tray and site menu mutually exclusive
 - Owner goal: preserve the tray model while eliminating layered controls and clutter on narrow screens.
 - Decision: opening the HBNF site menu closes an open Quick Round tray; opening Quick Round removes an open site menu.
+## 2026-12-14 — Name the live-board action after its destination
+- Decision: use `Open Quick Round` for the live-board action because it opens the native tray; do not describe it as a separate editor/page workflow.
