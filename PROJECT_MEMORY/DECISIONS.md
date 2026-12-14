@@ -426,3 +426,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: link activation is a close event for the shared Local Roots/D&U mobile navigation, followed by focus restoration to the trigger, so all dismissal paths behave consistently.
 ## 2026-12-14 — Restore focus after HBNF site-menu dismissal
 - Decision: all shared HBNF site-menu close paths return focus to the opening control, keeping keyboard and assistive-technology navigation anchored to the user’s originating action.
+## 2026-12-14 — Contain keyboard focus in the HBNF site menu
+- Decision: the shared HBNF menu is a keyboard-contained dialog-like surface: focus enters its first control, wraps at both ends, and returns to the opener on close.
