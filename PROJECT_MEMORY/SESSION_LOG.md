@@ -1118,3 +1118,6 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 ## 2026-12-14 — Short-viewport edge-control spacing
 - Added a compact-height rule in `mc_v3/site/me.js` so Quick Round uses `top: 16%` below 600px viewport height; Cart remains centered and the zones stay separate.
 - Verification: `node --check mc_v3/site/me.js`, Worker generation (`759916`, source `1ed62a60db`), `git diff --check`, PR #961 merge, Worker deploy Version `84f2394e-f74f-4ba9-b813-f20cad90fecd`, and live CSS readback passed.
+## 2026-12-14 — HBNF Quick Round open-state layering
+- Updated `mc_v3/site/me.js` so `qrTrayOpen` hides and disables `.hbct` and `#hbqr-side`, while `qrTrayClose` restores their inline state.
+- Verification before release: `node --check mc_v3/site/me.js`, Worker generation (`760173`, source `cd8f220c64`), and `git diff --check` passed.
