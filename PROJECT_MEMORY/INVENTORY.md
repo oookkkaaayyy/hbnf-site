@@ -595,3 +595,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 # 2026-12-14 | Local Roots PR #504 | `app/src/pages/StencilPage.tsx` shared modal structure for Save/source-picker/recipe-match dialogs; merge `37ab3c159602ee110b0c2be7d405dfdcea571606`; live scoped guard 54 runs/0 failures; rollback is the pre-#504 Pages deployment.
 
 # 2026-12-14 | Social media review artifacts | `PROJECT_MEMORY/social-review-board.html` durable visual board; `PROJECT_MEMORY/SOCIAL_MEDIA_SETUP_20261214.md` evidence and configuration record; branch `codex/social-media-setup-20261214`; no secrets.
+
+# 2026-12-14 | Meta social configuration | Portfolio 1358262479319343; Pages 1125814650614636, 1054433437756627, 901373199721772; Instagram assets 17841410328714832, 17841427253094101, 17841447362243240; app Local Roots Publishing 2548184655591748. No secrets recorded.
