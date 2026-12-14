@@ -1126,4 +1126,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - Verification: `node --check mc_v3/site/me.js`, Worker generation (`760299`, source `9829503487`), `git diff --check`, PR #965 merge, Worker deploy Version `bf7656d6-fb3a-4ce1-9578-370592a9a574`, and live asset readback passed.
 ## 2026-12-14 — HBNF admin merge confirmation
 - Replaced the native browser `confirm()` in `mc_v3/site/admin/index.html` with the in-surface `merge-confirm` dialog and `askMerge` flow.
-- Verification before release: no remaining `confirm(` in the admin page, Worker generation (`761683`, source `a2d4993441`), and `git diff --check` passed.
+- Verification: no remaining `confirm(` in the admin page, Worker generation (`761683`, source `a2d4993441`), `git diff --check`, PR #967 merge, Worker deploy Version `a395a08d-f8fa-4d3d-9e91-e58bad7fccfc`, and live route readback passed.
