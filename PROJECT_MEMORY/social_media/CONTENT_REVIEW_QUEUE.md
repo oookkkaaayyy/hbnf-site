@@ -87,43 +87,97 @@ Approve this compact batch for tomorrow:
 Do not add stories, new artwork, captions, hashtags, or duplicate HBNF event posts. A launch approval must name the exact items, targets, and publish time.
 
 
-## B-003 · MULTI-WEEK REVIEW SET
+## B-003 · MULTI-WEEK REVIEW SET · READY FOR REVIEW
 
-This is the larger pre-built queue for owner review. Nothing is scheduled or published. Each item is a discrete draft. No captions, hashtags, slogans, or added copy are included.
+This is the staged batch. Nothing is scheduled or published. All text is copied from live source data or intentionally blank. Proposed dates are spacing only and require Andrew's approval.
 
-### Local Roots
+### Local Roots · live event listings
 
-- B003-LR-01: next factual event-list entry, Facebook + Instagram. Use the exact displayed event name, date, time, venue, format, and listed link from the live Events page at final review.
-- B003-LR-02: following factual event-list entry, Facebook + Instagram. Same fields and source rule.
-- B003-LR-03: third factual event-list entry, Facebook + Instagram. Same fields and source rule.
-- B003-LR-04: fourth factual event-list entry, Facebook + Instagram. Same fields and source rule.
-- B003-LR-05: event-list screenshot or supplied event image only if an existing approved image is attached to that event record; otherwise text-only.
+Targets for every item: Facebook Page 1125814650614636 and Instagram @localrootsdg 17841410328714832. Source: https://localrootsdg.com/events/ observed 2026-12-14.
 
-Targets: Facebook Page 1125814650614636 and Instagram @localrootsdg 17841410328714832. Source: live Local Roots Events page and its linked event records. The exact four entries must be frozen into the review copy before approval.
+**B003-LR-01 · Dec 22, 2026 · proposed Dec 18**
 
-### Dyed & Unattached
+    Dec 22, 5:30 PM
+    HB Night Flyers Glow Doubles
+    Huntington Beach Central Park Disc Golf Course
+    $10/person · 18 holes · Doubles
+    https://localrootsdg.com/events/
 
-- B003-DU-01: captionless carousel, gallery items 01–04, existing site gallery.
-- B003-DU-02: captionless carousel, gallery items 05–08, existing site gallery.
-- B003-DU-03: captionless carousel, gallery items 09–12, existing site gallery.
-- B003-DU-04: captionless carousel, gallery items 13–17, existing site gallery.
-- B003-DU-05: single image, selected existing finished-disc gallery item, no caption.
+**B003-LR-02 · Dec 29, 2026 · proposed Dec 25**
 
-Targets: Facebook Page 1054433437756627 and Instagram @dyedandunattached 17841427253094101. Source: https://localrootsdg.com/dyed-and-unattached/. No image order or crop changes without a new review version.
+    Dec 29, 5:30 PM
+    HB Night Flyers Glow Doubles
+    Huntington Beach Central Park Disc Golf Course
+    $10/person · 18 holes · Doubles
+    https://localrootsdg.com/events/
 
-### HB Night Flyers
+**B003-LR-03 · Jan 5, 2027 · proposed Jan 1**
 
-- B003-HBNF-01: existing HBNF_GLOW_SMOOTH_REVIEW_silent.mp4, reel, no caption, Instagram + Facebook.
-- B003-HBNF-02: existing HBNF_GLOW_2026_REVIEW_no_audio.mp4, reel, no caption, Instagram + Facebook.
-- B003-HBNF-03: existing Vintage Moonlit Disc Golf Poster.png, image post, no caption, only if the dated event shown on the artwork is still current; otherwise hold.
-- B003-HBNF-04: factual Tuesday Skins listing, using the current website event data, Instagram + Facebook.
-- B003-HBNF-05: factual Glow Doubles listing, using the current website event data, Instagram + Facebook.
+    Jan 5, 5:30 PM
+    HB Night Flyers Glow Doubles
+    Huntington Beach Central Park Disc Golf Course
+    $10/person · 18 holes · Doubles
+    https://localrootsdg.com/events/
 
-Targets: Facebook Page 901373199721772 and Instagram @hbnightflyers 17841447362243240. Preserve all existing posts and do not duplicate existing Dec 15 coverage.
+**B003-LR-04 · Jan 12, 2027 · proposed Jan 8**
+
+    Jan 12, 5:30 PM
+    HB Night Flyers Glow Doubles
+    Huntington Beach Central Park Disc Golf Course
+    $10/person · 18 holes · Doubles
+    https://localrootsdg.com/events/
+
+**B003-LR-05 · Jan 19, 2027 · proposed Jan 15**
+
+    Jan 19, 5:30 PM
+    HB Night Flyers Glow Doubles
+    Huntington Beach Central Park Disc Golf Course
+    $10/person · 18 holes · Doubles
+    https://localrootsdg.com/events/
+
+### Dyed & Unattached · existing gallery
+
+Targets for every item: Facebook Page 1054433437756627 and Instagram @dyedandunattached 17841427253094101. Source: https://localrootsdg.com/dyed-and-unattached/. Caption: none.
+
+- **B003-DU-01 · proposed Dec 19:** carousel, gallery items 01–04, original order.
+- **B003-DU-02 · proposed Dec 26:** carousel, gallery items 05–08, original order.
+- **B003-DU-03 · proposed Jan 2:** carousel, gallery items 09–12, original order.
+- **B003-DU-04 · proposed Jan 9:** carousel, gallery items 13–17, original order.
+- **B003-DU-05 · proposed Jan 16:** single image, gallery item 03 (dog reference followed by finished aqua disc).
+
+### HB Night Flyers · existing approved media and live event records
+
+Targets for every item: Facebook Page 901373199721772 and Instagram @hbnightflyers 17841447362243240. Preserve existing content. No captions.
+
+- **B003-HBNF-01 · proposed Dec 20:** HBNF_GLOW_SMOOTH_REVIEW_silent.mp4, existing silent reel, unchanged.
+- **B003-HBNF-02 · proposed Dec 27:** HBNF_GLOW_2026_REVIEW_no_audio.mp4, existing silent reel, unchanged.
+- **B003-HBNF-03 · proposed Jan 3:** factual event listing:
+
+      Jan 5, 5:30 PM
+      HB Night Flyers Glow Doubles
+      Huntington Beach Central Park Disc Golf Course
+      $10/person · 18 holes · Doubles
+      https://hbnightflyers.com/
+
+- **B003-HBNF-04 · proposed Jan 10:** factual event listing:
+
+      Jan 12, 5:30 PM
+      HB Night Flyers Glow Doubles
+      Huntington Beach Central Park Disc Golf Course
+      $10/person · 18 holes · Doubles
+      https://hbnightflyers.com/
+
+- **B003-HBNF-05 · proposed Jan 17:** factual event listing:
+
+      Jan 19, 5:30 PM
+      HB Night Flyers Glow Doubles
+      Huntington Beach Central Park Disc Golf Course
+      $10/person · 18 holes · Doubles
+      https://hbnightflyers.com/
 
 ## Review presentation required before approval
 
-Before asking Andrew to approve anything, freeze each item's exact media, text, target accounts, and proposed publish date/time in this queue. Show the complete set in one review message. Items with missing current dates or source media remain PREPARING and are not approval-ready.
+This entire B-003 set is now frozen for review. Andrew can approve any named subset, reject items, or request edits. Nothing is scheduled or published until exact item IDs, targets, and times are approved. If a source event changes before publication, the item is withdrawn and replaced with a fresh version for approval.
 
 ## Access and remaining work
 
