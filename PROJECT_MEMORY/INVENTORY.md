@@ -580,3 +580,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - `mc_v3/site/me.js`: Quick Round open-state suppression of competing Cart/edge controls; release follow-up 2026-12-14.
 - `mc_v3/site/me.js`: menu-to-Quick-Round ARIA state transition; release follow-up 2026-12-14.
 - `mc_v3/site/admin/index.html`: styled merge confirmation dialog and `askMerge` handler; release follow-up 2026-12-14.
+- Local Roots `app/src/components/DecisionDialog.tsx`, `app/src/pages/AdminPage.tsx`, `app/src/pages/DuAdminPage.tsx`, `app/src/styles.css`: shared admin decision-dialog standardization; release follow-up 2026-12-14.
