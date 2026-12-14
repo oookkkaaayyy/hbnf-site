@@ -545,3 +545,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Tablet navigation release 2026-12-14: Local Roots `app/src/styles.css`; PR #478 / merge `795596af`; production Pages deployment `450562a0.local-roots.pages.dev`; no new files or secrets.
 - Quick Round picker correction 2026-12-14: `mc_v3/site/me.js` functions `qrNative.opts`, `qrNative.draw`, and `qrNative.add`; hbnf-arcade Version `c35ce4ed-6b17-44e7-980a-bec7f4d18a05`; no new files or secrets.
 - Quick Round score integrity correction 2026-12-14: `mc_v3/site/me.js` functions `qrNative.removeAt` and `qrNative.move`; hbnf-arcade Version `666cb1c6-2be4-4b06-9bbc-4e9dcca1783f`; no new files or secrets.
+- Quick Round score-entry usability correction 2026-12-14: `mc_v3/site/me.js` score table rendering and `qrNative.wire` keyboard handler; hbnf-arcade Version `f87bfff5-e119-4c1d-853c-a3eaed029120`; no new files or secrets.
