@@ -32,7 +32,6 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 - 12-09 remember-me/tag-input: PR #774 (squash fc1856bd) base flow; PR #775 (squash 8aaebb3f) widened to every player/round, prefilled, single-tap save.
 - 12-09 ~23:48 PT: DEPLOYED LIVE, Version ID d7a8aa78-3dee-451c-9e79-694115ca3d5b (main @ 31ab3fb, incl PR #772-775). Wrangler clean. NOT yet runtime-tested against a live round.
 ### Open
-- 12-14: Local Roots tablet navigation follow-up released via PR #478 merge `795596af`; public nav switches to short labels and accessible compact menu by 820px, covering iPad mini portrait before crowding. Production Pages deploy `450562a0.local-roots.pages.dev`; domain tests/web build and release evidence passed.
 - 12-14: Local Roots shared public navigation mobile slice released via PR #477 merge `4f03c59b`; compact menu now has 44px toggle, short labels, Escape/outside-click dismissal, link dismissal, and focus return. Production Pages deploy `4f38aadd.local-roots.pages.dev`; full domain tests/web build and release evidence passed. HBNF canonical docs entry pending this same task.
 - 12-13 native Quick Round: persistent side tab opens native tray; REST reference read supplies normal defaults. Version `d0c2518a`; rollback `fb085dfd`.
 - 12-13 responsive spacing: HBNF/LR spacing tightened for iPad mini/narrow screens. HBNF deployed Version `aa8b2e98-35de-4d6c-8130-dc8509d51e26`; rollback `e1c34fa0`.
