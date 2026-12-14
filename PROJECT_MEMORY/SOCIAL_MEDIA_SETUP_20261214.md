@@ -112,3 +112,5 @@ The app connection is the final permission step required for programmatic publis
 - Instagram desktop explicitly disables website-link editing and displays: "Editing your links is only available on mobile."
 - Profile-photo upload controls were present, but no photo upload was completed in this pass.
 - Remaining exact owner action: in the Instagram mobile app, set Local Roots website https://localrootsdg.com/ and approved Local Roots icon; set D&U website https://localrootsdg.com/dyed-and-unattached/ and approved D&U icon. No post, schedule, story, reel, message, or automated response was created or enabled.
+
+- Public readback after save: @localrootsdg visibly shows `Southern California disc golf events`; @dyedandunattached visibly shows `Disc dyeing and stencils`. Neither public profile shows a website link or approved logo yet.
