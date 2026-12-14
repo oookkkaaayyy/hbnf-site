@@ -601,3 +601,11 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 # 2026-12-14 | Social media API | Existing Meta app `Local Roots Publishing` ID 2548184655591748; use cases Instagram content and Pages API; verified read-only Graph API access and permissions; no credentials recorded.
 
 - Social-media setup 2026-12-14: durable review board and Meta verification are on branch codex/social-media-setup-20261214; approved Instagram bios saved for @localrootsdg and @dyedandunattached. Website links and profile photos remain mobile-only owner action because desktop Instagram disabled those controls. No secrets recorded.
+
+
+2026-12-14 | Social-media completion correction
+
+- Independently verified after owner mobile action: @localrootsdg shows the Local Roots bird/LR profile photo and approved factual bio; @dyedandunattached shows the Dyed & Unattached tombstone profile photo and approved factual bio.
+- The D&U website link is the owned branded domain https://dyedandunattached.com/ and it resolves to the live D&U page.
+- Repaired the review board markup. Verification: 14 article cards, 14 READY FOR OWNER REVIEW statuses, no template interpolation or duplicate script artifacts.
+- No public content action was taken.
