@@ -468,3 +468,7 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 # 2026-12-14 — Empty Live Round score age is not a live score
 - Decision: when HBNF Stats has no live scoring rows, the Live Round Score age metric must be neutral (`—`) rather than reporting the age of an unrelated/stale state timestamp. Active rows continue to show elapsed age and warning styling.
 - Delivery: PR #500 (`f13d8fd2929e22c4179c4cadb399e87de39a3e04`) plus PR #501 (`0a0602f64b9d4120154d1c51eda2c75465dcc007`) for cache-busted script delivery; live browser verified.
+# 2026-12-14 — Tablet navigation must stay contained
+- Owner priority applied: a menu that overlaps a primary action or escapes its header is a functional defect, not low-impact spacing polish.
+- Decision: collapse the shared Local Roots/D&U public menu at iPad-mini widths, keep the opened menu in normal header flow, and enforce the rule in the final audit CSS layer so later skin rules cannot restore the overlap. D&U studio close/search controls also receive explicit spacing.
+- Delivery: PR #502 (`af13aed6b9d6642855f7c2b684bd06d4d107c9f4`) and follow-up PR #503 (`6a0557674ea9305a2eecbe57cac61c88d60b70e4`) merged; local full builds and hosted checks passed. Production propagation and live guard readback remain the acceptance boundary.
