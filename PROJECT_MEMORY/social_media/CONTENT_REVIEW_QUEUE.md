@@ -86,6 +86,45 @@ Approve this compact batch for tomorrow:
 
 Do not add stories, new artwork, captions, hashtags, or duplicate HBNF event posts. A launch approval must name the exact items, targets, and publish time.
 
+
+## B-003 · MULTI-WEEK REVIEW SET
+
+This is the larger pre-built queue for owner review. Nothing is scheduled or published. Each item is a discrete draft. No captions, hashtags, slogans, or added copy are included.
+
+### Local Roots
+
+- B003-LR-01: next factual event-list entry, Facebook + Instagram. Use the exact displayed event name, date, time, venue, format, and listed link from the live Events page at final review.
+- B003-LR-02: following factual event-list entry, Facebook + Instagram. Same fields and source rule.
+- B003-LR-03: third factual event-list entry, Facebook + Instagram. Same fields and source rule.
+- B003-LR-04: fourth factual event-list entry, Facebook + Instagram. Same fields and source rule.
+- B003-LR-05: event-list screenshot or supplied event image only if an existing approved image is attached to that event record; otherwise text-only.
+
+Targets: Facebook Page 1125814650614636 and Instagram @localrootsdg 17841410328714832. Source: live Local Roots Events page and its linked event records. The exact four entries must be frozen into the review copy before approval.
+
+### Dyed & Unattached
+
+- B003-DU-01: captionless carousel, gallery items 01–04, existing site gallery.
+- B003-DU-02: captionless carousel, gallery items 05–08, existing site gallery.
+- B003-DU-03: captionless carousel, gallery items 09–12, existing site gallery.
+- B003-DU-04: captionless carousel, gallery items 13–17, existing site gallery.
+- B003-DU-05: single image, selected existing finished-disc gallery item, no caption.
+
+Targets: Facebook Page 1054433437756627 and Instagram @dyedandunattached 17841427253094101. Source: https://localrootsdg.com/dyed-and-unattached/. No image order or crop changes without a new review version.
+
+### HB Night Flyers
+
+- B003-HBNF-01: existing HBNF_GLOW_SMOOTH_REVIEW_silent.mp4, reel, no caption, Instagram + Facebook.
+- B003-HBNF-02: existing HBNF_GLOW_2026_REVIEW_no_audio.mp4, reel, no caption, Instagram + Facebook.
+- B003-HBNF-03: existing Vintage Moonlit Disc Golf Poster.png, image post, no caption, only if the dated event shown on the artwork is still current; otherwise hold.
+- B003-HBNF-04: factual Tuesday Skins listing, using the current website event data, Instagram + Facebook.
+- B003-HBNF-05: factual Glow Doubles listing, using the current website event data, Instagram + Facebook.
+
+Targets: Facebook Page 901373199721772 and Instagram @hbnightflyers 17841447362243240. Preserve all existing posts and do not duplicate existing Dec 15 coverage.
+
+## Review presentation required before approval
+
+Before asking Andrew to approve anything, freeze each item's exact media, text, target accounts, and proposed publish date/time in this queue. Show the complete set in one review message. Items with missing current dates or source media remain PREPARING and are not approval-ready.
+
 ## Access and remaining work
 
 App scopes granted: business_management, pages_manage_posts, pages_read_engagement, pages_show_list, instagram_basic, instagram_content_publish. A read-only Graph API request returned all three verified Page/Instagram pairings. No write API call or publication was made. Credentials are not stored here.
