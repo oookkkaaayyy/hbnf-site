@@ -42,3 +42,34 @@ Branch: codex/social-media-setup-20261214
 6. Update this record, LEDGER, SESSION_LOG, and INVENTORY through the approved PR flow.
 
 No credentials or tokens are recorded here.
+
+
+## Meta verification readback 2026-12-14
+
+Portfolio name shown: Local Roots. Portfolio ID: 1358262479319343.
+
+### Facebook Pages
+
+| Brand | Page ID | Portfolio access shown |
+|---|---:|---|
+| Local Roots Disc Golf | 1125814650614636 | 1 person |
+| Dyedandunattached | 1054433437756627 | 1 person |
+| HB Night Flyers Disc Golf | 901373199721772 | 2 people |
+
+### Instagram accounts
+
+| Brand | Handle | Instagram asset ID | Owned by | Pairing | Access shown |
+|---|---|---:|---|---|---|
+| Local Roots | @localrootsdg | 17841410328714832 | Local Roots | Local Roots Disc Golf, Page 1125814650614636 | 1 partial-access person |
+| Dyed & Unattached | @dyedandunattached | 17841427253094101 | Local Roots | Dyedandunattached, Page 1054433437756627 | 1 partial-access person |
+| HB Night Flyers | @hbnightflyers | 17841447362243240 | Local Roots | HB Night Flyers Disc Golf, Page 901373199721772 | 1 full-access and 1 partial-access person |
+
+### Existing Meta developer app
+
+- Name: Local Roots Publishing
+- App/business asset ID: 2548184655591748
+- Owned by: Local Roots
+- Andrew access: Full access
+- Connected assets: none currently shown
+
+The app connection is the final permission step required for programmatic publishing later. No content has been published or scheduled.
