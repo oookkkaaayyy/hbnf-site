@@ -434,3 +434,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: use the stable `hb-site-menu` id for the shared menu and expose it through the opener’s `aria-controls`, alongside `aria-expanded` and modal semantics.
 ## 2026-12-14 — Reserve separate right-edge control zones
 - Decision: keep Cart centered on the right edge and place Quick Round in a separate upper zone with a fixed gap, preventing overlapping hit targets at the same viewport size.
+## 2026-12-14 — Protect edge-control spacing on short screens
+- Decision: below 600px viewport height, Quick Round moves to an upper 16% band while Cart stays centered, preventing edge-control overlap on compact-height devices.

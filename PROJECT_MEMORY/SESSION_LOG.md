@@ -1115,3 +1115,6 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 ## 2026-12-14 — HBNF Cart/Quick Round edge-control spacing
 - Fixed the shared right-edge positioning in `mc_v3/site/me.js`; Quick Round now uses `top: calc(50% - 120px)` while the Cart handle keeps its centered 96px zone.
 - Verification: `node --check mc_v3/site/me.js`, Worker generation (`759871`, source `a246e59ef2`), `git diff --check`, PR #959 merge, Worker deploy Version `d9d97aa8-06e0-40b7-8d60-27f1bf57c908`, and live CSS readback passed.
+## 2026-12-14 — Short-viewport edge-control spacing
+- Added a compact-height rule in `mc_v3/site/me.js` so Quick Round uses `top: 16%` below 600px viewport height; Cart remains centered and the zones stay separate.
+- Verification before release: `node --check mc_v3/site/me.js`, Worker generation (`759916`, source `1ed62a60db`), and `git diff --check` passed.
