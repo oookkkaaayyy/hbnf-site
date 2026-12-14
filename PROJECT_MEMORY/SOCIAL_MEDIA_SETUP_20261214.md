@@ -102,3 +102,13 @@ The app connection is the final permission step required for programmatic publis
 - Public Dyed & Unattached Instagram profile: handle `dyedandunattached`; 0 posts; no public bio or website was visible.
 - No profile edits were made in this audit because the authenticated edit surface exposed only HBNF. No public change was made without an account-specific edit surface.
 - Exact remaining owner action: use the Instagram mobile account switcher to open Local Roots and Dyed & Unattached profile editing, then set the approved brand logos, factual website links, and minimal factual bios. This is required because Instagram web exposed only HBNF's edit controls in the authenticated session.
+
+
+## Profile text completion 2026-12-14
+
+- Authenticated Instagram account switching was enabled and verified for @localrootsdg and @dyedandunattached.
+- Local Roots bio saved and verified in Instagram edit view: "Southern California disc golf events".
+- Dyed & Unattached bio saved and verified in Instagram edit view: "Disc dyeing and stencils".
+- Instagram desktop explicitly disables website-link editing and displays: "Editing your links is only available on mobile."
+- Profile-photo upload controls were present, but no photo upload was completed in this pass.
+- Remaining exact owner action: in the Instagram mobile app, set Local Roots website https://localrootsdg.com/ and approved Local Roots icon; set D&U website https://localrootsdg.com/dyed-and-unattached/ and approved D&U icon. No post, schedule, story, reel, message, or automated response was created or enabled.
