@@ -32,7 +32,7 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 - 12-09 remember-me/tag-input: PR #774 (squash fc1856bd) base flow; PR #775 (squash 8aaebb3f) widened to every player/round, prefilled, single-tap save.
 - 12-09 ~23:48 PT: DEPLOYED LIVE, Version ID d7a8aa78-3dee-451c-9e79-694115ca3d5b (main @ 31ab3fb, incl PR #772-775). Wrangler clean. NOT yet runtime-tested against a live round.
 ### Open
-- 12-13 native Quick Round: hbnf-arcade Version `d0c2518a-fb81-4729-8e57-713948b5dc3c`; persistent side tab opens native tray; proxy REST reference read supplies and backfills normal tee/basket defaults. Rollback `fb085dfd-39db-48eb-98d8-f984f12ec395`.
+- 12-13 native Quick Round: persistent side tab opens native tray; REST reference read supplies normal defaults. Version `d0c2518a`; rollback `fb085dfd`.
 - 12-13 responsive spacing: HBNF/LR spacing tightened for iPad mini/narrow screens. HBNF deployed Version `aa8b2e98-35de-4d6c-8130-dc8509d51e26`; rollback `e1c34fa0`.
 - 12-14 public round route repair: added `round/index.html` to the hbnf-arcade bundle; deployed Version `6d9358a4-6803-4c54-8a09-d37fe8498e58`. Public `/arcade/round/index.html` returns 200; rollback `aa8b2e98`.
 - 12-08 Glow verifies weekly sync, live board/map, DB load; next casual round end timings. Owner grades Stats/Tags/picker/first load/profile/live views; real iPhone Apply + print guide on course; confirm basket variants/lengths in UDisc, Path-by-16 approximate, not field-verified. Finals format owner-adjustable.
