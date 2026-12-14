@@ -575,3 +575,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - `mc_v3/site/me.js`: shared HBNF site-menu initial focus and Tab/Shift-Tab containment; release follow-up 2026-12-14.
 - `mc_v3/site/me.js`: shared HBNF site-menu ARIA state/modal semantics; release follow-up 2026-12-14.
 - `mc_v3/site/me.js`: shared HBNF site-menu `aria-controls` relationship and stable overlay id; release follow-up 2026-12-14.
+- `mc_v3/site/me.js`: HBNF right-edge Cart/Quick Round non-overlap positioning; release follow-up 2026-12-14.

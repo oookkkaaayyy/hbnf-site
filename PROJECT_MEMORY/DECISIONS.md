@@ -432,3 +432,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: the shared HBNF menu opener exposes `aria-expanded`, and the open focus-contained overlay exposes modal semantics, with state reset on close.
 ## 2026-12-14 — Associate the HBNF menu opener with its overlay
 - Decision: use the stable `hb-site-menu` id for the shared menu and expose it through the opener’s `aria-controls`, alongside `aria-expanded` and modal semantics.
+## 2026-12-14 — Reserve separate right-edge control zones
+- Decision: keep Cart centered on the right edge and place Quick Round in a separate upper zone with a fixed gap, preventing overlapping hit targets at the same viewport size.
