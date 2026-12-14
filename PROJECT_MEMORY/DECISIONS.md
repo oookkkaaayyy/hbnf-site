@@ -436,3 +436,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: keep Cart centered on the right edge and place Quick Round in a separate upper zone with a fixed gap, preventing overlapping hit targets at the same viewport size.
 ## 2026-12-14 — Protect edge-control spacing on short screens
 - Decision: below 600px viewport height, Quick Round moves to an upper 16% band while Cart stays centered, preventing edge-control overlap on compact-height devices.
+## 2026-12-14 — Hide competing edge controls while Quick Round is open
+- Decision: the native Quick Round tray owns the interaction layer while open; Cart and the Quick Round handle are hidden/non-interactive until the tray closes.
