@@ -1155,3 +1155,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-14 | Codex social-media API verification | Verified Local Roots Publishing app use cases and read-only Graph API access. `/me/accounts` returned all three Pages and paired Instagram accounts; `/me/permissions` returned granted pages/Instagram publishing permissions. No publish or schedule action. Canonical social record updated.
 
 2026-12-14 | Codex social-media final profile audit | Verified HBNF profile fields; public LR and D&U profiles lack bio/website. No unauthorised edits. Remaining owner-only action is account switching in Instagram mobile to edit LR and D&U profiles.
+
+2026-12-14 PT | Codex | Social-media profile completion: switched authenticated Instagram session to @localrootsdg and @dyedandunattached; saved and read back approved bios. Desktop Instagram explicitly disabled website-link editing; profile-photo upload not completed. No posts, schedules, stories, reels, messages, or automated responses created.
