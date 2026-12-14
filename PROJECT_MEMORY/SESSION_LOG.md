@@ -1100,3 +1100,6 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 ## 2026-12-14 — Local Roots public-navigation close behavior
 - Updated shared `app/src/components/Shell.tsx` so link activation closes the mobile navigation before restoring focus to the trigger.
 - Verification: full Local Roots `npm run build` passed; PR #494 merged; production Pages deploy `a007e022.local-roots.pages.dev`; Cloudflare Pages, Domain tests/web build, Release evidence validator, and custom-domain `primary-navigation` asset readback passed.
+## 2026-12-14 — HBNF site-menu focus restoration
+- Updated `mc_v3/site/me.js` so the shared HBNF menu returns focus to its opener whenever it closes.
+- Verification before release: `node --check mc_v3/site/me.js`, Worker generation (`759118`, source `776947be57`), and `git diff --check` passed.

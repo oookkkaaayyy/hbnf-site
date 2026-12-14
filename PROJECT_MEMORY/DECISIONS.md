@@ -424,3 +424,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: use `Open Quick Round` for the live-board action because it opens the native tray; do not describe it as a separate editor/page workflow.
 ## 2026-12-14 — Public navigation closes on link activation
 - Decision: link activation is a close event for the shared Local Roots/D&U mobile navigation, followed by focus restoration to the trigger, so all dismissal paths behave consistently.
+## 2026-12-14 — Restore focus after HBNF site-menu dismissal
+- Decision: all shared HBNF site-menu close paths return focus to the opening control, keeping keyboard and assistive-technology navigation anchored to the user’s originating action.

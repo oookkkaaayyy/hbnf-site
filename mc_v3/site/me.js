@@ -241,7 +241,7 @@ function here(u){var a=document.createElement('a');a.href=u;if(a.hostname!==loca
 function sites(from){pstyle();var o=document.createElement('div');o.className='hbmp hbms-m';o.setAttribute('role','dialog');o.setAttribute('aria-label','Menu');
  o.innerHTML='<div class="hbmp-box">'+menu()+'</div>';
  function key(e){if(e.key==='Escape')close()}
- function close(){document.removeEventListener('keydown',key);if(o.parentNode)o.parentNode.removeChild(o)}
+ function close(){document.removeEventListener('keydown',key);if(o.parentNode)o.parentNode.removeChild(o);if(from&&from.focus)from.focus()}
  o.onclick=function(e){if(e.target===o||(e.target.closest&&e.target.closest('.hbmp-x,a')))setTimeout(close,0)};
  document.addEventListener('keydown',key);document.body.appendChild(o);
  /* drops from the button that opened it */
