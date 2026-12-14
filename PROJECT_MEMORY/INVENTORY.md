@@ -593,3 +593,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 # 2026-12-14 | Local Roots PR #499 | `app/public/hbnf-holes/studio/studio.js` touch reorder listeners and `qTouchFrom`; merge `05c9111971d2ef172d41f12bb13a813c4bc35fce`; rollback is the PR #498 Pages deployment.
 # 2026-12-14 | Local Roots PRs #500/#501 | `app/public/hbnf-season/page.js` empty-live Score age guard; `app/public/hbnf-season/index.html` `page.js?v=2` cache-bust; merges `f13d8fd2929e22c4179c4cadb399e87de39a3e04` and `0a0602f64b9d4120154d1c51eda2c75465dcc007`; rollback is the prior Stats Pages deployment.
 # 2026-12-14 | Local Roots PR #504 | `app/src/pages/StencilPage.tsx` shared modal structure for Save/source-picker/recipe-match dialogs; merge `37ab3c159602ee110b0c2be7d405dfdcea571606`; live scoped guard 54 runs/0 failures; rollback is the pre-#504 Pages deployment.
+
+# 2026-12-14 | Social media review artifacts | `PROJECT_MEMORY/social-review-board.html` durable visual board; `PROJECT_MEMORY/SOCIAL_MEDIA_SETUP_20261214.md` evidence and configuration record; branch `codex/social-media-setup-20261214`; no secrets.
