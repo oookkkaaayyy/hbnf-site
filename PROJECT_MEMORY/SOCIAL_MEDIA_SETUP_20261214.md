@@ -1,0 +1,44 @@
+# Social media setup record
+
+Date: 2026-12-14 PT
+Portfolio: Meta business portfolio 1358262479319343
+Branch: codex/social-media-setup-20261214
+
+## Durable review board
+
+- Review board: [social-review-board.html](https://github.com/oookkkaaayyy/hbnf-site/blob/codex/social-media-setup-20261214/PROJECT_MEMORY/social-review-board.html)
+- Local preview copy: social-review-board.html
+- 14 complete proposed items: Local Roots 4, HB Night Flyers 4, Dyed & Unattached 6.
+- Every item contains actual preview media, exact text, target Facebook and Instagram accounts, proposed PT date/time, source URL, and READY FOR OWNER REVIEW status.
+- No stock or generated media. Local Roots and HBNF items use approved brand assets. D&U items use the published gallery examples.
+
+## Verified source data
+
+- Local Roots live events page was read on 2026-12-14. It showed 113 upcoming events and the listed HBNF and regional events used on the board.
+- D&U live page was read on 2026-12-14. It showed 17 gallery examples. The board uses six actual finished-disc image URLs from that gallery.
+- Meta Business Suite content view was read for portfolio 1358262479319343 and asset 1125814650614636. Visible counts: Published 0, Scheduled 0, Drafts 1. Existing Local Roots Facebook drafts were preserved and inspected. No publication, scheduling, story, reel, message, or automated-response action was taken.
+- Current visible Meta asset identifier: 1125814650614636. Other five account identifiers were not exposed by the inspected view and remain to be read from Meta asset settings before claiming six-account verification.
+
+## Account and portfolio state
+
+| Required item | State |
+|---|---|
+| Portfolio ID | Verified: 1358262479319343 |
+| Portfolio administrative name Local Roots | Not yet independently verified |
+| Six account ownership/permissions/pairings | Not complete; five asset identifiers still need Meta settings readback |
+| Profile logos and factual links for all six accounts | Not complete |
+| Existing Facebook/Instagram content inspection | Local Roots Facebook content view inspected; full six-account inspection not complete |
+| Meta developer app and publishing access | Not established or verified |
+| Publication/scheduling safety | Verified on inspected Meta content view only: Published 0, Scheduled 0 |
+| Metricool | Not used |
+
+## Remaining execution
+
+1. Read Meta portfolio asset settings and record all six account IDs, ownership, roles, pairings, and profile fields.
+2. Complete the six profile updates using only approved logos and factual links.
+3. Inspect each account's existing published content, stories, reels, messages, drafts, and scheduled views.
+4. Establish and verify the Meta developer application and least-privilege publishing path without publishing.
+5. Reconcile the durable board with the final account IDs and add any additional approved media batches needed after the six-account inspection.
+6. Update this record, LEDGER, SESSION_LOG, and INVENTORY through the approved PR flow.
+
+No credentials or tokens are recorded here.
