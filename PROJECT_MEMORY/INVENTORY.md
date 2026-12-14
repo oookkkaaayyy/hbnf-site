@@ -571,3 +571,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - `mc_v3/site/me.js`: shared HBNF menu/Quick Round mutual-exclusion behavior; release follow-up 2026-12-14.
 - `mc_v3/site/me.js`: live-board Quick Round entry-point label; release follow-up 2026-12-14.
 - Local Roots `app/src/components/Shell.tsx`: shared public mobile-navigation close/focus behavior; release follow-up 2026-12-14.
+- `mc_v3/site/me.js`: shared HBNF site-menu focus restoration; release follow-up 2026-12-14.
