@@ -558,4 +558,3 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - Stencil overlay renderability correction 2026-12-14: `app/src/pages/StencilPage.tsx`; PR #487 / merge `30fa74aa`; production Pages deployment `c8ae3726.local-roots.pages.dev`; no new files or secrets.
 - Weather normalization warning cleanup 2026-12-14: `app/src/lib/weatherUpstream.js`; PR #488 / merge `26aa03b3`; production Pages deployment `09c15726.local-roots.pages.dev`; no new files or secrets.
 - Stencil overlay naming correction 2026-12-14: `app/src/pages/StencilPage.tsx`; PR #489 / merge `fa1e6750`; production Pages deployment `eed2af60.local-roots.pages.dev`; no new files or secrets.
-- Studio route code-splitting 2026-12-14: `app/src/LegacyRoutes.tsx`; PR #490 / merge `a183e488`; production Pages deployment `28358f52.local-roots.pages.dev`; no new files or secrets.
