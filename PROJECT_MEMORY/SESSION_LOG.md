@@ -1111,4 +1111,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - Verification: `node --check mc_v3/site/me.js`, Worker generation (`759790`, source `4df288e0b8`), `git diff --check`, PR #955 merge, Worker deploy Version `bb383a32-a56d-409c-af3c-32a9e2ec01c6`, and live asset readback passed.
 ## 2026-12-14 — HBNF site-menu control relationship
 - Added a stable `hb-site-menu` id and `aria-controls` link from the shared menu opener.
-- Verification before release: `node --check mc_v3/site/me.js`, Worker generation (`759857`, source `6d6e99d331`), and `git diff --check` passed.
+- Verification: `node --check mc_v3/site/me.js`, Worker generation (`759857`, source `6d6e99d331`), `git diff --check`, PR #957 merge, Worker deploy Version `c18b3717-cf5c-4225-bc62-c0fcfb2f8ac7`, and live asset readback passed.
