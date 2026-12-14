@@ -1096,4 +1096,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - Verification: `node --check mc_v3/site/me.js`, Worker generation (`759096`, source `47741f7e12`), `git diff --check`, PR #945 merge, Worker deploy Version `972aa70d-5728-4fd0-bc53-2c1e16bd7bd2`, and live route readback passed. No Cart/Opal state changed.
 ## 2026-12-14 — Quick Round entry-point wording
 - Changed the live HBNF quick-round action label to `Open Quick Round`, aligning the live board with the native tray workflow and removing the misleading editor/page implication.
-- Verification before release: `node --check mc_v3/site/me.js`, Worker generation (`759085`, source `5e5ed3434d`), and `git diff --check` passed.
+- Verification: `node --check mc_v3/site/me.js`, Worker generation (`759085`, source `5e5ed3434d`), `git diff --check`, PR #947 merge, Worker deploy Version `1b3287e3-7ebc-4b9a-8e65-5ee54c513277`, and route readback passed.
