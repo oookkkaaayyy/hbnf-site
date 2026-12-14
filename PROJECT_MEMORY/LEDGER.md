@@ -12,6 +12,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Quick Round native tray, focus behavior, menu mutual exclusion, live-board entry point, score entry, hole editing, basket/tee defaults and labels are released across PRs #871 onward. Cart and Quick Round edge controls use separate zones; short-height devices have a dedicated Quick Round upper band. While the Quick Round tray is open, competing Cart and edge handles are hidden and non-interactive.
 - Shared site menu has stable dialog semantics, initial focus, Tab/Shift-Tab containment, opener `aria-expanded`/`aria-controls`, and focus restoration.
 - Arcade popup/pause focus, route manifest, Stats offline fallback, and admin merge confirmation use controlled in-surface UI. Latest admin merge-confirmation Worker version `a395a08d-f8fa-4d3d-9e91-e58bad7fccfc`; rollback `bf7656d6-fb3a-4ce1-9578-370592a9a574`.
+- 2026-12-14: Quick Round mode persistence correction released to hbnf-arcade Version `34c4f713-b606-4e7d-af05-5ab5020cbdcd`. Build holes / Enter scores is now part of `qrNative` state and survives redraws. Live `me.js?v=c52377c5d8` read back `data-qrn-mode`, `st.mode`, and score-mode markers. Rollback file: `/Users/andrew/local-roots/work/hbnf-arcade/worker_prev_qr_mode_20261213220624.js`.
 ### Open
 - Full expert-recommendation program remains active: continue scoped audits and releases across HBNF, Local Roots and D&U. Owner grading and full real-device matrix remain separate acceptance steps where noted in BACKLOG.
 ### Rollbacks
