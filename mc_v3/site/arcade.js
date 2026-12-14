@@ -337,8 +337,9 @@ var FX=(function(){
  return{st:st,tap:tap,on:function(){return on},set:set}})();
 
 /* ---------- pause and quit ---------- */
-function pauseClose(fromCart){var o=document.getElementById('pz');if(o)o.parentNode.removeChild(o);if(L&&L.pause)L.pause(false);else if(cartPauseRequested){cartPauseRequested=false;cartPausePendingUntil=0;if(!fromCart)send('pause','p=0')}}
-function pauseOpen(fromCart){if(document.getElementById('pz')||!SURF)return;if(L&&L.pause)L.pause(true);else{cartPauseRequested=true;cartPausePendingUntil=fromCart?0:Date.now()+3000;if(!fromCart)send('pause','p=1')}
+var pauseFocus=null;
+function pauseClose(fromCart){var o=document.getElementById('pz');if(o)o.parentNode.removeChild(o);var f=pauseFocus;pauseFocus=null;if(f&&f.isConnected&&typeof f.focus==='function')setTimeout(function(){f.focus()},0);if(L&&L.pause)L.pause(false);else if(cartPauseRequested){cartPauseRequested=false;cartPausePendingUntil=0;if(!fromCart)send('pause','p=0')}}
+function pauseOpen(fromCart){if(document.getElementById('pz')||!SURF)return;pauseFocus=document.activeElement;if(L&&L.pause)L.pause(true);else{cartPauseRequested=true;cartPausePendingUntil=fromCart?0:Date.now()+3000;if(!fromCart)send('pause','p=1')}
  var scored=PM!=='practice'&&!DUEL[gname()]&&S.n<2,note=PM==='practice'?'Practice is not scored.':scored?'Your score so far is saved.':'';
  var o=document.createElement('div');o.className='pop';o.id='pz';
  o.innerHTML='<div class="popc pz" role="dialog" aria-modal="true" aria-label="'+(L||S.z?'Paused':'Quit game')+'"><strong class="lbt">'+(L||S.z?'Paused':'Quit game?')+'</strong>'+(note?'<p class="small">'+note+'</p>':'')+'<button class="btn primary big3" id="pzr">Resume</button><button class="btn big3" id="pzq">Quit game</button><button class="btn sm snd" id="pzs" aria-pressed="'+FX.on()+'">'+(FX.on()?'Sound on':'Sound off')+'</button></div>';
@@ -346,7 +347,7 @@ function pauseOpen(fromCart){if(document.getElementById('pz')||!SURF)return;if(L
  document.getElementById('pzr').onclick=pauseClose;
  document.getElementById('pzq').onclick=function(){pauseClose(true);quit()};
  document.getElementById('pzs').onclick=function(){FX.set(!FX.on());this.textContent=FX.on()?'Sound on':'Sound off';this.setAttribute('aria-pressed',FX.on())};
- o.addEventListener('click',function(e){if(e.target===o)pauseClose()})}
+ o.addEventListener('click',function(e){if(e.target===o)pauseClose()});o.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();pauseClose();return}if(e.key!=='Tab')return;var f=[].slice.call(o.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')).filter(function(x){return !x.disabled&&x.offsetParent!==null});if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});setTimeout(function(){var f=o.querySelector('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])');if(f)f.focus()},0)}
 
 /* gesture marks, drawn: identical triangles for all four directions, a dot for tap, rotate and drop for Tetris */
 var GMT='<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">',GMK={u:GMT+'<path d="M12 5l8 13H4z" fill="currentColor"/></svg>',d:GMT+'<path d="M12 19L4 6h16z" fill="currentColor"/></svg>',
