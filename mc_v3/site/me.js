@@ -358,7 +358,7 @@ function qrNative(t){if(t.__qr)return t.__qr;var SBU='https://hbnightflyers.com/
 function qrTray(){var t=document.getElementById('hbqr-tray');if(t)return t;t=document.createElement('div');t.id='hbqr-tray';t.innerHTML='<section class="hbqr-panel" role="dialog" aria-label="Quick Round"><div class="qrn-body"></div></section>';document.body.appendChild(t);qrNative(t);t.addEventListener('click',function(e){if(e.target===t)t.classList.remove('open')});return t}
 function qrTrayOpen(){qrTray().classList.add('open')}
 function liveTab(){var info=null,tab='live',key='',busy=false,at=0,lastMap='',tabs,box,mapbox,card,mirrored=false,startEl=null,startWidget=null;
- var st=document.createElement('style');st.textContent=LCSS;document.head.appendChild(st);
+ var st=document.createElement('style');st.textContent=LCSS+'#hbqr-side{position:fixed;right:0;top:52%;z-index:139;transform:translateY(-50%);writing-mode:vertical-rl;border:1px solid rgba(174,187,139,.55);border-right:0;border-radius:14px 0 0 14px;background:#292119;color:#f4e9d6;padding:14px 9px;font:700 15px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif;box-shadow:-5px 0 18px #0005;cursor:pointer}';document.head.appendChild(st);var side=document.createElement('button');side.id='hbqr-side';side.type='button';side.textContent='Quick Round';side.setAttribute('aria-label','Open Quick Round');side.onclick=qrTrayOpen;document.body.appendChild(side);
  function today(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})}catch(e){return''}}
  function rpc(fn,cb){var x=new XMLHttpRequest();x.open('POST',SBU+'/rest/v1/rpc/'+fn);x.timeout=10000;x.setRequestHeader('apikey',SBK);x.setRequestHeader('Authorization','Bearer '+SBK);x.setRequestHeader('Content-Type','application/json');
   x.onloadend=function(){var j=null;try{if(x.status===200)j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.send('{}')}
@@ -404,9 +404,8 @@ function startBar(){var m=document.querySelector('main.wrap'),sta=document.getEl
   if(info.quick)h+='<p class="hbl-actions"><button class="hbl-edit" type="button" data-hbqr-open>Edit holes and enter scores</button></p>';
   if(card.__h===h)return;card.__h=h;card.innerHTML=h;if(info.rows.length)[].forEach.call(card.querySelectorAll('.nm b'),function(b){b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')});var qb=card.querySelector('[data-hbqr-open]');if(qb)qb.onclick=qrTrayOpen}
  function draw(){var away=/^#(stats|tags|p\/)/.test(location.hash);
-  if(!window.HBBoard){startBarOff();return}
-  if(!info){if(tabs&&tabs.isConnected){mapOff();tabs.style.display='none';document.body.classList.remove('hbl-on')}if(away)startBarOff();else startBar();return}
-  if(info.quick){startBarOff()}else startBar();
+  if(!window.HBBoard){return}
+  if(!info){if(tabs&&tabs.isConnected){mapOff();tabs.style.display='none';document.body.classList.remove('hbl-on')}return}
   if(!build())return;var show=!away&&tab==='live';tabs.style.display=away?'none':'';
   [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-t')===tab))});
   if(document.body.classList.contains('hbl-on')!==show)document.body.classList.toggle('hbl-on',show);
