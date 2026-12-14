@@ -18,7 +18,7 @@ Approval format: Approve B-001 items [IDs] for [listed targets], [publish now or
 | Dyed & Unattached | FB 1054433437756627 / @dyedandunattached 17841427253094101 | FB factual intro and website set. IG profile not changed. | Existing official icon is monochrome. Do not replace until Meta can avoid/remove its automatic public timeline item. |
 | HB Night Flyers | FB 901373199721772 / @hbnightflyers 17841447362243240 | Existing profiles/content preserved. | Existing lime-on-black mark matches live site. |
 
-Facebook automatically placed a public “updated their profile picture” item on both LR and D&U timelines during authorized photo setup. Meta's “Hide from Page” control only suppresses the item for the current viewer. No authored social content was posted. Do not change another profile image until Meta's automatic timeline item can be prevented or removed.
+Facebook automatically placed public “updated their profile picture” items on LR and D&U timelines during authorized photo setup. “Hide from Page” did not remove them. Content Library bulk delete reported success, but a fresh public LR Page view still showed the generated items. No authored social content was posted. Do not change another profile image until Meta's automatic timeline item can be prevented or its removal verified.
 
 ## B-001 · READY FOR REVIEW
 
