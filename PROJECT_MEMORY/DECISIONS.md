@@ -438,3 +438,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: below 600px viewport height, Quick Round moves to an upper 16% band while Cart stays centered, preventing edge-control overlap on compact-height devices.
 ## 2026-12-14 — Hide competing edge controls while Quick Round is open
 - Decision: the native Quick Round tray owns the interaction layer while open; Cart and the Quick Round handle are hidden/non-interactive until the tray closes.
+## 2026-12-14 — Reset menu state before Quick Round takes ownership
+- Decision: when Quick Round opens over the site menu, reset the menu opener’s expanded state before removing the menu and moving focus into the tray.
