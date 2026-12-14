@@ -28,12 +28,12 @@ Recompacted; full pre-recompaction snapshot at LEDGER_ARCHIVE_20261212.md. Exact
 - Shared home/offline Stats, Tags/profile/picker/menu/cart tray, /_sb cache-first, casual next-hole map live. Admin404; Glow/Skins links removed.
 - One-off wake/end live; Glow cron WED0-7,TUE23,daily18 UTC verified 12-04; conditional Matrix cron/hourly checks/idle guard live.
 - Builder v91 geometry/stats/print; 107-point table, Glo sequence/guides optimized_glo_layout_2026-11-24.md / optimized_glo_light_guide_2026-11-24.md; layout150408 hole8 17 Short to Basket A physical8,274ft par3.
-- 12-08 mandatory tag confirmation + live-at-scorecard-creation: PR #772 (squash 346be9334af7ea6f2c67a944e011ec9c04b02ce6). Hard finalize gate (no unresolved players); round goes live at UDisc scorecard creation not first score.
+- 12-08 tag confirmation/live-at-scorecard-creation: PR #772 merged; unresolved players block finalization and live begins at UDisc scorecard creation.
 - 12-09 remember-me/tag-input: PR #774 (squash fc1856bd) base flow; PR #775 (squash 8aaebb3f) widened to every player/round, prefilled, single-tap save.
 - 12-09 ~23:48 PT: DEPLOYED LIVE, Version ID d7a8aa78-3dee-451c-9e79-694115ca3d5b (main @ 31ab3fb, incl PR #772-775). Wrangler clean. NOT yet runtime-tested against a live round.
 ### Open
-- 12-13 Quick Round tray: PR #876 merged; hbnf-arcade Version `ee22fea1-55c3-4151-84e0-18a2f7ce3df8`, rollback `457f99af-69ce-4ce1-b4cb-7c252ad966a2`; routed/relay markers live; Opal/cart untouched.
 - 12-13 native Quick Round: hbnf-arcade Version `d0c2518a-fb81-4729-8e57-713948b5dc3c`; persistent side tab opens native tray; proxy REST reference read supplies and backfills normal tee/basket defaults. Rollback `fb085dfd-39db-48eb-98d8-f984f12ec395`.
+- 12-13 responsive spacing: HBNF/LR spacing tightened for iPad mini/narrow screens. Deploy pending; rollback `d0c2518`.
 - 12-08 Glow verifies weekly sync, live board/map, DB load; next casual round end timings. Owner grades Stats/Tags/picker/first load/profile/live views; real iPhone Apply + print guide on course; confirm basket variants/lengths in UDisc, Path-by-16 approximate, not field-verified. Finals format owner-adjustable.
 - 12-08: UDisc sync stuck appearance self-resolved (export was empty, not a pipeline bug); pull-tags confirmed operational; owner-device shared identity (me.js hbnf-owner-device) merged PR #768, live on relay control.hbnightflyers.com/me.js; NOT yet on hbnf-arcade Worker (no CLOUDFLARE_API_TOKEN) or Opal's MC copy (no LAN path).
 - Staged laneb-g74 glow.html draft and scripts/buy-tag.mjs not deployed. hbnf_cart_bridge_report_v1 SECDEF_AUDIT_20261123.sql needs approval. DB hbnf_season_standings_v1 different round definition; reconcile.
