@@ -56,4 +56,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 ## 7. Priority boundary for Claude
 - Priority A complete in this pass: shared HBNF Quick Round tray parity, durable Build holes / Enter scores state, factual tee/basket summaries and dialog semantics; Local Roots Layout Builder Quick now uses the same two-mode mental model and direct drag reorder.
 - Priority B deferred intentionally: broad low-impact spacing/padding polish, minor menu density refinements, and any additional cosmetic inconsistencies that do not change a substantive workflow. Do not spend scarce usage on these until Priority A is fully graded and surplus usage is available.
+- Route verification checkpoint: 14 current Local Roots/HBNF/D&U entry points returned HTTP 200 with expected titles on 2026-12-14 PT; no dead-route defect found.
 - Verification for current change: `git diff --check`; full `npm run build` in `local-roots/app`; native `alert|confirm|prompt` scan remained clean; GitHub Release evidence, Domain tests and web build, and Cloudflare Pages checks all passed; `curl https://localrootsdg.com/` returned current asset references.
