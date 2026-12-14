@@ -1,6 +1,6 @@
 # Social review queue
 
-Updated 2026-12-14 PT. Nothing here is live.
+Updated 2026-12-14 PT. Nothing here is live. Meta Developer account registration is complete; the app is not created. The app form requires a contact email.
 
 ## Approval rule
 
