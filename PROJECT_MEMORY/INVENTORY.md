@@ -551,3 +551,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - D&U design-detail dialog hardening 2026-12-14: `app/src/components/DyeDesignsPanel.tsx`; PR #480 / merge `1e96fd18`; production Pages deployment `f6399138.local-roots.pages.dev`; no new files or secrets.
 - Local Roots Weather share-card dialog hardening 2026-12-14: `app/src/pages/WeatherPage.tsx`; PR #481 / merge `3ace53f2`; production Pages deployment `ff25dbbc.local-roots.pages.dev`; no new files or secrets.
 - Events location prompt hardening 2026-12-14: `app/src/pages/EventsPage.tsx`; PR #482 / merge `0e96f7fd`; production Pages deployment `597c8562.local-roots.pages.dev`; no new files or secrets.
+- Shared filter-sheet focus restoration 2026-12-14: `app/src/lib/useFilterSheet.ts`; PR #483 / merge `dd1ec2cb`; production Pages deployment `f1958ec9.local-roots.pages.dev`; no new files or secrets.
