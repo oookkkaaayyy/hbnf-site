@@ -3,6 +3,7 @@ Opal backups /root/hbnf_{relay.sh,agent.lua,telemetry.lua,cartbridge.lua}.bak_20
 
 
 - Good Work existing Sites project appgprj_6b089e02a9f48191b46d5b0c4a314d4d. Production v52, commit a486fd84bcfab29d1ecb1ae8d7e686bd7511888f; canonical https://goodworkgreatjob.com, platform https://goodworkbecca.andrewzarnich.chatgpt.site. Supabase backend is D&U wtymjxscneufjlkkywyg; job-search-ingest-public v2 adds authenticated verify_posting (6.5-second VeritaHire timeout). Frontend Supabase config name: VITE_SUPABASE_CONFIG. Daily digest function and Auth/cron settings unchanged. Old Resend digest secrets remain on HBNF under explicit no-change boundary.
+- 2026-12-14 responsive UI release records: Local Roots PR #502 merge `af13aed6b9d6642855f7c2b684bd06d4d107c9f4` and PR #503 merge `6a0557674ea9305a2eecbe57cac61c88d60b70e4`; source paths `app/src/styles.css`, `app/src/dye-studio.css`, and `app/src/audit-fixes.css`. Rollback/readback asset before propagation: `index-iV106hrC.css`.
 # INVENTORY (where everything lives). No secrets here, only names and locations.
 
 ## Repos (GitHub owner oookkkaaayyy)

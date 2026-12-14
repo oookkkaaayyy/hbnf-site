@@ -4,7 +4,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 ## 0. Live snapshot
 - HBNF public surfaces: shared menu, Cart tray, Quick Round tray, Arcade, Stats, profile and layout-builder flows have current releases recorded in this ledger and INVENTORY. HBNF Worker/Arcade deploys use the Cloudflare API path authorized in OWNER_RULES. GitHub Actions is not a deploy path.
-- Local Roots/D&U: production custom domain `https://localrootsdg.com/`; current Pages asset readback after PR #498 is the Cloudflare deployment associated with merge `7785176141a6dfa052718629ca0fa29d24a83c53` (verify exact hashed asset on the next live browser pass).
+- Local Roots/D&U: production custom domain `https://localrootsdg.com/`; current Pages asset readback is still the pre-PR-502/503 bundle `index-iV106hrC.css` while Cloudflare Pages propagation is pending. PR #502 and #503 are merged and require a post-propagation guard/readback before this release can be marked live.
 - Good Work: separate product; no source or data changes in this pass.
 
 ## 1. HBNF
@@ -59,4 +59,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Priority A complete in this pass: shared HBNF Quick Round tray parity, durable Build holes / Enter scores state, factual tee/basket summaries and dialog semantics; Local Roots Layout Builder Quick now uses the same two-mode mental model and direct drag reorder.
 - Priority B deferred intentionally: broad low-impact spacing/padding polish, minor menu density refinements, and any additional cosmetic inconsistencies that do not change a substantive workflow. Do not spend scarce usage on these until Priority A is fully graded and surplus usage is available.
 - Route verification checkpoint: 14 current Local Roots/HBNF/D&U entry points returned HTTP 200 with expected titles on 2026-12-14 PT; no dead-route defect found.
+- 2026-12-14 responsive guard checkpoint: the pre-#503 live bundle still showed D&U navigation overlap and studio close-control collisions on iPad mini. These are Priority A until the post-#503 production bundle is read back and the same scoped guard is clean; do not classify them as deferred polish.
 - Verification for current change: `git diff --check`; full `npm run build` in `local-roots/app`; native `alert|confirm|prompt` scan remained clean; GitHub Release evidence, Domain tests and web build, and Cloudflare Pages checks all passed; `curl https://localrootsdg.com/` returned current asset references.
