@@ -49,6 +49,43 @@ Targets: Dyed & Unattached Facebook Page 1054433437756627 and Instagram @dyedand
 
 Existing Facebook and Instagram material already covers the Dec 15 Glow event. Preserve it; do not duplicate.
 
+
+### B001-POST-LR-IG · event listing
+
+Target: Instagram @localrootsdg 17841410328714832. Same factual text as B001-POST-LR-FB; no image; unscheduled.
+
+Source: live Local Roots events list, observed 2026-12-14. Facts only.
+
+### B002-REEL-HBNF · existing Glow reel
+
+Targets: Instagram @hbnightflyers 17841447362243240 and Facebook Page 901373199721772.
+
+- Asset: existing review render HBNF_GLOW_SMOOTH_REVIEW_silent.mp4.
+- Caption: none.
+- Audio: none.
+- Edit: none. Upload the existing render as supplied.
+- Source: approved existing HBNF media asset in the project records.
+- Keep existing HBNF posts; this is a separately staged reel candidate, not a duplicate feed post.
+
+### B002-POST-LR-BOTH · event listing batch
+
+Targets: Facebook Page 1125814650614636 and Instagram @localrootsdg 17841410328714832.
+
+- Asset: none.
+- Text: use the exact B001-POST-LR-FB text.
+- Action: publish as one same-time cross-platform batch only if Andrew approves both targets.
+- No schedule, caption variation, hashtags, or additional copy.
+
+## Launch batch recommendation
+
+Approve this compact batch for tomorrow:
+
+- B001-POST-LR-FB and B001-POST-LR-IG: factual Dec 15 event listing.
+- B001-POST-DU-BOTH: existing captionless gallery pair.
+- B002-REEL-HBNF: existing silent Glow reel, unchanged.
+
+Do not add stories, new artwork, captions, hashtags, or duplicate HBNF event posts. A launch approval must name the exact items, targets, and publish time.
+
 ## Access and remaining work
 
 App scopes granted: business_management, pages_manage_posts, pages_read_engagement, pages_show_list, instagram_basic, instagram_content_publish. A read-only Graph API request returned all three verified Page/Instagram pairings. No write API call or publication was made. Credentials are not stored here.
