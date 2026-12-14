@@ -238,4 +238,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 ## Meta social (2026-12-14)
 | what | host | location | version | retrieve | rollback |
 |---|---|---|---|---|---|
-| Social media review queue | GitHub | `PROJECT_MEMORY/social_media/CONTENT_REVIEW_QUEUE.md` | B-001 | hbnf-site PR branch | revert queue-file commit |
+| Social media review queue | GitHub | `PROJECT_MEMORY/social_media/CONTENT_REVIEW_QUEUE.md` | B-001 | PR #988 branch codex/social-setup-review-queue-20261214-01 | revert queue-file commit |
