@@ -462,3 +462,6 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Owner direction: spend constrained usage on meaningful UX/functional improvements; record low-impact polish for Claude/surplus usage rather than treating it as current priority.
 - Decision: align Layout Builder Quick Round with the shared Quick Round mental model by adding explicit Build holes / Enter scores modes and direct left-handle hole reordering, while preserving its existing map/reference workflow.
 - Release: Local Roots PR #498 merged as `7785176141a6dfa052718629ca0fa29d24a83c53`. Full local TypeScript verification was unavailable because `tsc` is not installed; hosted build, domain, release-evidence and Pages checks passed.
+# 2026-12-14 — Touch support is required for Quick Round reorder
+- Decision: the Layout Builder Quick Round reorder control must work on the owner’s iPhone/iPad workflow, not only desktop HTML5 drag. Added touch drag handling to the existing left-side handle; preserve the two-mode workflow and score remapping.
+- Release: Local Roots PR #499 merged as `05c9111971d2ef172d41f12bb13a813c4bc35fce`; hosted checks passed.
