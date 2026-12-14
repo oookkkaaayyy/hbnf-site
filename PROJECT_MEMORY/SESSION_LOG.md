@@ -1109,3 +1109,6 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 ## 2026-12-14 — HBNF site-menu state semantics
 - Updated `mc_v3/site/me.js` so the shared menu opener reports expanded/collapsed state and the overlay reports modal semantics while focus is contained.
 - Verification: `node --check mc_v3/site/me.js`, Worker generation (`759790`, source `4df288e0b8`), `git diff --check`, PR #955 merge, Worker deploy Version `bb383a32-a56d-409c-af3c-32a9e2ec01c6`, and live asset readback passed.
+## 2026-12-14 — HBNF site-menu control relationship
+- Added a stable `hb-site-menu` id and `aria-controls` link from the shared menu opener.
+- Verification before release: `node --check mc_v3/site/me.js`, Worker generation (`759857`, source `6d6e99d331`), and `git diff --check` passed.
