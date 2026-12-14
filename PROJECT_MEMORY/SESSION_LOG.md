@@ -1121,3 +1121,6 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 ## 2026-12-14 — HBNF Quick Round open-state layering
 - Updated `mc_v3/site/me.js` so `qrTrayOpen` hides and disables `.hbct` and `#hbqr-side`, while `qrTrayClose` restores their inline state.
 - Verification: `node --check mc_v3/site/me.js`, Worker generation (`760173`, source `cd8f220c64`), `git diff --check`, PR #963 merge, Worker deploy Version `a833884d-c6ff-4df5-b6b4-5654a25351b2`, and live asset readback passed.
+## 2026-12-14 — HBNF menu-to-tray state transition
+- Updated `qrTrayOpen` in `mc_v3/site/me.js` to reset `[aria-controls="hb-site-menu"]` to `aria-expanded="false"` before removing the menu.
+- Verification before release: `node --check mc_v3/site/me.js`, Worker generation (`760299`, source `9829503487`), and `git diff --check` passed.
