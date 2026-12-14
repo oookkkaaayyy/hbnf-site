@@ -555,3 +555,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - D&U Dye Studio sheet focus correction 2026-12-14: `app/src/pages/DyeStudioPage.tsx`; PR #484 / merge `37d865bd`; production Pages deployment `d0927385.local-roots.pages.dev`; no new files or secrets.
 - Legacy Stencil Studio overlay hardening 2026-12-14: `app/src/pages/StencilPage.tsx`; PR #485 / merge `1dfb934b`; production Pages deployment `4c465df9.local-roots.pages.dev`; no new files or secrets.
 - Shared filter fallback focus correction 2026-12-14: `app/src/lib/useFilterSheet.ts`; PR #486 / merge `02d6742c`; production Pages deployment `187a8e99.local-roots.pages.dev`; no new files or secrets.
+- Stencil overlay renderability correction 2026-12-14: `app/src/pages/StencilPage.tsx`; PR #487 / merge `30fa74aa`; production Pages deployment `c8ae3726.local-roots.pages.dev`; no new files or secrets.
