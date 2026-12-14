@@ -1,66 +1,58 @@
 # Social review queue
 
-Updated 2026-12-14 PT. Nothing here is live. Meta Developer app Local Roots Publishing (ID 2548184655591748) is created under portfolio 1358262479319343. No account access has been granted and no API call or publication has occurred.
+Updated 2026-12-14 PT. Portfolio 1358262479319343 is preserved. App: Local Roots Publishing, ID 2548184655591748. Six Page/Instagram assets are paired and read-only Graph API access verified. The approved publishing scopes are granted; test token was ephemeral and not saved. No authored posts, stories, reels, messages, or automated public replies were published.
 
 ## Approval rule
 
-Andrew approves each exact item, target account, action, and time in chat. One message can approve a batch. Changes after approval create a new version and need fresh approval. No standing approval, messages, or automated public replies.
+Andrew must approve each exact item, target account, action, and time. A single message may approve a named batch. Changes after approval need fresh approval. No standing publishing approval.
 
-State: `PREPARING → READY FOR REVIEW → APPROVED → PUBLISHED / VERIFIED`; also `REJECTED`, `WITHDRAWN`, `BLOCKED`.
+States: PREPARING → READY FOR REVIEW → APPROVED → PUBLISHED / VERIFIED; also REJECTED, WITHDRAWN, BLOCKED.
 
-To approve: `Approve B-001 items [IDs] for [listed targets], [publish now or exact time].`
+Approval format: Approve B-001 items [IDs] for [listed targets], [publish now or exact time].
 
-## B-001 · ready for review
+## Profile state
 
-### B001-PROFILE-LR · Local Roots profiles
+| Brand | Page / Instagram | Current setup | Brand image |
+|---|---|---|---|
+| Local Roots | FB 1125814650614636 / @localrootsdg 17841410328714832 | FB factual intro and website set. IG profile not changed. | FB now uses existing approved app/public/brand/local-roots-admin-icon-512.png, matching live site: cream #F4ECDF, brown #3A2618, sage #9FB06A. |
+| Dyed & Unattached | FB 1054433437756627 / @dyedandunattached 17841427253094101 | FB factual intro and website set. IG profile not changed. | Existing official icon is monochrome. Do not replace until Meta can avoid/remove its automatic public timeline item. |
+| HB Night Flyers | FB 901373199721772 / @hbnightflyers 17841447362243240 | Existing profiles/content preserved. | Existing lime-on-black mark matches live site. |
 
-Targets: Facebook Page 1125814650614636; Instagram @localrootsdg 17841410328714832. Both owned by portfolio 1358262479319343. Pair verified.
+Facebook automatically placed a public “updated their profile picture” item on both LR and D&U timelines during authorized photo setup. Meta's “Hide from Page” control only suppresses the item for the current viewer. No authored social content was posted. Do not change another profile image until Meta's automatic timeline item can be prevented or removed.
 
-- Page intro and Instagram bio: `Disc golf events in Southern California.`
-- Website: `https://localrootsdg.com/`
-- Instagram profile image: `oookkkaaayyy/local-roots@main: app/public/brand/local-roots-icon-512.png` (blob `80dc8b07160800acc215d3119e906a7a789fefe7`)
-- Keep names and existing content.
-
-### B001-PROFILE-DU · Dyed & Unattached profiles
-
-Targets: Facebook Page 1054433437756627; Instagram @dyedandunattached 17841427253094101. Both owned by portfolio 1358262479319343. Pair verified.
-
-- Page intro and Instagram bio: `Disc golf dye and stencil tools.`
-- Website: `https://localrootsdg.com/dyed-and-unattached/`
-- Instagram profile image: `oookkkaaayyy/local-roots@main: app/public/brand/dyed-unattached-icon-512.png` (blob `5d5f6be5c15af9f421e8442afc5cab0b8c9e82c2`)
-- Keep names and existing content.
+## B-001 · READY FOR REVIEW
 
 ### B001-POST-LR-FB · event listing
 
-Target: Local Roots Facebook Page 1125814650614636. Text-only post, no schedule.
+Target: Local Roots Facebook Page 1125814650614636. No image; unscheduled.
 
-```text
+~~~text
 Dec 15, 5:30 PM
 HB Night Flyers Glow Doubles
 Huntington Beach Central Park Disc Golf Course
 $10/person · 18 holes · Doubles
 https://localrootsdg.com/events/
-```
+~~~
 
-Source: live Local Roots events list, observed 2026-12-14. No added claims or image.
+Source: live Local Roots events list, observed 2026-12-14. Facts only.
 
 ### B001-POST-DU-BOTH · gallery pair
 
 Targets: Dyed & Unattached Facebook Page 1054433437756627 and Instagram @dyedandunattached 17841427253094101.
 
-- Image-only carousel: existing gallery example 03 of 17, dog reference photo followed by finished aqua disc.
 - Caption: none.
+- Images: existing gallery example 03 of 17, dog reference photo followed by finished aqua disc.
 - Source: https://localrootsdg.com/dyed-and-unattached/
-- Use only those two existing gallery images. If the pair changes, hold for a new review.
+- Hold if the image pair changes.
 
 ### HBNF · no new draft
 
-Keep current profiles and posts. Existing Instagram and Facebook content already covers the Dec 15 Glow event; do not duplicate it.
+Existing Facebook and Instagram material already covers the Dec 15 Glow event. Preserve it; do not duplicate.
 
-## Before publishing
+## Access and remaining work
 
-Verify the exact media files against the listed source and record the approved version, owner approval, destination, and publish time. After publishing, verify each live destination and update status. Store credentials only in secure secret storage, never here.
+App scopes granted: business_management, pages_manage_posts, pages_read_engagement, pages_show_list, instagram_basic, instagram_content_publish. A read-only Graph API request returned all three verified Page/Instagram pairings. No write API call or publication was made. Credentials are not stored here.
 
-## Publishing access gate
+Remaining: complete LR/D&U Instagram profile setup; safely align D&U icon colors to its live-site palette using the existing logo; set the portfolio's administrative name to Local Roots when Meta permits; determine Meta App Review/production-access requirements before building durable publishing. Store any future credential only in secure secret storage. No publishing software is in scope for this Work pass.
 
-The new-app Unified Login setup currently requests ad, messaging and comment permissions along with publishing. The still-supported Facebook Login setup lists the smaller Instagram content set: `instagram_basic`, `instagram_content_publishing`, `pages_read_engagement`, `business_management`, `pages_show_list`; Facebook Page posting also requires `pages_manage_posts`. No permissions or account authorization have been granted. The app is not connected to any account. Obtain action-time owner confirmation before adding these scopes or authorizing the app for business assets. No direct API access verified yet. Meta's dashboard says App Review is required for advanced Instagram permissions.
+Before any approved publication, recheck exact media and facts, record the approved version/target/time, then verify the live destination. Never publish an edited version under an older approval.
