@@ -543,3 +543,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - D&U dialog release 2026-12-13: Local Roots PR #475 / merge `af4c20439cfa27af95a0eee93da91fac61e3c5a3`; source `app/src/pages/DyeStudioPage.tsx`; production Pages deployment `a2672275.local-roots.pages.dev`. No new files or secrets.
 - Layout Builder clarity release 2026-12-13: Local Roots PR #476; source `app/public/hbnf-holes/studio/studio.js`; production Pages deployment `c9e3aed5.local-roots.pages.dev`; rollback prior production Pages deployment. No new files or secrets.
 - Tablet navigation release 2026-12-14: Local Roots `app/src/styles.css`; PR #478 / merge `795596af`; production Pages deployment `450562a0.local-roots.pages.dev`; no new files or secrets.
+- Quick Round picker correction 2026-12-14: `mc_v3/site/me.js` functions `qrNative.opts`, `qrNative.draw`, and `qrNative.add`; hbnf-arcade Version `c35ce4ed-6b17-44e7-980a-bec7f4d18a05`; no new files or secrets.
