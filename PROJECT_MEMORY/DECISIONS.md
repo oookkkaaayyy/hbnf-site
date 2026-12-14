@@ -456,3 +456,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: never show an empty score surface. Enter scores is available only when at least one player and one hole exist; stale saved score mode returns to Build holes.
 ## 2026-12-14 — Quick Round layout summary stays current
 - Decision: changing a tee or basket must immediately update the user-facing factual summary; score entry must not trigger a redraw that interrupts rapid input.
+## 2026-12-14 — Preserve Quick Round modal semantics after panel replacement
+- Decision: the actual native tray panel must retain dialog role, modal state, and title association after any DOM replacement; initial wrapper semantics are not sufficient.
