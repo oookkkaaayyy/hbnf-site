@@ -114,3 +114,10 @@ The app connection is the final permission step required for programmatic publis
 - Remaining exact owner action: in the Instagram mobile app, set Local Roots website https://localrootsdg.com/ and approved Local Roots icon; set D&U website https://localrootsdg.com/dyed-and-unattached/ and approved D&U icon. No post, schedule, story, reel, message, or automated response was created or enabled.
 
 - Public readback after save: @localrootsdg visibly shows `Southern California disc golf events`; @dyedandunattached visibly shows `Disc dyeing and stencils`. Neither public profile shows a website link or approved logo yet.
+
+## Owner mobile completion 2026-12-14
+
+- Public readback verified both approved profile photos: @localrootsdg shows the Local Roots bird/LR mark; @dyedandunattached shows the Dyed & Unattached tombstone mark.
+- Public readback verified both bios remain correct.
+- Owner added the D&U branded domain. Canonical D&U link: https://dyedandunattached.com/ (live redirect to https://localrootsdg.com/dyed-and-unattached/).
+- No posts, schedules, stories, reels, messages, or automated responses were created or enabled.
