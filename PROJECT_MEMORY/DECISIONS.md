@@ -440,3 +440,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: the native Quick Round tray owns the interaction layer while open; Cart and the Quick Round handle are hidden/non-interactive until the tray closes.
 ## 2026-12-14 — Reset menu state before Quick Round takes ownership
 - Decision: when Quick Round opens over the site menu, reset the menu opener’s expanded state before removing the menu and moving focus into the tray.
+## 2026-12-14 — Standardize admin merge confirmation
+- Decision: replace the browser-native merge confirmation with an accessible in-page dialog so destructive admin actions use the same controlled surface, copy, focus, and cancel conventions as the rest of HBNF.

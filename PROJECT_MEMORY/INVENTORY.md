@@ -579,3 +579,4 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - `mc_v3/site/me.js`: short-viewport HBNF Cart/Quick Round separation rule; release follow-up 2026-12-14.
 - `mc_v3/site/me.js`: Quick Round open-state suppression of competing Cart/edge controls; release follow-up 2026-12-14.
 - `mc_v3/site/me.js`: menu-to-Quick-Round ARIA state transition; release follow-up 2026-12-14.
+- `mc_v3/site/admin/index.html`: styled merge confirmation dialog and `askMerge` handler; release follow-up 2026-12-14.
