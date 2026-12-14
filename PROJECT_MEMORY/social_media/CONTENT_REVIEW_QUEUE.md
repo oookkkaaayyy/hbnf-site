@@ -18,7 +18,7 @@ Targets: Facebook Page 1125814650614636; Instagram @localrootsdg 178414103287148
 
 - Page intro and Instagram bio: `Disc golf events in Southern California.`
 - Website: `https://localrootsdg.com/`
-- Instagram profile image: `app/public/brand/local-roots-icon-512.png`
+- Instagram profile image: `oookkkaaayyy/local-roots@main: app/public/brand/local-roots-icon-512.png` (blob `80dc8b07160800acc215d3119e906a7a789fefe7`)
 - Keep names and existing content.
 
 ### B001-PROFILE-DU · Dyed & Unattached profiles
@@ -27,7 +27,7 @@ Targets: Facebook Page 1054433437756627; Instagram @dyedandunattached 1784142725
 
 - Page intro and Instagram bio: `Disc golf dye and stencil tools.`
 - Website: `https://localrootsdg.com/dyed-and-unattached/`
-- Instagram profile image: `app/public/brand/dyed-unattached-icon-512.png`
+- Instagram profile image: `oookkkaaayyy/local-roots@main: app/public/brand/dyed-unattached-icon-512.png` (blob `5d5f6be5c15af9f421e8442afc5cab0b8c9e82c2`)
 - Keep names and existing content.
 
 ### B001-POST-LR-FB · event listing
