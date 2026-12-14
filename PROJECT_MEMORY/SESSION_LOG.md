@@ -1097,3 +1097,6 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 ## 2026-12-14 — Quick Round entry-point wording
 - Changed the live HBNF quick-round action label to `Open Quick Round`, aligning the live board with the native tray workflow and removing the misleading editor/page implication.
 - Verification: `node --check mc_v3/site/me.js`, Worker generation (`759085`, source `5e5ed3434d`), `git diff --check`, PR #947 merge, Worker deploy Version `1b3287e3-7ebc-4b9a-8e65-5ee54c513277`, and route readback passed.
+## 2026-12-14 — Local Roots public-navigation close behavior
+- Updated shared `app/src/components/Shell.tsx` so link activation closes the mobile navigation before restoring focus to the trigger.
+- Verification: full Local Roots `npm run build` passed; PR #494 merged; production Pages deploy `a007e022.local-roots.pages.dev`; Cloudflare Pages, Domain tests/web build, Release evidence validator, and custom-domain `primary-navigation` asset readback passed.
