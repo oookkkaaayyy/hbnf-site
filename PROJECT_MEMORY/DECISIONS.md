@@ -472,3 +472,6 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Owner priority applied: a menu that overlaps a primary action or escapes its header is a functional defect, not low-impact spacing polish.
 - Decision: collapse the shared Local Roots/D&U public menu at iPad-mini widths, keep the opened menu in normal header flow, and enforce the rule in the final audit CSS layer so later skin rules cannot restore the overlap. D&U studio close/search controls also receive explicit spacing.
 - Delivery: PR #502 (`af13aed6b9d6642855f7c2b684bd06d4d107c9f4`) and follow-up PR #503 (`6a0557674ea9305a2eecbe57cac61c88d60b70e4`) merged; local full builds and hosted checks passed. Production propagation and live guard readback remain the acceptance boundary.
+# 2026-12-14 — Stencil dialogs use the shared modal contract
+- Decision: D&U Stencil dialogs must use the same `.sheet`/`.card` structure as Dye Studio so spacing, close-control separation, focus entry/restoration and modal semantics do not diverge between tools.
+- Delivery: Local Roots PR #504 (`37ab3c159602ee110b0c2be7d405dfdcea571606`) merged; local full build, hosted checks and post-deploy scoped guard passed with 54 runs and 0 failures. Cosmetic warnings remain deferred.
