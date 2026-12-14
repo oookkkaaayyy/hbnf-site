@@ -4,7 +4,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 ## 0. Live snapshot
 - HBNF public surfaces: shared menu, Cart tray, Quick Round tray, Arcade, Stats, profile and layout-builder flows have current releases recorded in this ledger and INVENTORY. HBNF Worker/Arcade deploys use the Cloudflare API path authorized in OWNER_RULES. GitHub Actions is not a deploy path.
-- Local Roots/D&U: production custom domain `https://localrootsdg.com/`; current Pages asset readback is `index-E9AR76Et.css`, confirming propagation beyond the pre-PR-502/503 bundle. PR #502 and #503 are live; the scoped D&U/Stencils guard remains the acceptance evidence.
+- Local Roots/D&U: production custom domain `https://localrootsdg.com/`; current Pages asset readback is still the pre-PR-502/503 bundle `index-iV106hrC.css` while Cloudflare Pages propagation is pending. PR #502 and #503 are merged and require a post-propagation guard/readback before this release can be marked live.
 - Good Work: separate product; no source or data changes in this pass.
 
 ## 1. HBNF
@@ -62,7 +62,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-14 responsive guard checkpoint: post-#504 live D&U/Stencils guard is clean for Priority A defects: 54 runs, 0 failing runs, 0 failures. Remaining warnings are low-impact polish and remain deferred under the owner usage boundary.
 - Local Roots PR #504: merged; merge SHA `37ab3c159602ee110b0c2be7d405dfdcea571606`; normalized legacy Stencil dialogs to the shared `.sheet`/`.card` structure. Local full build and hosted checks passed. Post-deploy scoped guard: 54 runs, 0 failing runs, 0 failures; 81 non-blocking warnings remain deferred. Rollback: pre-#504 Pages deployment.
 - Full shared-style verification after PR #504: `npm run guard:layout -- --site lr --no-shots` completed 270 runs with no D&U/Stencils/navigation failures. Three failures were confined to the pre-existing HBNF Cart control endpoint CORS/network path on iPad viewports; 1,979 warnings are deferred polish. Do not reopen the completed D&U release for those unrelated Cart findings.
-- Owner boundary reaffirmed 2026-12-14: meaningful workflow and functional defects remain Priority A. Minor spacing, padding, menu-density, line-height, truncation, and other cosmetic findings are documented as a Claude/surplus-usage queue and must not displace substantive work.
-- Live propagation readback 2026-12-14: `https://localrootsdg.com/` serves `index-E9AR76Et.css`; this supersedes the pre-propagation `index-iV106hrC.css` checkpoint.
 - Current HBNF live map verification: `npm run guard:layout -- --site hblive --page home,round --no-shots` completed 54 runs with 0 failures. Earlier map-control overlap/tap-target findings are stale and are not open defects in the current deployed state. Only two low-impact warnings remain: one iOS-12 CSS notice and a 2px header text-tight measurement.
 - Verification for current change: `git diff --check`; full `npm run build` in `local-roots/app`; native `alert|confirm|prompt` scan remained clean; GitHub Release evidence, Domain tests and web build, and Cloudflare Pages checks all passed; `curl https://localrootsdg.com/` returned current asset references.
