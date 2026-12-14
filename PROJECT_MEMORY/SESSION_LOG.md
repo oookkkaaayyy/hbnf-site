@@ -1105,4 +1105,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - Verification: `node --check mc_v3/site/me.js`, Worker generation (`759118`, source `776947be57`), `git diff --check`, PR #951 merge, Worker deploy Version `e40ae816-0a1b-49b9-8802-f382dc6ae5a0`, and live asset readback passed.
 ## 2026-12-14 — HBNF site-menu keyboard boundary
 - Updated `mc_v3/site/me.js` so the shared site menu focuses its first control on open and contains Tab/Shift-Tab while open.
-- Verification before release: `node --check mc_v3/site/me.js`, Worker generation (`759617`, source `ef97107987`), and `git diff --check` passed.
+- Verification: `node --check mc_v3/site/me.js`, Worker generation (`759617`, source `ef97107987`), `git diff --check`, PR #953 merge, Worker deploy Version `675dbc55-0c3f-4c7c-9234-4fc777e29270`, and live asset readback passed.
