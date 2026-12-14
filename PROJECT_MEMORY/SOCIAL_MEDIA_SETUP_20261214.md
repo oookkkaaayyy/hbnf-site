@@ -121,3 +121,11 @@ The app connection is the final permission step required for programmatic publis
 - Public readback verified both bios remain correct.
 - Owner added the D&U branded domain. Canonical D&U link: https://dyedandunattached.com/ (live redirect to https://localrootsdg.com/dyed-and-unattached/).
 - No posts, schedules, stories, reels, messages, or automated responses were created or enabled.
+
+
+2026-12-14 | Social-media completion correction
+
+- Independently verified after owner mobile action: @localrootsdg shows the Local Roots bird/LR profile photo and approved factual bio; @dyedandunattached shows the Dyed & Unattached tombstone profile photo and approved factual bio.
+- The D&U website link is the owned branded domain https://dyedandunattached.com/ and it resolves to the live D&U page.
+- Repaired the review board markup. Verification: 14 article cards, 14 READY FOR OWNER REVIEW statuses, no template interpolation or duplicate script artifacts.
+- No public content action was taken.
