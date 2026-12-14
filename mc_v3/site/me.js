@@ -327,14 +327,9 @@ var LCSS='#hbltabs{display:grid;grid-template-columns:1fr 1fr;grid-gap:4px;margi
 /* One inline Quick Round start form shared by the home Live tab and /round/. */
 function qrStartMount(host,opts){opts=opts||{};var el=document.createElement('section'),styleId='hbqr-start-style';el.className='hbqr-start';
  if(!document.getElementById(styleId)){var st=document.createElement('style');st.id=styleId;st.textContent='.hbqr-start{margin:8px}.hbqr-start button{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid rgba(140,149,106,.4);border-radius:12px;background:#292119;color:#cbbf9f;font:700 16px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif;cursor:pointer}.hbqr-start .qr-toggle{width:100%}.hbqr-start .qr-fields{display:flex;gap:6px;margin-top:6px}.hbqr-start input{flex:1;min-width:0;min-height:44px;padding:0 10px;border:1px solid rgba(140,149,106,.4);border-radius:10px;background:#1c1710;color:#f4e9d6;font:400 16px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif}.hbqr-start .qr-go{padding:0 14px;border-color:#aebb8b;background:#484c34;color:#f4e9d6}.hbqr-start .qr-go:disabled{opacity:.55}.hbqr-start .qr-error{margin:5px 2px;color:#efb3a7;font:14px/1.2 Cabin,"Avenir Next",Avenir,Arial,sans-serif}@supports not (inset:0){.hbqr-start .qr-fields>*+*{margin-left:6px}}';document.head.appendChild(st)}
- el.innerHTML='<button class="qr-toggle" type="button" aria-expanded="false">Quick Round</button><div class="qr-fields" hidden><input aria-label="Players" placeholder="Players" autocomplete="off"><button class="qr-go" type="button" disabled>Start</button></div><div class="qr-error" role="status" hidden>Start failed</div>';
- var toggle=el.querySelector('.qr-toggle'),fields=el.querySelector('.qr-fields'),input=el.querySelector('input'),go=el.querySelector('.qr-go'),error=el.querySelector('.qr-error'),busy=false;
- function names(){return input.value.split(/[\n,]/).map(function(n){return n.replace(/^\s+|\s+$/g,'')}).filter(Boolean)}
- function update(){go.disabled=busy||!names().length;error.hidden=true}input.addEventListener('input',update);
- toggle.onclick=function(){fields.hidden=!fields.hidden;toggle.setAttribute('aria-expanded',fields.hidden?'false':'true');if(!fields.hidden)input.focus()};
- go.onclick=function(){var p=names();if(busy||!p.length)return;busy=true;update();var x=new XMLHttpRequest();x.open('POST',SBU+'/rest/v1/rpc/hbnf_quick_round_upsert');x.timeout=12000;x.setRequestHeader('apikey',SBK);x.setRequestHeader('Authorization','Bearer '+SBK);x.setRequestHeader('Content-Type','application/json');
-  x.onloadend=function(){var id=null;try{if(x.status===200)id=JSON.parse(x.responseText||'null')}catch(e){}busy=false;if(!id){update();error.hidden=false;return}input.value='';fields.hidden=true;toggle.setAttribute('aria-expanded','false');el.hidden=true;if(opts.onCreated)opts.onCreated(id)};
-  x.send(JSON.stringify({p_id:null,p_players:p,p_holes:[],p_scores:{},p_status:'live'}))};
+ el.innerHTML='<button class="qr-toggle" type="button" aria-haspopup="dialog">Open Quick Round</button>';
+ var toggle=el.querySelector('.qr-toggle');
+ toggle.onclick=function(){qrTrayOpen();if(opts.onCreated)opts.onCreated()};
  host.appendChild(el);return{element:el,show:function(){el.hidden=false},hide:function(){el.hidden=true}}}
 window.HBQuickRoundStart={mount:qrStartMount};
 function qrNative(t){if(t.__qr)return t.__qr;var SBU='https://hbnightflyers.com/_sb',SBK='sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC',key='hbnf_quickround_native_v1',st={players:[],holes:[],scores:{},status:'live'},refs=[];
