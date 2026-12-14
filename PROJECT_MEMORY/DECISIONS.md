@@ -444,3 +444,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: replace the browser-native merge confirmation with an accessible in-page dialog so destructive admin actions use the same controlled surface, copy, focus, and cancel conventions as the rest of HBNF.
 ## 2026-12-14 — Standardize Local Roots/D&U admin decisions
 - Decision: replace browser-native prompt/alert/confirm interactions with one shared controlled dialog component for review notes and destructive gallery actions, preserving explicit copy, cancellation, focus, and error presentation.
+## 2026-12-14 — Make action intent explicit in LR/D&U admin
+- Decision: every control that is not the form's primary submit action must explicitly be a non-submit button, preventing accidental saves or navigation when controls are activated inside forms.
