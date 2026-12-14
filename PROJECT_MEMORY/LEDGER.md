@@ -3,6 +3,7 @@
 Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files. Verify live state before mutation. No Cart, Opal, Matrix, UV, firmware or Supabase-log work is in this pass.
 
 ## 0. Live snapshot
+- Meta social: portfolio 1358262479319343 (“Local Roots”) owns all six Page/Instagram assets; all three brand pairings verified. Batch B-001 is staged for owner review. No live profile or content changes.
 - HBNF public surfaces: shared menu, Cart tray, Quick Round tray, Arcade, Stats, profile and layout-builder flows have current releases recorded in this ledger and INVENTORY. HBNF Worker/Arcade deploys use the Cloudflare API path authorized in OWNER_RULES. GitHub Actions is not a deploy path.
 - Local Roots/D&U: production custom domain `https://localrootsdg.com/`; current Pages asset readback is `index-E9AR76Et.css`, confirming propagation beyond the pre-PR-502/503 bundle. PR #502 and #503 are live; the scoped D&U/Stencils guard remains the acceptance evidence.
 - Good Work: separate product; no source or data changes in this pass.
@@ -66,3 +67,10 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Live propagation readback 2026-12-14: `https://localrootsdg.com/` serves `index-E9AR76Et.css`; this supersedes the pre-propagation `index-iV106hrC.css` checkpoint.
 - Current HBNF live map verification: `npm run guard:layout -- --site hblive --page home,round --no-shots` completed 54 runs with 0 failures. Earlier map-control overlap/tap-target findings are stale and are not open defects in the current deployed state. Only two low-impact warnings remain: one iOS-12 CSS notice and a 2px header text-tight measurement.
 - Verification for current change: `git diff --check`; full `npm run build` in `local-roots/app`; native `alert|confirm|prompt` scan remained clean; GitHub Release evidence, Domain tests and web build, and Cloudflare Pages checks all passed; `curl https://localrootsdg.com/` returned current asset references.
+
+## 8. Meta social
+- Portfolio: Local Roots, ID 1358262479319343. All six Page/Instagram assets are portfolio-owned and correctly paired: Local Roots Page 1125814650614636 ↔ @localrootsdg 17841410328714832; Dyedandunattached Page 1054433437756627 ↔ @dyedandunattached 17841427253094101; HB Night Flyers Disc Golf Page 901373199721772 ↔ @hbnightflyers 17841447362243240. Pairings verified in Business Settings on 2026-12-14.
+- Facebook Pages show Andrew Playsdiscgolf with full access. Instagram access shown: Local Roots Disc Golf and dyedandunattached full access; HBNF brand identity full access, Andrew Playsdiscgolf partial (Content, Messages, Community activity, Ads, Insights). Andrew reported full management; retain this UI discrepancy and do not widen access without action-time approval.
+- Public Instagram review: LR and D&U each had 0 posts and default avatar; HBNF had 58 posts, 232 followers, 739 following, bio “HB Night Flyers disc golf club,” website links, and established logo. Preserve HBNF material. Facebook HBNF had existing content, 45 followers, website and Tuesday 5:30 PM information.
+- Review batch B-001 is staged in `social_media/CONTENT_REVIEW_QUEUE.md`; no posts or profile edits have gone live. Local Roots event copy is from the live events list; D&U image pair is existing gallery example 03/17.
+- Meta developer account/app and API authorization are not established. The Developer registration page requires Andrew to accept Meta Platform Terms and Developer Policies. No credentials/tokens are stored in PROJECT_MEMORY.
