@@ -450,3 +450,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: the same explicit submit/non-submit rule applies to the remaining pairing, recovery, review, and utility controls; no admin action should rely on browser-default button behavior.
 ## 2026-12-14 — Quick Round mode is durable state
 - Decision: Build holes / Enter scores is part of the native Quick Round state and must survive every redraw caused by hole edits, score entry, reference loading, clearing, removal, or reorder.
+## 2026-12-14 — Quick Round completion action is render-owned
+- Decision: Finish round must be rendered by the same native state path as the rest of the tray; no mutation observer may be required for the primary completion action.
