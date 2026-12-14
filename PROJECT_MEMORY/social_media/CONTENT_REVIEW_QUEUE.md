@@ -1,6 +1,6 @@
 # Social review queue
 
-Updated 2026-12-14 PT. Nothing here is live. Meta Developer account registration is complete; the app is not created. The app form requires a contact email.
+Updated 2026-12-14 PT. Nothing here is live. Meta Developer app Local Roots Publishing (ID 2548184655591748) is created under portfolio 1358262479319343. No account access has been granted and no API call or publication has occurred.
 
 ## Approval rule
 
@@ -60,3 +60,7 @@ Keep current profiles and posts. Existing Instagram and Facebook content already
 ## Before publishing
 
 Verify the exact media files against the listed source and record the approved version, owner approval, destination, and publish time. After publishing, verify each live destination and update status. Store credentials only in secure secret storage, never here.
+
+## Publishing access gate
+
+The new-app Unified Login setup currently requests ad, messaging and comment permissions along with publishing. The still-supported Facebook Login setup lists the smaller Instagram content set: `instagram_basic`, `instagram_content_publishing`, `pages_read_engagement`, `business_management`, `pages_show_list`; Facebook Page posting also requires `pages_manage_posts`. No permissions or account authorization have been granted. The app is not connected to any account. Obtain action-time owner confirmation before adding these scopes or authorizing the app for business assets. No direct API access verified yet. Meta's dashboard says App Review is required for advanced Instagram permissions.
