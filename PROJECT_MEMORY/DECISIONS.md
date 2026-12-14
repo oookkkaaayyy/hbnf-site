@@ -481,3 +481,8 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 ## 2026-12-14 — Meta developer app creation
 - Andrew approved accepting Meta Platform Terms and Developer Policies to create the Local Roots Publishing app under the existing Local Roots portfolio. App ID: 2548184655591748. This approval does not authorize granting the app access to account data or credentials; those permissions remain subject to action-time approval. No live social publication is authorized.
+
+
+## 2026-12-14 — Social brand colors and profile-change boundary
+- Use each live website's current palette and established logo artwork for social profile images. Ignore stale brand-kit colors when they conflict with the rendered site. Local Roots site palette: cream #F4ECDF and brown #3A2618, with sage #9FB06A; the approved Local Roots admin icon already matches. HBNF's lime-on-black mark matches its site. D&U must use its site palette and established artwork; do not invent graphics.
+- Profile setup with approved assets is authorized. Meta may automatically create a public timeline item when a Page profile picture changes; do not make another photo change unless that item can be prevented or removed. Do not create or publish posts, stories, reels, messages, or automated public replies without Andrew's explicit approval for the exact content, assets, account, action, and time. Andrew pre-approves least-privilege access requests aligned with the recommended setup when there is no cost or external communication beyond owner email verification; do not stop for repeated permission approvals.
