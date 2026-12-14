@@ -50,7 +50,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 ## 6. Release evidence
 - Local Roots PR #496: merged; merge SHA `25e3b21d8a79b38fd5f6faa893acf7e7258dc453`; rollback `310625b0.local-roots.pages.dev`.
-- Local Roots PR #498: merged; merge SHA `7785176141a6dfa052718629ca0fa29d24a83c53`; checks passed; exact current asset hash and owner-device acceptance remain to be read back. The prior Pages deployment is the rollback target.
+- Local Roots PR #498: merged; merge SHA `7785176141a6dfa052718629ca0fa29d24a83c53`; hosted checks passed and live browser readback at `https://localrootsdg.com/hbnf-holes/studio/` showed Quick Round Build holes / Enter scores controls, an accessible reorder handle, hole-numbered reference labels, and the empty-score guard. The prior Pages deployment is the rollback target. Owner-device acceptance remains separate.
 
 ## 7. Priority boundary for Claude
 - Priority A complete in this pass: shared HBNF Quick Round tray parity, durable Build holes / Enter scores state, factual tee/basket summaries and dialog semantics; Local Roots Layout Builder Quick now uses the same two-mode mental model and direct drag reorder.
