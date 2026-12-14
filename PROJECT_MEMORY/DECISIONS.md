@@ -452,3 +452,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Decision: Build holes / Enter scores is part of the native Quick Round state and must survive every redraw caused by hole edits, score entry, reference loading, clearing, removal, or reorder.
 ## 2026-12-14 — Quick Round completion action is render-owned
 - Decision: Finish round must be rendered by the same native state path as the rest of the tray; no mutation observer may be required for the primary completion action.
+## 2026-12-14 — Quick Round score mode requires prerequisites
+- Decision: never show an empty score surface. Enter scores is available only when at least one player and one hole exist; stale saved score mode returns to Build holes.
