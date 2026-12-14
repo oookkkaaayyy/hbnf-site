@@ -1093,4 +1093,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-14 PT | HBNF Stats offline-fallback correction | PR #943 merged; hbnf-arcade Version `97ca83d6-fe19-4dcc-ab05-b5206aa5b345`. Replaced the dead missing-page fallback with a styled connection/retry state and live Stats link. Worker build/diff checks, live Stats HTTP 200, and marker readback passed. No Cart/Opal state changed.
 ## 2026-12-14 — Cross-surface UX parity follow-up
 - Live HBNF review found the site menu could remain over the native Quick Round tray. Patched `mc_v3/site/me.js` so menu-open closes the tray and tray-open removes the menu.
-- Verification: `node --check mc_v3/site/me.js`, Worker generation (`759096`, source `47741f7e12`), and `git diff --check` passed. No Cart/Opal state changed.
+- Verification: `node --check mc_v3/site/me.js`, Worker generation (`759096`, source `47741f7e12`), `git diff --check`, PR #945 merge, Worker deploy Version `972aa70d-5728-4fd0-bc53-2c1e16bd7bd2`, and live route readback passed. No Cart/Opal state changed.
