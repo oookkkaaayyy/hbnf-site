@@ -239,3 +239,7 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 | what | host | location | version | retrieve | rollback |
 |---|---|---|---|---|---|
 | Social media review queue | GitHub | `PROJECT_MEMORY/social_media/CONTENT_REVIEW_QUEUE.md` | B-001 | PR #988 branch codex/social-setup-review-queue-20261214-01 | revert queue-file commit |
+
+| Meta developer app | Meta | Local Roots Publishing, app ID 2548184655591748; portfolio 1358262479319343 | configured 2026-12-14 | dashboard https://developers.facebook.com/apps/2548184655591748/dashboard/ | none |
+| Meta account pairings/scopes | Meta Graph API | IDs and grant scopes in LEDGER.md | read-only pairings verified 2026-12-14 | see LEDGER and social_media/CONTENT_REVIEW_QUEUE.md | revoke app access in Meta settings |
+| Local Roots FB profile icon | local-roots GitHub | app/public/brand/local-roots-admin-icon-512.png | existing approved color icon; matches live-site palette | repo asset | restore prior profile photo |
