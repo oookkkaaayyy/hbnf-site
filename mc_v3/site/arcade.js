@@ -484,9 +484,10 @@ function drive(el,on,craft){
 /* ---------- challenges: same seed, one attempt each, seven days; everything is a popup over the current screen ---------- */
 var SHARE='https://arcade.hbnightflyers.com/?c=';
 function chGame(k){var g=ginfo(k);return g?g.n:k}
-function pop(inner){closePop();var o=document.createElement('div');o.className='pop';o.id='pop';o.innerHTML='<div class="popc" role="dialog" aria-modal="true">'+inner+'</div>';document.body.appendChild(o);
- o.addEventListener('click',function(e){if(e.target===o||(e.target.closest&&e.target.closest('[data-x]')))closePop()});return o}
-function closePop(){var o=document.getElementById('pop');if(o)o.parentNode.removeChild(o)}
+var popFocus=null;
+function pop(inner){closePop();popFocus=document.activeElement;var o=document.createElement('div');o.className='pop';o.id='pop';o.innerHTML='<div class="popc" role="dialog" aria-modal="true">'+inner+'</div>';document.body.appendChild(o);
+ o.addEventListener('click',function(e){if(e.target===o||(e.target.closest&&e.target.closest('[data-x]')))closePop()});o.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closePop();return}if(e.key!=='Tab')return;var f=[].slice.call(o.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')).filter(function(x){return !x.disabled&&x.offsetParent!==null});if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});setTimeout(function(){var f=o.querySelector('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])');if(f)f.focus()},0);return o}
+function closePop(){var o=document.getElementById('pop');if(o)o.parentNode.removeChild(o);var f=popFocus;popFocus=null;if(f&&f.isConnected&&typeof f.focus==='function')setTimeout(function(){f.focus()},0)}
 function phead(t){return '<div class="mh"><strong class="lbt">'+t+'</strong><button class="btn sm" data-x>Close</button></div>'}
 function rankKey(c,r){return DUEL[c.game]?r.score-(r.opp||0):r.score}
 function counted(r){return r.done||r.forfeit}
