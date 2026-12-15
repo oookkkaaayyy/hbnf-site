@@ -137,3 +137,10 @@ The app connection is the final permission step required for programmatic publis
 - Profile state verified: all six account identifiers and pairings recorded; LR and D&U bios and profile photos publicly verified; D&U branded domain is https://dyedandunattached.com/.
 - Meta app/API configuration recorded; no public content action taken. Published/scheduled safety remains preserved.
 - The board is the durable owner-review deliverable. Publication remains intentionally disabled pending owner approval of individual content.
+
+
+## Owner-facing review access 2026-12-15
+
+- Visual board render URL: https://htmlpreview.github.io/?https://github.com/oookkkaaayyy/hbnf-site/blob/codex/social-media-setup-20261214/PROJECT_MEMORY/social-review-board.html
+- Board contents are 14 proposed items across all three brands, with actual source media URLs, exact text, target account IDs, proposed PT dates/times, source URLs, and READY FOR OWNER REVIEW status.
+- Publication remains disabled pending owner approval.
