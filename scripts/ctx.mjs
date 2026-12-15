@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-// Task-scoped startup context for every AI client. Deterministic, no network, no AI.
+// Task-scoped startup context for every AI client. Deterministic, no AI; only show/check touch the network (one git fetch).
 // The packs are derived views of the authoritative PROJECT_MEMORY files; the sources stay the authority.
-//   node scripts/ctx.mjs show <lane>            print the pack (shell clients read this at boot)
+//   node scripts/ctx.mjs show <lane> [--offline] print the pack (shell clients read this at boot). Checks freshness against
+//                                               origin/main first and builds from origin/main when this checkout is behind.
+//   node scripts/ctx.mjs check                  freshness only: exit 0 current, 1 behind origin/main, 3 not verifiable
 //   node scripts/ctx.mjs build [--out DIR]      write every pack to DIR (default PROJECT_MEMORY/context/packs)
 //   node scripts/ctx.mjs find "<terms>" [--max N]  compact search across all of PROJECT_MEMORY, archives included
 //   node scripts/ctx.mjs verify                 every lane pack contains its critical requirements; continue/ records are within limits
@@ -14,11 +16,16 @@ import {execFileSync} from 'node:child_process';
 
 const ROOT=new URL('..',import.meta.url).pathname;
 const PM=join(ROOT,'PROJECT_MEMORY');
-const CFG=JSON.parse(readFileSync(join(PM,'context/lanes.json'),'utf8'));
+let REF=null; // null: working tree; otherwise a git ref to read PROJECT_MEMORY from (freshness fallback)
 const CONTINUE_CAP=3000;
-const read=p=>readFileSync(join(PM,p),'utf8').replace(/\r\n/g,'\n');
+const git=(args,o={})=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8',maxBuffer:1<<26,stdio:['ignore','pipe','pipe'],...o});
+const read=p=>(REF?git(['show',REF+':PROJECT_MEMORY/'+p]):readFileSync(join(PM,p),'utf8')).replace(/\r\n/g,'\n');
+const has=p=>{if(!REF)return existsSync(join(PM,p));try{git(['cat-file','-e',REF+':PROJECT_MEMORY/'+p]);return true}catch{return false}};
+let CFG=JSON.parse(read('context/lanes.json'));
+// Authority commit: the newest commit that touched PROJECT_MEMORY. Connector clients compare it with GitHub (START_HERE BOOT step 1).
+const authority=(ref='HEAD')=>{try{return git(['log','-1','--format=%H',ref,'--','PROJECT_MEMORY']).trim()}catch{return ''}};
+const dirty=()=>{if(REF)return false;try{return git(['status','--porcelain','--','PROJECT_MEMORY']).trim()!==''}catch{return false}};
 const sha=s=>createHash('sha256').update(s).digest('hex').slice(0,10);
-const headSha=()=>{try{return execFileSync('git',['rev-parse','--short','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()}catch{return 'unknown'}};
 
 // Split markdown into sections at headings of the given level ("## ").
 function sections(text,level=2){
@@ -73,11 +80,11 @@ function decisionsFor(lane){
 export function pack(name){
   const lane=CFG.lanes[name];if(!lane)throw Error('Unknown lane '+name+'. Lanes: '+Object.keys(CFG.lanes).join(', '));
   const owner=read('OWNER_RULES.md'),perm=read('PERMISSIONS.md');
-  const cont=existsSync(join(PM,'continue',name+'.md'))?read('continue/'+name+'.md').trim():'(no continuation record yet)';
-  const srcs=['START_HERE.md','OWNER_RULES.md','PERMISSIONS.md','LEDGER.md','DECISIONS.md','continue/'+name+'.md'].filter(p=>existsSync(join(PM,p)));
+  const cont=has('continue/'+name+'.md')?read('continue/'+name+'.md').trim():'(no continuation record yet)';
+  const srcs=['START_HERE.md','OWNER_RULES.md','PERMISSIONS.md','LEDGER.md','DECISIONS.md','continue/'+name+'.md'].filter(has);
   const body=[
     '# Context pack: '+name+' ('+lane.title+')',
-    'Built by `node scripts/ctx.mjs` at '+headSha()+' (sources sha256/10 '+sha(srcs.map(read).join(''))+'). Derived view: the source files win.',
+    'Built by `node scripts/ctx.mjs` from authority commit '+((authority(REF||'HEAD').slice(0,12))||'unknown')+(dirty()?' plus uncommitted local edits':'')+' (newest commit touching PROJECT_MEMORY; sources sha256/10 '+sha(srcs.map(read).join(''))+'). Derived view: the source files win.',
         bootBlock(),
     '## Owner rules (OWNER_RULES.md, sections for this lane)\n'+clip(pick(owner,[...CFG.common.owner_rules,...lane.owner_rules]),'OWNER_RULES.md',CFG.common.owner_rule_chars).replace(/^## /gm,'### '),
     '## Permissions (PERMISSIONS.md)\n'+pick(perm,CFG.common.permissions).replace(/^## /gm,'### '),
@@ -126,9 +133,20 @@ function find(terms,max=40){
   return shown.join('\n')+(out.length>max?'\n... '+(out.length-max)+' more hits; narrow the terms or pass --max':'')+(out.length?'':'(no hits)');
 }
 
+// Freshness for shell clients: one fetch, then build from origin/main when this checkout lacks its newest PROJECT_MEMORY commit.
+function freshness(){
+  const nv='Freshness: NOT VERIFIED (';const tail='). Before relying on this pack, compare its authority commit with the newest PROJECT_MEMORY commit on main (START_HERE BOOT step 1).';
+  if(process.argv.includes('--offline')||process.env.CTX_OFFLINE==='1')return {code:3,line:nv+'offline flag'+tail};
+  try{git(['fetch','-q','origin','main'],{timeout:20000})}catch{return {code:3,line:nv+'could not fetch origin/main'+tail}}
+  const remote=authority('origin/main');if(!remote)return {code:3,line:nv+'origin/main has no PROJECT_MEMORY history here'+tail};
+  try{git(['merge-base','--is-ancestor',remote,'HEAD']);return {code:0,line:'Freshness: current (this checkout includes '+remote.slice(0,12)+', the newest PROJECT_MEMORY commit on origin/main).'}}
+  catch{return {code:1,ref:'origin/main',line:'Freshness: this checkout is behind origin/main for PROJECT_MEMORY, so this pack was built from origin/main ('+remote.slice(0,12)+'). Pull or rebase before editing PROJECT_MEMORY.'}}
+}
 const [cmd,arg,...rest]=process.argv.slice(2);
 const flag=(n,d)=>{const i=rest.indexOf(n);return i>=0?rest[i+1]:d};
-if(cmd==='show'){process.stdout.write(pack(arg))}
+if(cmd==='show'){const f=freshness();if(f.ref){REF=f.ref;CFG=JSON.parse(read('context/lanes.json'))}
+  const out=pack(arg).split('\n');out.splice(2,0,f.line);process.stdout.write(out.join('\n'))}
+else if(cmd==='check'){const f=freshness();console.log(f.line);process.exit(f.code)}
 else if(cmd==='build'){const out=(arg==='--out'?rest[0]:null)||join(PM,'context','packs');mkdirSync(out,{recursive:true});
   for(const n of Object.keys(CFG.lanes))writeFileSync(join(out,n+'.md'),pack(n));console.log('Built '+Object.keys(CFG.lanes).length+' packs in '+out)}
 else if(cmd==='find'){if(!arg){console.error('Usage: ctx.mjs find "<terms>" [--max N]');process.exit(2)}console.log(find(arg,+flag('--max',40)))}
@@ -136,4 +154,4 @@ else if(cmd==='verify'){const e=verify();if(e.length){console.log(e.map(x=>'- '+
 else if(cmd==='measure'){const ref=arg&&!arg.startsWith('--')?arg:'origin/main';const rows=Object.keys(CFG.lanes).map(n=>{const b=before(n,ref),a=pack(n).length;return {lane:n,before:b.total,after:a,reduction:+(100*(1-a/b.total)).toFixed(1),before_files:b.files}});
   if(process.argv.includes('--json'))console.log(JSON.stringify(rows,null,1));
   else{console.log('lane  before  after  reduction   (before = 2026-12-05 tiered boot at '+ref+')');for(const r of rows)console.log(r.lane.padEnd(5),String(r.before).padStart(7),String(r.after).padStart(6),(r.reduction+'%').padStart(9))}}
-else{console.error('Usage: node scripts/ctx.mjs show|build|find|verify|measure ...');process.exit(2)}
+else{console.error('Usage: node scripts/ctx.mjs show|check|build|find|verify|measure ...');process.exit(2)}
