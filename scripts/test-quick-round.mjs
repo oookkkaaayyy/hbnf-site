@@ -99,15 +99,34 @@ const pinRows = fx.pins.map((p) => ({ id: p.id, lat: p.lat, lon: p.lon }));
 const VIEWS = [['iphone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ['ipad', { viewport: { width: 820, height: 1180 }, hasTouch: true }], ['desktop', { viewport: { width: 1440, height: 900 } }]];
 const browser = await pw.chromium.launch();
 for (const [name, opts] of VIEWS) {
-  const ups = []; let lastHoles = null;
+  const ups = [], layoutAsks = [], db = new Map(); let off = 0, seq = 0;
+  /* a small stand-in for the Quick Round functions: keys, the 60-minute rule, history, delete and layout by id */
+  const now = () => Date.now() + off, IDLE = 3600000, stale = (x) => x.status === 'live' && now() - x.act > IDLE;
+  const fake = {
+    upsert(b) { const id = b.p_id || 'qr-' + name + '-' + (++seq), x = db.get(id); if (x && x.key && x.key !== b.p_key) return null;
+      let st = b.p_status === 'finished' ? 'finalized' : ['live', 'expired', 'paused', 'finalized'].includes(b.p_status) ? b.p_status : 'live';
+      if (x && b.p_activity === false && st === 'live' && (x.status !== 'live' || stale(x))) st = x.status === 'live' ? 'expired' : x.status;
+      db.set(id, { id, players: b.p_players, holes: b.p_holes, scores: b.p_scores, status: st, cur: b.p_cur ?? (x && x.cur), key: (x && x.key) || b.p_key || null,
+        act: b.p_activity === false && x ? x.act : now(), started: x ? x.started : now() }); return id; },
+    history() { for (const x of db.values()) if (stale(x)) x.status = 'expired';
+      return [...db.values()].sort((a, b) => b.act - a.act).map((x) => ({ id: x.id, started_at: new Date(x.started).toISOString(), last_activity_at: new Date(x.act).toISOString(), status: x.status, players: x.players, holes: x.holes, scores: x.scores, cur: x.cur, locked: !!x.key })); },
+    del(b) { const x = db.get(b.p_id); if (!x) return false; if (x.key && x.key !== b.p_key) return null; db.delete(b.p_id); return true; },
+    layout(b) { const x = b && b.p_id ? db.get(b.p_id) : [...db.values()].filter((r) => r.status === 'live' && !stale(r) && r.players.length).sort((a, c) => c.act - a.act)[0];
+      const h = x ? (x.holes || []).filter((y) => y.tee && y.bsk && y.tee.lat != null && y.bsk.lat != null).map((y) => ({ tee: [y.tee.lat, y.tee.lon], basket: [y.bsk.lat, y.bsk.lon], par: y.par, ft: y.feet || 0 })) : [];
+      return h.length ? { id: x.id, cur: x.cur, holes: h } : null; },
+  };
   const ctx2 = await browser.newContext({ ...opts, serviceWorkers: 'block' });
+  await ctx2.addInitScript(() => { const o = Date.now; Date.now = () => o() + (+localStorage.getItem('qr-test-clock') || 0); });
   await ctx2.route('**/*', async (r) => {
     const u = new URL(r.request().url()), body = (b, t = 'application/json') => r.fulfill({ status: 200, contentType: t, body: typeof b === 'string' ? b : JSON.stringify(b) });
     if (u.hostname === 'hbnightflyers.com' && u.pathname === '/') return body(HOME, 'text/html');
     const f = /^\/(me\.js|board\.js|holemap\.js|holemap\.css|leaflet\.js)$/.exec(u.pathname);
     if (u.hostname === 'hbnightflyers.com' && f) return body(site(f[1]).toString(), f[1].endsWith('.css') ? 'text/css' : 'application/javascript');
-    if (u.pathname.endsWith('/rpc/hbnf_quick_round_upsert')) { const b = JSON.parse(r.request().postData() || '{}'); ups.push(b); lastHoles = b.p_holes; return body(JSON.stringify(b.p_id || 'qr-test-1')); }
-    if (u.pathname.endsWith('/rpc/hbnf_quick_round_layout')) { const h = (lastHoles || []).filter((x) => x.tee && x.bsk && x.tee.lat != null && x.bsk.lat != null).map((x) => ({ tee: [x.tee.lat, x.tee.lon], basket: [x.bsk.lat, x.bsk.lon], par: x.par, ft: x.feet || 0 })); return body(h.length ? { id: 'qr-test-1', holes: h } : null); }
+    const rb = () => JSON.parse(r.request().postData() || '{}'), deny = () => r.fulfill({ status: 403, contentType: 'application/json', body: '{"code":"42501","message":"forbidden"}' });
+    if (u.pathname.endsWith('/rpc/hbnf_quick_round_upsert')) { const b = rb(); ups.push(b); const id = fake.upsert(b); return id ? body(JSON.stringify(id)) : deny(); }
+    if (u.pathname.endsWith('/rpc/hbnf_quick_round_history')) return body(fake.history());
+    if (u.pathname.endsWith('/rpc/hbnf_quick_round_delete')) { const ok = fake.del(rb()); return ok === null ? deny() : body(JSON.stringify(ok)); }
+    if (u.pathname.endsWith('/rpc/hbnf_quick_round_layout')) { const b = rb(); layoutAsks.push(b); return body(fake.layout(b)); }
     if (u.pathname.endsWith('/hbnf_course_reference_points')) return body(rows);
     if (u.pathname.endsWith('/hbnf_studio_state')) return body(studioRows);
     if (u.pathname.endsWith('/hbnf_studio_pins')) return body(pinRows);
@@ -115,7 +134,7 @@ for (const [name, opts] of VIEWS) {
     if (u.pathname.includes('/rest/v1/')) return body([]);
     return r.abort();
   });
-  const page = await ctx2.newPage();
+  let page = await ctx2.newPage();
   const errs = []; page.on('pageerror', (e) => errs.push(String(e.message)));
   const step = async (label, fn) => { try { await fn(); console.log('ok    ' + name + ': ' + label); } catch (e) { fails.push(name + ': ' + label); console.log('FAIL  ' + name + ': ' + label + '\n      ' + String(e.message).split('\n').slice(0, 4).join('\n      ')); } };
   const rowNames = () => page.$$eval('#hbl .hbqs-row .nm b', (a) => a.map((b) => b.textContent));
@@ -187,6 +206,7 @@ for (const [name, opts] of VIEWS) {
   });
   await step('live map follows the current hole', async () => {
     await page.waitForFunction(() => { const w = document.querySelector('#hblmap .hmp'); return w && !w.hidden && w.offsetHeight > 150; }, null, { timeout: 10000 });
+    const s = await state(); assert(s.id && layoutAsks.length && layoutAsks.every((b) => b.p_id === s.id), 'map asked for another round: ' + JSON.stringify(layoutAsks.slice(-2)));
   });
   await step('reload restores the round where it was', async () => {
     await page.waitForTimeout(900); await page.reload({ waitUntil: 'load' }); await page.waitForSelector('#hbl .hbqs', { timeout: 8000 });
@@ -196,7 +216,7 @@ for (const [name, opts] of VIEWS) {
   await step('finish ends the round and the home screen returns to normal', async () => {
     await tap('[data-qs-fin]'); assert.strictEqual(await page.textContent('[data-qs-fin]'), 'Confirm finish'); await tap('[data-qs-fin]');
     await page.waitForFunction(() => !document.querySelector('#hbl .hbqs'), null, { timeout: 8000 });
-    assert(ups.some((u) => u.p_status === 'finished')); const s = await state(); assert.strictEqual(s.players.length, 0);
+    assert(ups.some((u) => u.p_status === 'finalized')); const s = await state(); assert.strictEqual(s.players.length, 0);
     await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(800); assert.strictEqual(await page.locator('.hbqs').count(), 0);
   });
   await step('server copy: one round, numeric scores, placed holes carry coordinates', async () => {
@@ -204,6 +224,60 @@ for (const [name, opts] of VIEWS) {
     for (const u of ups) { for (const k of Object.keys(u.p_scores || {})) for (const v of Object.values(u.p_scores[k])) assert(Number.isInteger(v) && v >= 1, 'stored score ' + JSON.stringify(v));
       for (const h of u.p_holes || []) if (h.tee) assert(typeof h.tee.lat === 'number' && typeof h.tee.id === 'string'); }
     const live = ups.filter((u) => u.p_status === 'live').pop(); assert.strictEqual(live.p_holes[0].tee.id, 'pad:parking-lot');
+    for (const u of ups) assert(typeof u.p_key === 'string' && u.p_key.length >= 32, 'save without the device key');
+  });
+  const firstId = [...db.keys()][0];
+  const hist = async () => { if (!(await page.locator('#hbqr-tray.open').count())) await tap((await page.locator('#hbl [data-qs-edit]').count()) ? '#hbl [data-qs-edit]' : '#hbqr-side'); if ((await page.textContent('#hbqr-title')) !== 'History') await tap('[data-qrn-hist]'); await page.waitForSelector('.qrn-hrow', { timeout: 5000 }); };
+  const openRow = async (who) => { await page.locator('.qrn-hbtn', { hasText: who }).first().click(); await page.waitForTimeout(80); };
+  const clock = async (min) => { off += min * 60000; await page.evaluate((v) => localStorage.setItem('qr-test-clock', String(v)), off); };
+  await step('History is a small link at the bottom of the tray, there with no round, and nowhere else', async () => {
+    await tap('#hbqr-side'); await page.waitForSelector('#hbqr-tray.open');
+    const m = await page.evaluate(() => { const l = document.querySelector('[data-qrn-hist]'), b = l.getBoundingClientRect(), go = document.querySelector('[data-qrn-add]').getBoundingClientRect(), c = getComputedStyle(l), p = document.querySelector('#hbqr-tray .qrn-body').getBoundingClientRect();
+      const out = [...document.querySelectorAll('body *')].filter((e) => !e.closest('#hbqr-tray') && e.children.length === 0 && /History/.test(e.textContent)).length;
+      return { text: l.textContent, size: parseFloat(c.fontSize), weight: c.fontWeight, bg: c.backgroundColor, below: b.top >= go.bottom, w: b.width / p.width, h: b.height, out }; });
+    assert.strictEqual(m.text, 'History'); assert(m.size <= 14 && m.weight === '400' && m.bg === 'rgba(0, 0, 0, 0)', 'link is styled like a button ' + JSON.stringify(m));
+    assert(m.below && m.w < 0.4 && m.h >= 44, 'placement ' + JSON.stringify(m)); assert.strictEqual(m.out, 0, 'History shows outside the tray');
+  });
+  await step('History lists rounds; a round made on another device shows no actions', async () => {
+    fake.upsert({ p_id: null, p_players: ['Zoe'], p_holes: [], p_scores: {}, p_status: 'live', p_activity: true, p_key: 'another-device-key-000000000000' });
+    await tap('[data-qrn-hist]'); await page.waitForSelector('.qrn-hrow'); assert.strictEqual(await page.textContent('#hbqr-title'), 'History');
+    assert(await page.locator('.qrn-setup').isHidden()); assert.strictEqual(await page.textContent('[data-qrn-hist]'), 'Back');
+    const rows = await page.$$eval('.qrn-hbtn small', (a) => a.map((x) => x.textContent)); assert.strictEqual(rows.length, 2);
+    assert(rows.some((t) => /^Ava, Ben <b>&, Cy · 4 holes · Finished$/.test(t)), JSON.stringify(rows)); assert(rows.some((t) => /^Zoe · 0 holes · Live$/.test(t)), JSON.stringify(rows));
+    await openRow('Zoe'); assert.strictEqual(await page.locator('.qrn-hact button').count(), 0);
+    await openRow('Ava'); assert.deepStrictEqual(await page.$$eval('.qrn-hact button', (a) => a.map((b) => b.textContent)), ['Resume', 'Edit', 'Delete']);
+    assert.match(await page.textContent('.qrn-htot'), /Ava \+2 thru 2/);
+    const over = await page.evaluate(() => { const p = document.querySelector('#hbqr-tray .hbqr-panel'); return p.scrollWidth - p.clientWidth; }); assert(over <= 1, 'history scrolls sideways by ' + over);
+  });
+  await step('Edit a finished round on the main screen without making it live', async () => {
+    await tap('[data-qrn-edit]'); assert.strictEqual(await page.textContent('#hbqr-title'), 'Quick Round'); assert.strictEqual(await page.locator('.qrn-chip').count(), 3);
+    assert.strictEqual(await page.textContent('[data-qrn-go]'), 'Edit scores'); await tap('[data-qrn-go]'); await page.waitForSelector('#hbl .hbqs [data-qs-done]');
+    assert.strictEqual(await page.locator('#hbl [data-qs-fin]').count(), 0); await tap('.hbqs-dots [data-qs-go="0"]'); await tap(scoreBtn('Ava', '1'));
+    await page.waitForTimeout(900); const x = db.get(firstId); assert.strictEqual(x.status, 'finalized'); assert.strictEqual(x.scores[0].Ava, 5);
+    await tap('[data-qs-done]'); await page.waitForFunction(() => !document.querySelector('#hbl .hbqs'), null, { timeout: 5000 }); assert.strictEqual(db.get(firstId).status, 'finalized');
+  });
+  await step('Resume brings it back live with its scores and a fresh timer', async () => {
+    db.get('qr-' + name + '-2').act -= IDLE + 60000; await hist(); await openRow('Ava'); await tap('[data-qrn-resume]');
+    await page.waitForSelector('#hbl .hbqs [data-qs-fin]'); const x = db.get(firstId); assert.strictEqual(x.status, 'live'); assert(now() - x.act < 60000); assert.strictEqual(x.scores[0].Ava, 5);
+    assert.strictEqual((await state()).id, firstId);
+  });
+  await step('an hour with no activity ends it, even with the page closed, and keeps every score', async () => {
+    const act = db.get(firstId).act; await page.waitForTimeout(2500); assert.strictEqual(db.get(firstId).act, act, 'polling counted as activity');
+    await clock(61); await page.close(); assert.strictEqual(fake.layout({}), null, 'still live on the server');
+    page = await ctx2.newPage(); page.on('pageerror', (e) => errs.push(String(e.message))); await page.goto('https://hbnightflyers.com/', { waitUntil: 'load' }); await page.waitForTimeout(1200);
+    assert.strictEqual(await page.locator('.hbqs').count(), 0); const x = db.get(firstId); assert.strictEqual(x.status, 'expired'); assert.strictEqual(x.act, act, 'expiry counted as activity');
+    assert.strictEqual(x.scores[0].Ava, 5); assert.strictEqual(x.players.length, 3); assert.strictEqual(x.holes[0].tee.id, 'pad:parking-lot');
+  });
+  await step('Resume with another round open pauses that round first', async () => {
+    await tap('#hbqr-side'); await page.fill('[data-qrn-player]', 'Dee'); await page.press('[data-qrn-player]', 'Enter'); await tap('[data-qrn-add]'); await page.waitForTimeout(900);
+    const other = (await state()).id; assert(other && other !== firstId); await hist(); await openRow('Ava'); await tap('[data-qrn-resume]');
+    assert.strictEqual(await page.textContent('[data-qrn-swap]'), 'Pause other round'); await tap('[data-qrn-swap]'); await page.waitForSelector('#hbl .hbqs [data-qs-fin]');
+    await page.waitForTimeout(600); assert.strictEqual(db.get(other).status, 'paused'); assert.deepStrictEqual(db.get(other).players, ['Dee']); assert.strictEqual(db.get(firstId).status, 'live');
+  });
+  await step('Delete asks once more, then removes only that round', async () => {
+    await hist(); await openRow('Dee'); await tap('[data-qrn-del]'); assert.strictEqual(await page.textContent('[data-qrn-del]'), 'Confirm delete'); assert.strictEqual(db.size, 3);
+    await tap('[data-qrn-del]'); await page.waitForTimeout(300); assert.strictEqual(db.size, 2); assert(db.has(firstId)); assert.strictEqual(await page.locator('.qrn-hbtn', { hasText: 'Dee' }).count(), 0);
+    await tap('[data-qrn-hist]'); await tap('[data-qrn-close]'); await tap('[data-qs-fin]'); await tap('[data-qs-fin]'); await page.waitForTimeout(400); assert.strictEqual(db.get(firstId).status, 'finalized');
   });
   await step('no page errors', async () => { assert.deepStrictEqual(errs, []); });
   await ctx2.close();
