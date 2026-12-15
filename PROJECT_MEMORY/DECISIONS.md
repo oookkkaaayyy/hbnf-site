@@ -487,3 +487,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Quick Round pad and active-basket selectors must list every available choice in course order, independent of the hole row being edited. The current hole's normal pad/basket remains the default, but it must not constrain the choice list.
 - 2026-12-14 — Quick Round has no current course hole
 - Owner clarification: Quick Round creates a user-defined layout. A displayed `Hole N` is only the round's sequence position, not a course-reference filter or current hole. All pad and active-basket choices must remain available for every sequence row.
+- 2026-12-14 — Preserve Layout Builder custom reference names and positions
+- Quick Round must consume the shared Layout Builder custom-reference state, not only the normal course-reference table. Names such as Parking Lot and Practice 1 are user-facing data and must remain selectable and mapped. The pad/basket pair controls must remain on one usable row at phone widths.
