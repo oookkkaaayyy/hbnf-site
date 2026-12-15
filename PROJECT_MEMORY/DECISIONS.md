@@ -481,3 +481,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Owner review supersedes the earlier completion claim: the tray must expose a usable course map, display factual tee names and user-facing basket numbers, and must not make backend reference identifiers the primary user-facing language. Selector options remain limited to active physical course references, so inactive basket positions are not surfaced.
 - 2026-12-14 — Alternate tee selection correction
 - Owner review clarified that alternate tee pads must remain selectable even when they are not the currently active basket layout. Tee references are therefore selectable by hole regardless of active state; basket references and map markers remain active-only so inactive basket positions cannot be suggested.
+- 2026-12-14 — Layout Builder pad-label parity
+- Quick Round tee choices must use the same number/name convention as Layout Builder, such as `Main 1` and `Short 1`, and the hole summary must use that same identity.
