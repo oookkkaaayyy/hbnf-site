@@ -5,6 +5,7 @@ Updated: 2026-12-15 PT. Authority: LEDGER.md section 1; DECISIONS 2026-12-15 (sc
 - Live: hbnf-arcade Version 68d7fe1f (PR #990). Rollback b96418c8.
 - Merged, not deployed: PR #993 (main 29af325), scoring on the main screen.
 - Built on branch `quick-round-history-20261215`: 60-minute inactivity expiry (`last_activity_at`, checked on read), History link at the tray bottom (review, edit, delete, resume), per-device edit keys, home map follows this round by id (`qrLayoutShim`).
+- Merged (cloud, not deployed): PR #996, `.qrn-dots` drag icon now matches Layout Builder's bar icon, hole rows tightened. No new test failures.
 - Database: migration `quick_round_history_20261215` applied with embedded checks passing. Old page code still works with it.
 - Checks: SQL checks on a local copy and on the real project; jsdom page journey against real SQL; Playwright journey (iPhone, iPad, desktop) runs only on the Mac inside arcade.sh.
 
