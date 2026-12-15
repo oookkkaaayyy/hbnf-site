@@ -24,8 +24,14 @@
 - Still log every such deploy in LEDGER.md with the new Version ID and a rollback Version ID, the same as a terminal deploy, in the same session it happens.
 - Still run the layout guard and whatever test suite applies before a UI-affecting deploy, exactly as before; this approval removes the terminal step, not the verification steps.
 
-## Deploys, original rule (Andrew 2026-12-08, reasoning stands)
+## Deploys, original rule (Andrew 2026-12-08, SUPERSEDED 2026-12-15, see below)
 - GitHub Actions is BANNED as a deploy path for hbnf-site. Never run it, trigger it, or recommend it for shipping a change, even as a fallback. Andrew is constantly hitting GitHub Actions usage limits; any Actions run for deploy purposes burns quota he does not have to spare.
+
+## GitHub Actions deploy ban lifted (Andrew 2026-12-15, explicit override)
+- Andrew explicitly authorized overriding the 2026-12-08 Actions-deploy ban: hbnf-site is now public, and GitHub Actions minutes are unlimited and free on public repos (they are only pooled/metered on private ones, per the 2026-12-09 quota entry below). The original reasoning (shared private-repo quota) no longer applies to this repo's own runs.
+- `arcade-deploy.yml` runs `scripts/deploy/arcade.sh --production` on every push to `main` touching the arcade site (and on demand via workflow_dispatch): same fail-closed gate as a Mac or Cloudflare-API-MCP deploy (layout guard + Quick Round journey must pass), same receipt and rollback version captured. This replaces needing the Mac bridge or a manual Cloudflare API call for hbnf-arcade releases.
+- Still required after any such deploy, same session: LEDGER.md and SESSION_LOG.md updated with the new Version ID and rollback ID (the workflow prints the receipt to its job summary but does not write to PROJECT_MEMORY itself; a session must do that from the receipt).
+- This does not reopen `.github/workflows/deploy.yml` (the worker-`hbnf` deploy, still out of sync with live per its own disabled note) or any other hard ban; it is scoped to the arcade deploy path only.
 
 ## GitHub Actions quota (2026-12-09, corrects prior "outage" diagnosis)
 - Confirmed via github.com/settings/billing: this is GitHub Free, personal account, no payment method. The $12/month included Actions compute is pooled account-wide across EVERY private repo Andrew owns (hbnf-site, good-work, hbnf-disc-dye-preview, hbnf-w1-qualification), not per-repo. hbnf-site's own CI (memory-check.yml on every PR, layout-guard.yml's Playwright matrix) was consuming nearly the entire pool well before each monthly reset, so every repo's Actions went dark for most of each cycle. Prior sessions mischaracterized the resulting instant 0-steps failures as a GitHub infrastructure outage; it was quota exhaustion, by design (no payment method means no overage, so Actions just stops running until reset, same as documented 2026-11-25/12-03).
