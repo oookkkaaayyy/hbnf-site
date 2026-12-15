@@ -1,13 +1,10 @@
 name: PROJECT_MEMORY check
-# Manual-dispatch only (2026-12-09): this repo's $12/month GitHub Free Actions
-# allowance is shared account-wide across every private repo Andrew owns, and
-# running this on every PR (no path/draft gate, full-history checkout) was the
-# main driver of exhausting it well before each monthly reset, leaving CI red
-# for reasons unrelated to code correctness for most of every cycle. The real
-# gate is running `node scripts/memory_check.cjs <base> HEAD` locally before
-# merge, which every session already does. Trigger this manually (Actions tab
-# or `gh workflow run`) only when you specifically want a hosted confirmation.
+# 2026-12-15: runs on every pull request again. The 2026-12-09 dispatch-only setting protected a shared private-repo
+# Actions allowance; hbnf-site is now public, so these minutes are free, and PR #990 showed that an unenforced local-only
+# check lets a release merge with no LEDGER record.
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 jobs:
   check:
@@ -18,3 +15,5 @@ jobs:
           fetch-depth: 0
       - name: Records updated, new files indexed, history append-only, LEDGER under cap
         run: node scripts/memory_check.cjs "$(git merge-base origin/${{ github.base_ref }} HEAD)" HEAD
+      - name: Context packs build and keep owner-critical text
+        run: node scripts/ctx.mjs verify

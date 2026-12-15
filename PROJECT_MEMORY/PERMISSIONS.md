@@ -17,10 +17,10 @@ Andrew has granted all access below once. It is not re-asked per chat. A new cha
 - New recurring cost, sending messages to third parties, secrets in repos, deploying hbnf-site to live worker hbnf, enabling the disabled sprint conductor.
 
 ## Boot checklist (do in the first tool calls of any chat, before replying)
-1. Read START_HERE, OWNER_RULES, this file, handoffs/NEXT_SESSION.md, LEDGER section 0 and your lane, DECISIONS newest 40. Search INVENTORY, WHERE_THINGS_ARE and archives on demand, and always before calling anything missing.
-2. Open the reply with: which files you read, then the answer or the work.
+1. Read the START_HERE BOOT block and your lane's context pack (`node scripts/ctx.mjs show <lane>`, or `PROJECT_MEMORY/context/<lane>.md` on branch `context-packs`); it carries this file's grants. Search with `node scripts/ctx.mjs find` on demand, and always before calling anything missing.
+2. Open the reply with: which pack you read, then the answer or the work.
 3. Verify access by doing, not asking: one read call per system you need.
-4. Before ending: update LEDGER and SESSION_LOG (DECISIONS only for Andrew's decisions; WHERE_THINGS_ARE or INVENTORY for new artifacts) and commit.
+4. Before ending: update LEDGER, SESSION_LOG (`node scripts/pm.mjs log`) and `continue/<lane>.md` (DECISIONS only for Andrew's decisions; WHERE_THINGS_ARE or INVENTORY for new artifacts) and commit.
 
 ## Why this exists
 2026-11-29: a new chat answered "whoever runs the deploys" and spent 30+ minutes re-establishing access. That is the failure this file prevents.

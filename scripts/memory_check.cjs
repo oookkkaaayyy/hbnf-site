@@ -30,5 +30,11 @@ if(!archiving)for(const f of ["DECISIONS.md","SESSION_LOG.md"]){
 }
 const ledger=show(head,"PROJECT_MEMORY/LEDGER.md")||"";
 if(ledger.length>LEDGER_CAP)issues.push("LEDGER.md is "+ledger.length+" chars (cap "+LEDGER_CAP+"). Rewrite it to current truth and move history to LEDGER_ARCHIVE_<date>.md.");
+// Continuation records (2026-12-15): one short record per lane; NEXT_SESSION.md stays an index so handoff prose cannot regrow.
+for(const c of changes.filter(c=>/^PROJECT_MEMORY\/continue\/[^/]+\.md$/.test(c.path)&&c.status!=="D")){
+  const t=show(head,c.path)||"";if(t.length>3000)issues.push(c.path+" is "+t.length+" chars (cap 3000). Keep current state only; link long evidence in handoffs/.");
+}
+const ns=show(head,"PROJECT_MEMORY/handoffs/NEXT_SESSION.md");
+if(ns!==null&&ns.length>3000)issues.push("handoffs/NEXT_SESSION.md is an index since 2026-12-15 (cap 3000). Put lane continuation in PROJECT_MEMORY/continue/<lane>.md.");
 if(issues.length){console.log(issues.map(i=>"- "+i).join("\n"));process.exit(1);}
 console.log("PROJECT_MEMORY check passed ("+changes.length+" files, LEDGER "+ledger.length+" chars).");

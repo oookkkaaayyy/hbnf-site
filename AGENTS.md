@@ -1,5 +1,5 @@
 # MANDATORY: read PROJECT_MEMORY first
-Before any plan, build, status claim or change, read PROJECT_MEMORY/START_HERE.md and follow its tiered boot read. Never call anything missing or not done without searching PROJECT_MEMORY and the live systems. Never rebuild anything LEDGER marks done. Before ending a session, update LEDGER.md and SESSION_LOG.md (DECISIONS.md only for Andrew's decisions) and commit. Merge a PR only after its `PROJECT_MEMORY check` passes; never push to main directly. Never deploy this repo to the live worker.
+Before any plan, build, status claim or change, read PROJECT_MEMORY/START_HERE.md BOOT and then only your lane's context pack (`node scripts/ctx.mjs show <lane>`; lanes hbnf, cart, lr, du, gw). Never call anything missing or not done without searching PROJECT_MEMORY and the live systems. Never rebuild anything LEDGER marks done. Before ending a session, update LEDGER.md and SESSION_LOG.md (DECISIONS.md only for Andrew's decisions) and commit. Merge a PR only after `npm run preflight` and its `PROJECT_MEMORY check` pass; never push to main directly. Never deploy this repo to the live worker.
 
 
 ## HBNF layout planning safeguard

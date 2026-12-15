@@ -18,14 +18,14 @@ Claude Code enforcement: `.claude/handoff-check.sh` (UserPromptSubmit and Stop h
 3. Rewrite LEDGER.md to current truth; append DECISIONS.md and SESSION_LOG.md; update INVENTORY.md.
 4. Update WHERE_THINGS_ARE.md: one row for every artifact this chat created or touched (what, host, absolute path or URL, sha256 for binaries, how to retrieve, rollback id). Mac and cart items included. If a file exists only in a chat or sandbox, copy it to GitHub or the Mac work folder first and log it.
 5. Back up: cart and aux config JSON, firmware rollback binary, Opal backup tgz, any Supabase state changed. Record names and hashes in WHERE_THINGS_ARE.md.
-6. List live state that is not in git: scheduled tasks and triggers, running agents, cart firmware version and config, Opal MC version, open reminders. Put it in handoffs/NEXT_SESSION.md.
-7. Write handoffs/NEXT_SESSION.md (overwrite): ordered open items with time estimates, exact next step for each, decisions pending from Andrew, gotchas learned this chat that are not yet in DECISIONS or INVENTORY, and anything Andrew said that is not yet recorded.
-8. Cold-start test (gate): start a fresh agent given ONLY the new-chat prompt and ask it 10 questions that need artifacts from this chat (where is X, what is the live version of Y, what is next). Every answer must be correct and sourced to a file. Any miss means fix the documents and retest. Only then is the handoff ready.
+6. List live state that is not in git: scheduled tasks and triggers, running agents, cart firmware version and config, Opal MC version, open reminders. Put it in `continue/<lane>.md`.
+7. Rewrite `continue/<lane>.md` (under 3,000 characters; headings State, Artifacts, Open, Constraints, Next step): ordered open items, exact next step, decisions pending from Andrew, gotchas not yet in DECISIONS or INVENTORY, and anything Andrew said that is not yet recorded. Long evidence goes in handoffs/ and is linked.
+8. Cold-start check (gate, deterministic since 2026-12-15): `node scripts/ctx.mjs verify` passes (every lane pack builds, owner-critical text is present, continuation records are within limits) and `node scripts/ctx.mjs show <lane>` contains the live version, artifacts and next step from this chat. Any miss means fix the documents and rerun. No extra agent is started for this.
 9. Mark ready: `echo <transcript bytes> > ~/.claude/handoff_ready/<session_id>` (Claude Code), and add a SESSION_LOG line "handoff ready".
 
 ## 3. What Andrew is told
 Reply starts with: `Handoff ready. Start a new chat now.` Then, in this order:
-- One sentence why (usage) and one sentence proof (cold-start test passed, N of N questions, commit/PR ids).
+- One sentence why (usage) and one sentence proof (`ctx.mjs verify` passed, commit/PR ids).
 - The new-chat prompt in a code block.
 - Which client and mode to use for the new chat (Claude Code or Cowork, regular chat), one line.
 - "This chat stays readable; I make no further changes here." If Andrew keeps using this chat, run a delta audit (steps 2 to 9 for what changed) and give an updated prompt.
@@ -33,7 +33,7 @@ If the audit cannot finish (tool down, Mac offline), say exactly what is missing
 
 ## 4. New-chat prompt template (fill the brackets)
 ```
-You are continuing Andrew's HBNF / Cart / Local Roots / D&U work. First read oookkkaaayyy/hbnf-site PROJECT_MEMORY: START_HERE.md, OWNER_RULES.md, PERMISSIONS.md, handoffs/NEXT_SESSION.md, LEDGER.md (section 0 and the relevant lane), DECISIONS.md (newest 40). Search INVENTORY.md, WHERE_THINGS_ARE.md and archives on demand. Follow START_HERE. Say in your first reply that you read them. Never call anything missing or not done without searching those files and the live systems; never rebuild anything LEDGER marks done. Standing authorizations and bans are in OWNER_RULES. Start with: [first open item from NEXT_SESSION.md]. If you cannot find something, check WHERE_THINGS_ARE.md, then search, before asking Andrew. Apply HANDOFF_PROTOCOL.md to this chat too: when it gets long, do the audit and give me the next prompt.
+You are continuing Andrew's HBNF / Cart / Local Roots / D&U work. First read the BOOT block of oookkkaaayyy/hbnf-site PROJECT_MEMORY/START_HERE.md, then only the [lane] context pack (`node scripts/ctx.mjs show [lane]`, or PROJECT_MEMORY/context/[lane].md on branch context-packs). Search with `node scripts/ctx.mjs find` on demand. Say in your first reply which pack you read. Never call anything missing or not done without searching those files and the live systems; never rebuild anything LEDGER marks done. Standing authorizations and bans are in OWNER_RULES. Start with: [next step from continue/[lane].md]. If you cannot find something, check WHERE_THINGS_ARE.md, then search, before asking Andrew. Apply HANDOFF_PROTOCOL.md to this chat too: when it gets long, do the audit and give me the next prompt.
 ```
 
 ## 5. Rules that prevent "I can't find X"

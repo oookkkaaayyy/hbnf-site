@@ -1,0 +1,29 @@
+name: Context packs
+# Free, no AI (hbnf-site is public, so Actions minutes cost nothing). After every merge that changes PROJECT_MEMORY or the
+# generator, rebuild the per-lane startup packs and publish them to the force-updated branch `context-packs`, so connector
+# clients (Claude.ai, Duet, Cowork, ChatGPT) read the same derived view that shell clients get from `node scripts/ctx.mjs show`.
+# Never touches main, never deploys anything.
+on:
+  push:
+    branches: [main]
+    paths: ["PROJECT_MEMORY/**", "scripts/ctx.mjs"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: context-packs
+  cancel-in-progress: true
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and build
+        run: |
+          node scripts/ctx.mjs verify
+          node scripts/ctx.mjs build --out out/PROJECT_MEMORY/context
+      - name: Publish to context-packs branch
+        run: |
+          git config user.name "context-packs"; git config user.email "context-packs@users.noreply.github.com"
+          git checkout --orphan context-packs; git rm -rf . -q; cp -r out/PROJECT_MEMORY .; git add PROJECT_MEMORY
+          git commit -qm "context packs from ${GITHUB_SHA::7}"; git push -f origin context-packs

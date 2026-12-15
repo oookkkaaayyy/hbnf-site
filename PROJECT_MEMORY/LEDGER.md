@@ -1,4 +1,4 @@
-# LEDGER: current truth, 2026-12-14 PT
+# LEDGER: current truth, 2026-12-15 PT
 
 Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files. Verify live state before mutation. No Cart, Opal, Matrix, UV, firmware or Supabase-log work is in this pass.
 
@@ -6,6 +6,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - HBNF public surfaces: shared menu, Cart tray, Quick Round tray, Arcade, Stats, profile and layout-builder flows have current releases recorded in this ledger and INVENTORY. HBNF Worker/Arcade deploys use the Cloudflare API path authorized in OWNER_RULES. GitHub Actions is not a deploy path.
 - Local Roots/D&U: production custom domain `https://localrootsdg.com/`; current Pages asset readback is `index-E9AR76Et.css`, confirming propagation beyond the pre-PR-502/503 bundle. PR #502 and #503 are live; the scoped D&U/Stencils guard remains the acceptance evidence.
 - Good Work: separate product; no source or data changes in this pass.
+- Agent startup (2026-12-15, Andrew work order): sessions read the START_HERE BOOT block plus one lane pack (`node scripts/ctx.mjs show <lane>` or branch `context-packs`), not the full memory files; continuation is `continue/<lane>.md`; `npm run preflight` before PRs; the hosted PROJECT_MEMORY check runs on every PR again; hbnf-arcade ships only through `scripts/deploy/arcade.sh` (no bundle upload through a chat connector).
 
 ## 1. HBNF
 ### Live now
@@ -17,9 +18,11 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-14: Quick Round empty-score-state guard released to hbnf-arcade Version `1cbfbcaa-a18e-4246-9379-bb30134917c3`. Saved score mode now returns to Build holes when prerequisites are absent, and Enter scores is disabled until holes and players exist. Live `me.js?v=24204cb7c1` read back both prerequisite checks. Rollback file: `/Users/andrew/local-roots/work/hbnf-quick-round/worker_prev_qr_guard_20261213220934.js`.
 - 2026-12-14: Quick Round tee/basket summary refresh released to hbnf-arcade Version `2e09ccc1-7951-43de-b0a2-ab37e8b4e4f2`. Selector changes now redraw the factual Tee/Basket summary immediately; score changes do not redraw, preserving score-entry focus. Live `me.js?v=3259d6f150` read back `layoutChanged` and `if(layoutChanged)draw()`. Rollback file: `/Users/andrew/local-roots/work/hbnf-quick-round/worker_prev_qr_summary_20261213221012.js`.
 - 2026-12-14: Quick Round dialog semantics restored in the actual rendered panel. hbnf-arcade Version `371c470f-7ce8-4466-b863-17f0bd7d5e59`; phone-sized live browser verification showed the tray, Close, Build holes, Enter scores, hole controls, and Finish round. Live `me.js?v=df84441bf7` read back `role` panel attributes including `aria-modal` and `aria-labelledby`. Rollback file: `/Users/andrew/local-roots/work/hbnf-quick-round/worker_prev_qr_dialog_20261213221038.js`.
+- 2026-12-14 18:30 PT: PR #990 (main `ac520ba`, alias-aware dedup in `mergeStudioRefs`, 5-column `.qrn-pair`) live as hbnf-arcade Version `68d7fe1f-1d8f-4d3d-a0fc-8dfb77167d38` (Cloudflare API upload; deployment list read 2026-12-15 shows it at 100 percent). Recorded late: #990 merged without a LEDGER update. Owner acceptance pending; no regression fixture or layout guard run for it.
 ### Open
 - Full expert-recommendation program remains active: continue scoped audits and releases across HBNF, Local Roots and D&U. Owner grading and full real-device matrix remain separate acceptance steps where noted in BACKLOG.
 ### Rollbacks
+- Quick Round: rollback from `68d7fe1f` is Version `b96418c8-1889-4dde-b089-079b21fd75aa` (`npx wrangler rollback b96418c8-1889-4dde-b089-079b21fd75aa --name hbnf-arcade`).
 - HBNF release rollback chain is recorded in INVENTORY and the relevant PR entries in DECISIONS/SESSION_LOG. Do not deploy from stored `worker/live` copies.
 
 ## 2. Local Roots
