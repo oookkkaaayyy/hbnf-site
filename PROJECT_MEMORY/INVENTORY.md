@@ -8,6 +8,7 @@ Opal backups /root/hbnf_{relay.sh,agent.lua,telemetry.lua,cartbridge.lua}.bak_20
 - 2026-12-14: `mc_v3/site/me.js` Quick Round tray map preview (`qrMapDraw`), factual course labels, and active-reference selector behavior; source commit `9f7b97a`; deployment/readback pending.
 - 2026-12-14: `mc_v3/site/me.js` Quick Round alternate-tee selector query and active-only basket/map filtering; source commit `de94774`; hbnf-arcade Version `6b0e4435-0b0a-4fce-a82e-5d219cef312d`.
 - 2026-12-14: `mc_v3/site/me.js` Quick Round tee labels matching Layout Builder (`Main N`, `Short N`); source commit `513a629`; hbnf-arcade Version `b505c1ad-b996-44f0-a80f-56cba37c8704`.
+- 2026-12-14: `mc_v3/site/me.js` Quick Round complete ordered tee/active-basket selector lists; source commit `18d495c`; hbnf-arcade Version `b42e8f69-a8de-4667-ae22-4faa62e1bcbe`.
 
 ## Repos (GitHub owner oookkkaaayyy)
 - local-roots (PUBLIC): LR, D&U, weather. App in /app. Prod localrootsdg.com on Cloudflare Pages project local-roots; branch previews https://<branch>.local-roots.pages.dev. Build: cd app && npm run build (runs tests). Dye Studio source app/dye-studio/src/ui.src.js built by node dye-studio/scripts/build.mjs into app/public/dyed-and-unattached/dye-studio/ui.js (commit the generated file). Public CSS app/src/skin.css. iOS 12 rules (no :is(), clamp(), aspect-ratio, flex gap, inset, WebP/AVIF) enforced by test; skin.css must not contain "serif:", Georgia, Palatino.

@@ -483,3 +483,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Owner review clarified that alternate tee pads must remain selectable even when they are not the currently active basket layout. Tee references are therefore selectable by hole regardless of active state; basket references and map markers remain active-only so inactive basket positions cannot be suggested.
 - 2026-12-14 — Layout Builder pad-label parity
 - Quick Round tee choices must use the same number/name convention as Layout Builder, such as `Main 1` and `Short 1`, and the hole summary must use that same identity.
+- 2026-12-14 — Complete ordered reference lists
+- Quick Round pad and active-basket selectors must list every available choice in course order, independent of the hole row being edited. The current hole's normal pad/basket remains the default, but it must not constrain the choice list.
