@@ -1,4 +1,5 @@
 Older decisions: DECISIONS_ARCHIVE_20261203.md (full copy).
+2026-12-15 PT | Quick Round scoring | Tray handles setup and editing only; during a Quick Round the main HBNF screen is the scoring dashboard, keeping its layout and map, with a UDisc-style scorecard (leader on top, current-hole entry, running totals, hole navigation, edit players and holes, clear finish) in place of the leaderboard; no extra pages or explanatory text | Andrew
 2026-12-04 12:20 PT | Relay deploys | A single shared asset (me.js) may be pushed to the relay with the same admin/put call mc_v3/publish.sh uses, without running the full publish, when the Opal is unreachable; the Opal copy then lags until the next publish | Claude, under standing delegation
 
 2026-12-03 17:37 PT | UI verification | Andrew approved replacing the blanket full-layout-matrix rule with scope-based checks: scoped page/state/viewports for isolated changes; full matrix for shared styles/components/tokens, guard tooling, or multi-site changes. Unrelated findings do not block isolated releases; report them separately. For sites absent from the guard, use targeted tests plus phone and desktop visual inspection. | Andrew
