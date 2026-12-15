@@ -6,3 +6,5 @@ release-manifest.json
 
 layout-guard-report/
 .layout-guard-cache.json
+.deploy/
+PROJECT_MEMORY/context/packs/

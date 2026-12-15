@@ -60,7 +60,7 @@
 
 ## Paste for ChatGPT (project instructions, one time)
 ```
-Before doing anything in this project, read the private GitHub repo oookkkaaayyy/hbnf-site folder PROJECT_MEMORY: START_HERE.md, OWNER_RULES.md, PERMISSIONS.md, handoffs/NEXT_SESSION.md, LEDGER.md (section 0 and the relevant lane), DECISIONS.md (newest 40). Search INVENTORY.md, WHERE_THINGS_ARE.md and archives on demand. Follow the protocol in START_HERE.md exactly. Never call anything missing or not done without searching that folder and the live systems first. Never rebuild anything the LEDGER marks done. Before ending any session, update LEDGER.md and SESSION_LOG.md (DECISIONS.md only for Andrew's decisions) and commit.
+Before doing anything in this project, read from GitHub repo oookkkaaayyy/hbnf-site the BOOT block of PROJECT_MEMORY/START_HERE.md and then only the context pack for your lane: file PROJECT_MEMORY/context/<lane>.md on branch context-packs (lanes: hbnf, cart, lr, du, gw). Search INVENTORY.md, WHERE_THINGS_ARE.md and archives on demand. Follow the protocol in START_HERE.md exactly. Never call anything missing or not done without searching that folder and the live systems first. Never rebuild anything the LEDGER marks done. Before ending any session, update LEDGER.md and SESSION_LOG.md (DECISIONS.md only for Andrew's decisions) and commit.
 ```
 
 ## 2026-12-02 player names and arcade (owner)
@@ -73,7 +73,7 @@ Before doing anything in this project, read the private GitHub repo oookkkaaayyy
 - Verification must be fast. Do not repeat full test matrices while iterating; test what changed.
 - Judge technical matters yourself (Andrew is a layman, 2026-12-03): state what you recommend or did; do not hand him technical choices.
 - Before any destructive script: dry run, read the output, and confirm the copy being run matches the reviewed file (sha256). On 2026-12-03 a stale copy deleted files that were meant to be kept.
-- Keep one current entry in handoffs/NEXT_SESSION.md; move older ones to an archive, checking that the entry kept is the newest by content.
+- Keep one current entry in handoffs/NEXT_SESSION.md; move older ones to an archive, checking that the entry kept is the newest by content. (Since 2026-12-15 that current entry is `continue/<lane>.md`, one per lane; NEXT_SESSION.md is an index.)
 - PERMANENT (Andrew 2026-12-03): shitty, unusable builds are fundamentally unacceptable. If something cannot be done accurately or well (hardware limits or otherwise), tell him plainly instead of shipping it.
 - GAME AND TOUCH CONTROLS (Andrew 2026-12-03): prefer tap and slide anywhere over on-screen buttons the user has to find. Faint non-interactive gesture marks only.
 - SUPABASE LOGS (2026-12-04, all AI clients incl. Codex/ChatGPT): never read Supabase logs (MCP get_logs/query_logs, Management API analytics endpoints, Studio Logs Explorer, Reports or Edge Function log tabs, CLI logs). Each read scans gigabytes and counts toward the org Log Query quota (156/100 GB this cycle, all from debugging sessions). Diagnose with pg_stat_statements, cron.job_run_details, net._http_response, Cloudflare GraphQL analytics, and the owner dashboard (localrootsdg.com/admin) instead. If logs are truly the only source, ask Andrew first.

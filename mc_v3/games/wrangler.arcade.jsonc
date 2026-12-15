@@ -1,0 +1,13 @@
+// Worker hbnf-arcade (arcade.hbnightflyers.com, hbnightflyers.com/arcade*). Used only by scripts/deploy/arcade.sh.
+// The repo-root wrangler.jsonc is the unrelated hbnf-repo-staging worker; never deploy this bundle with it, and never to worker hbnf.
+// Live settings read 2026-12-15: only secret bindings PUSH_SECRET and VAPID_JWK (wrangler keeps secrets across deploys),
+// no vars, no compatibility flags, workers.dev and preview URLs on, no cron triggers. Routes are managed in the dashboard.
+{
+  "name": "hbnf-arcade",
+  "account_id": "e3bc6b78f1104fa0c2a01245084594cf",
+  "main": "dist/worker.js",
+  "no_bundle": true,
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": true
+}

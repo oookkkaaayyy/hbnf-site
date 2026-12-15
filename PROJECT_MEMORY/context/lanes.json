@@ -1,0 +1,201 @@
+{
+ "_about": "Config for scripts/ctx.mjs. Lists which parts of the authoritative PROJECT_MEMORY files make up each lane's startup context pack. Sections are matched by heading prefix. Edit this file, not the generated packs.",
+ "common": {
+  "owner_rules": [
+   "Communication",
+   "Standing approvals",
+   {
+    "s": "Cleanup and speed",
+    "drop": [
+     "Keep one current entry in handoffs/NEXT_SESSION.md"
+    ]
+   }
+  ],
+  "permissions": [
+   "What is granted",
+   "Not granted"
+  ],
+  "ledger": [
+   "0. Live snapshot"
+  ],
+  "decisions_per_lane": 5,
+  "decision_chars": 240,
+  "required": [
+   "No em dashes",
+   "Done and ready for grading",
+   "Claude never decides when work happens",
+   "no added monthly cost",
+   "no external communication",
+   "never deploy hbnf-site to worker hbnf",
+   "Supabase logs",
+   "plain layman's terms",
+   "npm run preflight",
+   "find"
+  ],
+  "owner_rule_chars": 320,
+  "ledger_chars": 190,
+  "max_pack_chars": 21000
+ },
+ "lanes": {
+  "hbnf": {
+   "title": "HBNF league site, Quick Round, Arcade worker, Stats",
+   "owner_rules": [
+    "Deploys (updated",
+    "Deploys, original rule",
+    {
+     "s": "Public surfaces",
+     "drop": [
+      "LAYOUT BUILDER AUTO BUILD"
+     ]
+    },
+    {
+     "s": "Engineering",
+     "drop": [
+      "Hardware: ground advice",
+      "Matrix text:",
+      "Prefers genuinely impactful purchases"
+     ]
+    },
+    "2026-12-02 player names"
+   ],
+   "ledger": [
+    "1. HBNF"
+   ],
+   "keywords": [
+    "HBNF",
+    "Quick Round",
+    "hbnf-arcade",
+    "Arcade",
+    "Glow",
+    "Stats",
+    "site menu",
+    "tray",
+    "hbnightflyers"
+   ],
+   "required": [
+    "Cloudflare API",
+    "GitHub Actions is BANNED",
+    "NO NEW PAGES",
+    "scripts/deploy/arcade.sh",
+    "established league name"
+   ]
+  },
+  "cart": {
+   "title": "HBNF Cart: Matrix, underglow, UV, GameBridge, Elite, Opal, Mission Control",
+   "owner_rules": [
+    "Deploys (updated",
+    "Deploys, original rule",
+    "Engineering",
+    "2026-12-02 player names"
+   ],
+   "ledger": [
+    "5. AKS / Cart"
+   ],
+   "keywords": [
+    "Cart",
+    "Opal",
+    "Matrix",
+    "GameBridge",
+    "Elite",
+    "UV",
+    "firmware",
+    "OTA",
+    "SP803E",
+    "controller",
+    "underglow",
+    "Mission Control"
+   ],
+   "required": [
+    "Gledopto Elite 4D-EXMU",
+    "rollback",
+    "Matrix text",
+    "firmware"
+   ]
+  },
+  "lr": {
+   "title": "Local Roots events site and Layout Builder (oookkkaaayyy/local-roots)",
+   "owner_rules": [
+    "Public surfaces",
+    {
+     "s": "Engineering",
+     "drop": [
+      "Hardware: ground advice",
+      "Matrix text:",
+      "Prefers genuinely impactful purchases"
+     ]
+    }
+   ],
+   "ledger": [
+    "2. Local Roots"
+   ],
+   "keywords": [
+    "Local Roots",
+    "LR",
+    "localrootsdg",
+    "Layout Builder",
+    "Pages",
+    "Weather",
+    "events"
+   ],
+   "required": [
+    "local-roots is public",
+    "Cabin font",
+    "NO NEW PAGES",
+    "layout guard"
+   ]
+  },
+  "du": {
+   "title": "Dyed & Unattached: Stencil and Dye Studio (in oookkkaaayyy/local-roots)",
+   "owner_rules": [
+    {
+     "s": "Public surfaces",
+     "drop": [
+      "LAYOUT BUILDER AUTO BUILD",
+      "LAYOUT BUILDER UI HIERARCHY",
+      "LAYOUT BUILDER PLAIN LANGUAGE"
+     ]
+    },
+    {
+     "s": "Engineering",
+     "drop": [
+      "Hardware: ground advice",
+      "Matrix text:",
+      "Prefers genuinely impactful purchases"
+     ]
+    }
+   ],
+   "ledger": [
+    "3. D&U",
+    "2. Local Roots"
+   ],
+   "keywords": [
+    "D&U",
+    "Stencil",
+    "dye",
+    "Dye Studio",
+    "Dyed"
+   ],
+   "required": [
+    "D&U logo",
+    "Never overstate what the stencil tool",
+    "NO NEW PAGES"
+   ]
+  },
+  "gw": {
+   "title": "Good Work (oookkkaaayyy/good-work-cloudflare, own governance)",
+   "owner_rules": [],
+   "ledger": [
+    "4. Good Work"
+   ],
+   "keywords": [
+    "Good Work",
+    "goodwork",
+    "goodworkgreatjob"
+   ],
+   "required": [
+    "governance/CONTEXT.md",
+    "Good Work"
+   ]
+  }
+ }
+}

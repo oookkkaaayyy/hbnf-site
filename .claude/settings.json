@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'MANDATORY: read PROJECT_MEMORY/START_HERE.md and follow it. Document as you go: update LEDGER, DECISIONS, SESSION_LOG, INVENTORY with every change and commit before ending.'"
+            "command": "echo 'MANDATORY: read the BOOT block of PROJECT_MEMORY/START_HERE.md, then only your lane pack: node scripts/ctx.mjs show <hbnf|cart|lr|du|gw>. Record as you go (LEDGER, DECISIONS, node scripts/pm.mjs log, continue/<lane>.md) and run npm run preflight before every PR.'"
           }
         ]
       }

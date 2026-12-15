@@ -1,16 +1,30 @@
-# START HERE (mandatory for every AI session: Claude, ChatGPT, Codex, any client)
+# START HERE (mandatory for every AI session: Claude, Claude Code, Duet, Cowork, ChatGPT, Codex)
 
-This folder is the single source of truth for Andrew's four connected projects: HB Night Flyers (HBNF league site, Glow/Skins scoring, tags), the HBNF Cart (Matrix, underglow, UV, Opal router), Local Roots (LR events calendar) and Dyed & Unattached (D&U: Stencil and Dye Studio). Repo: oookkkaaayyy/hbnf-site (private), folder PROJECT_MEMORY. A mirror pointer lives in Drive (folder 16Q4tghInjYsWIveQruPzR0bTU_6KYZLu, doc "START_HERE").
+PROJECT_MEMORY in oookkkaaayyy/hbnf-site is the single source of truth for HB Night Flyers (HBNF), the HBNF Cart, Local Roots (LR), Dyed & Unattached (D&U) and the HBNF-side record of Good Work. Good Work product authority lives in oookkkaaayyy/good-work-cloudflare (`governance/CONTEXT.md` first). Drive mirror pointer: folder 16Q4tghInjYsWIveQruPzR0bTU_6KYZLu, doc "START_HERE".
 
-## MANDATORY PROTOCOL
+## BOOT (task-scoped; Andrew's work order 2026-12-15 replaces the 2026-12-05 tiered boot)
+1. Pick the lane (`hbnf`, `cart`, `lr`, `du`, `gw`) and read ONLY its context pack: shell clients `node scripts/ctx.mjs show <lane>`; connector clients (Claude.ai, Duet, Cowork, ChatGPT) `PROJECT_MEMORY/context/<lane>.md` on branch `context-packs` (rebuilt after every merge to main). Say which pack you read. Do not read full OWNER_RULES, NEXT_SESSION, LEDGER or DECISIONS at startup. All PERMISSIONS grants stay permanent.
+2. Need more: `node scripts/ctx.mjs find "<terms>"` (all of PROJECT_MEMORY, archives included) or grep. Always search, then check the live system, before calling anything missing or not done. Repo copies named live or snapshot are not live truth.
+3. Never redo work LEDGER marks DONE; bring contradicting evidence to Andrew first.
+4. Precedence: Andrew's latest statement, LEDGER, DECISIONS, `continue/<lane>.md`, other documents. Fix the loser in the same session.
+5. Hard bans: never deploy hbnf-site to worker hbnf; never overwrite Opal admin/index.html; no live cart taps beyond existing e2e tests; local-roots is public; never read Supabase logs; GitHub Actions is never a deploy path; no new recurring cost; no external communication; no secret values in this folder; other agents own the LR event pipeline and the dye predictor.
+6. Use the scripts: `npm run preflight` before every PR; `scripts/deploy/arcade.sh` for hbnf-arcade (dry run default, `--production` ships); `node scripts/pm.mjs log` for SESSION_LOG. Never read or paste bundles (`dist/`), base64 or full deploy logs, and never upload a bundle through a chat connector. If a deploy step fails, stop and report.
+7. Substantive defects and owner decisions first; cosmetic polish is a deferred queue unless Andrew asks.
 
-0. PERMISSIONS.md lists every standing access grant and the boot checklist. Read it first. All grants are permanent and apply to every chat; never ask Andrew to re-confirm access, enable missing tools yourself.
+## RECORD (each merge, deploy, owner decision or contradicting discovery, same session)
+- LEDGER: lane rewritten to current truth (under 20,000 characters). DECISIONS: append Andrew's decisions only. SESSION_LOG: `node scripts/pm.mjs log`.
+- `continue/<lane>.md` (under 3,000 characters: State, Artifacts, Open, Constraints, Next step) is the cross-client continuation record; it replaces handoff prose in handoffs/NEXT_SESSION.md.
+- INVENTORY.md or WHERE_THINGS_ARE.md: one row per new file, id or secret name.
+- Branch, PR, `npm run preflight` green, squash merge; no direct pushes to main. Reports start "Done and ready for grading" or "Not done, not ready for grading".
 
-1. READ FIRST, BEFORE ANY PLAN, BUILD, STATUS CLAIM OR TOOL CALL THAT CHANGES ANYTHING (tiered boot, owner-approved 2026-12-05): always read START_HERE.md, OWNER_RULES.md, PERMISSIONS.md, handoffs/NEXT_SESSION.md, LEDGER.md (section 0 and your lane) and DECISIONS.md (newest 40 entries). Search INVENTORY.md, WHERE_THINGS_ARE.md, BACKLOG.md, ROADMAP.md and the archives on demand for the topic (GitHub code search or grep at the current ref), and always before calling anything missing. Say in your first reply that you read them.
+<!-- END BOOT: everything below is reference, read on demand -->
+
+# REFERENCE
+
+## Standing protocol (reference)
 2. NEVER call something missing, unverified, broken or not done until you have (a) searched this folder (grep), (b) searched the chat history and Drive for the topic, and (c) read the live system (Cloudflare, Supabase, device). Repo copies named live, snapshot or stored are NOT live truth.
 3. NEVER rebuild, redo or re-verify anything LEDGER marks DONE. Extend it or move to an item that is not DONE. If you believe a DONE item is wrong, bring the specific contradicting evidence to Andrew first.
 4. When Andrew says something is done, verified, approved or decided, record it in LEDGER or DECISIONS in the same session, with date and his words in brief.
-5. SESSION-END RITUAL (also every ~2 hours in long sessions): rewrite LEDGER.md to current truth (do not append; keep it under 20,000 characters; move history to LEDGER_ARCHIVE_<date>.md), append to DECISIONS.md and SESSION_LOG.md, commit to main via the repo flow, and say so in the reply. A session is not finished until this is done.
 6. If sources conflict, precedence: Andrew's latest statement in the current chat, then LEDGER.md, then DECISIONS.md, then other docs. Fix the losing document in the same session.
 7. Anything a session creates that a future session may need (source, scripts, binaries, build inputs, exports) must be saved to GitHub or Drive and its path logged in INVENTORY.md. Never leave it only in a chat or sandbox.
 8. Do not copy data that is retrievable from Supabase, GitHub, Cloudflare or Drive onto Andrew's Mac. Mirror nothing needlessly.
@@ -19,8 +33,8 @@ This folder is the single source of truth for Andrew's four connected projects: 
 11. Honest status: never overstate what a tool, test or Andrew can do. If unsure about intended outcome, check DECISIONS before asking Andrew; ask only when DECISIONS is silent.
 12. UI WORK: select checks by change scope. Before a UI claim or deploy, verify the affected pages, states, and target viewports. Use the layout guard scoped to affected pages and viewports when that site is represented in `scripts/layout_guard/sites.mjs`. Run the full `npm run guard:layout` matrix when shared styles, design tokens, shared components, guard tooling, or multiple sites are affected. A clean scoped result gates an isolated release; unrelated failures do not block it unless the change touches their shared code. For sites absent from the guard, run their targeted tests and inspect rendered phone and desktop views. Report exact commands, results, and any findings outside the release scope. Add new pages and states to `sites.mjs` when covered there. Mission Control deploys still use `mc_v3/deploy_gate.sh`.
 
-## CHANGE DISCIPLINE (document as you go, enforced)
-- Merge gate: wait for the `PROJECT_MEMORY check` on the PR to pass before merging; if it fails, fix what it lists (usually: rewrite LEDGER to current truth under 20,000 characters, archive history). No direct pushes to main.
+## CHANGE DISCIPLINE (reference; the RECORD list above is the checklist)
+- Merge gate: `npm run preflight` locally (it runs `scripts/memory_check.cjs`); the hosted `PROJECT_MEMORY check` also runs on every PR since 2026-12-15 (public repo, no Actions cost). Do not merge on red; if it fails, fix what it lists (usually: rewrite LEDGER to current truth under 20,000 characters, archive history). No direct pushes to main.
 - A change is not done until it is logged. Trigger events: PR merge, deploy, migration, firmware flash, config or secret-name change, owner decision, owner statement, discovered fact that contradicts LEDGER.
 - At each trigger, in the same session and before the next task: (1) LEDGER.md to current truth with date and evidence, (2) DECISIONS.md entry (date, what, Andrew's words in brief), (3) SESSION_LOG.md line, (4) INVENTORY.md for new files, ids, paths, functions, secret names, (5) commit to main.
 - Entry format: `YYYY-MM-DD HH:MM PT | lane | what changed | evidence (PR/version/query) | rollback id | next`.
@@ -48,12 +62,13 @@ This folder is the single source of truth for Andrew's four connected projects: 
 
 ## PER-CLIENT ENTRY POINTS
 - Claude Code and Codex read AGENTS.md or CLAUDE.md at repo root; both point here.
-- Claude.ai: memory holds the pointer and the read-first mandate; first action every chat is to read this folder.
+- Claude.ai, Duet, Cowork: memory holds the pointer; first action every chat is to read the lane pack on branch `context-packs`.
 - ChatGPT: project instructions contain the pointer text in OWNER_RULES.md section "Paste for ChatGPT".
+- Context packs: `scripts/ctx.mjs` (config `context/lanes.json`; commands show, build, find, verify, measure). Workflow `.github/workflows/context-packs.yml` publishes them to branch `context-packs` on every push to main.
 
 ## RESUME IN 5 MINUTES (fresh chat)
-0. Read handoffs/NEXT_SESSION.md first; search WHERE_THINGS_ARE.md for any artifact you need.
-1. Read LEDGER.md section 0 (live snapshot) and your lane section; skim DECISIONS.md newest 40; search INVENTORY.md for ids and deploy runbooks and BACKLOG.md for what is next when the task needs them.
+0. Read the lane context pack (BOOT step 1); search WHERE_THINGS_ARE.md for any artifact you need.
+1. Search INVENTORY.md for ids and deploy runbooks and BACKLOG.md for what is next when the task needs them.
 2. Verify the snapshot is still true with one read-only call per system: Cloudflare workers list, Supabase cron (cron.job_run_details), local-roots and hbnf-site open PRs/issues, Opal/Elite reachability via the Mac (device_bash).
 3. Hard bans: no deploy of hbnf-site to worker hbnf; no overwrite of Opal admin/index.html; no live taps on the cart beyond existing e2e tests; local-roots is public (no secrets or business-private details); other agents own the LR event pipeline and the dye predictor.
 4. Supabase SQL tool: a statement that DROPs or otherwise looks destructive pauses for confirmation and times out; avoid scratch-schema drops, use read-only CTEs.

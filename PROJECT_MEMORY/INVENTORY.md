@@ -78,6 +78,8 @@ Opal backups /root/hbnf_{relay.sh,agent.lua,telemetry.lua,cartbridge.lua}.bak_20
 
 ## Layout guard (2026-11-23)
 - scripts/layout_guard/{guard.mjs,checks.js,server.mjs,sites.mjs,viewports.mjs,apply_defenses.mjs,hbnf_defenses.css,mocks/,fixtures/,README.md}; mc_v3/deploy_gate.sh; .github/workflows/layout-guard.yml; Mac scripts work/agent/mac_inbox/1800-1802; backups work/_mc/opal_backup_pre_v68*.tgz. MC v73: mc_v3/deploy/{site73.tgz,site73.sha256,1830_deploy73.sh,1831_rollback_v73.sh}; mc_v3/site/fit.js (label fit).
+- Agent context and records (2026-12-15): scripts/ctx.mjs (lane packs: show, build, find, verify, measure), PROJECT_MEMORY/context/lanes.json (lane section choices and required owner text), PROJECT_MEMORY/continue/ (one continuation record per lane), scripts/pm.mjs (SESSION_LOG line, record status), scripts/preflight.mjs (`npm run preflight`), .github/workflows/context-packs.yml (publishes packs to branch `context-packs`).
+- hbnf-arcade deploy (2026-12-15): scripts/deploy/arcade.sh (prerequisites, syntax, bundle, scoped layout guard, wrangler dry run; `--production` adds rollback capture, deploy, readback, receipt), mc_v3/games/wrangler.arcade.jsonc (dedicated config; root wrangler.jsonc is hbnf-repo-staging). Logs and receipts in gitignored `.deploy/`.
 - hbnf-oneoff worker source notes: worker/hbnf-oneoff/README.md (scorecard support, rollback version).
 
 ## Matrix audio replay harness (2026-11-24)
