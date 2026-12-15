@@ -10,7 +10,6 @@
 //   node scripts/ctx.mjs measure [--json]       startup characters: previous tiered boot vs this pack
 // Lanes and section choices live in PROJECT_MEMORY/context/lanes.json.
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,statSync,existsSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 import {join,relative} from 'node:path';
 import {execFileSync} from 'node:child_process';
 
@@ -25,7 +24,6 @@ let CFG=JSON.parse(read('context/lanes.json'));
 // Authority commit: the newest commit that touched PROJECT_MEMORY. Connector clients compare it with GitHub (START_HERE BOOT step 1).
 const authority=(ref='HEAD')=>{try{return git(['log','-1','--format=%H',ref,'--','PROJECT_MEMORY']).trim()}catch{return ''}};
 const dirty=()=>{if(REF)return false;try{return git(['status','--porcelain','--','PROJECT_MEMORY']).trim()!==''}catch{return false}};
-const sha=s=>createHash('sha256').update(s).digest('hex').slice(0,10);
 
 // Split markdown into sections at headings of the given level ("## ").
 function sections(text,level=2){
@@ -81,16 +79,15 @@ export function pack(name){
   const lane=CFG.lanes[name];if(!lane)throw Error('Unknown lane '+name+'. Lanes: '+Object.keys(CFG.lanes).join(', '));
   const owner=read('OWNER_RULES.md'),perm=read('PERMISSIONS.md');
   const cont=has('continue/'+name+'.md')?read('continue/'+name+'.md').trim():'(no continuation record yet)';
-  const srcs=['START_HERE.md','OWNER_RULES.md','PERMISSIONS.md','LEDGER.md','DECISIONS.md','continue/'+name+'.md'].filter(has);
   const body=[
     '# Context pack: '+name+' ('+lane.title+')',
-    'Built by `node scripts/ctx.mjs` from authority commit '+((authority(REF||'HEAD').slice(0,12))||'unknown')+(dirty()?' plus uncommitted local edits':'')+' (newest commit touching PROJECT_MEMORY; sources sha256/10 '+sha(srcs.map(read).join(''))+'). Derived view: the source files win.',
+    'Built by `node scripts/ctx.mjs` from authority commit '+((authority(REF||'HEAD').slice(0,12))||'unknown')+(dirty()?' plus uncommitted local edits':'')+'; the source files win.',
         bootBlock(),
     '## Owner rules (OWNER_RULES.md, sections for this lane)\n'+clip(pick(owner,[...CFG.common.owner_rules,...lane.owner_rules]),'OWNER_RULES.md',CFG.common.owner_rule_chars).replace(/^## /gm,'### '),
     '## Permissions (PERMISSIONS.md)\n'+pick(perm,CFG.common.permissions).replace(/^## /gm,'### '),
     '## Current state (LEDGER.md)\n'+clip(ledgerFor(lane),'LEDGER.md',CFG.common.ledger_chars).replace(/^## /gm,'### ').replace(/^### (?!\d\.)/gm,'#### '),
     '## Continuation (continue/'+name+'.md)\n'+cont.replace(/^# .*\n?/,'').replace(/^## /gm,'### '),
-    '## Newest decisions for this lane (DECISIONS.md line refs; read the full entry before relying on a truncated one)\n'+(decisionsFor(lane)||'(none matched)')
+    '## Newest decisions for this lane (DECISIONS.md line refs; read a clipped entry in full before relying on it)\n'+(decisionsFor(lane)||'(none matched)')
   ];
   return body.join('\n\n')+'\n';
 }
