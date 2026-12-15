@@ -8,3 +8,8 @@ layout-guard-report/
 .layout-guard-cache.json
 .deploy/
 PROJECT_MEMORY/context/packs/
+
+# local Playwright browser download (test-only, not for commit)
+.pw-browsers/
+.pw-libs/
+package-lock.json
