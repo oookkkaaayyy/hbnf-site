@@ -2,6 +2,8 @@
 
 ## QUICK ROUND / HOLEMAP.JS LANE
 
+**Current override:** owner rejected the latest Quick Round custom-reference release because it introduced duplicate choices and the phone layout remains broken. Stop using the older continuation prose below as current authority. Read `PROJECT_MEMORY/handoffs/QUICK_ROUND_CLAUDE_HANDOFF_20261214.md` first. It contains the current source/deploy truth, exact commits, failure causes to investigate, acceptance test, and Claude continuation prompt.
+
 Current authorized work: unify the inline Quick Round start flow on the HBNF home Live tab and `/round/`. Keep tee/basket placement in Layout Builder and preserve manual scoring; no UDisc connection.
 
 - Existing approved foundation: local-roots PR #471 merged (zero-friction map-tap hole creation); hbnf-site `quick-round-foundation-20261211` commit `292e915` fixes the shared holemap tree/OB toggle and Layout link collision. Full matrix previously passed at 1768 runs with three unrelated pre-existing MC/round findings. Do not redo that work.
