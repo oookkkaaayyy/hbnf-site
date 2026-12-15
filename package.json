@@ -19,6 +19,7 @@
     "preflight": "node scripts/preflight.mjs",
     "ctx": "node scripts/ctx.mjs",
     "deploy:arcade": "bash scripts/deploy/arcade.sh",
+    "deploy:arcade:production": "bash scripts/deploy/arcade.sh --production",
     "deploy:preview": "npm run check && wrangler versions upload",
     "deploy:production": "npm run check && wrangler deploy",
     "hooks:install": "chmod +x .githooks/pre-push && git config core.hooksPath .githooks",
