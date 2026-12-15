@@ -71,6 +71,9 @@ elif have_browser; then
   CACHED=$(grep -c '^cached pass' "$LOG/guard.txt" || true)
   [ "${RUNS:-0}" -gt 0 ] || [ "${CACHED:-0}" -gt 0 ] || fail "layout guard reported no runs for $GSITES; treating as not verified" "$LOG/guard.txt"
   GUARD="passed ($GSITES: $RUNS runs, $CACHED cached)"; ok "layout guard $GUARD"
+  # me.js also runs on the home page, which no guard site covers: the Quick Round journey there must pass too.
+  node scripts/test-quick-round.mjs >"$LOG/quick_round.txt" 2>&1 || fail "Quick Round home journey failed" "$LOG/quick_round.txt"
+  GUARD="$GUARD; quick round journey passed"; ok "Quick Round journey (iPhone, iPad, desktop)"
 else
   fail "Playwright or its Chromium browser is not available here, so the layout guard cannot run. Rerun with --install-guard (or --production, which installs it), or for a dry run only with --skip-guard \"reason\"."
 fi
