@@ -7,4 +7,4 @@ Before designing or presenting an HBNF layout or light guide, read `PROJECT_MEMO
 
 
 ## Standing permissions
-Read PROJECT_MEMORY/PERMISSIONS.md. Andrew's access grants (GitHub, Cloudflare, Supabase, Drive, Mac, browsers, deploys, firmware) are permanent and apply to every session. Do not ask him to re-confirm access; enable missing tools yourself.
+PERMISSIONS.md is included in your lane's context pack; open the full file only when a grant is in question. Andrew's access grants (GitHub, Cloudflare, Supabase, Drive, Mac, browsers, deploys, firmware) are permanent and apply to every session. Do not ask him to re-confirm access; enable missing tools yourself.

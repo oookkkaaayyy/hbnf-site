@@ -7,7 +7,7 @@ Updated: 2026-12-15 PT. Authority: LEDGER.md section 1; handoffs/QUICK_ROUND_CLA
 
 ## Artifacts
 - Source: `mc_v3/site/me.js` (`qrNative`, `mergeStudioRefs`, `label`, `qrMapDraw`, `.qrn-pair` CSS).
-- Build and ship: `scripts/deploy/arcade.sh` (dry run default; `--production` ships and prints Version and rollback ids). Never read `mc_v3/games/dist/worker.js`.
+- Build and ship: `scripts/deploy/arcade.sh` (dry run default; `--production` or `npm run deploy:arcade:production` ships only after the layout guard passes, installs the guard browser itself, and prints Version and rollback ids). Production needs a Mac terminal with `wrangler login` or a CLOUDFLARE_API_TOKEN; cloud sessions cannot run the guard. Never read `mc_v3/games/dist/worker.js`.
 
 ## Open
 1. Owner phone acceptance of 68d7fe1f against the handoff acceptance test.
