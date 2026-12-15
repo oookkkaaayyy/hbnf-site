@@ -144,3 +144,14 @@ The app connection is the final permission step required for programmatic publis
 - Visual board render URL: https://htmlpreview.github.io/?https://github.com/oookkkaaayyy/hbnf-site/blob/codex/social-media-setup-20261214/PROJECT_MEMORY/social-review-board.html
 - Board contents are 14 proposed items across all three brands, with actual source media URLs, exact text, target account IDs, proposed PT dates/times, source URLs, and READY FOR OWNER REVIEW status.
 - Publication remains disabled pending owner approval.
+
+
+## Meta permissions correction 2026-12-15
+
+- Meta Business Settings verified Andrew Playsdiscgolf now has Full access on all three Instagram assets:
+  - @localrootsdg, 17841410328714832
+  - @dyedandunattached, 17841427253094101
+  - @hbnightflyers, 17841447362243240
+- All three Instagram assets remain owned by Local Roots and paired to their matching Facebook Pages.
+- The Local Roots Publishing app remains owned by Local Roots, app ID 2548184655591748. Meta's app Connect assets control exposed no eligible Page or Instagram asset connection, only Ad accounts, with no ad account available. No connection was forced.
+- No posts, schedules, stories, reels, messages, or automated responses were created or enabled.
