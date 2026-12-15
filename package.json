@@ -26,6 +26,7 @@
     "postinstall": "chmod +x .githooks/pre-push 2>/dev/null; git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
+    "playwright": "^1.66.0",
     "wrangler": "4.112.0"
   },
   "pnpm": {

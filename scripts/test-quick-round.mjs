@@ -15,6 +15,7 @@ const site = (f) => fs.readFileSync(new URL('mc_v3/site/' + f, root));
 const meSrc = site('me.js').toString();
 const fx = JSON.parse(fs.readFileSync(new URL('scripts/fixtures/quick-round-course.json', root), 'utf8'));
 const fails = [];
+let watchdog = null;
 const check = (name, fn) => { try { fn(); console.log('ok    ' + name); } catch (e) { fails.push(name); console.log('FAIL  ' + name + '\n      ' + String(e.message).split('\n').slice(0, 6).join('\n      ')); } };
 
 // Reference rows shaped like hbnf_course_reference_points: Main and Short tees, the active basket and an old basket per hole.
@@ -97,9 +98,13 @@ const HOME = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewp
 const studioRows = [{ data: fx.studio }];
 const pinRows = fx.pins.map((p) => ({ id: p.id, lat: p.lat, lon: p.lon }));
 const VIEWS = [['iphone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ['ipad', { viewport: { width: 820, height: 1180 }, hasTouch: true }], ['desktop', { viewport: { width: 1440, height: 900 } }]];
-const browser = await pw.chromium.launch();
+// Fail fast and say where: every action waits at most 8 s, every step at most 30 s, the whole journey at most 8 minutes.
+// The first failure in a view stops that view, since each step builds on the one before.
+let cur = 'start';
+watchdog = setTimeout(() => { console.log('FAIL  journey timed out after 8 minutes during: ' + cur); process.exit(1); }, 8 * 60000);
+const browser = await pw.chromium.launch({ timeout: 60000 });
 for (const [name, opts] of VIEWS) {
-  const ups = [], layoutAsks = [], db = new Map(); let off = 0, seq = 0;
+  const ups = [], layoutAsks = [], db = new Map(); let off = 0, seq = 0, broken = false;
   /* a small stand-in for the Quick Round functions: keys, the 60-minute rule, history, delete and layout by id */
   const now = () => Date.now() + off, IDLE = 3600000, stale = (x) => x.status === 'live' && now() - x.act > IDLE;
   const fake = {
@@ -117,7 +122,10 @@ for (const [name, opts] of VIEWS) {
   };
   const ctx2 = await browser.newContext({ ...opts, serviceWorkers: 'block' });
   await ctx2.addInitScript(() => { const o = Date.now; Date.now = () => o() + (+localStorage.getItem('qr-test-clock') || 0); });
-  await ctx2.route('**/*', async (r) => {
+  ctx2.setDefaultTimeout(8000); ctx2.setDefaultNavigationTimeout(20000);
+  const errs = [];
+  await ctx2.route('**/*', (r) => serve(r).catch(async (e) => { errs.push('test route ' + r.request().url() + ': ' + e.message); try { await r.abort(); } catch {} }));
+  const serve = async (r) => {
     const u = new URL(r.request().url()), body = (b, t = 'application/json') => r.fulfill({ status: 200, contentType: t, body: typeof b === 'string' ? b : JSON.stringify(b) });
     if (u.hostname === 'hbnightflyers.com' && u.pathname === '/') return body(HOME, 'text/html');
     const f = /^\/(me\.js|board\.js|holemap\.js|holemap\.css|leaflet\.js)$/.exec(u.pathname);
@@ -133,16 +141,24 @@ for (const [name, opts] of VIEWS) {
     if (u.pathname.includes('/rest/v1/rpc/')) return body('null');
     if (u.pathname.includes('/rest/v1/')) return body([]);
     return r.abort();
-  });
+  };
   let page = await ctx2.newPage();
-  const errs = []; page.on('pageerror', (e) => errs.push(String(e.message)));
-  const step = async (label, fn) => { try { await fn(); console.log('ok    ' + name + ': ' + label); } catch (e) { fails.push(name + ': ' + label); console.log('FAIL  ' + name + ': ' + label + '\n      ' + String(e.message).split('\n').slice(0, 4).join('\n      ')); } };
+  page.on('pageerror', (e) => errs.push(String(e.message)));
+  const step = async (label, fn) => {
+    cur = name + ': ' + label;
+    if (broken) { console.log('skip  ' + cur); return; }
+    let t;
+    try { await Promise.race([fn(), new Promise((_, no) => { t = setTimeout(() => no(new Error('step took over 30 s')), 30000); })]); console.log('ok    ' + cur); }
+    catch (e) { broken = true; fails.push(cur); console.log('FAIL  ' + cur + '\n      ' + String(e.message).split('\n').slice(0, 4).join('\n      '));
+      for (const x of errs.slice(0, 3)) console.log('      page error: ' + x.slice(0, 200)); }
+    finally { clearTimeout(t); }
+  };
   const rowNames = () => page.$$eval('#hbl .hbqs-row .nm b', (a) => a.map((b) => b.textContent));
   const tap = async (sel) => { await page.locator(sel).first().click(); await page.waitForTimeout(80); };
   const scoreBtn = (p, d) => `#hbl .hbqs-row:has(.nm b:text-is("${p}")) [data-qs-d="${d}"]`;
   const state = () => page.evaluate(() => window.HBQuickRoundNative && JSON.parse(JSON.stringify(window.HBQuickRoundNative.state())));
 
-  await page.goto('https://hbnightflyers.com/', { waitUntil: 'load' });
+  await step('home page loads', () => page.goto('https://hbnightflyers.com/', { waitUntil: 'load' }));
   await step('normal home without a round: no scorecard, Quick Round tab present', async () => {
     await page.waitForSelector('#hbqr-side', { timeout: 10000 }); await page.waitForTimeout(500);
     assert.strictEqual(await page.locator('.hbqs').count(), 0);
@@ -170,7 +186,8 @@ for (const [name, opts] of VIEWS) {
   await step('tray map shows the same points as the selectors', async () => {
     await page.waitForFunction(() => document.querySelectorAll('.qrn-map path.leaflet-interactive').length >= 66, null, { timeout: 10000 });
     const box = await page.locator('.qrn-map').boundingBox(); assert(box && box.width > 250 && box.height > 150, 'map box ' + JSON.stringify(box));
-    assert.strictEqual(await page.locator('.qrn-map .qrn-hn').count(), 2, 'one number per placed hole');
+    const placed = (await state()).holes.filter((h) => h.tee && h.bsk).length; assert(placed >= 2, 'placed holes ' + placed);
+    assert.strictEqual(await page.locator('.qrn-map .qrn-hn').count(), placed, 'one number per placed hole');
   });
   await step('touch reorder moves the hole with its choices', async () => {
     const before = await state();
@@ -229,6 +246,8 @@ for (const [name, opts] of VIEWS) {
   const firstId = [...db.keys()][0];
   const hist = async () => { if (!(await page.locator('#hbqr-tray.open').count())) await tap((await page.locator('#hbl [data-qs-edit]').count()) ? '#hbl [data-qs-edit]' : '#hbqr-side'); if ((await page.textContent('#hbqr-title')) !== 'History') await tap('[data-qrn-hist]'); await page.waitForSelector('.qrn-hrow', { timeout: 5000 }); };
   const openRow = async (who) => { await page.locator('.qrn-hbtn', { hasText: who }).first().click(); await page.waitForTimeout(80); };
+  /* the page saves to the server a moment after each change, so wait for the stored round rather than a fixed pause */
+  const until = async (fn, what) => { for (let i = 0; i < 50; i++) { try { if (fn()) return; } catch {} await page.waitForTimeout(100); } assert.fail('server copy never showed ' + what); };
   const clock = async (min) => { off += min * 60000; await page.evaluate((v) => localStorage.setItem('qr-test-clock', String(v)), off); };
   await step('History is a small link at the bottom of the tray, there with no round, and nowhere else', async () => {
     await tap('#hbqr-side'); await page.waitForSelector('#hbqr-tray.open');
@@ -251,33 +270,34 @@ for (const [name, opts] of VIEWS) {
   });
   await step('Edit a finished round on the main screen without making it live', async () => {
     await tap('[data-qrn-edit]'); assert.strictEqual(await page.textContent('#hbqr-title'), 'Quick Round'); assert.strictEqual(await page.locator('.qrn-chip').count(), 3);
-    assert.strictEqual(await page.textContent('[data-qrn-go]'), 'Edit scores'); await tap('[data-qrn-go]'); await page.waitForSelector('#hbl .hbqs [data-qs-done]');
+    assert.strictEqual(await page.textContent('[data-qrn-go]'), 'Edit scores'); assert(!(await page.locator('.hbme-nudge').isVisible()), 'name pill shows over the open tray'); await tap('[data-qrn-go]'); await page.waitForSelector('#hbl .hbqs [data-qs-done]');
     assert.strictEqual(await page.locator('#hbl [data-qs-fin]').count(), 0); await tap('.hbqs-dots [data-qs-go="0"]'); await tap(scoreBtn('Ava', '1'));
-    await page.waitForTimeout(900); const x = db.get(firstId); assert.strictEqual(x.status, 'finalized'); assert.strictEqual(x.scores[0].Ava, 5);
+    await until(() => db.get(firstId).scores[0].Ava === 5, 'the edited score'); assert.strictEqual(db.get(firstId).status, 'finalized');
     await tap('[data-qs-done]'); await page.waitForFunction(() => !document.querySelector('#hbl .hbqs'), null, { timeout: 5000 }); assert.strictEqual(db.get(firstId).status, 'finalized');
   });
   await step('Resume brings it back live with its scores and a fresh timer', async () => {
     db.get('qr-' + name + '-2').act -= IDLE + 60000; await hist(); await openRow('Ava'); await tap('[data-qrn-resume]');
-    await page.waitForSelector('#hbl .hbqs [data-qs-fin]'); const x = db.get(firstId); assert.strictEqual(x.status, 'live'); assert(now() - x.act < 60000); assert.strictEqual(x.scores[0].Ava, 5);
+    await page.waitForSelector('#hbl .hbqs [data-qs-fin]'); await until(() => db.get(firstId).status === 'live', 'the resumed round live'); const x = db.get(firstId); assert(now() - x.act < 60000); assert.strictEqual(x.scores[0].Ava, 5);
     assert.strictEqual((await state()).id, firstId);
   });
   await step('an hour with no activity ends it, even with the page closed, and keeps every score', async () => {
     const act = db.get(firstId).act; await page.waitForTimeout(2500); assert.strictEqual(db.get(firstId).act, act, 'polling counted as activity');
     await clock(61); await page.close(); assert.strictEqual(fake.layout({}), null, 'still live on the server');
     page = await ctx2.newPage(); page.on('pageerror', (e) => errs.push(String(e.message))); await page.goto('https://hbnightflyers.com/', { waitUntil: 'load' }); await page.waitForTimeout(1200);
-    assert.strictEqual(await page.locator('.hbqs').count(), 0); const x = db.get(firstId); assert.strictEqual(x.status, 'expired'); assert.strictEqual(x.act, act, 'expiry counted as activity');
+    assert.strictEqual(await page.locator('.hbqs').count(), 0); await until(() => db.get(firstId).status === 'expired', 'the round expired'); const x = db.get(firstId); assert.strictEqual(x.act, act, 'expiry counted as activity');
     assert.strictEqual(x.scores[0].Ava, 5); assert.strictEqual(x.players.length, 3); assert.strictEqual(x.holes[0].tee.id, 'pad:parking-lot');
   });
   await step('Resume with another round open pauses that round first', async () => {
-    await tap('#hbqr-side'); await page.fill('[data-qrn-player]', 'Dee'); await page.press('[data-qrn-player]', 'Enter'); await tap('[data-qrn-add]'); await page.waitForTimeout(900);
+    await tap('#hbqr-side'); await page.fill('[data-qrn-player]', 'Dee'); await page.press('[data-qrn-player]', 'Enter'); await tap('[data-qrn-add]');
+    await until(() => [...db.values()].some((r) => (r.players || []).includes('Dee')), 'the new round'); await page.waitForFunction(() => window.HBQuickRoundNative.state().id);
     const other = (await state()).id; assert(other && other !== firstId); await hist(); await openRow('Ava'); await tap('[data-qrn-resume]');
     assert.strictEqual(await page.textContent('[data-qrn-swap]'), 'Pause other round'); await tap('[data-qrn-swap]'); await page.waitForSelector('#hbl .hbqs [data-qs-fin]');
-    await page.waitForTimeout(600); assert.strictEqual(db.get(other).status, 'paused'); assert.deepStrictEqual(db.get(other).players, ['Dee']); assert.strictEqual(db.get(firstId).status, 'live');
+    await until(() => db.get(other).status === 'paused' && db.get(firstId).status === 'live', 'the other round paused'); assert.strictEqual(db.get(other).status, 'paused'); assert.deepStrictEqual(db.get(other).players, ['Dee']); assert.strictEqual(db.get(firstId).status, 'live');
   });
   await step('Delete asks once more, then removes only that round', async () => {
     await hist(); await openRow('Dee'); await tap('[data-qrn-del]'); assert.strictEqual(await page.textContent('[data-qrn-del]'), 'Confirm delete'); assert.strictEqual(db.size, 3);
-    await tap('[data-qrn-del]'); await page.waitForTimeout(300); assert.strictEqual(db.size, 2); assert(db.has(firstId)); assert.strictEqual(await page.locator('.qrn-hbtn', { hasText: 'Dee' }).count(), 0);
-    await tap('[data-qrn-hist]'); await tap('[data-qrn-close]'); await tap('[data-qs-fin]'); await tap('[data-qs-fin]'); await page.waitForTimeout(400); assert.strictEqual(db.get(firstId).status, 'finalized');
+    await tap('[data-qrn-del]'); await until(() => db.size === 2, 'the round deleted'); assert(db.has(firstId)); assert.strictEqual(await page.locator('.qrn-hbtn', { hasText: 'Dee' }).count(), 0);
+    await tap('[data-qrn-hist]'); await tap('[data-qrn-close]'); await tap('[data-qs-fin]'); await tap('[data-qs-fin]'); await until(() => db.get(firstId).status === 'finalized', 'the round finished');
   });
   await step('no page errors', async () => { assert.deepStrictEqual(errs, []); });
   await ctx2.close();
@@ -285,4 +305,4 @@ for (const [name, opts] of VIEWS) {
 await browser.close();
 finish();
 
-function finish() { console.log(fails.length ? 'quick round checks failed (' + fails.length + ')' : 'quick round checks passed'); process.exit(fails.length ? 1 : 0); }
+function finish() { if (watchdog) clearTimeout(watchdog); console.log(fails.length ? 'quick round checks failed (' + fails.length + ')' : 'quick round checks passed'); process.exit(fails.length ? 1 : 0); }
