@@ -1,0 +1,46 @@
+name: Deploy hbnf-arcade
+# Public repo: GitHub Actions minutes are unlimited here (they are only metered on private repos), so the
+# cost reason that banned Actions as a deploy path no longer applies (Andrew, 2026-12-15, overriding
+# PROJECT_MEMORY/OWNER_RULES.md's prior "GitHub Actions is BANNED as a deploy path"). This replaces running
+# scripts/deploy/arcade.sh by hand on the Mac or over the device bridge: same script, same fail-closed gate
+# (layout guard + Quick Round journey must pass or nothing ships), running on every push to main that touches
+# the arcade site, plus on demand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mc_v3/site/**'
+      - 'mc_v3/games/**'
+      - 'scripts/layout_guard/**'
+      - 'scripts/test-quick-round.mjs'
+      - 'scripts/deploy/arcade.sh'
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright + Chromium for the layout guard and Quick Round journey
+        run: npx --yes playwright install --with-deps chromium
+      - name: "Deploy hbnf-arcade (fails closed: layout guard + Quick Round journey gate the ship)"
+        run: bash scripts/deploy/arcade.sh --production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Show the release receipt
+        if: success()
+        run: |
+          R=$(ls -t .deploy/receipts/arcade-*.txt | head -1)
+          { echo '```'; cat "$R"; echo '```'; echo; echo "PROJECT_MEMORY (LEDGER, SESSION_LOG, continue/hbnf.md) still needs updating by hand with this receipt, per CLAUDE.md."; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arcade-deploy-logs
+          path: |
+            .deploy/receipts/
+            .deploy/logs/*/guard.txt
+            .deploy/logs/*/quick_round.txt
+          retention-days: 14
