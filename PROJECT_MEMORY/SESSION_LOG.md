@@ -1147,3 +1147,31 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-14 | Full shared-style guard closeout | Full Local Roots guard completed 270 runs. Navigation and D&U/Stencils changed surfaces had no failures. The only three failures were HBNF Cart control endpoint CORS/network failures at iPad viewports, outside this pass and the paused Cart lane. 1,979 warnings are recorded as deferred polish rather than implementation scope.
 2026-12-14 | HBNF live map verification | Re-ran the current HBNF home/round map guard after reviewing an older full-matrix report. Current deployed HBNF map: 54 runs, 0 failures. Prior map overlap/tap-target findings are stale; only one iOS-12 warning and one 2px text-tight warning remain, both deferred polish.
 2026-12-14 | Priority boundary and live propagation reconciliation | Recorded the owner's explicit usage boundary: substantive workflow and functional improvements remain Priority A; low-impact spacing, density, line-height, truncation, and cosmetic polish are reserved for Claude/surplus usage. Verified `https://localrootsdg.com/` now serves `index-E9AR76Et.css`, superseding the earlier pre-propagation checkpoint. No source behavior was changed in this reconciliation.
+
+2026-12-14 | Codex social-media setup | Added PROJECT_MEMORY/social-review-board.html and SOCIAL_MEDIA_SETUP_20261214.md on codex/social-media-setup-20261214. Board has 14 actual-media proposals across Local Roots, HB Night Flyers and D&U, all READY FOR OWNER REVIEW. Meta visible content counts remain Published 0 / Scheduled 0 / Drafts 1. Next: complete six-account settings and developer access.
+
+2026-12-14 | Codex social-media verification | Meta Business settings readback completed for all six accounts and existing Local Roots Publishing app. IDs, ownership, access, and pairings recorded in SOCIAL_MEDIA_SETUP_20261214.md. App has no connected assets; permission-changing connection is the only remaining Meta setup action.
+
+2026-12-14 | Codex social-media API verification | Verified Local Roots Publishing app use cases and read-only Graph API access. `/me/accounts` returned all three Pages and paired Instagram accounts; `/me/permissions` returned granted pages/Instagram publishing permissions. No publish or schedule action. Canonical social record updated.
+
+2026-12-14 | Codex social-media final profile audit | Verified HBNF profile fields; public LR and D&U profiles lack bio/website. No unauthorised edits. Remaining owner-only action is account switching in Instagram mobile to edit LR and D&U profiles.
+
+2026-12-14 PT | Codex | Social-media profile completion: switched authenticated Instagram session to @localrootsdg and @dyedandunattached; saved and read back approved bios. Desktop Instagram explicitly disabled website-link editing; profile-photo upload not completed. No posts, schedules, stories, reels, messages, or automated responses created.
+
+2026-12-14 PT | Codex | Public Instagram readback confirmed both approved bios. Website fields and profile photos remain incomplete because Instagram desktop explicitly disables those controls.
+
+
+2026-12-14 | Social-media completion correction
+
+- Independently verified after owner mobile action: @localrootsdg shows the Local Roots bird/LR profile photo and approved factual bio; @dyedandunattached shows the Dyed & Unattached tombstone profile photo and approved factual bio.
+- The D&U website link is the owned branded domain https://dyedandunattached.com/ and it resolves to the live D&U page.
+- Repaired the review board markup. Verification: 14 article cards, 14 READY FOR OWNER REVIEW statuses, no template interpolation or duplicate script artifacts.
+- No public content action was taken.
+
+
+2026-12-14 | Launch-ready completion pass
+
+- Review board verified: 14 article cards, 14 READY FOR OWNER REVIEW statuses, six exact Meta target identifiers present, actual source URLs present, and no template/placeholder artifacts.
+- Profile state verified: all six account identifiers and pairings recorded; LR and D&U bios and profile photos publicly verified; D&U branded domain is https://dyedandunattached.com/.
+- Meta app/API configuration recorded; no public content action taken. Published/scheduled safety remains preserved.
+- The board is the durable owner-review deliverable. Publication remains intentionally disabled pending owner approval of individual content.

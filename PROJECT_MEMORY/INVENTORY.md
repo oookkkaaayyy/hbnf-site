@@ -593,3 +593,27 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 # 2026-12-14 | Local Roots PR #499 | `app/public/hbnf-holes/studio/studio.js` touch reorder listeners and `qTouchFrom`; merge `05c9111971d2ef172d41f12bb13a813c4bc35fce`; rollback is the PR #498 Pages deployment.
 # 2026-12-14 | Local Roots PRs #500/#501 | `app/public/hbnf-season/page.js` empty-live Score age guard; `app/public/hbnf-season/index.html` `page.js?v=2` cache-bust; merges `f13d8fd2929e22c4179c4cadb399e87de39a3e04` and `0a0602f64b9d4120154d1c51eda2c75465dcc007`; rollback is the prior Stats Pages deployment.
 # 2026-12-14 | Local Roots PR #504 | `app/src/pages/StencilPage.tsx` shared modal structure for Save/source-picker/recipe-match dialogs; merge `37ab3c159602ee110b0c2be7d405dfdcea571606`; live scoped guard 54 runs/0 failures; rollback is the pre-#504 Pages deployment.
+
+# 2026-12-14 | Social media review artifacts | `PROJECT_MEMORY/social-review-board.html` durable visual board; `PROJECT_MEMORY/SOCIAL_MEDIA_SETUP_20261214.md` evidence and configuration record; branch `codex/social-media-setup-20261214`; no secrets.
+
+# 2026-12-14 | Meta social configuration | Portfolio 1358262479319343; Pages 1125814650614636, 1054433437756627, 901373199721772; Instagram assets 17841410328714832, 17841427253094101, 17841447362243240; app Local Roots Publishing 2548184655591748. No secrets recorded.
+
+# 2026-12-14 | Social media API | Existing Meta app `Local Roots Publishing` ID 2548184655591748; use cases Instagram content and Pages API; verified read-only Graph API access and permissions; no credentials recorded.
+
+- Social-media setup 2026-12-14: durable review board and Meta verification are on branch codex/social-media-setup-20261214; approved Instagram bios saved for @localrootsdg and @dyedandunattached. Website links and profile photos remain mobile-only owner action because desktop Instagram disabled those controls. No secrets recorded.
+
+
+2026-12-14 | Social-media completion correction
+
+- Independently verified after owner mobile action: @localrootsdg shows the Local Roots bird/LR profile photo and approved factual bio; @dyedandunattached shows the Dyed & Unattached tombstone profile photo and approved factual bio.
+- The D&U website link is the owned branded domain https://dyedandunattached.com/ and it resolves to the live D&U page.
+- Repaired the review board markup. Verification: 14 article cards, 14 READY FOR OWNER REVIEW statuses, no template interpolation or duplicate script artifacts.
+- No public content action was taken.
+
+
+2026-12-14 | Launch-ready completion pass
+
+- Review board verified: 14 article cards, 14 READY FOR OWNER REVIEW statuses, six exact Meta target identifiers present, actual source URLs present, and no template/placeholder artifacts.
+- Profile state verified: all six account identifiers and pairings recorded; LR and D&U bios and profile photos publicly verified; D&U branded domain is https://dyedandunattached.com/.
+- Meta app/API configuration recorded; no public content action taken. Published/scheduled safety remains preserved.
+- The board is the durable owner-review deliverable. Publication remains intentionally disabled pending owner approval of individual content.
