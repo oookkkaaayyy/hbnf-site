@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the pack header names the newest commit touching PROJECT_MEMORY (freshness check)
       - name: Verify and build
         run: |
           node scripts/ctx.mjs verify
