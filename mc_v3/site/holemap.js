@@ -108,10 +108,17 @@ function render(){var P=M.P;if(!P||!M.map||!M.L)return;var r=rows(),m=M.map;m.in
 function chips(r){var P=M.P;P.ch.innerHTML="";if(M.exp){var al=el("button","hmp-c all"+(M.zoomed?"":" sel"),"All");al.type="button";al.setAttribute("aria-label","All holes");al.setAttribute("aria-pressed",String(!M.zoomed));al.onclick=function(){M.zoomed=false;M._fk="";render()};P.ch.appendChild(al)}var cg=el("div","hmp-cg");P.ch.appendChild(cg);r.forEach(function(x){var hs=x.i===M.sel&&(!M.exp||M.zoomed),b=el("button","hmp-c"+(hs?" sel":"")+(x.i===M.cur&&!M.done?" cur":""),String(x.n));b.type="button";b.setAttribute("aria-label","Hole "+x.n);b.setAttribute("aria-pressed",String(hs));b.onclick=function(){pick(x.i)};cg.appendChild(b)});
  var s=P.ch.querySelector(".sel");if(s){try{P.ch.scrollLeft=Math.max(0,s.offsetLeft-P.ch.clientWidth/2+s.offsetWidth/2)}catch(e){}}}
 function cell(lab,val,unit,sub,col){var c=el("div","hmp-k"),v=el("b","",val);if(col)v.style.color=col;if(unit){v.appendChild(el("i","",unit))}c.appendChild(el("span","",lab));c.appendChild(v);c.appendChild(el("em","",sub||""));return c}
-/* Pull tags: Glow rounds only. A light is safe to pull when no card still has to play this hole and no card still has to reach a later hole that reuses it. M.cards = holes completed per card. */
-function waiting(n){return M.cards.filter(function(t){return t<n-1}).length}
-function free(x,reuse){return!!(M.cards&&M.cards.length)&&!waiting(x.n)&&!(reuse&&waiting(reuse))}
-function pulls(x){if(!M.glow||M.done||x.i>M.cur)return null;var p=free(x,x.pk),b=free(x,x.bk);if(!p&&!b)return null;var w=el("div","hmp-pl");w.appendChild(el("span","hmp-pp go",p&&b?"Pull pad + basket":p?"Pull pad":"Pull basket"));return w}
+/* A completed-hole count cannot identify a hole on a shotgun-start card.
+   This helper operates only on explicit, layout-indexed score slots. A unique
+   next score slot is not a claim of physical position. */
+function scoreSlots(scores,n){if(!Array.isArray(scores)||!Number.isInteger(n)||n<1||n>36||scores.length!==n)return null;var a=[];for(var i=0;i<n;i++){var v=scores[i];if(v===null||v===""){a.push(false);continue}if((typeof v==="number"&&Number.isInteger(v)&&v>=1&&v<=99)||(typeof v==="string"&&/^[1-9][0-9]?$/.test(v))){a.push(true);continue}return null}return a}
+function scoreProgress(scores,n){var a=scoreSlots(scores,n);if(!a)return{state:"unknown",next:null};var count=a.filter(Boolean).length;if(count===n)return{state:"finished",next:null};if(!count)return{state:"unknown",next:null};var next=[];for(var i=0;i<n;i++)if(a[i]&&!a[(i+1)%n])next.push((i+1)%n);return next.length===1?{state:"next-score-slot",next:next[0]}:{state:"unknown",next:null}}
+M.scoreProgress=scoreProgress;
+/* Numeric board counts, approximate coordinate matches and a selected hole are
+   not safety evidence. Until an event-bound verified layout/roster/score
+   feed and field-safety confirmation exist, do not advise removing lights.
+   Existing map geometry, score display and manual selection remain unchanged. */
+function pulls(x){return null}
 function det(r){var P=M.P,x=r[M.sel>=0?M.sel:Math.max(M.cur,0)];P.dt.innerHTML="";if(!x)return;
  var sub=x.rk?(x.es?"est. hardest":"hardest"):"No data";
  P.dt.appendChild(cell("Hole",String(x.n),"",x.i===M.cur&&!M.done?"Current":""));
