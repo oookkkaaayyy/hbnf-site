@@ -2,20 +2,20 @@
 Updated: 2026-12-16 PT. Authority: LEDGER §1; DECISIONS 12-15/16.
 
 ## State
-- #1004 deployed; prior guard/QR checks passed, edge readback confirmed, Arcade readback unresolved. Version/rollback in LEDGER.
-- Score-slot helper and unsafe light-advice suppression built; #16 passed 35 new and 28 prior assertions. Candidate only.
-- #17 preflight failed; missing Open heading and excessive context text corrected here.
+- #1004 deployed (Version 70839393-9939-46af-a387-5ddd22f20023); edge readback passed, Arcade readback unresolved. Rollback in LEDGER.
+- Draft #1005 on unified-operations-foundation-20261216: score-slot helper/withheld unsafe light advice. #18 preflight + 28/35 assertions passed at b99e2b8; not released.
+- Andrew transferred HBNF to Claude; ChatGPT connection work separate; finite continuation schedule exhausted.
 
 ## Artifacts
-- PROJECT_MEMORY/handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md
-- mc_v3/site/holemap.js, scripts/test-holemap-progression.mjs
-- Private bridge receipts #8–#10, #16–#17; plain-English status issue #15.
+- PROJECT_MEMORY/handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md (complete handoff)
+- mc_v3/site/{me.js,holemap.js}; scripts/test-holemap-progression.mjs
+- Private Mac bridge #8–#10, #16–#18; #1005.
 
 ## Open
-Verified event/layout/roster data, score-slot map integration, safe light collection, physical tag/no-tag confirmation, payouts, organizer controls, QR tap race, device acceptance.
+Exact layout/readback; live slots/card and safe light guidance; event physical tags; payouts; discreet organizer controls; QR tap race; real-device acceptance.
 
 ## Constraints
-UDisc sole official scoring. No API re-research, scorecard/CardCast fetch, origin hbnf deploy, Supabase logs, unapproved cost or external messages. Arcade Actions only.
+UDisc sole official scoring; no API re-research, scorecard/CardCast fetch, origin hbnf deploy, Supabase logs, added cost/external messages. Arcade Actions only. Preserve QR isolation and other lanes.
 
 ## Next step
-Preflight and draft PR; wire verified score slots into the live map, then tags, payouts and organizer flow. Rehearse real journeys before release.
+Resume #1005, verify actual route/layout, integrate accepted score slots into live map with freshness/roster/safety gates. Then tags, payouts, organizer, QR race, rehearsal/release. No restart.
