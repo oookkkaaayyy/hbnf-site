@@ -1,27 +1,24 @@
 # Continue: hbnf
-Updated: 2026-12-15 PT. Authority: LEDGER.md section 1; DECISIONS 2026-12-15 (scoring on the main screen; expiry, history and map).
+Updated: 2026-12-15 PT. Authority: LEDGER.md §1; DECISIONS 2026-12-15.
 
 ## State
-- Live: hbnf-arcade Version 68d7fe1f (PR #990). Rollback b96418c8.
-- Merged, not deployed: PR #993 (main 29af325), scoring on the main screen.
-- Built on branch `quick-round-history-20261215`: 60-minute inactivity expiry (`last_activity_at`, checked on read), History link at the tray bottom (review, edit, delete, resume), per-device edit keys, home map follows this round by id (`qrLayoutShim`).
-- Merged (cloud, not deployed): PR #996, `.qrn-dots` drag icon now matches Layout Builder's bar icon, hole rows tightened. No new test failures.
-- Database: migration `quick_round_history_20261215` applied with embedded checks passing. Old page code still works with it.
-- Checks: SQL checks on a local copy and on the real project; jsdom page journey against real SQL; Playwright journey (iPhone, iPad, desktop) runs only on the Mac inside arcade.sh.
+- #993–#998 shipped via #999, arcade version 769f33e2-ece8-4cdd-8d84-790ff73e5328 at 100% at that release; rollback cc61cbf4-d682-436a-9daa-6de3205e908f. Guard 1800 runs/0 cached; journey passed with one explicitly authorized non-gating mobile tap race.
+- #1002 merged 2e5a394; arcade deployment workflow 49701838951 succeeded; Claude reports live me.js contains glowHole. Do not assume #999 is current arcade version after #1002.
+- Quick Round: setup-only tray, main scorecard, 60-minute read-time expiry, discreet History, per-device edit keys, map follows round id. SQL migration quick_round_history_20261215 applied. No ordinary stats contribution. Owner acceptance pending.
+- Edge label hotfix: Claude reports deployed/readback verified 69544aa3cc7f4a7abf557c749278ed1d, four corrected holes and other 14 unchanged; see LEDGER for exact guard, receipt, rollback and ground truth. Mirror still old. No hbnf origin deploy.
 
 ## Artifacts
-- Source: `mc_v3/site/me.js` (`QRM`, `qrStore`, `qrNative`, `qrLayoutShim`, `liveTab`).
-- SQL: `mc_v3/sql/quick_round_history_20261215{,_test,_rollback}.sql`.
-- Tests: `scripts/test-quick-round.mjs`; `scripts/deploy/arcade.sh` runs it after the layout guard and fails closed.
-- Ship from the Mac: `scripts/deploy/arcade.sh` then `npm run deploy:arcade:production`. Never read `mc_v3/games/dist/worker.js`.
+- me.js; mc_v3/sql/quick_round_history_20261215{,_test,_rollback}.sql; scripts/test-quick-round.mjs; scripts/deploy/arcade.sh; .github/workflows/arcade-deploy.yml.
+- mc_v3/site/holemap.js unified mirror; live hbnf-edge patch_home.mjs HBMAP_UNIFIED branch, content/v2 read, content PUT. Cloudflare-only edge source authority per WHERE_THINGS_ARE.
+- Claude local documentation commit 195296e not on GitHub; its evidence consolidated in this branch's ledger/log. Do not duplicate.
 
 ## Open
-1. Mac dry run (guard + journey), production deploy, live check, owner acceptance.
-2. Edit rights live on the device that started a round; other devices see it read-only.
+1. Protect edge guard against replacement; port bd<8 to mirror with regression covering H2/H6/H13/H15 and existing correct matches; verify live source before changes.
+2. Root-cause non-hanging Quick Round mobile tap race and restore step() from stepKnownIssue.
+3. Owner device acceptance for Quick Round and Glow map.
 
 ## Constraints
-- `Hole N` is a sequence slot; custom Layout Builder names and positions are real data.
-- Do not mutate course-reference rows. Never deploy hbnf-site to worker hbnf.
+- No deploy to worker hbnf; no source-of-truth fork, no live production mutation in handoff. GitHub Actions deploy authorization scoped only to hbnf-arcade. Keep Quick Round history in tray, not menu; preserve stats isolation and device edit rights.
 
 ## Next step
-Run the one Mac command from the task report, then check the live home page during a test round.
+Review the scoped source/edge durability fix using live readback and existing map regression harness. Do not repeat the verified freeze investigation or redeploy solely to re-establish prior results.
