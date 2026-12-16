@@ -2,21 +2,25 @@
 Updated: 2026-12-16 PT. Authority: LEDGER §1; DECISIONS 12-15/16.
 
 ## State
-- #1004 merged 594d85e; Mac preflight/28 assertions passed. Arcade workflow 49770177172 running at record time; verify receipt before claiming live.
-- Edge guard 69544aa3 and rollback in LEDGER; local 195296e preserved.
+- #1004 merged 594d85e; 28 assertions passed. Arcade workflow 49770177172 success, Version 70839393-9939-46af-a387-5ddd22f20023; rollback 685e4edd-e7e1-459b-a620-235895ee48c0. Layout guard 1800 runs, QR journey passed; receipt readback=no. Bridge #8 confirmed live edge guard HTTP 200; attempted Arcade URL failed, correct route readback still needed.
+- #9 live Dec15 event XLSX 200, seven board rows, board only done/name/rk/sc/thru/tie; workbook has paid field. No proven start/card fields yet. Existing accepted score slots are usable for cautious progression. #10 preflight passed afaf37b before latest record edits.
 - QR shipped; owner acceptance and non-hanging mobile tap race open.
-- Live DB/source audit confirms score slots and event tag statuses; map/pull heuristics and ownership-based tag projection defective.
+- Live DB/source audit: existing event tag statuses; map/pull heuristics and ownership-based tag projection defective.
 
 ## Artifacts
 - PROJECT_MEMORY/handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md
-- Mac bridge #8 release/source inventory; #9 event export/board metadata.
+- Private Mac bridge #8/#9/#10 completed; use receipts rather than repeat checks.
 - me.js, holemap.js, existing UDisc and tag authority.
 
-## Open
-Layout/card correctness, light safety, event tags, payouts, organizer control, QR race.
+## Linear goal
+1. Verify deployed map source and exact layout identity.
+2. Correct score-slot progression and safe light collection, with wrap/gap/reuse tests.
+3. Physical tag confirmation/no-tag and conflict-safe settlement.
+4. Payout projection and discreet organizer tools.
+5. Mobile QR race, real journeys, release/readback and Andrew acceptance.
 
 ## Constraints
-UDisc sole official scoring; no API re-research, scorecard/CardCast fetch, hbnf origin deploy or Supabase logs. Arcade Actions only. No unapproved costs, extensive usage or external messages.
+UDisc sole official scoring; no API re-research, scorecard/CardCast fetch, hbnf origin deploy or Supabase logs. Arcade Actions only. No unapproved costs, extensive usage or external messages. No repeat DONE; use deterministic local tasks for zero additional AI calls during execution.
 
 ## Next step
-Read #8/#9 receipts, verify source/rollback; implement layout and card correctness, then event tags/payouts/organizer flow. Rehearse real journeys and release in tested batches.
+Close map readback using actual route. Build and test the score-slot progression/lighting unit from accepted UDisc slots, not thru count. Finish current record PR after preflight; no parallel foundation or repeated audit.
