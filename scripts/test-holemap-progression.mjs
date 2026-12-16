@@ -1,5 +1,7 @@
-// Exercise the exact shared map helpers: score-slot progression, and the physical
-// pad/basket pull-safety logic that replaces the fail-closed stub from #1005.
+// Exercise the exact shared map helpers: score-slot progression, and the basket
+// pull-safety logic that replaces the fail-closed stub from #1005. Tee pads are
+// semi-permanent markers now, never placed or collected, so pulls() only ever
+// evaluates a basket (x.bk); x.pk is accepted but ignored.
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
@@ -41,21 +43,29 @@ verify(['3','','',''],0,'unknown',null);
 // no feed at all, round not live/glow, round already done, a card whose own slot array
 // cannot be read, and a feed whose n does not match the layout actually on screen.
 function setM(extra){Object.assign(c.M,{glow:true,done:false,cards:null,L:{holes:[0,1,2,3,4]}},extra)}
-setM({cards:null});assert.equal(c.pulls({i:0,n:1,pk:0,bk:0}),null);checks++;
-setM({glow:false,cards:{n:5,teams:[{nm:'A',scores:['3','3','3','3','3']}]}});assert.equal(c.pulls({i:0,n:1,pk:0,bk:0}),null);checks++;
-setM({done:true,cards:{n:5,teams:[{nm:'A',scores:['3','3','3','3','3']}]}});assert.equal(c.pulls({i:0,n:1,pk:0,bk:0}),null);checks++;
+setM({cards:null});assert.equal(c.pulls({i:0,n:1,pk:3,bk:0}),null);checks++;
+setM({glow:false,cards:{n:5,teams:[{nm:'A',scores:['3','3','3','3','3']}]}});assert.equal(c.pulls({i:0,n:1,pk:3,bk:0}),null);checks++;
+setM({done:true,cards:{n:5,teams:[{nm:'A',scores:['3','3','3','3','3']}]}});assert.equal(c.pulls({i:0,n:1,pk:3,bk:0}),null);checks++;
 setM({cards:{n:5,teams:[{nm:'A',scores:['3','3','',3,3]}]}});assert.equal(c.pulls({i:2,n:3,pk:0,bk:0}),null,'unscored own hole blocks it');checks++;
 setM({cards:{n:5,teams:[{nm:'A',scores:['bad','3','3','3','3']}]}});assert.equal(c.pulls({i:0,n:1,pk:0,bk:0}),null,'malformed card fails closed');checks++;
 setM({cards:{n:7,teams:[{nm:'A',scores:['3','3','3','3','3','3','3']}]}});assert.equal(c.pulls({i:0,n:1,pk:0,bk:0}),null,'feed n must match the live layout');checks++;
 
-// real-shaped, correct data: a pad/basket shared with another layout hole (x.pk/x.bk,
-// 1-indexed, from rows()) is only ever reported clear once every team has an accepted
-// score at both this hole and the other hole sharing it; an object with no sharing
-// partner (pk or bk === 0) needs only this hole cleared by every team.
+// tee pads are semi-permanent now: pulls() never looks at x.pk at all, so an
+// otherwise-identical hole with a pad still owed elsewhere gives the same answer
+// as one with no pad sharing.
 setM({cards:{n:5,teams:[{nm:'A',scores:['3','3','3','','']},{nm:'B',scores:['3','3','3','3','']}]}});
-assert.equal(c.pulls({i:2,n:3,pk:5,bk:0}).kids.length,1,'pad still shared with B\'s unscored hole 5, but the unshared basket is already clear');checks++;
+assert.equal(c.pulls({i:2,n:3,pk:5,bk:0}).kids.length,1,'B has not scored the hole pk points to, but pk is never consulted');checks++;
+
+// real-shaped, correct basket data: a basket shared with another layout hole (x.bk,
+// 1-indexed, from rows()) is only ever reported clear once every team has an accepted
+// score at both this hole and the other hole sharing it; a basket with no sharing
+// partner (bk === 0) needs only this hole cleared by every team.
+setM({cards:{n:5,teams:[{nm:'A',scores:['3','3','3','','']},{nm:'B',scores:['3','3','3','3','']}]}});
+assert.equal(c.pulls({i:2,n:3,pk:0,bk:5}),null,'basket still shared with B\'s unscored hole 5');checks++;
 setM({cards:{n:5,teams:[{nm:'A',scores:['3','3','3','3','']},{nm:'B',scores:['3','3','3','3','']}]}});
-assert.equal(c.pulls({i:2,n:3,pk:4,bk:0}).kids.length,2,'both teams clear of hole 3 and the shared hole 4 pad: pad and basket both clear');checks++;
+assert.equal(c.pulls({i:2,n:3,pk:0,bk:4}).kids.length,1,'both teams clear of hole 3 and the shared hole 4 basket');checks++;
+setM({cards:{n:5,teams:[{nm:'A',scores:['3','3','3','3','3']},{nm:'B',scores:['3','3','3','3','3']}]}});
+assert.equal(c.pulls({i:2,n:3,pk:0,bk:0}).kids.length,1,'an unshared basket is clear once every team has played it');checks++;
 
 assert.match(src,/M\.scoreProgress=scoreProgress/);
 assert.doesNotMatch(src,/function pulls\(x\)\{return null\}/,'the fail-closed-forever stub must be replaced, not left in place');

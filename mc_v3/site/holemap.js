@@ -100,7 +100,7 @@ function nearbyMarks(x){if(!M.marks.length)return[];var k=Math.cos(x.p[0]*Math.P
  return M.marks.filter(function(m){return distSeg(toXY([m.lat,m.lon]),a,b)<12})}
 function render(){var P=M.P;if(!P||!M.map||!M.L)return;var r=rows(),m=M.map;m.invalidateSize();M.g.clearLayers();loadMarks();
  r.forEach(function(x){var sel=x.i===M.sel,cur=x.i===M.cur,dim=!M.exp&&M.sel>=0&&!sel,live=M.glow&&!M.done&&x.n===M.cur,now=cur&&!M.done?" now":"",nb=sel?nearbyMarks(x):null;
-  M.hole(M.g,x,{sel:sel,dim:dim,noft:M.exp&&!M.zoomed,on:function(){pick(x.i)},pad:now+(live&&physicalClear(x.i,x.pk)===true?" pull":""),cup:now+(live&&physicalClear(x.i,x.bk)===true?" pull":""),markIcons:nb,curveTrees:nb?nb.filter(function(q){return q.kind==="tree"}).map(function(q){return[q.lat,q.lon]}):null})});
+  M.hole(M.g,x,{sel:sel,dim:dim,noft:M.exp&&!M.zoomed,on:function(){pick(x.i)},pad:now,cup:now+(live&&physicalClear(x.i,x.bk)===true?" pull":""),markIcons:nb,curveTrees:nb?nb.filter(function(q){return q.kind==="tree"}).map(function(q){return[q.lat,q.lon]}):null})});
  var key=((M.exp&&!M.zoomed)?"x":"c"+M.sel)+"|"+M.ev;
  if(M._fk!==key){M._fk=key;var pts2=[];if((M.exp&&!M.zoomed)||M.sel<0){r.forEach(function(x){pts2.push(ll(x.p),ll(x.b));x.dog.forEach(function(q){pts2.push(ll(q))})})}else{var x=r[M.sel];if(x){pts2.push(ll(x.p),ll(x.b));x.dog.forEach(function(q){pts2.push(ll(q))})}}
   if(pts2.length)m.fitBounds(L.latLngBounds(pts2),(M.exp&&!M.zoomed)?{padding:[30,30],maxZoom:19,animate:false}:m.getSize().y<220?{paddingTopLeft:[96,18],paddingBottomRight:[96,14],maxZoom:19,animate:false}:{paddingTopLeft:[40,60],paddingBottomRight:[40,44],maxZoom:19,animate:false})}
@@ -114,16 +114,18 @@ function cell(lab,val,unit,sub,col){var c=el("div","hmp-k"),v=el("b","",val);if(
 function scoreSlots(scores,n){if(!Array.isArray(scores)||!Number.isInteger(n)||n<1||n>36||scores.length!==n)return null;var a=[];for(var i=0;i<n;i++){var v=scores[i];if(v===null||v===""){a.push(false);continue}if((typeof v==="number"&&Number.isInteger(v)&&v>=1&&v<=99)||(typeof v==="string"&&/^[1-9][0-9]?$/.test(v))){a.push(true);continue}return null}return a}
 function scoreProgress(scores,n){var a=scoreSlots(scores,n);if(!a)return{state:"unknown",next:null};var count=a.filter(Boolean).length;if(count===n)return{state:"finished",next:null};if(!count)return{state:"unknown",next:null};var next=[];for(var i=0;i<n;i++)if(a[i]&&!a[(i+1)%n])next.push((i+1)%n);return next.length===1?{state:"next-score-slot",next:next[0]}:{state:"unknown",next:null}}
 M.scoreProgress=scoreProgress;
-/* Numeric board counts, approximate coordinate matches and a selected hole are not
-   safety evidence. This is the event-bound verified feed: M.cards is set by the host
-   page (me.js) to {n,teams:[{nm,scores}]} straight from hbnf_glow_live_slots_v1 --
-   explicit, layout-indexed, event-bound accepted scores, never a thru count or a
-   coordinate match. One physical pad or basket can serve more than one layout hole
-   (x.pk/x.bk below, from rows(): the OTHER hole number sharing it within 4m, or 0).
-   It is safe to say a physical object may be collected only once EVERY card that
-   must still play ANY layout hole using it has an accepted score there. A card whose
-   status cannot be read with confidence (missing, malformed, wrong length) makes the
-   whole physical location unknown for everyone -- fail closed, never a guess. */
+/* Tee pads are now semi-permanent markers, never placed or collected during a round,
+   so this only ever evaluates a BASKET. Numeric board counts, approximate coordinate
+   matches and a selected hole are not safety evidence. This is the event-bound
+   verified feed: M.cards is set by the host page (me.js) to {n,teams:[{nm,scores}]}
+   straight from hbnf_glow_live_slots_v1 -- explicit, layout-indexed, event-bound
+   accepted scores, never a thru count or a coordinate match. One physical basket can
+   serve more than one layout hole (x.bk below, from rows(): the OTHER hole number
+   sharing it within 4m, or 0). It is safe to say a basket may be collected only once
+   EVERY card that must still play ANY layout hole using it has an accepted score
+   there. A card whose status cannot be read with confidence (missing, malformed,
+   wrong length) makes the whole physical location unknown for everyone -- fail
+   closed, never a guess. */
 function physicalClear(i,other){
  var c=M.cards;if(!c||!Array.isArray(c.teams)||!c.teams.length||!c.n)return null;
  if(!M.L||c.n!==M.L.holes.length)return null; /* slot feed not for this layout: unknown */
@@ -134,11 +136,9 @@ function physicalClear(i,other){
  return true}
 function pulls(x){
  if(!M.glow||M.done)return null;
- var padOk=physicalClear(x.i,x.pk)===true,bkOk=physicalClear(x.i,x.bk)===true;
- if(!padOk&&!bkOk)return null;
+ if(physicalClear(x.i,x.bk)!==true)return null;
  var f=document.createDocumentFragment();
- if(padOk)f.appendChild(cell("Pad "+x.n,"Clear","","safe to collect"));
- if(bkOk)f.appendChild(cell("Basket "+x.n,"Clear","","safe to collect"));
+ f.appendChild(cell("Basket "+x.n,"Clear","","safe to collect"));
  return f}
 function det(r){var P=M.P,x=r[M.sel>=0?M.sel:Math.max(M.cur,0)];P.dt.innerHTML="";if(!x)return;
  var sub=x.rk?(x.es?"est. hardest":"hardest"):"No data";
