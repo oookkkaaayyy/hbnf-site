@@ -2,9 +2,9 @@
 Updated: 2026-12-16 PT. Authority: LEDGER §1; DECISIONS 12-15/16.
 
 ## State
-- #1004 deployed (Version 70839393); edge readback passed, Arcade readback confirmed live at `/arcade/me.js` (earlier gap was a wrong-host check, not a deploy failure).
-- #1005 (unified-operations-foundation-20261216, HEAD 1eccb17): live score-slot feed wired into the Glow map, real cross-card basket pull-safety replaces the fail-closed stub, a live-breaking dangling `free()` call fixed, pad pull-safety dropped (tee pads are semi-permanent markers now, owner setup change). Full `guard:layout --full` clean for this diff (failures confined to unrelated pre-existing mc/round Quick Round findings). Ready to merge via Arcade Actions.
-- Jose Salcedo/Pepe alias merge done live (DECISIONS L504); no app change needed.
+- #1004 deployed (Version 70839393); Arcade readback confirmed live at `/arcade/me.js`.
+- #1005 (unified-operations-foundation-20261216, HEAD 5f241f6): live score-slot feed wired into the Glow map, real cross-card basket pull-safety, a live-breaking dangling `free()` call fixed, pad pull-safety dropped (tee pads now semi-permanent markers). Full `guard:layout --full` clean (unrelated pre-existing mc/round findings only). Ready to merge via Arcade Actions.
+- Jose Salcedo/Pepe alias merged live (DECISIONS L504); no app change needed.
 
 ## Artifacts
 - Handoff: `handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md`
