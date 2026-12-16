@@ -2,20 +2,20 @@
 Updated: 2026-12-16 PT. Authority: LEDGER §1; DECISIONS 12-15/16.
 
 ## State
-- #993–#998 shipped via #999; #1002 Arcade deploy workflow 49701838951 succeeded. Retrieve current version; receipts/rollback in LEDGER. Owner acceptance pending.
-- Quick Round expiry, tray history, scoring and map shipped; one known mobile tap race remains.
-- Edge basket-label hotfix 69544aa3cc7f4a7abf557c749278ed1d: Claude verified 18 holes; mirror guard ported on edge-label-mirror-20261216; validation pending. Exact guard, four corrected holes, source and rollback in LEDGER.
-- Local docs commit 195296e preserved on Mac; evidence consolidated here.
+- #1004 deployed (Version 70839393); Arcade readback confirmed live at `/arcade/me.js`.
+- #1005 (unified-operations-foundation-20261216, HEAD 5f241f6): live score-slot feed wired into the Glow map, real cross-card basket pull-safety, a live-breaking dangling `free()` call fixed, pad pull-safety dropped (tee pads now semi-permanent markers). Full `guard:layout --full` clean (unrelated pre-existing mc/round findings only). Ready to merge via Arcade Actions.
+- Jose Salcedo/Pepe alias merged live (DECISIONS L504); no app change needed.
 
 ## Artifacts
-- mc_v3/site/me.js, holemap.js; scripts/test-quick-round.mjs; mc_v3/sql/quick_round_history_20261215{,_test,_rollback}.sql.
-- Cloudflare-only edge source: patch_home.mjs HBMAP_UNIFIED; WHERE_THINGS_ARE.
+- Handoff: `handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md`
+- New RPC `hbnf_glow_live_slots_v1`: `mc_v3/sql/glow_live_slots_20261216{,_test,_rollback}.sql`
+- `mc_v3/site/{me.js,holemap.js}`; `scripts/test-holemap-progression.mjs` (40 assertions)
 
 ## Open
-- Edge durability, mirror regression and independent ident/stat paths; mobile tap race; owner device acceptance.
+Merge #1005. Then in order: event physical tag confirmation (incl. no-tag players); real payouts from entry-fee/division fields (`hbnf_matrix_feed_v2`'s `pool:=paid*7` is observation-only, not policy); discreet organizer controls; mobile tap race; rehearsal/release.
 
 ## Constraints
-- UDisc sole official scoring; no API re-research or duplicate entry. Quick Round isolated from stats. No hbnf origin deploy; Actions only for Arcade.
+UDisc sole official scoring; no API re-research, scorecard/CardCast fetch, origin hbnf deploy, Supabase logs, added cost/external messages. Arcade Actions only. Preserve QR isolation and other lanes.
 
 ## Next step
-Finish preflight/PR; verify edge guard, then optimize existing UDisc integration, layout/card correctness, physical tag/no-tag confirmation, payouts and discreet organizer controls. No duplicate work or production changes before gates.
+Merge #1005 (preflight clean, guard clean), deploy via Arcade Actions, then tag confirmation -> payouts -> organizer controls -> tap race -> rehearsal/release. No restart of completed work.
