@@ -100,7 +100,7 @@ function nearbyMarks(x){if(!M.marks.length)return[];var k=Math.cos(x.p[0]*Math.P
  return M.marks.filter(function(m){return distSeg(toXY([m.lat,m.lon]),a,b)<12})}
 function render(){var P=M.P;if(!P||!M.map||!M.L)return;var r=rows(),m=M.map;m.invalidateSize();M.g.clearLayers();loadMarks();
  r.forEach(function(x){var sel=x.i===M.sel,cur=x.i===M.cur,dim=!M.exp&&M.sel>=0&&!sel,live=M.glow&&!M.done&&x.n===M.cur,now=cur&&!M.done?" now":"",nb=sel?nearbyMarks(x):null;
-  M.hole(M.g,x,{sel:sel,dim:dim,noft:M.exp&&!M.zoomed,on:function(){pick(x.i)},pad:now+(live&&free(x,x.pk)?" pull":""),cup:now+(live&&free(x,x.bk)?" pull":""),markIcons:nb,curveTrees:nb?nb.filter(function(q){return q.kind==="tree"}).map(function(q){return[q.lat,q.lon]}):null})});
+  M.hole(M.g,x,{sel:sel,dim:dim,noft:M.exp&&!M.zoomed,on:function(){pick(x.i)},pad:now+(live&&physicalClear(x.i,x.pk)===true?" pull":""),cup:now+(live&&physicalClear(x.i,x.bk)===true?" pull":""),markIcons:nb,curveTrees:nb?nb.filter(function(q){return q.kind==="tree"}).map(function(q){return[q.lat,q.lon]}):null})});
  var key=((M.exp&&!M.zoomed)?"x":"c"+M.sel)+"|"+M.ev;
  if(M._fk!==key){M._fk=key;var pts2=[];if((M.exp&&!M.zoomed)||M.sel<0){r.forEach(function(x){pts2.push(ll(x.p),ll(x.b));x.dog.forEach(function(q){pts2.push(ll(q))})})}else{var x=r[M.sel];if(x){pts2.push(ll(x.p),ll(x.b));x.dog.forEach(function(q){pts2.push(ll(q))})}}
   if(pts2.length)m.fitBounds(L.latLngBounds(pts2),(M.exp&&!M.zoomed)?{padding:[30,30],maxZoom:19,animate:false}:m.getSize().y<220?{paddingTopLeft:[96,18],paddingBottomRight:[96,14],maxZoom:19,animate:false}:{paddingTopLeft:[40,60],paddingBottomRight:[40,44],maxZoom:19,animate:false})}
@@ -114,11 +114,32 @@ function cell(lab,val,unit,sub,col){var c=el("div","hmp-k"),v=el("b","",val);if(
 function scoreSlots(scores,n){if(!Array.isArray(scores)||!Number.isInteger(n)||n<1||n>36||scores.length!==n)return null;var a=[];for(var i=0;i<n;i++){var v=scores[i];if(v===null||v===""){a.push(false);continue}if((typeof v==="number"&&Number.isInteger(v)&&v>=1&&v<=99)||(typeof v==="string"&&/^[1-9][0-9]?$/.test(v))){a.push(true);continue}return null}return a}
 function scoreProgress(scores,n){var a=scoreSlots(scores,n);if(!a)return{state:"unknown",next:null};var count=a.filter(Boolean).length;if(count===n)return{state:"finished",next:null};if(!count)return{state:"unknown",next:null};var next=[];for(var i=0;i<n;i++)if(a[i]&&!a[(i+1)%n])next.push((i+1)%n);return next.length===1?{state:"next-score-slot",next:next[0]}:{state:"unknown",next:null}}
 M.scoreProgress=scoreProgress;
-/* Numeric board counts, approximate coordinate matches and a selected hole are
-   not safety evidence. Until an event-bound verified layout/roster/score
-   feed and field-safety confirmation exist, do not advise removing lights.
-   Existing map geometry, score display and manual selection remain unchanged. */
-function pulls(x){return null}
+/* Numeric board counts, approximate coordinate matches and a selected hole are not
+   safety evidence. This is the event-bound verified feed: M.cards is set by the host
+   page (me.js) to {n,teams:[{nm,scores}]} straight from hbnf_glow_live_slots_v1 --
+   explicit, layout-indexed, event-bound accepted scores, never a thru count or a
+   coordinate match. One physical pad or basket can serve more than one layout hole
+   (x.pk/x.bk below, from rows(): the OTHER hole number sharing it within 4m, or 0).
+   It is safe to say a physical object may be collected only once EVERY card that
+   must still play ANY layout hole using it has an accepted score there. A card whose
+   status cannot be read with confidence (missing, malformed, wrong length) makes the
+   whole physical location unknown for everyone -- fail closed, never a guess. */
+function physicalClear(i,other){
+ var c=M.cards;if(!c||!Array.isArray(c.teams)||!c.teams.length||!c.n)return null;
+ if(!M.L||c.n!==M.L.holes.length)return null; /* slot feed not for this layout: unknown */
+ for(var k=0;k<c.teams.length;k++){
+  var a=scoreSlots(c.teams[k].scores,c.n);if(!a)return null;
+  if(!a[i])return false;
+  if(other&&!a[other-1])return false}
+ return true}
+function pulls(x){
+ if(!M.glow||M.done)return null;
+ var padOk=physicalClear(x.i,x.pk)===true,bkOk=physicalClear(x.i,x.bk)===true;
+ if(!padOk&&!bkOk)return null;
+ var f=document.createDocumentFragment();
+ if(padOk)f.appendChild(cell("Pad "+x.n,"Clear","","safe to collect"));
+ if(bkOk)f.appendChild(cell("Basket "+x.n,"Clear","","safe to collect"));
+ return f}
 function det(r){var P=M.P,x=r[M.sel>=0?M.sel:Math.max(M.cur,0)];P.dt.innerHTML="";if(!x)return;
  var sub=x.rk?(x.es?"est. hardest":"hardest"):"No data";
  P.dt.appendChild(cell("Hole",String(x.n),"",x.i===M.cur&&!M.done?"Current":""));
@@ -151,7 +172,7 @@ M.attach=function(card,before){if(M.P)return;if(M.map){try{M.map.remove()}catch(
  M.full=full;ex.onclick=function(){full(!M.exp)};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&M.exp)full(false)});
  if(window.ResizeObserver)new ResizeObserver(function(){if(!w.hidden&&M.map){M.map.invalidateSize()}}).observe(mp);
  need(function(){initMap();if(M.L&&!w.hidden)render()})};
-M.sync=function(i){var P=M.P;if(!P)return;M.glow=!!(i&&i.glow);M.done=!!(i&&i.done);var hl=i&&i.live&&window.HBLive&&HBLive(),cards=i&&i.cards||(hl&&hl.cards)||null,ck=String(cards||""),cc=ck!==M.ck;M.ck=ck;M.cards=cards;P.w.classList.toggle("live",!!(M.glow&&!M.done&&cards));if(!i||!i.active||!i.event){if(!P.w.hidden){P.w.hidden=true;P.card.classList.remove("hm","hm-exp");if(M.exp)M.full(false);P.ex.textContent="Expand";if(M.map)inter(false);M.L=null;M.ev="";M.sel=-1;M.man=false;M._fk=""}return}
+M.sync=function(i){var P=M.P;if(!P)return;M.glow=!!(i&&i.glow);M.done=!!(i&&i.done);var hl=i&&i.live&&window.HBLive&&HBLive(),cards=i&&i.cards||(hl&&hl.cards)||null,ck=cards?JSON.stringify(cards):"",cc=ck!==M.ck;M.ck=ck;M.cards=cards;P.w.classList.toggle("live",!!(M.glow&&!M.done&&cards));if(!i||!i.active||!i.event){if(!P.w.hidden){P.w.hidden=true;P.card.classList.remove("hm","hm-exp");if(M.exp)M.full(false);P.ex.textContent="Expand";if(M.map)inter(false);M.L=null;M.ev="";M.sel=-1;M.man=false;M._fk=""}return}
  var cur=i.cur<0?-1:Math.max(0,Math.min(17,i.cur|0));
  function show(){P.w.hidden=false;P.card.classList.add("hm");if(M.cur!==cur){M.cur=cur;M.man=false}if(!M.man)M.sel=cur;need(function(){initMap();render()})}
  if(M.ev===i.event&&M.L){if(M.cur!==cur){M.cur=cur;M.man=false;if(!M.man)M.sel=cur;render()}else if(cc)render();return}

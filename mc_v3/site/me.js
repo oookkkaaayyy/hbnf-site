@@ -524,17 +524,33 @@ function startBar(){var m=document.querySelector('main.wrap'),sta=document.getEl
  function glowHole(rows){var me='';try{me=String(localStorage.getItem('hbme_name')||'').toLowerCase()}catch(e){}if(!me||!rows||!rows.length)return null;
   var mine=rows.filter(function(r){return String(r.name||'').split(/\s*[&\/]\s*/).some(function(n){return n.trim().toLowerCase()===me})})[0];
   if(!mine)return null;var thru=mine.thru==='F'?18:(+mine.thru||0);return{cur:Math.min(17,thru),fin:thru>=18}}
+ /* Same purpose as glowHole() above but reads the real layout-indexed accepted score
+    slots (hbnf_glow_live_slots_v1) instead of the external board worker's "thru" count,
+    so a shotgun-start team's next hole is correct from the first card, not just once
+    everyone happens to be back near hole 1. Returns null (never a guess) when there is
+    no slot feed, the viewer's team is not in it, or holemap.js is not loaded yet; the
+    caller falls back to the thru-based glowHole() above in every such case. */
+ function glowHoleFromSlots(sl){var me='';try{me=String(localStorage.getItem('hbme_name')||'').toLowerCase()}catch(e){}
+  if(!me||!sl||!sl.active||!sl.teams||!sl.teams.length)return null;
+  var mine=sl.teams.filter(function(t){return String(t.nm||'').split(/\s*[&\/]\s*/).some(function(n){return n.trim().toLowerCase()===me})})[0];
+  if(!mine)return null;var M=window.HoleMap;if(!M||!M.scoreProgress)return null;
+  var p=M.scoreProgress(mine.scores,sl.n);
+  if(p.state==='finished')return{cur:17,fin:true};
+  if(p.state==='next-score-slot')return{cur:Math.min(17,p.next),fin:false};
+  return null}
  function fetchLive(done){rpc('hbnf_oneoff_status',function(s){if(!s)return done();rpc('hbnf_matrix_feed_v2',function(f){if(!f)return done();
    var one=!!(s.active&&s.event_id),glow=!one&&f.active&&f.label==='GLOW'&&!/^oneoff-/.test(f.revision||''),quick=!one&&!glow&&f.active&&/^quickround-/.test(f.revision||''),
     ev=one?s.event_id:glow?window.HBMapEV&&window.HBMapEV[today()]:quick?'quick:live:'+(f.holes||0):'';
    if(!ev)return done(null);
    var p=parse(one&&!/^oneoff-/.test(f.revision||'')?null:f);
-   board(ev,function(rows){var list=rows||p.rows.map(function(r){r.thru=one?s.min_holes|0:0;return r});
-    var nh=one?nextHole(s):(glow&&rows?glowHole(rows):null),cur=nh?nh.cur:p.hole?p.hole-1:-1,fin=nh?nh.fin:!p.hole;
+   function withSlots(sl,rows){var list=rows||p.rows.map(function(r){r.thru=one?s.min_holes|0:0;return r});
+    var nh=one?nextHole(s):(glow?(glowHoleFromSlots(sl)||(rows?glowHole(rows):null)):null),cur=nh?nh.cur:p.hole?p.hole-1:-1,fin=nh?nh.fin:!p.hole;
     var o={key:ev+(one?':'+s.id:''),ev:ev,quick:quick,glow:/glow/i.test(ev),cur:fin?-1:cur,fin:fin,rows:list,fetched:one?s.last_fetch_at:null,err:one&&s.last_error,
-     cards:rows&&/glow/i.test(ev)?rows.map(function(r){return r.thru==='F'?18:+r.thru||0}):null,tags:info&&info.key===ev+':'+s.id?info.tags:''};
+     cards:glow&&sl&&sl.active?{n:sl.n,teams:sl.teams}:null,tags:info&&info.key===ev+':'+s.id?info.tags:''};
     if(one&&s.tag_round)return rpc('hbnf_oneoff_tag_projection',function(t){if(t&&t.length)o.tags='Tags: '+t.map(function(x){return x.name+' '+x.from+' to '+x.to}).join(', ');done(o)});
-    done(o)})})})}
+    done(o)}
+   if(!glow)return board(ev,function(rows){withSlots(null,rows)});
+   rpc('hbnf_glow_live_slots_v1',function(sl){board(ev,function(rows){withSlots(sl,rows)})})})})}
  /* the map gets the same rules as on the home page */
  function mirror(){if(mirrored)return;var add=[];function walk(rules,media){[].forEach.call(rules,function(r){if(r.cssRules&&r.media)return walk(r.cssRules,r.media.mediaText);
    if(r.selectorText&&r.selectorText.indexOf('#main')>=0&&r.selectorText.indexOf('.hmp')>=0){var sel=r.selectorText.split(',').filter(function(q){return q.indexOf('#main')>=0&&q.indexOf('.hmp')>=0}).join(',').replace(/#main(\.[\w-]+)*/g,'#hblmap');var t=sel+'{'+r.style.cssText+'}';add.push(media?'@media '+media+'{'+t+'}':t)}})}
@@ -551,7 +567,7 @@ function startBar(){var m=document.querySelector('main.wrap'),sta=document.getEl
  function mapOff(){lastMap='';if(!own())return;if(HoleMap.exp&&HoleMap.full)HoleMap.full(false);if(window.HBMapRelease)HBMapRelease()}
  function mapOn(){var M=window.HoleMap;if(!M||!M.attach||!window.HBMapRelease)return;mirror();
   if(!own()){if(document.querySelector('.hbp'))return;window.HBMapLock=1;if(M.P){try{M.P.w.remove()}catch(e){}M.P=null}M.ev='';M.L=null;M.sel=-1;M.exp=false;M.man=false;M.attach(mapbox,null);lastMap=''}
-  window.HBMapLock=1;var k=[info.ev,info.cur,info.fin,info.cards].join('|');if(k===lastMap)return;lastMap=k;M.sync({active:true,done:info.fin,event:info.ev,glow:info.glow,cur:info.cur,live:!!info.cards,cards:info.cards})}
+  window.HBMapLock=1;var k=[info.ev,info.cur,info.fin,info.cards?JSON.stringify(info.cards):''].join('|');if(k===lastMap)return;lastMap=k;M.sync({active:true,done:info.fin,event:info.ev,glow:info.glow,cur:info.cur,live:!!info.cards,cards:info.cards})}
  function ago(t){var s=Math.max(0,Math.round((Date.now()-Date.parse(t))/1000));return s<90?'':Math.round(s/60)+' min ago'}
  /* This device's Quick Round turns the live card into its scorecard: the current hole, a score for each player, running totals against par. */
  function qsHash(x){var h=0;for(var i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return(h>>>0).toString(36)}
