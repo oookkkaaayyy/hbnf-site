@@ -11,9 +11,10 @@
 // Lanes and section choices live in PROJECT_MEMORY/context/lanes.json.
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,statSync,existsSync} from 'node:fs';
 import {join,relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 
-const ROOT=new URL('..',import.meta.url).pathname;
+const ROOT=fileURLToPath(new URL('..',import.meta.url));
 const PM=join(ROOT,'PROJECT_MEMORY');
 let REF=null; // null: working tree; otherwise a git ref to read PROJECT_MEMORY from (freshness fallback)
 const CONTINUE_CAP=3000;
