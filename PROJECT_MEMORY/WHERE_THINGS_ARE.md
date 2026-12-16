@@ -66,6 +66,7 @@ Web-safe tag digits (2026-11-24, Andrew instructed; he states the logo designer 
 | positions.json, round_positions.json, geo.json | local-roots (public) | app/public/hbnf-holes/studio/ | builder v54 | git | revert PRs 407, 408 |
 | Position sync worker | Cloudflare hbnf-positions | KV 1ad6af67...; https://hbnf-positions.azworker.workers.dev/ | cron */15 | GET /, /log | delete worker |
 | hbnf-edge holemap variant patch | Cloudflare hbnf-edge | patch_home.mjs pairs (VP) | b0167baa-6fd1-40c6-992d-51a81a3191ff | content/v2 | 07868745-2b47-4bdd-abe1-3dbf2b023511 |
+| hbnf-edge basket-label hotfix (2026-12-15) | Cloudflare hbnf-edge; source authority Cloudflare only | patch_home.mjs patchHolemap HBMAP_UNIFIED branch; `var t=best&&bd<8&&d.S[best.id];` in patched response; mirror `mc_v3/site/holemap.js` still old | deployment 69544aa3cc7f4a7abf557c749278ed1d (Claude live readback) | content/v2 read; content PUT preserving other modules; exact evidence in LEDGER | restore original HBMAP_UNIFIED early return |
 | Note | hbnf-site | PROJECT_MEMORY/LANE_B_TARGET_POSITIONS_20261129.md | | git | n/a |
 | Live matrix firmware (2026-11-30 20:45 PT) | cart Elite | g159, md5 7b61e499; Mac work/layers/fw_g159.bin; repo mc_v3/firmware_g159 | g159 | Mac | fw_g158.bin |
 - Publish Mission Control: mc_v3/publish.sh. Shared map, leaderboard and name code: mc_v3/site (holemap.*, board.js, stats/). hbnf-edge source: Cloudflare only.
