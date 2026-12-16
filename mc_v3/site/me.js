@@ -519,13 +519,18 @@ function startBar(){var m=document.querySelector('main.wrap'),sta=document.getEl
   o.rows.sort(function(a,b){return a.sc-b.sc});o.rows.forEach(function(p){var n=0,first=-1;o.rows.forEach(function(q,i){if(q.sc===p.sc){if(first<0)first=i;n++}});p.rk=first+1;p.tie=n>1});return o}
  /* what is live right now; null means nothing, undefined means the request failed (keep what is shown) */
  function nextHole(s){var me='';try{me=String(localStorage.getItem('hbme_name')||'').toLowerCase()}catch(e){}var p=s.players||[],q=p.filter(function(x){return(x.names||[]).some(function(n){return String(n).toLowerCase()===me})&&x.next})[0]||p.filter(function(x){return x.next})[0];return q?{cur:Math.min(17,q.next-1),fin:q.completed>=18}:{cur:Math.min(17,s.min_holes|0),fin:(s.min_holes|0)>=18}}
+ /* Glow: the board gives one row per team with a real "thru" (holes completed), unlike the matrix feed's single
+    shared hole number. Match the signed-in player's own team by name and default the map to that team's hole. */
+ function glowHole(rows){var me='';try{me=String(localStorage.getItem('hbme_name')||'').toLowerCase()}catch(e){}if(!me||!rows||!rows.length)return null;
+  var mine=rows.filter(function(r){return String(r.name||'').split(/\s*[&\/]\s*/).some(function(n){return n.trim().toLowerCase()===me})})[0];
+  if(!mine)return null;var thru=mine.thru==='F'?18:(+mine.thru||0);return{cur:Math.min(17,thru),fin:thru>=18}}
  function fetchLive(done){rpc('hbnf_oneoff_status',function(s){if(!s)return done();rpc('hbnf_matrix_feed_v2',function(f){if(!f)return done();
    var one=!!(s.active&&s.event_id),glow=!one&&f.active&&f.label==='GLOW'&&!/^oneoff-/.test(f.revision||''),quick=!one&&!glow&&f.active&&/^quickround-/.test(f.revision||''),
     ev=one?s.event_id:glow?window.HBMapEV&&window.HBMapEV[today()]:quick?'quick:live:'+(f.holes||0):'';
    if(!ev)return done(null);
    var p=parse(one&&!/^oneoff-/.test(f.revision||'')?null:f);
    board(ev,function(rows){var list=rows||p.rows.map(function(r){r.thru=one?s.min_holes|0:0;return r});
-    var nh=one?nextHole(s):null,cur=one?nh.cur:p.hole?p.hole-1:-1,fin=one?nh.fin:!p.hole;
+    var nh=one?nextHole(s):(glow&&rows?glowHole(rows):null),cur=nh?nh.cur:p.hole?p.hole-1:-1,fin=nh?nh.fin:!p.hole;
     var o={key:ev+(one?':'+s.id:''),ev:ev,quick:quick,glow:/glow/i.test(ev),cur:fin?-1:cur,fin:fin,rows:list,fetched:one?s.last_fetch_at:null,err:one&&s.last_error,
      cards:rows&&/glow/i.test(ev)?rows.map(function(r){return r.thru==='F'?18:+r.thru||0}):null,tags:info&&info.key===ev+':'+s.id?info.tags:''};
     if(one&&s.tag_round)return rpc('hbnf_oneoff_tag_projection',function(t){if(t&&t.length)o.tags='Tags: '+t.map(function(x){return x.name+' '+x.from+' to '+x.to}).join(', ');done(o)});
