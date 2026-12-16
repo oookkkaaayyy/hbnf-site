@@ -14,7 +14,7 @@ Updated: 2026-12-16 PT. Authority: LEDGER §1; DECISIONS 12-15/16.
 
 ## Linear goal
 1. Verify deployed map source and exact layout identity.
-2. Correct score-slot progression and safe light collection, with wrap/gap/reuse tests.
+2. Connect score slots to map and verify light collection; candidate helper and withheld unsafe advice passed 35 focused assertions on Mac, not released.
 3. Physical tag confirmation/no-tag and conflict-safe settlement.
 4. Payout projection and discreet organizer tools.
 5. Mobile QR race, real journeys, release/readback and Andrew acceptance.
@@ -23,4 +23,4 @@ Updated: 2026-12-16 PT. Authority: LEDGER §1; DECISIONS 12-15/16.
 UDisc sole official scoring; no API re-research, scorecard/CardCast fetch, hbnf origin deploy or Supabase logs. Arcade Actions only. No unapproved costs, extensive usage or external messages. No repeat DONE; use deterministic local tasks for zero additional AI calls during execution.
 
 ## Next step
-Close map readback using actual route. Build and test the score-slot progression/lighting unit from accepted UDisc slots, not thru count. Finish current record PR after preflight; no parallel foundation or repeated audit.
+Bridge #16 tests passed, status page updated 3 times. Next: preflight current candidate and open draft PR; connect event-bound verified slots, roster/layout and safe collection evidence before claiming complete. No separate foundation or repeated audit.
