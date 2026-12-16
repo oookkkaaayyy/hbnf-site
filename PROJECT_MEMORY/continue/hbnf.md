@@ -4,7 +4,7 @@ Updated: 2026-12-16 PT. Authority: LEDGER §1; DECISIONS 12-15/16.
 ## State
 - #993–#998 shipped via #999; #1002 Arcade deploy workflow 49701838951 succeeded. Retrieve current version; receipts/rollback in LEDGER. Owner acceptance pending.
 - Quick Round expiry, tray history, scoring and map shipped; one known mobile tap race remains.
-- Edge basket-label hotfix 69544aa3cc7f4a7abf557c749278ed1d: Claude verified 18 holes; mirror still old. Exact guard, four corrected holes, source and rollback in LEDGER.
+- Edge basket-label hotfix 69544aa3cc7f4a7abf557c749278ed1d: Claude verified 18 holes; mirror guard ported on edge-label-mirror-20261216; validation pending. Exact guard, four corrected holes, source and rollback in LEDGER.
 - Local docs commit 195296e preserved on Mac; evidence consolidated here.
 
 ## Artifacts
@@ -12,7 +12,7 @@ Updated: 2026-12-16 PT. Authority: LEDGER §1; DECISIONS 12-15/16.
 - Cloudflare-only edge source: patch_home.mjs HBMAP_UNIFIED; WHERE_THINGS_ARE.
 
 ## Open
-- Edge durability and mirror regression; mobile tap race; owner device acceptance.
+- Edge durability, mirror regression and independent ident/stat paths; mobile tap race; owner device acceptance.
 
 ## Constraints
 - UDisc sole official scoring; no API re-research or duplicate entry. Quick Round isolated from stats. No hbnf origin deploy; Actions only for Arcade.

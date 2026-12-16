@@ -52,7 +52,7 @@ function fit(){if(FIT)return FIT;FIT={};var d=window.HBD;if(!d)return FIT;var by
  for(var par in by){var a=by[par],n=a.length,sx=0,sy=0,sxx=0,sxy=0,i;if(n<4)continue;for(i=0;i<n;i++){sx+=a[i][0];sy+=a[i][1];sxx+=a[i][0]*a[i][0];sxy+=a[i][0]*a[i][1]}
   var den=n*sxx-sx*sx;if(!den)continue;var b=(n*sxy-sx*sy)/den;FIT[par]=[(sy-b*sx)/n,b]}return FIT}
 function est(par,m){var f=fit()[par];return f?Math.max(-1,Math.min(1.5,f[0]+f[1]*m)):null}
-function nm(h){var d=window.HBD;if(!d)return"";var c=index()[h.hid+"|"+h.tid],best=null,bd=45;(c||[]).forEach(function(x){var m=mdist(x.b,h.basket);if(m<bd){bd=m;best=x}});var t=best&&d.S[best.id];return t?String(t[0]).replace(/\s*\([^)]*\)\s*$/,""):""}
+function nm(h){var d=window.HBD;if(!d)return"";var c=index()[h.hid+"|"+h.tid],best=null,bd=45;(c||[]).forEach(function(x){var m=mdist(x.b,h.basket);if(m<bd){bd=m;best=x}});var t=best&&bd<8&&d.S[best.id];return t?String(t[0]).replace(/\s*\([^)]*\)\s*$/,""):""}
 function pretty(raw,kind){raw=String(raw||"");if(!raw)return"";if(/^\d+$/.test(raw))return(kind==="pad"?"Pad ":"Basket ")+raw;var t=raw.replace(/-/g," ").replace(/\s+/g," ").trim();return t.charAt(0).toUpperCase()+t.slice(1)}
 /* course names of a layout hole's pad and basket (from the library id "H:pad>basket"), not the layout hole number */
 function ident(h){var d=window.HBD,o={pn:"",bn:""};if(!d)return o;var c=index()[h.hid+"|"+h.tid],best=null,bd=45;(c||[]).forEach(function(x){var m=mdist(x.b,h.basket);if(m<bd){bd=m;best=x}});if(!best)return o;var m=/^H:(.*?)>(.*)$/.exec(best.id);if(!m)return o;o.pn=pretty(m[1],"pad");o.bn=pretty(m[2],"basket");return o}
