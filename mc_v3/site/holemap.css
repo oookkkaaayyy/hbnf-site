@@ -11,7 +11,7 @@ html body .rv .hmp{overflow:visible}
 .hmp-ch{display:flex;gap:.25em;overflow-x:auto;padding:.3em .4em;flex:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line);background:rgba(20,22,20,.55)}
 .hmp-c{flex:none;min-width:2.2em;min-height:2.2em;border-radius:1.1em;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:.85em;padding:0 .3em}
 .hmp-c.cur{color:#ffd400;border-color:#ffd40088}.hmp-c.sel{background:#dccfb6;color:#1d1812;border-color:#dccfb6}
-.hmp-dt{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);background:rgba(20,22,20,.78)}
+.hmp-dt{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:rgba(20,22,20,.78)}
 .hmp-k{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05em;padding:.3em .2em;min-width:0;text-align:center;border-left:1px solid var(--line)}
 .hmp-k:first-child{border-left:0}
 .hmp-k span{font-size:.68em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}

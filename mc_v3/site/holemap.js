@@ -157,15 +157,19 @@ function getQuickLayout(cb){var x=new XMLHttpRequest();x.open("POST","https://hb
 function getLayout(ev,cb){if(/^quick:/.test(ev))return getQuickLayout(cb);
  var k="hbnf_ul_"+ev,c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(c)cb(c);
  var x=new XMLHttpRequest();x.open("GET",API+encodeURIComponent(ev),true);x.timeout=15000;x.onload=function(){try{var d=JSON.parse(x.responseText);if(d&&d.holes){try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}if(!c||JSON.stringify(c)!==JSON.stringify(d))cb(d)}}catch(e){}};x.send()}
-M.attach=function(card,before){if(M.P)return;if(M.map){try{M.map.remove()}catch(e){}M.map=null;M.g=null;M.mx=null;M._fk=""}var w=el("div","hmp"),mp=el("div","hmp-map"),ex=el("button","hmp-ex","Expand"),ch=el("div","hmp-ch"),dt=el("div","hmp-dt");ex.type="button";w.hidden=true;if(!document.querySelector(".dash"))w.classList.add("page");
+M.attach=function(card,before,opts){if(M.P)return;opts=opts||{};if(M.map){try{M.map.remove()}catch(e){}M.map=null;M.g=null;M.mx=null;M._fk=""}var w=el("div","hmp"),mp=el("div","hmp-map"),ex=el("button","hmp-ex","Expand"),ch=el("div","hmp-ch"),dt=el("div","hmp-dt");ex.type="button";w.hidden=true;if(!document.querySelector(".dash"))w.classList.add("page");
  var ed=el("a","hmp-ex hmp-ed","Layout");ed.href=M.edit;
- var ly=el("div","hmp-ly"),lyt=el("button","hmp-lyb",""),lym=el("button","hmp-lyb","");
- lyt.type="button";lym.type="button";lyt.innerHTML=TREE_SVG;lym.textContent="OB";lyt.title="Trees";lym.title="OB / mando";
- function syncLy(){lyt.setAttribute("aria-pressed",String(M.showTrees));lym.setAttribute("aria-pressed",String(M.showMarks))}
- lyt.onclick=function(){M.showTrees=!M.showTrees;syncLy();saveLayers();render()};lym.onclick=function(){M.showMarks=!M.showMarks;syncLy();saveLayers();render()};
- syncLy();ly.appendChild(lyt);ly.appendChild(lym);
- /* ly anchors inside the map pane itself (not the outer card) so "bottom/left" means the bottom-left of the MAP, not the bottom of the whole card (which runs through the chip row and stat tiles below the map and was landing on top of them). */
- mp.appendChild(ly);
+ /* Trees/OB layer toggles are editing-surface controls (Quick Round, Layout Builder, Mission Control):
+    the read-only home/current-round view passes {layers:false} to keep them off that screen. */
+ if(opts.layers!==false){
+  var ly=el("div","hmp-ly"),lyt=el("button","hmp-lyb",""),lym=el("button","hmp-lyb","");
+  lyt.type="button";lym.type="button";lyt.innerHTML=TREE_SVG;lym.textContent="OB";lyt.title="Trees";lym.title="OB / mando";
+  function syncLy(){lyt.setAttribute("aria-pressed",String(M.showTrees));lym.setAttribute("aria-pressed",String(M.showMarks))}
+  lyt.onclick=function(){M.showTrees=!M.showTrees;syncLy();saveLayers();render()};lym.onclick=function(){M.showMarks=!M.showMarks;syncLy();saveLayers();render()};
+  syncLy();ly.appendChild(lyt);ly.appendChild(lym);
+  /* ly anchors inside the map pane itself (not the outer card) so "bottom/left" means the bottom-left of the MAP, not the bottom of the whole card (which runs through the chip row and stat tiles below the map and was landing on top of them). */
+  mp.appendChild(ly);
+ }
  w.appendChild(mp);w.appendChild(ed);w.appendChild(ex);w.appendChild(ch);w.appendChild(dt);card.insertBefore(w,before);M.P={w:w,map:mp,ch:ch,dt:dt,ex:ex,card:card};
  function full(on){M.exp=on;M.zoomed=false;if(on){M.home=w.parentNode;M.nx=w.nextSibling;document.body.appendChild(w);document.documentElement.classList.add("hmfull")}else{document.documentElement.classList.remove("hmfull");if(M.home)M.home.insertBefore(w,M.nx&&M.nx.parentNode===M.home?M.nx:null)}
   w.classList.toggle("full",on);ex.textContent=on?"✕":"Expand";ex.setAttribute("aria-label",on?"Close":"Expand");inter(on);M._fk="";setTimeout(function(){if(M.map)M.map.invalidateSize();render()},60)}

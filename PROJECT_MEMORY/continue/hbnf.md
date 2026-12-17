@@ -1,19 +1,20 @@
 # Continue: hbnf
-Updated 2026-12-17 PT. Authority: LEDGER §1.
+Updated 2026-12-16 PT. Authority: LEDGER §1.
 
 ## State
-- #1005/#1007/#1009/#1011 (2026-12-16/17): live slots, tag confirmation, Glow payout, tap-scroll fix, all live; versions/rollbacks LEDGER §1. Owner device check pending (`#tags`, player prompt, payout line).
+- #1005/#1007/#1009/#1011: live slots, tag confirm, Glow payout, tap-scroll; live, LEDGER §1.
+- UI bugs (`fix-ui-bugs-20261216`): 5/6 fixed. 6th fixed on Mac, redeployed (hbnf `cb37d2c4`).
+- Device check pending: tags, player prompt, payout, hole row, tree/OB, QR tray.
 
 ## Artifacts
 - Handoff: `handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md`
-- SQL (all additive, drop to revert) under `mc_v3/sql/`: `glow_live_slots_20261216`, `round_tags_live_20261217`, `glow_payout_live_20261216`
-- `mc_v3/site/{me.js,holemap.js}`; `scripts/test-quick-round.mjs`
+- SQL under `mc_v3/sql/`; `mc_v3/site/{me.js,holemap.js,holemap.css}`; `scripts/test-quick-round.mjs`
 
 ## Constraints
-UDisc sole official scoring; no API re-research, origin hbnf deploy, Supabase logs, added cost. Arcade Actions only. Preserve QR isolation and other lanes.
+UDisc sole official scoring; no re-research, origin hbnf deploy, Supabase logs, added cost. Arcade Actions only. Preserve QR isolation and other lanes.
 
 ## Open
-In order, no restart: owner device check (`#tags`, player prompt, payout line); rehearsal/release.
+Merge/deploy `fix-ui-bugs-20261216`; device check above; rehearsal/release; sign-in TBD.
 
 ## Next step
-Owner device check, then rehearsal/release.
+Merge, deploy via `arcade-deploy.yml`, verify, record.
