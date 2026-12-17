@@ -369,7 +369,7 @@ var LCSS='#hbltabs{display:grid;grid-template-columns:1fr 1fr;grid-gap:4px;margi
  +'#hbltabs button[aria-selected="true"]{background:#484c34;border-color:#aebb8b;color:#f4e9d6}'
  +'#hbltabs i{width:8px;height:8px;margin-right:7px;border-radius:50%;background:#b9d08f}'
  +'html body.hbl-on #cols{display:none!important}#hbl{display:none;margin:8px 8px 0}body.hbl-on #hbl{display:block}'
- +'#hbl .card{width:auto;margin:0 0 8px}#hbl .hbl-tags{margin:0 4px 8px;color:#cbbf9f;font-size:14px}'
+ +'#hbl .card{width:auto;margin:0 0 8px}#hbl .hbl-tags{margin:0 4px 8px;color:#cbbf9f;font-size:14px}#hbl .hbl-payout{margin:0 4px 4px;color:#e9dcae;font-size:14px;font-weight:600}'
  +'#hbltabs,#hbl{grid-column:1 / -1;flex-basis:100%;align-self:start}'
  +'#hbl .hbl-actions{margin:8px 4px 0}.hbl-edit{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #aebb8b;border-radius:12px;background:#484c34;color:#f4e9d6;text-decoration:none;font:700 16px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif}'
  +'#hbqr-tray{position:fixed;inset:0;z-index:140;display:none;background:rgba(10,6,3,.58)}#hbqr-tray.open{display:flex;justify-content:flex-end}#hbqr-tray .hbqr-panel{width:min(100%,520px);height:100%;background:#292119;border-left:1px solid rgba(174,187,139,.5);box-shadow:-12px 0 40px #0009;display:flex;flex-direction:column}#hbqr-tray .hbqr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(174,187,139,.35);color:#f4e9d6;font:700 19px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif}#hbqr-tray .hbqr-head>div{min-width:0}#hbqr-tray .hbqr-head small{display:block;margin-top:4px;color:#cbbf9f;font:400 12px/1.25 Cabin,"Avenir Next",Avenir,Arial,sans-serif}#hbqr-tray .hbqr-close{flex:0 0 44px;min-width:44px;min-height:44px;border:1px solid rgba(174,187,139,.45);border-radius:10px;background:transparent;color:#f4e9d6;font-size:24px}#hbqr-tray iframe{flex:1;width:100%;border:0;background:#150d07}'
@@ -598,9 +598,10 @@ function startBar(){var m=document.querySelector('main.wrap'),sta=document.getEl
    function withSlots(sl,rows){var list=rows||p.rows.map(function(r){r.thru=one?s.min_holes|0:0;return r});
     var nh=one?nextHole(s):(glow?(glowHoleFromSlots(sl)||(rows?glowHole(rows):null)):null),cur=nh?nh.cur:p.hole?p.hole-1:-1,fin=nh?nh.fin:!p.hole;
     var o={key:ev+(one?':'+s.id:''),ev:ev,quick:quick,glow:/glow/i.test(ev),cur:fin?-1:cur,fin:fin,rows:list,fetched:one?s.last_fetch_at:null,err:one&&s.last_error,
-     cards:glow&&sl&&sl.active?{n:sl.n,teams:sl.teams}:null,tags:info&&info.key===ev+':'+s.id?info.tags:''};
-    if(one&&s.tag_round)return rpc('hbnf_oneoff_tag_projection',function(t){if(t&&t.length)o.tags='Tags: '+t.map(function(x){return x.name+' '+x.from+' to '+x.to}).join(', ');done(o)});
-    done(o)}
+     cards:glow&&sl&&sl.active?{n:sl.n,teams:sl.teams}:null,tags:info&&info.key===ev+':'+s.id?info.tags:'',payout:info&&info.key===ev+(one?':'+s.id:'')?info.payout:null};
+    function withPayout(){if(one&&s.tag_round)return rpc('hbnf_oneoff_tag_projection',function(t){if(t&&t.length)o.tags='Tags: '+t.map(function(x){return x.name+' '+x.from+' to '+x.to}).join(', ');done(o)});done(o)}
+    if(!glow)return withPayout();
+    rpc('hbnf_glow_payout_v1',function(pay){if(pay&&pay.active&&pay.started)o.payout=pay;withPayout()})}
    if(!glow)return board(ev,function(rows){withSlots(null,rows)});
    rpc('hbnf_glow_live_slots_v1',function(sl){board(ev,function(rows){withSlots(sl,rows)})})})})}
  /* the map gets the same rules as on the home page */
@@ -643,7 +644,9 @@ function startBar(){var m=document.querySelector('main.wrap'),sta=document.getEl
   if('qsDone' in d){b.disabled=true;QS.close(st.status);return}
   if('qsFin' in d){if(!qsFin){qsFin=Date.now();draw();setTimeout(function(){if(qsFin&&Date.now()-qsFin>=4000){qsFin=0;draw()}},4100);return}qsFin=0;b.disabled=true;QS.finish()}}
  function list(){if(info.local)return qsDraw();var head=info.err?'UDisc problem':info.fin?'Final':info.cur>=0?'Live, hole '+(info.cur+1):'Live';if(info.fetched&&ago(info.fetched))head+=', '+ago(info.fetched);
-  var h='<div class="hblv">'+HBBoard.head(head,'Par','')+(info.rows.length?info.rows.map(function(r){return HBBoard.row({style:'cursor:default',rank:r.rk||'',tie:r.tie,names:String(r.name).split(/\s*[&\/]\s*/),sub:r.thru==='F'||+r.thru>=18?'Final':'thru '+(r.thru||0),score:r.sc})}).join(''):HBBoard.row({style:'cursor:default',rank:'',names:['Waiting for scores'],text:''}))+'</div>'+(info.tags?'<p class="hbl-tags">'+esc(info.tags)+'</p>':'');
+  var pay=info.payout,payTxt='';
+  if(pay){var lead=(pay.leaders||[]).join(', ');payTxt=(pay.locked&&lead?esc(lead)+' $'+pay.perWinner:'Pool $'+pay.pool)+' &middot; Ace $'+pay.acePot}
+  var h='<div class="hblv">'+HBBoard.head(head,'Par','')+(info.rows.length?info.rows.map(function(r){return HBBoard.row({style:'cursor:default',rank:r.rk||'',tie:r.tie,names:String(r.name).split(/\s*[&\/]\s*/),sub:r.thru==='F'||+r.thru>=18?'Final':'thru '+(r.thru||0),score:r.sc})}).join(''):HBBoard.row({style:'cursor:default',rank:'',names:['Waiting for scores'],text:''}))+'</div>'+(payTxt?'<p class="hbl-payout">'+payTxt+'</p>':'')+(info.tags?'<p class="hbl-tags">'+esc(info.tags)+'</p>':'');
   if(info.quick)h+='<p class="hbl-actions"><button class="hbl-edit" type="button" data-hbqr-open>Open Quick Round</button></p>';
   if(card.__h===h)return;card.__h=h;card.innerHTML=h;if(info.rows.length)[].forEach.call(card.querySelectorAll('.nm b'),function(b){b.innerHTML=b.textContent.split(' & ').map(function(n){return'<span class="hbp-n" data-hbp-name="'+esc(n)+'">'+esc(n)+'</span>'}).join(' &amp; ')});var qb=card.querySelector('[data-hbqr-open]');if(qb)qb.onclick=qrTrayOpen}
  function draw(){var away=/^#(stats|tags|p\/)/.test(location.hash);
