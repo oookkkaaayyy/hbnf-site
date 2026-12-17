@@ -33,6 +33,15 @@ function ownClear(){ls(OWN,null);try{document.cookie='hbo=; '+(web?'Domain=hbnig
 function rpc(fn,body){return new Promise(function(ok,no){var t=setTimeout(function(){no(Error('t'))},5000);req(fn,body).then(function(v){clearTimeout(t);ok(v)},function(e){clearTimeout(t);no(e)})})}
 function req(fn,body){return fetch(SBU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify(body||{}),cache:'no-store'}).then(function(r){if(!r.ok)throw Error('x');return r.json()})}
 function newDev(){return'd'+Math.random().toString(36).slice(2,12)+Date.now().toString(36)}
+/* Tonight's round date, exactly as every live-feed caller on this site already computes it
+   (liveTab()'s own today(), hbnf_glow_live_slots_v1's own server-side default): a Glow round
+   is keyed by the PT calendar date, so a save after midnight still lands on tonight's round. */
+function todayPT(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})}catch(e){return''}}
+/* A fresh id per tag write, so a doubled tap or a retried request is a no-op server-side
+   (hbnf_verify_round_tag_v1 / hbnf_mark_round_untagged_v1 are both idempotent on this id)
+   instead of a second, confusing write. Not a device id -- a new one every save. */
+function editId(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+ return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}
 var DEV=null,waiting=[];
 function IDU(){return web&&location.hostname!=='hbnightflyers.com'&&!/^arcade\./.test(location.hostname)?'https://hbnightflyers.com/arcade/id':'/arcade/id'}
 function device(cb){if(DEV)return cb(DEV);waiting.push(cb);if(waiting.length>1)return;
@@ -118,7 +127,7 @@ var NAMES_=null,pop=null;
 function recent(cb){var c=jget('hbme_recent');if(c)cb(c);rpc('arcade_recent_names',{}).then(function(n){if(n&&n.length){ls('hbme_recent',JSON.stringify(n));cb(n)}}).catch(function(){})}
 function names(cb){var c=jget('hbme_names');if(c)cb(c);rpc('arcade_known_names',{}).then(function(n){if(n&&n.length){ls('hbme_names',JSON.stringify(n));cb(n)}}).catch(function(){if(c)return; /* database slow or down: the saved league copy still lists the players */
  fetch('https://hbnightflyers.com/api/public-league').then(function(r){return r.json()}).then(function(d){d=Array.isArray(d)?d[0]:d;cb(((d&&d.tags&&d.tags.players)||[]).map(function(p){return p.name}).sort())}).catch(function(){cb([])})})}
-var PCSS='.hbmp{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;background:rgba(10,6,3,.82);display:flex;justify-content:center;align-items:flex-start;padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));box-sizing:border-box;font:700 16px/1.25 Cabin,"Avenir Next",Avenir,Arial,sans-serif;text-align:left}.hbmp *{box-sizing:border-box;font-family:inherit}.hbmp-box{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;background:#22160d;color:#f6edde;border:1px solid #4a301f;border-radius:16px;padding:12px}.hbmp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:18px}.hbmp input{width:100%;min-width:0;height:48px;flex:none;margin:0 0 8px;padding:0 12px;border-radius:10px;border:1px solid #6a4a30;background:#150d07;color:#f6edde;font-size:17px;font-weight:700;-webkit-appearance:none}.hbmp button{min-height:44px;min-width:44px;margin:0;padding:6px 8px;border-radius:10px;border:1px solid #4a301f;background:#2e1e12;color:#f6edde;font-size:15px;font-weight:700;cursor:pointer;overflow-wrap:anywhere;line-height:1.2;-webkit-appearance:none}.hbmp button.on{border-color:#8e9b6c;box-shadow:inset 0 0 0 2px #8e9b6c}.hbmp-list{flex:none;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(44px,auto);grid-gap:6px;align-content:start}.hbmp .hbmp-list button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}.hbmp button.hbmp-add{background:#8e9b6c;border-color:#8e9b6c;color:#150d07;grid-column:1/-1}.hbmp button.hbmp-g{margin-top:8px;flex:none}.hbmp-err{color:#e0a080;font-size:14px}.hbme-nudge{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147482000;display:flex;white-space:nowrap;background:#22160d;border:1px solid #8e9b6c;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.45);font:700 15px/1.2 Cabin,"Avenir Next",Avenir,Arial,sans-serif}.hbme-nudge button{min-height:44px;min-width:44px;border:0;background:none;color:#f6edde;font:inherit;padding:0 16px;cursor:pointer}.hbme-nudge button+button{color:#b8a488;padding:0 12px;border-left:1px solid #4a301f}';
+var PCSS='.hbmp{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;background:rgba(10,6,3,.82);display:flex;justify-content:center;align-items:flex-start;padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));box-sizing:border-box;font:700 16px/1.25 Cabin,"Avenir Next",Avenir,Arial,sans-serif;text-align:left}.hbmp *{box-sizing:border-box;font-family:inherit}.hbmp-box{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;background:#22160d;color:#f6edde;border:1px solid #4a301f;border-radius:16px;padding:12px}.hbmp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:18px}.hbmp input{width:100%;min-width:0;height:48px;flex:none;margin:0 0 8px;padding:0 12px;border-radius:10px;border:1px solid #6a4a30;background:#150d07;color:#f6edde;font-size:17px;font-weight:700;-webkit-appearance:none}.hbmp button{min-height:44px;min-width:44px;margin:0;padding:6px 8px;border-radius:10px;border:1px solid #4a301f;background:#2e1e12;color:#f6edde;font-size:15px;font-weight:700;cursor:pointer;overflow-wrap:anywhere;line-height:1.2;-webkit-appearance:none}.hbmp button.on{border-color:#8e9b6c;box-shadow:inset 0 0 0 2px #8e9b6c}.hbmp-list{flex:none;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(44px,auto);grid-gap:6px;align-content:start}.hbmp .hbmp-list button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}.hbmp button.hbmp-add{background:#8e9b6c;border-color:#8e9b6c;color:#150d07;grid-column:1/-1}.hbmp button.hbmp-g{margin-top:8px;flex:none}.hbmp button.hbmp-nt{margin-top:6px;flex:none;background:transparent;border-color:transparent;color:#b8a488;font-weight:600}.hbmp-err{color:#e0a080;font-size:14px}.hbme-nudge{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147482000;display:flex;white-space:nowrap;background:#22160d;border:1px solid #8e9b6c;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.45);font:700 15px/1.2 Cabin,"Avenir Next",Avenir,Arial,sans-serif}.hbme-nudge button{min-height:44px;min-width:44px;border:0;background:none;color:#f6edde;font:inherit;padding:0 16px;cursor:pointer}.hbme-nudge button+button{color:#b8a488;padding:0 12px;border-left:1px solid #4a301f}';
 function pstyle(){if(document.getElementById('hbmp-css'))return;var s=document.createElement('style');s.id='hbmp-css';s.textContent=PCSS+SCSS+GCSS;document.head.appendChild(s)}
 /* pick({keep:true}) returns the choice without changing the profile (one score on a guest device) */
 function pick(opt){opt=opt||{};if(pop)pop.close();pstyle();
@@ -168,26 +177,36 @@ function ask(n){var no=jget('hbme_no')||[];if(no.indexOf(norm(n))>=0||document.q
  var b=document.createElement('div');b.className='hbme hbme-ask';b.innerHTML='<b>Playing as '+esc(n)+'?</b><button type="button">Yes</button><button type="button">No</button>';document.body.appendChild(b);
  var k=b.querySelectorAll('button');function off(){if(b.parentNode)b.parentNode.removeChild(b)}
  k[0].onclick=function(e){e.stopPropagation();off();set(n);tagIfKnown(n)};k[1].onclick=function(e){e.stopPropagation();off();no.push(norm(n));ls('hbme_no',JSON.stringify(no.slice(-30)))};setTimeout(off,15000)}
-/* a player on tonight's live scorecard who has no verified tag yet: after they pick their name, ask for their tag number once, right here.
-   round-tags.js (if loaded on this page) exposes window.HBNFRoundTags with isTagUnknown()/setDraftTag(); this is the one existing bridge to it. */
-function tagIfKnown(n){var RT=window.HBNFRoundTags;if(!RT||typeof RT.setDraftTag!=='function')return;
- /* every player in a live round is asked for their tag number -- not only ones flagged "unknown" -- so a tag that
-    changed hands gets caught instead of quietly carrying over last week's holder. Pre-filled with whatever is on
-    file (round draft first, else the current official holder) so re-entering the same number is one tap.
-    setDraftTag() writes it as this round's incoming/starting tag however late in the round it's entered -- it does
-    not read as a mid-round change; that's the one existing write path and we reuse it unchanged. */
- var cur=null;
- try{var dm=typeof RT.getDraftMap==='function'?RT.getDraftMap():null;if(dm&&dm[n])cur=Number(dm[n])}catch(e){}
- if(!cur){try{var cm=typeof RT.getCurrentMap==='function'?RT.getCurrentMap():null;if(cm&&cm[n])cur=Number(cm[n])}catch(e){}}
- style();pstyle();
+/* a player on tonight's live scorecard who has no verified tag yet: after they pick their name, ask for
+   their tag number once, right here. Calls the tag-confirm RPCs directly (hbnf_round_tag_status_v1 to
+   read, hbnf_verify_round_tag_v1 / hbnf_mark_round_untagged_v1 to write) -- these are the same tables
+   the organizer tool uses, so a number saved here is the same confirmed record either side sees. */
+function tagIfKnown(n){style();pstyle();
+ var d=todayPT();if(!d)return;
  var b=document.createElement('div');b.className='hbmp';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tag number');
- b.innerHTML='<div class="hbmp-box"><div class="hbmp-top"><span>Your tag #, '+esc(n)+'</span><button type="button" class="hbmp-x" aria-label="Skip">×</button></div><input type="number" inputmode="numeric" min="1" step="1" placeholder="Tag number" aria-label="Tag number"'+(cur?' value="'+cur+'"':'')+'><div class="hbmp-err" role="alert"></div><button type="button" class="hbmp-g" data-save="1">Save</button></div>';
- document.body.appendChild(b);var i=b.querySelector('input'),err=b.querySelector('.hbmp-err');
+ b.innerHTML='<div class="hbmp-box"><div class="hbmp-top"><span>Your tag #, '+esc(n)+'</span><button type="button" class="hbmp-x" aria-label="Skip">×</button></div><input type="number" inputmode="numeric" min="1" step="1" placeholder="Tag number" aria-label="Tag number"><div class="hbmp-err" role="alert"></div><button type="button" class="hbmp-g" data-save="1">Save</button><button type="button" class="hbmp-nt" data-notag="1">I don\u2019t have my tag tonight</button></div>';
+ document.body.appendChild(b);var i=b.querySelector('input'),err=b.querySelector('.hbmp-err'),busy=false;
  function close(){if(b.parentNode)b.parentNode.removeChild(b)}
- function save(){var t=Number(i.value)||0;if(!(t>0)){err.textContent='Enter the number on your tag.';return}RT.setDraftTag(n,t);close()} /* writes immediately; round-tags.js shows its own toast on failure */
- b.querySelector('.hbmp-x').onclick=close;b.querySelector('[data-save]').onclick=save;
- i.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();save()}};
- if(cur)setTimeout(function(){try{i.select()}catch(e){}},30);else if(!('ontouchstart' in window))setTimeout(function(){try{i.focus()}catch(e){}},30)}
+ /* prefill with whatever is already on file for tonight, so re-entering the same number is one tap */
+ rpc('hbnf_round_tag_status_v1',{p_round_date:d,p_event_type:'glow'}).then(function(st){
+  if(!st||!st.active||busy||!b.isConnected)return;
+  var row=(st.rows||[]).filter(function(r){return norm(r.player)===norm(n)})[0];
+  if(row&&row.tag_number){i.value=row.tag_number;try{i.select()}catch(e){}}
+  else if(!('ontouchstart' in window))try{i.focus()}catch(e){}
+ },function(){});
+ function save(){var t=Number(i.value)||0;if(!(t>0)){err.textContent='Enter the number on your tag.';return}
+  if(busy)return;busy=true;err.textContent='';
+  rpc('hbnf_verify_round_tag_v1',{p_round_date:d,p_event_type:'glow',p_player_name:n,p_tag_number:t,p_expected_authority_revision:null,p_expected_entry_revision:null,p_client_edit_id:editId()}).then(function(r){busy=false;
+   if(r&&r.status==='conflict'){err.textContent='Tonight\u2019s tags are already locked in -- find your organizer.';return}
+   close()
+  },function(){busy=false;err.textContent='Couldn\u2019t save -- check your connection and try again.'})}
+ function notag(){if(busy)return;busy=true;err.textContent='';
+  rpc('hbnf_mark_round_untagged_v1',{p_round_date:d,p_event_type:'glow',p_player_name:n,p_client_edit_id:editId()}).then(function(r){busy=false;
+   if(r&&r.status==='conflict'){err.textContent='Tonight\u2019s tags are already locked in -- find your organizer.';return}
+   close()
+  },function(){busy=false;err.textContent='Couldn\u2019t save -- check your connection and try again.'})}
+ b.querySelector('.hbmp-x').onclick=close;b.querySelector('[data-save]').onclick=save;b.querySelector('[data-notag]').onclick=notag;
+ i.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();save()}}}
 /* proactive: a known device shows up during a live round and hasn't picked a name yet -- ask once, don't wait for them to tap a link */
 var livePrompted=false;
 function liveHost(){return /(^|\.)hbnightflyers\.com$/.test(location.hostname)||location.hostname==='192.168.77.1'}
@@ -197,11 +216,8 @@ function liveNudge(){
  /* already named on this device from an earlier visit -- still ask for THIS round's tag number once,
     every live round, since "already picked a name before" does not mean "already entered tonight's tag". */
  roundTagNudge()}
-function roundTagNudge(){var RT=window.HBNFRoundTags;if(!RT||!NAME)return;
- var d;try{d=typeof RT.getLoadedDate==='function'?RT.getLoadedDate():''}catch(e){d=''}
- if(!d)return; /* round not loaded on this page yet -- round-tags.js will fire hbnf:incoming-tags-changed when it is, see listener below */
+function roundTagNudge(){if(!NAME)return;var d=todayPT();if(!d)return;
  var key='hbme_tagasked_'+d+'_'+norm(NAME);if(ls(key))return;ls(key,'1');tagIfKnown(NAME)}
-document.addEventListener('hbnf:incoming-tags-changed',function(){roundTagNudge()});
 /* never played: repeated opens of one profile quietly feature that player */
 function opened(n){if(!known||NAME||guest||!n)return;
  if(live.some(function(x){return norm(x)===norm(n)}))ask(n);
@@ -231,10 +247,46 @@ function ico(k){var d={menu:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"
 var IK=[['stats','tags','layout','arcade'],['events','weather','dye']];
 /* one compact menu on every site: each family is a name row over a strip of its places */
 function menu(){return '<nav class="hbms-groups">'+GROUPS.map(function(g,i){return '<div class="hbms-g"><div class="hbms-h">'+link(g[0],'hbms-p')+(i?'':'<button type="button" class="hbmp-x" aria-label="Close">×</button>')+'</div><div class="hbms-k">'+g[1].map(function(x,j){return '<a href="'+x[1]+'"'+(here(x[1])?' aria-current="page"':'')+'>'+ico(IK[i][j])+'<span>'+esc(x[0])+'</span></a>'}).join('')+'</div></div>'}).join('')+'</nav>'}
-/* #tags and #stats open that tab on the home page */
-function tab(){if(location.hostname!=='hbnightflyers.com'||location.hash!=='#tags')return;var n=0;(function go(){var b=document.getElementById('t-tags'); /* by id: the header's own Tags button also reads "Tags" and toggles the view back off */
- if(b){if(b.getAttribute('aria-selected')!=='true')b.click()}else if(++n<20)setTimeout(go,250)})()}
-var GCSS='.hbmp.hbms-m{z-index:2147483646;display:block;padding:0;background:rgba(18,13,9,.45)}.hbmp.hbms-m .hbmp-box{position:absolute;width:320px;max-width:calc(100% - 16px);max-height:calc(100% - 16px);overflow:auto;padding:0;background:#292119;color:#f4e9d6;border:1px solid rgba(140,149,106,.34);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.5)}.hbmp.hbms-m .hbms-g+.hbms-g{border-top:1px solid rgba(140,149,106,.34)}.hbmp.hbms-m .hbms-h{display:flex;align-items:center;justify-content:space-between;background:#3a2f23}.hbmp.hbms-m a{color:#f4e9d6;text-decoration:none}.hbmp.hbms-m a.hbms-p{flex:1;display:flex;align-items:center;min-height:40px;padding:0 14px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b4c58f}.hbmp.hbms-m button.hbmp-x{margin:0 0 0 6px;min-height:40px;min-width:44px;border:0;border-radius:0;background:transparent;color:#b8ab95;font-size:20px}.hbmp.hbms-m .hbms-k{display:flex;background:#1d1812;padding:5px}.hbmp.hbms-m .hbms-k a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:62px;padding:9px 2px 7px;border-radius:10px;font-size:12px;font-weight:700;line-height:1.15;text-align:center}.hbmp.hbms-m .hbms-k a+a{margin-left:5px}.hbmp.hbms-m .hbms-k svg{color:#b4c58f;flex:none}.hbmp.hbms-m .hbms-k a[aria-current]{background:#4a4a31}.hbmp.hbms-m a.hbms-p[aria-current]{background:#4a4a31;color:#f4e9d6}.hbms-b.hbms-b,.hbnv-b.hbnv-b{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:48px;min-width:48px!important;height:46px;min-height:46px!important;padding:0!important;border-radius:13px!important;line-height:1;flex:none}.hbnv-row{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-left:auto;flex:none}html body header.top .wrap{flex-wrap:nowrap!important}html body header.top .brand{min-width:0!important;flex:1 1 0!important;overflow:hidden}html body header.top .brand>*:not(img){min-width:0}@media (max-width:430px){.hbnv-row{gap:4px}.hbms-b.hbms-b,.hbnv-b.hbnv-b{width:44px;min-width:44px!important}}.hbnv-b{border:1px solid rgba(140,149,106,.34);background:transparent;color:#f4e9d6;font:700 11px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif;cursor:pointer;-webkit-appearance:none}.hbnv-b svg{color:#b4c58f}.hbnv-b[aria-pressed=true]{background:#4a4a31;border-color:#b4c58f}';
+/* Tags: the organizer's in-round fix, reached the same discreet way as any other site -- the existing
+   Tags menu link / nav button, nothing new added to the public page. Shows every real participant of
+   tonight's round with their confirm status, and a one-tap number or "no tag" fix for whoever is wrong. */
+function closeTags(){var t=document.getElementById('hb-tags-tray');if(t&&t.parentNode)t.parentNode.removeChild(t)}
+function tagRow(row,d){var num=row.tag_number||'',st=row.status,busy=false;
+ var li=document.createElement('div');li.className='hbtg-row';
+ li.innerHTML='<b>'+esc(row.player)+'</b><i class="hbtg-st hbtg-'+esc(st)+'">'+(st==='confirmed'?'#'+num:st==='untagged'?'No tag':st==='unconfirmed'?'Unconfirmed':'Unknown')+'</i><input type="number" inputmode="numeric" min="1" step="1" placeholder="#" aria-label="Tag number for '+esc(row.player)+'"'+(num?' value="'+num+'"':'')+'><button type="button" data-fix-save="1">Save</button><button type="button" data-fix-notag="1">No tag</button>';
+ var i=li.querySelector('input');
+ function lock(v){busy=v;li.classList.toggle('busy',v)}
+ li.querySelector('[data-fix-save]').onclick=function(){var t=Number(i.value)||0;if(!(t>0)||busy)return;lock(true);
+  rpc('hbnf_verify_round_tag_v1',{p_round_date:d,p_event_type:'glow',p_player_name:row.player,p_tag_number:t,p_expected_authority_revision:null,p_expected_entry_revision:null,p_client_edit_id:editId()}).then(function(r){lock(false);
+   if(r&&r.status==='conflict'){li.querySelector('.hbtg-st').textContent='Locked -- handoff done';return}
+   li.querySelector('.hbtg-st').className='hbtg-st hbtg-confirmed';li.querySelector('.hbtg-st').textContent='#'+t
+  },function(){lock(false)})};
+ li.querySelector('[data-fix-notag]').onclick=function(){if(busy)return;lock(true);
+  rpc('hbnf_mark_round_untagged_v1',{p_round_date:d,p_event_type:'glow',p_player_name:row.player,p_client_edit_id:editId()}).then(function(r){lock(false);
+   if(r&&r.status==='conflict'){li.querySelector('.hbtg-st').textContent='Locked -- handoff done';return}
+   i.value='';li.querySelector('.hbtg-st').className='hbtg-st hbtg-untagged';li.querySelector('.hbtg-st').textContent='No tag'
+  },function(){lock(false)})};
+ return li}
+function openTags(){if(document.getElementById('hb-tags-tray'))return;style();pstyle();
+ var d=todayPT();
+ var t=document.createElement('div');t.id='hb-tags-tray';t.className='hbmp';t.setAttribute('role','dialog');t.setAttribute('aria-label','Tonight\u2019s tags');
+ t.innerHTML='<div class="hbmp-box"><div class="hbmp-top"><span>Tonight\u2019s tags</span><button type="button" class="hbmp-x" aria-label="Close">×</button></div><div class="hbtg-list"><p class="hbtg-empty">Loading\u2026</p></div></div>';
+ document.body.appendChild(t);
+ t.querySelector('.hbmp-x').onclick=function(){location.hash=''};
+ var list=t.querySelector('.hbtg-list');
+ rpc('hbnf_round_tag_status_v1',{p_round_date:d,p_event_type:'glow'}).then(function(st){
+  if(!t.isConnected)return;
+  if(!st||!st.active||!(st.rows||[]).length){list.innerHTML='<p class="hbtg-empty">No live round tonight.</p>';return}
+  list.innerHTML='';
+  if(st.finalized){var note=document.createElement('p');note.className='hbtg-empty';note.textContent='Tags for tonight are already handed off; changes here are locked.';list.appendChild(note)}
+  st.rows.forEach(function(r){list.appendChild(tagRow(r,d))})
+ },function(){if(t.isConnected)list.innerHTML='<p class="hbtg-empty">Couldn\u2019t load -- check your connection.</p>'})}
+function tab(){if(location.hostname!=='hbnightflyers.com')return;if(location.hash==='#tags')openTags();else closeTags()}
+var GCSS='.hbmp.hbms-m{z-index:2147483646;display:block;padding:0;background:rgba(18,13,9,.45)}.hbmp.hbms-m .hbmp-box{position:absolute;width:320px;max-width:calc(100% - 16px);max-height:calc(100% - 16px);overflow:auto;padding:0;background:#292119;color:#f4e9d6;border:1px solid rgba(140,149,106,.34);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.5)}.hbmp.hbms-m .hbms-g+.hbms-g{border-top:1px solid rgba(140,149,106,.34)}.hbmp.hbms-m .hbms-h{display:flex;align-items:center;justify-content:space-between;background:#3a2f23}.hbmp.hbms-m a{color:#f4e9d6;text-decoration:none}.hbmp.hbms-m a.hbms-p{flex:1;display:flex;align-items:center;min-height:40px;padding:0 14px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b4c58f}.hbmp.hbms-m button.hbmp-x{margin:0 0 0 6px;min-height:40px;min-width:44px;border:0;border-radius:0;background:transparent;color:#b8ab95;font-size:20px}.hbmp.hbms-m .hbms-k{display:flex;background:#1d1812;padding:5px}.hbmp.hbms-m .hbms-k a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:62px;padding:9px 2px 7px;border-radius:10px;font-size:12px;font-weight:700;line-height:1.15;text-align:center}.hbmp.hbms-m .hbms-k a+a{margin-left:5px}.hbmp.hbms-m .hbms-k svg{color:#b4c58f;flex:none}.hbmp.hbms-m .hbms-k a[aria-current]{background:#4a4a31}.hbmp.hbms-m a.hbms-p[aria-current]{background:#4a4a31;color:#f4e9d6}.hbms-b.hbms-b,.hbnv-b.hbnv-b{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:48px;min-width:48px!important;height:46px;min-height:46px!important;padding:0!important;border-radius:13px!important;line-height:1;flex:none}.hbnv-row{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-left:auto;flex:none}html body header.top .wrap{flex-wrap:nowrap!important}html body header.top .brand{min-width:0!important;flex:1 1 0!important;overflow:hidden}html body header.top .brand>*:not(img){min-width:0}@media (max-width:430px){.hbnv-row{gap:4px}.hbms-b.hbms-b,.hbnv-b.hbnv-b{width:44px;min-width:44px!important}}.hbnv-b{border:1px solid rgba(140,149,106,.34);background:transparent;color:#f4e9d6;font:700 11px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif;cursor:pointer;-webkit-appearance:none}.hbnv-b svg{color:#b4c58f}.hbnv-b[aria-pressed=true]{background:#4a4a31;border-color:#b4c58f}'
++'#hb-tags-tray .hbmp-box{max-width:420px}.hbtg-list{overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;min-height:0}.hbtg-empty{color:#b8a488;font-weight:600;margin:0;padding:8px 2px}'
++'.hbtg-row{display:grid;grid-template-columns:minmax(0,1fr) auto 64px auto auto;gap:6px;align-items:center;padding:6px;border:1px solid #4a301f;border-radius:10px;background:#2e1e12}.hbtg-row.busy{opacity:.5;pointer-events:none}'
++'.hbtg-row b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.hbtg-st{font-size:13px;font-weight:700;color:#b8a488;white-space:nowrap}.hbtg-st.hbtg-confirmed{color:#b9d08f}.hbtg-st.hbtg-untagged{color:#cbbf9f}.hbtg-st.hbtg-unknown,.hbtg-st.hbtg-unconfirmed{color:#e0a080}'
++'.hbtg-row input{height:40px;min-height:40px;margin:0;padding:0 8px;font-size:15px;width:64px}.hbtg-row button{min-height:40px;min-width:0;padding:6px;font-size:13px}';
 var SCSS='.hbms-list{overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:6px;min-height:0}.hbmp .hbms-list a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 8px;border-radius:10px;border:1px solid #4a301f;background:#2e1e12;color:#f6edde;font-size:16px;font-weight:700;text-decoration:none;line-height:1.2}.hbmp .hbms-list a[aria-current]{border-color:#8e9b6c;box-shadow:inset 0 0 0 2px #8e9b6c}.hbms-b{white-space:nowrap;cursor:pointer;flex:none}.hbms-own{font:700 14px/1 Cabin,"Avenir Next",Avenir,Arial,sans-serif;min-height:44px;min-width:56px;padding:0 14px;margin-left:8px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit}.hbms-float{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147481000;background:#22160d;color:#f6edde;border-color:#4a301f}';
 function here(u){var a=document.createElement('a');a.href=u;if(a.hostname!==location.hostname)return false;var p=function(x){return x.replace(/index\.html$/,'').replace(/\/+$/,'')};
  return p(a.pathname)===p(location.pathname)&&(/^#(stats|tags)$/.test(a.hash)?a.hash:'')===(/^#(stats|tags)$/.test(location.hash)?location.hash:'')}
