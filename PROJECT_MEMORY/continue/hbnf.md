@@ -14,5 +14,5 @@ Updated 2026-12-17 PT. Authority: LEDGER §1.
 ## Constraints
 UDisc sole official scoring; no API re-research, origin hbnf deploy, Supabase logs, added cost. Arcade Actions only. Preserve QR isolation and other lanes.
 
-## Next step
+## Open
 In order, no restart: PR from `tap-scroll-fix-20261217`, merge, deploy, verify, record; owner device check (`#tags`, player prompt, payout line); rehearsal/release.
