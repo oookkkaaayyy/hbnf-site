@@ -29,6 +29,10 @@ h=re.sub(r'cart\.js\?v=\d+','cart.js?v=r2',h)
 open(s+'/index.relay.html','w').write(h)
 open(s+'/index.pub.html','w').write(h.replace(os.environ['RS'],''))
 P
+# board.js's loader appends a hardcoded "?v=NNN" to every stats/*.js fetch. Stamp a
+# fresh value on every publish so a client that already cached these files is forced
+# to refetch (root cause of the 2026-12-18 "fix not live on my iPad" report).
+perl -pi -e 's/\?v=\d+"/\?v='"${SHA:0:7}"'"/g' "$S/board.js"
 put(){ code=$(curl -s -m60 -o /dev/null -w "%{http_code}" -X POST -H "X-K: $KEY" --data-binary @"$2" "$H/admin/put?p=$1"); echo "$code $1"; [ "$code" = 200 ] || exit 1; }
 for f in cartguide.js board.js dash.css family.css arcade.css arcade.js arcade_art.js mc.css fit.js sheet.js controls.js dash.js holemap.js mapx.js holemap.css holedata.js leaflet.js leaflet.css stats/hbdata.js stats/hbseason.js stats/hbstats.js stats/hbusers.js stats/hbprofile.js stats/tagdigits.js stats/hbmore.js play/index.html play/qr.js me.js; do put "/$f" "$S/$f"; done
 put /cart.js "$S/cart.remote.js"

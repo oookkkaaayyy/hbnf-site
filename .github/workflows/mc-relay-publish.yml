@@ -36,6 +36,20 @@ jobs:
         run: python3 mc_v3/remote/build_remote.py
         working-directory: mc_v3
 
+      - name: Bump stats-JS cache-busting version in board.js
+        # board.js's loader appends a hardcoded "?v=NNN" to every stats/*.js fetch
+        # (hbdata.js, hbseason.js, hbstats.js, hbusers.js, hbprofile.js). That number
+        # was never bumped on deploy, so a client that had already cached these files
+        # had no reason to refetch after a fix shipped (root cause of the 2026-12-18
+        # "fix still not live on my iPad" report). Stamp it with this commit's short
+        # SHA on every publish so every deploy forces a fresh fetch. Publish-time only
+        # (not committed back) — same pattern as index.html's RSEC/cart.js?v= rewrite
+        # in mc_v3/publish.sh.
+        run: |
+          set -euo pipefail
+          perl -pi -e 's/\?v=\d+"/\?v='"${GITHUB_SHA:0:7}"'"/g' mc_v3/site/board.js
+          grep -o 'v=[a-f0-9]*"' mc_v3/site/board.js | sort -u
+
       - name: Publish relay files
         env:
           KEY: ${{ secrets.MC_RELAY_KEY }}
