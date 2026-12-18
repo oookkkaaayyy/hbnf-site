@@ -1,0 +1,155 @@
+{
+  "snapshot_utc": "2026-12-18T16:45:58.738Z",
+  "routes": [],
+  "domains": [
+    {
+      "hostname": "hbnightflyers.com",
+      "service": "hbnf-edge"
+    },
+    {
+      "hostname": "control.hbnightflyers.com",
+      "service": "hbnf-cart-remote"
+    },
+    {
+      "hostname": "round.hbnightflyers.com",
+      "service": "hbnf-cart-remote"
+    },
+    {
+      "hostname": "arcade.hbnightflyers.com",
+      "service": "hbnf-arcade"
+    }
+  ],
+  "workers": [
+    {
+      "name": "hbnf-edge",
+      "active": [
+        {
+          "version_id": "264364ea-17e2-4b25-b9dd-d17df0089bdd",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "264364ea-17e2-4b25-b9dd-d17df0089bdd",
+          "modules": [
+            "index.js",
+            "patch_home.mjs",
+            "patch_profile.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-cart-remote",
+      "active": [
+        {
+          "version_id": "a3043a30-32d9-4b38-be0b-481b297e61bd",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "a3043a30-32d9-4b38-be0b-481b297e61bd",
+          "modules": [
+            "worker.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-arcade",
+      "error": "ENOENT: no such file or directory, open 'live-backup/hbnf-arcade/e2c02512-61ef-4e74-85d4-680144eb6663/public/arcade/admin/index.html'"
+    },
+    {
+      "name": "hbnf",
+      "error": "ENOENT: no such file or directory, open 'live-backup/hbnf/cb37d2c4-2aad-4250-8bc4-8880d5704ed3/public/admin.html'"
+    },
+    {
+      "name": "hbnf-oneoff",
+      "active": [
+        {
+          "version_id": "10535705-f1fe-480b-bf9d-fdf0b66fb9f3",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "10535705-f1fe-480b-bf9d-fdf0b66fb9f3",
+          "modules": [
+            "worker.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-edge-prev9",
+      "active": [
+        {
+          "version_id": "6bd68608-4703-4260-838a-ff407551db0b",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "6bd68608-4703-4260-838a-ff407551db0b",
+          "modules": [
+            "index.js",
+            "patch_home.mjs",
+            "patch_profile.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-udisc-layout",
+      "active": [
+        {
+          "version_id": "3ef28d1e-8a09-4a12-8813-f90f9d28eb13",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "3ef28d1e-8a09-4a12-8813-f90f9d28eb13",
+          "modules": [
+            "worker.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-positions",
+      "active": [
+        {
+          "version_id": "fba9f18a-77a4-418a-afcb-18b5901a99fb",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "fba9f18a-77a4-418a-afcb-18b5901a99fb",
+          "modules": [
+            "worker.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hbnf-cart-vpfix",
+      "active": [
+        {
+          "version_id": "023ed675-c1b1-4fa4-8007-7c53a19172c7",
+          "percentage": 100
+        }
+      ],
+      "versions": [
+        {
+          "version_id": "023ed675-c1b1-4fa4-8007-7c53a19172c7",
+          "modules": [
+            "w.js"
+          ]
+        }
+      ]
+    }
+  ]
+}

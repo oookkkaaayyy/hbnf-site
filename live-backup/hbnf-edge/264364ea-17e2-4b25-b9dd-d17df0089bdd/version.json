@@ -1,0 +1,19 @@
+{
+  "version_id": "264364ea-17e2-4b25-b9dd-d17df0089bdd",
+  "percentage": 100,
+  "number": 104,
+  "created_on": "2026-12-18T07:50:43.628915Z",
+  "main_module": "index.js",
+  "compatibility_date": "2024-09-01",
+  "bindings": [
+    {
+      "name": "HBNF",
+      "type": "service",
+      "service": "hbnf"
+    },
+    {
+      "name": "SNAP",
+      "type": "kv_namespace"
+    }
+  ]
+}

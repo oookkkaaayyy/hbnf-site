@@ -1,0 +1,27 @@
+{
+  "version_id": "10535705-f1fe-480b-bf9d-fdf0b66fb9f3",
+  "percentage": 100,
+  "number": 9,
+  "created_on": "2026-12-06T02:33:11.156562Z",
+  "main_module": "worker.js",
+  "compatibility_date": "2025-01-01",
+  "bindings": [
+    {
+      "name": "RPC_SECRET",
+      "type": "secret_text"
+    },
+    {
+      "name": "SB_KEY",
+      "type": "secret_text"
+    },
+    {
+      "name": "SB_URL",
+      "type": "plain_text",
+      "text": "https://phcpbvuqibyarpfrftgx.supabase.co"
+    },
+    {
+      "name": "STATE",
+      "type": "kv_namespace"
+    }
+  ]
+}

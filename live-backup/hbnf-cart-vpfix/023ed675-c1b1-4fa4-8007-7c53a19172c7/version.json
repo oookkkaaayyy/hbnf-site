@@ -1,0 +1,15 @@
+{
+  "version_id": "023ed675-c1b1-4fa4-8007-7c53a19172c7",
+  "percentage": 100,
+  "number": 1,
+  "created_on": "2026-11-26T02:46:54.016909Z",
+  "main_module": "w.js",
+  "compatibility_date": "2026-07-28",
+  "bindings": [
+    {
+      "name": "INNER",
+      "type": "service",
+      "service": "hbnf-cart2-private-stage-20261010"
+    }
+  ]
+}
