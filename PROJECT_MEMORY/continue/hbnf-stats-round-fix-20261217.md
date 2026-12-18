@@ -1,25 +1,18 @@
 # Stats Round view fix (2026-12-17)
 
-Owner report: tapping a column in Stats > Winning score opens an inconsistent Round view; map missing on most dates; "with X" shows only one teammate; wanted one unified map (same module as home/round.hbnightflyers.com).
+Owner report: Round popup inconsistent across dates; map missing most dates; "with X" shows only one teammate.
 
-## Root cause (verified in code + live Supabase)
-- `mc_v3/site/stats/hbprofile.js` viewRound()/paint() called `window.HBMapShow`/`window.HBMapEV`/`window.HBMapRelease`. None of these globals is defined anywhere in this repo, in its git history (200 commits checked), or in the live `hbnf-edge` worker's `patch_profile.mjs` VIEWS template (confirmed by direct fetch of the live worker script via the Cloudflare API: zero assignments to any of the three). The map has never actually rendered in this view, on any date, in production.
-- "with X": `openRound()` picks one arbitrary profile from the round's partners; `x.partner` is "every partner except that one," which for a standard 2-person team is always exactly one name.
-- Historical data gap (verified live against Supabase `league_state.glow`): rounds before 2026-04-18 have only aggregate trophyHistory, no hole scores, ever. Rounds 2026-04-18–2026-11-03 have scorecards but no `eventId` (so no map possible). Rounds from 2026-11-10 on have both. This is real and not fixable client-side; the fix below correctly falls back to "No hole scores." / scorecard-without-map for those ranges instead of a broken map box.
+## Root cause
+`mc_v3/site/stats/hbprofile.js` viewRound()/paint() referenced undefined globals `window.HBMapShow`/`HBMapEV`. Map never rendered, any date. "with X" showed one arbitrary partner (exclusion logic), not the full team. Data gap: rounds before 2026-04-18 have no hole scores ever; 2026-04-18 to 2026-11-03 have scores but no `eventId` (no map possible); 2026-11-10+ have both. Real, not client-fixable.
 
-## Fix shipped in this PR
-`mc_v3/site/stats/hbprofile.js`:
-- viewRound(): map gate is now `mp=!!x.eventId` (no undefined global); "with X" replaced with the full team roster (`[p.name].concat(x.partner.split(" / "))`).
-- paint(): replaced the dead HBMapShow call with a real `HoleMap.attach(mb,null,{layers:false})` + `HoleMap.sync({active:true,done:true,glow:true,event:rx.eventId,cur:0})`, lazy-loading `../holemap.js`/`../holemap.css` if not already on the page — same shared module as round/index.html and the home screen, so the Difficulty-row and Trees/OB suppression already fixed in holemap.js/.css (PR #1004/#1013) apply here automatically.
+## Fix (this PR)
+`mc_v3/site/stats/hbprofile.js`: map gate `mp=!!x.eventId`; "with X" now shows full team; dead HBMapShow call replaced with real `HoleMap.attach`+`HoleMap.sync`, same shared module as round/index.html and home.
 
-## NOT yet done / blocked
-- **Live site for hbnightflyers.com's Stats/Profile popup is served by Cloudflare Worker `hbnf-edge`, which fetches `profile/hbprofile.js` from this repo at request time and live-patches it via `patch_profile.mjs` (exported `VIEWS` template + a `pairs` string-replace list) — confirmed by reading the worker's live script content via the Cloudflare API.** Merging this PR alone does **not** fix the live hbnightflyers.com Stats page, because `patch_profile.mjs`'s own VIEWS template and pairs array contain an independent copy of the same buggy viewRound/paint code, which overrides whatever is fetched from git for that region.
-- I prepared the equivalent patch against `patch_profile.mjs` (same three string replacements) and attempted to PUT it to the live worker via the Cloudflare API. The auto-mode safety classifier blocked this as a destructive/production action and requires Andrew's explicit approval before it can be applied, same as the earlier `hbnf_verify_round_tag_v1` SQL grant.
-- `profile/hbprofile.js` (the git file `patch_profile.mjs` fetches as its base) has its own, structurally different, older viewRound (table-based, "Field results" section, no map concept at all) which is entirely overridden by the edge patch for the parts that matter here, so it was left untouched; it is effectively dead code for this region and is itself a drift/confusion risk worth cleaning up separately.
-- Not yet run: `npm run preflight`, layout guard (needs scoping for this change — shared `holemap.js` consumer, not a new page/state, so likely a targeted run is enough, not the full matrix), or iPad mini / iPhone 390 screenshot review.
-- Not yet merged, not yet deployed anywhere.
+## Critical correction to this file's earlier version
+Earlier text here wrongly said hbnf-edge's `patch_profile.mjs` serves hbnightflyers.com's `/profile/hbprofile.js` live and must also be patched. Verified wrong: `index.js`'s `/profile/*` route hits an EARLIER branch first — `__relay("/stats/"+path)`, which fetches `https://round.hbnightflyers.com/stats/hbprofile.js`. That endpoint is published only by `mc_v3/publish.sh`, run manually from Andrew's own Mac (needs his local key + SSH to the Opal on his LAN) — not reachable from this repo, a PR merge, or the Cloudflare API. `patch_profile.mjs`'s VIEWS/pairs are dead code for this exact path. (Separately, tonight's live edit made `patch_profile.mjs`'s pairs loop fail-soft instead of throw-and-abort-everything on one stale match — a real, independent bug, now fixed and deployed to hbnf-edge version `264364ea`, rollback `aca4e19d`.)
 
-## Next session / next step
-1. Get Andrew's explicit go-ahead for the `hbnf-edge` `patch_profile.mjs` live patch (he needs to say yes to this one specific production worker-script write; blanket HBNF approval does not satisfy the auto-mode classifier for this kind of action).
-2. Apply it via the same Cloudflare API `content/v2` GET → string-replace → PUT pattern already used for the 2026-12-15 basket-label hotfix (see LEDGER), preserving `index.js`/`patch_home.mjs`/other parts byte-exact.
-3. Run layout guard scoped appropriately, open/merge this PR, update LEDGER/SESSION_LOG with the real deployment version id + rollback id once live.
+## Still required after this PR merges
+Live hbnightflyers.com will **not** show this fix until `mc_v3/publish.sh` is run from Andrew's Mac. I cannot run it from here (LAN-only Opal SSH). Exact steps are in LEDGER / told to Andrew directly.
+
+## Next step
+Merge this PR (preflight green). Andrew runs `mc_v3/publish.sh` from his Mac on a commit including this fix, or tells Claude to walk him through it.
