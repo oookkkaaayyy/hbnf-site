@@ -1,0 +1,61 @@
+name: MC relay auto-publish
+# Automates ONLY the relay half of mc_v3/publish.sh (the HTTPS push to
+# control.hbnightflyers.com that round.hbnightflyers.com/hbnf-edge serves from).
+# This is what actually serves stats/*.js, dash.js, cart.js, etc. on hbnightflyers.com.
+#
+# Deliberately does NOT touch:
+#   - index.html / index.pub.html (the Mission Control shell) — those need the
+#     live RSEC value read from the Opal over SSH, which this runner can't reach.
+#     Still publish those by hand with mc_v3/publish.sh from a Mac on the cart LAN.
+#   - The Opal/cart-local sync (rsync over SSH to 192.168.77.1) — unrelated,
+#     only needed when mc_v3/site/opal/** or admin content changes.
+#   - The hbnf-edge Worker itself — unaffected by, and does not deploy, "deploy.yml"
+#     (that stays manual/disabled per its own header).
+#
+# Requires one repo secret, set once in GitHub (Settings > Secrets and variables >
+# Actions > New repository secret): MC_RELAY_KEY = the contents of
+# ~/local-roots/work/_mc/.rk on the Mac. Nothing else to configure.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mc_v3/site/**'
+      - '!mc_v3/site/opal/**'
+      - '!mc_v3/site/index.html'
+      - '!mc_v3/site/index.pub.html'
+      - '!mc_v3/site/index.relay.html'
+  workflow_dispatch: {}
+
+jobs:
+  relay-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build cart.remote.js
+        run: python3 mc_v3/remote/build_remote.py
+        working-directory: mc_v3
+
+      - name: Publish relay files
+        env:
+          KEY: ${{ secrets.MC_RELAY_KEY }}
+          H: https://control.hbnightflyers.com
+        run: |
+          set -euo pipefail
+          if [ -z "${KEY:-}" ]; then
+            echo "::error::MC_RELAY_KEY repo secret is not set. Add it in GitHub Settings > Secrets and variables > Actions, then re-run this workflow."
+            exit 1
+          fi
+          S="mc_v3/site"
+          put() {
+            code=$(curl -sS -m60 -o /dev/null -w "%{http_code}" -X POST -H "X-K: $KEY" --data-binary @"$2" "$H/admin/put?p=$1")
+            echo "$code $1"
+            [ "$code" = 200 ] || exit 1
+          }
+          for f in cartguide.js board.js dash.css family.css arcade.css arcade.js arcade_art.js mc.css fit.js sheet.js controls.js dash.js holemap.js mapx.js holemap.css holedata.js leaflet.js leaflet.css stats/hbdata.js stats/hbseason.js stats/hbstats.js stats/hbusers.js stats/hbprofile.js stats/tagdigits.js stats/hbmore.js play/index.html play/qr.js me.js; do
+            [ -f "$S/$f" ] && put "/$f" "$S/$f"
+          done
+          [ -f "$S/cart.remote.js" ] && put /cart.js "$S/cart.remote.js"
+          [ -f "mc_v3/relay_stats_redirect.html" ] && put /stats/index.html mc_v3/relay_stats_redirect.html
+          [ -f "$S/round/index.html" ] && put /round/index.html "$S/round/index.html"
+          echo "RELAY_PUBLISHED $GITHUB_SHA"
