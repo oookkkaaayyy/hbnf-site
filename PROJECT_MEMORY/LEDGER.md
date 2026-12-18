@@ -23,7 +23,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 ### Open
 - Unified operations (post-#1005): rehearsal/release. See `continue/hbnf.md` and `handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md`.
 - Owner device check pending: `#tags` organizer tray, player tag-confirmation prompt, and the new Glow payout line.
-- Full expert-recommendation program remains active: continue scoped audits and releases across HBNF, Local Roots and D&U. Owner grading and full real-device matrix remain separate acceptance steps where noted in BACKLOG.
+- Expert-recommendation program active across HBNF/LR/D&U; owner grading/device matrix separate (BACKLOG).
 - (PR #1013 full detail de-duplicated into ### Live now above; see LEDGER_ARCHIVE_20261216.md)
 ### Rollbacks
 - Quick Round/unified-ops: live Version `76992694-04a4-4c2b-a920-9e88a511c4a5`; rollback `70839393-9939-46af-a387-5ddd22f20023` (`npx wrangler rollback 70839393-9939-46af-a387-5ddd22f20023 --name hbnf-arcade`).
