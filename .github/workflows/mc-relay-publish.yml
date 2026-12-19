@@ -51,6 +51,12 @@ jobs:
           perl -pi -e 's/\?v=\d+"/\?v='"${GITHUB_SHA:0:7}"'"/g' mc_v3/site/board.js
           grep -o 'v=[a-f0-9]*"' mc_v3/site/board.js | sort -u
 
+      - name: TEMP debug - key length only, never the value (remove this step after use)
+        env:
+          KEY: ${{ secrets.MC_RELAY_KEY }}
+        run: |
+          echo "MC_RELAY_KEY length as GitHub has it: ${#KEY}"
+
       - name: Publish relay files
         env:
           KEY: ${{ secrets.MC_RELAY_KEY }}
