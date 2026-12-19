@@ -20,6 +20,7 @@ on:
     branches: [main]
     paths:
       - 'mc_v3/site/**'
+      - 'mc_v3/opal/**'
       - '!mc_v3/site/opal/**'
       - '!mc_v3/site/index.html'
       - '!mc_v3/site/index.pub.html'
@@ -73,3 +74,11 @@ jobs:
           [ -f "mc_v3/relay_stats_redirect.html" ] && put /stats/index.html mc_v3/relay_stats_redirect.html
           [ -f "$S/round/index.html" ] && put /round/index.html "$S/round/index.html"
           echo "RELAY_PUBLISHED $GITHUB_SHA"
+
+      - name: Publish the Opal's own pull bundle (Phase 2, not yet load-bearing)
+        # The Opal pulls this itself (opal_pull.sh, trial only -- not yet on its cron) instead of the
+        # Mac SSH-pushing it. Needs no RSEC, no SSH, no live Opal contact -- safe to run from CI.
+        env:
+          KEY: ${{ secrets.MC_RELAY_KEY }}
+          H: https://control.hbnightflyers.com
+        run: KEY="$KEY" H="$H" mc_v3/opal/build_opal_bundle.sh mc_v3 "$GITHUB_SHA"

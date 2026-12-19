@@ -41,6 +41,9 @@ put /round/index.html "$S/round/index.html"
 put /index.html "$S/index.relay.html"
 put /index.pub.html "$S/index.pub.html"
 echo RELAY_PUBLISHED
+# Phase 2 (2026-12-18, not yet load-bearing): publish the Opal's own pull bundle too, alongside the
+# SSH push below, so opal_pull.sh has something fresh to find once it's trialed on the live Opal.
+KEY="$KEY" H="$H" "$(dirname "$0")/opal/build_opal_bundle.sh" "$T/relay/mc_v3" "$SHA" || echo "OPAL_BUNDLE_PUBLISH_FAILED (non-fatal, SSH push below is unaffected)"
 # Opal
 P="$T/opal/mc_v3/site"; rm -f "$P/admin/index.html"
 B="$W/opal_backup_pre_${SHA:0:7}_$(date +%Y%m%d%H%M%S).tgz"
