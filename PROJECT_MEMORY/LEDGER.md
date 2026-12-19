@@ -21,7 +21,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-17 00:26 UTC: PR #1007 merged (`315ece9`), tag confirmation (`#tags` organizer tray), deployed as hbnf-arcade `050828e3-e10e-4016-bc8c-f76ad1b3b1cb`; owner device check pending. Full detail: LEDGER_ARCHIVE_20261216.md.
 - 2026-12-17 PT: PR #1011 merged (`cab3cdc`), mobile tap race fix, deployed as hbnf-arcade `acbc93ec-a822-45c2-9e96-a1a74b0eff1e`. Full detail: LEDGER_ARCHIVE_20261216.md.
 - 2026-12-18/19 PT: Map/team gate (`!!x.eventId`) was wrong; PR #1020 builds it from holedata.js's HBD.L instead, no GPS needed. 13/15 untracked rounds fixed, live-verified. Detail: SESSION_LOG.
-- 2026-12-19 PT: Phase 2 Opal pull model built, simulation-tested, not yet installed on live hardware. Detail: SESSION_LOG, continue/hbnf-mac-dependency-removal-20261218.md.
+- 2026-12-19 PT: Phase 2 Opal pull model: live on the real Opal's cron now (fixed DNS self-loop + binary-HTTPS mangling found on real hardware). Detail: SESSION_LOG, continue/hbnf-mac-dependency-removal-20261218.md.
 ### Open
 - Unified operations (post-#1005): rehearsal/release. See `continue/hbnf.md` and `handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md`.
 - Owner device check pending: `#tags` organizer tray, player tag-confirmation prompt, and the new Glow payout line.
