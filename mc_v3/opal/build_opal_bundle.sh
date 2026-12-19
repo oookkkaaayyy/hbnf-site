@@ -24,8 +24,17 @@ cp "$SRC_MC/opal/hbnf_stats_snapshot.lua" "$B/opal_stats_snapshot.lua"
 tar czf "$T/bundle.tgz" -C "$B" .
 echo -n "$SHA" > "$T/sha"
 
+# The Opal's own network path (confirmed 2026-12-19 against the real device) mangles binary HTTPS
+# responses -- something in its path replaces any non-UTF-8 byte with the UTF-8 replacement character,
+# so a raw .tgz download arrives corrupted (gzip "invalid magic") even though curl reports success and
+# the right byte count; plain ASCII text comes through intact. Publishing a base64 copy alongside the
+# raw one lets opal_pull.sh fetch text and decode locally -- the raw files stay for the Mac/CI, which
+# don't hit this.
+base64 < "$T/bundle.tgz" > "$T/bundle.tgz.b64"
+
 put(){ code=$(curl -s -m60 -o /dev/null -w "%{http_code}" -X POST -H "X-K: $KEY" --data-binary @"$2" "$H/admin/put?p=$1"); echo "$code $1"; [ "$code" = 200 ] || exit 1; }
 put /opal/bundle.tgz "$T/bundle.tgz"
+put /opal/bundle.tgz.b64 "$T/bundle.tgz.b64"
 put /opal/manifest.sha256 "$T/manifest.sha256"
 put /opal/sha "$T/sha"
-echo "OPAL_BUNDLE_PUBLISHED $SHA ($(wc -c < "$T/bundle.tgz") bytes)"
+echo "OPAL_BUNDLE_PUBLISHED $SHA ($(wc -c < "$T/bundle.tgz") bytes, b64 $(wc -c < "$T/bundle.tgz.b64") bytes)"
