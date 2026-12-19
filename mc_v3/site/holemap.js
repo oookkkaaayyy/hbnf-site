@@ -44,7 +44,16 @@ function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]
 var IDX=null;
 var VP={"1":[[33.699274,-118.007606],[33.699306,-118.007841],[33.699208,-118.00797],[33.699198,-118.00829],[33.699097,-118.00789]],"2":[[33.699473,-118.008558],[33.699368,-118.008612],[33.699337,-118.008589]],"3":[[33.698852,-118.00862],[33.698833,-118.008659],[33.698767,-118.00866],[33.698728,-118.008613]],"4":[[33.698488,-118.008985],[33.698331,-118.009141],[33.698213,-118.009087]],"5":[[33.698139,-118.009371],[33.698081,-118.009433],[33.698054,-118.009502]],"6":[[33.698313,-118.008814],[33.698411,-118.008639],[33.698294,-118.008948]],"7":[[33.698611,-118.00761],[33.698599,-118.007385],[33.698561,-118.007267]],"8":[[33.698829,-118.008137],[33.698763,-118.00833],[33.698776,-118.008496],[33.698895,-118.00849],[33.698915,-118.008233]],"9":[[33.698954,-118.007445],[33.699033,-118.007428],[33.698973,-118.007367],[33.698916,-118.007168]],"10":[[33.697679,-118.006795],[33.697597,-118.00685],[33.697598,-118.006625],[33.697605,-118.006911]],"11":[[33.697599,-118.007656],[33.697529,-118.007733],[33.69751,-118.008008]],"12":[[33.697599,-118.007964],[33.697572,-118.008187],[33.697486,-118.008138]],"13":[[33.697522,-118.00938],[33.697526,-118.009538]],"14":[[33.697909,-118.008651],[33.697908,-118.008479]],"15":[[33.69774,-118.008553],[33.697686,-118.008795]],"16":[[33.69805,-118.007275],[33.698166,-118.007319],[33.698163,-118.007204],[33.698177,-118.00701]],"17":[[33.698118,-118.008466],[33.698033,-118.008668],[33.698022,-118.008514]],"18":[[33.698374,-118.007596],[33.698326,-118.007386],[33.698327,-118.007108]]};function index(){if(IDX)return IDX;IDX={};var d=window.HBD;if(!d)return IDX;for(var id in d.h){var h=d.h[id],k=d.K[h[0]];(IDX[k]=IDX[k]||[]).push({id:id,b:d.n[h[1]]});var mN=/>(\d+)$/.exec(id);if(mN&&VP[mN[1]])VP[mN[1]].forEach(function(c){IDX[k].push({id:id,b:c})})}return IDX}
 function mdist(a,b){var k=Math.cos(a[0]*Math.PI/180);return Math.hypot((a[0]-b[0])*111320,(a[1]-b[1])*111320*k)}
-function stat(h){var d=window.HBD;if(!d)return null;var c=index()[h.hid+"|"+h.tid],best=null,bd=9;(c||[]).forEach(function(x){var m=mdist(x.b,h.basket);if(m<bd){bd=m;best=x}});if(!best)return null;var t=d.S[best.id];return t?{label:t[0],rel:t[3],plays:t[1]}:null}
+function stat(h){if(h._s)return h._s;var d=window.HBD;if(!d)return null;var c=index()[h.hid+"|"+h.tid],best=null,bd=9;(c||[]).forEach(function(x){var m=mdist(x.b,h.basket);if(m<bd){bd=m;best=x}});if(!best)return null;var t=d.S[best.id];return t?{label:t[0],rel:t[3],plays:t[1]}:null}
+/* Historical round (predates UDisc Glow GPS event tracking, 2026-11-03): every round's exact hole-by-hole
+   pad/basket library ids are already recorded per date in HBD.L (holedata.js), so the map is built straight
+   from that library -- no event, no network call, no GPS matching needed. Root cause of the "map/team missing
+   on old rounds" report: this path previously did not exist at all, so the map box was hidden whenever a round
+   had no UDisc Glow eventId, even though the hole-by-hole data was already on hand. */
+function getDateLayout(date,cb){var d=window.HBD;if(!d||!d.L||!d.L[date])return cb(null);
+ var holes=d.L[date].map(function(pair){var id=pair[0],par=pair[1],h=d.h[id];if(!h)return null;var t=d.S[id];
+  return{tee:d.n[h[0]],basket:d.n[h[1]],par:par||h[2],ft:h[3],hid:id,tid:id,_s:t?{label:t[0],rel:t[3],plays:t[1]}:null}}).filter(Boolean);
+ cb(holes.length?{holes:holes}:null)}
 var LV=[["Hard","#e2a066"],["Medium","#e9d39b"],["Easy","#8fcf8f"]];
 var FIT=null;
 /* holes with no library match (a new tee/basket pairing): estimate strokes vs par from length, fitted per par on every library hole with 3+ plays */
@@ -154,7 +163,7 @@ function getQuickLayout(cb){var x=new XMLHttpRequest();x.open("POST","https://hb
  x.setRequestHeader("apikey","sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC");x.setRequestHeader("Authorization","Bearer sb_publishable_jc_iBS62kG9OeUNVJalpZQ_-BR9ikSC");
  x.setRequestHeader("Content-Type","application/json");x.timeout=10000;
  x.onload=function(){try{var d=JSON.parse(x.responseText);if(d&&d.holes&&d.holes.length)cb(d)}catch(e){}};x.send("{}")}
-function getLayout(ev,cb){if(/^quick:/.test(ev))return getQuickLayout(cb);
+function getLayout(ev,cb){if(/^quick:/.test(ev))return getQuickLayout(cb);if(/^hist:/.test(ev))return getDateLayout(ev.slice(5),cb);
  var k="hbnf_ul_"+ev,c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(c)cb(c);
  var x=new XMLHttpRequest();x.open("GET",API+encodeURIComponent(ev),true);x.timeout=15000;x.onload=function(){try{var d=JSON.parse(x.responseText);if(d&&d.holes){try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}if(!c||JSON.stringify(c)!==JSON.stringify(d))cb(d)}}catch(e){}};x.send()}
 M.attach=function(card,before,opts){if(M.P)return;opts=opts||{};if(M.map){try{M.map.remove()}catch(e){}M.map=null;M.g=null;M.mx=null;M._fk=""}var w=el("div","hmp"),mp=el("div","hmp-map"),ex=el("button","hmp-ex","Expand"),ch=el("div","hmp-ch"),dt=el("div","hmp-dt");ex.type="button";w.hidden=true;if(!document.querySelector(".dash"))w.classList.add("page");
@@ -180,6 +189,6 @@ M.sync=function(i){var P=M.P;if(!P)return;M.glow=!!(i&&i.glow);M.done=!!(i&&i.do
  var cur=i.cur<0?-1:Math.max(0,Math.min(17,i.cur|0));
  function show(){P.w.hidden=false;P.card.classList.add("hm");if(M.cur!==cur){M.cur=cur;M.man=false}if(!M.man)M.sel=cur;need(function(){initMap();render()})}
  if(M.ev===i.event&&M.L){if(M.cur!==cur){M.cur=cur;M.man=false;if(!M.man)M.sel=cur;render()}else if(cc)render();return}
- M.ev=i.event;M._fk="";getLayout(i.event,function(L2){if(M.ev!==i.event)return;M.L=L2;show()})};
+ M.ev=i.event;M._fk="";getLayout(i.event,function(L2){if(M.ev!==i.event)return;if(!L2){M.L=null;if(!P.w.hidden){P.w.hidden=true;P.card.classList.remove("hm","hm-exp");if(M.exp)M.full(false);P.ex.textContent="Expand";if(M.map)inter(false);M.ev="";M.sel=-1;M.man=false;M._fk=""}return}M.L=L2;show()})};
 M.next=function(n){var r=rows()[n];return r?{n:r.n,par:r.par,ft:r.ft}:null};
 })();
