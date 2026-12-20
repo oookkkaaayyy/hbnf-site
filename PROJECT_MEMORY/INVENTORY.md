@@ -606,3 +606,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-19: `mc_v3/throw_analysis/personal_baseline/` (README, quality, events, reference, compare, feedback, playback, test); branch `throw-analysis/personal-baseline-scaffold`, source `9ed9c70ee380`; offline scaffold only.
 
 - 2026-12-20: `mc_v3/throw_analysis/personal_baseline/handedness.mjs` reviewed-hand and exclusion gate, source b0989273, offline only.
+
+- 2026-12-20: `mc_v3/throw_analysis/personal_baseline/garage_import.mjs`, `reviewed_events.mjs`, `test_garage.mjs`; offline importer and event adapter.
