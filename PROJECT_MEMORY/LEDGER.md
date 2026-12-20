@@ -12,8 +12,8 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 ### Live now
 - Quick Round tray (focus, menu exclusion, live-board, score/hole entry, basket/tee defaults) released across PRs #871 onward; Cart/edge handles hidden while tray is open.
 - Shared site menu has stable dialog semantics, initial focus, Tab/Shift-Tab containment, opener `aria-expanded`/`aria-controls`, and focus restoration.
-- Arcade popup/pause focus, route manifest, Stats offline fallback, admin merge confirmation: stable, controlled in-surface UI. Worker version/rollback: LEDGER_ARCHIVE_20261216.md.
-- 2026-12-15 PT: Quick Round scoring on the main screen (PR #993, main `29af325`): canonical pad/basket model, setup-only tray, home Live card becomes a scorecard. Merged and deployed, see release line below.
+- Arcade UI safeguards stable; rollback: LEDGER_ARCHIVE_20261216.md.
+- Quick Round main-screen scoring #993 (`29af325`), deployed; archive has details.
 - 2026-12-17 07:03 UTC (2026-12-16 PT): PR #1013 merged (`287368a`): 5/6 owner-reported home bugs fixed (me.js/holemap.js/holemap.css). Full detail: LEDGER_ARCHIVE_20261216.md. Rollback below.
 - 2026-12-15 18:24 PT: PR #1002 (`2e5a394`) fixes the Glow home map default to the signed-in player's own team hole via `glowHole(rows)` in `mc_v3/site/me.js`.
 - 2026-12-15 PT: wrong basket labels root-caused and fixed (single-match guard, `69544aa3`). Full detail: LEDGER_ARCHIVE_20261216.md.
@@ -23,7 +23,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-18/19 PT: Map/team gate (`!!x.eventId`) was wrong; PR #1020 builds it from holedata.js's HBD.L instead, no GPS needed. 13/15 untracked rounds fixed, live-verified. Detail: SESSION_LOG.
 - 2026-12-19 PT: Phase 2 Opal pull model: live on the real Opal's cron now (fixed DNS self-loop + binary-HTTPS mangling found on real hardware). Detail: SESSION_LOG, continue/hbnf-mac-dependency-removal-20261218.md.
 ### Open
-- Throw Analysis: reviewed-hand and garage adapters merged (#1030); offline full-frame cache entry point added on scoped branch, native regression pending. No reference approval or deployment.
+- Throw Analysis: #1030 merged; cache hit verified #310; preflight pending. No approved reference.
 - Unified operations (post-#1005): rehearsal/release. See `continue/hbnf.md` and `handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md`.
 - Owner device check pending: `#tags` organizer tray, player tag-confirmation prompt, and the new Glow payout line.
 - Expert-recommendation program active across HBNF/LR/D&U; owner grading/device matrix separate (BACKLOG).
