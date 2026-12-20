@@ -26,6 +26,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Unified operations (post-#1005): rehearsal/release. See `continue/hbnf.md` and `handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md`.
 - Owner device check pending: `#tags` organizer tray, player tag-confirmation prompt, and the new Glow payout line.
 - Expert-recommendation program active across HBNF/LR/D&U; owner grading/device matrix separate (BACKLOG).
+- Route: PASS.
 - (PR #1013 full detail de-duplicated into ### Live now above; see LEDGER_ARCHIVE_20261216.md)
 ### Rollbacks
 - Quick Round/unified-ops: live Version `76992694-04a4-4c2b-a920-9e88a511c4a5`; rollback `70839393-9939-46af-a387-5ddd22f20023` (`npx wrangler rollback 70839393-9939-46af-a387-5ddd22f20023 --name hbnf-arcade`).
@@ -44,6 +45,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-15 PT: PR local-roots#511 (main `27aaf897`) fixed the Layout Builder print views (Players' sheet and the light placement guide), which Andrew reported rendering dark and close to unreadable. Root cause: `#docfr` (the print overlay) is light DOM inside `body.hbnf-studio` (moved off a shadow root earlier because iOS Safari blocks `window.print()` from inside one), so the app's own `.hbnf-studio .card`/`.tg` rules bled a dark card background and chip styling into the printed sheet; `background-color` does not inherit, so scoping selectors with `#docfr ` alone was not enough, `.card`/`.tg` also needed an explicit `background` declared. Fixed in `app/public/hbnf-holes/studio/studio.js` (`scopeCSS` helper plus explicit `background:#fff`/`background:none`). Verified live on two fresh Cloudflare Pages deployments (a branch preview and production) with real print-menu clicks, not just code review. Rollback: prior Pages production deployment before `27aaf897`.
 ### Open
 - Continue expert review by affected surface only. Preserve public-site no-filler copy, Cabin/earth palette, iOS 12 compatibility and no-new-page rule.
+- ChatGPT routing verified; details in SESSION_LOG.md.
 ### Rollback
 - Prior Pages rollback for PR #496: `310625b0.local-roots.pages.dev`.
 
@@ -52,6 +54,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - D&U public/admin surfaces share the Local Roots shell and controlled decision-dialog behavior. Gallery removal/deletion no longer uses native browser confirmation; generation and download controls use explicit in-surface actions.
 ### Open
 - Physical stencil quality, calibration and owner checks remain open and are not part of this web-only pass.
+- ChatGPT routing verified; details in SESSION_LOG.md.
 
 ## 4. Good Work
 ### Live now
@@ -61,6 +64,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 ## 5. AKS / Cart
 - Out of scope for this pass. Preserve existing Cart, Opal, Matrix, UV and firmware state. No device or Supabase-log actions performed.
+- ChatGPT routing verified; details in SESSION_LOG.md.
 
 ## 6. Release evidence
 - Local Roots PR #496: merged; merge SHA `25e3b21d8a79b38fd5f6faa893acf7e7258dc453`; rollback `310625b0.local-roots.pages.dev`.
