@@ -28,7 +28,6 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Owner device check pending: `#tags` organizer tray, player tag-confirmation prompt, and the new Glow payout line.
 - Expert-recommendation program active across HBNF/LR/D&U; owner grading/device matrix separate (BACKLOG).
 - Route: PASS.
-- (PR #1013 full detail de-duplicated into ### Live now above; see LEDGER_ARCHIVE_20261216.md)
 ### Rollbacks
 - Quick Round/unified-ops: live Version `76992694-04a4-4c2b-a920-9e88a511c4a5`; rollback `70839393-9939-46af-a387-5ddd22f20023` (`npx wrangler rollback 70839393-9939-46af-a387-5ddd22f20023 --name hbnf-arcade`).
 - Tag confirmation: live Version `050828e3-e10e-4016-bc8c-f76ad1b3b1cb`; rollback `9567b91e-c9d5-471e-b464-981ae892ae67` (`npx wrangler rollback 9567b91e-c9d5-471e-b464-981ae892ae67 --name hbnf-arcade`).
