@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const requiredFiles = [
   "index.html",
+  "oauth-consent.html",
+  "oauth-consent.js",
   "admin.html",
   "glow.html",
   "random.html",
