@@ -631,3 +631,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 
 | Account claim reviewer function | `supabase/functions/arcade-account-claim-review/index.ts` | Nondeployed HBNF Supabase Edge Function; trusted app_metadata role `hbnf_account_reviewer`; uses built-in Supabase environment secret names, values not stored in repository |
 | Account claim reviewer policy | `supabase/functions/arcade-account-claim-review/policy.mjs` | Requires app_metadata role; constrains decisions to approve/reject and auth-user UUID only |
+
+| HBNF OAuth sign-in/consent page | `oauth-consent.html`, `oauth-consent.js`; tests: `scripts/test-oauth-consent.mjs` | Nondeployed passwordless HBNF sign-in and OAuth consent; session persists in browser; requires OAuth Server and email redirect settings before use |
