@@ -19,4 +19,4 @@ Device check; rehearsal/release; sign-in TBD.
 ## Next step
 Device check, rehearsal/release.
 
-- Throw analysis: #1032 merged; downstream interval/confidence verification pending.
+- Throw Analysis: #1033 merged; reference integrity hardening staged. No approved reference.

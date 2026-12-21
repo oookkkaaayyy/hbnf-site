@@ -1,14 +1,31 @@
 import assert from 'node:assert/strict';
 import {interval} from './events.mjs';
+import {buildReference} from './reference.mjs';
+import {releaseEvidence,excludedClip} from './handedness.mjs';
 import {compare} from './compare.mjs';
 const a={reviewed:true,t:1,frame:1},b={reviewed:true,startT:2,endT:3,startFrame:2,endFrame:3};
 assert.deepEqual(interval({a,b},'a','b').range,[1,2]);
 assert.equal(interval({a,b},'b','a'),null);
 assert.equal(interval({a,b:{...b,startT:.5}},'a','b'),null);
 const spec={player:'fixture',throwType:'Forehand',viewId:'v',poseVersion:'p',hand:'left'};
-const row=id=>({...spec,id,videoId:id,sessionId:id,identityReviewed:true,viewReviewed:true,pairReviewed:true,referenceApproved:true,handReview:{hand:'left',source:'visual-review',reviewer:'fixture',videoId:id},features:{timing:{range:[1,2],kind:'observed timing',unit:'s',frames:[1,2]}}});
+const row=id=>({...spec,id,videoId:id,videoSHA256:id.repeat(64),techDiscId:id,sessionId:id,identityReviewed:true,viewReviewed:true,pairReviewed:true,referenceApproved:true,handReview:{hand:'left',source:'visual-review',reviewer:'fixture',videoId:id},features:{timing:{range:[1,2],kind:'observed timing',unit:'s',frames:[1,2]}}});
 const x=row('a'),y=row('b'),ref={...spec,id:'ref',records:[y]};
 assert.deepEqual(compare(x,ref,'timing').differenceRange,[-1,1]);
 x.features.timing.kind='estimated angle';y.features.timing.kind='estimated angle';
 assert.equal(compare(x,ref,'timing').status,'withheld');
-console.log('5 downstream assertions passed');
+assert.throws(()=>buildReference([y,{...y,id:'c',videoId:'c',handReview:{...y.handReview,videoId:'c'}}],ref));
+assert.throws(()=>buildReference([{...y,videoSHA256:undefined}],ref));
+assert.equal(compare(x,{...ref,records:[y,y]},'timing').status,'withheld');
+assert.equal(excludedClip({videoId:'1783195053'}),true);
+assert.deepEqual(releaseEvidence(b),{status:'reviewed',startT:2,endT:3,startFrame:2,endFrame:3});
+for(const r of [x,y]){
+ r.features.timing.poseEvidence={requiredJoints:['wrist'],threshold:.8};
+ r.pose={sourceSHA256:r.videoSHA256,frames:[1,2].map(i=>({frameIndex:i,t:i/10,status:'single-person',joints:{wrist:{x:.2,y:.3,confidence:.9}}}))};
+}
+assert.equal(compare(x,ref,'timing').status,'descriptive-only');
+x.pose.frames[1].joints.wrist.confidence=.2;
+assert.equal(compare(x,ref,'timing').status,'withheld');
+x.pose.frames[1].joints.wrist.confidence=.9;
+x.pose.sourceSHA256=undefined;x.videoSHA256=undefined;
+assert.equal(compare(x,ref,'timing').status,'withheld');
+console.log('13 downstream assertions passed');
