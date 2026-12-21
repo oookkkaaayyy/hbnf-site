@@ -146,7 +146,7 @@ const claimSql = await readFile(new URL("../mc_v3/sql/20261221_shared_account_cl
 assert.match(claimSql, /enable row level security/i);
 assert.match(claimSql, /revoke all on public\.arcade_account_claims from public, anon, authenticated/i);
 assert.match(claimSql, /auth\.uid\(\)\\s*=\\s*auth_user_id/i);
-assert.match(claimSql, /status = 'pending'/i);
-assert.match(claimSql, /where status = 'approved'/i);
+assert.match(claimSql, /status\\s*=\\s*'pending'/i);
+assert.match(claimSql, /where status\\s*=\\s*'approved'/i);
 assert.doesNotMatch(claimSql, /grant\s+(?:all|update|delete)\s+on\s+public\.arcade_account_claims\s+to\s+authenticated/i);
 console.log("Shared account claim authorization regression tests passed.");
