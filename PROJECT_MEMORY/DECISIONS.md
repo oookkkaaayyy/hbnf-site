@@ -505,3 +505,9 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-19 PT | Andrew | Throw Analysis: single cart phone, playback, garage TechDisc/video personal baseline, observable movement first, estimated angles labeled, descriptive feedback default, corrections require research and personal evidence, no course outcome estimates. Approved isolated scaffold and preservation of existing capture and data.
 
 2026-12-19 PT | Andrew | Owner visual review of six disputed TechDisc clips: exclude non-Andrew 1778965480, 1778965585, 1778970129, 1778969014; retain 1778038544 as genuine left-handed forehand reference; exclude misclassified right-handed 1771716142 from calibration, retain both Andrew clips as handedness ground truth for classifier validation. Do not relabel excluded clips into baseline. Original records unchanged.
+
+
+## 2026-12-21 PT | Shared player accounts
+- Andrew explicitly superseded the former no-accounts standard and authorized real persistent shared player accounts, always-available profile editing, one shared HBNF/LR tag identity and history, accurate historical links, and mandatory per-round Tuesday Glow tag confirmation, including a forgotten-tag path. UDisc remains the scoring surface. Andrew owns acceptance.
+- Andrew directed implementation on the existing `shared-accounts-foundation-20261221` branch, regression testing, identity authorization review, PROJECT_MEMORY updates, preflight and a draft PR, with no deployment or production player-data changes.
+- Historical player identities must not be linked by display-name guess. Pending account claims are not identity proof and must not grant player/tag writes.
