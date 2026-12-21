@@ -1,25 +1,24 @@
 # Continue: throw-analysis (cart lane, mc_v3/throw_analysis)
 
-Updated: 2026-12-20 PT. Authority: LEDGER.md section 1, VISION_ROADMAP_20261211.md, PHASE_D_THRESHOLD_SOURCING_20261211.md.
+Updated: 2026-12-21 PT. Authority: LEDGER section 1, VISION_ROADMAP_20261211.md, PHASE_D_THRESHOLD_SOURCING_20261211.md.
 
 ## State
-- Goal: reliable cart-mounted on-course form analysis across league players. TechDisc is garage/test-only.
-- Andrew rejected shallow approach on 2026-12-11; biomechanics research reset stands. CHAT_BOOT.md rule 2a: avoid premature exclusion; checked the license and actual use instead of rejecting datasets for installation friction or hypothetical commercial futures.
-- AthletePose3D actual license: **noncommercial scientific research only**; actual use checked: permitted scope here is private scientific method-validation, not data redistribution or product embedding. Publisher Drive quota blocked direct reads (#343-#345). Owner-only private Drive copy verified and downloaded to SSD via isolated gdown 7.0.0 (#348-#349); original SHA-256 matched.
-- **Independent 2D benchmark #349 verified:** existing native Apple Vision on 6 AP3D COCO-labeled images, 78 landmarks, median 13.33px, mean 31.30px, p90 33.21px, maximum 634.51px. Confidence >=0.8: 28 mean 12.74px. Confidence <0.5: 12 mean 117.41px. All six action labels **unclassified**; no rotational throw or 3D validation claim. Overlays and full per-joint report private on SSD. #351/#352 proved flattened 2D COCO image filenames are numeric and lack action labels. Rotational action classification requires independent raw trial mapping; do not claim this pilot tested rotational throwing.
+- Goal: reliable cart-mounted on-course analysis across league players. TechDisc garage-only. No coaching cutoff or personal reference approved.
+- AthletePose3D actual license checked: private noncommercial scientific method validation only; no redistribution or product embedding. Owner-private ZIP downloaded, source hash verified (#349).
+- Open-4 PR #1040 merged (72b318e), native preflight and hosted gate passed, no deployment.
+- Apple Vision versus official independent 2D COCO labels (#349): 6 images, 78 landmarks, median 13.33px, mean 31.30px, p90 33.21px. No rotational-action or 3D validation.
 
-## Proven vs open
-- Proven: biomechanics research foundation; native pose extraction, garage pairing, event intervals, private cache and reference integrity; licensed source access, hash-verified archive and independent six-image 2D landmark pilot (#349).
-- Open: rotational throw sampling and large-error overlay review; visibility vs intrinsic model accuracy; on-course capture, multi-player validation, numerical coaching thresholds, personal reference approval and coaching quality.
+## Audit receipt #357
+- Six cached source image SHA-256s and 78 saved per-joint rows verified. Six full-size green-GT/red-Vision comparison overlays created **only on external SSD**. Render verified; direct visual grading still open. No new download or inference.
+- Two >500px reported errors are **missing Vision predictions** in image 6: left wrist GT (42.13,633.11), apparent 634.51px, and nose GT (55.84,558.42), apparent 561.205px. Both Vision outputs (0,0) with confidence 0, despite COCO visibility=2. Counting them as valid localization errors inflated the original mean. Need distinct abstention/coverage and conditional coordinate-error metrics; absent joints cannot be silently disregarded for reliability.
+- Next largest actual measured errors: image 2 right elbow 60.899px (confidence .53516), right wrist 52.28px (.53076). Underlying visual cause not established.
+- SHA-matched COCO valid_set image IDs: 17389, 17534, 17679, 17824, 17969, 18114. `images` entries contain only ID, filename, width, height; no action/trial key. Official raw `pose_3d/gendb.py` reads action `type`, `source_file`, camera and subject from raw trial JSON, but no demonstrated raw-to-2D ID bridge. Never invent motion labels.
 
-## Open
-1. Generalization across players and camera occlusion on course.
-2. Rotational throwing-motion benchmark on independent AP3D labels (#351 metadata audit).
-3. Seven numeric coaching cutoffs remain exploratory unsourced heuristics.
-4. If visibility is limiting, improve capture geometry; if model accuracy, compare established alternative on same evidence.
+## Proven versus open
+- Proven: source integrity, native extraction, six-image 2D pilot, saved-coordinate and local overlay audit.
+- Open: actual human visual grading, raw trial linkage, representative rotational throws, visibility/occlusion versus model error, cross-player/on-course validation, numeric coaching cutoffs.
+- Do not select another pose model merely due to the two missing-coordinate sentinels. Separate coverage and accuracy first.
 
-## Constraints
-No coaching feature/deploy, dataset redistribution or public footage. TechDisc not body ground truth. 2D pilot does not establish 3D or high-speed accuracy.
-
-## Next step
-Determine motion mapping from official raw dataset or metadata before rotational accuracy claims. Review extreme mismatch overlays, and compare an established model if intrinsic accuracy fails. Re-run preflight, wait for hosted PR gate before merging #1040.
+## Artifacts / constraints
+- Receipt: https://github.com/oookkkaaayyy/hbnf-mac-bridge/issues/357#issuecomment-7905905128
+- Private SSD `/Volumes/T7 1TB - Etc/MacBridgeArtifacts/ap3d-open4-20261220/validation.json`; `outlier-audit-20261221/audit.json` and `image_*.audit.jpg` (6). No redistribution, new dataset transfer or deployment.
