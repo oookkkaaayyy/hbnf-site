@@ -1,16 +1,16 @@
 # HBNF continuation
 
 ## State
-Shared account foundation is in draft PR #1044; production unchanged.
+Shared account work remains in draft PR #1044; production unchanged.
 
 ## Artifacts
-Glow fix/tests pass. Claims migration is unapplied. Reviewer endpoint needs trusted app_metadata role; not deployed/configured.
+Glow correction and tests pass. Nondeployed HBNF passwordless OAuth consent page persists its session and handles approve/deny. Supabase OAuth Server is currently beta/free on all plans; Free projects support up to three custom providers. OIDC and email redirect settings not configured.
 
 ## Open
-Cross-site sign-in, profile editing, history links, LR/D&U/Cart and rendered acceptance.
+Link Local Roots/D&U to HBNF identity, edit profiles and tags, safely map history, and inspect rendered journeys.
 
 ## Constraints
-UDisc scoring. No production writes/deploy or name-only linking. Andrew accepts.
+No production writes/deployment. UDisc scoring stays. Future OAuth pricing/usage must remain within no-cost limit.
 
 ## Next step
-Pass gates; verify reviewer identity before configuration.
+Test and review draft only; keep auth unconfigured until provider and cost controls are proven.
