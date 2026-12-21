@@ -7,6 +7,8 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const outputDir = path.join(projectRoot, "dist");
 const publicFiles = [
   "index.html",
+  "oauth-consent.html",
+  "oauth-consent.js",
   "admin.html",
   "glow.html",
   "random.html",
