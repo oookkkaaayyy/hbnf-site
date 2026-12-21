@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {interval} from './events.mjs';
+import {compare} from './compare.mjs';
+const a={reviewed:true,t:1,frame:1},b={reviewed:true,startT:2,endT:3,startFrame:2,endFrame:3};
+assert.deepEqual(interval({a,b},'a','b').range,[1,2]);
+assert.equal(interval({a,b},'b','a'),null);
+assert.equal(interval({a,b:{...b,startT:.5}},'a','b'),null);
+const spec={player:'fixture',throwType:'Forehand',viewId:'v',poseVersion:'p',hand:'left'};
+const row=id=>({...spec,id,videoId:id,sessionId:id,identityReviewed:true,viewReviewed:true,pairReviewed:true,referenceApproved:true,handReview:{hand:'left',source:'visual-review',reviewer:'fixture',videoId:id},features:{timing:{range:[1,2],kind:'observed timing',unit:'s',frames:[1,2]}}});
+const x=row('a'),y=row('b'),ref={...spec,id:'ref',records:[y]};
+assert.deepEqual(compare(x,ref,'timing').differenceRange,[-1,1]);
+x.features.timing.kind='estimated angle';y.features.timing.kind='estimated angle';
+assert.equal(compare(x,ref,'timing').status,'withheld');
+console.log('5 downstream assertions passed');
