@@ -6,7 +6,7 @@ Shared player profiles remain draft in HBNF #1044 and Local Roots #512. HBNF sig
 ## Artifacts
 HBNF branch preview: https://raw.githack.com/oookkkaaayyy/hbnf-site/shared-accounts-foundation-20261221/player-account.html
 Local Roots preview: https://34265e43.local-roots.pages.dev/account
-PROJECT_MEMORY check #1042 passed on HBNF branch head 41f8504.
+PROJECT_MEMORY check #1043 passed on HBNF branch head 7c16c28.
 
 ## Open
 Production HBNF account-claim table and three RPCs are absent. Free-project built-in email only sends to project team addresses, two per hour; permanent no-cost public sign-in is unverified. Authenticated identity and live tag-edit flows are unverified. Do not migrate or configure production.
