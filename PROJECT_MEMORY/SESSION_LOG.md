@@ -1206,3 +1206,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-20 | hbnf | interval event and confidence gates | scoped branch; native tests pending | revert PR | private calibration review
 
 2026-12-20 PT | hbnf | downstream interval bounds and confidence gates; pending native preflight | rollback 413901e161d7a2120b708c40a3cb033ad868dcf4 | no reference approval
+
+2026-12-20 PT | ChatGPT | Throw analysis #1033 merged; reference integrity, duplicate evidence, confidence and interval release fixes staged; ambiguous candidate quarantined; no approved reference. | rollback 68d5947e | native preflight pending.
