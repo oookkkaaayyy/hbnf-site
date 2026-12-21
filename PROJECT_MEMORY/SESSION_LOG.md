@@ -1202,3 +1202,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-20 PT | ChatGPT | Reviewed-hand gate merged #1029 ef2e31f2; Mac #295 native and preflight PASS. Garage importer and reviewed-event adapter: exact CSV ID, video hash/schema, explicit reviews, exclusions, no automatic reference approval; event frame timestamps from matching pose artifact. Real CSV/pose fixtures with synthetic review metadata only; no real event labels or approved references. Native verification pending. No deployment.
 
 2026-12-20 PT | hbnf | Offline cached extraction entry point; exact source, binary, OS and revision key; native regression pending | rollback 0d9444b57fc1 | no deployment.
+
+2026-12-20 | hbnf | interval event and confidence gates | scoped branch; native tests pending | revert PR | private calibration review
