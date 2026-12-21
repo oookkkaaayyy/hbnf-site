@@ -181,9 +181,9 @@ function ask(n){var no=jget('hbme_no')||[];if(no.indexOf(norm(n))>=0||document.q
    their tag number once, right here. Calls the tag-confirm RPCs directly (hbnf_round_tag_status_v1 to
    read, hbnf_verify_round_tag_v1 / hbnf_mark_round_untagged_v1 to write) -- these are the same tables
    the organizer tool uses, so a number saved here is the same confirmed record either side sees. */
-function tagIfKnown(n){style();pstyle();
+function tagIfKnown(n){if(document.querySelector('[data-hb-round-tag]'))return;style();pstyle();
  var d=todayPT();if(!d)return;
- var b=document.createElement('div');b.className='hbmp';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tag number');
+ var b=document.createElement('div');b.className='hbmp';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tag number');b.setAttribute('data-hb-round-tag','1');
  b.innerHTML='<div class="hbmp-box"><div class="hbmp-top"><span>Your tag #, '+esc(n)+'</span><button type="button" class="hbmp-x" aria-label="Skip">×</button></div><input type="number" inputmode="numeric" min="1" step="1" placeholder="Tag number" aria-label="Tag number"><div class="hbmp-err" role="alert"></div><button type="button" class="hbmp-g" data-save="1">Save</button><button type="button" class="hbmp-nt" data-notag="1">I don\u2019t have my tag tonight</button></div>';
  document.body.appendChild(b);var i=b.querySelector('input'),err=b.querySelector('.hbmp-err'),busy=false;
  function close(){if(b.parentNode)b.parentNode.removeChild(b)}
@@ -198,11 +198,13 @@ function tagIfKnown(n){style();pstyle();
   if(busy)return;busy=true;err.textContent='';
   rpc('hbnf_verify_round_tag_v1',{p_round_date:d,p_event_type:'glow',p_player_name:n,p_tag_number:t,p_expected_authority_revision:null,p_expected_entry_revision:null,p_client_edit_id:editId()}).then(function(r){busy=false;
    if(r&&r.status==='conflict'){err.textContent='Tonight\u2019s tags are already locked in -- find your organizer.';return}
+   if(!r||r.status!=='saved'){err.textContent='Tag not saved. Try again.';return}
    close()
   },function(){busy=false;err.textContent='Couldn\u2019t save -- check your connection and try again.'})}
  function notag(){if(busy)return;busy=true;err.textContent='';
   rpc('hbnf_mark_round_untagged_v1',{p_round_date:d,p_event_type:'glow',p_player_name:n,p_client_edit_id:editId()}).then(function(r){busy=false;
    if(r&&r.status==='conflict'){err.textContent='Tonight\u2019s tags are already locked in -- find your organizer.';return}
+   if(!r||r.status!=='saved'){err.textContent='Tag not saved. Try again.';return}
    close()
   },function(){busy=false;err.textContent='Couldn\u2019t save -- check your connection and try again.'})}
  b.querySelector('.hbmp-x').onclick=close;b.querySelector('[data-save]').onclick=save;b.querySelector('[data-notag]').onclick=notag;
@@ -217,7 +219,14 @@ function liveNudge(){
     every live round, since "already picked a name before" does not mean "already entered tonight's tag". */
  roundTagNudge()}
 function roundTagNudge(){if(!NAME)return;var d=todayPT();if(!d)return;
- var key='hbme_tagasked_'+d+'_'+norm(NAME);if(ls(key))return;ls(key,'1');tagIfKnown(NAME)}
+ var n=NAME;if(roundTagNudge.pending||document.querySelector('[data-hb-round-tag]'))return;
+ roundTagNudge.pending=true;
+ rpc('hbnf_round_tag_status_v1',{p_round_date:d,p_event_type:'glow'}).then(function(st){
+  roundTagNudge.pending=false;
+  if(NAME!==n||todayPT()!==d||!st||!st.active||st.finalized)return;
+  var row=(st.rows||[]).find(function(r){return norm(r.player)===norm(n)});
+  if(row&&row.status!=='confirmed'&&row.status!=='untagged')tagIfKnown(n);
+ },function(){roundTagNudge.pending=false})}
 /* never played: repeated opens of one profile quietly feature that player */
 function opened(n){if(!known||NAME||guest||!n)return;
  if(live.some(function(x){return norm(x)===norm(n)}))ask(n);
