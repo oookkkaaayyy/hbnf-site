@@ -43,7 +43,37 @@
         var select=by("playerChoice");
         candidates.forEach(function(p){var option=doc.createElement("option");option.value=p.player_id;option.textContent=p.display_name;select.appendChild(option)});
       }else if(claim.status==="approved"){
-        state.textContent="Your account is linked to "+(nameById[claim.player_id]||"your player record")+". Profile and tag editing are not enabled yet.";
+        state.textContent="Your account is linked to "+(nameById[claim.player_id]||"your player record")+".";
+        return client.rpc("arcade_account_profile_v1").then(function(profileResult){
+          if(profileResult.error)throw profileResult.error;
+          var profile=Array.isArray(profileResult.data)?profileResult.data[0]:profileResult.data;
+          if(!profile){state.textContent="Your linked player profile is unavailable.";return}
+          by("tagEditor").hidden=false;
+          by("officialTag").textContent=profile.tag_number?"Current official tag: #"+profile.tag_number:"No current official tag is assigned.";
+          if(isReviewer(user)){
+            by("tagForm").hidden=false;
+            by("tagNumber").value=profile.tag_number||"";
+            by("tagForm").onsubmit=function(event){
+              event.preventDefault();var tag=Number(by("tagNumber").value);
+              if(!Number.isInteger(tag)||tag<1||tag>999999){say("Enter a valid positive tag number.",true);return}
+              by("saveTag").disabled=true;
+              client.rpc("arcade_account_profile_set_tag_v1",{p_tag_number:tag,p_expected_authority_revision:profile.authority_revision,p_expected_tag_updated_at:profile.tag_updated_at||null}).then(function(saved){
+                by("saveTag").disabled=false;
+                if(saved.error)throw saved.error;
+                if(!saved.data||saved.data.status!=="saved"){
+                  say("The tag list changed or that number is already held. Refresh the profile and try again.",true);
+                  return;
+                }
+                return client.rpc("arcade_account_profile_v1").then(function(refreshed){
+                  if(refreshed.error)throw refreshed.error;
+                  var next=Array.isArray(refreshed.data)?refreshed.data[0]:refreshed.data;
+                  if(next){profile=next;by("officialTag").textContent=next.tag_number?"Current official tag: #"+next.tag_number:"No current official tag is assigned.";by("tagNumber").value=next.tag_number||""}
+                  say("Official tag saved.",false);
+                });
+              }).catch(function(){by("saveTag").disabled=false;say("The official tag could not be saved. Please retry.",true)});
+            };
+          }
+        });
       }else if(claim.status==="rejected"){
         state.textContent="The organizer could not verify this player match. Please contact an organizer before submitting another request.";
       }else{

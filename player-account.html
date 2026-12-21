@@ -36,6 +36,16 @@
     </section>
     <section id="signedIn" hidden>
       <div id="profileState" class="card"></div>
+      <section id="tagEditor" class="card" hidden>
+        <h2>Your official tag</h2>
+        <p id="officialTag" role="status"></p>
+        <form id="tagForm" hidden>
+          <label for="tagNumber">Correct your current tag</label>
+          <input id="tagNumber" type="number" inputmode="numeric" min="1" max="999999" step="1" required>
+          <p class="quiet">This updates the existing HBNF tag list. A number already held by another player can’t be taken here.</p>
+          <button id="saveTag" type="submit">Save tag number</button>
+        </form>
+      </section>
       <form id="claimForm" hidden>
         <label for="playerChoice">Which existing player record is yours?</label>
         <select id="playerChoice" required><option value="">Choose your player record</option></select>

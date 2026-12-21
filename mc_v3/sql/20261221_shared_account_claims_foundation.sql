@@ -57,4 +57,82 @@ $function$;
 revoke all on function public.arcade_account_claim_candidates_v1() from public, anon, authenticated;
 grant execute on function public.arcade_account_claim_candidates_v1() to anon, authenticated, service_role;
 
+-- The profile reads the one existing HBNF tag authority. It does not create a
+-- second per-account tag value. Only an approved account/player link can read it.
+create or replace function public.arcade_account_profile_v1()
+returns table(player_id uuid, display_name text, tag_number integer, tag_updated_at timestamptz, authority_revision bigint)
+language sql stable security definer
+set search_path to 'public'
+as $function$
+  select p.id, coalesce(nullif(btrim(p.hbnf_name),''),p.name), t.tag_number, t.updated_at, a.revision
+  from public.arcade_account_claims c
+  join public.arcade_players p on p.id=c.player_id and p.merged_into is null
+  cross join public.hbnf_tag_authority_state a
+  left join public.hbnf_current_tag_entries t
+    on t.player_key=lower(btrim(coalesce(nullif(p.hbnf_name,''),p.name)))
+  where c.auth_user_id=auth.uid() and c.status='approved' and a.id=1
+  limit 1
+$function$;
+revoke all on function public.arcade_account_profile_v1() from public, anon, authenticated;
+grant execute on function public.arcade_account_profile_v1() to authenticated, service_role;
+
+-- Only the trusted HBNF account reviewer can change the linked player's official
+-- tag. Optimistic revisions protect concurrent league edits. A tag held by a
+-- different player is rejected rather than silently displaced. On success this
+-- delegates to the existing tag-authority function, preserving its audit/history.
+create or replace function public.arcade_account_profile_set_tag_v1(
+  p_tag_number integer,
+  p_expected_authority_revision bigint,
+  p_expected_tag_updated_at timestamptz
+)
+returns jsonb
+language plpgsql security definer
+set search_path to ''
+as $function$
+declare
+  v_claim public.arcade_account_claims%rowtype;
+  v_player public.arcade_players%rowtype;
+  v_name text;
+  v_key text;
+  v_current public.hbnf_current_tag_entries%rowtype;
+  v_authority public.hbnf_tag_authority_state%rowtype;
+begin
+  if auth.uid() is null then raise exception using errcode='42501',message='sign in required'; end if;
+  if not coalesce((auth.jwt()->'app_metadata'->'roles') ? 'hbnf_account_reviewer',false) then
+    raise exception using errcode='42501',message='account reviewer required';
+  end if;
+  select * into v_claim from public.arcade_account_claims c
+   where c.auth_user_id=auth.uid() and c.status='approved';
+  if not found then raise exception using errcode='42501',message='approved player link required'; end if;
+  select * into v_player from public.arcade_players p
+   where p.id=v_claim.player_id and p.merged_into is null;
+  if not found then raise exception using errcode='23503',message='linked player record unavailable'; end if;
+  v_name:=coalesce(nullif(btrim(v_player.hbnf_name),''),v_player.name);
+  v_key:=lower(btrim(v_name));
+
+  if p_tag_number is null or p_tag_number<1 or p_tag_number>999999 then
+    raise exception using errcode='22023',message='tag number must be between 1 and 999999';
+  end if;
+  perform 1 from public.league_state where id=1 for update;
+  select * into v_authority from public.hbnf_tag_authority_state where id=1 for update;
+  if not found then raise exception 'tag authority state unavailable'; end if;
+  if p_expected_authority_revision is null or p_expected_authority_revision<>v_authority.revision then
+    return jsonb_build_object('status','conflict','reason','authority_revision','current_revision',v_authority.revision);
+  end if;
+  select * into v_current from public.hbnf_current_tag_entries e where e.player_key=v_key for update;
+  if v_current.player_key is null and p_expected_tag_updated_at is not null then
+    return jsonb_build_object('status','conflict','reason','player_tag_revision','current_revision',v_authority.revision);
+  end if;
+  if v_current.player_key is not null and v_current.updated_at is distinct from p_expected_tag_updated_at then
+    return jsonb_build_object('status','conflict','reason','player_tag_revision','current_revision',v_authority.revision);
+  end if;
+  if exists(select 1 from public.hbnf_current_tag_entries e where e.tag_number=p_tag_number and e.player_key<>v_key) then
+    return jsonb_build_object('status','conflict','reason','tag_taken','current_revision',v_authority.revision);
+  end if;
+  return public.hbnf_set_current_tag_holder_v2(v_name,p_tag_number,v_current.updated_at,v_authority.revision);
+end
+$function$;
+revoke all on function public.arcade_account_profile_set_tag_v1(integer,bigint,timestamptz) from public, anon, authenticated;
+grant execute on function public.arcade_account_profile_set_tag_v1(integer,bigint,timestamptz) to authenticated, service_role;
+
 commit;

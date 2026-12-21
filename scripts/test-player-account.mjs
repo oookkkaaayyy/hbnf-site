@@ -13,8 +13,8 @@ class FakeElement {
   get textContent() { return this._text+this.items.map((x)=>x.textContent).join(""); }
   remove() { if(this.parent)this.parent.items=this.parent.items.filter((x)=>x!==this); }
 }
-function harness({session=null,claim=null,reviewer=false,reviewQueue=[]}={}) {
-  const ids=["signedOut","signedIn","profileState","claimForm","playerChoice","requestLink","signInForm","email","sendLink","signOut","reviewerPanel","reviewQueue","status"];
+function harness({session=null,claim=null,reviewer=false,reviewQueue=[],tagResult={player_id:"player-uuid",display_name:"Andrew",tag_number:42,tag_updated_at:"2026-01-01T00:00:00Z",authority_revision:7},saveResult={status:"saved"}}={}) {
+  const ids=["signedOut","signedIn","profileState","tagEditor","officialTag","tagForm","tagNumber","saveTag","claimForm","playerChoice","requestLink","signInForm","email","sendLink","signOut","reviewerPanel","reviewQueue","status"];
   const nodes=Object.fromEntries(ids.map((id)=>[id,new FakeElement(id)]));
   const calls={otp:[],insert:[],rpc:[],authUser:[],fetch:[]};
   const user={id:"account-uuid",app_metadata:{roles:reviewer?["hbnf_account_reviewer"]:[]}};
@@ -23,7 +23,7 @@ function harness({session=null,claim=null,reviewer=false,reviewQueue=[]}={}) {
     signInWithOtp:async(arg)=>{calls.otp.push(arg);return {error:null}},
     getUser:async()=>{calls.authUser.push(true);return {data:{user},error:null}},
     signOut:async()=>({error:null}),
-  },rpc:async(name)=>{calls.rpc.push(name);return {data:[{player_id:"player-uuid",display_name:"Andrew"}],error:null}},
+  },rpc:async(name,args)=>{calls.rpc.push({name,args});if(name==="arcade_account_profile_v1")return {data:[tagResult],error:null};if(name==="arcade_account_profile_set_tag_v1")return {data:saveResult,error:null};return {data:[{player_id:"player-uuid",display_name:"Andrew"}],error:null}},
   from:(table)=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:claim,error:null})})}),insert:async(value)=>{calls.insert.push({table,value});return {error:null}}})};
   const win={document:{getElementById:(id)=>nodes[id],createElement:()=>new FakeElement("created")},APP_CONFIG:{SUPABASE_URL:"https://example.supabase.co",SUPABASE_ANON_KEY:"public-key"},location:{href:"https://hbnightflyers.com/player-account.html"}};
   const fetch=async(url,opts)=>{calls.fetch.push({url,opts});return {ok:true,json:async()=>opts.method==="POST"?{status:JSON.parse(opts.body).decision==="approve"?"approved":"rejected"}:{claims:reviewQueue}}};
@@ -59,7 +59,28 @@ assert.match(player.nodes.profileState.textContent,/waiting for an organizer/);
 const approved=harness({session:true,claim:{player_id:"player-uuid",status:"approved"}});
 await tick();
 assert.match(approved.nodes.profileState.textContent,/linked to Andrew/);
-assert.match(approved.nodes.profileState.textContent,/editing are not enabled yet/);
+assert.equal(approved.nodes.tagEditor.hidden,false);
+assert.match(approved.nodes.officialTag.textContent,/#42/);
+assert.equal(approved.nodes.tagForm.hidden,true);
+
+const reviewerProfile=harness({session:true,reviewer:true,claim:{player_id:"player-uuid",status:"approved"}});
+await tick();
+assert.equal(reviewerProfile.nodes.tagForm.hidden,false);
+assert.equal(reviewerProfile.nodes.tagNumber.value,42);
+reviewerProfile.nodes.tagNumber.value="43";
+reviewerProfile.nodes.tagForm.onsubmit({preventDefault(){}});
+await tick();
+assert.equal(reviewerProfile.calls.rpc.find((call)=>call.name==="arcade_account_profile_set_tag_v1").name,"arcade_account_profile_set_tag_v1");
+assert.deepEqual(JSON.parse(JSON.stringify(reviewerProfile.calls.rpc.find((call)=>call.name==="arcade_account_profile_set_tag_v1").args)),{p_tag_number:43,p_expected_authority_revision:7,p_expected_tag_updated_at:"2026-01-01T00:00:00Z"});
+assert.match(reviewerProfile.nodes.officialTag.textContent,/#42/);
+
+const conflictProfile=harness({session:true,reviewer:true,claim:{player_id:"player-uuid",status:"approved"},saveResult:{status:"conflict",reason:"tag_taken"}});
+await tick();
+conflictProfile.nodes.tagNumber.value="44";
+conflictProfile.nodes.tagForm.onsubmit({preventDefault(){}});
+await tick();
+assert.match(conflictProfile.nodes.status.textContent,/already held/);
+assert.match(conflictProfile.nodes.officialTag.textContent,/#42/);
 
 const reviewer=harness({session:true,reviewer:true,reviewQueue:[{auth_user_id:"claim-uuid",player_id:"player-uuid",arcade_players:{name:"Andrew"}}]});
 await tick();

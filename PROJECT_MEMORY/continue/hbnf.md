@@ -1,16 +1,19 @@
 # HBNF continuation
 
 ## State
-Draft PRs: HBNF #1044; Local Roots #512. Not deployed.
+Draft #1044 HBNF and #512 Local Roots; not deployed. Branch includes main `192c111c`.
 
 ## Artifacts
-HBNF claims and Local Roots `/account`; Local Roots `npm test` passes.
+`shared-accounts-foundation-20261221`; migration `mc_v3/sql/20261221_shared_account_claims_foundation.sql`; profile `player-account.html/js`; tests `scripts/test-player-account.mjs`, `scripts/test-tag-challenge.mjs`.
 
 ## Open
-Provider and Edge Function unconfigured; SSO, tag editing and visual acceptance unverified.
+Live migration/RPC, SSO identity, permanent no-cost SSO, visual acceptance unverified. Chromium unavailable; OAuth Server free only during beta.
 
 ## Constraints
-UDisc scores. No production writes/deploy or new cost. Andrew accepts.
+No deploy/config/player writes/cost/name-only links. UDisc scores. One existing tag authority; trusted reviewer correction checks approval, role, revisions and availability, then calls existing setter. Glow confirms every round, including forgotten tags. Andrew accepts.
 
 ## Next step
-Verify Auth identity contract and journey in isolation before setup/deploy.
+Run gates; update draft #1044 and record hosted results.
+
+## Durable records
+Andrew requires continuous PROJECT_MEMORY records for cross-chat resumption. See 2026-12-21 DECISIONS, SESSION_LOG, INVENTORY.
