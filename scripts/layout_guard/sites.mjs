@@ -90,6 +90,7 @@ SITES.hbnf = {
   id: 'hbnf', optional: true, root: REPO, mount: '/', handler: hb.handler, settle: 900,
   pages: [
     { path: 'index.html', name: 'home', scenarios: ['live', 'empty'] },
+    { path: 'oauth-consent.html', query: '?authorization_id=layout-guard', name: 'oauth-login', scenarios: ['live'] },
     { path: 'glow.html', name: 'glow', scenarios: ['live', 'empty'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
     { path: 'skins.html', name: 'skins', scenarios: ['live', 'empty'], steps: [{ name: 'base' }, { name: 'page', clickEach: 'button[data-page]' }] },
     { path: 'skills.html', name: 'skills', scenarios: ['live'] },
