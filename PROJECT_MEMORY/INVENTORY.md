@@ -628,3 +628,6 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-21 | AP3D private post-merge evidence: bridge task `tasks/ap3d-existing-artifacts-audit-20261221.sh` (#357); SSD `/Volumes/T7 1TB - Etc/MacBridgeArtifacts/ap3d-open4-20261220/outlier-audit-20261221/` has `audit.json` and six `image_*.audit.jpg` overlays. No redistribution. Receipt #357 includes verified source IDs/hashes.
 
 | Shared player account claim foundation | HBNF Supabase migration source (not applied): `mc_v3/sql/20261221_shared_account_claims_foundation.sql`; regression coverage: `scripts/test-tag-challenge.mjs`; branch `shared-accounts-foundation-20261221` | Claim association keyed by auth user UUID and arcade player UUID; pending only until trusted approval |
+
+| Account claim reviewer function | `supabase/functions/arcade-account-claim-review/index.ts` | Nondeployed HBNF Supabase Edge Function; trusted app_metadata role `hbnf_account_reviewer`; uses built-in Supabase environment secret names, values not stored in repository |
+| Account claim reviewer policy | `supabase/functions/arcade-account-claim-review/policy.mjs` | Requires app_metadata role; constrains decisions to approve/reject and auth-user UUID only |
