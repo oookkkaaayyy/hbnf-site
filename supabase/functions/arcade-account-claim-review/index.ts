@@ -6,12 +6,12 @@ const corsHeaders = {
   "access-control-allow-methods": "GET, POST, OPTIONS",
   "cache-control": "no-store",
 };
-const json = (status: number, value: unknown) => new Response(JSON.stringify(value), {
+const json = (status, value) => new Response(JSON.stringify(value), {
   status,
   headers: { ...corsHeaders, "content-type": "application/json; charset=utf-8" },
 });
 
-Deno.serve(async (request: Request) => {
+Deno.serve(async (request) => {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
   if (request.method !== "GET" && request.method !== "POST") return json(405, { error: "method_not_allowed" });
   const authorization = request.headers.get("authorization") || "";
