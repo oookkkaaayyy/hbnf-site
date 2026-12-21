@@ -1,16 +1,16 @@
 # HBNF continuation
 
 ## State
-Account foundation and HBNF claim UI are in draft PR #1044; not deployed.
+Account work in draft PR #1044; not deployed.
 
 ## Artifacts
-Player page supports passwordless sign-in and pending claim to an existing player UUID; reviewers need trusted app_metadata role. OAuth consent route, test suites and secure review endpoint included. No Supabase settings or migration applied.
+HBNF passwordless consent and claim pages added. Claim targets existing UUID; reviewer-only Edge Function. Tests/build pass. No database or Auth settings changed.
 
 ## Open
-LR/D&U OIDC client, true profile/tag editing, historical stats linking and rendered mobile/desktop acceptance.
+LR/D&U OIDC, profile/tag editing, historical stats, rendered mobile/desktop review.
 
 ## Constraints
-UDisc scoring stays. No production writes/deploy. No name-only linking or new cost.
+UDisc scoring. No production writes/deploy, name-only linking or new cost.
 
 ## Next step
-Index, preflight, hosted checks; only then continue implementation.
+Preflight and hosted checks; continue feature implementation.
