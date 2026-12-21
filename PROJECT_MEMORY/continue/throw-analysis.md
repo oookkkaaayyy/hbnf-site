@@ -6,7 +6,7 @@ Updated: 2026-12-20 PT. Authority: LEDGER.md section 1; source: mc_v3/throw_anal
 - Goal: on-course, cart-mounted form analyzer for league players, not just Andrew. TechDisc is garage/test-only.
 - 2026-12-11 deep biomechanics research reset remains authoritative; prior shallow roadmap rejected.
 - 2026-12-20 two prior passes restored AthletePose3D priority after a mistaken hypothetical commercial-use exclusion. See Mac Bridge CHAT_BOOT.md rule 2a. No benchmark was completed by those passes.
-- Open-4 work this pass: official AthletePose3D license grants **solely noncommercial scientific research**; internal method-validation only, with no redistribution/product embedding. Official publisher Drive lists pose_2d.zip (31,248,920,285 B) and raw data.zip (37,531,427,849 B). Bridge Mac task #342 proved 206 partial range on pose_2d.zip (raw archive responded 200), external SSD 71.44 GiB available. Bridge task #343 dispatched to compare up to eight independently labeled COCO images to the existing native Apple Vision 2D pipeline; **receipt pending**, not yet validated. Source: https://github.com/calvinyeungck/AthletePose3D/blob/main/license/README.md.
+- Open-4 work this pass: official AthletePose3D license grants **solely noncommercial scientific research**; internal method-validation only, with no redistribution/product embedding. Official publisher Drive lists pose_2d.zip (31,248,920,285 B) and raw data.zip (37,531,427,849 B). Bridge Mac task #342 proved 206 partial range on pose_2d.zip (raw archive responded 200), external SSD 71.44 GiB available. Bridge #343 attempted COCO/Apple Vision validation but failed: 1 MiB remote ZIP read returned HTTP 200. Verified receipt; #344 repeats once with previously proven 64 KiB reads. No landmark result yet. Source: https://github.com/calvinyeungck/AthletePose3D/blob/main/license/README.md.
 
 ## Proven vs open
 - Proven from earlier work: research grounding; native Apple pose extraction, garage pairing, private artifact transfer/cache, event intervals and reference-integrity controls.
@@ -23,4 +23,4 @@ Updated: 2026-12-20 PT. Authority: LEDGER.md section 1; source: mc_v3/throw_anal
 No fabricated thresholds, unauthorized distribution of research data, new coaching feature, public footage sharing, production deployment, or assuming TechDisc measures body ground truth. Andrew owns acceptance.
 
 ## Next step
-Verify V3 #343 exact commit/blob/receipt and per-joint evidence; assess sample suitability, visibility and errors; update LEDGER, SESSION_LOG and this file with actual result through the PR gate.
+Verify #344 receipt and real COCO/Apple Vision measurements. If transport fails twice, change retrieval approach, not the pose model. Complete PR and acceptance gates.
