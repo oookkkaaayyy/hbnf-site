@@ -19,4 +19,4 @@ Device check; rehearsal/release; sign-in TBD.
 ## Next step
 Device check, rehearsal/release.
 
-- Throw analysis: #1031 merged; interval review pending.
+- Throw analysis: #1032 merged; downstream interval/confidence verification pending.

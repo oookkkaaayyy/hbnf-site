@@ -615,3 +615,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 
 - `mc_v3/throw_analysis/personal_baseline/confidence.mjs`: explicit joint confidence gate.
 - `mc_v3/throw_analysis/personal_baseline/test_intervals.mjs`: synthetic interval and confidence regression.
+
+- `mc_v3/throw_analysis/personal_baseline/test_downstream.mjs`: interval and confidence regression tests.
