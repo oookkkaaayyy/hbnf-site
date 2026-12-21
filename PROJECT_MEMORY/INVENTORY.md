@@ -632,3 +632,6 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-21 | Corrected AP3D metrics receipt: V3 job #359, existing validation.json on private external SSD; task script `oookkkaaayyy/hbnf-mac-bridge/tasks/ap3d-corrected-metrics-20261221.sh`; no dataset or image redistribution. Canonical summary in `continue/throw-analysis.md`.
 
 - 2026-12-21 | Private visual review copies of six existing AP3D audit overlays: Google Drive owner-only folder `MacBridgeArtifacts/AP3D_overlay_visual_review_20261221` (folder ID `11HLSd2cLCfTEyWR7ega9nFA8SFoybzYC`), files `image_01.audit.jpg` through `image_06.audit.jpg`; V3 #367 receipt `https://github.com/oookkkaaayyy/hbnf-mac-bridge/issues/367#issuecomment-7907345531`. No source dataset copied.
+
+
+- Throw Analysis: any/all-player cart-mounted disc-golf video analysis. Public canonical scope/evidence limits: PROJECT_MEMORY/continue/throw-analysis.md. Private Andrew TechDisc record pairing, metrics, clip metadata and V3 receipts: oookkkaaayyy/hbnf-mac-bridge PR #383; new existing-video contact-sheet task #385 (pending). Do not treat owner-only TechDisc data as cross-player evidence.
