@@ -150,3 +150,15 @@ assert.match(claimSql, /status\s*=\s*'pending'/i);
 assert.match(claimSql, /where status\s*=\s*'approved'/i);
 assert.doesNotMatch(claimSql, /grant\s+(?:all|update|delete)\s+on\s+public\.arcade_account_claims\s+to\s+authenticated/i);
 console.log("Shared account claim authorization regression tests passed.");
+
+
+const { isHbnfAccountReviewer, parseClaimReview } = await import("../supabase/functions/arcade-account-claim-review/policy.mjs");
+assert.equal(isHbnfAccountReviewer({ app_metadata: { roles: ["hbnf_account_reviewer"] } }), true);
+assert.equal(isHbnfAccountReviewer({ user_metadata: { roles: ["hbnf_account_reviewer"] } }), false);
+assert.equal(isHbnfAccountReviewer({ app_metadata: { roles: ["admin"] } }), false);
+const claimId = "2ce6ba6d-192f-4a6b-9d77-6216ee689123";
+assert.deepEqual(parseClaimReview({ claim_auth_user_id: claimId, decision: "approve" }), { claimAuthUserId: claimId, decision: "approve" });
+assert.equal(parseClaimReview({ claim_auth_user_id: claimId, player_id: "another-player", decision: "approve" }), null);
+assert.equal(parseClaimReview({ claim_auth_user_id: claimId, decision: "overwrite" }), null);
+assert.equal(parseClaimReview({ claim_auth_user_id: "not-a-uuid", decision: "reject" }), null);
+console.log("Account review authorization policy tests passed.");
