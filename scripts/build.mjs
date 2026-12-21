@@ -9,6 +9,8 @@ const publicFiles = [
   "index.html",
   "oauth-consent.html",
   "oauth-consent.js",
+  "player-account.html",
+  "player-account.js",
   "admin.html",
   "glow.html",
   "random.html",
