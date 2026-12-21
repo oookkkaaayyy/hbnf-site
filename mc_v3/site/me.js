@@ -181,9 +181,9 @@ function ask(n){var no=jget('hbme_no')||[];if(no.indexOf(norm(n))>=0||document.q
    their tag number once, right here. Calls the tag-confirm RPCs directly (hbnf_round_tag_status_v1 to
    read, hbnf_verify_round_tag_v1 / hbnf_mark_round_untagged_v1 to write) -- these are the same tables
    the organizer tool uses, so a number saved here is the same confirmed record either side sees. */
-function tagIfKnown(n){style();pstyle();
+function tagIfKnown(n){if(document.querySelector('[data-hb-round-tag]'))return;style();pstyle();
  var d=todayPT();if(!d)return;
- var b=document.createElement('div');b.className='hbmp';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tag number');
+ var b=document.createElement('div');b.className='hbmp';b.setAttribute('role','dialog');b.setAttribute('aria-label','Tag number');b.setAttribute('data-hb-round-tag','1');
  b.innerHTML='<div class="hbmp-box"><div class="hbmp-top"><span>Your tag #, '+esc(n)+'</span><button type="button" class="hbmp-x" aria-label="Skip">×</button></div><input type="number" inputmode="numeric" min="1" step="1" placeholder="Tag number" aria-label="Tag number"><div class="hbmp-err" role="alert"></div><button type="button" class="hbmp-g" data-save="1">Save</button><button type="button" class="hbmp-nt" data-notag="1">I don\u2019t have my tag tonight</button></div>';
  document.body.appendChild(b);var i=b.querySelector('input'),err=b.querySelector('.hbmp-err'),busy=false;
  function close(){if(b.parentNode)b.parentNode.removeChild(b)}
@@ -198,11 +198,13 @@ function tagIfKnown(n){style();pstyle();
   if(busy)return;busy=true;err.textContent='';
   rpc('hbnf_verify_round_tag_v1',{p_round_date:d,p_event_type:'glow',p_player_name:n,p_tag_number:t,p_expected_authority_revision:null,p_expected_entry_revision:null,p_client_edit_id:editId()}).then(function(r){busy=false;
    if(r&&r.status==='conflict'){err.textContent='Tonight\u2019s tags are already locked in -- find your organizer.';return}
+   if(!r||r.status!=='saved'){err.textContent='Tag not saved. Try again.';return}
    close()
   },function(){busy=false;err.textContent='Couldn\u2019t save -- check your connection and try again.'})}
  function notag(){if(busy)return;busy=true;err.textContent='';
   rpc('hbnf_mark_round_untagged_v1',{p_round_date:d,p_event_type:'glow',p_player_name:n,p_client_edit_id:editId()}).then(function(r){busy=false;
    if(r&&r.status==='conflict'){err.textContent='Tonight\u2019s tags are already locked in -- find your organizer.';return}
+   if(!r||r.status!=='saved'){err.textContent='Tag not saved. Try again.';return}
    close()
   },function(){busy=false;err.textContent='Couldn\u2019t save -- check your connection and try again.'})}
  b.querySelector('.hbmp-x').onclick=close;b.querySelector('[data-save]').onclick=save;b.querySelector('[data-notag]').onclick=notag;
@@ -217,7 +219,14 @@ function liveNudge(){
     every live round, since "already picked a name before" does not mean "already entered tonight's tag". */
  roundTagNudge()}
 function roundTagNudge(){if(!NAME)return;var d=todayPT();if(!d)return;
- var key='hbme_tagasked_'+d+'_'+norm(NAME);if(ls(key))return;ls(key,'1');tagIfKnown(NAME)}
+ var n=NAME;if(roundTagNudge.pending||document.querySelector('[data-hb-round-tag]'))return;
+ roundTagNudge.pending=true;
+ rpc('hbnf_round_tag_status_v1',{p_round_date:d,p_event_type:'glow'}).then(function(st){
+  roundTagNudge.pending=false;
+  if(NAME!==n||todayPT()!==d||!st||!st.active||st.finalized)return;
+  var row=(st.rows||[]).find(function(r){return norm(r.player)===norm(n)});
+  if(!row||(row.status!=='confirmed'&&row.status!=='untagged'))tagIfKnown(n);
+ },function(){roundTagNudge.pending=false})}
 /* never played: repeated opens of one profile quietly feature that player */
 function opened(n){if(!known||NAME||guest||!n)return;
  if(live.some(function(x){return norm(x)===norm(n)}))ask(n);
@@ -233,7 +242,7 @@ var SITES=[['HB Night Flyers','https://hbnightflyers.com/'],['Stats','https://hb
  ['Arcade','http://arcade.hbnightflyers.com/'],['Layout Builder','https://layout.hbnightflyers.com/'],
  ['Local Roots','https://localrootsdg.com/'],['Weather','https://localrootsdg.com/weather/'],['Dyed & Unattached','https://localrootsdg.com/dyed-and-unattached/']];
 /* HBNF and cart hosts: two families, parent link over its pages. Other domains keep the flat list above. */
-var GROUPS=[[SITES[0],[SITES[1],['Tags','https://hbnightflyers.com/#tags'],SITES[4],SITES[3]]],
+var GROUPS=[[SITES[0],[SITES[1],['Tags','https://hbnightflyers.com/#tags'],SITES[4],SITES[3],['Player Profile','https://hbnightflyers.com/player-account.html']]],
  [SITES[5],[['Events','https://localrootsdg.com/'],SITES[6],SITES[7]]]];
 function link(x,c){return '<a'+(c?' class="'+c+'"':'')+' href="'+x[1]+'"'+(here(x[1])?' aria-current="page"':'')+'>'+esc(x[0])+'</a>'}
 function ico(k){var d={menu:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
@@ -242,9 +251,10 @@ function ico(k){var d={menu:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"
  arcade:'<rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4M15.5 12h.1M17.5 14h.1"/>',
  events:'<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
  weather:'<path d="M7.5 18.5a4 4 0 01-.5-8 5.5 5.5 0 0110.600 1.500 3.300 3.300 0 01-.6 6.500z"/>',
+ profile:'<circle cx="12" cy="8" r="3.2"/><path d="M5 20c.5-3.7 2.8-5.8 7-5.8s6.5 2.1 7 5.8"/>',
  dye:'<path d="M12 3.5c3.6 4.4 6 7.600 6 10.700a6 6 0 01-12 0c0-3.1 2.400-6.300 6-10.700z"/>'}[k];
  return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+d+'</svg>'}
-var IK=[['stats','tags','layout','arcade'],['events','weather','dye']];
+var IK=[['stats','tags','layout','arcade','profile'],['events','weather','dye']];
 /* one compact menu on every site: each family is a name row over a strip of its places */
 function menu(){return '<nav class="hbms-groups">'+GROUPS.map(function(g,i){return '<div class="hbms-g"><div class="hbms-h">'+link(g[0],'hbms-p')+(i?'':'<button type="button" class="hbmp-x" aria-label="Close">×</button>')+'</div><div class="hbms-k">'+g[1].map(function(x,j){return '<a href="'+x[1]+'"'+(here(x[1])?' aria-current="page"':'')+'>'+ico(IK[i][j])+'<span>'+esc(x[0])+'</span></a>'}).join('')+'</div></div>'}).join('')+'</nav>'}
 /* Tags: the organizer's in-round fix, reached the same discreet way as any other site -- the existing

@@ -632,3 +632,12 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-21 | Corrected AP3D metrics receipt: V3 job #359, existing validation.json on private external SSD; task script `oookkkaaayyy/hbnf-mac-bridge/tasks/ap3d-corrected-metrics-20261221.sh`; no dataset or image redistribution. Canonical summary in `continue/throw-analysis.md`.
 
 - 2026-12-21 | Private visual review copies of six existing AP3D audit overlays: Google Drive owner-only folder `MacBridgeArtifacts/AP3D_overlay_visual_review_20261221` (folder ID `11HLSd2cLCfTEyWR7ega9nFA8SFoybzYC`), files `image_01.audit.jpg` through `image_06.audit.jpg`; V3 #367 receipt `https://github.com/oookkkaaayyy/hbnf-mac-bridge/issues/367#issuecomment-7907345531`. No source dataset copied.
+
+| Shared player account claim foundation | HBNF Supabase migration source (not applied): `mc_v3/sql/20261221_shared_account_claims_foundation.sql`; regression coverage: `scripts/test-tag-challenge.mjs`; branch `shared-accounts-foundation-20261221` | Claim association keyed by auth user UUID and arcade player UUID; pending only until trusted approval |
+
+| Account claim reviewer function | `supabase/functions/arcade-account-claim-review/index.ts` | Nondeployed HBNF Supabase Edge Function; trusted app_metadata role `hbnf_account_reviewer`; uses built-in Supabase environment secret names, values not stored in repository |
+| Account claim reviewer policy | `supabase/functions/arcade-account-claim-review/policy.mjs` | Requires app_metadata role; constrains decisions to approve/reject and auth-user UUID only |
+
+| HBNF OAuth sign-in/consent page | `oauth-consent.html`, `oauth-consent.js`; tests: `scripts/test-oauth-consent.mjs` | Nondeployed passwordless HBNF sign-in and OAuth consent; session persists in browser; requires OAuth Server and email redirect settings before use |
+
+| Public HBNF player account/claim screen | `player-account.html`, `player-account.js`; test: `scripts/test-player-account.mjs` | Passwordless persistent sign-in and pending identity request against existing arcade UUID records; no tag/profile edit authority until review and later implementation |
