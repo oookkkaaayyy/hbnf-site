@@ -44,4 +44,17 @@ create policy arcade_account_claims_submit_own_pending
 comment on table public.arcade_account_claims is
   'Pending account-to-player identity claims. Approved only after trusted historical identity verification; no name-based auto-linking.';
 
+create or replace function public.arcade_account_claim_candidates_v1()
+returns table(player_id uuid, display_name text)
+language sql stable security definer
+set search_path to 'public'
+as $function$
+  select p.id, p.name
+  from public.arcade_players p
+  where p.merged_into is null and btrim(coalesce(p.name,'')) <> ''
+  order by lower(p.name), p.id
+$function$;
+revoke all on function public.arcade_account_claim_candidates_v1() from public, anon, authenticated;
+grant execute on function public.arcade_account_claim_candidates_v1() to anon, authenticated, service_role;
+
 commit;
