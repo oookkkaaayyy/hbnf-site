@@ -7,7 +7,6 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Local Roots/D&U: production domain `localrootsdg.com`; PR #502/#503 live, confirmed propagated past the pre-502/503 bundle.
 - Good Work: separate product; no source or data changes in this pass.
 - Agent startup rules: see START_HERE BOOT block (authoritative). 2026-12-16: ctx.mjs root path decoding fix for volumes with spaces, gate pending.
-- 2026-12-20: scripts/memory_check.cjs gained a free, zero-usage, non-blocking heuristic flagging premature resource exclusion in LEDGER/continue diffs (PR #1039). No ongoing cost.
 
 ## 1. HBNF
 ### Live now
@@ -24,7 +23,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-18/19 PT: Map/team gate (`!!x.eventId`) was wrong; PR #1020 builds it from holedata.js's HBD.L instead, no GPS needed. 13/15 untracked rounds fixed, live-verified. Detail: SESSION_LOG.
 - 2026-12-19 PT: Phase 2 Opal pull model: live on the real Opal's cron now (fixed DNS self-loop + binary-HTTPS mangling found on real hardware). Detail: SESSION_LOG, continue/hbnf-mac-dependency-removal-20261218.md.
 ### Open
-- Throw Analysis: #1033 merged; reference integrity hardening staged, no approved reference. 2026-12-20: read-only pass found 3 corrections (multi-player generalization; validation-dataset options; no defensible threshold cutoff); a same-day 2nd pass then corrected the first pass's own error (AthletePose3D wrongly eliminated over a commercial-use license clause on this noncommercial project). AthletePose3D is priority validation candidate again, pending a real license check; no benchmark has run yet. Full detail: continue/throw-analysis.md.
+- Throw Analysis: #1033 merged, no approved reference. 2026-12-20: 2 corrections found, then a self-correction (AthletePose3D wrongly ruled out over a license clause that doesn't apply to this noncommercial use; restored as priority candidate, pending a real check). No benchmark run yet. Detail: continue/throw-analysis.md.
 - Unified operations (post-#1005): rehearsal/release. See `continue/hbnf.md` and `handoffs/HBNF_UNIFIED_OPERATIONS_20261216.md`.
 - Owner device check pending: `#tags` organizer tray, player tag-confirmation prompt, and the new Glow payout line.
 - Expert-recommendation program active across HBNF/LR/D&U; owner grading/device matrix separate (BACKLOG).
