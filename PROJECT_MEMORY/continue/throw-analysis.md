@@ -1,26 +1,25 @@
 # Continue: throw-analysis (cart lane, mc_v3/throw_analysis)
 
-Updated: 2026-12-20 PT. Authority: LEDGER.md section 1; source: mc_v3/throw_analysis/VISION_ROADMAP_20261211.md and PHASE_D_THRESHOLD_SOURCING_20261211.md.
+Updated: 2026-12-20 PT. Authority: LEDGER.md section 1, VISION_ROADMAP_20261211.md, PHASE_D_THRESHOLD_SOURCING_20261211.md.
 
 ## State
-- Goal: on-course, cart-mounted form analyzer for league players, not just Andrew. TechDisc is garage/test-only.
-- 2026-12-11 deep biomechanics research reset remains authoritative; prior shallow roadmap rejected.
-- 2026-12-20 two prior passes restored AthletePose3D priority after a mistaken hypothetical commercial-use exclusion. See Mac Bridge CHAT_BOOT.md rule 2a. No benchmark was completed by those passes.
-- Open-4 work this pass: official AthletePose3D license grants **solely noncommercial scientific research**; internal method-validation only, with no redistribution/product embedding. Official publisher Drive lists pose_2d.zip (31,248,920,285 B) and raw data.zip (37,531,427,849 B). Bridge Mac task #342 proved 206 partial range on pose_2d.zip (raw archive responded 200), external SSD 71.44 GiB available. Bridge #343 attempted COCO/Apple Vision validation but failed: 1 MiB remote ZIP read returned HTTP 200. Verified receipt; #344 repeats once with previously proven 64 KiB reads. No landmark result yet. Source: https://github.com/calvinyeungck/AthletePose3D/blob/main/license/README.md.
+- Goal: reliable cart-mounted on-course form analysis across league players. TechDisc is garage/test-only.
+- Andrew rejected shallow approach on 2026-12-11; biomechanics research reset stands. CHAT_BOOT.md rule 2a: do not exclude useful tools/datasets for installation friction or hypothetical commercial use.
+- AthletePose3D actual license: **noncommercial scientific research only**; scope is private method-validation, no data redistribution/product embedding. Publisher Drive quota blocked direct reads (#343-#345). Owner-only private Drive copy verified and downloaded to SSD via isolated gdown 7.0.0 (#348-#349); original SHA-256 matched.
+- **Independent 2D benchmark #349 verified:** existing native Apple Vision on 6 AP3D COCO-labeled images, 78 landmarks, median 13.33px, mean 31.30px, p90 33.21px, maximum 634.51px. Confidence >=0.8: 28 mean 12.74px. Confidence <0.5: 12 mean 117.41px. All six action labels **unclassified**; no rotational throw or 3D validation claim. Overlays and full per-joint report private on SSD. #351 inspects true action identifiers.
 
 ## Proven vs open
-- Proven from earlier work: research grounding; native Apple pose extraction, garage pairing, private artifact transfer/cache, event intervals and reference-integrity controls.
-- Proven this pass: actual license text, accessible publisher files, selective 2D archive HTTP range #342. No released or approved reference.
-- Open: actual #343 measurement and sample verification; pose landmark accuracy; thresholds; cross-player generalization; on-course capture protocol; coaching quality. The prior stratified one-player annotations are exploratory, not independent ground truth.
+- Proven: biomechanics research foundation; native pose extraction, garage pairing, event intervals, private cache and reference integrity; licensed source access, hash-verified archive and independent six-image 2D landmark pilot (#349).
+- Open: rotational throw sampling and large-error overlay review; visibility vs intrinsic model accuracy; on-course capture, multi-player validation, numerical coaching thresholds, personal reference approval and coaching quality.
 
 ## Open
-1. Multi-player form generalization and camera/occlusion reliability.
-2. AthletePose3D first; SportsPose/AthleticsPose secondary only if actual AP3D research validation blocked; CC BY tennis 2D fallback last. No automatic exclusion because an option needs installation.
-3. Seven numeric coaching cutoffs remain heuristics (Phase D audit), not published standards.
-4. Validate Apple Vision against actual independent labels. If model fails, compare established alternative on identical evidence; if camera visibility fails, improve geometry before replacing model.
+1. Generalization across players and camera occlusion on course.
+2. Rotational throwing-motion benchmark on independent AP3D labels (#351 metadata audit).
+3. Seven numeric coaching cutoffs remain exploratory unsourced heuristics.
+4. If visibility is limiting, improve capture geometry; if model accuracy, compare established alternative on same evidence.
 
 ## Constraints
-No fabricated thresholds, unauthorized distribution of research data, new coaching feature, public footage sharing, production deployment, or assuming TechDisc measures body ground truth. Andrew owns acceptance.
+No coaching feature/deploy, dataset redistribution or public footage. TechDisc not body ground truth. 2D pilot does not establish 3D or high-speed accuracy.
 
 ## Next step
-Verify #349 source hash and measured Vision/COCO results, assess visibility or transfer blockage, then pass preflight and hosted PR check.
+Verify #351, sample actual rotations, measure errors and review outliers. Update LEDGER, SESSION_LOG and here; pass preflight and hosted PR gate before merging #1040.
