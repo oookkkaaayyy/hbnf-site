@@ -9,7 +9,7 @@ Local Roots preview: https://34265e43.local-roots.pages.dev/account
 PROJECT_MEMORY check #1043 passed on HBNF branch head 7c16c28.
 
 ## Open
-Production HBNF account-claim table and three RPCs are absent. Free-project built-in email only sends to project team addresses, two per hour; permanent no-cost public sign-in is unverified. Authenticated identity and live tag-edit flows are unverified. Do not migrate or configure production.
+Production HBNF account-claim table and three RPCs are absent. Read-only Auth dashboard: Email enabled; Google/GitHub disabled; no custom OAuth, SMTP or email hook configured. Built-in email only reaches team addresses, two per hour. No public sign-in route is currently usable. Authenticated identity and live tag-edit flows are unverified. Do not migrate or configure production.
 
 ## Constraints
 No added cost, production deployment/auth/schema/player-data changes, or email. UDisc remains scoring. One official tag authority, UUID claims with trusted review, per-round Glow tag confirmation.
