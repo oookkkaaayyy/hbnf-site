@@ -225,7 +225,7 @@ function roundTagNudge(){if(!NAME)return;var d=todayPT();if(!d)return;
   roundTagNudge.pending=false;
   if(NAME!==n||todayPT()!==d||!st||!st.active||st.finalized)return;
   var row=(st.rows||[]).find(function(r){return norm(r.player)===norm(n)});
-  if(row&&row.status!=='confirmed'&&row.status!=='untagged')tagIfKnown(n);
+  if(!row||(row.status!=='confirmed'&&row.status!=='untagged'))tagIfKnown(n);
  },function(){roundTagNudge.pending=false})}
 /* never played: repeated opens of one profile quietly feature that player */
 function opened(n){if(!known||NAME||guest||!n)return;
