@@ -628,3 +628,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-21 | AP3D private post-merge evidence: bridge task `tasks/ap3d-existing-artifacts-audit-20261221.sh` (#357); SSD `/Volumes/T7 1TB - Etc/MacBridgeArtifacts/ap3d-open4-20261220/outlier-audit-20261221/` has `audit.json` and six `image_*.audit.jpg` overlays. No redistribution. Receipt #357 includes verified source IDs/hashes.
 
 - 2026-12-21 | Corrected AP3D metrics receipt: V3 job #359, existing validation.json on private external SSD; task script `oookkkaaayyy/hbnf-mac-bridge/tasks/ap3d-corrected-metrics-20261221.sh`; no dataset or image redistribution. Canonical summary in `continue/throw-analysis.md`.
+
+- 2026-12-21 | Corrected AP3D metrics receipt: V3 job #359, existing validation.json on private external SSD; task script `oookkkaaayyy/hbnf-mac-bridge/tasks/ap3d-corrected-metrics-20261221.sh`; no dataset or image redistribution. Canonical summary in `continue/throw-analysis.md`.
