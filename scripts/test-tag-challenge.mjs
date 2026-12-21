@@ -162,3 +162,8 @@ assert.equal(parseClaimReview({ claim_auth_user_id: claimId, player_id: "another
 assert.equal(parseClaimReview({ claim_auth_user_id: claimId, decision: "overwrite" }), null);
 assert.equal(parseClaimReview({ claim_auth_user_id: "not-a-uuid", decision: "reject" }), null);
 console.log("Account review authorization policy tests passed.");
+
+assert.match(claimSql, /arcade_account_claim_candidates_v1/);
+assert.match(claimSql, /returns table\(player_id uuid, display_name text\)/i);
+assert.match(claimSql, /p\.merged_into is null/i);
+console.log("Account candidate RPC regression tests passed.");
