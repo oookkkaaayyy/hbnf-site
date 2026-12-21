@@ -23,4 +23,4 @@ Updated: 2026-12-20 PT. Authority: LEDGER.md section 1; source: mc_v3/throw_anal
 No fabricated thresholds, unauthorized distribution of research data, new coaching feature, public footage sharing, production deployment, or assuming TechDisc measures body ground truth. Andrew owns acceptance.
 
 ## Next step
-Verify #344 receipt and real COCO/Apple Vision measurements. If transport fails twice, change retrieval approach, not the pose model. Complete PR and acceptance gates.
+Inspect #345 access diagnostic; switch to a proven transfer route. Complete independent landmark benchmark if feasible and finish PR gates.
