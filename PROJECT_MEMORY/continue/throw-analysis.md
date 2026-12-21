@@ -23,4 +23,4 @@ Updated: 2026-12-20 PT. Authority: LEDGER.md section 1; source: mc_v3/throw_anal
 No fabricated thresholds, unauthorized distribution of research data, new coaching feature, public footage sharing, production deployment, or assuming TechDisc measures body ground truth. Andrew owns acceptance.
 
 ## Next step
-Inspect #345 access diagnostic; switch to a proven transfer route. Complete independent landmark benchmark if feasible and finish PR gates.
+Verify #348 authenticated download route; keep ZIP and derived images on external SSD. Execute benchmark, assess and persist actual errors, pass preflight and hosted PR check.
