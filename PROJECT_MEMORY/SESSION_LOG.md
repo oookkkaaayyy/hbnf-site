@@ -1229,3 +1229,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-21 PT | hbnf | Continued shared player-account foundation on shared-accounts-foundation-20261221; verified tag-nudge commit, added regression coverage and unapplied RLS-protected claim migration; production unchanged | d18d8760 + follow-on commits; Node tag/account claim tests passed; preflight pending | rollback: branch-only revert | next: review hosted preflight/PR, design verified reviewer flow and cross-project auth
 
 2026-12-21 PT | hbnf | Extended authorization audit: legacy arcade_admin_merge/set/list are SECURITY DEFINER, executable by anon/authenticated, and accept p_secret; not reused for account claims | Supabase metadata query only; no secret or player rows read | no production change | next: keep account approval behind trusted service role pending reviewed admin UX
+
+2026-12-21 PT | hbnf | Regression review found and fixed missing-row suppression in Tuesday Glow prompt; expanded assertion and reran tag, prompt and account-claim tests successfully | branch commit 1bd09b9 + local Node receipts | no deploy/data write | next: hosted check and owner acceptance
