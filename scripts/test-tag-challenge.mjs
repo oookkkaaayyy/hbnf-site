@@ -135,7 +135,7 @@ const meSource = await readFile(new URL("../mc_v3/site/me.js", import.meta.url),
 const nudge = meSource.match(/function roundTagNudge\(\)[\s\S]*?\n\}/)?.[0] || "";
 assert.ok(nudge.includes("hbnf_round_tag_status_v1"), "nudge must consult the authoritative round status RPC");
 assert.ok(nudge.includes("!st.active") && nudge.includes("st.finalized"), "nudge must ignore inactive/finalized rounds");
-assert.ok(nudge.includes("row.status!=='confirmed'&&row.status!=='untagged'"), "confirmed and explicitly untagged players must not be prompted again");
+assert.ok(nudge.includes("!row||(row.status!=='confirmed'&&row.status!=='untagged')"), "players with no row or an unconfirmed row must be prompted; confirmed/untagged players are suppressed");
 assert.ok(!nudge.includes("hbme_tagasked_"), "a device-local dismissal must not suppress future round confirmations");
 const tagDialog = meSource.match(/function tagIfKnown\(n\)[\s\S]*?\n\}/)?.[0] || "";
 assert.ok((tagDialog.match(/r.status!=='saved'/g) || []).length === 2, "save and forgotten-tag RPC outcomes must remain visible unless server confirms saved");
