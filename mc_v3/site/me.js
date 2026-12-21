@@ -242,7 +242,7 @@ var SITES=[['HB Night Flyers','https://hbnightflyers.com/'],['Stats','https://hb
  ['Arcade','http://arcade.hbnightflyers.com/'],['Layout Builder','https://layout.hbnightflyers.com/'],
  ['Local Roots','https://localrootsdg.com/'],['Weather','https://localrootsdg.com/weather/'],['Dyed & Unattached','https://localrootsdg.com/dyed-and-unattached/']];
 /* HBNF and cart hosts: two families, parent link over its pages. Other domains keep the flat list above. */
-var GROUPS=[[SITES[0],[SITES[1],['Tags','https://hbnightflyers.com/#tags'],SITES[4],SITES[3]]],
+var GROUPS=[[SITES[0],[SITES[1],['Tags','https://hbnightflyers.com/#tags'],SITES[4],SITES[3],['Player Profile','https://hbnightflyers.com/player-account.html']]],
  [SITES[5],[['Events','https://localrootsdg.com/'],SITES[6],SITES[7]]]];
 function link(x,c){return '<a'+(c?' class="'+c+'"':'')+' href="'+x[1]+'"'+(here(x[1])?' aria-current="page"':'')+'>'+esc(x[0])+'</a>'}
 function ico(k){var d={menu:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
@@ -251,9 +251,10 @@ function ico(k){var d={menu:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"
  arcade:'<rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4M15.5 12h.1M17.5 14h.1"/>',
  events:'<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
  weather:'<path d="M7.5 18.5a4 4 0 01-.5-8 5.5 5.5 0 0110.600 1.500 3.300 3.300 0 01-.6 6.500z"/>',
+ profile:'<circle cx="12" cy="8" r="3.2"/><path d="M5 20c.5-3.7 2.8-5.8 7-5.8s6.5 2.1 7 5.8"/>',
  dye:'<path d="M12 3.5c3.6 4.4 6 7.600 6 10.700a6 6 0 01-12 0c0-3.1 2.400-6.300 6-10.700z"/>'}[k];
  return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+d+'</svg>'}
-var IK=[['stats','tags','layout','arcade'],['events','weather','dye']];
+var IK=[['stats','tags','layout','arcade','profile'],['events','weather','dye']];
 /* one compact menu on every site: each family is a name row over a strip of its places */
 function menu(){return '<nav class="hbms-groups">'+GROUPS.map(function(g,i){return '<div class="hbms-g"><div class="hbms-h">'+link(g[0],'hbms-p')+(i?'':'<button type="button" class="hbmp-x" aria-label="Close">×</button>')+'</div><div class="hbms-k">'+g[1].map(function(x,j){return '<a href="'+x[1]+'"'+(here(x[1])?' aria-current="page"':'')+'>'+ico(IK[i][j])+'<span>'+esc(x[0])+'</span></a>'}).join('')+'</div></div>'}).join('')+'</nav>'}
 /* Tags: the organizer's in-round fix, reached the same discreet way as any other site -- the existing
