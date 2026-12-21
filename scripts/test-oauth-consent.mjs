@@ -8,7 +8,7 @@ function el() {
     addEventListener(name, fn) { this.handlers[name] = fn; },
     setAttribute(name, value) { this.attributes[name] = value; } };
 }
-function harness({ session = null, details = { authorization_id: "auth-1", client: { name: "Local Roots" }, scopes: ["openid", "email"] }, approve = { redirect_url: "https://localrootsdg.com/auth/callback?code=ok" }, deny = { redirect_url: "https://localrootsdg.com/auth/callback?error=access_denied" } = {}) {
+function harness({ session = null, details = { authorization_id: "auth-1", client: { name: "Local Roots" }, scopes: ["openid", "email"] }, approve = { redirect_url: "https://localrootsdg.com/auth/callback?code=ok" }, deny = { redirect_url: "https://localrootsdg.com/auth/callback?error=access_denied" } } = {}) {
   const ids = ["loginView", "consentView", "status", "loginForm", "email", "sendLink", "approve", "deny", "clientName", "scopeNames"];
   const elements = Object.fromEntries(ids.map((id) => [id, el()]));
   const calls = { otp: [], details: [], approve: [], deny: [] };
