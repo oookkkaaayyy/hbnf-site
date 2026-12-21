@@ -623,3 +623,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-20 | AP3D private authenticated download/benchmark source: oookkkaaayyy/hbnf-mac-bridge/tasks/ap3d-owned-download-benchmark-20261220.sh (#349); external research root /Volumes/T7 1TB - Etc/MacBridgeArtifacts/ap3d-open4-20261220 (gdown-venv verified via #348; archive and validation.json pending). No public exports.
 
 - 2026-12-20 | AP3D external 2D pilot V3 #349: private SSD `/Volumes/T7 1TB - Etc/MacBridgeArtifacts/ap3d-open4-20261220/validation.json`, `samples/*.overlay.jpg`, source ZIP; native benchmark source `oookkkaaayyy/hbnf-mac-bridge/tasks/ap3d-owned-download-benchmark-20261220.sh`; motion metadata audit `tasks/ap3d-classified-throw-sample-20261220.sh` (#351). No image redistribution.
+
+- 2026-12-20 | Motion mapping evidence: Mac bridge `tasks/ap3d-verify-image-association-20261220.sh`, issue #352 verified original 2D COCO split folders lack action names. Need original raw trial index for rotational subset.
