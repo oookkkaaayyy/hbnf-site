@@ -1,11 +1,16 @@
 # HBNF continuation
 
-State: Shared player-account foundation on `shared-accounts-foundation-20261221`; no production deployment or schema/player writes.
+## State
+Shared player-account foundation is on `shared-accounts-foundation-20261221`. No production deployment or schema/player writes.
 
-Artifacts: tag correction `d18d8760d54b08fdab44cdf0190ccbbb9956a4c7`; tested no-row/confirmed/untagged/finalized/error cases; unapplied `mc_v3/sql/20261221_shared_account_claims_foundation.sql`. Existing UUID tables have RLS/no direct policies; legacy SECURITY DEFINER tag/admin RPCs remain anon/auth executable. Claims are own pending only until trusted review.
+## Artifacts
+Tag correction `d18d8760d54b08fdab44cdf0190ccbbb9956a4c7`; Node regression coverage passed. Unapplied claim SQL: `mc_v3/sql/20261221_shared_account_claims_foundation.sql`. UUID tables have RLS/no direct policies; legacy SECURITY DEFINER tag/admin RPCs are anon/auth callable. Claims permit own pending only; trusted review needed.
 
-Open: cross-project persistent auth, reviewed approval route, Edit Profile, safe historical links, LR/D&U/Cart, rendered mobile/desktop acceptance.
+## Open
+Persistent cross-site auth, reviewed approval, Edit Profile, historical identity links, LR/D&U/Cart and rendered mobile/desktop acceptance.
 
-Constraints: preserve UDisc scoring; no identity matching by name alone; no production data/schema writes or deployment; Andrew owns acceptance.
+## Constraints
+Keep UDisc scoring; no name-only linking, production writes or deploys. Andrew owns acceptance.
 
-Next: pass preflight and hosted PR gates; then obtain owner acceptance before merge/deploy.
+## Next step
+Pass preflight and hosted checks; request owner acceptance before merge/deploy.
