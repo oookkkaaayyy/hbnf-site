@@ -36,24 +36,19 @@ for(const c of changes.filter(c=>/^PROJECT_MEMORY\/continue\/[^/]+\.md$/.test(c.
 }
 const ns=show(head,"PROJECT_MEMORY/handoffs/NEXT_SESSION.md");
 if(ns!==null&&ns.length>3000)issues.push("handoffs/NEXT_SESSION.md is an index since 2026-12-15 (cap 3000). Put lane continuation in PROJECT_MEMORY/continue/<lane>.md.");
-// Premature-exclusion heuristic (2026-12-20): catches a tool/dataset/resource ruled out without a
-// stated check against actual (not hypothetical) use. Non-blocking by design — this is a regex
-// heuristic, not semantic understanding, so it warns on the PR's Checks summary instead of failing
-// the build. Closes a real incident: AthletePose3D was eliminated over a commercial-use license
-// clause on a personal/noncommercial project (continue/throw-analysis.md, 2026-12-20).
+// Premature-exclusion check (2026-12-20, blocking by design): a tool/dataset/resource ruled out
+// without a stated check against actual (not hypothetical) use fails the build. This is a regex
+// heuristic, not semantic understanding, so it will sometimes be wrong about a genuinely fine
+// exclusion — the fix then is to state the real justification in the same line, not to weaken
+// this to a warning: Andrew does not monitor PRs, so anything a human has to notice to matter is
+// not a real fix. Closes a real incident: AthletePose3D was eliminated over a commercial-use
+// license clause on a personal/noncommercial project (continue/throw-analysis.md, 2026-12-20).
 const excludeRe=/\b(eliminat\w*|rule(?:d|s)? out|exclud\w*|not available|not installed|off[- ]limits)\b/i;
 const justifyRe=/\b(actual use|license verified|checked the (?:license|terms)|permitted use|noncommercial use confirmed|confirmed (?:license|terms)|actually blocks?|wrongly|incorrectly|mistakenly)\b/i;
-const warnings=[];
 for(const c of changes.filter(c=>/^PROJECT_MEMORY\/(LEDGER\.md|continue\/[^/]+\.md)$/.test(c.path)&&c.status!=="D")){
   const diff=git("diff","-U0",base,head,"--",c.path);
   const added=diff.split("\n").filter(l=>l.startsWith("+")&&!l.startsWith("+++")).map(l=>l.slice(1)).join(" ");
-  if(excludeRe.test(added)&&!justifyRe.test(added))warnings.push(c.path+": added text rules something out without a stated check against actual use — verify before merging.");
-}
-if(warnings.length){
-  const text="### Possible premature exclusion (heuristic, non-blocking)\n"+warnings.map(w=>"- "+w).join("\n")+"\n";
-  const summary=process.env.GITHUB_STEP_SUMMARY;
-  if(summary)require("node:fs").appendFileSync(summary,text);
-  console.log(text);
+  if(excludeRe.test(added)&&!justifyRe.test(added))issues.push(c.path+": rules something out without stating a check against actual use. State the real justification (e.g. 'checked the license', 'actual use confirms...') in the same line, or this does not merge.");
 }
 if(issues.length){console.log(issues.map(i=>"- "+i).join("\n"));process.exit(1);}
 console.log("PROJECT_MEMORY check passed ("+changes.length+" files, LEDGER "+ledger.length+" chars).");
