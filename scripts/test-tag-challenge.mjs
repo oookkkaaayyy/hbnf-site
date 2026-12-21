@@ -132,6 +132,7 @@ console.log("Tag Challenge unit tests passed.");
 // Regression: Tuesday Glow tag confirmation is per-round and server-authoritative.
 import { readFile } from "node:fs/promises";
 const meSource = await readFile(new URL("../mc_v3/site/me.js", import.meta.url), "utf8");
+assert.match(meSource, /\['Player Profile','https:\/\/hbnightflyers\.com\/player-account\.html'\]/, "shared site menu must expose the player account from every participating site");
 const nudge = meSource.match(/function roundTagNudge\(\)[\s\S]*?\n\}/)?.[0] || "";
 assert.ok(nudge.includes("hbnf_round_tag_status_v1"), "nudge must consult the authoritative round status RPC");
 assert.ok(nudge.includes("!st.active") && nudge.includes("st.finalized"), "nudge must ignore inactive/finalized rounds");
