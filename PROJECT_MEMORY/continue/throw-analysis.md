@@ -23,4 +23,4 @@ Updated: 2026-12-20 PT. Authority: LEDGER.md section 1; source: mc_v3/throw_anal
 No fabricated thresholds, unauthorized distribution of research data, new coaching feature, public footage sharing, production deployment, or assuming TechDisc measures body ground truth. Andrew owns acceptance.
 
 ## Next step
-Verify #348 authenticated download route; keep ZIP and derived images on external SSD. Execute benchmark, assess and persist actual errors, pass preflight and hosted PR check.
+Verify #349 source hash and measured Vision/COCO results, assess visibility or transfer blockage, then pass preflight and hosted PR check.
