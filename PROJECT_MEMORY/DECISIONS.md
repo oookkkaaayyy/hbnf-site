@@ -511,3 +511,7 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Andrew explicitly superseded the former no-accounts standard and authorized real persistent shared player accounts, always-available profile editing, one shared HBNF/LR tag identity and history, accurate historical links, and mandatory per-round Tuesday Glow tag confirmation, including a forgotten-tag path. UDisc remains the scoring surface. Andrew owns acceptance.
 - Andrew directed implementation on the existing `shared-accounts-foundation-20261221` branch, regression testing, identity authorization review, PROJECT_MEMORY updates, preflight and a draft PR, with no deployment or production player-data changes.
 - Historical player identities must not be linked by display-name guess. Pending account claims are not identity proof and must not grant player/tag writes.
+
+## 2026-12-21 PT | Shared account cost and friction acceptance
+- Andrew makes zero new cost at any time a hard requirement. Player and administrator journeys must be simple, persistent and require no routine troubleshooting. An option with uncertain future charges is not accepted as a permanent foundation unless a no-cost path is maintained.
+- Do not make players reselect their identity every round or require Andrew to troubleshoot ordinary account use. Keep Tuesday Glow tag confirmation visible per round, with a clear forgotten-tag path. | Andrew
