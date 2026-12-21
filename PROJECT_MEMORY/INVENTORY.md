@@ -627,6 +627,12 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-20 | Motion mapping evidence: Mac bridge `tasks/ap3d-verify-image-association-20261220.sh`, issue #352 verified original 2D COCO split folders lack action names. Need original raw trial index for rotational subset.
 - 2026-12-21 | AP3D private post-merge evidence: bridge task `tasks/ap3d-existing-artifacts-audit-20261221.sh` (#357); SSD `/Volumes/T7 1TB - Etc/MacBridgeArtifacts/ap3d-open4-20261220/outlier-audit-20261221/` has `audit.json` and six `image_*.audit.jpg` overlays. No redistribution. Receipt #357 includes verified source IDs/hashes.
 
+- 2026-12-21 | Corrected AP3D metrics receipt: V3 job #359, existing validation.json on private external SSD; task script `oookkkaaayyy/hbnf-mac-bridge/tasks/ap3d-corrected-metrics-20261221.sh`; no dataset or image redistribution. Canonical summary in `continue/throw-analysis.md`.
+
+- 2026-12-21 | Corrected AP3D metrics receipt: V3 job #359, existing validation.json on private external SSD; task script `oookkkaaayyy/hbnf-mac-bridge/tasks/ap3d-corrected-metrics-20261221.sh`; no dataset or image redistribution. Canonical summary in `continue/throw-analysis.md`.
+
+- 2026-12-21 | Private visual review copies of six existing AP3D audit overlays: Google Drive owner-only folder `MacBridgeArtifacts/AP3D_overlay_visual_review_20261221` (folder ID `11HLSd2cLCfTEyWR7ega9nFA8SFoybzYC`), files `image_01.audit.jpg` through `image_06.audit.jpg`; V3 #367 receipt `https://github.com/oookkkaaayyy/hbnf-mac-bridge/issues/367#issuecomment-7907345531`. No source dataset copied.
+
 | Shared player account claim foundation | HBNF Supabase migration source (not applied): `mc_v3/sql/20261221_shared_account_claims_foundation.sql`; regression coverage: `scripts/test-tag-challenge.mjs`; branch `shared-accounts-foundation-20261221` | Claim association keyed by auth user UUID and arcade player UUID; pending only until trusted approval |
 
 | Account claim reviewer function | `supabase/functions/arcade-account-claim-review/index.ts` | Nondeployed HBNF Supabase Edge Function; trusted app_metadata role `hbnf_account_reviewer`; uses built-in Supabase environment secret names, values not stored in repository |
