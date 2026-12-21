@@ -1,16 +1,16 @@
 # HBNF continuation
 
 ## State
-PR #1044; production unchanged.
+Account foundation and HBNF claim UI are in draft PR #1044; not deployed.
 
 ## Artifacts
-Glow fix/tests pass. Nondeployed HBNF passwordless consent page added. OAuth Server beta is currently free; org plan Free; custom provider cap three. Not configured.
+Player page supports passwordless sign-in and pending claim to an existing player UUID; reviewers need trusted app_metadata role. OAuth consent route, test suites and secure review endpoint included. No Supabase settings or migration applied.
 
 ## Open
-LR/D&U SSO setup, profile/tag editing, safe identity/history mapping, rendered UI review.
+LR/D&U OIDC client, true profile/tag editing, historical stats linking and rendered mobile/desktop acceptance.
 
 ## Constraints
-UDisc scoring stays. No production writes/deploys or added cost.
+UDisc scoring stays. No production writes/deploy. No name-only linking or new cost.
 
 ## Next step
-Pass preflight; review provider configuration and acceptance gates.
+Index, preflight, hosted checks; only then continue implementation.
