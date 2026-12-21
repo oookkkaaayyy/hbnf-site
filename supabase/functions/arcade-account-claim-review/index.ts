@@ -1,12 +1,19 @@
 import { isHbnfAccountReviewer, parseClaimReview } from "./policy.mjs";
 
-const json = (status, value) => new Response(JSON.stringify(value), {
+const corsHeaders = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "authorization, apikey, content-type",
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "cache-control": "no-store",
+};
+const json = (status: number, value: unknown) => new Response(JSON.stringify(value), {
   status,
-  headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  headers: { ...corsHeaders, "content-type": "application/json; charset=utf-8" },
 });
 
-Deno.serve(async (request) => {
-  if (request.method !== "POST") return json(405, { error: "method_not_allowed" });
+Deno.serve(async (request: Request) => {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
+  if (request.method !== "GET" && request.method !== "POST") return json(405, { error: "method_not_allowed" });
   const authorization = request.headers.get("authorization") || "";
   const token = authorization.match(/^Bearer\s+(.+)$/i)?.[1];
   if (!token) return json(401, { error: "sign_in_required" });
@@ -23,22 +30,27 @@ Deno.serve(async (request) => {
   const user = await userResponse.json();
   if (!isHbnfAccountReviewer(user)) return json(403, { error: "reviewer_role_required" });
 
+  const endpoint = new URL("/rest/v1/arcade_account_claims", supabaseUrl);
+  const serviceHeaders = { apikey: serviceKey, authorization: "Bearer " + serviceKey };
+  if (request.method === "GET") {
+    endpoint.searchParams.set("select", "auth_user_id,player_id,requested_at,arcade_players(name)");
+    endpoint.searchParams.set("status", "eq.pending");
+    endpoint.searchParams.set("order", "requested_at.asc");
+    endpoint.searchParams.set("limit", "100");
+    const listResponse = await fetch(endpoint, { headers: serviceHeaders });
+    if (!listResponse.ok) return json(503, { error: "review_list_failed" });
+    return json(200, { claims: await listResponse.json() });
+  }
+
   let body;
   try { body = await request.json(); } catch { return json(400, { error: "invalid_request" }); }
   const review = parseClaimReview(body);
   if (!review) return json(400, { error: "invalid_request" });
-
-  const endpoint = new URL("/rest/v1/arcade_account_claims", supabaseUrl);
   endpoint.searchParams.set("auth_user_id", "eq." + review.claimAuthUserId);
   endpoint.searchParams.set("status", "eq.pending");
   const updateResponse = await fetch(endpoint, {
     method: "PATCH",
-    headers: {
-      apikey: serviceKey,
-      authorization: "Bearer " + serviceKey,
-      "content-type": "application/json",
-      prefer: "return=representation",
-    },
+    headers: { ...serviceHeaders, "content-type": "application/json", prefer: "return=representation" },
     body: JSON.stringify({
       status: review.decision === "approve" ? "approved" : "rejected",
       reviewed_at: new Date().toISOString(),
