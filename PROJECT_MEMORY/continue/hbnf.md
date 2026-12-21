@@ -1,16 +1,16 @@
 # HBNF continuation
 
 ## State
-Account work on existing branch; production unchanged.
+Account foundation on existing draft PR #1044; production unchanged.
 
 ## Artifacts
-Glow per-round fix at `d18d8760d54b08fdab44cdf0190ccbbb9956a4c7`; Node tests pass. Unapplied claims SQL at `mc_v3/sql/20261221_shared_account_claims_foundation.sql`.
+Tuesday Glow fix and tests pass. Claims migration is unapplied. Reviewer endpoint requires trusted Supabase app_metadata role hbnf_account_reviewer and updates only pending claim rows; no role configured or function deployed.
 
 ## Open
-Cross-site SSO, reviewed claims, profile UI, history links, LR/D&U/Cart and rendered acceptance.
+Shared persistent sign-in, user profile editing, verified historical links, LR/D&U/Cart, and rendered mobile/desktop acceptance.
 
 ## Constraints
-UDisc scoring stays. No name-only linking, production writes or deployment. Andrew accepts.
+UDisc stays scoring surface. No production writes/deploys or name-only linking. Andrew owns acceptance.
 
 ## Next step
-Pass preflight; await hosted check and owner acceptance.
+Complete preflight and hosted checks; keep endpoint unmerged/un deployed until reviewer identity and auth flow are verified.
