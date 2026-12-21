@@ -633,3 +633,5 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 | Account claim reviewer policy | `supabase/functions/arcade-account-claim-review/policy.mjs` | Requires app_metadata role; constrains decisions to approve/reject and auth-user UUID only |
 
 | HBNF OAuth sign-in/consent page | `oauth-consent.html`, `oauth-consent.js`; tests: `scripts/test-oauth-consent.mjs` | Nondeployed passwordless HBNF sign-in and OAuth consent; session persists in browser; requires OAuth Server and email redirect settings before use |
+
+| Public HBNF player account/claim screen | `player-account.html`, `player-account.js`; test: `scripts/test-player-account.mjs` | Passwordless persistent sign-in and pending identity request against existing arcade UUID records; no tag/profile edit authority until review and later implementation |
