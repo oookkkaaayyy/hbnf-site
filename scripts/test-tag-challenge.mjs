@@ -152,7 +152,7 @@ assert.doesNotMatch(claimSql, /grant\s+(?:all|update|delete)\s+on\s+public\.arca
 console.log("Shared account claim authorization regression tests passed.");
 
 
-const { isHbnfAccountReviewer, parseClaimReview } = await import("../supabase/functions/arcade-account-claim-review/policy.mjs");
+const { hbnfSubjectFromLocalUser, isHbnfAccountReviewer, parseClaimReview, parseLocalClaimRequest } = await import("../supabase/functions/arcade-account-claim-review/policy.mjs");
 assert.equal(isHbnfAccountReviewer({ app_metadata: { roles: ["hbnf_account_reviewer"] } }), true);
 assert.equal(isHbnfAccountReviewer({ user_metadata: { roles: ["hbnf_account_reviewer"] } }), false);
 assert.equal(isHbnfAccountReviewer({ app_metadata: { roles: ["admin"] } }), false);
@@ -161,6 +161,14 @@ assert.deepEqual(parseClaimReview({ claim_auth_user_id: claimId, decision: "appr
 assert.equal(parseClaimReview({ claim_auth_user_id: claimId, player_id: "another-player", decision: "approve" }), null);
 assert.equal(parseClaimReview({ claim_auth_user_id: claimId, decision: "overwrite" }), null);
 assert.equal(parseClaimReview({ claim_auth_user_id: "not-a-uuid", decision: "reject" }), null);
+const sharedSubject = "82a9ec12-5c44-4204-91bc-48c4c85f0312";
+assert.equal(hbnfSubjectFromLocalUser({ identities: [{ provider: "custom:hbnf-player", identity_data: { sub: sharedSubject } }] }), sharedSubject);
+assert.equal(hbnfSubjectFromLocalUser({ identities: [{ provider: "email", identity_data: { sub: sharedSubject } }] }), null);
+assert.equal(hbnfSubjectFromLocalUser({ identities: [{ provider: "custom:hbnf-player", identity_data: { sub: "not-a-uuid" } }] }), null);
+assert.deepEqual(parseLocalClaimRequest({ action: "status" }), { action: "status" });
+assert.deepEqual(parseLocalClaimRequest({ action: "submit", player_id: claimId }), { action: "submit", playerId: claimId });
+assert.equal(parseLocalClaimRequest({ action: "submit", player_id: claimId, auth_user_id: sharedSubject }), null);
+assert.equal(parseLocalClaimRequest({ action: "submit", player_id: "not-a-uuid" }), null);
 console.log("Account review authorization policy tests passed.");
 
 assert.match(claimSql, /arcade_account_claim_candidates_v1/);
