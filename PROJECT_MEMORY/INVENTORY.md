@@ -612,3 +612,6 @@ Good Work resume-format release (2026-12-03): `becca-site/content-engine.js` add
 - 2026-12-20: `mc_v3/throw_analysis/native/cached_extract.py` offline cache-backed native extractor entry point; local cache module from private bridge #308.
 
 - 2026-12-20: `mc_v3/throw_analysis/native/cloud_reuse.py` validates fresh private Drive metadata for known artifact reuse.
+
+- `mc_v3/throw_analysis/personal_baseline/confidence.mjs`: explicit joint confidence gate.
+- `mc_v3/throw_analysis/personal_baseline/test_intervals.mjs`: synthetic interval and confidence regression.

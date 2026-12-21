@@ -19,4 +19,4 @@ Device check; rehearsal/release; sign-in TBD.
 ## Next step
 Device check, rehearsal/release.
 
-- Throw analysis: offline cache entry point, native regression pending; no approved reference.
+- Throw analysis: #1031 merged; interval review pending.
