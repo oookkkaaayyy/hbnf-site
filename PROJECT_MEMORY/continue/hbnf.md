@@ -1,16 +1,16 @@
 # HBNF continuation
 
 ## State
-Account work in draft PR #1044; not deployed.
+Draft PRs: HBNF #1044; Local Roots #512. Not deployed.
 
 ## Artifacts
-HBNF passwordless consent and claim pages added. Claim targets existing UUID; reviewer-only Edge Function. Tests/build pass. No database or Auth settings changed.
+HBNF claims and Local Roots `/account`; Local Roots `npm test` passes.
 
 ## Open
-LR/D&U OIDC, profile/tag editing, historical stats, rendered mobile/desktop review.
+Provider and Edge Function unconfigured; SSO, tag editing and visual acceptance unverified.
 
 ## Constraints
-UDisc scoring. No production writes/deploy, name-only linking or new cost.
+UDisc scores. No production writes/deploy or new cost. Andrew accepts.
 
 ## Next step
-Preflight and hosted checks; continue feature implementation.
+Verify Auth identity contract and journey in isolation before setup/deploy.
