@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {reviewedEvents} from './reviewed_events.mjs';
+import {confidentFrame} from './confidence.mjs';
+const pose={sourceSHA256:'a'.repeat(64),frames:[0,1,2].map(i=>({frameIndex:i,t:i/120,status:'single-person',joints:{wrist:{x:.4,y:.5,confidence:.8}}}))};
+const review={videoId:'fixture',videoSHA256:pose.sourceSHA256,reviewer:'fixture',reviewed:true,intervals:{release:[0,2]}};
+assert.equal(reviewedEvents(pose,review).events.release.uncertaintySeconds,2/120);
+assert.equal(reviewedEvents(pose,{...review,intervals:{release:[2,0]}}).status,'withheld');
+assert.equal(reviewedEvents(pose,{...review,frames:{release:1}}).status,'withheld');
+assert.equal(reviewedEvents(pose,{...review,intervals:{},frames:{release:1}}).events.release.frame,1);
+assert.equal(confidentFrame(pose.frames[0],['wrist'],.7),true);
+assert.equal(confidentFrame(pose.frames[0],['wrist'],.9),false);
+assert.equal(confidentFrame(pose.frames[0],['missing'],.7),false);
+pose.frames[1].status='multiple-people';
+assert.equal(reviewedEvents(pose,review).status,'withheld');
+assert.equal(confidentFrame(pose.frames[1],['wrist'],.7),false);
+pose.frames[2].t=0;
+assert.equal(reviewedEvents(pose,review).status,'withheld');
+console.log('10 interval/confidence assertions passed');
