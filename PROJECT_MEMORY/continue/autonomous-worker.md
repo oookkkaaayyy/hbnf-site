@@ -21,5 +21,5 @@ Items 1 and 1a are INSTALLED (bridge #408): limits held, works on the T7, result
 - The Mac has little memory; do not require extra apps to stay open.
 
 ## Next step
-SCOPE (Andrew, 2026-12-21): this lane builds the shared backend only. Never work on a product (Throw Analysis, sites, cart) here, not even as a test; test with synthetic plans.
+SCOPE (Andrew): shared backend only. Never touch a product (Throw Analysis, sites, cart) here, even as a test; use synthetic plans.
 1. Wake-up, 3 a day: Claude Code on the Mac is signed in on Pro, no paid key (bridge #415). Andrew confirms usage credits are off. 2. Phrase menu.
