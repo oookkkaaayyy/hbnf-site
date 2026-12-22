@@ -90,3 +90,4 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-22 CODE: profile popup shows labels on Name, Tag number and UDisc username (mc_v3/site/me.js); not yet deployed (rollback: revert PR)
 
 - 2026-12-22 | Claude | Layout history switch: Past layouts reads hbnf_week_layouts (local-roots PR 513). Open: team scores for new weeks still static.
+- 2026-12-22 LIVE: hbnf-arcade e7c74c11-d805-4cc6-8299-00e9154f8e51 from ca85fc70 (rollback 423fbbd6-397c-47d6-a8d0-36d93c164da8); profile popup labels live

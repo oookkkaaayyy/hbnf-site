@@ -1297,3 +1297,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-22 15:05 PT | Claude | hbnf | Profile popup: visible labels on Name, Tag number, UDisc username (me.js) | evidence: node --check, test:profile-handoff, test:tag-challenge pass | rollback: revert PR
 
 2026-12-22 | Claude | Layout Builder Past layouts switched to live table hbnf_week_layouts (local-roots PR 513 merged, studio.js v94, verified on preview and live: 20 weeks incl. Nov 10, Dec 8, Dec 15). Dec 22 and later weeks appear automatically once on UDisc. Team scores for new weeks still come from static rounds.json (shows Not scored).
+2026-12-22 15:26 PT | Claude | hbnf | hbnf-arcade e7c74c11-d805-4cc6-8299-00e9154f8e51 from ca85fc70 (profile labels live) | evidence: guard passed; quick round journey passed; readback yes | rollback: wrangler rollback 423fbbd6-397c-47d6-a8d0-36d93c164da8 --name hbnf-arcade | next: owner device check
