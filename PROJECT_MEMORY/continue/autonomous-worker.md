@@ -3,8 +3,8 @@ Updated: 2026-12-22 (written Dec 21 17:58 PT)
 
 ## State
 Goal, confirmed by Andrew 2026-12-21 17:57 PT: he states a goal once; the system works until it is finished, using the Mac and free tools for nearly everything and AI only for thinking. He does not click, carry messages, check, remind or re-explain.
-Approved: AI may wake itself ONLY when a batch of his work finishes, within a limit he sets. Also approved 17:58 PT: hourly scheduled wake-ups through ChatGPT, as a fallback only. He expects something faster and cheaper; the 1-hour minimum is ChatGPT's scheduler, not a limit on a Mac-triggered start. Not approved: scheduled Claude runs, new cost.
-Items 1 and 1a are INSTALLED (bridge #408): limits held, works on the T7, results reach Drive, first real plan ran unattended (#411). Submit with `mac.mjs plan`. hbnf-mac-bridge worker/WORKER.md. Wake limit accepted: 3 a day. Usage tooling is finished (continue/usage-automation.md); do not extend it.
+Approved: AI may wake itself ONLY when a batch of his work finishes, within a limit he sets. Also approved 17:58 PT: hourly scheduled wake-ups through ChatGPT, as a fallback only. He wants faster and cheaper; the 1-hour minimum is ChatGPT's scheduler, not a limit on a Mac-triggered start. Not approved: scheduled Claude runs, new cost.
+Items 1 and 1a are INSTALLED (bridge #408): limits held, works on the T7, results reach Drive. Submit with `mac.mjs plan`. hbnf-mac-bridge worker/WORKER.md. Wake limit accepted: 3 a day. Usage tooling is finished (continue/usage-automation.md); do not extend it.
 
 ## Artifacts
 - hbnf-mac-bridge: V3 queue (one job, 3600 s maximum, children killed at exit), scripts/mac.mjs, MAC_JOBS.md, TOOLS.md, LaunchAgent pattern in scripts/install-compaction.sh
@@ -22,4 +22,4 @@ Items 1 and 1a are INSTALLED (bridge #408): limits held, works on the T7, result
 
 ## Next step
 SCOPE (Andrew): shared backend only. Never touch a product (Throw Analysis, sites, cart) here, even as a test; use synthetic plans.
-1. Wake-up, 3 a day: Claude Code on the Mac is signed in on Pro, no paid key (bridge #415). Andrew confirms usage credits are off. 2. Phrase menu.
+1. Wake-up, 3 a day: Claude Code on the Mac is on Pro (bridge #415). Andrew confirms usage credits are off. 2. Phrase menu.
