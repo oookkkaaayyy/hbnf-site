@@ -516,3 +516,8 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - Andrew makes zero new cost at any time a hard requirement. Player and administrator journeys must be simple, persistent and require no routine troubleshooting. An option with uncertain future charges is not accepted as a permanent foundation unless a no-cost path is maintained.
 - Do not make players reselect their identity every round or require Andrew to troubleshoot ordinary account use. Keep Tuesday Glow tag confirmation visible per round, with a clear forgotten-tag path. | Andrew
 2026-12-21 PT | Durable, cross-chat project recordkeeping | Andrew requires every scoped action, plan, decision, changed file, test receipt, limitation and handoff state to be recorded continuously in the existing PROJECT_MEMORY governance so any client or chat can resume without relying on conversation history. Keep concise canonical records and update the HBNF continuation and inventory as work changes. | Andrew
+
+
+## 2026-12-21 PT | Shared profile must follow a proven standard
+- Andrew clarified that the existing device/name picker is unreliable: the selected name often has to be chosen again, most site pages do not visibly show the selected player, and there is no consistent user-managed profile. Do not treat its existing device mechanism as an accepted foundation.
+- Andrew requires adopting a widely used, real-world-vetted account/profile pattern and adapting it to HBNF, Local Roots and D&U, with as little custom code and ongoing maintenance as possible. The goal is one persistent player identity, a visible and consistent account/profile control, and a user-manageable profile. Do not reinvent authentication or profile-management mechanisms. | Andrew
