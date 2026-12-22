@@ -298,7 +298,7 @@ for (const [name, opts] of VIEWS) {
     const act = db.get(firstId).act; await page.waitForTimeout(2500); assert.strictEqual(db.get(firstId).act, act, 'polling counted as activity');
     await clock(61); await page.close(); assert.strictEqual(fake.layout({}), null, 'still live on the server');
     page = await ctx2.newPage(); page.on('pageerror', (e) => errs.push(String(e.message))); await page.goto('https://hbnightflyers.com/', { waitUntil: 'load' }); await page.waitForTimeout(1200);
-    assert.strictEqual(await page.locator('.hbqs').count(), 0); await until(() => db.get(firstId).status === 'expired', 'the round expired'); const x = db.get(firstId); assert.strictEqual(x.act, act, 'expiry counted as activity');
+    assert.strictEqual(await page.locator('.hbqs').count(), 0); await until(() => { fake.history(); return db.get(firstId).status === 'expired'; }, 'the round expired'); const x = db.get(firstId); assert.strictEqual(x.act, act, 'expiry counted as activity');
     assert.strictEqual(x.scores[0].Ava, 5); assert.strictEqual(x.players.length, 3); assert.strictEqual(x.holes[0].tee.id, 'pad:parking-lot');
   });
   await step('Resume with another round open pauses that round first', async () => {
