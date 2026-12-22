@@ -1238,3 +1238,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-21 17:21 PT | Claude | hbnf | Owner rules and BOOT rewritten short and whole; packs 8 to 14 percent smaller; reusable Mac scripts verified on the Mac | evidence: hbnf-mac-bridge #396; handoffs/USAGE_AUTOMATION_PACK_SHRINK.md | rollback: OWNER_RULES_ARCHIVE_20261221_FULL.md
 2026-12-21 17:36 PT | Claude | hbnf | Automatic start: generated NEXT.md, START_HERE 1a, bridge TOOLS.md and script-first routing | evidence: ctx.mjs next/build tested
 2026-12-21 17:53 PT | Claude | gw | Startup file limits enforced daily on the Mac with no AI; Good Work CONTEXT.md shortened by generator | evidence: hbnf-mac-bridge #400; good-work-cloudflare main
+2026-12-21 17:57 PT | Claude | hbnf | Recorded autonomous worker goal, approval and build order | next: continue/autonomous-worker.md item 1

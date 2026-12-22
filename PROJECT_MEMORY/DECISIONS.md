@@ -507,3 +507,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-19 PT | Andrew | Owner visual review of six disputed TechDisc clips: exclude non-Andrew 1778965480, 1778965585, 1778970129, 1778969014; retain 1778038544 as genuine left-handed forehand reference; exclude misclassified right-handed 1771716142 from calibration, retain both Andrew clips as handedness ground truth for classifier validation. Do not relabel excluded clips into baseline. Original records unchanged.
 
 2026-12-21 PT | Build the usage-reduction system | Andrew: "Build everything you can now, documenting thoroughly as you go". Scope he approved: scripts and free event triggers do waiting, merging, retries and status digests; AI only for judgment; universal across projects and across Claude and ChatGPT; no recurring AI usage, no manual steps for him, no new cost.
+
+2026-12-21 PT | Autonomous worker goal and wake-up approval | Andrew confirmed the goal (state it once, work runs to completion without him) and approved AI waking itself only when a batch of his work finishes, within a limit he sets. Timers and daily AI runs stay ruled out.
