@@ -6,6 +6,7 @@
 //   node scripts/ctx.mjs check                  freshness only: exit 0 current, 1 behind origin/main, 3 not verifiable
 //   node scripts/ctx.mjs build [--out DIR]      write every pack to DIR (default PROJECT_MEMORY/context/packs)
 //   node scripts/ctx.mjs find "<terms>" [--max N]  compact search across all of PROJECT_MEMORY, archives included
+//   node scripts/ctx.mjs next                   every project's open work on one page (also published as NEXT.md)
 //   node scripts/ctx.mjs verify                 every lane pack contains its critical requirements; continue/ records are within limits
 //   node scripts/ctx.mjs measure [--json]       startup characters: previous tiered boot vs this pack
 // Lanes and section choices live in PROJECT_MEMORY/context/lanes.json.
@@ -101,6 +102,16 @@ function packAt(name,ledgerChars,decisionChars){
   return body.join('\n\n')+'\n';
 }
 
+// NEXT.md: one page with every project's open work, generated from continue/*.md so it can never drift from the records.
+function next(){
+  const rows=readdirSync(join(PM,'continue')).filter(f=>f.endsWith('.md')).map(f=>{
+    const t=read('continue/'+f),part=h=>{const m=t.match(new RegExp('^## '+h+'[^\\n]*\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))','m'));return m?m[1].replace(/\s+/g,' ').trim():''};
+    const cut=(x,n)=>x.length>n?x.slice(0,n).trimEnd()+' [...]':x;
+    return {f,date:(t.match(/Updated:?\s*(\d{4}-\d{2}-\d{2})/)||[])[1]||'undated',next:cut(part('Next step'),420),open:cut(part('Open'),260)}}).filter(r=>r.next||r.open);
+  rows.sort((a,b)=>(b.date==='undated'?'':b.date).localeCompare(a.date==='undated'?'':a.date));
+  return '# Open work, every project (generated on each merge from PROJECT_MEMORY/continue/; do not edit)\n\nNewest record first. Read the named record before starting an item.\n\n'+rows.map(r=>'## '+r.f.replace('.md','')+' ('+r.date+')\n'+(r.next?'Next: '+r.next+'\n':'')+(r.open?'Open: '+r.open+'\n':'')).join('\n');
+}
+
 function verify(){
   const errs=[];
   for(const name of Object.keys(CFG.lanes)){
@@ -154,7 +165,8 @@ if(cmd==='show'){const f=freshness();if(f.ref){REF=f.ref;CFG=JSON.parse(read('co
   const out=pack(arg).split('\n');out.splice(2,0,f.line);process.stdout.write(out.join('\n'))}
 else if(cmd==='check'){const f=freshness();console.log(f.line);process.exit(f.code)}
 else if(cmd==='build'){const out=(arg==='--out'?rest[0]:null)||join(PM,'context','packs');mkdirSync(out,{recursive:true});
-  for(const n of Object.keys(CFG.lanes))writeFileSync(join(out,n+'.md'),pack(n));console.log('Built '+Object.keys(CFG.lanes).length+' packs in '+out)}
+  for(const n of Object.keys(CFG.lanes))writeFileSync(join(out,n+'.md'),pack(n));writeFileSync(join(out,'NEXT.md'),next());console.log('Built '+Object.keys(CFG.lanes).length+' packs in '+out)}
+else if(cmd==='next')process.stdout.write(next());
 else if(cmd==='find'){if(!arg){console.error('Usage: ctx.mjs find "<terms>" [--max N]');process.exit(2)}console.log(find(arg,+flag('--max',40)))}
 else if(cmd==='verify'){const e=verify();if(e.length){console.log(e.map(x=>'- '+x).join('\n'));process.exit(1)}console.log('Context packs verified: '+Object.keys(CFG.lanes).length+' lanes, required text present, continuation records within '+CONTINUE_CAP+' chars.')}
 else if(cmd==='measure'){const ref=arg&&!arg.startsWith('--')?arg:'origin/main';const rows=Object.keys(CFG.lanes).map(n=>{const b=before(n,ref),a=pack(n).length;return {lane:n,before:b.total,after:a,reduction:+(100*(1-a/b.total)).toFixed(1),before_files:b.files}});
