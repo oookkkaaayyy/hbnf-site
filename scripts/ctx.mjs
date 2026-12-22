@@ -69,14 +69,22 @@ function decisionEntries(){
   lines.forEach((l,i)=>{if(start.test(l)){cur={line:i+1,text:l};out.push(cur)}else if(cur&&l.trim())cur.text+='\n'+l});
   return out;
 }
-function decisionsFor(lane){
-  const re=kwRe(lane.keywords),n=CFG.common.decisions_per_lane,max=CFG.common.decision_chars;
+function decisionsFor(lane,max){
+  const re=kwRe(lane.keywords),n=CFG.common.decisions_per_lane;
   const hits=decisionEntries().filter(e=>re.test(e.text)).slice(-n);
   return hits.map(e=>{const flat=e.text.replace(/^#{1,3} |^- /,'').replace(/\n+/g,' ').replace(/\s+/g,' ').trim();
     return '- L'+e.line+': '+(flat.length>max?flat.slice(0,max).trimEnd()+' [...]':flat)}).join('\n');
 }
 
+// A pack over budget clips itself: long LEDGER and DECISIONS lines get shorter first, each keeping its line reference.
+// Owner rules, permissions, BOOT and continue/ are never clipped here, so no session spends turns trimming by hand (2026-12-21).
+const FIT=[[1,1],[.85,.85],[.7,.7],[.55,.55],[.45,.45]];
 export function pack(name){
+  let out='';
+  for(const [l,d] of FIT){out=packAt(name,Math.round(CFG.common.ledger_chars*l),Math.round(CFG.common.decision_chars*d));if(out.length<=CFG.common.max_pack_chars)break}
+  return out;
+}
+function packAt(name,ledgerChars,decisionChars){
   const lane=CFG.lanes[name];if(!lane)throw Error('Unknown lane '+name+'. Lanes: '+Object.keys(CFG.lanes).join(', '));
   const owner=read('OWNER_RULES.md'),perm=read('PERMISSIONS.md');
   const cont=has('continue/'+name+'.md')?read('continue/'+name+'.md').trim():'(no continuation record yet)';
@@ -86,9 +94,9 @@ export function pack(name){
         bootBlock(),
     '## Owner rules (OWNER_RULES.md, sections for this lane)\n'+clip(pick(owner,[...CFG.common.owner_rules,...lane.owner_rules]),'OWNER_RULES.md',CFG.common.owner_rule_chars).replace(/^## /gm,'### '),
     '## Permissions (PERMISSIONS.md)\n'+pick(perm,CFG.common.permissions).replace(/^## /gm,'### '),
-    '## Current state (LEDGER.md)\n'+clip(ledgerFor(lane),'LEDGER.md',CFG.common.ledger_chars).replace(/^## /gm,'### ').replace(/^### (?!\d\.)/gm,'#### '),
+    '## Current state (LEDGER.md)\n'+clip(ledgerFor(lane),'LEDGER.md',ledgerChars).replace(/^## /gm,'### ').replace(/^### (?!\d\.)/gm,'#### '),
     '## Continuation (continue/'+name+'.md)\n'+cont.replace(/^# .*\n?/,'').replace(/^## /gm,'### '),
-    '## Newest decisions for this lane (DECISIONS.md line refs; read a clipped entry in full before relying on it)\n'+(decisionsFor(lane)||'(none matched)')
+    '## Newest decisions for this lane (DECISIONS.md line refs; read a clipped entry in full before relying on it)\n'+(decisionsFor(lane,decisionChars)||'(none matched)')
   ];
   return body.join('\n\n')+'\n';
 }
@@ -97,7 +105,7 @@ function verify(){
   const errs=[];
   for(const name of Object.keys(CFG.lanes)){
     const raw=pack(name),p=raw.toLowerCase();
-    if(raw.length>CFG.common.max_pack_chars)errs.push(name+': pack is '+raw.length+' chars (budget '+CFG.common.max_pack_chars+'); trim the lane in LEDGER or continue/, or adjust lanes.json');
+    if(raw.length>CFG.common.max_pack_chars)errs.push(name+': pack is '+raw.length+' chars (budget '+CFG.common.max_pack_chars+') even after automatic clipping; move old LEDGER lines for this lane to an archive');
     for(const req of [...CFG.common.required,...CFG.lanes[name].required])if(!p.includes(req.toLowerCase()))errs.push(name+': missing required text "'+req+'"');
     const c=join(PM,'continue',name+'.md');
     if(!existsSync(c))errs.push(name+': continue/'+name+'.md missing');
