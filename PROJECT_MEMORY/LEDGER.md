@@ -88,3 +88,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 - 2026-12-22 | Claude | Layout history: worker and lookup table live; 4 weeks labelled; handoff note added (PR 1075). History switch pending.
 - 2026-12-22 CODE: profile popup shows labels on Name, Tag number and UDisc username (mc_v3/site/me.js); not yet deployed (rollback: revert PR)
+
+- 2026-12-22 | Claude | Layout history switch: Past layouts reads hbnf_week_layouts (local-roots PR 513). Open: team scores for new weeks still static.
