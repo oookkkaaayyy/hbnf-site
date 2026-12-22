@@ -18,13 +18,11 @@ Goal (Andrew): minimum usage on both platforms, no recurring AI, no manual steps
 
 ## Open
 - Not yet observed: a fresh ChatGPT chat starting from the short boot, and the first natural 04:20 run.
-- Real pack-size reduction for hbnf lane: see handoffs/USAGE_AUTOMATION_PACK_SHRINK.md.
+- ChatGPT custom instructions need one paste by Andrew (given 2026-12-21).
 
 ## Constraints
 - Private repos on the free plan have no branch protection.
 - ctx.mjs always expands toward max_pack_chars; cutting source text alone won't shrink a pack unless max_pack_chars drops too.
 
 ## Next step
-- Building is finished. Do not add more usage tooling without measured need. Resume project work.
-- Packs are 8 to 14% smaller with every owner rule whole (handoffs/USAGE_AUTOMATION_PACK_SHRINK.md). Reusable Mac scripts ran on the Mac (bridge #396).
-- After a week of normal use: `node scripts/mac.mjs stats 7` against the Dec 15 to 21 baseline (372 receipts, 46 not successful).
+None to build; not a work item. Live 2026-12-21: chats start with no prompt from Andrew (START_HERE 1a, CHAT_BOOT), open work is generated as NEXT.md, TOOLS.md lists every script. He will not send a routine prompt; never design one that needs it. After Dec 28 compare `mac.mjs stats 7` with 372 receipts, 46 not successful.
