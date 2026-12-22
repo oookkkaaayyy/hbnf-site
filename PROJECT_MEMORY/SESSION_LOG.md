@@ -1239,3 +1239,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-21 17:36 PT | Claude | hbnf | Automatic start: generated NEXT.md, START_HERE 1a, bridge TOOLS.md and script-first routing | evidence: ctx.mjs next/build tested
 2026-12-21 17:53 PT | Claude | gw | Startup file limits enforced daily on the Mac with no AI; Good Work CONTEXT.md shortened by generator | evidence: hbnf-mac-bridge #400; good-work-cloudflare main
 2026-12-21 17:57 PT | Claude | hbnf | Recorded autonomous worker goal, approval and build order | next: continue/autonomous-worker.md item 1
+2026-12-21 17:58 PT | Claude | hbnf | Recorded approval of hourly ChatGPT wake-ups as fallback; event-driven preferred
