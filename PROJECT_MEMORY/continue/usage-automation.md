@@ -25,4 +25,4 @@ Goal (Andrew): minimum usage on both platforms, no recurring AI, no manual steps
 - ctx.mjs always expands toward max_pack_chars; cutting source text alone won't shrink a pack unless max_pack_chars drops too.
 
 ## Next step
-None to build; not a work item. Live 2026-12-21: chats start with no prompt from Andrew (START_HERE 1a, CHAT_BOOT), open work is generated as NEXT.md, TOOLS.md lists every script. He will not send a routine prompt; never design one that needs it. After Dec 28 compare `mac.mjs stats 7` with 372 receipts, 46 not successful.
+None to build; not a work item. Chats start with no prompt from Andrew (START_HERE 1a, CHAT_BOOT); never design one that needs it. Daily 04:20 Mac job also enforces startup file limits, moving overflow whole to docs/ (bridge #400). Good Work context shortened by its generator. After Dec 28 compare `mac.mjs stats 7` with 372 receipts, 46 not successful.
