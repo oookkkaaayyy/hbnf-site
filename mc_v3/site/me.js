@@ -43,6 +43,9 @@ function todayPT(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'A
 function editId(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
  return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}
 var DEV=null,waiting=[];
+/* Device memory also lives in a site-wide cookie (hbnightflyers.com subdomains), so it survives per-site storage loss. */
+function devCookie(){var m=/(?:^|;\s*)hbnfd=([^;]+)/.exec(document.cookie||'');return m?decodeURIComponent(m[1]):null}
+function setDevCookie(d){if(!web||!d)return;try{document.cookie='hbnfd='+encodeURIComponent(d)+'; Domain=hbnightflyers.com; Path=/; Max-Age=31536000; Secure; SameSite=Lax'}catch(e){}}
 function IDU(){return web&&location.hostname!=='hbnightflyers.com'&&!/^arcade\./.test(location.hostname)?'https://hbnightflyers.com/arcade/id':'/arcade/id'}
 function device(cb){if(DEV)return cb(DEV);waiting.push(cb);if(waiting.length>1)return;
  /* An owner device (?me=owner, already used to exclude his own devices from analytics) always
@@ -50,8 +53,8 @@ function device(cb){if(DEV)return cb(DEV);waiting.push(cb);if(waiting.length>1)r
     device he has tagged as his own: pick a name once anywhere, it is remembered everywhere, with
     no extra account or per-device step. */
  if(ownGet()){DEV='hbnf-owner-device';ls('hbnfd',DEV);waiting.splice(0).forEach(function(f){f(DEV)});return}
- var local=ls('hbnfd');if(local&&local.length<8)local=null;
- function done(d){DEV=d||local||newDev();ls('hbnfd',DEV);waiting.splice(0).forEach(function(f){f(DEV)})}
+ var local=ls('hbnfd')||devCookie();if(local&&local.length<8)local=null;
+ function done(d){DEV=d||local||newDev();ls('hbnfd',DEV);setDevCookie(DEV);waiting.splice(0).forEach(function(f){f(DEV)})}
  if(!(web||G))return done();
  var t=setTimeout(function(){t=0;done()},2500);
  fetch(IDU(),{method:'POST',credentials:'include',headers:{'Content-Type':'text/plain'},body:local||newDev()}).then(function(r){return r.json()}).then(function(j){if(t){clearTimeout(t);done(j&&j.d)}}).catch(function(){if(t){clearTimeout(t);done()}})}
