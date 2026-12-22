@@ -1288,3 +1288,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-22 PT | hbnf, lr, du | Player popup scrolls inside short screens (1024x600 guest picker and sites popup failed the arcade deploy gate: Save profile cut off). | mc_v3/site/me.js | PR from fix/profile-popup-fit-20261222 | next: merge, scripts/deploy/arcade.sh --production
 2026-12-22 03:44 PT | Claude | hbnf | hbnf-arcade 795e5701-d8be-4c72-88b1-e328804ecde6 from f9dca67c: shared player identity, profile-first menu, LR and D&U /arcade routes live | evidence: guard passed; quick round journey passed; readback yes; me.js new on 3 hosts | rollback: wrangler rollback 59fbf7d2-f7d2-4a6c-8e54-4196f18efc74 --name hbnf-arcade | next: owner device check
 - 2026-12-22: deployed hbnf-arcade 795e5701; nightly backup installed and tested (8 repos, restore test pass).
+- 2026-12-22: header button shows the name to the left of the menu icon, no box; tag popups prefill the assumed tag number.
+- 2026-12-22: Events/Weather/HBNF/D&U tab bar hidden on Local Roots and D&U; the menu icon replaces it.
