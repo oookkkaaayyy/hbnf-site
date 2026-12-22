@@ -217,4 +217,3 @@ html:root:root:root:root body .dash:not(.rv):not(.ph) .live .lrow{margin-top:aut
 @media (max-width:600px){html:root:root:root:root body .hmp.hmp.hmp:not(.page) .hmp-ch .hmp-cg{grid-template-columns:repeat(6,minmax(0,1fr))}html:root:root:root:root body .hmp.hmp.hmp:not(.page) .hmp-ch .hmp-cg .hmp-c.hmp-c{min-height:40px;height:40px}html:root:root:root:root body .dash.ph .live .hmp.hmp:not(.full):not(.page){min-height:400px}}
 /* collapsed map keeps its Leaflet layers inside itself, so site menus and popups open above it */
 .hmp:not(.full){z-index:0;isolation:isolate}
-@media (orientation:portrait) and (min-width:700px) and (max-width:900px) and (max-height:960px){.dash.rnd .hmp{min-height:8.5em}}
