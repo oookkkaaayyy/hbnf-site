@@ -21,4 +21,4 @@ Items 1 and 1a are INSTALLED (bridge #408): limits held, works on the T7, result
 - The Mac has little memory; do not require extra apps to stay open.
 
 ## Next step
-1. Wake-up, 3 a day: confirm Claude Code on the Mac is signed in and usage credits are off, then have it write the next plan. 2. TechDisc clips are mostly iCloud-only: results in bridge #412; then rerun worker/plans/throw-clip-screen from the T7 copy. 3. Phrase menu.
+1. Wake-up, 3 a day: confirm Claude Code on the Mac is signed in and usage credits are off, then have it write the next plan. 2. Worker plan throw-clip-screen-20261221b is copying the iCloud clips to the T7. 3. Phrase menu.
