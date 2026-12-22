@@ -540,3 +540,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-21 PT | Backend lane scope | Andrew: the backend job is to optimize the system for all future chats and tasks. It must not touch Throw Analysis or any other product, including as a test case.
 
 2026-12-21 PT | ChatGPT does the wake-up | Andrew strongly prefers ChatGPT, not Claude, for waking and planning the next batch, on an hourly schedule. Replaces the 3-a-day Claude wake-up.
+2026-12-22 | Andrew | Sign-in: no Supabase sign-in, UX first, no new header icon, existing menu items stay, Player Profile is the entry (tag, UDisc name, display name stay). One universal identity across HBNF, Local Roots, D&U. Continuity and backups must use established, precedent-backed tools only (his words: nothing invented), every project included.
