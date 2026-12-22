@@ -21,4 +21,4 @@ Items 1 and 1a are INSTALLED (bridge #402): file and network limits held, result
 - The Mac has little memory; do not require extra apps to stay open.
 
 ## Next step
-1. T7: the worker fell back to the internal disk, probably macOS privacy. Andrew grants access himself; auto mode blocked reusing the Bridge's access, so do not. 2. One real Throw Analysis plan. 3. Wake-up. Mac has 1.3 GB free.
+1. T7: Andrew's screenshot shows python3.15 already has Full Disk Access; the worker runs /usr/bin/python3. Switch only on his explicit yes, and block steps from reading Mail, Messages, Photos, Documents, Desktop. 2. One real Throw Analysis plan. 3. Wake-up. Disk cleanup: bridge #407.
