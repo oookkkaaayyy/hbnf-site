@@ -21,4 +21,4 @@ Items 1 and 1a are INSTALLED (bridge #402): file and network limits held, result
 - The Mac has little memory; do not require extra apps to stay open.
 
 ## Next step
-1. T7: Andrew's screenshot shows python3.15 already has Full Disk Access; the worker runs /usr/bin/python3. Switch only on his explicit yes, and block steps from reading Mail, Messages, Photos, Documents, Desktop. 2. One real Throw Analysis plan. 3. Wake-up. Internal disk: rebuildable caches cleared (bridge #407).
+1. T7: Andrew's screenshot shows python3.15 already has Full Disk Access; the worker runs /usr/bin/python3. Switch only on his explicit yes, and block steps from reading Mail, Messages, Photos, Documents, Desktop. 2. One real Throw Analysis plan. 3. Wake-up. Disk cleanup: bridge #407.
