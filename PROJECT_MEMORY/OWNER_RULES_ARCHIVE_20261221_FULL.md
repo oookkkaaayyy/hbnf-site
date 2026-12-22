@@ -104,4 +104,3 @@ Before doing anything in this project, read from GitHub repo oookkkaaayyy/hbnf-s
 - `continue/<lane>.md` (under 3,000 characters: State, Artifacts, Open, Constraints, Next step) is the cross-client continuation record; it replaces handoff prose in handoffs/NEXT_SESSION.md.
 - INVENTORY.md or WHERE_THINGS_ARE.md: one row per new file, id or secret name.
 - Branch, PR, `npm run preflight` green, squash merge; no direct pushes to main. Reports start "Done and ready for grading" or "Not done, not ready for grading".
-
