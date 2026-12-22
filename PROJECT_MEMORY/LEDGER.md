@@ -85,3 +85,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-22 IN PROGRESS: arcade deploy of #1072 (also: test stand-in now expires on read like the SQL; desktop expiry check failed on the stand-in, not the server) (header, LR/D&U tab bar hidden, tag prefill) stopped at Quick Round "Delete asks once more" test flake; fix = test waits for row detach (branch fix/quick-round-delete-timing). Live still 795e5701 until deploy passes.
 - 2026-12-22 LIVE: hbnf-arcade version 795e5701-d8be-4c72-88b1-e328804ecde6 (rollback 59fbf7d2-f7d2-4a6c-8e54-4196f18efc74). Backup: LaunchAgent com.andrew.hbnf-nightly-backup daily 04:10 mirrors all GitHub repos (git clone --mirror, bundles to Drive Backups/HBNF/bundles, weekly restore test with git fsck). Gaps: Supabase dumps need DB credentials; Time Machine needs one manual enable.
 - 2026-12-22 header: name sits left of the menu icon (unboxed); profile and tonight tag popups prefill the tag on file.
+
+- 2026-12-22 | Claude | Layout history: worker and lookup table live; 4 weeks labelled; handoff note added (PR 1075). History switch pending.

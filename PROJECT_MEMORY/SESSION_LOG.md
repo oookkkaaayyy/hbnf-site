@@ -1292,3 +1292,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-22: Events/Weather/HBNF/D&U tab bar hidden on Local Roots and D&U; the menu icon replaces it.
 2026-12-22 12:43 PT | Claude | hbnf | Quick Round test: delete check waits for the deleted row to leave history (test-only fix); arcade deploy of #1072 stopped on that flake | evidence: .deploy/logs/arcade-20261222T122409Z | next: merge PR, then arcade.sh --production
 2026-12-22 13:05 PT | Claude | hbnf | Quick Round test: expiry check now reads the server copy the way the server does (on read, no job); no product change. Deploy blocked until this merges | evidence: log .deploy/logs/arcade-20261222T205311Z | next: push, PR, merge, arcade.sh --production
+
+2026-12-22 | Claude | Layout history handoff. Worker hbnf-week-layouts now names holes from table hbnf_hole_names and flags unknown IDs. Labels stored in hbnf_week_layouts for 2026-11-17, 2026-11-24, 2026-12-08, 2026-12-15. Handoff note data/glow/HANDOFF_LAYOUT_HISTORY_2026-12-22.md. Layout Builder History switch NOT done.
