@@ -93,8 +93,8 @@ function load(){var n=shown();if(!n){card=null;return paint()}var c=jget('hbme_c
  rpc('arcade_card',{p_name:n}).then(function(j){if(norm(shown())!==norm(n))return;card=j;ls('hbme_card',JSON.stringify({q:n,c:j}));paint()}).catch(function(){})}
 /* ---------- profile state ---------- */
 var guest=false,resolved=false,readyQ=[],subs=[],handoff=null;
-(function(){var m=/[#&]hbme=([A-Za-z0-9_-]{8,40})/.exec(location.hash||'');if(!m)return;handoff=m[1];
- try{history.replaceState(history.state,'',location.pathname+location.search+location.hash.replace(/[#&]hbme=[A-Za-z0-9_-]+/,''))}catch(e){}})();
+(function(){var m=/[#&]hblink=([A-Za-z0-9_-]{20,512})/.exec(location.hash||'');if(!m)return;handoff=m[1];
+ try{history.replaceState(history.state,'',location.pathname+location.search+location.hash.replace(/[#&]hblink=[A-Za-z0-9_-]+/,''))}catch(e){}})();
 function state(){return{name:NAME,guest:guest,known:!!(NAME||guest)}}
 function keep(){ls('hbme_name',NAME);ls('hbme_guest',guest?'1':null);if(NAME)ls('hbnfname',NAME);else ls('hbnfname',null)}
 function emit(){var st=state();subs.forEach(function(f){f(st)});var mb=document.querySelector('.hbms-b');if(mb)siteButtonState(mb);nudge()}
@@ -110,8 +110,8 @@ function refresh(){device(function(d){
  var pend=ls('hbme_pend');
  if(pend){NAME=pend==='*guest'?null:pend;guest=pend==='*guest';known=true;load();done();
   rpc(pend==='*guest'?'arcade_set_guest':'arcade_set_profile',pend==='*guest'?{p_device:d}:{p_device:d,p_name:pend}).then(function(){if(ls('hbme_pend')===pend)ls('hbme_pend',null)}).catch(function(){});return}
- var other=handoff&&handoff!==d?rpc('arcade_profile',{p_device:handoff}).catch(function(){return null}):Promise.resolve(null);
- handoff=null;
+ var token=handoff;handoff=null;
+ var other=token?fetch('https://hbnightflyers.com/arcade/handoff?t='+encodeURIComponent(token),{method:'GET',credentials:'omit',cache:'no-store'}).then(function(r){if(!r.ok)throw Error('x');return r.json()}).then(function(j){return j&&j.d?rpc('arcade_profile',{p_device:j.d}):null}).catch(function(){return null}):Promise.resolve(null);
  Promise.all([rpc('arcade_profile',{p_device:d}),other]).then(function(a){known=true;var r=a[0]||{},o=a[1],p=r.player;
   var mine=Math.max(+r.at||0,+(ls('hbme_at')||0));
   /* arriving from another family site: the most recent choice wins */
@@ -175,10 +175,13 @@ function nudge(){if(resolved&&Date.now()<nudgeAt){setTimeout(nudge,nudgeAt-Date.
  document.body.appendChild(pill);document.body.style.paddingBottom='calc(66px + env(safe-area-inset-bottom,0px))'; /* the last control can always scroll clear of the pill */
  var k=pill.querySelectorAll('button');
  k[0].onclick=function(e){e.stopPropagation();pick()};k[1].onclick=function(e){e.stopPropagation();xset();nudge()}}
-/* carry the profile to family sites on other domains (and the cart) */
-function carry(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||!DEV||!(NAME||guest))return;var u;try{u=new URL(a.href,location.href)}catch(_){return}
+/* Carry the profile between unrelated family domains with an opaque, short-lived handoff.
+   The permanent device id stays in local storage/cookies and is never placed in a URL. */
+function carry(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||!DEV||!(NAME||guest)||e.defaultPrevented||(e.button&&e.button!==0)||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var u;try{u=new URL(a.href,location.href)}catch(_){return}
  var fam=function(h){return /(^|\.)hbnightflyers\.com$/.test(h)?'hb':/(^|\.)(localrootsdg|dyedandunattached)\.com$/.test(h)?'lr':h==='192.168.77.1'?'cart':''};
- var to=fam(u.hostname);if(!to||to===fam(location.hostname)||u.hash)return;a.href=u.href+'#hbme='+DEV}
+ var to=fam(u.hostname);if(!to||to===fam(location.hostname)||u.hash||u.protocol!=='https:')return;
+ e.preventDefault();var go=function(x){location.href=x};
+ fetch('https://hbnightflyers.com/arcade/handoff',{method:'POST',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({origin:u.origin,device:DEV})}).then(function(r){if(!r.ok)throw Error('x');return r.json()}).then(function(j){go(j&&j.t?u.href+'#hblink='+encodeURIComponent(j.t):u.href)}).catch(function(){go(u.href)})}
 window.addEventListener('click',carry,true);
 /* live round: tapping your own name among the active players sets it. One yes/no, asked once per name. */
 function ask(n){var no=jget('hbme_no')||[];if(no.indexOf(norm(n))>=0||document.querySelector('.hbme-ask'))return;style();
