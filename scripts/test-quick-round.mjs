@@ -310,7 +310,7 @@ for (const [name, opts] of VIEWS) {
   });
   await step('Delete asks once more, then removes only that round', async () => {
     await hist(); await openRow('Dee'); await tap('[data-qrn-del]'); assert.strictEqual(await page.textContent('[data-qrn-del]'), 'Confirm delete'); assert.strictEqual(db.size, 3);
-    await tap('[data-qrn-del]'); await until(() => db.size === 2, 'the round deleted'); assert(db.has(firstId)); assert.strictEqual(await page.locator('.qrn-hbtn', { hasText: 'Dee' }).count(), 0);
+    await tap('[data-qrn-del]'); await until(() => db.size === 2, 'the round deleted'); assert(db.has(firstId)); await page.locator('.qrn-hbtn', { hasText: 'Dee' }).first().waitFor({ state: 'detached', timeout: 5000 }).catch(() => {}); assert.strictEqual(await page.locator('.qrn-hbtn', { hasText: 'Dee' }).count(), 0);
     await tap('[data-qrn-hist]'); await tap('[data-qrn-close]'); await tap('[data-qs-fin]'); await tap('[data-qs-fin]'); await until(() => db.get(firstId).status === 'finalized', 'the round finished');
   });
   await step('no page errors', async () => { assert.deepStrictEqual(errs, []); });
