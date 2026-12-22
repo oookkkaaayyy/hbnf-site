@@ -1247,3 +1247,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-21 19:02 PT | Claude | hbnf | Autonomous worker live on the T7; first real plan completed without AI | evidence: hbnf-mac-bridge #408 #411 #412
 2026-12-21 19:12 PT | Claude | hbnf | Stopped out-of-scope Throw Analysis run; backend lane limited to shared tooling
 2026-12-21 19:19 PT | Claude | hbnf | Wake-up switched to an hourly ChatGPT scheduled task | evidence: hbnf-mac-bridge worker/WORKER.md
+2026-12-21 19:33 PT | Claude | hbnf | Hourly ChatGPT wake-up live; loop proven on a synthetic plan | evidence: hbnf-mac-bridge WORKER: wake-test-1

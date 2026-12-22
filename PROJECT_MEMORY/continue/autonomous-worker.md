@@ -21,4 +21,4 @@ Items 1 and 1a are INSTALLED (bridge #408): limits held, works on the T7, result
 
 ## Next step
 SCOPE (Andrew): shared backend only. Never touch a product (Throw Analysis, sites, cart) here, even as a test; use synthetic plans.
-1. Andrew creates the ChatGPT task once. Then verify on a synthetic plan: it can write to GitHub unattended, and what it costs of his allowance. 2. Phrase menu.
+1. LIVE 2026-12-21: hourly ChatGPT task "Mac worker check" ran, wrote its FINISHED comment unattended after synthetic plan wake-test-1. Not yet seen: the check writing a follow-up plan by itself; allowance cost per day. 2. Phrase menu, only if Andrew still wants it.
