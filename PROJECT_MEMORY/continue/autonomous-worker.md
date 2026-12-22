@@ -22,3 +22,4 @@ Items 1 and 1a are INSTALLED (bridge #408): limits held, works on the T7, result
 ## Next step
 SCOPE (Andrew): shared backend only. Never touch a product (Throw Analysis, sites, cart) here, even as a test; use synthetic plans.
 1. LIVE 2026-12-21: hourly ChatGPT task "Mac worker check" ran, wrote its FINISHED comment unattended after synthetic plan wake-test-1. Not yet seen: the check writing a follow-up plan by itself; allowance cost per day. 2. Phrase menu, only if Andrew still wants it.
+3. Allowance ran out 2026-12-21, resets 12/26. Scheduled runs can count even when nothing is found (OpenAI help, Dec 2026), so hourly may be too expensive: measure one run against Settings, Usage before resuming.
