@@ -16,7 +16,7 @@ const SB='https://phcpbvuqibyarpfrftgx.supabase.co',SK='sb_publishable_jc_iBS62k
 const OKPUSH=/^https:\\/\\/(web\\.push\\.apple\\.com|fcm\\.googleapis\\.com|updates\\.push\\.services\\.mozilla\\.com|[a-z0-9-]+\\.notify\\.windows\\.com)\\//;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
 const txt=s=>b64(new TextEncoder().encode(s));
-const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%%4)%4)),c=>c.charCodeAt(0));
 const HBFAM=/^https:\\/\\/((?:[a-z0-9-]+\\.)?hbnightflyers\\.com|(?:www\\.)?(?:localrootsdg|dyedandunattached)\\.com)$/;
 async function hbkey(env){const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hbnf-profile-handoff-v1|'+env.PUSH_SECRET));return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt','decrypt'])}
 async function hbseal(env,o,d){const iv=crypto.getRandomValues(new Uint8Array(12)),p=new TextEncoder().encode(JSON.stringify({v:1,o:o,d:d,e:Date.now()+60000})),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},await hbkey(env),p)),all=new Uint8Array(iv.length+ct.length);all.set(iv);all.set(ct,iv.length);return b64(all)}
