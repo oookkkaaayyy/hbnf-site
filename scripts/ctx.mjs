@@ -6,6 +6,7 @@
 //   node scripts/ctx.mjs check                  freshness only: exit 0 current, 1 behind origin/main, 3 not verifiable
 //   node scripts/ctx.mjs build [--out DIR]      write every pack to DIR (default PROJECT_MEMORY/context/packs)
 //   node scripts/ctx.mjs find "<terms>" [--max N]  compact search across all of PROJECT_MEMORY, archives included
+//   node scripts/ctx.mjs next                   every project's open work on one page (also published as NEXT.md)
 //   node scripts/ctx.mjs verify                 every lane pack contains its critical requirements; continue/ records are within limits
 //   node scripts/ctx.mjs measure [--json]       startup characters: previous tiered boot vs this pack
 // Lanes and section choices live in PROJECT_MEMORY/context/lanes.json.
@@ -69,14 +70,22 @@ function decisionEntries(){
   lines.forEach((l,i)=>{if(start.test(l)){cur={line:i+1,text:l};out.push(cur)}else if(cur&&l.trim())cur.text+='\n'+l});
   return out;
 }
-function decisionsFor(lane){
-  const re=kwRe(lane.keywords),n=CFG.common.decisions_per_lane,max=CFG.common.decision_chars;
+function decisionsFor(lane,max){
+  const re=kwRe(lane.keywords),n=CFG.common.decisions_per_lane;
   const hits=decisionEntries().filter(e=>re.test(e.text)).slice(-n);
   return hits.map(e=>{const flat=e.text.replace(/^#{1,3} |^- /,'').replace(/\n+/g,' ').replace(/\s+/g,' ').trim();
     return '- L'+e.line+': '+(flat.length>max?flat.slice(0,max).trimEnd()+' [...]':flat)}).join('\n');
 }
 
+// A pack over budget clips itself: long LEDGER and DECISIONS lines get shorter first, each keeping its line reference.
+// Owner rules, permissions, BOOT and continue/ are never clipped here, so no session spends turns trimming by hand (2026-12-21).
+const FIT=[[1,1],[.85,.85],[.7,.7],[.55,.55],[.45,.45]];
 export function pack(name){
+  let out='';
+  for(const [l,d] of FIT){out=packAt(name,Math.round(CFG.common.ledger_chars*l),Math.round(CFG.common.decision_chars*d));if(out.length<=CFG.common.max_pack_chars)break}
+  return out;
+}
+function packAt(name,ledgerChars,decisionChars){
   const lane=CFG.lanes[name];if(!lane)throw Error('Unknown lane '+name+'. Lanes: '+Object.keys(CFG.lanes).join(', '));
   const owner=read('OWNER_RULES.md'),perm=read('PERMISSIONS.md');
   const cont=has('continue/'+name+'.md')?read('continue/'+name+'.md').trim():'(no continuation record yet)';
@@ -86,18 +95,28 @@ export function pack(name){
         bootBlock(),
     '## Owner rules (OWNER_RULES.md, sections for this lane)\n'+clip(pick(owner,[...CFG.common.owner_rules,...lane.owner_rules]),'OWNER_RULES.md',CFG.common.owner_rule_chars).replace(/^## /gm,'### '),
     '## Permissions (PERMISSIONS.md)\n'+pick(perm,CFG.common.permissions).replace(/^## /gm,'### '),
-    '## Current state (LEDGER.md)\n'+clip(ledgerFor(lane),'LEDGER.md',CFG.common.ledger_chars).replace(/^## /gm,'### ').replace(/^### (?!\d\.)/gm,'#### '),
+    '## Current state (LEDGER.md)\n'+clip(ledgerFor(lane),'LEDGER.md',ledgerChars).replace(/^## /gm,'### ').replace(/^### (?!\d\.)/gm,'#### '),
     '## Continuation (continue/'+name+'.md)\n'+cont.replace(/^# .*\n?/,'').replace(/^## /gm,'### '),
-    '## Newest decisions for this lane (DECISIONS.md line refs; read a clipped entry in full before relying on it)\n'+(decisionsFor(lane)||'(none matched)')
+    '## Newest decisions for this lane (DECISIONS.md line refs; read a clipped entry in full before relying on it)\n'+(decisionsFor(lane,decisionChars)||'(none matched)')
   ];
   return body.join('\n\n')+'\n';
+}
+
+// NEXT.md: one page with every project's open work, generated from continue/*.md so it can never drift from the records.
+function next(){
+  const rows=readdirSync(join(PM,'continue')).filter(f=>f.endsWith('.md')).map(f=>{
+    const t=read('continue/'+f),part=h=>{const m=t.match(new RegExp('^## '+h+'[^\\n]*\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))','m'));return m?m[1].replace(/\s+/g,' ').trim():''};
+    const cut=(x,n)=>x.length>n?x.slice(0,n).trimEnd()+' [...]':x;
+    return {f,date:(t.match(/Updated:?\s*(\d{4}-\d{2}-\d{2})/)||[])[1]||'undated',next:cut(part('Next step'),420),open:cut(part('Open'),260)}}).filter(r=>r.next||r.open);
+  rows.sort((a,b)=>(b.date==='undated'?'':b.date).localeCompare(a.date==='undated'?'':a.date));
+  return '# Open work, every project (generated on each merge from PROJECT_MEMORY/continue/; do not edit)\n\nNewest record first. Read the named record before starting an item.\n\n'+rows.map(r=>'## '+r.f.replace('.md','')+' ('+r.date+')\n'+(r.next?'Next: '+r.next+'\n':'')+(r.open?'Open: '+r.open+'\n':'')).join('\n');
 }
 
 function verify(){
   const errs=[];
   for(const name of Object.keys(CFG.lanes)){
     const raw=pack(name),p=raw.toLowerCase();
-    if(raw.length>CFG.common.max_pack_chars)errs.push(name+': pack is '+raw.length+' chars (budget '+CFG.common.max_pack_chars+'); trim the lane in LEDGER or continue/, or adjust lanes.json');
+    if(raw.length>CFG.common.max_pack_chars)errs.push(name+': pack is '+raw.length+' chars (budget '+CFG.common.max_pack_chars+') even after automatic clipping; move old LEDGER lines for this lane to an archive');
     for(const req of [...CFG.common.required,...CFG.lanes[name].required])if(!p.includes(req.toLowerCase()))errs.push(name+': missing required text "'+req+'"');
     const c=join(PM,'continue',name+'.md');
     if(!existsSync(c))errs.push(name+': continue/'+name+'.md missing');
@@ -146,7 +165,8 @@ if(cmd==='show'){const f=freshness();if(f.ref){REF=f.ref;CFG=JSON.parse(read('co
   const out=pack(arg).split('\n');out.splice(2,0,f.line);process.stdout.write(out.join('\n'))}
 else if(cmd==='check'){const f=freshness();console.log(f.line);process.exit(f.code)}
 else if(cmd==='build'){const out=(arg==='--out'?rest[0]:null)||join(PM,'context','packs');mkdirSync(out,{recursive:true});
-  for(const n of Object.keys(CFG.lanes))writeFileSync(join(out,n+'.md'),pack(n));console.log('Built '+Object.keys(CFG.lanes).length+' packs in '+out)}
+  for(const n of Object.keys(CFG.lanes))writeFileSync(join(out,n+'.md'),pack(n));writeFileSync(join(out,'NEXT.md'),next());console.log('Built '+Object.keys(CFG.lanes).length+' packs in '+out)}
+else if(cmd==='next')process.stdout.write(next());
 else if(cmd==='find'){if(!arg){console.error('Usage: ctx.mjs find "<terms>" [--max N]');process.exit(2)}console.log(find(arg,+flag('--max',40)))}
 else if(cmd==='verify'){const e=verify();if(e.length){console.log(e.map(x=>'- '+x).join('\n'));process.exit(1)}console.log('Context packs verified: '+Object.keys(CFG.lanes).length+' lanes, required text present, continuation records within '+CONTINUE_CAP+' chars.')}
 else if(cmd==='measure'){const ref=arg&&!arg.startsWith('--')?arg:'origin/main';const rows=Object.keys(CFG.lanes).map(n=>{const b=before(n,ref),a=pack(n).length;return {lane:n,before:b.total,after:a,reduction:+(100*(1-a/b.total)).toFixed(1),before_files:b.files}});

@@ -525,3 +525,18 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 ## 2026-12-21 PT | Inline, site-native profile access
 - Andrew rejected the standalone HBNF full-page sign-in screen as completely unacceptable. Profile access must not navigate to a separate page: it must open in place as a compact popup/popover or drawer, remain frictionless, and match the established colors, fonts and interaction patterns of each individual site. A visible account/profile control and current identity must be consistently available on every relevant site page. | Andrew
+2026-12-21 PT | Build the usage-reduction system | Andrew: "Build everything you can now, documenting thoroughly as you go". Scope he approved: scripts and free event triggers do waiting, merging, retries and status digests; AI only for judgment; universal across projects and across Claude and ChatGPT; no recurring AI usage, no manual steps for him, no new cost.
+
+2026-12-21 PT | Autonomous worker goal and wake-up approval | Andrew confirmed the goal (state it once, work runs to completion without him) and approved AI waking itself only when a batch of his work finishes, within a limit he sets. Timers and daily AI runs stay ruled out.
+
+2026-12-21 PT | Hourly ChatGPT wake-ups allowed as fallback | Andrew accepts hourly scheduled ChatGPT wake-ups if nothing better works, and wants a faster, lower-usage method found first. Supersedes the 2026-12-20 closure of scheduled ChatGPT chats for this purpose.
+
+2026-12-21 PT | Script approves before AI wakes | Andrew: a local script should follow a set procedure to approve ChatGPT's or Claude's recommendation, so work continues without usage. Any AI wake-up uses ChatGPT Instant by default.
+
+2026-12-21 PT | Storage order | Andrew, permanent for every platform and project: Google Drive first (1.5 TB free, keep it organized), the connected T7 SSD labeled Etc second, Mac internal storage last. He also approved installing the autonomous worker.
+
+2026-12-21 PT | Worker runs under python3.15 | Andrew fully approved it, with steps blocked from Mail, Messages, Photos, Documents, Desktop and saved passwords. He also approved deleting unused things that can be reliably rebuilt.
+
+2026-12-21 PT | Backend lane scope | Andrew: the backend job is to optimize the system for all future chats and tasks. It must not touch Throw Analysis or any other product, including as a test case.
+
+2026-12-21 PT | ChatGPT does the wake-up | Andrew strongly prefers ChatGPT, not Claude, for waking and planning the next batch, on an hourly schedule. Replaces the 3-a-day Claude wake-up.
