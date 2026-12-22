@@ -12,8 +12,7 @@ Items 1 and 1a are INSTALLED (bridge #408): limits held, works on the T7, result
 ## Open
 1. Batch runner on the Mac: a list of steps, each with command, fallbacks, pass/fail test and time limit. Runs for hours as its own LaunchAgent job, survives sleep, never replays an uncertain step, writes one summary under 2,000 characters. No AI.
 1a. Script approver, no AI (Andrew's design; core). AI plans ahead as a decision tree: each step names its next step on pass and on fail, plus a recommended option. The script checks fixed rules, approves the recommendation and runs it. Auto-approve only reversible, in-scope steps with a passing test. Stop for: cost, outside messages, deletion, live releases, hardware, an uncertain result, or two failures.
-2. Wake-up only when the tree runs out or the approver stops. Default to ChatGPT Instant if it can be started that way. Verify on his actual plans (Claude Pro, ChatGPT Plus) before building. Candidates: Claude Code on the Mac started by the runner in non-interactive mode; a Claude GitHub event trigger; ChatGPT GitHub event tasks (use the shared Work allowance). Prefer event-driven over the hourly fallback. Check current official docs, cost against his allowance and terms.
-3. Enforce 3 wake-ups a day in the runner, with a stop file.
+2. Wake-up: hourly ChatGPT scheduled task, not Claude (Andrew's choice 2026-12-21). Procedure: hbnf-mac-bridge worker/WORKER.md.
 4. Contact him only with a result to look at or a decision only he can make.
 
 ## Constraints
@@ -22,4 +21,4 @@ Items 1 and 1a are INSTALLED (bridge #408): limits held, works on the T7, result
 
 ## Next step
 SCOPE (Andrew): shared backend only. Never touch a product (Throw Analysis, sites, cart) here, even as a test; use synthetic plans.
-1. Wake-up, 3 a day: Claude Code on the Mac is on Pro (bridge #415). Andrew confirms usage credits are off. 2. Phrase menu.
+1. Andrew creates the ChatGPT task once. Then verify on a synthetic plan: it can write to GitHub unattended, and what it costs of his allowance. 2. Phrase menu.
