@@ -298,7 +298,7 @@ for (const [name, opts] of VIEWS) {
     const act = db.get(firstId).act; await page.waitForTimeout(2500); assert.strictEqual(db.get(firstId).act, act, 'polling counted as activity');
     await clock(61); await page.close(); assert.strictEqual(fake.layout({}), null, 'still live on the server');
     page = await ctx2.newPage(); page.on('pageerror', (e) => errs.push(String(e.message))); await page.goto('https://hbnightflyers.com/', { waitUntil: 'load' }); await page.waitForTimeout(1200);
-    assert.strictEqual(await page.locator('.hbqs').count(), 0); await until(() => db.get(firstId).status === 'expired', 'the round expired'); const x = db.get(firstId); assert.strictEqual(x.act, act, 'expiry counted as activity');
+    assert.strictEqual(await page.locator('.hbqs').count(), 0); await until(() => { fake.history(); return db.get(firstId).status === 'expired'; }, 'the round expired'); const x = db.get(firstId); assert.strictEqual(x.act, act, 'expiry counted as activity');
     assert.strictEqual(x.scores[0].Ava, 5); assert.strictEqual(x.players.length, 3); assert.strictEqual(x.holes[0].tee.id, 'pad:parking-lot');
   });
   await step('Resume with another round open pauses that round first', async () => {
@@ -310,7 +310,7 @@ for (const [name, opts] of VIEWS) {
   });
   await step('Delete asks once more, then removes only that round', async () => {
     await hist(); await openRow('Dee'); await tap('[data-qrn-del]'); assert.strictEqual(await page.textContent('[data-qrn-del]'), 'Confirm delete'); assert.strictEqual(db.size, 3);
-    await tap('[data-qrn-del]'); await until(() => db.size === 2, 'the round deleted'); assert(db.has(firstId)); assert.strictEqual(await page.locator('.qrn-hbtn', { hasText: 'Dee' }).count(), 0);
+    await tap('[data-qrn-del]'); await until(() => db.size === 2, 'the round deleted'); assert(db.has(firstId)); await page.locator('.qrn-hbtn', { hasText: 'Dee' }).first().waitFor({ state: 'detached', timeout: 5000 }).catch(() => {}); assert.strictEqual(await page.locator('.qrn-hbtn', { hasText: 'Dee' }).count(), 0);
     await tap('[data-qrn-hist]'); await tap('[data-qrn-close]'); await tap('[data-qs-fin]'); await tap('[data-qs-fin]'); await until(() => db.get(firstId).status === 'finalized', 'the round finished');
   });
   await step('no page errors', async () => { assert.deepStrictEqual(errs, []); });
