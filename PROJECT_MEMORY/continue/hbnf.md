@@ -1,26 +1,8 @@
-# HBNF continuation
-
-## Current truth
-Draft HBNF PR #1044 and Local Roots PR #512 are the shared-player-profile work. Andrew rejected separate sign-in pages, email/password/Google requirements, and any account flow that adds routine user/admin friction.
-
-PR #1044 commit `a9d872c` removed the rejected Supabase email/OAuth/account-claim implementation and its build/test surface. The branch now preserves:
-- Tuesday Glow tag confirmation every round using the existing server-authoritative tag RPCs.
-- One official tag authority and UDisc scoring.
-- The shared menu showing `Profile: <name>` or `Profile: Guest`.
-- Profile selection opening in place through the existing picker, not a new page.
-
-## Identity direction
-Use the already-working device identity as the same-browser base. Do not require a Google account, email, password, or Supabase Auth. The current long-lived device ID must not continue crossing unrelated domains in a URL fragment. Replace that legacy handoff with a short-lived, single-use first-party handoff before acceptance. Same-browser persistence can be made durable; recovery after browser-data deletion or device replacement is a separate optional future capability and is not required to solve the current problem.
-
-## Verification
-Mac Bridge issue #413 checks the exact pre-cleanup `me.js` implementation at PR head `9f60789c`: focused tag/account tests, full layout guard, and desktop/mobile HBNF renders with selected and Guest states. Its render evidence remains valid for `me.js` because commit `a9d872c` only removed the rejected auth/account files and restored build/test files. Receipt is pending.
-
-## Constraints
-No added cost. No production deploy, auth change, production schema/player-data write, email, or external message. Keep both PRs draft. Preserve rollback and append-only records. Andrew owns acceptance.
-
-## Remaining gates
-1. Receive and inspect Mac Bridge #413 render/test receipt.
-2. Replace the legacy persistent-device URL fragment with a short-lived one-time cross-domain handoff and test it without production writes.
-3. Make identity/profile status consistently visible on Local Roots and D&U in each site's native style, via PR #512.
-4. Run final realistic desktop/mobile journeys and required project gates.
-5. Only then present for Andrew grading.
+# HBNF shared profiles continuation (2026-12-21 PT)
+Draft PR #1044 and Local Roots #512. Not accepted/deployed. Tested source d12e0c87fd2c13a5f2b18b3e2679b0a4e0ab50e5.
+Owner rejects separate account pages, mandatory email/password/Google. Existing device identity, visible Player/Guest control, in-place profile/picker, tag/rank/best, LR/D&U skin. UDisc sole scoring and existing tag authority; Tuesday Glow per-round confirmation. Rejected account implementation removed a9d872c; LR removal e4f0613.
+Artifacts: mc_v3/site/me.js, mc_v3/games/worker.py, scripts/test-profile-handoff.mjs, scripts/test-tag-challenge.mjs, package.json. Git history preserves revisions.
+Mac Bridge tasks/hbnf-profile-review-1044-20261221{c,d,e,f,g,h}.sh; issues #413,416,418,419,421,422,423,425. #425 exit 1, 523 seconds, detailed JSON withheld by size/file safeguard. Drive https://drive.google.com/drive/folders/1nAYwn-gpVByALBDrEhVQlFohcfThCfmQ contains 24 PNGs + render-results.json https://drive.google.com/file/d/10umIbaWIDjb28Jo8CpLgyS90xVYG5kWa/view. All 12 combinations rendered (3 sites x 2 sizes x 2 identities), mock data; visual inspection pending.
+Public handoff: 60s AES-GCM token bound to destination origin, existing PUSH_SECRET, no added storage. Stateless/replayable within expiry, NOT single-use; review device ID exposure on redemption and authorization before release. Cart LAN fragment separate; preserve Cart. Same-origin HBNF GET fallback added.
+#418/419 stale heads; #421 harness routing could load production JS; #422 regex and Python template modulo errors, space-path layout and Playwright resolution. #423 superseded after literal JS newline and second modulo corrections. #425 corrected harness, Mac resumed after owner kickstart. Earlier build/validation/UDisc/browser setup passed at older head only. Final syntax and template checks passed; final full test status unknown.
+Next: recover compact #425 logs from existing /tmp/hbnf-profile-pr1044-g (verify path from task h); do not rerun completed tests. Inspect 24 PNGs and JSON. Fix demonstrated failures, assess identity security/persistence and cross-site journey, run only missing gates. Record results, present for Andrew acceptance. Both PRs draft; no merge (auto-publishes), production writes/auth changes, external messages, costs. No running job confirmed. No TechDisc scope.
