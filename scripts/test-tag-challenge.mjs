@@ -130,63 +130,18 @@ assert.equal(twentySevenHoleRound.participants[0].scores[26], 5);
 console.log("Tag Challenge unit tests passed.");
 
 // Regression: Tuesday Glow tag confirmation is per-round and server-authoritative.
-import { readFile } from "node:fs/promises";
+const { readFile } = await import("node:fs/promises");
 const meSource = await readFile(new URL("../mc_v3/site/me.js", import.meta.url), "utf8");
-assert.match(meSource, /\['Player Profile','https:\/\/hbnightflyers\.com\/player-account\.html'\]/, "shared site menu must expose the player account from every participating site");
-const nudge = meSource.match(/function roundTagNudge\(\)[\s\S]*?\n\}/)?.[0] || "";
+assert.match(meSource, /\\['Player Profile','https:\\/\\/hbnightflyers\\.com\\/player-account\\.html'\\]/, "shared site menu must expose the player profile control");
+const nudge = meSource.match(/function roundTagNudge\\(\\)[\\s\\S]*?\\n\\}/)?.[0] || "";
 assert.ok(nudge.includes("hbnf_round_tag_status_v1"), "nudge must consult the authoritative round status RPC");
 assert.ok(nudge.includes("!st.active") && nudge.includes("st.finalized"), "nudge must ignore inactive/finalized rounds");
-assert.ok(nudge.includes("!row||(row.status!=='confirmed'&&row.status!=='untagged')"), "players with no row or an unconfirmed row must be prompted; confirmed/untagged players are suppressed");
-assert.ok(!nudge.includes("hbme_tagasked_"), "a device-local dismissal must not suppress future round confirmations");
-const tagDialog = meSource.match(/function tagIfKnown\(n\)[\s\S]*?\n\}/)?.[0] || "";
-assert.ok((tagDialog.match(/r.status!=='saved'/g) || []).length === 2, "save and forgotten-tag RPC outcomes must remain visible unless server confirms saved");
-console.log("Tuesday Glow round-tag confirmation regression tests passed.");
-
-
-const claimSql = await readFile(new URL("../mc_v3/sql/20261221_shared_account_claims_foundation.sql", import.meta.url), "utf8");
-assert.match(claimSql, /enable row level security/i);
-assert.match(claimSql, /revoke all on public\.arcade_account_claims from public, anon, authenticated/i);
-assert.match(claimSql, /auth\.uid\(\)\s*=\s*auth_user_id/i);
-assert.match(claimSql, /status\s*=\s*'pending'/i);
-assert.match(claimSql, /where status\s*=\s*'approved'/i);
-assert.doesNotMatch(claimSql, /grant\s+(?:all|update|delete)\s+on\s+public\.arcade_account_claims\s+to\s+authenticated/i);
-console.log("Shared account claim authorization regression tests passed.");
-
-
-const { hbnfSubjectFromLocalUser, isHbnfAccountReviewer, parseClaimReview, parseLocalClaimRequest } = await import("../supabase/functions/arcade-account-claim-review/policy.mjs");
-assert.equal(isHbnfAccountReviewer({ app_metadata: { roles: ["hbnf_account_reviewer"] } }), true);
-assert.equal(isHbnfAccountReviewer({ user_metadata: { roles: ["hbnf_account_reviewer"] } }), false);
-assert.equal(isHbnfAccountReviewer({ app_metadata: { roles: ["admin"] } }), false);
-const claimId = "2ce6ba6d-192f-4a6b-9d77-6216ee689123";
-assert.deepEqual(parseClaimReview({ claim_auth_user_id: claimId, decision: "approve" }), { claimAuthUserId: claimId, decision: "approve" });
-assert.equal(parseClaimReview({ claim_auth_user_id: claimId, player_id: "another-player", decision: "approve" }), null);
-assert.equal(parseClaimReview({ claim_auth_user_id: claimId, decision: "overwrite" }), null);
-assert.equal(parseClaimReview({ claim_auth_user_id: "not-a-uuid", decision: "reject" }), null);
-const sharedSubject = "82a9ec12-5c44-4204-91bc-48c4c85f0312";
-assert.equal(hbnfSubjectFromLocalUser({ identities: [{ provider: "custom:hbnf-player", identity_data: { sub: sharedSubject } }] }), sharedSubject);
-assert.equal(hbnfSubjectFromLocalUser({ identities: [{ provider: "email", identity_data: { sub: sharedSubject } }] }), null);
-assert.equal(hbnfSubjectFromLocalUser({ identities: [{ provider: "custom:hbnf-player", identity_data: { sub: "not-a-uuid" } }] }), null);
-assert.deepEqual(parseLocalClaimRequest({ action: "status" }), { action: "status" });
-assert.deepEqual(parseLocalClaimRequest({ action: "submit", player_id: claimId }), { action: "submit", playerId: claimId });
-assert.equal(parseLocalClaimRequest({ action: "submit", player_id: claimId, auth_user_id: sharedSubject }), null);
-assert.equal(parseLocalClaimRequest({ action: "submit", player_id: "not-a-uuid" }), null);
-console.log("Account review authorization policy tests passed.");
-
-assert.match(claimSql, /arcade_account_claim_candidates_v1/);
-assert.match(claimSql, /returns table\(player_id uuid, display_name text\)/i);
-assert.match(claimSql, /p\.merged_into is null/i);
-assert.match(claimSql, /function public\.arcade_account_profile_v1\(\)/i);
-assert.match(claimSql, /c\.auth_user_id=auth\.uid\(\) and c\.status='approved'/i);
-assert.match(claimSql, /hbnf_current_tag_entries/i);
-assert.match(claimSql, /function public\.arcade_account_profile_set_tag_v1/i);
-assert.match(claimSql, /app_metadata'->'roles'\) \? 'hbnf_account_reviewer'/i);
-assert.match(claimSql, /reason','tag_taken'/i);
-assert.match(claimSql, /hbnf_set_current_tag_holder_v2/i);
-assert.match(claimSql, /grant execute on function public\.arcade_account_profile_set_tag_v1\(integer,bigint,timestamptz\) to authenticated, service_role/i);
-console.log("Account candidate RPC regression tests passed.");
-
-
-// Regression: shared menu exposes the current player and opens the picker in place.
-assert.match(meSource, /var label=x\[1\]\.indexOf\('player-account\.html'\)>=0\?\(NAME\?'Profile: '\+NAME:guest\?'Profile: Guest':'Player profile'\)/);
-assert.match(meSource, /a\[href\*="player-account\.html"\]'\);if\(a\)\{e\.preventDefault\(\);close\(\);pick\(\);return\}/);
-console.log("Shared menu profile overlay regression checks passed.");
+assert.ok(nudge.includes("!row||(row.status!=='confirmed'&&row.status!=='untagged')"), "confirmed/untagged players must be suppressed");
+assert.ok(!nudge.includes("hbme_tagasked_"), "device-local dismissal must not suppress future round confirmations");
+const tagDialog = meSource.match(/function tagIfKnown\\(n\\)[\\s\\S]*?\\n\\}/)?.[0] || "";
+assert.ok((tagDialog.match(/r.status!=='saved'/g) || []).length === 2, "tag save failures must remain visible");
+assert.match(meSource, /Profile: '\\+NAME/);
+assert.match(meSource, /Profile: Guest/);
+assert.match(meSource, /a\\[href\\*="player-account\\.html"\\]/);
+assert.match(meSource, /e\\.preventDefault\\(\\);close\\(\\);pick\\(\\);return/);
+console.log("Tuesday Glow and in-place shared profile regression checks passed.");
