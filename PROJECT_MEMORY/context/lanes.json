@@ -41,7 +41,6 @@
    "title": "HBNF league site, Quick Round, Arcade worker, Stats",
    "owner_rules": [
     "Deploys (updated",
-    "Deploys, original rule",
     {
      "s": "Public surfaces",
      "drop": [
@@ -74,7 +73,7 @@
    ],
    "required": [
     "Cloudflare API",
-    "GitHub Actions is BANNED",
+    "ban lifted",
     "NO NEW PAGES",
     "scripts/deploy/arcade.sh",
     "established league name"
@@ -84,7 +83,6 @@
    "title": "HBNF Cart: Matrix, underglow, UV, GameBridge, Elite, Opal, Mission Control",
    "owner_rules": [
     "Deploys (updated",
-    "Deploys, original rule",
     "Engineering",
     "2026-12-02 player names"
    ],
