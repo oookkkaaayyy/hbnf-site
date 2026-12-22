@@ -132,7 +132,7 @@ console.log("Tag Challenge unit tests passed.");
 // Regression: Tuesday Glow tag confirmation is per-round and server-authoritative.
 const { readFile } = await import("node:fs/promises");
 const meSource = await readFile(new URL("../mc_v3/site/me.js", import.meta.url), "utf8");
-assert.match(meSource, /\\['Player Profile','https:\\/\\/hbnightflyers\\.com\\/player-account\\.html'\\]/, "shared site menu must expose the player profile control");
+assert.match(meSource, /\\['Player Profile','profile:'\\]/, "shared site menu must expose the in-place player profile control");
 const nudge = meSource.match(/function roundTagNudge\\(\\)[\\s\\S]*?\\n\\}/)?.[0] || "";
 assert.ok(nudge.includes("hbnf_round_tag_status_v1"), "nudge must consult the authoritative round status RPC");
 assert.ok(nudge.includes("!st.active") && nudge.includes("st.finalized"), "nudge must ignore inactive/finalized rounds");
@@ -140,8 +140,11 @@ assert.ok(nudge.includes("!row||(row.status!=='confirmed'&&row.status!=='untagge
 assert.ok(!nudge.includes("hbme_tagasked_"), "device-local dismissal must not suppress future round confirmations");
 const tagDialog = meSource.match(/function tagIfKnown\\(n\\)[\\s\\S]*?\\n\\}/)?.[0] || "";
 assert.ok((tagDialog.match(/r.status!=='saved'/g) || []).length === 2, "tag save failures must remain visible");
+assert.match(meSource, /function profile\\(\\)/);
 assert.match(meSource, /Profile: '\\+NAME/);
 assert.match(meSource, /Profile: Guest/);
-assert.match(meSource, /a\\[href\\*="player-account\\.html"\\]/);
-assert.match(meSource, /e\\.preventDefault\\(\\);close\\(\\);pick\\(\\);return/);
+assert.match(meSource, /data-profile="1"/);
+assert.match(meSource, /function siteButtonState\\(b\\)/);
+assert.match(meSource, /hbms-who/);
+assert.match(meSource, /close\\(\\);profile\\(\\);return/);
 console.log("Tuesday Glow and in-place shared profile regression checks passed.");
