@@ -188,5 +188,5 @@ console.log("Account candidate RPC regression tests passed.");
 
 // Regression: shared menu exposes the current player and opens the picker in place.
 assert.match(meSource, /var label=x\[1\]\.indexOf\('player-account\.html'\)>=0\?\(NAME\?'Profile: '\+NAME:guest\?'Profile: Guest':'Player profile'\)/);
-assert.match(meSource, /a\.href\*="player-account\.html"\);if\(a\)\{e\.preventDefault\(\);close\(\);pick\(\);return\}/);
+assert.match(meSource, /a\\[href\\*="player-account\\.html"\\];if\\(a\\)\\{e\\.preventDefault\\(\\);close\\(\\);pick\\(\\);return\\}/);
 console.log("Shared menu profile overlay regression checks passed.");
