@@ -345,7 +345,7 @@ function sitesButton(){var b=document.querySelector('.hbms-b');
  if(b){if(!host||b.parentNode===host||!b.classList.contains('hbms-float'))return;b.parentNode.removeChild(b)}
  pstyle();b=document.createElement('button');b.type='button';b.innerHTML=ico('menu');b.setAttribute('aria-label','Menu');b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','hb-site-menu');b.setAttribute('aria-expanded','false');
  var cls=host&&host.matches('.tools-menu-panel,.top-tools')?'btn':host&&host.matches('header.bar .nav')?'pill':host&&host.matches('header.top .nav')?'mbtn':host?'hbms-own':'hbms-own hbms-float';b.className='hbms-b '+cls;siteButtonState(b);
- b.onclick=function(e){e.preventDefault();e.stopPropagation();var openTray=document.getElementById('hbqr-tray');if(openTray&&openTray.classList.contains('open'))qrTrayClose();sites(b)};(host||document.body).appendChild(b);views(b);
+ b.onclick=function(e){e.preventDefault();e.stopPropagation();var openTray=document.getElementById('hbqr-tray');if(openTray&&openTray.classList.contains('open'))qrTrayClose();if(!NAME&&!guest)return pick();sites(b)};(host||document.body).appendChild(b);views(b);
  /* the HBNF menu keeps its own pages; other sites live in Sites only */
  var cl=document.querySelector('.hbnf-mq-launch');if(cl&&cl.textContent==='Cart Control')cl.textContent='Cart';
  [].forEach.call(document.querySelectorAll('#msheet a[href*="localrootsdg"],#msheet a[href*="hbnf-cart"],.site-header .top-tools a[href*="localrootsdg"]'),function(a){a.parentNode.removeChild(a)})}
