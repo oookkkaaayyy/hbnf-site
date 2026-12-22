@@ -1,29 +1,26 @@
 # HBNF continuation
 
-## State
-Latest owner correction: the standalone full-page HBNF sign-in screen is rejected. Profile/account UI must open in place with no separate page navigation, fit each site's established colors/fonts/components, and show a consistent visible account/identity control on relevant pages. Current preview/source remains unaccepted; both PRs are drafts. No source revision for this correction yet.
-Owner clarified: current device/name choice frequently disappears, player status is not consistently visible across site pages, and there is no user-managed profile. Do not build on the current bespoke picker as the accepted foundation. Follow a proven standard shared identity/profile pattern and minimize custom code/maintenance. Current `me.js` uses local `hbnfd` and URL fragment handoff only on clicks between family sites; not durable or universal enough. Supabase passkeys are not a direct answer: official docs require confirmed non-anonymous users, exclude SSO users from registration, and constrain passkey origins by domain. Supabase OAuth server is cross-site and listed on Free but beta; it still requires client registration and an authorization UI. No auth or production changes.
-Shared player profiles remain draft in HBNF #1044 and Local Roots #512. HBNF signed-out screen rendered in connected Chrome: desktop 1308×698, mobile 390×844, no horizontal overflow. HBNF exact source commit 09138b7 rendered after copy removal at desktop 1710×650 and mobile 390×844, no overflow. Local Roots source 17e7fb8 styles its sign-in/player-link buttons; exact Pages preview 34265e43 rendered desktop 1710×650 and mobile 390×844, no overflow. Correct title and styled sign-in button confirmed. CI #1417 passed on prior head c7bd598; no Actions run returned for 17e7fb8.
+## Current truth
+Draft HBNF PR #1044 and Local Roots PR #512 are the shared-player-profile work. Andrew rejected separate sign-in pages, email/password/Google requirements, and any account flow that adds routine user/admin friction.
 
-## Recommended route
-Use existing HBNF Supabase Auth as the single player identity authority, with its standard Google provider and persistent Supabase sessions. Each site's profile page uses HBNF Auth directly and the same Auth UUID; keep Local Roots' existing Supabase project for Local Roots/D&U data and admin auth. Do not use the current device-cookie picker as account authority or the OAuth-server beta. The HBNF Google provider/client credentials and approved redirect URLs are not configured, and no auth settings were changed. On each domain, Google sign-in may be needed once; player UUID link should remain one-time and reviewer-approved. Supabase's current free plan includes social OAuth and 50,000 MAU; no lifetime vendor pricing guarantee.
+PR #1044 commit `a9d872c` removed the rejected Supabase email/OAuth/account-claim implementation and its build/test surface. The branch now preserves:
+- Tuesday Glow tag confirmation every round using the existing server-authoritative tag RPCs.
+- One official tag authority and UDisc scoring.
+- The shared menu showing `Profile: <name>` or `Profile: Guest`.
+- Profile selection opening in place through the existing picker, not a new page.
 
-## Artifacts
-HBNF branch preview: https://raw.githack.com/oookkkaaayyy/hbnf-site/shared-accounts-foundation-20261221/player-account.html
-Local Roots preview: https://34265e43.local-roots.pages.dev/account
-PROJECT_MEMORY check #1043 passed on HBNF branch head 7c16c28.
+## Identity direction
+Use the already-working device identity as the same-browser base. Do not require a Google account, email, password, or Supabase Auth. The current long-lived device ID must not continue crossing unrelated domains in a URL fragment. Replace that legacy handoff with a short-lived, single-use first-party handoff before acceptance. Same-browser persistence can be made durable; recovery after browser-data deletion or device replacement is a separate optional future capability and is not required to solve the current problem.
 
-## Open
-Production HBNF account-claim table and three RPCs are absent. Read-only Auth dashboard: Email enabled; Google/GitHub disabled; no custom OAuth, SMTP or email hook configured. Built-in email only reaches team addresses, two per hour. No public sign-in route is currently usable. Authenticated identity and live tag-edit flows are unverified. Do not migrate or configure production.
+## Verification
+Mac Bridge issue #413 checks the exact pre-cleanup `me.js` implementation at PR head `9f60789c`: focused tag/account tests, full layout guard, and desktop/mobile HBNF renders with selected and Guest states. Its render evidence remains valid for `me.js` because commit `a9d872c` only removed the rejected auth/account files and restored build/test files. Receipt is pending.
 
 ## Constraints
-No added cost, production deployment/auth/schema/player-data changes, or email. UDisc remains scoring. One official tag authority, UUID claims with trusted review, per-round Glow tag confirmation.
+No added cost. No production deploy, auth change, production schema/player-data write, email, or external message. Keep both PRs draft. Preserve rollback and append-only records. Andrew owns acceptance.
 
-## Next step
-Verify the updated HBNF preview and keep both PRs draft until a lasting $0 sign-in route and safe nonproduction database test are available.
-
-## Device-first alternative checked (2026-12-21)
-Read-only live Supabase SQL confirmed the existing HBNF profile RPCs still bind `arcade_devices.device_id` to `arcade_players.id` and `arcade_profile(p_device)` returns the linked player. The existing device ID is available through a 400-day `hbme` cookie on HBNF family domains plus local `hbnfd`; this is already a lower-friction mechanism than asking for Google/email. Connected Chrome rendered the exact HBNF branch preview: email sign-in remains full-page. Connected Chrome also rendered the Local Roots preview with a separate sign-in page. Both fail the user's in-place, consistently visible profile-control requirement.
-Supabase official docs now document anonymous sign-in: it needs no email, password, OAuth provider or PII; Supabase Free lists anonymous auth, OAuth server, social OAuth and 50,000 MAU as included. But anonymous identity is lost when browser data is cleared, user signs out, or switches device. Supabase does not auto-delete anonymous auth records and recommends invisible CAPTCHA/Turnstile because abuse can grow database usage. Do not enable it on production without checking current CAPTCHA/rate limit and reviewing policies. OAuth 2.1 server is beta and needs a consent UI/client registration; compatibility with anonymous users and reliable silent cross-site reuse has not been proved, so do not present it as vetted route.
-Recommendation for the immediate UX/persistence pain: first repair and consistently expose the existing device identity across HBNF pages, then bridge it to related sites through a short-lived signed handoff issued by HBNF, consumed once, with UUID identity mapped to one reviewed player record. Avoid exposing the persistent device ID in URL fragments. Build this only in non-production/preview first; no live schema/auth/data changes. This can be passwordless/no-Google and preserve same-browser continuity, but it cannot promise permanent recovery after clearing data or switching devices. Truly permanent recovery requires an optional second factor (e.g. passkey or provider); passkeys have origin/domain constraints, so multi-domain use needs separate verification. Keep this tradeoff explicit.
-Preview-only source change on branch: `mc_v3/site/me.js` commit `6c39edb` updates the shared menu to show `Profile: <name>`/`Profile: Guest` and open the existing picker in-place; `scripts/test-tag-challenge.mjs` commit `3e397df` adds static regression assertions. Current branch head `c49d00d`. GitHub returned no workflow runs or commit statuses for that head. Shell checkout attempt failed because the environment's GitHub TLS certificate chain is self-signed; do not disable TLS verification. `node --check` passed for the fetched `me.js` and updated regression file; two focused Node assertions passed. Full project tests/preflight and rendered mobile/desktop verification remain pending. Keep PR #1044 draft. Next: obtain a trusted repository execution path, run preflight/tests, then inspect menu open/close and selected/guest states on HBNF and Local Roots at phone/desktop widths. If passed, continue to signed one-time cross-domain handoff; the old URL fragment still exposes persistent device IDs and must be removed from the accepted design.
+## Remaining gates
+1. Receive and inspect Mac Bridge #413 render/test receipt.
+2. Replace the legacy persistent-device URL fragment with a short-lived one-time cross-domain handoff and test it without production writes.
+3. Make identity/profile status consistently visible on Local Roots and D&U in each site's native style, via PR #512.
+4. Run final realistic desktop/mobile journeys and required project gates.
+5. Only then present for Andrew grading.
