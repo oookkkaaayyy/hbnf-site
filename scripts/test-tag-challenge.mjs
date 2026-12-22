@@ -147,4 +147,7 @@ assert.match(meSource, /data-profile="1"/);
 assert.match(meSource, /function siteButtonState\\(b\\)/);
 assert.match(meSource, /hbms-who/);
 assert.match(meSource, /close\\(\\);profile\\(\\);return/);
+assert.doesNotMatch(meSource, /#hbme=/, "persistent device id must never be carried in a URL");
+assert.match(meSource, /#hblink=/, "cross-site profile transfer must use an opaque short-lived handoff token");
+assert.match(meSource, /arcade\\/handoff/, "shared profile must use the worker handoff endpoint");
 console.log("Tuesday Glow and in-place shared profile regression checks passed.");
