@@ -13,14 +13,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 ### Live now
 - Quick Round tray (focus, menu exclusion, live-board, score/hole entry, basket/tee defaults) released across PRs #871 onward; Cart/edge handles hidden while tray is open.
 - Shared site menu has stable dialog semantics, initial focus, Tab/Shift-Tab containment, opener `aria-expanded`/`aria-controls`, and focus restoration.
-- Arcade UI safeguards stable; rollback: LEDGER_ARCHIVE_20261216.md.
-- Quick Round main-screen scoring #993 (`29af325`), deployed; archive has details.
-- 2026-12-17 07:03 UTC (2026-12-16 PT): PR #1013 merged (`287368a`): 5/6 owner-reported home bugs fixed (me.js/holemap.js/holemap.css). Full detail: LEDGER_ARCHIVE_20261216.md. Rollback below.
-- 2026-12-15 18:24 PT: PR #1002 (`2e5a394`) fixes the Glow home map default to the signed-in player's own team hole via `glowHole(rows)` in `mc_v3/site/me.js`.
-- 2026-12-15 PT: wrong basket labels root-caused and fixed (single-match guard, `69544aa3`). Full detail: LEDGER_ARCHIVE_20261216.md.
-- 2026-12-15 PT: PR #1005 merged (`38cc867`), live Glow score-slot feed + pull safety, deployed. Full detail: LEDGER_ARCHIVE_20261216.md.
-- 2026-12-17 00:26 UTC: PR #1007 merged (`315ece9`), tag confirmation (`#tags` organizer tray), deployed as hbnf-arcade `050828e3-e10e-4016-bc8c-f76ad1b3b1cb`; owner device check pending. Full detail: LEDGER_ARCHIVE_20261216.md.
-- 2026-12-17 PT: PR #1011 merged (`cab3cdc`), mobile tap race fix, deployed as hbnf-arcade `acbc93ec-a822-45c2-9e96-a1a74b0eff1e`. Full detail: LEDGER_ARCHIVE_20261216.md.
+- Arcade UI safeguards, Quick Round main-screen scoring #993, PR #1013 (5/6 home bugs), #1002 (Glow home map default), basket-label fix, PR #1005 (Glow score-slot feed), PR #1007 (tag confirmation), PR #1011 (mobile tap race): merged and deployed, superseded by the current live Version (Rollbacks below). Full detail: LEDGER_ARCHIVE_20261216.md, LEDGER_ARCHIVE_20261221.md.
 - 2026-12-18/19 PT: Map/team gate (`!!x.eventId`) was wrong; PR #1020 builds it from holedata.js's HBD.L instead, no GPS needed. 13/15 untracked rounds fixed, live-verified. Detail: SESSION_LOG.
 - 2026-12-19 PT: Phase 2 Opal pull model: live on the real Opal's cron now (fixed DNS self-loop + binary-HTTPS mangling found on real hardware). Detail: SESSION_LOG, continue/hbnf-mac-dependency-removal-20261218.md.
 ### Open
@@ -30,11 +23,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Expert-recommendation program active across HBNF/LR/D&U; owner grading/device matrix separate (BACKLOG).
 - Route: PASS.
 ### Rollbacks
-- Quick Round/unified-ops: live Version `76992694-04a4-4c2b-a920-9e88a511c4a5`; rollback `70839393-9939-46af-a387-5ddd22f20023` (`npx wrangler rollback 70839393-9939-46af-a387-5ddd22f20023 --name hbnf-arcade`).
-- Tag confirmation: live Version `050828e3-e10e-4016-bc8c-f76ad1b3b1cb`; rollback `9567b91e-c9d5-471e-b464-981ae892ae67` (`npx wrangler rollback 9567b91e-c9d5-471e-b464-981ae892ae67 --name hbnf-arcade`).
-- Glow payout: live Version `6fab6b14-f3e7-41fd-9139-a9b5fc9e394c`; rollback `2546932a-c40b-4798-901e-43e5b5d853a5` (`npx wrangler rollback 2546932a-c40b-4798-901e-43e5b5d853a5 --name hbnf-arcade`); SQL rollback `mc_v3/sql/glow_payout_live_20261216_rollback.sql` drops `hbnf_glow_payout_v1`.
-- Tap-scroll fix: live Version `acbc93ec-a822-45c2-9e96-a1a74b0eff1e`; rollback `d5f07a84-c832-4628-aff0-97d6bc42e5f4` (`npx wrangler rollback d5f07a84-c832-4628-aff0-97d6bc42e5f4 --name hbnf-arcade`).
-- 5-of-6 UI bugs fix: live Version `b7df8bae-3cd0-4031-9e75-9130d550e52f`; rollback `86e1d2c2-784a-4328-8680-49926d586cb8` (`npx wrangler rollback 86e1d2c2-784a-4328-8680-49926d586cb8 --name hbnf-arcade`).
+- 5-of-6 UI bugs fix (current live hbnf-arcade deploy): live Version `b7df8bae-3cd0-4031-9e75-9130d550e52f`; rollback `86e1d2c2-784a-4328-8680-49926d586cb8` (`npx wrangler rollback 86e1d2c2-784a-4328-8680-49926d586cb8 --name hbnf-arcade`).
 - HBNF release rollback chain is recorded in INVENTORY and the relevant PR entries in DECISIONS/SESSION_LOG. Do not deploy from stored `worker/live` copies.
 
 ## 2. Local Roots
