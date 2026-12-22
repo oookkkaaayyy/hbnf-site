@@ -1,5 +1,5 @@
 # Continuation: usage automation (all projects, Claude and ChatGPT)
-Updated: 2026-12-21 17:40 PT
+Updated: 2026-12-21 17:30 PT
 
 ## State
 Goal (Andrew): minimum usage on both platforms, no recurring AI, no manual steps for him, any chat can resume. Andrew approved the ChatGPT-side changes and the daily Mac job 2026-12-21 16:48 PT.
@@ -25,5 +25,6 @@ Goal (Andrew): minimum usage on both platforms, no recurring AI, no manual steps
 - ctx.mjs always expands toward max_pack_chars; cutting source text alone won't shrink a pack unless max_pack_chars drops too.
 
 ## Next step
-- Baseline: 372 Mac receipts Dec 15-21, 46 not successful. Compare with `node scripts/mac.mjs stats 7` after a week.
-- Archive old hbnf LEDGER history, lower max_pack_chars, re-verify all 5 lanes.
+- Building is finished. Do not add more usage tooling without measured need. Resume project work.
+- Packs are 8 to 14% smaller with every owner rule whole (handoffs/USAGE_AUTOMATION_PACK_SHRINK.md). Reusable Mac scripts ran on the Mac (bridge #396).
+- After a week of normal use: `node scripts/mac.mjs stats 7` against the Dec 15 to 21 baseline (372 receipts, 46 not successful).
