@@ -6,3 +6,11 @@ Mac Bridge tasks/hbnf-profile-review-1044-20261221{c,d,e,f,g,h}.sh; issues #413,
 Public handoff: 60s AES-GCM token bound to destination origin, existing PUSH_SECRET, no added storage. Stateless/replayable within expiry, NOT single-use; review device ID exposure on redemption and authorization before release. Cart LAN fragment separate; preserve Cart. Same-origin HBNF GET fallback added.
 #418/419 stale heads; #421 harness routing could load production JS; #422 regex and Python template modulo errors, space-path layout and Playwright resolution. #423 superseded after literal JS newline and second modulo corrections. #425 corrected harness, Mac resumed after owner kickstart. Earlier build/validation/UDisc/browser setup passed at older head only. Final syntax and template checks passed; final full test status unknown.
 Next: recover compact #425 logs from existing /tmp/hbnf-profile-pr1044-g (verify path from task h); do not rerun completed tests. Inspect 24 PNGs and JSON. Fix demonstrated failures, assess identity security/persistence and cross-site journey, run only missing gates. Record results, present for Andrew acceptance. Both PRs draft; no merge (auto-publishes), production writes/auth changes, external messages, costs. No running job confirmed. No TechDisc scope.
+
+## 2026-12-21 continuation (after bridge receipt hbnf-pr1044-logs-20261221a, issue #429 comment 7936477531)
+- Failing gates from receipt: tag (test-tag-challenge.mjs regex literals double-escaped, so roundTagNudge() never matched); layout (.hbms-who 8px overflow of .hbms-b.pill.hbms-id on ipad-mini in 4 arcade pages); preflight (records: LEDGER, SESSION_LOG, index, append-only, caps; context packs: owner text, continuation records, size budget).
+- Fixed: scripts/test-tag-challenge.mjs regex escapes (30 instances). Tag test passes locally in the container.
+- Fixed: mc_v3/site/me.js CSS only, added `.hbms-b.hbms-id .hbms-who{max-width:100%}` so the name fits its button. Not yet verified by the layout gate on the Mac.
+- Not yet done: full preflight.log and layout.log items named from the bridge; preflight failures not yet mapped to specific files.
+- Still draft. No merge, production write, auth change, external message or cost.
+
