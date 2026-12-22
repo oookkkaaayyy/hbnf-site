@@ -151,5 +151,5 @@ const carrySource = meSource.match(/function carry\\(e\\)[\\s\\S]*?window\\.addE
 assert.ok(carrySource, "public cross-site profile carry handler must exist");
 assert.doesNotMatch(carrySource, /#hbme=/, "public cross-site navigation must not expose the persistent device id");
 assert.match(carrySource, /#hblink=/, "public cross-site profile transfer must use an opaque short-lived handoff token");
-assert.match(carrySource, /arcade\\/handoff/, "shared profile must use the worker handoff endpoint");
+assert.ok(carrySource.includes("arcade/handoff"), "shared profile must use the worker handoff endpoint");
 console.log("Tuesday Glow and in-place shared profile regression checks passed.");
