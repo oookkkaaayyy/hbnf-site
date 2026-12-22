@@ -1241,3 +1241,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-21 17:57 PT | Claude | hbnf | Recorded autonomous worker goal, approval and build order | next: continue/autonomous-worker.md item 1
 2026-12-21 17:58 PT | Claude | hbnf | Recorded approval of hourly ChatGPT wake-ups as fallback; event-driven preferred
 2026-12-21 18:00 PT | Claude | hbnf | Recorded script approver as the core of the autonomous worker
+2026-12-21 18:07 PT | Claude | hbnf | Autonomous worker built and tested off the Mac, not installed | evidence: hbnf-mac-bridge proposal/autonomous-worker | next: Andrew approves the install
