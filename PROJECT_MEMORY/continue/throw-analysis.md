@@ -13,10 +13,10 @@ Private cached 16-row association, filtered to 13 owner-confirmed Andrew rows af
 - Event timing: no verified synchronized capture/release reference.
 - TechDisc agreement: no agreement test; spin/nose/hyzer/launch/wobble untested. Speed correlation is not agreement.
 - Cross-player performance: unvalidated; current private association is Andrew-only.
-The Waterloo abstracts report a nine-participant study but link no frame-level data. The MIT-licensed repository tree was checked; it contains demos, code and a report, with no raw pose/mocap GT exposed there. #351/#352 found no verified raw-trial-to-image mapping. Do not infer action labels from filenames. Six AP3D overlays are figure skating and excluded from disc-golf claims; corrected #359 metric results remain a separate 2D benchmark.
+Checked UW abstract and MIT repository tree: neither exposes frame-level pose GT; #351/#352 found no verified raw-trial/image link. Do not infer action labels from filenames. Six AP3D overlays are figure skating and excluded from disc-golf claims; corrected #359 metric results remain a separate 2D benchmark.
 ## Artifacts / receipts
 - Existing-video contact sheet and sampled times: owner-only Drive folder https://drive.google.com/drive/folders/1XqPf3kdf-jQ0h79dNAfumsk8W1Qe5OD3; #385 receipt; video copy #387. No download or inference.
 - Pairing/correlation details: private Mac Bridge PR #383.
 - AP3D evidence/limits: V3 #359, #367; mapping audit #351/#352.
 ## Open
-Build a defensible multi-player dataset and independent labels. Available footage can support exploratory visibility/phase review only. Do not claim 2D/3D/action/timing/metric agreement from it. Any validation report must stratify results by player, clip, view and component and preserve visibility/abstention counts.
+Build a multi-player dataset with independent labels. Actual footage supports exploratory visibility/phase review only, not accuracy or agreement claims. Stratify by player, clip, view and component; preserve visibility/abstention counts.
