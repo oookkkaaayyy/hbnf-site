@@ -256,7 +256,7 @@ function ico(k){var d={menu:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"
  return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+d+'</svg>'}
 var IK=[['stats','tags','layout','arcade','profile'],['events','weather','dye']];
 /* one compact menu on every site: each family is a name row over a strip of its places */
-function menu(){return '<nav class="hbms-groups">'+GROUPS.map(function(g,i){return '<div class="hbms-g"><div class="hbms-h">'+link(g[0],'hbms-p')+(i?'':'<button type="button" class="hbmp-x" aria-label="Close">×</button>')+'</div><div class="hbms-k">'+g[1].map(function(x,j){return '<a href="'+x[1]+'"'+(here(x[1])?' aria-current="page"':'')+'>'+ico(IK[i][j])+'<span>'+esc(x[0])+'</span></a>'}).join('')+'</div></div>'}).join('')+'</nav>'}
+function menu(){return '<nav class="hbms-groups">'+GROUPS.map(function(g,i){return '<div class="hbms-g"><div class="hbms-h">'+link(g[0],'hbms-p')+(i?'':'<button type="button" class="hbmp-x" aria-label="Close">×</button>')+'</div><div class="hbms-k">'+g[1].map(function(x,j){var label=x[1].indexOf('player-account.html')>=0?(NAME?'Profile: '+NAME:guest?'Profile: Guest':'Player profile'):x[0];return '<a href="'+x[1]+'"'+(here(x[1])?' aria-current="page"':'')+'>'+ico(IK[i][j])+'<span>'+esc(label)+'</span></a>'}).join('')+'</div></div>'}).join('')+'</nav>'}
 /* Tags: the organizer's in-round fix, reached the same discreet way as any other site -- the existing
    Tags menu link / nav button, nothing new added to the public page. Shows every real participant of
    tonight's round with their confirm status, and a one-tap number or "no tag" fix for whoever is wrong. */
@@ -320,7 +320,7 @@ function sites(from){pstyle();var o=document.createElement('div');o.id='hb-site-
  o.innerHTML='<div class="hbmp-box">'+menu()+'</div>';
  function key(e){if(e.key==='Escape'){e.preventDefault();close();return}if(e.key!=='Tab')return;var f=Array.prototype.slice.call(o.querySelectorAll('a,button,[tabindex]:not([tabindex="-1"])')).filter(function(x){return !x.disabled&&x.offsetParent!==null});if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
  function close(){document.removeEventListener('keydown',key);if(o.parentNode)o.parentNode.removeChild(o);if(from){from.setAttribute('aria-expanded','false');if(from.focus)from.focus()}}
- o.onclick=function(e){if(e.target===o||(e.target.closest&&e.target.closest('.hbmp-x,a')))setTimeout(close,0)};
+ o.onclick=function(e){var a=e.target.closest&&e.target.closest('a[href*="player-account.html"]');if(a){e.preventDefault();close();pick();return}if(e.target===o||(e.target.closest&&e.target.closest('.hbmp-x,a')))setTimeout(close,0)};
  document.addEventListener('keydown',key);document.body.appendChild(o);if(from)from.setAttribute('aria-expanded','true');var initial=o.querySelector('a,button');if(initial)initial.focus();
  /* drops from the button that opened it */
  var box=o.firstChild,at=from&&from.getBoundingClientRect?from:document.querySelector('.hbms-b'),r=at&&at.getBoundingClientRect(),W=o.clientWidth,H=o.clientHeight,w=box.offsetWidth,h=box.offsetHeight;
