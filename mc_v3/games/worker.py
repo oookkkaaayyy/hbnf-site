@@ -16,6 +16,11 @@ const SB='https://phcpbvuqibyarpfrftgx.supabase.co',SK='sb_publishable_jc_iBS62k
 const OKPUSH=/^https:\\/\\/(web\\.push\\.apple\\.com|fcm\\.googleapis\\.com|updates\\.push\\.services\\.mozilla\\.com|[a-z0-9-]+\\.notify\\.windows\\.com)\\//;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
 const txt=s=>b64(new TextEncoder().encode(s));
+const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%%4)%%4)),c=>c.charCodeAt(0));
+const HBFAM=/^https:\\/\\/((?:[a-z0-9-]+\\.)?hbnightflyers\\.com|(?:www\\.)?(?:localrootsdg|dyedandunattached)\\.com)$/;
+async function hbkey(env){const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hbnf-profile-handoff-v1|'+env.PUSH_SECRET));return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt','decrypt'])}
+async function hbseal(env,o,d){const iv=crypto.getRandomValues(new Uint8Array(12)),p=new TextEncoder().encode(JSON.stringify({v:1,o:o,d:d,e:Date.now()+60000})),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},await hbkey(env),p)),all=new Uint8Array(iv.length+ct.length);all.set(iv);all.set(ct,iv.length);return b64(all)}
+async function hbopen(env,t){try{const all=ub64(t);if(all.length<29)return null;const iv=all.slice(0,12),ct=all.slice(12),raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},await hbkey(env),ct),j=JSON.parse(new TextDecoder().decode(raw));return j&&j.v===1&&j.e>Date.now()&&HBFAM.test(j.o||'')&&/^[A-Za-z0-9_-]{8,40}$/.test(j.d||'')?j:null}catch(e){return null}}
 async function take(env,gone){const r=await fetch(SB+'/rest/v1/rpc/arcade_push_take',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_secret:env.PUSH_SECRET,p_gone:gone||null})});return r.json()}
 async function kick(env){const j=await take(env);if(!j.ok||!j.to.length)return;
  const key=await crypto.subtle.importKey('jwk',JSON.parse(env.VAPID_JWK),{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
@@ -35,7 +40,7 @@ export default{async fetch(req,env,ctx){const u=new URL(req.url);let p=u.pathnam
  if(!sub&&!pre)return fetch(req);
  if(sub&&!pre&&p!=='/'&&p!=='/me.js'&&!/^\\/(apple-touch-icon[a-z-]*\\.png|favicon\\.(ico|png)|sw\\.js|manifest\\.webmanifest)$/.test(p))return Response.redirect('https://hbnightflyers.com'+p+u.search,302);
  p=(pre?p.slice(8):sub?p.slice(1):'')||'index.html';
- if(!sub&&H==='hbnightflyers.com'&&p!=='id'&&p!=='me.js'){const h=new Headers({location:'https://arcade.hbnightflyers.com/'+(p==='index.html'?'':'arcade/'+p)+u.search,'cache-control':'no-store'});return new Response(null,{status:301,headers:c?jar(h,c):h})}
+ if(!sub&&H==='hbnightflyers.com'&&p!=='id'&&p!=='handoff'&&p!=='me.js'){const h=new Headers({location:'https://arcade.hbnightflyers.com/'+(p==='index.html'?'':'arcade/'+p)+u.search,'cache-control':'no-store'});return new Response(null,{status:301,headers:c?jar(h,c):h})}
  if(p==='id'){ // server-set cookie: the anonymous device id, so Safari keeps it
   if(req.method!=='POST')return new Response('',{status:405});
   const o=req.headers.get('origin');const fam=/^https:\\/\\/([a-z-]+\\.)?hbnightflyers\\.com$/.test(o||'');if(o&&o!==u.origin&&!fam)return new Response('',{status:403});
@@ -43,6 +48,13 @@ export default{async fetch(req,env,ctx){const u=new URL(req.url);let p=u.pathnam
   const b=(await req.text()).slice(0,64);const d=(!u.searchParams.has('reset')&&c)||(ok(b)?b:crypto.randomUUID().replace(/-/g,'').slice(0,24));
   const h=new Headers({'content-type':'application/json','cache-control':'no-store'});if(o&&o!==u.origin){h.set('access-control-allow-origin',o);h.set('access-control-allow-credentials','true');h.set('vary','origin')}
   return new Response(JSON.stringify({d}),{headers:jar(h,d)})}
+ if(p==='handoff'){
+  const o=req.headers.get('origin')||((/(^|\\.)hbnightflyers\\.com$/.test(H))?u.origin:''),ok=s=>/^[A-Za-z0-9_-]{8,40}$/.test(s||''),cors=()=>{const h=new Headers({'content-type':'application/json','cache-control':'no-store','vary':'origin'});if(HBFAM.test(o)){h.set('access-control-allow-origin',o);h.set('access-control-allow-credentials','true');h.set('access-control-allow-methods','GET,POST,OPTIONS');h.set('access-control-allow-headers','content-type')}return h};
+  if(req.method==='OPTIONS')return HBFAM.test(o)?new Response(null,{status:204,headers:cors()}):new Response('',{status:403});
+  if(!HBFAM.test(o)||!env.PUSH_SECRET)return new Response('',{status:403});
+  if(req.method==='POST'){let j={};try{j=await req.json()}catch(e){}const target=String(j.origin||''),fromHb=/(^|\\.)hbnightflyers\\.com$/.test(new URL(o).hostname),d=fromHb?(c||(ok(j.device)?j.device:null)):(ok(j.device)?j.device:null);if(!d||!HBFAM.test(target))return new Response('',{status:400,headers:cors()});const t=await hbseal(env,target,d);return new Response(JSON.stringify({t:t,expires_in:60}),{headers:cors()})}
+  if(req.method==='GET'){const j=await hbopen(env,String(u.searchParams.get('t')||''));if(!j||j.o!==o)return new Response('',{status:400,headers:cors()});return new Response(JSON.stringify({d:j.d}),{headers:cors()})}
+  return new Response('',{status:405,headers:cors()})}
  const ic={'apple-touch-icon.png':I[0],'apple-touch-icon-precomposed.png':I[0],'favicon.ico':I[1],'favicon.png':I[1]}[p];if(ic)return new Response(Uint8Array.from(atob(ic),c=>c.charCodeAt(0)),{headers:{'content-type':'image/png','cache-control':'public, max-age=86400'}});
  const t=F[p];if(t===undefined)return new Response('Not found',{status:404});
  return new Response(t,{headers:{'content-type':T[p.split('.').pop()]+'; charset=utf-8','cache-control':u.searchParams.get('v')===V?'public, max-age=31536000, immutable':'no-cache','x-content-type-options':'nosniff','referrer-policy':'same-origin'}})}};

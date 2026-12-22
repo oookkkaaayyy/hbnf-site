@@ -10,7 +10,7 @@ for no real reason tied to (1).
 
 ## Phase 1 — shipped 2026-12-18
 `.github/workflows/mc-relay-publish.yml`: on every push to `main` touching
-`mc_v3/site/**` (excluding `index.html`/`index.pub.html`/`index.relay.html`
+`mc_v3/site/**` (except `index.html`/`index.pub.html`/`index.relay.html`
 and `mc_v3/site/opal/**`), CI runs the exact relay-publish loop from
 `publish.sh` (same `build_remote.py` + `curl -X POST .../admin/put` calls)
 with no Opal/Mac involved. Covers all of `stats/*.js`, `dash.js`, `cart.js`,

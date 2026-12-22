@@ -15,7 +15,7 @@
     "guard:layout": "node scripts/layout_guard/guard.mjs",
     "guard:layout:full": "node scripts/layout_guard/guard.mjs --full",
     "guard:mc": "node scripts/layout_guard/guard.mjs --site mc",
-    "check": "npm run validate && npm run test:tag-challenge && npm run test:udisc-worker && npm run guard:layout && npm run build",
+    "check": "npm run validate && npm run test:tag-challenge && npm run test:profile-handoff && npm run test:udisc-worker && npm run guard:layout && npm run build",
     "preflight": "node scripts/preflight.mjs",
     "ctx": "node scripts/ctx.mjs",
     "deploy:arcade": "bash scripts/deploy/arcade.sh",
@@ -23,7 +23,8 @@
     "deploy:preview": "npm run check && wrangler versions upload",
     "deploy:production": "npm run check && wrangler deploy",
     "hooks:install": "chmod +x .githooks/pre-push && git config core.hooksPath .githooks",
-    "postinstall": "chmod +x .githooks/pre-push 2>/dev/null; git config core.hooksPath .githooks || true"
+    "postinstall": "chmod +x .githooks/pre-push 2>/dev/null; git config core.hooksPath .githooks || true",
+    "test:profile-handoff": "node scripts/test-profile-handoff.mjs"
   },
   "devDependencies": {
     "playwright": "^1.66.0",
