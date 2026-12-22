@@ -42,5 +42,5 @@ try{
   if(a.includes('--no-merge')){console.log(`READY: ${repo} PR #${pr.number}, checks green, not merged`);process.exit(0)}
   const r=api(`repos/${repo}/pulls/${pr.number}/merge`,'-X','PUT','-f','merge_method=squash','-f','sha='+sha);
   console.log(`SHIPPED: ${repo} PR #${pr.number} merged as ${r.sha.slice(0,7)}`);
-  spawnSync('gh',['api','-X','DELETE',`repos/${repo}/git/refs/heads/${branch}`]);
+  spawnSync('git',['push','-q','origin','--delete',branch]);
 }catch(e){die(e.message)}
