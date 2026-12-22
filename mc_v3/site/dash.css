@@ -52,7 +52,7 @@
 /* v73 portrait tablet in a browser (768x924, 744x1010): sliders put title+value beside the track so the whole dashboard fits without scrolling */
 @media (orientation:portrait) and (min-width:700px){
  .dash .slc{flex-direction:row;align-items:center}
- .dash .slc .hd{flex:none;width:6.6em;margin:0 .9em 0 0;flex-direction:row!important;flex-wrap:nowrap!important;align-items:baseline!important;justify-content:flex-start!important;gap:.45em!important;white-space:nowrap}
+ .dash .slc .hd{flex:none;width:6.6em;margin:0 .9em 0 0;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;gap:.45em;white-space:nowrap}
  .dash .slc .sl{flex:1;min-width:0;min-height:var(--tap)}
  .dash .slc .hd output{font-size:1em}
 }
