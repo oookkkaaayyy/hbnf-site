@@ -521,3 +521,7 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 ## 2026-12-21 PT | Shared profile must follow a proven standard
 - Andrew clarified that the existing device/name picker is unreliable: the selected name often has to be chosen again, most site pages do not visibly show the selected player, and there is no consistent user-managed profile. Do not treat its existing device mechanism as an accepted foundation.
 - Andrew requires adopting a widely used, real-world-vetted account/profile pattern and adapting it to HBNF, Local Roots and D&U, with as little custom code and ongoing maintenance as possible. The goal is one persistent player identity, a visible and consistent account/profile control, and a user-manageable profile. Do not reinvent authentication or profile-management mechanisms. | Andrew
+
+
+## 2026-12-21 PT | Inline, site-native profile access
+- Andrew rejected the standalone HBNF full-page sign-in screen as completely unacceptable. Profile access must not navigate to a separate page: it must open in place as a compact popup/popover or drawer, remain frictionless, and match the established colors, fonts and interaction patterns of each individual site. A visible account/profile control and current identity must be consistently available on every relevant site page. | Andrew
