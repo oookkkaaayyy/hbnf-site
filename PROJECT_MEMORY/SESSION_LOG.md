@@ -1295,3 +1295,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 
 2026-12-22 | Claude | Layout history handoff. Worker hbnf-week-layouts now names holes from table hbnf_hole_names and flags unknown IDs. Labels stored in hbnf_week_layouts for 2026-11-17, 2026-11-24, 2026-12-08, 2026-12-15. Handoff note data/glow/HANDOFF_LAYOUT_HISTORY_2026-12-22.md. Layout Builder History switch NOT done.
 2026-12-22 15:05 PT | Claude | hbnf | Profile popup: visible labels on Name, Tag number, UDisc username (me.js) | evidence: node --check, test:profile-handoff, test:tag-challenge pass | rollback: revert PR
+
+2026-12-22 | Claude | Layout Builder Past layouts switched to live table hbnf_week_layouts (local-roots PR 513 merged, studio.js v94, verified on preview and live: 20 weeks incl. Nov 10, Dec 8, Dec 15). Dec 22 and later weeks appear automatically once on UDisc. Team scores for new weeks still come from static rounds.json (shows Not scored).
