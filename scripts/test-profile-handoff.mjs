@@ -27,6 +27,10 @@ assert.equal(redeem.status, 200);
 assert.deepEqual(await redeem.json(), { d: device });
 assert.equal(redeem.headers.get("access-control-allow-origin"), target);
 
+const sameOriginRedeem = await worker.fetch(new Request("https://hbnightflyers.com/arcade/handoff?t=" + encodeURIComponent(issued.t)), env, { waitUntil() {} });
+assert.equal(sameOriginRedeem.status, 200, "same-origin HBNF redemption must not require an Origin header");
+assert.deepEqual(await sameOriginRedeem.json(), { d: device });
+
 const wrongOrigin = await worker.fetch(new Request("https://hbnightflyers.com/arcade/handoff?t=" + encodeURIComponent(issued.t), {
   headers: { Origin: "https://www.localrootsdg.com" },
 }), env, { waitUntil() {} });
