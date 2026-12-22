@@ -133,7 +133,7 @@ function pstyle(){if(document.getElementById('hbmp-css'))return;var s=document.c
 /* pick({keep:true}) returns the choice without changing the profile (one score on a guest device) */
 function pick(opt){opt=opt||{};if(pop)pop.close();pstyle();
  var o=document.createElement('div');o.className='hbmp'+skin();o.setAttribute('role','dialog');o.setAttribute('aria-label','Player');
- o.innerHTML='<div class="hbmp-box"><div class="hbmp-top"><span>Player</span><button type="button" class="hbmp-x" aria-label="Close">×</button></div><input type="text" maxlength="16" placeholder="Name" aria-label="Name" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"><div class="hbmp-err" role="alert"></div><div class="hbmp-list"></div><button type="button" class="hbmp-g">Guest</button></div>';
+ o.innerHTML='<div class="hbmp-box"><div class="hbmp-top"><span>Player</span><button type="button" class="hbmp-x" aria-label="Close">×</button></div><input type="text" maxlength="16" placeholder="Name" aria-label="Name" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"><div class="hbmp-err" role="alert"></div><div class="hbmp-list"></div><button type="button" class="hbmp-g">Guest</button><div class="hbmp-prof"><div class="hbmp-pl">My profile</div><input type="text" maxlength="40" class="hbmp-disp" placeholder="Display name" aria-label="Display name" autocomplete="off"><input type="text" maxlength="40" class="hbmp-udisc" placeholder="UDisc username" aria-label="UDisc username" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" class="hbmp-save">Save profile</button><div class="hbmp-perr" role="status"></div></div></div>';
  document.body.appendChild(o);
  var i=o.querySelector('input'),l=o.querySelector('.hbmp-list'),err=o.querySelector('.hbmp-err'),all=[],rec=[],MAX=8,valid=/^[A-Za-z0-9][A-Za-z0-9 .'-]{1,15}$/;
  function close(){if(o.parentNode)o.parentNode.removeChild(o);pop=null;nudge()}
@@ -146,6 +146,9 @@ function pick(opt){opt=opt||{};if(pop)pop.close();pstyle();
   m=m.slice(0,MAX);
   l.innerHTML=(!exact&&valid.test(v)?'<button type="button" class="hbmp-add" data-n="'+esc(v)+'">Add '+esc(v)+'</button>':'')+m.map(function(n){return '<button type="button" data-n="'+esc(n)+'"'+(norm(n)===norm(NAME)?' class="on"':'')+'>'+esc(n)+'</button>'}).join('');
   err.textContent=v.length>1&&!exact&&!valid.test(v)?'Letters, numbers, spaces . - \' only':''}
+ var pd=o.querySelector('.hbmp-disp'),pu=o.querySelector('.hbmp-udisc'),ps=o.querySelector('.hbmp-save'),pe=o.querySelector('.hbmp-perr');
+ pd.value=(NAME||'');
+ ps.onclick=function(){pe.textContent='Saving...';device(function(d){rpc('arcade_update_profile',{p_device:d,p_display:pd.value,p_udisc:pu.value}).then(function(r){if(r&&r.ok){pe.textContent='Saved';pu.value=r.udisc_name||'';pd.value=r.display_name||pd.value}else{pe.textContent='Could not save: '+((r&&r.error)||'try again')}}).catch(function(){pe.textContent='Could not save: check connection'})})};
  i.oninput=paint;
  i.onkeydown=function(e){if(e.key!=='Enter')return;e.preventDefault();var v=clean(),k=v.toLowerCase(),exact=all.filter(function(n){return n.toLowerCase()===k})[0];if(exact)choose(exact);else if(valid.test(v))choose(v)};
  l.onclick=function(e){var b=e.target.closest?e.target.closest('button'):e.target;if(b&&b.getAttribute('data-n'))choose(b.getAttribute('data-n'))};
