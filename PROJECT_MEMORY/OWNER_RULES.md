@@ -61,6 +61,7 @@ Before doing anything in this project, read from GitHub repo oookkkaaayyy/hbnf-s
 - Arcade: menu button only in the header (no Cart or Round pills); no empty panels; games match their originals in difficulty, progression and scoring and are intuitive on every control surface.
 
 ## Cleanup and speed (Andrew, 2026-12-03, standing)
+- STORAGE ORDER (2026-12-21), every project and platform: Google Drive by default, organized and without duplicates; T7 SSD labeled "Etc" for temporary or necessarily local files; Mac internal disk only if neither works. Code and records stay in GitHub.
 - 2026-12-06, NONNEGOTIABLE: Claude never decides when work happens. No deferring, pausing or proposing "later" or "a fresh session" over usage, hour or job size. Report state and keep working until he says stop.
 - Offer a handoff only when he asks or the transcript forces it, never as a substitute for finishing scoped work.
 - Every run deletes what is truly no longer useful, wherever it lives, and logs it. That means reproducible or held elsewhere, and not a current rollback, secret or only copy. No automated step erases data unless deletion is the intent.

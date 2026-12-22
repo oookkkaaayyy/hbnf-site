@@ -513,3 +513,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-21 PT | Hourly ChatGPT wake-ups allowed as fallback | Andrew accepts hourly scheduled ChatGPT wake-ups if nothing better works, and wants a faster, lower-usage method found first. Supersedes the 2026-12-20 closure of scheduled ChatGPT chats for this purpose.
 
 2026-12-21 PT | Script approves before AI wakes | Andrew: a local script should follow a set procedure to approve ChatGPT's or Claude's recommendation, so work continues without usage. Any AI wake-up uses ChatGPT Instant by default.
+
+2026-12-21 PT | Storage order | Andrew, permanent for every platform and project: Google Drive first (1.5 TB free, keep it organized), the connected T7 SSD labeled Etc second, Mac internal storage last. He also approved installing the autonomous worker.

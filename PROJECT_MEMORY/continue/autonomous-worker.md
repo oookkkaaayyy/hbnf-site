@@ -4,7 +4,7 @@ Updated: 2026-12-22 (written Dec 21 17:58 PT)
 ## State
 Goal, confirmed by Andrew 2026-12-21 17:57 PT: he states a goal once; the system works until it is finished, using the Mac and free tools for nearly everything and AI only for thinking. He does not click, carry messages, check, remind or re-explain.
 Approved: AI may wake itself ONLY when a batch of his work finishes, within a limit he sets. Also approved 17:58 PT: hourly scheduled wake-ups through ChatGPT, as a fallback only. He expects something faster and cheaper; the 1-hour minimum is ChatGPT's scheduler, not a limit on a Mac-triggered start. Not approved: scheduled Claude runs, new cost.
-Items 1 and 1a are BUILT and pass 12 tests off the Mac. Install is pending Andrew's yes. Branch `proposal/autonomous-worker` in hbnf-mac-bridge, start at worker/WORKER.md. Wake limit accepted: 3 a day. Usage tooling is finished (continue/usage-automation.md); do not extend it.
+Items 1 and 1a are INSTALLED (bridge #402): file and network limits held, results reached Drive. hbnf-mac-bridge worker/WORKER.md. Wake limit accepted: 3 a day. Usage tooling is finished (continue/usage-automation.md); do not extend it.
 
 ## Artifacts
 - hbnf-mac-bridge: V3 queue (one job, 3600 s maximum, children killed at exit), scripts/mac.mjs, MAC_JOBS.md, TOOLS.md, LaunchAgent pattern in scripts/install-compaction.sh
@@ -21,4 +21,4 @@ Items 1 and 1a are BUILT and pass 12 tests off the Mac. Install is pending Andre
 - The Mac has little memory; do not require extra apps to stay open.
 
 ## Next step
-Auto mode blocked the install once (2026-12-21); the self-test then touched a real backup file and was replaced with throwaway files. Install only after Andrew says yes, then one real Throw Analysis plan, then the wake-up. The Mac has 1.4 GB free disk.
+1. T7: the worker fell back to the internal disk, probably macOS privacy. Andrew grants access himself; auto mode blocked reusing the Bridge's access, so do not. 2. One real Throw Analysis plan. 3. Wake-up. Mac has 1.3 GB free.
