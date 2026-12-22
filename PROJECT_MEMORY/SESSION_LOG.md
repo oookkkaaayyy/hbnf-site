@@ -1290,3 +1290,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 - 2026-12-22: deployed hbnf-arcade 795e5701; nightly backup installed and tested (8 repos, restore test pass).
 - 2026-12-22: header button shows the name to the left of the menu icon, no box; tag popups prefill the assumed tag number.
 - 2026-12-22: Events/Weather/HBNF/D&U tab bar hidden on Local Roots and D&U; the menu icon replaces it.
+2026-12-22 12:43 PT | Claude | hbnf | Quick Round test: delete check waits for the deleted row to leave history (test-only fix); arcade deploy of #1072 stopped on that flake | evidence: .deploy/logs/arcade-20261222T122409Z | next: merge PR, then arcade.sh --production
