@@ -65,4 +65,3 @@
 @media (max-width:520px){.dash .style .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lst .row .nm b{text-overflow:ellipsis}
 .lst .row .nm small{flex:none;color:var(--muted);font-size:.78em;font-weight:500}
-@media (orientation:portrait) and (min-width:700px) and (max-width:900px) and (max-height:960px){.dash.rnd .card{padding-top:.35em!important;padding-bottom:.35em!important}.dash.rnd{gap:4px!important;row-gap:4px!important}.dash.rnd .slc{min-height:0!important}}
