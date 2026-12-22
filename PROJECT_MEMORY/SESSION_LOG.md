@@ -1244,3 +1244,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-21 18:07 PT | Claude | hbnf | Autonomous worker built and tested off the Mac, not installed | evidence: hbnf-mac-bridge proposal/autonomous-worker | next: Andrew approves the install
 2026-12-21 18:25 PT | Claude | hbnf | Autonomous worker installed; storage order recorded for all lanes | evidence: hbnf-mac-bridge #402 #404 | next: T7 permission, first real plan
 2026-12-21 18:39 PT | Claude | hbnf | Cleared approved rebuildable caches on the Mac internal disk | evidence: hbnf-mac-bridge #406 dry run, #407 result
+2026-12-21 19:02 PT | Claude | hbnf | Autonomous worker live on the T7; first real plan completed without AI | evidence: hbnf-mac-bridge #408 #411 #412

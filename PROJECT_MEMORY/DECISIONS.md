@@ -515,3 +515,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-21 PT | Script approves before AI wakes | Andrew: a local script should follow a set procedure to approve ChatGPT's or Claude's recommendation, so work continues without usage. Any AI wake-up uses ChatGPT Instant by default.
 
 2026-12-21 PT | Storage order | Andrew, permanent for every platform and project: Google Drive first (1.5 TB free, keep it organized), the connected T7 SSD labeled Etc second, Mac internal storage last. He also approved installing the autonomous worker.
+
+2026-12-21 PT | Worker runs under python3.15 | Andrew fully approved it, with steps blocked from Mail, Messages, Photos, Documents, Desktop and saved passwords. He also approved deleting unused things that can be reliably rebuilt.

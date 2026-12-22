@@ -4,7 +4,7 @@ Updated: 2026-12-22 (written Dec 21 17:58 PT)
 ## State
 Goal, confirmed by Andrew 2026-12-21 17:57 PT: he states a goal once; the system works until it is finished, using the Mac and free tools for nearly everything and AI only for thinking. He does not click, carry messages, check, remind or re-explain.
 Approved: AI may wake itself ONLY when a batch of his work finishes, within a limit he sets. Also approved 17:58 PT: hourly scheduled wake-ups through ChatGPT, as a fallback only. He expects something faster and cheaper; the 1-hour minimum is ChatGPT's scheduler, not a limit on a Mac-triggered start. Not approved: scheduled Claude runs, new cost.
-Items 1 and 1a are INSTALLED (bridge #402): file and network limits held, results reached Drive. hbnf-mac-bridge worker/WORKER.md. Wake limit accepted: 3 a day. Usage tooling is finished (continue/usage-automation.md); do not extend it.
+Items 1 and 1a are INSTALLED (bridge #408): limits held, works on the T7, results reach Drive, first real plan ran unattended (#411). Submit with `mac.mjs plan`. hbnf-mac-bridge worker/WORKER.md. Wake limit accepted: 3 a day. Usage tooling is finished (continue/usage-automation.md); do not extend it.
 
 ## Artifacts
 - hbnf-mac-bridge: V3 queue (one job, 3600 s maximum, children killed at exit), scripts/mac.mjs, MAC_JOBS.md, TOOLS.md, LaunchAgent pattern in scripts/install-compaction.sh
@@ -21,4 +21,4 @@ Items 1 and 1a are INSTALLED (bridge #402): file and network limits held, result
 - The Mac has little memory; do not require extra apps to stay open.
 
 ## Next step
-1. T7: Andrew's screenshot shows python3.15 already has Full Disk Access; the worker runs /usr/bin/python3. Switch only on his explicit yes, and block steps from reading Mail, Messages, Photos, Documents, Desktop. 2. One real Throw Analysis plan. 3. Wake-up. Disk cleanup: bridge #407.
+1. Wake-up, 3 a day: confirm Claude Code on the Mac is signed in and usage credits are off, then have it write the next plan. 2. Worker plan throw-clip-screen-20261221b is copying the iCloud clips to the T7. 3. Phrase menu.
