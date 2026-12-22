@@ -34,7 +34,7 @@
   ],
   "owner_rule_chars": 260,
   "ledger_chars": 190,
-  "max_pack_chars": 21000
+  "max_pack_chars": 19500
  },
  "lanes": {
   "hbnf": {
