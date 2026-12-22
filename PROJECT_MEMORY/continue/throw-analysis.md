@@ -17,5 +17,3 @@ Updated: 2026-12-21 PT. Authority: LEDGER section 1, VISION_ROADMAP_20261211.md,
 ## Artifacts
 - Private SSD validation.json and six overlay source files remain unchanged.
 - V3 #359 corrected metrics; #352 association audit; #367 visual copy receipt.
-
-- test-only: dataset X eliminated, off-limits.
