@@ -7,6 +7,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Local Roots/D&U: production domain `localrootsdg.com`; PR #502/#503 live, confirmed propagated past the pre-502/503 bundle.
 - Good Work: separate product; no source or data changes in this pass.
 - Agent startup rules: see START_HERE BOOT block (authoritative). 2026-12-16: ctx.mjs root path decoding fix for volumes with spaces, gate pending.
+- 2026-12-21: zero-AI shipping live: `scripts/ship.mjs`, `Automerge: yes`, self-fitting packs, `main` locked to green PRs. Detail: continue/usage-automation.md.
 
 ## 1. HBNF
 ### Live now
