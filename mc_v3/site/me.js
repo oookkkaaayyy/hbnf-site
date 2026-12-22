@@ -46,7 +46,7 @@ var DEV=null,waiting=[];
 /* Device memory also lives in a site-wide cookie (hbnightflyers.com subdomains), so it survives per-site storage loss. */
 function devCookie(){var m=/(?:^|;\s*)hbnfd=([^;]+)/.exec(document.cookie||'');return m?decodeURIComponent(m[1]):null}
 function setDevCookie(d){if(!web||!d)return;try{document.cookie='hbnfd='+encodeURIComponent(d)+'; Domain=hbnightflyers.com; Path=/; Max-Age=31536000; Secure; SameSite=Lax'}catch(e){}}
-function IDU(){return web&&location.hostname!=='hbnightflyers.com'&&!/^arcade\./.test(location.hostname)?'https://hbnightflyers.com/arcade/id':'/arcade/id'}
+function IDU(){return /(^|\.)(localrootsdg|dyedandunattached)\.com$/.test(location.hostname)?'/arcade/id':web&&location.hostname!=='hbnightflyers.com'&&!/^arcade\./.test(location.hostname)?'https://hbnightflyers.com/arcade/id':'/arcade/id'}function IDL(){return 'https://hbnightflyers.com/arcade/id'}
 function device(cb){if(DEV)return cb(DEV);waiting.push(cb);if(waiting.length>1)return;
  /* An owner device (?me=owner, already used to exclude his own devices from analytics) always
     resolves to the same fixed device id, so his chosen name is the same server record on every
@@ -57,7 +57,7 @@ function device(cb){if(DEV)return cb(DEV);waiting.push(cb);if(waiting.length>1)r
  function done(d){DEV=d||local||newDev();ls('hbnfd',DEV);setDevCookie(DEV);waiting.splice(0).forEach(function(f){f(DEV)})}
  if(!(web||G))return done();
  var t=setTimeout(function(){t=0;done()},2500);
- fetch(IDU(),{method:'POST',credentials:'include',headers:{'Content-Type':'text/plain'},body:local||newDev()}).then(function(r){return r.json()}).then(function(j){if(t){clearTimeout(t);done(j&&j.d)}}).catch(function(){if(t){clearTimeout(t);done()}})}
+ (function(b){var o={method:'POST',credentials:'include',headers:{'Content-Type':'text/plain'},body:b};return fetch(IDU(),o).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){if(IDU()===IDL())throw 0;return fetch(IDL(),o)})})(local||newDev()).then(function(r){return r.json()}).then(function(j){if(t){clearTimeout(t);done(j&&j.d)}}).catch(function(){if(t){clearTimeout(t);done()}})}
 var NAME=null,known=false,live=[],el=null,card=null;
 function norm(s){return String(s||'').replace(/\s+/g,' ').trim().toLowerCase()}
 function xget(){return !!ls('hbme_x')||/(^|;\s*)hbme_x=1/.test(document.cookie||'')}
