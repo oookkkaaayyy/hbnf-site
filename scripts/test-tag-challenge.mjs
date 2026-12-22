@@ -184,3 +184,9 @@ assert.match(claimSql, /reason','tag_taken'/i);
 assert.match(claimSql, /hbnf_set_current_tag_holder_v2/i);
 assert.match(claimSql, /grant execute on function public\.arcade_account_profile_set_tag_v1\(integer,bigint,timestamptz\) to authenticated, service_role/i);
 console.log("Account candidate RPC regression tests passed.");
+
+
+// Regression: shared menu exposes the current player and opens the picker in place.
+assert.match(meSource, /var label=x\[1\]\.indexOf\('player-account\.html'\)>=0\?\(NAME\?'Profile: '\+NAME:guest\?'Profile: Guest':'Player profile'\)/);
+assert.match(meSource, /a\.href\*="player-account\.html"\);if\(a\)\{e\.preventDefault\(\);close\(\);pick\(\);return\}/);
+console.log("Shared menu profile overlay regression checks passed.");
