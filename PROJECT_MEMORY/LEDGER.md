@@ -59,11 +59,8 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - ChatGPT routing verified; details in SESSION_LOG.md.
 
 ## 6. Release evidence
-- Local Roots PR #496: merged; merge SHA `25e3b21d8a79b38fd5f6faa893acf7e7258dc453`; rollback `310625b0.local-roots.pages.dev`.
-- Local Roots PR #498: merged; merge SHA `7785176141a6dfa052718629ca0fa29d24a83c53`; hosted checks passed and live browser readback at `https://localrootsdg.com/hbnf-holes/studio/` showed Quick Round Build holes / Enter scores controls, an accessible reorder handle, hole-numbered reference labels, and the empty-score guard. The prior Pages deployment is the rollback target. Owner-device acceptance remains separate.
-- Local Roots PR #499: merged; merge SHA `05c9111971d2ef172d41f12bb13a813c4bc35fce`; added touchstart/touchmove/touchend support to the Quick Round left drag handle so hole reorder works on iPhone Safari as well as desktop drag. Hosted Domain tests/web build, Release evidence, and Cloudflare Pages checks passed. Rollback: prior Pages deployment from PR #498.
-- Local Roots PR #500: merged; merge SHA `f13d8fd2929e22c4179c4cadb399e87de39a3e04`; HBNF Stats Live Round now shows `—` for Score age when the round is Waiting with zero live scoring rows instead of exposing a stale backend timestamp. PR #501 then versioned the Stats script URL for delivery reliability.
-- Local Roots PR #501: merged; merge SHA `0a0602f64b9d4120154d1c51eda2c75465dcc007`; `/hbnf-season/page.js?v=2` cache-bust deployed successfully. Live browser readback showed `Waiting`, `Teams 0`, `Score age —`. Rollback: prior Pages deployment associated with PR #500.
+
+- Local Roots PR #496 to #501 release evidence moved to LEDGER_ARCHIVE_2026-12-22_release-evidence.md (2026-12-22, size cap).
 
 ## 7. Priority boundary for Claude
 - Priority A: substantive workflow and functional defects. Priority B (deferred intentionally): broad low-impact spacing/padding/menu-density/cosmetic polish that does not change a substantive workflow; do not spend scarce usage on these until Priority A is fully graded and surplus usage is available. Full dated release/verification trail through 2026-12-15 (Quick Round label corrections #504/#9xx series, route/guard checkpoints) moved to `LEDGER_ARCHIVE_20261216.md`; nothing in it is open.
@@ -91,3 +88,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 - 2026-12-22 | Claude | Layout history switch: Past layouts reads hbnf_week_layouts (local-roots PR 513). Open: team scores for new weeks still static.
 - 2026-12-22 LIVE: hbnf-arcade e7c74c11-d805-4cc6-8299-00e9154f8e51 from ca85fc70 (rollback 423fbbd6-397c-47d6-a8d0-36d93c164da8); profile popup labels live
+
+- 2026-12-22 | Claude | DONE: local-roots PRs 514 to 517; worker save fix (unnamed_holes column); tiebreak reading in hbnf_ingest_round_v1; hbnf_week_summaries RPC; Dec 22 round record and tiebreak. OPEN: per-hole assignable mando and OB (new request, not started).
