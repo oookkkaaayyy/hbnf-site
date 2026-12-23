@@ -89,4 +89,4 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-22 | Claude | Layout history switch: Past layouts reads hbnf_week_layouts (local-roots PR 513). Open: team scores for new weeks still static.
 - 2026-12-22 LIVE: hbnf-arcade e7c74c11-d805-4cc6-8299-00e9154f8e51 from ca85fc70 (rollback 423fbbd6-397c-47d6-a8d0-36d93c164da8); profile popup labels live
 
-- 2026-12-22 | Claude | DONE: local-roots PRs 514 to 517; worker save fix (unnamed_holes column); tiebreak reading in hbnf_ingest_round_v1; hbnf_week_summaries RPC; Dec 22 round record and tiebreak. 2026-12-23 DONE: per-hole assignable mando and OB, local-roots PR 518. OPEN: owner check of print sheet tags and Quick Round buttons.
+- 2026-12-22 | Claude | DONE: local-roots PRs 514 to 517; worker save fix (unnamed_holes column); tiebreak reading in hbnf_ingest_round_v1; hbnf_week_summaries RPC; Dec 22 round record and tiebreak. 2026-12-23 DONE: per-hole assignable mando and OB, local-roots PR 518. Vetted live 2026-12-23: print sheet tags and Quick Round buttons verified.
