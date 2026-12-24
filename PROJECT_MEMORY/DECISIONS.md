@@ -538,3 +538,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 - 2026-12-22 Andrew: the Events/Weather/HBNF/D&U bar must not appear on Local Roots or D&U; the menu icon is the only navigation.
 
 2026-12-24 | throw analysis | Andrew: build the on-cart form analyzer from real expert and coach reviews with video, mapping each expert observation to visual evidence. His TechDisc clips are practice samples only. Public coach videos are usable as foundational truth (no commercial intent). Camera setup is never standardized. No outreach to outside parties. Plan: PROJECT_MEMORY/throw-analysis/PLAN.md.
+
+2026-12-24 | throw analysis | Andrew: AthletePose3D is approved for private use in this project (pose validation reference); no redistribution, no publication of its data.
