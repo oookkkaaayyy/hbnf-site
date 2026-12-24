@@ -1,19 +1,20 @@
 # Continue: throw-analysis (cart lane, mc_v3/throw_analysis)
 
-Updated: 2026-12-21 PT. Authority: LEDGER section 1, VISION_ROADMAP_20261211.md, PHASE_D_THRESHOLD_SOURCING_20261211.md.
+Updated: 2026-12-24 PT. Authority: LEDGER section 1, throw-analysis/PLAN.md, throw-analysis/EXPERT_CORPUS_DIRECTION.md.
 
 ## State
-- Goal: reliable cart-mounted on-course analysis. TechDisc is garage-only; no coaching cutoff or personal reference approved.
-- AthletePose3D license checked for actual use: private noncommercial scientific validation only, no product use or redistribution. Open-4 #1040 merged, no deployment.
-- Corrected V3 #359 reused cached validation.json without download/inference: 76/78 detected (97.44% coverage); conditional error over 76: mean 16.3858px, median 13.1855px, nearest-rank p90 32.004px, max 60.899px. Frame 6 nose/left wrist are missing (confidence 0, pred (0,0)), not coordinate errors. Receipt: https://github.com/oookkkaaayyy/hbnf-mac-bridge/issues/359#issuecomment-7906514528.
-- Visually reviewed all six #357 overlays from owner-only Drive copies: indoor ice rink and figure skater, not disc golf; frames 3/5/6 partly clipped at left. Red Vision and green COCO points show visible limb offsets, but overlays do not establish each cause. Drive folder: https://drive.google.com/drive/folders/11HLSd2cLCfTEyWR7ega9nFA8SFoybzYC; copy receipt #367.
-- #351/#352 verified numeric COCO names with no action/trial key or raw-trial association. A primary-source search found: (a) 2026 University of Waterloo research abstracts describe nine disc-golf backhand participants but offer no data link; (b) an open MIT-licensed repo describes one participant and ~60 throws, but its tree contains videos, code and report, not raw marker/pose ground truth. Neither currently supplies usable frame-level labels for validating video pose estimates. Sources: https://uwaterloo.ca/biomedical-engineering/events/biomedical-engineering-research-day-2026 ; https://github.com/AndreasBjortoft/disc-golf-throw-prediction.
-- No rotational disc-golf validation is yet proven. Do not label a motion based on filename, use figure-skating images as a disc-golf proxy, or claim 3D accuracy.
+- Direction (Andrew 2026-12-24, binding): knowledge comes from real expert/coach reviews with video, each observation mapped to visual evidence. TechDisc clips are practice samples only. Camera is never standardized. Public coach content is usable as foundational truth, non-commercial. No outside contact.
+- Goal: the most useful on-cart form analyzer. Plan v2 in throw-analysis/PLAN.md (phases 0 to 4, leave-one-coach-out evaluation).
+- Pose: corrected V3 #359 reused cached validation.json: 76/78 detected, median 13.19px, p90 32.0px, max 60.9px. Its six overlays were figure skating, so no disc-golf rotational validation exists. No 3D accuracy claim.
+- AthletePose3D licence: private noncommercial validation only. Open-4 #1040 merged, no deployment.
+- Corpus: 496 candidate videos found by search (Drive MacBridgeArtifacts/expert-corpus/discovery). 8 of 10 seed links verified (2 returned 403). Seeds and v0 timestamped notes in throw-analysis/expert_corpus/.
 
 ## Open / constraints
-- Obtain verified frame-to-motion ground truth access before benchmarking rotational disc-golf pose. Author contact requires owner authorization; no message sent.
-- Cross-player/on-course validation and numeric coaching cutoffs remain open. No dataset download, inference, redistribution, deployment or product claim.
+- Phase 0 census: harvest captions and metadata, count throwers, throws, features; set targets; record in DECISIONS.
+- Clean T7 tmp-discovery after verified Drive upload.
+- Author contact (Waterloo abstracts, MIT-licensed disc-golf repo) is outside the no-outreach rule; not sent.
+- Do not label a motion from a filename or use figure-skating images as a proxy.
 
 ## Artifacts
-- Private SSD validation.json and six overlay source files remain unchanged.
-- V3 #359 corrected metrics; #352 association audit; #367 visual copy receipt.
+- throw-analysis/PLAN.md, EXPERT_CORPUS_DIRECTION.md, expert_corpus/seed_sources.json, expert_corpus/timestamped_udisc_v0.json.
+- Mac Bridge tasks: expert-corpus-discover-20261224-c4, throw-foundation-audit-20261224-e1 (receipts #540, #541).
