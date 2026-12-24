@@ -1,0 +1,93 @@
+{
+  "_status": "DISCOVERY LEADS ONLY. Not yet verified against video. Each source needs its video, a transcript or timestamped notes, and a licence/terms check before use. Claims are paraphrased from the published article text.",
+  "_direction": "Source of knowledge = expert feedback with corresponding video. TechDisc clips are samples only.",
+  "sources": [
+    {
+      "id": "udisc-forehand-5-videos",
+      "url": "https://udisc.com/blog/post/5-great-videos-how-to-forehandsidearm-in-disc-golf",
+      "type": "curated video list with timestamps",
+      "tier": "A",
+      "throw": "forehand",
+      "timestamps_known": true,
+      "notes": "Lists timestamped points per video (for example a 4:33 to 5:05 segment on why forehand may be harder on the body). Videos are linked from the article."
+    },
+    {
+      "id": "udisc-backhand-5-videos-overthrow",
+      "url": "https://udisc.com/blog/post/5-great-videos-how-to-throw-backhand-in-disc-golf",
+      "type": "curated video list with timestamps",
+      "tier": "A",
+      "throw": "backhand",
+      "timestamps_known": true,
+      "expert": "Overthrow Disc Golf (Josh)",
+      "claims": ["disc should stay in front of the chest through the throw (0:48 to 0:55)", "drill explanation with timestamps (4:58 to 5:30)"],
+      "feature_tags": ["disc_path", "chest_line"]
+    },
+    {
+      "id": "ultiworld-backhand-breakdown-2017",
+      "url": "https://discgolf.ultiworld.com/2017/03/28/tuesday-tips-breaking-backhand/",
+      "type": "written coach breakdown",
+      "tier": "A",
+      "throw": "backhand",
+      "timestamps_known": false,
+      "claims": ["launch point is where the disc is furthest back before the pull-through", "plant foot should land at the peak of the reach-back with weight mostly on the back leg, then shift forward and rotate on the plant foot"],
+      "feature_tags": ["launch_point", "plant_foot", "weight_transfer", "reach_back"]
+    },
+    {
+      "id": "ultiworld-video-killed-star-2021",
+      "url": "https://discgolf.ultiworld.com/2021/08/17/tuesday-tips-video-killed-the-disc-golf-star/",
+      "type": "written coach commentary",
+      "tier": "A",
+      "throw": "general",
+      "timestamps_known": false,
+      "claims": ["big basic problems to look for on video: rounding, spinning out, and not shifting weight to the front foot"],
+      "feature_tags": ["rounding", "spin_out", "weight_transfer"]
+    },
+    {
+      "id": "dgcoursereview-forehand-sore-side",
+      "url": "https://dgcoursereview.com/threads/forehand-and-sore-side.123445/page-2",
+      "type": "forum analysis (frame-level observations)",
+      "tier": "C",
+      "throw": "forehand",
+      "timestamps_known": false,
+      "claims": ["plant-foot angle varies across players (roughly straight at target to about 45 degrees)", "back knee should stay behind the ankle to brace through the hip", "mass should be behind the front foot and disc at release"],
+      "feature_tags": ["plant_angle", "knee_bracing", "mass_position"],
+      "notes": "Forum posts; use only as weak support until confirmed by a higher-tier source."
+    },
+    {
+      "id": "discountdiscgolf-backhand-mechanics",
+      "url": "https://discountdiscgolf.com/disc-golf-backhand-throw-mechanics/",
+      "type": "retailer guide",
+      "tier": "B",
+      "throw": "backhand",
+      "timestamps_known": false,
+      "claims": ["a wide, rounded reach-back leads to rounding, which causes timing and release problems", "plant foot should land as reach-back peaks"],
+      "feature_tags": ["rounding", "reach_back", "plant_foot"]
+    },
+    {
+      "id": "innova-sexton-forehand",
+      "url": "https://www.innovadiscs.com/tips/how-to-throw-forehands-accurately-far-and-without-injury/",
+      "type": "manufacturer coach article with video",
+      "tier": "B",
+      "throw": "forehand",
+      "timestamps_known": false,
+      "expert": "Nate Sexton (Innova)",
+      "claims": ["grip and run-up fundamentals", "active wrist"],
+      "feature_tags": ["grip", "run_up", "wrist_action"]
+    },
+    {
+      "id": "ultiworld-form-shadow-2022",
+      "url": "https://discgolf.ultiworld.com/2022/03/23/creating-the-form-shadow/",
+      "type": "frame-by-frame method",
+      "tier": "B",
+      "throw": "general",
+      "timestamps_known": false,
+      "claims": ["single frame-by-frame images can show subtle form elements that are hard to see in motion"],
+      "feature_tags": ["method_frames"]
+    }
+  ],
+  "still_to_find": [
+    "Dynamic Discs / Danny Lindahl form breakdown video (page found; video not yet linked)",
+    "Paul Ulibarri and Simon Lizotte technique channels (named by Ultiworld; no video links yet)",
+    "Avery Jenkins backhand series via PDGA (node 23105; video page not yet read)"
+  ]
+}
