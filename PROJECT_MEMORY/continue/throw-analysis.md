@@ -7,11 +7,10 @@ Updated: 2026-12-24 PT. Authority: LEDGER section 1, throw-analysis/PLAN.md, thr
 - Goal: the most useful on-cart form analyzer. Plan v2 in throw-analysis/PLAN.md (phases 0 to 4, leave-one-coach-out evaluation).
 - Pose: corrected V3 #359 reused cached validation.json: 76/78 detected, median 13.19px, p90 32.0px, max 60.9px. Its six overlays were figure skating, so no disc-golf rotational validation exists. No 3D accuracy claim.
 - AthletePose3D licence: private noncommercial validation only. Open-4 #1040 merged, no deployment.
-- Corpus: 496 candidate videos found by search (Drive MacBridgeArtifacts/expert-corpus/discovery). 8 of 10 seed links verified (2 returned 403). Seeds and v0 timestamped notes in throw-analysis/expert_corpus/.
+- Corpus (Phase 0 census 2026-12-24, Drive expert-corpus/): 209 videos indexed, 203 captioned, 154 with chapters, 79 channels; 2805 tagged segments (949 with fault cues) over 16 features from 196 videos. Most material: release 125 videos, reach_back 94, run_up 94, elbow 93. Thinnest: chest_path 10, rounding 31. Keyword tagging only, unverified. 67 caption fetches failed, retry pending.
 
 ## Open / constraints
-- Phase 0 census: harvest captions and metadata, count throwers, throws, features; set targets; record in DECISIONS.
-- Clean T7 tmp-discovery after verified Drive upload.
+- Next: retry failed caption fetches; Phase 1 reviewed claim extraction (AI only on condensed segments, cached); Phase 2 pose grounding with AthletePose3D as private validation reference (Andrew approved 2026-12-24).
 - Author contact (Waterloo abstracts, MIT-licensed disc-golf repo) is outside the no-outreach rule; not sent.
 - Do not label a motion from a filename or use figure-skating images as a proxy.
 
