@@ -1,0 +1,154 @@
+{
+  "_status": "v0. Timestamps and paraphrases taken from UDisc's curated lists. NOT yet verified against the videos. Forehand YouTube URLs were built from the article's thumbnail IDs and must be confirmed. Paraphrased; no transcript text.",
+  "_direction": "Expert feedback mapped to corresponding video is the knowledge source. TechDisc clips are samples only.",
+  "videos": [
+    {
+      "id": "overthrow-box-drill",
+      "creator": "Overthrow Disc Golf",
+      "throw": "backhand",
+      "url": "https://www.youtube.com/watch?v=igNPpexLXlo",
+      "url_verified": false,
+      "segments": [
+        {"start": "0:10", "end": "0:45", "tags": ["power_pocket", "arm_extension"], "point": "Box drill: swing with both arms out, then form the power pocket"},
+        {"start": "0:38", "end": "0:41", "tags": ["elbow_loose"], "point": "Keep throwing-arm elbow loose"},
+        {"start": "0:48", "end": "0:55", "tags": ["disc_path", "chest_line"], "point": "Disc stays in front of the chest the whole throw"},
+        {"start": "1:06", "end": "1:12", "tags": ["elbow_forward", "common_fault"], "point": "Common fault: elbow pulled too far forward"}
+      ]
+    },
+    {
+      "id": "overthrow-windwaker-release",
+      "creator": "Overthrow Disc Golf",
+      "throw": "backhand",
+      "url": "https://www.youtube.com/watch?v=y6CXx2joau4",
+      "url_verified": false,
+      "segments": [
+        {"start": "0:37", "end": "0:45", "tags": ["release_point"], "point": "Goal: consistent release point"},
+        {"start": "0:46", "end": "0:55", "tags": ["elbow_extension", "common_fault"], "point": "Elbow can extend too far during the box motion"},
+        {"start": "0:56", "end": "1:12", "tags": ["elbow_forward", "release_timing"], "point": "Elbow too far forward sends the disc off line"},
+        {"start": "2:50", "end": "3:09", "tags": ["release_point", "audio_cue"], "point": "Cue: hear the air at the proper release point"},
+        {"start": "3:41", "end": "4:00", "tags": ["release_point", "effort"], "point": "Player may feel they need to actively stop the elbow to reach release point"}
+      ]
+    },
+    {
+      "id": "overthrow-nose-down",
+      "creator": "Overthrow Disc Golf",
+      "throw": "backhand",
+      "url": "https://www.youtube.com/watch?v=Mc0wgR2voiU",
+      "url_verified": false,
+      "segments": [
+        {"start": "2:01", "end": "2:34", "tags": ["release_angle", "nose_angle"], "point": "Release near 10 o'clock gives nose-down; near 12 o'clock gives nose-up"},
+        {"start": "2:46", "end": "3:48", "tags": ["wrist_angle"], "point": "Option 1: hold wrist angle constant to reverse-engineer the throw"},
+        {"start": "4:33", "end": "5:37", "tags": ["supination", "nose_angle"], "point": "Option 2: supinate (turn palm up) at release for nose-down"},
+        {"start": "6:00", "end": "6:49", "tags": ["fault", "arm_pull", "rotation"], "point": "Two failure modes: pulling with arm or upper body, or not rotating enough"}
+      ]
+    },
+    {
+      "id": "overthrow-walkup-steps",
+      "creator": "Overthrow Disc Golf",
+      "throw": "backhand",
+      "url": "https://www.youtube.com/watch?v=ay54wHy9ge0",
+      "url_verified": false,
+      "segments": [
+        {"start": "0:51", "end": "1:15", "tags": ["run_up", "hip_open"], "point": "Step 1: start straight, hips open to target; turning too early causes timing issues"},
+        {"start": "1:16", "end": "1:24", "tags": ["run_up", "rear_foot_angle"], "point": "Step 2: rear foot forward, landing about 45 degrees"},
+        {"start": "1:25", "end": "1:29", "tags": ["run_up", "lead_foot_angle"], "point": "Step 3: lead foot about perpendicular to target"},
+        {"start": "1:55", "end": "2:23", "tags": ["x_step", "common_fault"], "point": "X-step often done wrong; biggest error is a huge rear-foot step"},
+        {"start": "3:31", "end": "4:26", "tags": ["rear_foot_angle"], "point": "Rear foot between about 8 and 7 o'clock; pointing straight away hurts the throw"},
+        {"start": "5:42", "end": "6:32", "tags": ["plant", "hip_rotation"], "point": "Plant: toeing lead foot toward target blocks hip rotation"},
+        {"start": "6:33", "end": "7:04", "tags": ["plant", "weight_distribution"], "point": "Weight on the front of the feet, not the heels, at the plant"},
+        {"start": "8:00", "end": "8:47", "tags": ["release_angle", "power"], "point": "Proper steps set up a 10 o'clock release at full power; 12 o'clock loses power"}
+      ]
+    },
+    {
+      "id": "overthrow-lizotte-gibson-compare",
+      "creator": "Overthrow Disc Golf",
+      "throw": "backhand",
+      "url": "https://www.youtube.com/watch?v=Hsl4PbxMX1w",
+      "url_verified": false,
+      "segments": [
+        {"start": "2:43", "end": "3:19", "tags": ["hip_angle", "plant"], "point": "Hips about 120 degrees from target when rear foot lands"},
+        {"start": "3:58", "end": "4:38", "tags": ["weight_distribution", "x_step"], "point": "Weight on toes through the x-step; back legs slightly bent"},
+        {"start": "4:39", "end": "5:38", "tags": ["hip_closure", "power"], "point": "Hips stay closed until lead foot plants; matters most for power"},
+        {"start": "5:59", "end": "7:23", "tags": ["lead_foot_brace", "energy_transfer"], "point": "Lead-foot bracing transfers energy into the disc"},
+        {"start": "7:24", "end": "8:18", "tags": ["lag", "shoulder_hip_separation"], "point": "Shoulders turn farther than hips and catch up by release (lag)"},
+        {"start": "8:19", "end": "8:37", "tags": ["center_of_gravity"], "point": "Center of gravity stays over the body, not the lead leg"},
+        {"start": "9:07", "end": "9:23", "tags": ["door_hinge", "common_fault"], "point": "Door hinging: centering weight on front leg and rotating around it is a fault"}
+      ]
+    },
+    {
+      "id": "udisc-forehand-eagle-mcmahon",
+      "creator": "Eagle McMahon",
+      "throw": "forehand",
+      "url": "https://www.youtube.com/watch?v=HPP8NwM5mQo",
+      "url_verified": false,
+      "url_note": "Built from article thumbnail ID",
+      "segments": [
+        {"start": "3:41", "end": "4:16", "tags": ["wrist_activity"], "point": "Keep the wrist very active"},
+        {"start": "4:17", "end": "4:42", "tags": ["reachback"], "point": "Reachback should be non-linear"},
+        {"start": "4:50", "end": "5:33", "tags": ["reachback", "progression"], "point": "Learn shorter reachbacks before longer ones"},
+        {"start": "5:47", "end": "6:13", "tags": ["power_source", "chest_proximity"], "point": "Power comes from bringing the disc close to the chest"},
+        {"start": "6:14", "end": "7:30", "tags": ["elbow_position", "hip_tuck"], "point": "Tuck elbow near hip before the throw"},
+        {"start": "8:33", "end": "9:25", "tags": ["hip_placement", "weight_shift"], "point": "Start of throw: hip placement and weight shift"},
+        {"start": "13:53", "end": "14:42", "tags": ["weight_shift", "release"], "point": "Self-analysis: weight shift and release"}
+      ]
+    },
+    {
+      "id": "udisc-forehand-stokely",
+      "creator": "Scott Stokely",
+      "throw": "forehand",
+      "url": "https://www.youtube.com/watch?v=tZ7K5cvN1-E",
+      "url_verified": false,
+      "url_note": "Built from article thumbnail ID; channel not named in article",
+      "segments": [
+        {"start": "0:20", "end": "0:49", "tags": ["spin"], "point": "Enough spin is key; judge spin from disc flight"},
+        {"start": "1:05", "end": "1:26", "tags": ["wrist_cock"], "point": "Step 1: cock the wrist"},
+        {"start": "1:27", "end": "1:46", "tags": ["elbow_lead"], "point": "Step 2: lead with the elbow"},
+        {"start": "1:47", "end": "2:35", "tags": ["follow_through"], "point": "Step 3: do not fully follow through"}
+      ]
+    },
+    {
+      "id": "udisc-forehand-sexton",
+      "creator": "Nate Sexton (Infinite Discs)",
+      "throw": "forehand",
+      "url": "https://www.youtube.com/watch?v=SQ6Wutvn4Mg",
+      "url_verified": false,
+      "url_note": "Built from article thumbnail ID",
+      "segments": [
+        {"start": "1:24", "end": "2:42", "tags": ["run_up", "power_transfer"], "point": "Run-up and how it transfers power"},
+        {"start": "2:43", "end": "2:56", "tags": ["reachback", "wrist_activity"], "point": "Reachback: wrist is very active"},
+        {"start": "2:57", "end": "3:18", "tags": ["reachback"], "point": "Reachback is non-linear (up, not straight back)"},
+        {"start": "3:19", "end": "3:54", "tags": ["elbow_position"], "point": "Where the elbow should be during the motion"},
+        {"start": "4:33", "end": "5:05", "tags": ["injury_risk"], "point": "Forehand is harder on the body than backhand"},
+        {"start": "5:06", "end": "5:24", "tags": ["wrist_speed", "arm_effort"], "point": "Build wrist speed to reduce arm effort"},
+        {"start": "6:06", "end": "6:57", "tags": ["wrist_roll", "common_fault"], "point": "Problem with rolling the wrist"}
+      ]
+    },
+    {
+      "id": "udisc-forehand-dynamic-discs",
+      "creator": "Dynamic Discs",
+      "throw": "forehand",
+      "url": "https://www.youtube.com/watch?v=rAwPexPmtcw",
+      "url_verified": false,
+      "url_note": "Built from article thumbnail ID",
+      "segments": [
+        {"start": "1:10", "end": "1:28", "tags": ["grip", "thumb_placement"], "point": "Finger position relative to the webbing; thumb placement"},
+        {"start": "2:15", "end": "2:27", "tags": ["arm_wrist"], "point": "What the arm and wrist do during the throw"},
+        {"start": "2:28", "end": "3:10", "tags": ["elbow_lead"], "point": "Lead with the elbow, and how"},
+        {"start": "3:11", "end": "3:36", "tags": ["follow_through"], "point": "Follow through down the fairway, not across the body"},
+        {"start": "3:37", "end": "3:54", "tags": ["weight_shift"], "point": "Weight shift tips"}
+      ]
+    },
+    {
+      "id": "udisc-forehand-disc-golf-strong-elbow",
+      "creator": "Disc Golf Strong (Seth Munsey)",
+      "throw": "forehand",
+      "url": "https://www.youtube.com/watch?v=z3PGELcFhMM",
+      "url_verified": false,
+      "url_note": "Built from article thumbnail ID",
+      "segments": [
+        {"start": "0:48", "end": "1:23", "tags": ["injury_prevention"], "point": "Elbow pain is common; prevention and quick healing matter"},
+        {"start": "1:24", "end": "3:33", "tags": ["injury_prevention", "exercise"], "point": "Isometric and eccentric elbow exercises before throwing"}
+      ]
+    }
+  ]
+}
