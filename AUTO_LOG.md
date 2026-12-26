@@ -1,0 +1,534 @@
+# AUTO_LOG (generated 2026-12-26 17:44 UTC, do not edit)
+
+## hbnf-site commits (main, last 14 days)
+- 2026-12-24 f364db12 Throw analysis Phase 0 census and AthletePose3D decision in cart-lane records (#1084)
+- 2026-12-24 1f9aef42 Throw analysis: record direction and plan v2 in cart lane (#1083)
+- 2026-12-23 efe52442 Records: mando and OB vetted live (2026-12-23) (#1082)
+- 2026-12-23 e726bfca Records: per-hole mando and OB (2026-12-23) (#1081)
+- 2026-12-23 5620d89e Records: Dec 22 layout night fixes (2026-12-22) (#1080)
+- 2026-12-22 71516ed6 Records: arcade e7c74c11 live (#1079)
+- 2026-12-22 b63ad0f5 Records: layout history switch (2026-12-22) (#1078)
+- 2026-12-22 ca85fc70 Profile popup: label name, tag and UDisc fields (#1077)
+- 2026-12-22 9655cba6 Handoff: layout history automation status (2026-12-22) (#1075)
+- 2026-12-22 fd34a31a Quick Round test: expiry checked on read, as the server does (#1074)
+- 2026-12-22 b68a5c02 Quick Round test: wait for deleted row before asserting (#1073)
+- 2026-12-22 83915301 Header: name left of icon, tag prefill, remove LR tab bar (#1072)
+- 2026-12-22 065ce2b3 Records: arcade deploy and nightly backup (#1071)
+- 2026-12-22 f9dca67c Player popup fits short screens (#1070)
+- 2026-12-22 c0fed6d3 Shared player identity, profile-first menu, Tuesday Glow tag check (#1044)
+- 2026-12-21 88eb2e41 Record ChatGPT allowance finding (#1069)
+- 2026-12-21 0f15aad6 Hourly wake-up live (#1068)
+- 2026-12-21 2bd9b496 Wake-up is an hourly ChatGPT task (#1067)
+- 2026-12-21 0bb19483 Limit backend lane to shared tooling (#1066)
+- 2026-12-21 ba19f710 Record autonomous worker live (#1065)
+- 2026-12-21 1ea040bd Record cache cleanup and T7 access decision (#1064)
+- 2026-12-21 22a6e62d Storage order for all lanes; worker installed (#1063)
+- 2026-12-21 3e5a80c5 Record autonomous worker build (#1062)
+- 2026-12-21 785823d0 Script approver is the core of the autonomous worker (#1061)
+- 2026-12-21 5669b460 Record hourly ChatGPT fallback approval (#1060)
+- 2026-12-21 e25065e4 Record autonomous worker goal and build order (#1059)
+- 2026-12-21 dfbb01ea Record enforced startup limits (#1058)
+- 2026-12-21 813cea27 Chats start on their own: generated work list and tool catalog (#1057)
+- 2026-12-21 cf79c744 Archive superseded hbnf LEDGER detail, shrink hbnf context pack (#1055)
+- 2026-12-21 56f3c989 Short, whole owner rules; smaller lane packs (#1056)
+- 2026-12-21 2b3d2c34 Archive superseded owner-rules text, record usage-automation progress (#1054)
+- 2026-12-21 998a4f75 Usage automation live; record evidence and next step (#1053)
+- 2026-12-21 11f0b47a Record usage automation status and next step (#1052)
+- 2026-12-21 7c41d9eb Revert gate test line and correct lock status (#1051)
+- 2026-12-21 501c484c Test only: must be refused (#1049)
+- 2026-12-21 3672c7eb Record main ruleset (#1050)
+- 2026-12-21 11a0df9d One-command shipping, self-merging PRs, self-fitting context packs (#1048)
+- 2026-12-21 192c111c Record verified disc-golf reference-data search
+- 2026-12-21 b5ff11d7 Record overlay review and AP3D motion limits
+- 2026-12-21 79fbe13a Record corrected AP3D coverage and conditional errors
+- 2026-12-21 d97ae2d9 Record verified AthletePose3D missing-landmark audit and motion mapping boundary (#1042)
+- 2026-12-21 72b318e0 Record Throw Analysis Open-4 independent AP3D 2D benchmark and provenance
+- 2026-12-20 87b5fbb7 Make the premature-exclusion check merge-blocking, not just a warning (#1041)
+- 2026-12-20 04f29911 Add free, zero-usage CI check for premature resource exclusion (#1039)
+- 2026-12-20 50f29f6f Correct Throw Analysis record: AthletePose3D wrongly eliminated (#1038)
+- 2026-12-20 accfb0b1 Require a visible Logged: line after every status report (#1037)
+- 2026-12-20 d0a29da9 Clarify: read-only/no-build scope never exempts PROJECT_MEMORY logging (#1036)
+- 2026-12-20 9f3b6b89 Record 2026-12-20 Throw Analysis read-only findings in PROJECT_MEMORY (#1035)
+- 2026-12-20 4ec1cfff Harden reference provenance and confidence validation (#1034)
+- 2026-12-20 68d5947e Preserve reviewed timing bounds and gate pose-derived comparisons (#1033)
+- 2026-12-20 413901e1 Support reviewed event intervals and explicit joint confidence (#1032)
+- 2026-12-20 6719230f Integrate offline full-frame pose cache and private artifact reuse validation (#1031)
+- 2026-12-20 0d9444b5 Add reviewed garage pairing and event adapters (#1030)
+- 2026-12-20 ef2e31f2 Require reviewed handedness for personal baseline (#1029)
+- 2026-12-20 56c3a930 Record owner-verified throw exclusions and scaffold merge (#1028)
+- 2026-12-19 ebada861 Offline personal-baseline throw analysis scaffold (#1026)
+- 2026-12-19 6129d494 Record verified cross-lane ChatGPT retrieval
+- 2026-12-19 4e3fcd53 Log CI relay-publish root cause (Bot Fight Mode) and confirmation (#1024)
+- 2026-12-18 d7491ade Fix CI path-doubling bug blocking every mc-relay-publish run (#1023)
+- 2026-12-18 c4afb19a Fix Opal pull: real-hardware DNS self-loop and binary-HTTPS mangling (#1022)
+- 2026-12-18 7fb55178 Phase 2 of Mac/Opal dependency removal: Opal pull model (#1021)
+- 2026-12-18 a4abb1e9 Show hole-by-hole map on every round, not just GPS-tracked ones (#1020)
+- 2026-12-18 a62ad899 Log root-cause and resolution of 2026-12-18 live Stats report (#1019)
+- 2026-12-18 cbc1b539 Stamp fresh cache-busting version on stats JS at every publish (CI and Mac path) (#1018)
+- 2026-12-18 3a6ffb95 Phase 1: CI auto-publish mc_v3/site relay content (removes Mac dependency for JS/CSS stats fixes) (#1017)
+- 2026-12-18 f8cba3a2 PROJECT_MEMORY: record live verification of Stats Round fix and approved Mac-dependency-removal project (#1016)
+- 2026-12-18 c674abdc Stats Round view: unify map via HoleMap, show full team, fix dead HBMapShow/HBMapEV (#1015)
+- 2026-12-16 e326ff81 PROJECT_MEMORY: record 5-of-6 UI bugs deploy (#1014)
+- 2026-12-16 287368a6 HBNF: fix 5 of 6 owner-reported home UI bugs (#1013)
+- 2026-12-16 c850d8ff PROJECT_MEMORY: record hbnf-arcade tap-scroll fix deploy (#1012)
+- 2026-12-16 cab3cdc6 HBNF: fix mobile tap-race root cause in qrTrayClose (#1011)
+- 2026-12-16 46ad2559 PROJECT_MEMORY: record hbnf-arcade Glow payout deploy (#1010)
+- 2026-12-16 27e11106 HBNF: live Glow payout display, no more calculator (#1009)
+- 2026-12-16 f7e9f06d PROJECT_MEMORY: record #1007 tag-confirmation deploy
+- 2026-12-16 315ece95 HBNF: event-specific tag confirmation on the live site
+- 2026-12-16 f8cfed4a Record #1005 merge/deploy; fit hbnf context pack within budget
+- 2026-12-16 38cc8676 HBNF: live score-slot progression, basket-only pull safety, Pepe alias merge
+- 2026-12-16 594d85e8 Preserve the live basket-label guard in the shared map source (#1004)
+- 2026-12-16 2b8fe0e0 Reconcile HBNF handoff and fix context-pack path handling (#1003)
+- 2026-12-15 2e5a3942 Glow home map: default to your own team's hole (#1002)
+- 2026-12-15 1ddec361 Record the Layout Builder print-view fix (local-roots PR 511) (#1001)
+- 2026-12-15 4b791402 Record the hbnf-arcade release (Version 769f33e2) (#999)
+- 2026-12-15 37cca91f Fix Quick Round freeze on reopening a finished round (#998)
+- 2026-12-15 351f7ca2 Lift Actions-deploy ban for hbnf-arcade; add arcade-deploy.yml (#997)
+- 2026-12-15 eb34dc98 Quick Round: match drag handle icon, tighten hole rows (#996)
+- 2026-12-15 5a24d23b Quick Round: tray clear of the name pill, fail-fast journey (#995)
+- 2026-12-15 53b1ff57 Add playwright devDependency for the quick-round browser journey test
+- 2026-12-15 093b37b6 Records: Quick Round fixes pending the Mac browser journey and release
+- 2026-12-15 572045f9 Fixed: name pill hidden over open tray (blocked Edit scores on iPhone); map hole-count test uses placed holes; journey fails fast and streams steps. Not verified: browser journey not run after these fixes (no browser in cloud); iPad and desktop steps never reached; not merged, not deployed.
+- 2026-12-15 8ff43a08 Quick Round: inactivity expiry, tray History, map follows this round (#994)
+- 2026-12-14 29af3255 Quick Round: setup tray, main-screen scorecard, one course list (#993)
+- 2026-12-14 438a0b7d Usage corrections: arcade guard fails closed, context pack freshness (#992)
+- 2026-12-14 fbccd6a2 Task-scoped agent startup, continuation records, preflight and arcade deploy script (#991)
+- 2026-12-14 ac520bac fix: Quick Round dedup aliases and 5-column mobile grid (#990)
+- 2026-12-14 6e616d7e Write complete Quick Round Claude handoff
+- 2026-12-14 a8da249f Document custom Quick Round references
+- 2026-12-14 514568f9 Load Layout Builder custom Quick Round references
+- 2026-12-14 31c70006 Record Quick Round user-defined layout semantics
+- 2026-12-14 67e63d81 Document complete ordered Quick Round lists
+- 2026-12-14 18d495ce Show complete ordered pad and basket lists
+- 2026-12-14 fb56b46c Document Quick Round pad label parity
+- 2026-12-14 513a629b Match Quick Round pad labels to Layout Builder
+- 2026-12-14 15482e01 Document alternate tee selector correction
+- 2026-12-14 de94774b Expose alternate tee pads in Quick Round
+- 2026-12-14 d651e5de Record deployed Quick Round tray correction
+- 2026-12-14 6d474dd1 Document Quick Round tray correction
+- 2026-12-14 9f7b97af Repair Quick Round map and course labels
+- 2026-12-13 874589c4 Record live propagation and UX priority boundary
+- 2026-12-13 3c83a3a5 Merge current project memory before priority closeout
+- 2026-12-13 e9efdfef Record UX priority boundary and live propagation
+- 2026-12-13 e25f2d30 Record current HBNF map verification
+- 2026-12-13 c3619da9 Merge current main before HBNF map verification closeout
+- 2026-12-13 522a54d6 Record current HBNF map verification
+- 2026-12-13 2e5afb37 Record full shared-style guard closeout
+- 2026-12-13 9f003b93 Merge current main before full guard closeout
+- 2026-12-13 9c83738f Record full shared-style guard closeout
+- 2026-12-13 e7a2d678 Record clean Stencil responsive verification
+- 2026-12-13 28c335bd Merge current project memory before final responsive record
+- 2026-12-13 4a8ab774 Record clean Stencil responsive verification
+- 2026-12-13 f1a51ab8 Document responsive UI priority release boundary
+- 2026-12-13 d2458548 Merge current main project memory before release record
+- 2026-12-13 18334eb2 Document responsive UI priority release and verification boundary
+- 2026-12-13 0752ea1b Document HBNF Stats live metric correction (#983)
+- 2026-12-13 e53c9feb Merge current Stats verification records
+- 2026-12-13 7cb9e77b Document HBNF Stats live metric correction
+- 2026-12-13 0f985115 Record public route verification (#982)
+- 2026-12-13 56bb3488 Merge current route verification records
+- 2026-12-13 8f4c1150 Record public route verification
+- 2026-12-13 6b28626d Document touch-friendly Quick Round reorder (#981)
+- 2026-12-13 c7c4313b Merge current project memory before touch handoff
+- 2026-12-13 42737362 Document touch-friendly Quick Round reorder
+- 2026-12-13 1e931286 Record live Layout Builder verification (#980)
+- 2026-12-13 7019ddeb Merge live verification handoff
+- 2026-12-13 1d6032fd Record live Layout Builder verification
+- 2026-12-13 0d4cc1eb Document Quick Round parity handoff (#978)
+- 2026-12-13 82e15eac Merge current project memory before handoff
+- 2026-12-13 b37c0201 Document Quick Round parity handoff
+- 2026-12-13 d4ba911d fix: preserve Quick Round dialog semantics (#977)
+- 2026-12-13 19011e75 fix: resolve quick round dialog merge
+- 2026-12-13 39f28c38 merge: sync project memory before quick round dialog release
+- 2026-12-13 867e9604 fix: preserve quick round dialog semantics
+- 2026-12-13 af3b2057 fix: refresh Quick Round layout summary (#976)
+- 2026-12-13 f8e5275a merge: sync project memory before quick round summary release
+- 2026-12-13 786da3a3 fix: refresh quick round layout summary
+- 2026-12-13 519eeb68 fix: prevent empty Quick Round score mode (#975)
+- 2026-12-13 66b361eb merge: sync project memory before quick round guard release
+- 2026-12-13 7423856f fix: prevent empty quick round score mode
+- 2026-12-13 cc5b7d77 fix: render Quick Round completion action deterministically (#974)
+- 2026-12-13 915f235a merge: sync project memory before quick round completion release
+- 2026-12-13 60732863 fix: render quick round completion action deterministically
+- 2026-12-13 c0444e9d fix: persist Quick Round entry mode (#973)
+- 2026-12-13 44e3a836 merge: sync project memory before quick round release
+- 2026-12-13 2fb457c1 fix: persist quick round entry mode
+- 2026-12-13 f11904df docs: record Local Roots form semantics completion (#972)
+- 2026-12-13 dee60fcf merge: sync project memory before release documentation
+- 2026-12-13 deffb3b8 docs: record Local Roots form semantics release
+- 2026-12-13 7150c79c docs: record Local Roots admin semantics release (#971)
+- 2026-12-13 092c3b3a docs: record admin button semantics release
+- 2026-12-13 976aa417 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 1156a524 Complete decision dialog records (#970)
+- 2026-12-13 8d7c83d1 Complete decision dialog records
+- 2026-12-13 2c17f65b Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 eaf9c949 Record shared decision dialog release (#969)
+- 2026-12-13 1ff24e51 Record shared decision dialog release
+- 2026-12-13 65cce423 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 4d40d704 Record admin merge dialog release (#968)
+- 2026-12-13 3fd37949 Record admin merge dialog release
+- 2026-12-13 1b5e070e Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 7100b134 Replace native admin merge prompt (#967)
+- 2026-12-13 35e01d58 Replace native admin merge prompt
+- 2026-12-13 38024e8a Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 1d2fbc63 Record menu tray transition release (#966)
+- 2026-12-13 92c7ca7a Record menu tray transition release
+- 2026-12-13 dce8cec5 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 3b683ed5 Reset menu state before Quick Round opens (#965)
+- 2026-12-13 f4b7a729 Reset menu state before Quick Round opens
+- 2026-12-13 e86d8ea4 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 d7c74d9b Record Quick Round layer release (#964)
+- 2026-12-13 72389f29 Record Quick Round layer release
+- 2026-12-13 7cd6c749 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 514424ba Own edge layer while Quick Round is open (#963)
+- 2026-12-13 3a27ce04 Own edge layer while Quick Round is open
+- 2026-12-13 a99da715 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 39666cef Record short viewport spacing release (#962)
+- 2026-12-13 083e5a80 Record short viewport spacing release
+- 2026-12-13 a5cb7360 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 2bc08621 Harden edge control spacing on short screens (#961)
+- 2026-12-13 ed0cbe48 Harden edge control spacing on short screens
+- 2026-12-13 142b7f46 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 3766d4ec Record Cart Quick Round spacing release (#960)
+- 2026-12-13 69b19254 Record Cart Quick Round spacing release
+- 2026-12-13 45248011 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 c90612b2 Separate Cart and Quick Round tabs (#959)
+- 2026-12-13 8446c925 Separate Cart and Quick Round tabs
+- 2026-12-13 b33234f9 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 2e556fee Record HBNF menu relationship release (#958)
+- 2026-12-13 66e95788 Record HBNF menu relationship release
+- 2026-12-13 7fbc72fa Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 42afe761 Link HBNF menu opener to overlay (#957)
+- 2026-12-13 eed14efb Link HBNF menu opener to overlay
+- 2026-12-13 2002c038 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 56247ca1 Record HBNF menu semantics release (#956)
+- 2026-12-13 44e178fb Record HBNF menu semantics release
+- 2026-12-13 2066c7be Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 d34519ce Expose HBNF menu state semantics (#955)
+- 2026-12-13 b0401e05 Expose HBNF menu state semantics
+- 2026-12-13 a656b9d5 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 7a214040 Record HBNF menu keyboard release (#954)
+- 2026-12-13 32cff426 Record HBNF menu keyboard release
+- 2026-12-13 0e485138 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 daecb9b3 Contain HBNF site menu focus (#953)
+- 2026-12-13 9581f858 Contain HBNF site menu focus
+- 2026-12-13 6672b533 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 63612e5f Record HBNF menu focus release (#952)
+- 2026-12-13 c7aa2f0f Record HBNF menu focus release
+- 2026-12-13 4984dbe6 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 e978b511 Restore focus after HBNF menu close (#951)
+- 2026-12-13 a307892d Restore focus after HBNF menu close
+- 2026-12-13 b7480528 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 f448737c Complete navigation release records (#950)
+- 2026-12-13 a1f89ade Complete navigation release records
+- 2026-12-13 e9370498 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 23503c44 Record public navigation release (#949)
+- 2026-12-13 d9301fe1 Record public navigation release
+- 2026-12-13 babd7469 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 62cf22b3 Record live Quick Round label release (#948)
+- 2026-12-13 d6d1bffd Record live Quick Round label release
+- 2026-12-13 b2aa71e7 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 e7aa6d0d Clarify live Quick Round entry point (#947)
+- 2026-12-13 8a808468 Clarify live Quick Round entry point
+- 2026-12-13 8428484c Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 c905de96 Record tray menu UX release (#946)
+- 2026-12-13 ec801cc8 Record tray menu UX release
+- 2026-12-13 ecbab609 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 f753eebb Prevent layered HBNF tray and menu (#945)
+- 2026-12-13 fa3e089b Prevent layered HBNF tray and menu
+- 2026-12-13 9881baba Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 34725b39 Record Stats offline fallback correction (#944)
+- 2026-12-13 be19c1b8 Record Stats offline fallback correction
+- 2026-12-13 527d1f45 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 ab0cd794 Replace dead Stats offline fallback (#943)
+- 2026-12-13 2811c327 Replace dead Stats offline fallback
+- 2026-12-13 67c61d0c Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 c00ff116 Record complete Arcade route manifest (#942)
+- 2026-12-13 8cbdaeb1 Record complete Arcade route manifest
+- 2026-12-13 74c32d03 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 48fac5e6 Publish complete Arcade route manifest (#941)
+- 2026-12-13 d821ecb7 Publish complete Arcade route manifest
+- 2026-12-13 c2fe303f Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 df8cbcaf Record Arcade pause dialog hardening (#940)
+- 2026-12-13 d00a7581 Record Arcade pause dialog hardening
+- 2026-12-13 59326544 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 66b1ede3 Harden HBNF Arcade pause dialog (#939)
+- 2026-12-13 d49c8160 Harden HBNF Arcade pause dialog
+- 2026-12-13 f7750363 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 c4b739e3 Record Arcade popup hardening (#938)
+- 2026-12-13 cab5334a Record Arcade popup hardening
+- 2026-12-13 5ee78935 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 56b47d42 Harden HBNF Arcade popups (#937)
+- 2026-12-13 6a310cf3 Harden HBNF Arcade popups
+- 2026-12-13 3e6f4a8f Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 78e1a0c8 Record Dye Studio download control correction (#936)
+- 2026-12-13 33058cf7 Record Dye Studio download control correction
+- 2026-12-13 5dd20570 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 6577981f Record Local Roots navigation focus containment (#935)
+- 2026-12-13 761d31b1 Record Local Roots navigation focus containment
+- 2026-12-13 8b0defaa Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 d543d246 Record Local Roots navigation focus correction (#934)
+- 2026-12-13 46e0b8dd Record Local Roots navigation focus correction
+- 2026-12-13 ddf71c6c Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 4ecc81d3 Record shared sheet focus correction (#933)
+- 2026-12-13 008ef299 Record shared sheet focus correction
+- 2026-12-13 cbb263a1 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 229d76a6 Contain focus in shared HBNF sheets (#932)
+- 2026-12-13 5861abd2 Contain focus in shared HBNF sheets
+- 2026-12-13 d248ca89 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 f87da6b9 Record Quick Round tray polish (#931)
+- 2026-12-13 4fa363a4 Record Quick Round tray polish
+- 2026-12-13 03c0e5cf Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 8ea8565c Polish Quick Round tray interaction (#930)
+- 2026-12-13 3d58c133 Polish Quick Round tray interaction
+- 2026-12-13 625fcfec Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 456de434 Record studio route code-splitting release (#929)
+- 2026-12-13 77fef4fb Record studio route code-splitting release
+- 2026-12-13 087cd07d Reconcile studio route records
+- 2026-12-13 c7cf9489 Record studio route code-splitting release
+- 2026-12-13 b5de15d9 Record Stencil overlay naming release (#928)
+- 2026-12-13 375687de Record Stencil overlay naming release
+- 2026-12-13 8d2dc924 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 2b482363 Record weather warning cleanup release (#927)
+- 2026-12-13 5f7e53f9 Record weather warning cleanup release
+- 2026-12-13 eb7818da Reconcile weather warning records
+- 2026-12-13 41d00d94 Record weather warning cleanup release
+- 2026-12-13 f53a30ff Record Stencil overlay renderability release (#926)
+- 2026-12-13 0b2af069 Record Stencil overlay renderability release
+- 2026-12-13 8e303c8e Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 587564ee Record filter fallback focus release (#925)
+- 2026-12-13 5bf23448 Record filter fallback focus release
+- 2026-12-13 735fe3d6 Reconcile filter fallback records
+- 2026-12-13 9db26914 Record filter fallback focus release
+- 2026-12-13 06fc5062 Record Stencil overlay hardening release (#924)
+- 2026-12-13 57ed3a5e Record Stencil overlay hardening release
+- 2026-12-13 5a15aa7c Reconcile Stencil overlay records
+- 2026-12-13 1c2f0d67 Record Stencil overlay hardening release
+- 2026-12-13 20734826 Record Dye Studio focus release (#923)
+- 2026-12-13 dad6baea Record Dye Studio focus release
+- 2026-12-13 47830637 Reconcile Dye Studio focus records
+- 2026-12-13 4e0b7678 Record Dye Studio focus release
+- 2026-12-13 00998efd Record shared filter focus release (#922)
+- 2026-12-13 9e50740d Record shared filter focus release
+- 2026-12-13 949ebaae Reconcile shared filter focus records
+- 2026-12-13 f48b043d Record shared filter focus release
+- 2026-12-13 3f6c802d Record Events prompt hardening release (#921)
+- 2026-12-13 769a7a5b Record Events prompt hardening release
+- 2026-12-13 925bd6e5 Merge remote-tracking branch 'origin/main' into codex/quick-round-tray-20261213
+- 2026-12-13 75d36c20 Record Weather dialog hardening release (#920)
+- 2026-12-13 ec93d70c Record Weather dialog hardening release
+- 2026-12-13 31f2a5ba Reconcile Weather dialog release records
+- 2026-12-13 ba8eb2e4 Record Weather dialog hardening release
+- 2026-12-13 f9092e59 Record D&U dialog hardening release (#919)
+- 2026-12-13 d56836ac Record D&U dialog hardening release
+- 2026-12-13 fb244411 Reconcile D&U dialog release records
+- 2026-12-13 237ba92e Record D&U dialog hardening release
+- 2026-12-13 2c6b34e2 Record admin menu focus release (#918)
+- 2026-12-13 8432808f Record admin menu focus release
+- 2026-12-13 bc6f6d20 Reconcile admin menu release records
+- 2026-12-13 9e339404 Record admin menu focus release
+- 2026-12-13 b20cb1e6 Keep Quick Round focus inside tray (#917)
+- 2026-12-13 0e101e01 Record Quick Round modal release
+- 2026-12-13 c3c79542 Reconcile Quick Round modal release
+- 2026-12-13 b36053bf Keep Quick Round focus inside tray
+- 2026-12-13 c7f0a3cf Improve Quick Round score entry (#916)
+- 2026-12-13 2b75ed16 Record Quick Round score-entry correction
+- 2026-12-13 f57e6c0d Reconcile Quick Round score-entry release
+- 2026-12-13 2d8e68b7 Improve Quick Round score entry
+- 2026-12-13 31a3c07d Keep Quick Round scores aligned with holes (#915)
+- 2026-12-13 2218bc3f Record Quick Round score integrity correction
+- 2026-12-13 71001aa7 Reconcile Quick Round score release
+- 2026-12-13 f47bfb1e Keep Quick Round scores aligned with holes
+- 2026-12-13 d8946bc4 Constrain Quick Round reference choices (#914)
+- 2026-12-13 3d2ded56 Record Quick Round picker correction
+- 2026-12-13 a5962e5a Reconcile Quick Round release records
+- 2026-12-13 f6ffa619 Constrain Quick Round reference choices
+- 2026-12-13 b68bf5a1 Record tablet navigation release (#913)
+- 2026-12-13 7f58a6ad Record tablet navigation release
+- 2026-12-13 f36c063f Reconcile tablet navigation records
+- 2026-12-13 fca96e3d Record tablet navigation release
+- 2026-12-13 25f019bc Record shared navigation release (#912)
+- 2026-12-13 49bc5113 Reconcile project memory release records
+- 2026-12-13 ef076bcc Record shared navigation release
+- 2026-12-13 0a04974a Record Layout Builder release evidence (#911)
+- 2026-12-13 679ec77d Reconcile Layout Builder release records
+- 2026-12-13 0acf30e1 Record Layout Builder release evidence
+- 2026-12-13 55809e43 Record D&U dialog release (#910)
+- 2026-12-13 061aa709 Reconcile D&U release records
+- 2026-12-13 75d0e8b3 Record D&U dialog release
+- 2026-12-13 572c195b Record Quick Round focus release (#909)
+- 2026-12-13 4c753d90 Reconcile Quick Round focus records
+- 2026-12-13 ee3b626d Record Quick Round focus release
+- 2026-12-13 48d854a1 Add focused Quick Round build and score modes (#908)
+- 2026-12-13 a8f562e2 Add focused Quick Round build and score modes
+- 2026-12-13 8acdb4cf Record direct tray release evidence (#907)
+- 2026-12-13 e39aaa12 Reconcile direct tray release records
+- 2026-12-13 c7416b6f Record direct Quick Round tray release
+- 2026-12-13 a68bfc48 Open Quick Round directly in tray (#906)
+- 2026-12-13 5574f00e Open Quick Round directly in tray
+- 2026-12-13 eba76aa3 Record UX implementation release evidence (#905)
+- 2026-12-13 dca9cf37 Reconcile UX release evidence with main
+- 2026-12-13 d5d49f77 Record UX release evidence
+- 2026-12-13 67764942 Standardize Quick Round tray interactions (#904)
+- 2026-12-13 86577727 Reconcile UX release records with main
+- 2026-12-13 08b8ec62 Improve Quick Round tray interaction contract
+- 2026-12-13 301f787d Fix public Quick Round route bundle (#903)
+- 2026-12-13 41976d2e Merge current main before route repair release
+- 2026-12-13 e96e1381 Keep responsive audit ledger within cap
+- 2026-12-13 d1d3c13b Include the public Quick Round page in the arcade bundle
+- 2026-12-13 ddb0695e Record final responsive bundle deployment (#902)
+- 2026-12-13 768926cc Merge current main before final memory release
+- 2026-12-13 77fa2d69 Record final responsive bundle deployment
+- 2026-12-13 3b4c0b3c Record responsive spacing deployment (#901)
+- 2026-12-13 4c138c7f Merge current main before memory release
+- 2026-12-13 1086e2f8 Append responsive deployment record
+- 2026-12-13 1853b42c Record responsive spacing deployment
+- 2026-12-13 7aa9f31a Improve responsive spacing across HBNF surfaces (#900)
+- 2026-12-13 23760639 Merge current main before release
+- 2026-12-13 04f36828 Keep ledger under memory cap
+- 2026-12-13 42f56bda Finish ledger cap adjustment
+- 2026-12-13 5e529815 Keep ledger within memory cap
+- 2026-12-13 618dc3bd Compact current project ledger
+- 2026-12-13 45a2e780 Improve responsive spacing across HBNF surfaces
+- 2026-12-13 cd1d7108 fix: backfill normal quick round defaults (#899)
+- 2026-12-13 51b0331a fix: backfill normal quick round defaults
+- 2026-12-13 9ee877cc fix: use hbnf reference proxy path (#897)
+- 2026-12-13 2b9b42f1 fix: load quick round course references directly (#895)
+- 2026-12-13 2dd9891a fix: open quick round from persistent side tray (#893)
+- 2026-12-13 0b79fd2a fix: render quick round tray before refs load (#891)
+- 2026-12-13 2623df68 docs: record final quick round deployment (#889)
+- 2026-12-13 59ace628 fix: finish and touch-reorder quick rounds (#887)
+- 2026-12-13 c5c09013 feat: make quick round tray native (#885)
+- 2026-12-13 95dbe254 ux: clarify quick round tray workflow (#883)
+- 2026-12-13 2cc55977 docs: compact quick round ledger entry (#881)
+- 2026-12-13 6c668133 fix: serve Quick Round asset on arcade host (#879)
+- 2026-12-13 8eae4371 docs: keep current truth ledger within cap (#878)
+- 2026-12-13 de20f3ca docs: record Quick Round public bundle deployment (#877)
+- 2026-12-13 f99dc202 Merge Quick Round editing tray
+- 2026-12-13 6ca8875c Restore current project memory during tray reconciliation
+- 2026-12-13 7eda638e Add Quick Round editing tray
+- 2026-12-13 73ee36b7 Expose Quick Round editing from live home
+- 2026-12-13 5c49d6b7 Clear Quick Round layout gate
+- 2026-12-13 598e4b63 Record Quick Round review handoff
+- 2026-12-13 71af14cd Unify Quick Round start flow
+- 2026-12-13 6984d849 Merge UDisc Main basket reconciliation record
+- 2026-12-13 bb7c4582 Record UDisc Main basket label reconciliation
+- 2026-12-13 4309bc65 Record Layout Builder picker release
+- 2026-12-13 d4cf1166 Record Quick Round public release
+- 2026-12-13 787c690d Unify Quick Round start flow
+- 2026-12-13 5b9e3e39 Record Good Work R08 live state
+- 2026-12-13 ec775cb8 Index Good Work R01 release artifacts
+- 2026-12-13 b9c6947a Log Good Work R01 source reconciliation
+- 2026-12-13 5e19962b Record Good Work all-profile requirement
+- 2026-12-13 4737532d Record Good Work R01 production parity
+- 2026-12-13 30ae6d49 HBF1 feed: tighten refresh gate 32ms->16ms, cut phone-to-Matrix latency (#869)
+- 2026-12-13 52ae6c9a LEDGER: g75 verification blocked - cart currently unreachable (#867)
+- 2026-12-12 56a89d46 LEDGER: confirm HBF1 sender running on real phone (#866)
+- 2026-12-12 3c54d044 PhoneLive: HBF1 UDP sender to the Matrix's live external audio feed (#865)
+- 2026-12-12 27e5ae82 Throw Analysis: fix release-time bug, corrected peak-speed supersedes hip-sweep (#864)
+- 2026-12-12 620e95ed Throw Analysis: grow handedness ground truth to n=13, surface release-time bug (#863)
+- 2026-12-12 eab1f536 PhoneLive: add HBF1 feed encoder for the real Matrix integration path (#862)
+- 2026-12-12 8045421f Throw Analysis: resolve device_bash disk-space blocker, stage 9 remaining clips (#861)
+
+## hbnf-site merged PRs
+- 2026-12-24T10:32 #1084 Throw analysis: Phase 0 census and AthletePose3D decision
+- 2026-12-24T09:34 #1083 Throw analysis: record direction and plan v2 in cart lane
+- 2026-12-23T09:04 #1082 Records: mando and OB vetted live
+- 2026-12-23T08:48 #1081 Records: per-hole mando and OB
+- 2026-12-23T08:13 #1080 Records: Dec 22 layout night fixes
+- 2026-12-22T23:27 #1079 Records: arcade e7c74c11 live (profile labels)
+- 2026-12-22T23:26 #1078 Records: layout history switch (worker, tables, Past layouts)
+- 2026-12-22T23:09 #1077 Profile popup: label name, tag and UDisc fields
+- 2026-12-22T23:00 #1075 Handoff: layout history automation status (2026-12-22)
+- 2026-12-22T21:08 #1074 Quick Round test: expiry checked on read, as the server does
+- 2026-12-22T20:52 #1073 Quick Round test: wait for deleted row before asserting
+- 2026-12-22T12:21 #1072 Header: name left of icon, tag prefill, remove LR tab bar
+- 2026-12-22T11:46 #1071 Records: arcade deploy and nightly backup
+- 2026-12-22T11:33 #1070 Player popup fits short screens
+- 2026-12-22T10:54 #1044 Shared player accounts foundation and Tuesday Glow confirmation fix
+- 2026-12-22T03:45 #1069 Record ChatGPT allowance finding
+- 2026-12-22T03:34 #1068 Hourly wake-up live
+- 2026-12-22T03:20 #1067 Wake-up is an hourly ChatGPT task
+- 2026-12-22T03:15 #1066 Limit backend lane to shared tooling
+- 2026-12-22T03:03 #1065 Record autonomous worker live
+- 2026-12-22T02:39 #1064 Record cache cleanup and T7 access decision
+- 2026-12-22T02:25 #1063 Storage order for all lanes; worker installed
+- 2026-12-22T02:07 #1062 Record autonomous worker build
+- 2026-12-22T02:00 #1061 Script approver is the core of the autonomous worker
+- 2026-12-22T01:59 #1060 Record hourly ChatGPT fallback approval
+- 2026-12-22T01:57 #1059 Record autonomous worker goal and build order
+- 2026-12-22T01:53 #1058 Record enforced startup limits
+- 2026-12-22T01:37 #1057 Chats start on their own: generated work list and tool catalog
+- 2026-12-22T01:25 #1055 Archive superseded hbnf LEDGER detail, shrink hbnf context pack
+- 2026-12-22T01:21 #1056 Short, whole owner rules; smaller lane packs
+- 2026-12-22T01:17 #1054 Archive superseded owner-rules text, record usage-automation progress
+- 2026-12-22T00:55 #1053 Usage automation live; record evidence and next step
+- 2026-12-22T00:44 #1052 Record usage automation status and next step
+- 2026-12-22T00:41 #1051 Revert gate test line and correct lock status
+- 2026-12-22T00:40 #1049 Test only: must be refused
+- 2026-12-22T00:40 #1050 Record main ruleset
+- 2026-12-22T00:39 #1048 One-command shipping, self-merging PRs, self-fitting context packs
+- 2026-12-21T09:27 #1046 Record verified disc-golf reference-data search
+- 2026-12-21T09:23 #1045 Record visual review and AP3D motion limits
+- 2026-12-21T09:10 #1043 Record corrected AP3D coverage and conditional error metrics
+- 2026-12-21T08:17 #1042 Record AP3D outlier diagnosis and verified action-mapping limitation
+- 2026-12-21T08:04 #1040 Document Throw Analysis Open-4 AP3D license, verified access and benchmark receipts
+- 2026-12-21T07:41 #1041 Make the premature-exclusion check merge-blocking, not just a warning
+- 2026-12-21T07:23 #1039 Add free, zero-usage CI check for premature resource exclusion
+- 2026-12-21T07:15 #1038 Correct Throw Analysis record: AthletePose3D wrongly eliminated
+- 2026-12-21T07:04 #1037 Require a visible Logged: line after every status report
+- 2026-12-21T06:46 #1036 Clarify: read-only/no-build scope never exempts PROJECT_MEMORY logging
+- 2026-12-21T06:43 #1035 Record 2026-12-20 Throw Analysis read-only findings in PROJECT_MEMORY
+- 2026-12-21T04:21 #1034 Harden personal reference eligibility and confidence validation
+
+## local-roots merged PRs (public repo)
+- 2026-12-23T08:23 #518 Layout Builder and Quick Round: per-hole mando and OB
+- 2026-12-23T07:31 #517 Layout Builder: Past layouts scores from league record
+- 2026-12-23T06:55 #516 Layout Builder: sync layout name across devices
+- 2026-12-23T06:21 #515 Layout Builder: treat Basket 14 tall as Basket 14
+- 2026-12-23T00:38 #514 Layout Builder print: default title and Open page fallback for iPad
+- 2026-12-22T23:20 #513 Layout Builder: Past layouts reads live weekly table (adds Nov 10, Dec 8, Dec 15 and future weeks)
+- 2026-12-16T00:55 #511 Fix Layout Builder print views: dark theme bleeding into player sheet and light guide
+- 2026-12-15T22:47 #509 Remove native nav toggle; exactly one menu icon in the header
+- 2026-12-15T22:22 #508 Remove duplicate public nav toggle; let shared menu button own it
+- 2026-12-15T22:03 #507 Replace Layout Builder drag-grip dots with a 3-line handle
+- 2026-12-15T21:41 #506 Fix Layout Builder drag-grip stretching to full row height
+- 2026-12-15T06:06 #505 Task-scoped agent startup: lane context pack first, release process on demand
+- 2026-12-14T07:02 #504 Normalize Stencil Studio dialogs
+- 2026-12-14T06:55 #503 Enforce compact navigation cascade on tablet widths
+- 2026-12-14T06:52 #502 Fix iPad navigation and studio overlay layout
+- 2026-12-14T06:39 #501 Bust HBNF Stats script cache
+- 2026-12-14T06:36 #500 Clarify empty live score age
+- 2026-12-14T06:30 #499 Make Quick Round hole reorder touch friendly
+- 2026-12-14T06:23 #498 Unify Layout Builder quick round controls
+- 2026-12-14T06:03 #497 fix: declare remaining admin form actions
+- 2026-12-14T04:51 #496 Make admin action buttons explicit
+- 2026-12-14T04:45 #495 Standardize admin decision dialogs
+- 2026-12-14T04:23 #494 Close public navigation after link selection
+- 2026-12-14T04:01 #493 Use a single accessible Dye Studio download control
+- 2026-12-14T03:58 #492 Contain focus in public mobile navigation
+- 2026-12-14T03:55 #491 Restore focus from public mobile navigation
+- 2026-12-14T03:45 #490 Split studio routes from legacy bundle
+- 2026-12-14T03:43 #489 Name Stencil overlays by task
+- 2026-12-14T03:38 #488 Remove duplicate weather precipitation fields
+- 2026-12-14T03:36 #487 Keep Stencil overlays renderable
+- 2026-12-14T03:33 #486 Contain filter focus on Safari fallback
+- 2026-12-14T03:30 #485 Harden Stencil Studio overlays
+- 2026-12-14T03:27 #484 Contain Dye Studio sheet focus
+- 2026-12-14T03:24 #483 Restore focus after filter sheets close
+- 2026-12-14T03:22 #482 Harden event location prompt interaction
+- 2026-12-14T03:19 #481 Harden weather share dialog interaction
+- 2026-12-14T03:15 #480 Harden dye design dialog interaction
+- 2026-12-14T03:13 #479 Contain admin menu keyboard focus
+- 2026-12-14T03:01 #478 Collapse public navigation at tablet widths
+- 2026-12-14T02:57 #477 Add compact mobile navigation shell
+- 2026-12-14T02:49 #476 Clarify Layout Builder reorder workflow
+- 2026-12-14T02:46 #475 Harden Dye Studio dialog interactions
+- 2026-12-14T02:32 #474 Standardize responsive menu interactions
+- 2026-12-14T01:37 #473 Show basket course hole in Quick Round picker
+- 2026-12-13T21:33 #472 Make Quick Round location picking predictable
+- 2026-12-13T10:20 #471 Quick Round: zero-friction map-tap hole creation
+- 2026-12-12T08:12 #469 Quick Round map: remove pad numbers, use real course basket numbers
+- 2026-12-12T07:52 #468 Fix Quick Round hole-row text wrapping bug in Layout Builder
+- 2026-12-12T02:17 #467 Fix drag-grip icon size/style in Layout Builder
