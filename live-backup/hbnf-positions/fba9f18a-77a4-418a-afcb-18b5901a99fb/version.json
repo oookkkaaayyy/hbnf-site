@@ -1,0 +1,14 @@
+{
+  "version_id": "fba9f18a-77a4-418a-afcb-18b5901a99fb",
+  "percentage": 100,
+  "number": 2,
+  "created_on": "2026-11-30T04:58:36.182463Z",
+  "main_module": "worker.js",
+  "compatibility_date": "2024-09-01",
+  "bindings": [
+    {
+      "name": "KV",
+      "type": "kv_namespace"
+    }
+  ]
+}
