@@ -1,23 +1,21 @@
 # Continue: lr
-Updated: 2026-12-15 PT. Authority: LEDGER.md sections 2 and 6-7. Repo oookkkaaayyy/local-roots (public; Cloudflare Pages deploys main automatically).
+Updated: 2026-12-28 PT. Authority: LEDGER.md section 2. Repos oookkkaaayyy/local-roots (public; Pages deploys main) and Supabase wtymjxscneufjlkkywyg.
 
 ## State
-- Latest release: PR #504 (main 37ab3c1), Stencil dialogs on the shared modal contract. Live `https://localrootsdg.com/` serves `index-E9AR76Et.css`. Layout Builder Quick has Build holes / Enter scores and touch reorder (PRs #498, #499).
-- Priority A (workflow and functional defects) is complete for this pass; Priority B cosmetic polish is deferred.
+- Site: local-roots #519 (main 9492ce7) removed the on-site stale notice; prod deploy 7423d0d6, rollback b2387965-7d70-47c4-ac32-b9c574c754bd. No release receipt (owner approved).
+- Events: policy v3; lr_public_events() hides unpinned upcoming events unconfirmed 21 days (pin_visible overrides; lr_hidden_stale_events lists them). Pinned: Morley Field Classic, Cowtown Throwdown. 8 pattern series end 2027-01-31.
+- Tracking: lr_coverage_overview, lr_review_digest. Weekly sweep trig_018hwTcnMptPRi9vn6MfXtM5 (Mon 6:41 PT) is the only recurring run.
 
 ## Artifacts
-- Layout Builder `app/public/hbnf-holes/studio/studio.js`; Stats `app/public/hbnf-season/page.js`; shared CSS end of `app/src/skin.css`.
-- Event-work requirements: `docs/PRODUCT_SPEC.md`, `docs/DATA_CONTRACT.md`, `docs/SOURCE_RULES.md`, `docs/ACCEPTANCE_TESTS.md`.
-
-## Evidence
-- 14 public routes returned 200 on 2026-12-14; scoped D&U guard 54 runs, 0 failures.
+- Supabase views lr_coverage_overview, lr_review_digest, lr_hidden_stale_events; policy row lr_publication_policy v3; PR local-roots#519.
 
 ## Open
-1. Continue expert review by affected surface only.
+1. Confirm Morley Field Classic and Cowtown Throwdown (Cow Town Classic, Mar 6 Prado?).
+2. About 21 coverage gaps need dated sources (El Dorado PDGA Tuesday, Yucaipa, Ventura, Altitude, Dog Haus Wed, LA Nomads, LA Beer League, Mojave Narrows, Big Bear).
+3. 27 integrity_staging_unhealthy review items uninvestigated.
 
 ## Constraints
-- Public repo: no secrets or business-private details. Other agents own the event pipeline. No new pages; Cabin and earth palette; iOS 12.
-- Layout guard for visible changes: `node scripts/layout_guard/guard.mjs --site lr --base-url https://<branch>.local-roots.pages.dev/` (hbnf-site). Rollback: previous Pages deployment.
+- No scraping of PDGA/UDisc/DGS; course or venue required to publish; public text is consumer language; never hide by judgment, only by the 21-day rule or owner pin; no new recurring cost without approval.
 
 ## Next step
-Take the next substantive item from BACKLOG.md for LR; run `npm run preflight` in local-roots before the PR.
+Mon 2027-01-04 sweep; review its hidden-listings report.

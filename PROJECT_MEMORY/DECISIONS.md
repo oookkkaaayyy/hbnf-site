@@ -542,3 +542,10 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-24 | throw analysis | Andrew: AthletePose3D is approved for private use in this project (pose validation reference); no redistribution, no publication of its data.
 
 2026-12-24 | throw analysis | Claim extraction method: AI reviews pilot batches once to write verified claims with measurable body-relative checks, then a local deterministic matcher (Mac Bridge task k4) assigns the rest of the corpus to those claims; AI reviews only leftovers and new claim candidates. Reason: Andrew's standing rule to do repeatable work locally. All claims stay candidates until pose grounding confirms them. Forehand and backhand claims are kept apart.
+
+2026-12-28 | lr | Recurring events with a clear schedule or established pattern are listed even when individual dates are not posted ("shouldn't the events be included? even if specific dates aren't listed?"). Done as short-expiry pattern series; policy v3 records it.
+2026-12-28 | lr | Public site details must be consumer language, never backend wording like "low confidence".
+2026-12-28 | lr | Keep listings fresh by checking often; no visitor-facing "details may be out of date" notice ("it looks sloppy and amateurish"). Notice removed (local-roots #519).
+2026-12-28 | lr | Escondido has one course; use Kit Carson Park.
+2026-12-28 | lr | Approved coverage watchlist plus weekly gap report. Declined: data-license agreements with UDisc/PDGA/DGS, organizer claim flow, club calendar feeds, Facebook group-admin route.
+2026-12-28 | lr | Approved merging local-roots #519 without the release receipt, and approved the systemic freshness fix (DB hides unconfirmed listings after 21 days, owner pin override, Thursday task deleted, review digest, policy v3). Warning from Andrew: "I don't have a ton of faith in your judgment re: hiding listings", so hiding is mechanical only and listings are pinned, not judged.

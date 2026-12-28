@@ -1311,3 +1311,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-28 | Claude | Rebuilt phone engine (build.py, clang 18 wasm) so the putting wind arrow is in the engine. Source 394b762a9cb0. Next: merge and arcade.sh --production.
 
 2026-12-28 | Claude | PR 1088: putting wind meter replaces the arrow (one row, direction and strength). Engine rebuilt (26d3f0beb5d9). Next: merge and deploy.
+2026-12-28 10:22 PT | Claude | lr | Event pipeline 2026-12-28: policy v3, 21-day DB hiding with pin_visible, coverage watchlist views, Ford Park/El Dorado/Escondido series plus 8 pattern series, local-roots #519 removed stale notice, Thursday task deleted | evidence: Supabase wtymjxscneufjlkkywyg; local-roots #519 CI green, Pages prod 7423d0d6 | rollback: revert #519 or Pages rollback b2387965; pin or series active=false in DB | next: Mon 2027-01-04 sweep; confirm Morley and Cowtown
