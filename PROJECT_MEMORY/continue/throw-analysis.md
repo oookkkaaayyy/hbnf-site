@@ -17,3 +17,4 @@ Updated: 2026-12-24 PT. Authority: LEDGER section 1, throw-analysis/PLAN.md, thr
 ## Artifacts
 - throw-analysis/PLAN.md, EXPERT_CORPUS_DIRECTION.md, expert_corpus/seed_sources.json, expert_corpus/timestamped_udisc_v0.json.
 - Mac Bridge tasks: expert-corpus-discover-20261224-c4, throw-foundation-audit-20261224-e1 (receipts #540, #541).
+- 2026-12-28 update: corpus 305 videos indexed, 295 captioned, 124 channels. Tagger v1: 3878 segments, 821 with on-screen reference, 192 ads dropped. Claim batches 1 and 2 of 6 reviewed: 41 candidate claims with body-relative checks (Drive expert-corpus/segments/review_batches/claims_batch_*.json). Mac has 8GB RAM, ollama with no models, no numpy/opencv/mediapipe yet: local LLM review not viable, keep deterministic matcher. Next: matcher k4, batches 3 to 6 by leftover only, Phase 2 pose grounding.

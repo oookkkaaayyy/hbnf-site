@@ -540,3 +540,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-24 | throw analysis | Andrew: build the on-cart form analyzer from real expert and coach reviews with video, mapping each expert observation to visual evidence. His TechDisc clips are practice samples only. Public coach videos are usable as foundational truth (no commercial intent). Camera setup is never standardized. No outreach to outside parties. Plan: PROJECT_MEMORY/throw-analysis/PLAN.md.
 
 2026-12-24 | throw analysis | Andrew: AthletePose3D is approved for private use in this project (pose validation reference); no redistribution, no publication of its data.
+
+2026-12-24 | throw analysis | Claim extraction method: AI reviews pilot batches once to write verified claims with measurable body-relative checks, then a local deterministic matcher (Mac Bridge task k4) assigns the rest of the corpus to those claims; AI reviews only leftovers and new claim candidates. Reason: Andrew's standing rule to do repeatable work locally. All claims stay candidates until pose grounding confirms them. Forehand and backhand claims are kept apart.
