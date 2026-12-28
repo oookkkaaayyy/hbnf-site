@@ -26,6 +26,7 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Route: PASS.
 - 2026-12-28 PT: Putting wind arrow (hbnf_games.h, Putt class) draws a full arrowhead for headwind and tailwind, PR #1085. Not deployed until merged and arcade.sh --production runs.
 - 2026-12-28 PT: Putting wind arrow rebuilt into phone engine (mc_v3/site/phone/engine.js, source 394b762a9cb0) from hbnf_games.h; PR for engine rebuild. Deploy pending.
+- 2026-12-28 PT: Putting wind shown as a one-row meter above the basket (hbnf_games.h, Putt): grows left or right, length = strength; same pixels on matrix and phone. PR 1088, engine rebuilt (source 26d3f0beb5d9). Deploy pending.
 ### Rollbacks
 - 5-of-6 UI bugs fix (current live hbnf-arcade deploy): live Version `b7df8bae-3cd0-4031-9e75-9130d550e52f`; rollback `86e1d2c2-784a-4328-8680-49926d586cb8` (`npx wrangler rollback 86e1d2c2-784a-4328-8680-49926d586cb8 --name hbnf-arcade`).
 - HBNF release rollback chain is recorded in INVENTORY and the relevant PR entries in DECISIONS/SESSION_LOG. Do not deploy from stored `worker/live` copies.

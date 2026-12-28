@@ -1309,3 +1309,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-28 07:43 PT | Claude | cart | Throw analysis: corpus 305 videos, tagger v1 (3878 segments), 41 candidate claims from review batches 1 and 2, local claim matcher k4 | evidence: Mac Bridge receipts 547, 549, 550; Drive claims_batch_1.json, claims_batch_2.json | rollback: revert PR | next: run matcher, review leftovers, pose grounding
 
 2026-12-28 | Claude | Rebuilt phone engine (build.py, clang 18 wasm) so the putting wind arrow is in the engine. Source 394b762a9cb0. Next: merge and arcade.sh --production.
+
+2026-12-28 | Claude | PR 1088: putting wind meter replaces the arrow (one row, direction and strength). Engine rebuilt (26d3f0beb5d9). Next: merge and deploy.
