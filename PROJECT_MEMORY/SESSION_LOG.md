@@ -1304,3 +1304,5 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-23 | Claude | Shipped local-roots PR 518 (per-hole mando and OB). Preview test: hole 6 set to Mando left plus Hazard, exactly one slot carried fx, then cleared; cloud state confirmed clean afterward. Not yet tested: print sheet tags and Quick Round buttons.
 
 2026-12-23 | Claude | Vetted local-roots PR 518 on the live site. Print sheet: Double mando and OB set on one hole showed on that hole only in all four sheet copies. Quick Round: buttons render, selections persist to hbnf_quick_rounds, Clear removes them. All test marks cleared; layout-builder state and the QA round confirmed clean in the database.
+
+2026-12-28 | Claude | PR 1085: putting wind arrow now a full shaft plus arrowhead (hbnf_games.h, Putt render). Compiled and rendered wind -4..+4 locally. Next: merge, then arcade.sh --production on the Mac.
