@@ -553,3 +553,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-29 | throw analysis | Andrew approved an unattended background pipeline on his Mac (launchd, no cost, no outside contact) to scan the coach corpus and rerun the measuring stages without further prompts.
 
 2026-12-30 | throw analysis | Andrew: night footage is out of scope for the throw analyzer; scope is any camera placement, distance and daytime lighting. Everything must back up to Drive by default and nothing may live only in chat. The plan must be one grounded plan that is stuck to. Canonical: throw-analysis/PLAN_v5.md (Drive expert-corpus/THROW_PLAN_v5_grounded.md).
+
+2026-12-30 | throw analysis | Andrew (binding, stated repeatedly): the throw tool records and gives feedback on the iPhone; nothing at runtime relies on the Mac or any server; no iPad. Canonical: throw-analysis/CONTRACT.md and PLAN_v6_2.md. Hosted as free Cloudflare worker hbnf-throw (not the hbnf worker).
