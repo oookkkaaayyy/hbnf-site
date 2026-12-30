@@ -549,3 +549,7 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-28 | lr | Escondido has one course; use Kit Carson Park.
 2026-12-28 | lr | Approved coverage watchlist plus weekly gap report. Declined: data-license agreements with UDisc/PDGA/DGS, organizer claim flow, club calendar feeds, Facebook group-admin route.
 2026-12-28 | lr | Approved merging local-roots #519 without the release receipt, and approved the systemic freshness fix (DB hides unconfirmed listings after 21 days, owner pin override, Thursday task deleted, review digest, policy v3). Warning from Andrew: "I don't have a ton of faith in your judgment re: hiding listings", so hiding is mechanical only and listings are pinned, not judged.
+
+2026-12-29 | throw analysis | Andrew approved an unattended background pipeline on his Mac (launchd, no cost, no outside contact) to scan the coach corpus and rerun the measuring stages without further prompts.
+
+2026-12-30 | throw analysis | Andrew: night footage is out of scope for the throw analyzer; scope is any camera placement, distance and daytime lighting. Everything must back up to Drive by default and nothing may live only in chat. The plan must be one grounded plan that is stuck to. Canonical: throw-analysis/PLAN_v5.md (Drive expert-corpus/THROW_PLAN_v5_grounded.md).
