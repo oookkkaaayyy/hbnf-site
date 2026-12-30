@@ -555,3 +555,5 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 2026-12-30 | throw analysis | Andrew: night footage is out of scope for the throw analyzer; scope is any camera placement, distance and daytime lighting. Everything must back up to Drive by default and nothing may live only in chat. The plan must be one grounded plan that is stuck to. Canonical: throw-analysis/PLAN_v5.md (Drive expert-corpus/THROW_PLAN_v5_grounded.md).
 
 2026-12-30 | throw analysis | Andrew (binding, stated repeatedly): the throw tool records and gives feedback on the iPhone; nothing at runtime relies on the Mac or any server; no iPad. Canonical: throw-analysis/CONTRACT.md and PLAN_v6_2.md. Hosted as free Cloudflare worker hbnf-throw (not the hbnf worker).
+
+2026-12-30 | throw analysis | Andrew: quality and accuracy of the analysis and feedback is the most important thing; he tests on the iPhone only after the build passes all checks. Page v5 deployed to hbnf-throw; flags ship only when validated, otherwise can't tell.
