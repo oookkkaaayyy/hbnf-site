@@ -1,0 +1,136 @@
+// Phone analyzer core. Pure math, no DOM, no network, runs offline.
+// Exact port of events_from() in ~/hbnf-tools/stages/s345.py (Mac rules factory).
+// lm: flat array length n*33*4 (x,y,z,visibility per landmark, MediaPipe order). NaN = not detected.
+const R = (x, d) => { const m = 10 ** d; return Math.round(x * m) / m; };
+const nz = (v) => (Number.isNaN(v) ? 0 : v);
+function sm(a, k = 2) {
+  const n = a.length, o = new Float64Array(n), w = 2 * k + 1;
+  for (let i = 0; i < n; i++) { let s = 0; for (let j = i - k; j <= i + k; j++) if (j >= 0 && j < n) s += a[j]; o[i] = s / w; }
+  return o;
+}
+function nanMedian(arr) {
+  const v = []; for (const x of arr) if (!Number.isNaN(x)) v.push(x);
+  if (!v.length) return NaN; v.sort((p, q) => p - q);
+  const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+}
+function ang(ax, ay, bx, by, cx, cy) {
+  const ux = ax - bx, uy = ay - by, vx = cx - bx, vy = cy - by;
+  const n = Math.hypot(ux, uy) * Math.hypot(vx, vy);
+  if (n === 0 || Number.isNaN(n)) return NaN;
+  const c = Math.max(-1, Math.min(1, (ux * vx + uy * vy) / n));
+  return (Math.acos(c) * 180) / Math.PI;
+}
+function argExt(arr, lo, hi, wantMax) { // first extreme over non-NaN, -1 if none
+  let bi = -1, bv = NaN;
+  for (let i = lo; i < hi; i++) { const v = arr[i]; if (Number.isNaN(v)) continue; if (bi < 0 || (wantMax ? v > bv : v < bv)) { bi = i; bv = v; } }
+  return bi;
+}
+export function eventsFrom(lm, n, fps) {
+  const out = [], dt = 1 / fps;
+  if (n < Math.trunc(1.5 * fps)) return out;
+  const X = (f, i) => lm[(f * 33 + i) * 4], Y = (f, i) => lm[(f * 33 + i) * 4 + 1], V = (f, i) => lm[(f * 33 + i) * 4 + 3];
+  const P = (i, mn = 0.5) => {
+    const x = new Float64Array(n), y = new Float64Array(n);
+    for (let f = 0; f < n; f++) { let px = X(f, i), py = Y(f, i); if (V(f, i) < mn || Number.isNaN(px)) { px = NaN; py = NaN; } x[f] = px; y[f] = py; }
+    return { x, y };
+  };
+  const p11 = P(11), p12 = P(12), p23 = P(23), p24 = P(24);
+  const shx = new Float64Array(n), shy = new Float64Array(n), hpx = new Float64Array(n), hpy = new Float64Array(n), Lf = new Float64Array(n);
+  for (let f = 0; f < n; f++) {
+    shx[f] = (p11.x[f] + p12.x[f]) / 2; shy[f] = (p11.y[f] + p12.y[f]) / 2;
+    hpx[f] = (p23.x[f] + p24.x[f]) / 2; hpy[f] = (p23.y[f] + p24.y[f]) / 2;
+    Lf[f] = Math.hypot(shx[f] - hpx[f], shy[f] - hpy[f]);
+  }
+  if (Lf.every((v) => Number.isNaN(v))) return out;
+  const L = nanMedian(Lf);
+  if (L < 0.08) return out;
+  const jump = new Array(n).fill(false);
+  for (let f = 0; f < n - 1; f++) jump[f + 1] = nz(Math.hypot(hpx[f + 1] - hpx[f], hpy[f + 1] - hpy[f])) > 0.12;
+  const br = [0]; for (let i = 0; i < n; i++) if (jump[i]) br.push(i); br.push(n);
+  const p0 = P(0), p27 = P(27), p28 = P(28);
+  for (let bb = 0; bb + 1 < br.length; bb++) {
+    const a = br[bb], b = br[bb + 1];
+    if (b - a < Math.trunc(1.5 * fps)) continue;
+    for (const [side, wi, ei, si] of [["left", 15, 13, 11], ["right", 16, 14, 12]]) {
+      const w = P(wi), pe_ = P(ei), ps_ = P(si);
+      const sp = new Float64Array(b - a);
+      for (let k = 1; k < b - a; k++) sp[k] = nz(Math.hypot(w.x[a + k] - w.x[a + k - 1], w.y[a + k] - w.y[a + k - 1]) / dt / L);
+      const s = sm(sp), Wd = Math.trunc(1.0 * fps);
+      let k = 0;
+      while (k < s.length) {
+        const lo_ = Math.max(0, k - Wd), hi_ = Math.min(s.length, k + Wd + 1);
+        let mx = -Infinity; for (let j = lo_; j < hi_; j++) if (s[j] > mx) mx = s[j];
+        if (s[k] >= 8 && s[k] <= 40 && s[k] === mx) {
+          const K = a + k;
+          const e = { spd: R(s[k], 1), t: R(K * dt, 2), side };
+          const ok = V(K, 27) >= 0.5 && V(K, 28) >= 0.5;
+          const ia = a + Math.max(0, k - Math.trunc(0.25 * fps));
+          const wax = w.x[ia], way = w.y[ia], wbx = w.x[K], wby = w.y[K];
+          if (!ok || Number.isNaN(wax) || Number.isNaN(way) || Number.isNaN(wbx) || Number.isNaN(wby) || Math.abs(wbx - wax) < 0.01 * L) { k += Wd; continue; }
+          const dr = wbx > wax ? 1 : -1;
+          const lo = Math.max(a, K - Math.trunc(1.5 * fps)), hi = Math.max(lo + 1, K - Math.trunc(0.1 * fps));
+          const pr = new Float64Array(hi - lo);
+          for (let f = lo; f < hi; f++) pr[f - lo] = (w.x[f] - hpx[f]) * dr;
+          const bj = argExt(pr, 0, pr.length, false);
+          if (bj < 0) { k += Wd; continue; }
+          const bi = bj + lo; e.reach_amp = R(-pr[bj] / L, 2);
+          const swd = Math.abs(p11.x[K] - p12.x[K]) / L; e.view_ratio = Number.isNaN(swd) ? null : R(swd, 2);
+          const dd = new Float64Array(K + 1 - bi);
+          for (let f = bi; f <= K; f++) dd[f - bi] = Math.hypot(w.x[f] - hpx[f], w.y[f] - hpy[f]);
+          const dj = argExt(dd, 0, dd.length, false);
+          const pi = dj < 0 ? bi : bi + dj;
+          const pe = ang(ps_.x[pi], ps_.y[pi], pe_.x[pi], pe_.y[pi], w.x[pi], w.y[pi]);
+          if (!Number.isNaN(pe)) e.elbow_pocket_deg = R(pe, 1);
+          if (![shx[K], shy[K], hpx[K], hpy[K]].some(Number.isNaN))
+            e.trunk_lean_deg = R((Math.atan2((shx[K] - hpx[K]) * dr, hpy[K] - shy[K]) * 180) / Math.PI, 1);
+          if (!Number.isNaN(p0.x[K]) && !Number.isNaN(p0.y[K])) e.head_off = R(((p0.x[K] - hpx[K]) * dr) / L, 2);
+          const fw = [];
+          for (const [ai, hi_i] of [[27, 29], [28, 30]]) {
+            const ax = X(K, ai), ay = Y(K, ai);
+            if (!Number.isNaN(ax) && !Number.isNaN(ay) && !Number.isNaN(hpx[K]) && !Number.isNaN(hpy[K])) fw.push([ai, hi_i, (ax - hpx[K]) * dr]);
+          }
+          if (fw.length === 2) {
+            const [ai, hi_i] = fw[1][2] > fw[0][2] ? fw[1] : fw[0];
+            const hly = new Float64Array(b - a), hlx = new Float64Array(b - a);
+            for (let f = a; f < b; f++) { let x = X(f, hi_i), y = Y(f, hi_i); if (V(f, hi_i) < 0.3) { x = NaN; y = NaN; } hlx[f - a] = x; hly[f - a] = y; }
+            const hs0 = new Float64Array(b - a);
+            for (let j = 1; j < b - a; j++) hs0[j] = nz(Math.hypot(hlx[j] - hlx[j - 1], hly[j] - hly[j - 1]) / dt / L);
+            const hs = sm(hs0);
+            const lo2 = Math.max(0, k - Math.trunc(1.5 * fps));
+            const pk = argExt(hs, lo2, k + 1, true);
+            if (hs[pk] >= 2.0) {
+              let ymax = NaN; for (let j = lo2; j <= k; j++) if (!Number.isNaN(hly[j]) && (Number.isNaN(ymax) || hly[j] > ymax)) ymax = hly[j];
+              const thr = Math.max(1.0, 0.25 * hs[pk]);
+              for (let j = pk; j <= k; j++) {
+                if (hs[j] < thr && !Number.isNaN(hly[j]) && hly[j] >= ymax - 0.15 * L) {
+                  e.lag_s = R((a + j - bi) * dt, 2); e.plant_before_release_s = R((k - j) * dt, 2);
+                  const o = ai === 27 ? 28 : 27;
+                  const sx = Math.abs(X(a + j, ai) - X(a + j, o)) / L;
+                  if (!Number.isNaN(sx)) e.stride_L = R(sx, 2);
+                  break;
+                }
+              }
+            }
+          }
+          out.push(e); k += Wd;
+        } else k += 1;
+      }
+    }
+  }
+  return out;
+}
+// Thin placeholder comparison (v1 rules: coach p10 to p90). Replaced by fault-vs-good rules from the factory.
+export function checkRules(events, rules) {
+  const res = [];
+  for (const e of events) {
+    if (e.reach_amp < 0.6) continue;
+    const flags = [];
+    if (e.view_ratio != null && e.view_ratio >= 0.6) flags.push({ cant_tell: "camera is not side-on enough for this check" });
+    else for (const [fn, rl] of Object.entries(rules)) {
+      if (rl.status !== "supported" || !(fn in e)) continue;
+      if (e[fn] < rl.p10 || e[fn] > rl.p90) flags.push({ feature: fn, value: e[fn], coach_range: [rl.p10, rl.p90] });
+    }
+    res.push({ t: e.t, side: e.side, flags });
+  }
+  return res;
+}
