@@ -7,9 +7,14 @@ export const EFFECT = {
   weight_transfer: "Distance and consistency: moving your hips into the plant turns body speed into disc speed.",
   plant_foot: "Accuracy, consistency and joint safety: a firm planted front leg gives your hips and arm something to rotate around.",
   posture_balance: "Accuracy and consistency: a steady head and balanced posture keep your release point repeatable.",
-  follow_through: "Accuracy and shoulder health: a full finish shows the arm kept accelerating through release."
+  follow_through: "Accuracy and shoulder health: a full finish shows the arm kept accelerating through release.",
+  power_pocket: "Distance and arm health: a bent elbow close to the chest stores the whip that the forearm releases, so the arm is not forced to muscle the disc.",
+  chest_path: "Accuracy and distance: a compact pull close to the chest keeps the disc on a flat line and stops the arm swinging wide.",
+  hip_rotation: "Distance and consistency: the hips start the turn, so the shoulders and arm follow with speed you did not have to muscle.",
+  shoulder_rotation: "Distance and shoulder health: the shoulders following the hips open the chest to the target and let the arm accelerate freely.",
+  release: "Accuracy and consistency: releasing from the same spot in front of your body keeps the disc angle and line repeatable."
 };
-const W = { run_up: 1.0, reach_back: 1.0, x_step: 1.0, weight_transfer: 1.2, plant_foot: 1.2, posture_balance: 1.1, follow_through: 0.8 };
+const W = { run_up: 1.0, reach_back: 1.0, x_step: 1.0, weight_transfer: 1.2, plant_foot: 1.2, posture_balance: 1.1, follow_through: 0.8, power_pocket: 1.2, chest_path: 1.0, hip_rotation: 1.2, shoulder_rotation: 1.0, release: 1.0 };
 export const FB = {
   runup_speed: { fam: "run_up", phase: 0, label: "Run-up speed",
     low: { title: "Add a smooth run-up", fix: "You barely move before you reach back. A short, controlled approach builds momentum for the throw.", drill: "Take three or four relaxed steps into every throw and let the speed build without rushing." },
@@ -50,8 +55,25 @@ export const FB = {
   ft_ext_v3: { fam: "follow_through", phase: 6, label: "Arm extension after release",
     low: { title: "Extend through the release", fix: "Your arm folds in right after release. Let it extend through the disc.", drill: "Slow throws, finishing with a long arm." },
     high: { title: "Keep the finish compact", fix: "Your arm over-extends after release. Finish with a controlled, shorter arm.", drill: "Practice finishing with a relaxed arm." } }
+,
+  // v7 measures, stable on the full pose model (R12_RESULT 2026-12-31). Expert-range checks, NOT a coach classifier (coach-separation AUC failed). Ranges: middle 80 percent of coach events (events_measures_v4). Only the direction a coach teaches against has advice; the other direction counts as already good.
+  elbow_win_deg_v3: { fam: "power_pocket", phase: 3, label: "Elbow bend in the pull",
+    low: { title: "Let the forearm unfold into the throw", fix: "Your elbow is still folded very tight just before release, so the arm has not started to whip out. After you reach the power pocket, let the forearm open as your hips turn.", drill: "Pocket-and-whip drill: pause in the power pocket with the elbow near 90 degrees, then let the forearm fire out as you turn." },
+    high: { title: "Bend the elbow into the power pocket", fix: "Your arm is almost straight well before release, so the pull misses the power pocket and loses whip. Bend the elbow to about 90 degrees close to your chest, then extend late.", drill: "Pull the disc to your chest with the elbow bent at about 90 degrees, hold one second, then throw from there." } },
+  chest_dist_min_v3: { fam: "chest_path", phase: 3, label: "Hand close to chest in the pull",
+    high: { title: "Pull the disc in close to your chest", fix: "Your hand never gets close to your chest on the pull, so the arm swings wide. Pull the disc across your chest in a tight line before you extend.", drill: "Pull-through drill: brush the disc past your chest on every rep in slow motion, then add speed." } },
+  hip_speed_v3: { fam: "weight_transfer", phase: 3, label: "Hip drive before release",
+    low: { title: "Drive your hips before the arm", fix: "Your hips are nearly still in the last third of a second before release, so the arm has to make all the speed. Push your hips toward the target as you plant, then let the arm follow.", drill: "Step-and-turn drill: plant and turn your belt buckle toward the target before the arm moves." },
+    high: { title: "Brace instead of sliding past your plant", fix: "Your hips rush forward right up to release. Brace on the front leg so the hips stop and rotate instead of drifting.", drill: "Throw from a firm plant and hold the finish for two seconds." } },
+  hip_open_deg_v3: { fam: "hip_rotation", phase: 3, label: "Hips turning through the pull",
+    low: { title: "Start the throw with your hips", fix: "Your hips turn less than coaches show between the reach-back and release. Start the throw by turning your hips toward the target, then let the shoulders and arm follow.", drill: "Hips-first drill: from the reach-back, turn your belt buckle to the target before you move the arm." } },
+  shoulder_open_deg_v3: { fam: "shoulder_rotation", phase: 4, label: "Shoulders turning through the pull",
+    low: { title: "Let the shoulders follow the hips open", fix: "Your shoulders turn less than coaches show between the reach-back and release. After the hips fire, let the shoulders open to the target so the arm can accelerate.", drill: "Hips-then-shoulders drill: turn the hips first, keep the shoulders closed for a beat, then open them through the throw." } },
+  wrist_fwd_v3: { fam: "release", phase: 5, label: "Hand position at release",
+    low: { title: "Get the hand out in front at release", fix: "Your throwing hand is still behind your hips when the disc comes out, so the arm is late to the throw. Let the elbow lead and the hand arrive out in front of your body as the disc leaves.", drill: "Slow-motion pull-through: stop with the hand just ahead of your front hip, then throw from that point." },
+    high: { title: "Release closer to your body", fix: "Your hand is far out in front of your hips at release, so you are reaching for the throw. Keep the elbow in front of your body and release closer to it.", drill: "Throw with the elbow close to your side until the hips have turned, then let the arm extend." } }
 };
-const FAM_LABEL = { run_up: "run-up", reach_back: "reach-back", x_step: "X-step", weight_transfer: "weight transfer", plant_foot: "plant foot", posture_balance: "posture and balance", follow_through: "follow-through" };
+const FAM_LABEL = { run_up: "run-up", reach_back: "reach-back", x_step: "X-step", weight_transfer: "weight transfer", plant_foot: "plant foot", posture_balance: "posture and balance", follow_through: "follow-through", power_pocket: "power pocket", chest_path: "chest path", hip_rotation: "hip rotation", shoulder_rotation: "shoulder rotation", release: "release" };
 const r2 = (x) => Math.round(x * 100) / 100;
 export function buildFeedback(e, rules, cues) {
   const items = [], good = [], near = [];
@@ -62,17 +84,18 @@ export function buildFeedback(e, rules, cues) {
     const span = rl.p90 - rl.p10;
     let dev = 0, side = null;
     if (v < rl.p10) { dev = (rl.p10 - v) / span; side = "low"; } else if (v > rl.p90) { dev = (v - rl.p90) / span; side = "high"; }
+    if (side && !def[side]) side = null;
     if (side) {
       const sc = dev * W[def.fam];
       items.push({ key: k, side, dev: r2(dev), score: sc, phase: def.phase, fam: def.fam, label: def.label, value: v, target: [rl.p10, rl.p90], ...def[side] });
     } else {
       const dl = (v - rl.p10) / span, dh = (rl.p90 - v) / span, s2 = dl < dh ? "low" : "high";
-      near.push({ key: k, side: s2, edge: Math.min(dl, dh), phase: def.phase, fam: def.fam, label: def.label, value: v, target: [rl.p10, rl.p90], def });
+      if (def[s2]) near.push({ key: k, side: s2, edge: Math.min(dl, dh), phase: def.phase, fam: def.fam, label: def.label, value: v, target: [rl.p10, rl.p90], def });
       good.push({ key: k, label: def.label, value: v, fam: def.fam });
     }
   }
   items.sort((a, b) => b.score - a.score || a.phase - b.phase);
-  let list = items.slice(0, 5);
+  let list = items.slice(0, 6);
   if (!list.length && near.length) {
     near.sort((a, b) => a.edge - b.edge);
     const n = near[0], d = n.def[n.side];
