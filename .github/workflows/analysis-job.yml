@@ -1,0 +1,57 @@
+# Analysis jobs for the throw tool when the Mac is offline. ANALYSIS ONLY: never deploys (see OWNER_RULES: Actions is not a deploy path except arcade-deploy.yml).
+# Cost design: runs only when dispatched by hand or by Claude (no schedule, no push or PR trigger, no retries), one job at a time, hard time limit,
+# refuses to run unless the repo is PUBLIC (public repos have unlimited free minutes; a private repo shares a small monthly pool that was exhausted before),
+# refuses after 6 runs in 24 hours, refuses without the read-only Drive secret. Writes only small result files to branch analysis-results.
+name: analysis-job
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Whitelisted job name
+        required: true
+        type: choice
+        options: [r12_stability]
+permissions:
+  contents: write
+concurrency:
+  group: analysis-job
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RCLONE_CONF_B64: ${{ secrets.RCLONE_CONF_B64 }}
+    steps:
+      - name: Cost guards (public repo, run count, secret present)
+        run: |
+          set -eu
+          vis=$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.visibility')
+          [ "$vis" = "public" ] || { echo "::error::repo is $vis, not public. Refusing to spend the shared private quota."; exit 1; }
+          since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api -X GET "repos/${GITHUB_REPOSITORY}/actions/workflows/analysis-job.yml/runs" -f created=">=${since}" -f per_page=1 --jq '.total_count')
+          [ "$n" -le 6 ] || { echo "::error::$n runs in 24 h, limit 6"; exit 1; }
+          [ -n "${RCLONE_CONF_B64:-}" ] || { echo "::error::RCLONE_CONF_B64 secret not set"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run job
+        run: |
+          set -eu
+          pip install --quiet mediapipe opencv-python-headless numpy
+          mkdir -p ~/.config/rclone
+          echo "$RCLONE_CONF_B64" | base64 -d > ~/.config/rclone/rclone.conf
+          chmod 600 ~/.config/rclone/rclone.conf
+          curl -fsSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          bash "analysis_jobs/${{ inputs.job }}.sh" "$RUNNER_TEMP/out"
+      - name: Publish small results to branch analysis-results
+        run: |
+          set -eu
+          git config user.name "analysis-job"; git config user.email "analysis-job@users.noreply.github.com"
+          d=$(mktemp -d); cp "$RUNNER_TEMP"/out/*.json "$d"/ 2>/dev/null || { echo "no result files"; exit 1; }
+          git fetch origin analysis-results 2>/dev/null && git checkout -B analysis-results origin/analysis-results || git checkout --orphan analysis-results
+          git rm -rf -q . 2>/dev/null || true
+          mkdir -p "${{ inputs.job }}"; cp "$d"/*.json "${{ inputs.job }}/"
+          git add "${{ inputs.job }}" && git commit -q -m "result ${{ inputs.job }} ${GITHUB_RUN_ID}" && git push -q origin analysis-results
