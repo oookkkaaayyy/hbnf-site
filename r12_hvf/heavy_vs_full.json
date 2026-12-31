@@ -1,0 +1,185 @@
+{
+ "clips": 64,
+ "measures": {
+  "ankle_sep_v3": {
+   "pairs": 12,
+   "median_full": 0.946,
+   "median_heavy": 0.897,
+   "shift": -0.023,
+   "iqr_full": 0.267,
+   "shift_over_iqr": 0.086,
+   "rank_corr": 1.0,
+   "pass": true
+  },
+  "arm_elev_deg_v3": {
+   "pairs": 12,
+   "median_full": -38.459,
+   "median_heavy": -46.222,
+   "shift": -7.388,
+   "iqr_full": 22.598,
+   "shift_over_iqr": 0.327,
+   "rank_corr": 0.902,
+   "pass": false
+  },
+  "arm_ext_v3": {
+   "pairs": 12,
+   "median_full": 0.524,
+   "median_heavy": 0.552,
+   "shift": 0.031,
+   "iqr_full": 0.044,
+   "shift_over_iqr": 0.716,
+   "rank_corr": 0.566,
+   "pass": false
+  },
+  "chest_dist_min_v3": {
+   "pairs": 12,
+   "median_full": 0.126,
+   "median_heavy": 0.133,
+   "shift": 0.007,
+   "iqr_full": 0.253,
+   "shift_over_iqr": 0.026,
+   "rank_corr": 0.909,
+   "pass": true
+  },
+  "elbow_win_deg_v3": {
+   "pairs": 12,
+   "median_full": 150.038,
+   "median_heavy": 147.619,
+   "shift": -1.303,
+   "iqr_full": 15.483,
+   "shift_over_iqr": 0.084,
+   "rank_corr": 0.923,
+   "pass": true
+  },
+  "ft_ext_v3": {
+   "pairs": 12,
+   "median_full": 0.816,
+   "median_heavy": 0.789,
+   "shift": 0.005,
+   "iqr_full": 0.125,
+   "shift_over_iqr": 0.036,
+   "rank_corr": 0.748,
+   "pass": true
+  },
+  "hip_open_deg_v3": {
+   "pairs": 12,
+   "median_full": -33.2,
+   "median_heavy": -32.556,
+   "shift": -0.814,
+   "iqr_full": 15.416,
+   "shift_over_iqr": 0.053,
+   "rank_corr": 0.503,
+   "pass": false
+  },
+  "hip_shoulder_sep_deg_v3": {
+   "pairs": 12,
+   "median_full": 12.997,
+   "median_heavy": 6.232,
+   "shift": -3.558,
+   "iqr_full": 13.14,
+   "shift_over_iqr": 0.271,
+   "rank_corr": 0.378,
+   "pass": false
+  },
+  "hip_speed_v3": {
+   "pairs": 12,
+   "median_full": 1.524,
+   "median_heavy": 1.437,
+   "shift": -0.047,
+   "iqr_full": 0.562,
+   "shift_over_iqr": 0.084,
+   "rank_corr": 0.916,
+   "pass": true
+  },
+  "plant_fwd_v3": {
+   "pairs": 12,
+   "median_full": 0.332,
+   "median_heavy": 0.316,
+   "shift": -0.021,
+   "iqr_full": 0.117,
+   "shift_over_iqr": 0.176,
+   "rank_corr": 0.937,
+   "pass": true
+  },
+  "plant_knee_deg_v3": {
+   "pairs": 12,
+   "median_full": 171.761,
+   "median_heavy": 172.972,
+   "shift": 0.24,
+   "iqr_full": 7.335,
+   "shift_over_iqr": 0.033,
+   "rank_corr": 0.951,
+   "pass": true
+  },
+  "round_dev_v3": {
+   "pairs": 12,
+   "median_full": 0.466,
+   "median_heavy": 0.301,
+   "shift": -0.057,
+   "iqr_full": 0.363,
+   "shift_over_iqr": 0.156,
+   "rank_corr": 0.455,
+   "pass": false
+  },
+  "round_path_ratio_v3": {
+   "pairs": 12,
+   "median_full": 1.634,
+   "median_heavy": 1.613,
+   "shift": 0.006,
+   "iqr_full": 0.644,
+   "shift_over_iqr": 0.009,
+   "rank_corr": 0.406,
+   "pass": false
+  },
+  "shoulder_open_deg_v3": {
+   "pairs": 12,
+   "median_full": -63.116,
+   "median_heavy": -59.662,
+   "shift": -3.001,
+   "iqr_full": 21.141,
+   "shift_over_iqr": 0.142,
+   "rank_corr": 0.762,
+   "pass": true
+  },
+  "shoulder_tilt_deg_v3": {
+   "pairs": 12,
+   "median_full": -9.08,
+   "median_heavy": -15.721,
+   "shift": -3.514,
+   "iqr_full": 15.449,
+   "shift_over_iqr": 0.227,
+   "rank_corr": 0.93,
+   "pass": true
+  },
+  "wrist_fwd_v3": {
+   "pairs": 12,
+   "median_full": 0.625,
+   "median_heavy": 0.629,
+   "shift": -0.007,
+   "iqr_full": 0.117,
+   "shift_over_iqr": 0.06,
+   "rank_corr": 0.839,
+   "pass": true
+  },
+  "wrist_h_v3": {
+   "pairs": 12,
+   "median_full": -0.351,
+   "median_heavy": -0.397,
+   "shift": -0.027,
+   "iqr_full": 0.2,
+   "shift_over_iqr": 0.135,
+   "rank_corr": 0.818,
+   "pass": true
+  },
+  "wrist_win_deg_v3": {
+   "pairs": 12,
+   "median_full": 163.549,
+   "median_heavy": 163.313,
+   "shift": -2.164,
+   "iqr_full": 20.524,
+   "shift_over_iqr": 0.105,
+   "rank_corr": 0.587,
+   "pass": false
+  }
+ }
+}
