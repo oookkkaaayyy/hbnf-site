@@ -1,7 +1,7 @@
 # Analysis jobs for the throw tool when the Mac is offline. ANALYSIS ONLY: never deploys (see OWNER_RULES: Actions is not a deploy path except arcade-deploy.yml).
 # Cost design: runs only when dispatched by hand or by Claude (no schedule, no push or PR trigger, no retries), one job at a time, hard time limit,
 # refuses to run unless the repo is PUBLIC (public repos have unlimited free minutes; a private repo shares a small monthly pool that was exhausted before),
-# refuses after 6 runs in 24 hours, refuses without the read-only Drive secret. Writes only small result files to branch analysis-results.
+# refuses after 7 runs (raised from 6 by Andrew 2026-12-31) in 24 hours, refuses without the read-only Drive secret. Writes only small result files to branch analysis-results.
 name: analysis-job
 on:
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
           [ "$vis" = "public" ] || { echo "::error::repo is $vis, not public. Refusing to spend the shared private quota."; exit 1; }
           since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           n=$(gh api -X GET "repos/${GITHUB_REPOSITORY}/actions/workflows/analysis-job.yml/runs" -f created=">=${since}" -f per_page=1 --jq '.total_count')
-          [ "$n" -le 6 ] || { echo "::error::$n runs in 24 h, limit 6"; exit 1; }
+          [ "$n" -le 7 ] || { echo "::error::$n runs in 24 h, limit 7"; exit 1; }
           [ -n "${RCLONE_CONF_B64:-}" ] || { echo "::error::RCLONE_CONF_B64 secret not set"; exit 1; }
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
