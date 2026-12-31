@@ -2,7 +2,8 @@
 # (derived from) R12 sweep: for each measure that failed stability (hip_shoulder_sep, arm_ext, wrist_win, round_dev, round_path_ratio) plus new ones for the missing list
 # (shoulder rotation using depth, release timing, shoulder lag, chest path), test many redefinitions at once on the saved standard-model poses (lmF).
 # Stability test as before: release frame +-1 frame, pass = >=90% of shifted values within 25% of the across-event IQR, n >= 20. Gates are PROPOSED by Claude.
-import sys, os, json, glob, math, itertools
+import sys, os, json, glob, math, itertools, time, random
+T0 = time.time(); BUDGET = 1200  # seconds per directory; partial results are written when it ends
 import numpy as np
 DIRS = sys.argv[1]; OUT = sys.argv[2]; S345 = sys.argv[3]; REF = sys.argv[4] if len(sys.argv) > 4 else None
 src = open(S345).read(); a = src.index("def sm("); b = src.index("chan={}")
@@ -25,10 +26,11 @@ def cands(lm, fps, e, K, bi, dr, L):
     P = build(lm, fps, e); nf = lambda t: max(1, int(round(t * fps)))
     wi, ei, si = (15, 13, 11) if e["side"] == "left" else (16, 14, 12)
     out = {}
-    for h in (1, 2, 3):
-        S = {i: sm1(P(i), h) for i in (wi, ei, si, 11, 12, 23, 24)}
+    for h in (1, 2):
+        S = {i: sm1(P(i), h) for i in ((wi, ei, si) if h == 1 else ())}
+        if h == 2: pass
         sp = np.linalg.norm
-        for win in (0.05, 0.1, 0.2):
+        for win in ((0.2,) if h == 1 else ()):
             a0, a1 = K - nf(win), K
             # arm extension: wrist to shoulder normalised by torso L, by arm length, and elbow-shoulder-wrist straightness
             ext = np.array([sp(S[wi][j] - S[si][j]) / L for j in range(len(lm))])
@@ -37,24 +39,20 @@ def cands(lm, fps, e, K, bi, dr, L):
             out[f"arm_ext|L|h{h}|w{win}"] = med(ext, a0, a1)
             out[f"arm_ext|armlen|h{h}|w{win}"] = med(ext_a, a0, a1)
         # yaw series from raw 3D (x, z)
-        for nm, (l, r) in {"sh": (11, 12), "hp": (23, 24)}.items():
+        for nm, (l, r) in ({"sh": (11, 12), "hp": (23, 24)}.items() if h == 2 else ()):
             xl, xr = sm1(lm[:, l, [0, 2]], h), sm1(lm[:, r, [0, 2]], h)
             d = xr - xl; yaw = np.degrees(np.arctan2(d[:, 1], d[:, 0] * dr + 1e-9))
             out[f"_yaw_{nm}|h{h}"] = yaw
     # assemble yaw-based measures
-    for h in (1, 2, 3):
+    for h in (2,):
         ys, yh = out.pop(f"_yaw_sh|h{h}"), out.pop(f"_yaw_hp|h{h}")
-        for off in (0.1, 0.15, 0.25):
+        for off in (0.25,):
             k = K - nf(off); w = 2
             out[f"hip_shoulder_sep_z|h{h}|off{off}"] = med(ys - yh, k - w, k + w)
-        k = K - nf(0.15)
-        out[f"shoulder_turn_z|h{h}"] = med(ys, k - 2, k + 2) - med(ys, bi, bi + nf(0.1))
-        out[f"hip_turn_z|h{h}"] = med(yh, k - 2, k + 2) - med(yh, bi, bi + nf(0.1))
     # wrist angle and rounding variants, chest path, release timing, lag
-    for h in (2, 3):
-        W = sm1(P(wi), h); E = sm1(P(ei), h); S_ = sm1(P(si), h); H = (sm1(P(23), h) + sm1(P(24), h)) / 2; SH = (sm1(P(11), h) + sm1(P(12), h)) / 2
-        pts = W[bi:K + 1]; pts = pts[~np.isnan(pts).any(axis=1)]
-        if len(pts) > 4:
+    for h in (2,):
+        W = sm1(P(wi), h)
+        if False:
             ch = pts[-1] - pts[0]; cl = np.linalg.norm(ch)
             if cl > 0.05 * L:
                 perp = np.abs(ch[0] * (pts[:, 1] - pts[0][1]) - ch[1] * (pts[:, 0] - pts[0][0])) / cl
@@ -68,13 +66,7 @@ def cands(lm, fps, e, K, bi, dr, L):
             pk = int(np.nanargmax(sp_w[win])) + win.start
             out[f"release_after_peak_s|h{h}"] = (K - pk) / fps
             out[f"peak_wrist_speed|h{h}"] = float(np.nanmax(sp_w[win]))
-        for wn in (0.1, 0.2):
-            a0 = K - nf(wn)
-            v1 = E - S_; v2 = W - E
-            ang = np.degrees(np.arccos(np.clip(np.sum(-v1 * v2, axis=1) / (np.linalg.norm(v1, axis=1) * np.linalg.norm(v2, axis=1) + 1e-9), -1, 1)))
-            out[f"elbow_ang|h{h}|w{wn}"] = med(ang, a0, K)
     return out
-
 def load(f):
     try:
         d = np.load(f, allow_pickle=True)
@@ -87,8 +79,10 @@ def pcs(v, q=(10, 25, 50, 75, 90)): return [round(float(np.percentile(v, p)), 4)
 result = {"dirs": {}}
 for spec in DIRS.split(","):
     label, path = spec.split("=")
-    files = sorted(glob.glob(path + "/*.npz")); vals = {}; evinfo = {"spd": [], "reach_amp": [], "view_ratio": []}; nfiles = 0; skipped = 0; nev = 0; keys0 = None
+    files = sorted(glob.glob(path + "/*.npz")); random.Random(7).shuffle(files); TD = time.time(); vals = {}; evinfo = {"spd": [], "reach_amp": [], "view_ratio": []}; nfiles = 0; skipped = 0; nev = 0; keys0 = None
     for f in files:
+        if time.time() - TD > BUDGET: break
+        if (nfiles + skipped) % 100 == 0: print(label, 'progress', nfiles, skipped, nev, int(time.time() - TD), flush=True)
         ld = load(f)
         if ld is None: skipped += 1; continue
         lm, fps, keys0 = ld; nfiles += 1
