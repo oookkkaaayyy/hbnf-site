@@ -6,131 +6,225 @@
 <title>Throw check</title>
 <style>
 :root{color-scheme:dark}
-body{margin:0;padding:max(12px,env(safe-area-inset-top)) 12px 28px;background:#0b0d10;color:#e6e9ee;font:15px/1.4 -apple-system,system-ui,sans-serif}
-h1{font-size:18px;margin:0 0 10px}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-label.btn{display:inline-block;padding:13px 16px;background:#1f6feb;border-radius:10px;font-weight:600}
-label.btn.alt{background:#2b3340}
-input{display:none}
-#st{margin:10px 0;color:#9aa4b2;min-height:20px}
-#ver{font-size:11px;color:#6b7686}
+body{margin:0;padding:max(12px,env(safe-area-inset-top)) 12px 40px;background:#0b0d10;color:#e6e9ee;font:15px/1.4 -apple-system,system-ui,sans-serif}
+h1{font-size:18px;margin:0 0 10px}h2{font-size:16px;margin:14px 0 6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+label.btn,button.btn{display:inline-block;padding:13px 16px;background:#1f6feb;border-radius:10px;font-weight:600;color:#fff;border:0;font-size:15px}
+label.btn.alt,button.btn.alt{background:#2b3340}
+input[type=file]{display:none}
+select,input[type=text]{font-size:16px;padding:9px;border-radius:8px;border:1px solid #2b3340;background:#151a21;color:#e6e9ee}
+#st{margin:10px 0;color:#9aa4b2;min-height:20px}#ver{font-size:11px;color:#6b7686}
 .card{background:#151a21;border-radius:12px;padding:10px;margin:10px 0}
-.card img{width:100%;border-radius:8px;display:block}
-.ok{color:#56d364}.bad{color:#f0883e}.na{color:#9aa4b2}.warn{color:#e3b341}
-.row{margin:5px 0}
-.small{font-size:12px;color:#9aa4b2}
-</style></head><body>
+.card img{width:100%;border-radius:8px;display:block;margin:6px 0}
+.item{border-left:4px solid #f0883e;padding:6px 0 6px 10px;margin:12px 0}
+.item.fine{border-color:#e3b341}
+.ok{color:#56d364}.warn{color:#e3b341}.small{font-size:12px;color:#9aa4b2}
+.row{margin:5px 0}.num{display:inline-block;background:#f0883e;color:#000;border-radius:50%;width:22px;height:22px;text-align:center;font-weight:700;margin-right:6px}
+a{color:#58a6ff}.clip{margin:6px 0;padding:6px;background:#0f1318;border-radius:8px}
+.tag{font-size:11px;color:#9aa4b2;text-transform:uppercase;letter-spacing:.04em}
+.pv{position:relative;background:#000;border-radius:10px;overflow:hidden;margin:8px 0}.pv video{width:100%;display:block;height:auto}.pv canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.pop{background:#0f1318;border:1px solid #2b3340;border-radius:10px;padding:10px;min-height:120px;margin:6px 0}.pop.on{border-color:#f0883e}.pop .hint{color:#9aa4b2}.pop .pi{margin:6px 0}.pop .btn{margin-top:6px}.tl{position:relative;padding-top:30px;margin:6px 0}.tl .mk{position:absolute;left:11px;right:11px;top:0;height:26px}.tl .mkb{position:absolute;transform:translateX(-50%);min-width:26px;height:26px;border-radius:13px;border:0;background:#f0883e;color:#000;font-weight:700;padding:0 6px}.sk{width:100%;margin:0}.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}button.btn.sm{padding:9px 12px;font-size:14px}button.btn.on{background:#1f6feb}</style><style id="icss"></style></head><body>
 <h1>Throw check</h1>
-<div class="btns">
-<label class="btn">Record a throw<input id="cam" type="file" accept="video/*" capture="environment"></label>
-<label class="btn alt">Pick a video<input id="lib" type="file" accept="video/*"></label>
-</div>
-<div id="st">Ready.</div><div id="ver">Checking offline copy...</div><div id="out"></div>
-<video id="v" playsinline muted preload="auto" style="display:none"></video>
-<canvas id="c" style="display:none"></canvas>
+<div class="row"><span class="small">Thrower</span><br><select id="thrower"></select> <input id="newname" type="text" placeholder="New name" size="12"> <button class="btn alt" id="addth" style="padding:9px 12px">Add</button></div>
+<div class="btns"><label class="btn">Record a throw<input id="cam" type="file" accept="video/*" capture="environment"></label>
+<label class="btn alt">Pick a video<input id="lib" type="file" accept="video/*"></label></div>
+<div class="small">Film from the side, phone at hip height, about 15 feet away, whole body in frame. Any side-ish angle works.</div>
+<div id="st">Ready.</div><div id="ver">Checking offline copy...</div>
+<div id="pend"></div><div id="out"></div>
+<video id="v" playsinline muted preload="auto" style="display:none"></video><canvas id="c" style="display:none"></canvas>
 <script type="module">
 import { PoseLandmarker, FilesetResolver } from "./vendor/vision_bundle.mjs";
-import { eventsFrom, checkRules } from "./analyzer.mjs";
-// Stable, coach-supported checks only. Elbow is not offered until its measurement is reliable.
+import { eventsFrom } from "./analyzer.mjs";
+import { buildFeedback } from "./feedback.mjs";
+import { getToken, uploadPackage, qAdd, qAll, qDel, flush } from "./drive.mjs";
 const RULES = {
-  head_off: { status: "supported", p10: -0.35, p90: 0.27 },
-  reach_amp: { status: "supported", p10: 0.64, p90: 1.04 }
-};
-const MEAN = {
-  head_off: ["Head position over the hips at release", "how far your head sits to one side of your hips when the disc leaves your hand"],
-  reach_amp: ["Reach-back distance", "how far back your throwing hand travels before the pull, compared with your body size"]
+  head_off: { p10: -0.43, p90: 0.30 }, head_drift: { p10: -0.14, p90: 0.52 }, reach_amp: { p10: 0.62, p90: 1.00 },
+  x_step_spread: { p10: 0.33, p90: 1.16 }, hip_travel: { p10: -0.25, p90: 0.37 }, ankle_sep_v3: { p10: 0.131, p90: 0.986 },
+  plant_fwd_v3: { p10: 0.018, p90: 0.529 }, plant_knee_deg_v3: { p10: 120.8, p90: 177.6 }, ft_wrist_h: { p10: -0.971, p90: 0.211 },
+  ft_wrist_cross: { p10: -0.581, p90: 0.66 }, ft_ext_v3: { p10: 0.363, p90: 1.021 }
 };
 const FPS = 30, MAXS = 20;
 const $ = (id) => document.getElementById(id);
 const st = (t) => ($("st").textContent = t);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let CUES = {}; try { CUES = await (await fetch("./cues.json")).json(); } catch (e) {}
+// thrower list
+const getTh = () => { try { return JSON.parse(localStorage.getItem("tc_throwers") || "[]"); } catch (e) { return []; } };
+function drawTh() { const l = getTh(), cur = localStorage.getItem("tc_cur") || ""; $("thrower").innerHTML = (l.length ? "" : '<option value="">Add a thrower first</option>') + l.map((n) => '<option' + (n === cur ? " selected" : "") + ">" + esc(n) + "</option>").join(""); }
+$("addth").addEventListener("click", () => { const n = $("newname").value.trim().replace(/[\\\/:*?"<>|]/g, "").slice(0, 40); if (!n) return; const l = getTh(); if (!l.includes(n)) l.push(n); localStorage.setItem("tc_throwers", JSON.stringify(l)); localStorage.setItem("tc_cur", n); $("newname").value = ""; drawTh(); });
+$("thrower").addEventListener("change", () => localStorage.setItem("tc_cur", $("thrower").value));
+drawTh();
 (async () => {
-  let ver = "";
-  try { ver = (await (await fetch("./manifest.json")).json()).version; } catch (e) {}
+  let ver = ""; try { ver = (await (await fetch("./manifest.json")).json()).version; } catch (e) {}
   $("ver").textContent = "Version " + (ver || "unknown") + " | Checking offline copy...";
-  if ("serviceWorker" in navigator) {
-    try { await navigator.serviceWorker.register("./sw.js"); await navigator.serviceWorker.ready;
-      const k = await caches.keys(); $("ver").textContent = "Version " + (ver || "unknown") + " | " + (k.length ? "Offline copy ready" : "Offline copy not ready");
-    } catch (e) { $("ver").textContent = "Version " + (ver || "unknown") + " | Offline copy failed"; }
-  } else $("ver").textContent = "Version " + (ver || "unknown") + " | Offline copy not supported here";
+  if ("serviceWorker" in navigator) { try { await navigator.serviceWorker.register("./sw.js"); await navigator.serviceWorker.ready; const k = await caches.keys(); $("ver").textContent = "Version " + (ver || "unknown") + " | " + (k.length ? "Offline copy ready" : "Offline copy not ready"); } catch (e) { $("ver").textContent = "Version " + (ver || "unknown") + " | Offline copy failed"; } } else $("ver").textContent = "Version " + (ver || "unknown") + " | Offline copy not supported here";
+  drawPend();
 })();
 let pl = null;
-async function model() {
-  if (pl) return pl;
-  const fs = await FilesetResolver.forVisionTasks("./vendor/wasm");
-  pl = await PoseLandmarker.createFromOptions(fs, {
-    baseOptions: { modelAssetPath: "./vendor/pose_landmarker_full.task" },
-    runningMode: "VIDEO", numPoses: 2
-  });
-  return pl;
-}
-const seek = (v, t) => new Promise((r) => { const h = () => { v.removeEventListener("seeked", h); r(); }; v.addEventListener("seeked", h); v.currentTime = t; });
-const cant = (msg) => '<div class="card na"><div class="row">Can\'t tell.</div><div class="row">' + msg + '</div></div>';
-function drawPts(x, c, lm, i) {
+async function model() { if (pl) return pl; const fs = await FilesetResolver.forVisionTasks("./vendor/wasm"); pl = await PoseLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: "./vendor/pose_landmarker_full.task" }, runningMode: "VIDEO", numPoses: 2 }); return pl; }
+let seekMiss = 0, TS = 0;
+const seek = (v, t) => new Promise((r) => { let done = false; const fin = (miss) => { if (done) return; done = true; if (miss) seekMiss++; v.removeEventListener("seeked", h); clearTimeout(to); r(); }; const h = () => fin(false); const to = setTimeout(() => fin(true), 4000); v.addEventListener("seeked", h); v.currentTime = t; });
+function drawPts(x, c, lm, i, hl) {
   const g = (k) => { const o = (i * 33 + k) * 4; return isNaN(lm[o]) ? null : [lm[o] * c.width, lm[o + 1] * c.height]; };
   const dot = (p, col) => { if (!p) return; x.beginPath(); x.arc(p[0], p[1], 6, 0, 7); x.fillStyle = col; x.fill(); x.lineWidth = 2; x.strokeStyle = "#000"; x.stroke(); };
-  const h1 = g(23), h2 = g(24), hm = h1 && h2 ? [(h1[0] + h2[0]) / 2, (h1[1] + h2[1]) / 2] : null, nose = g(0);
-  if (hm && nose) { x.beginPath(); x.moveTo(hm[0], hm[1]); x.lineTo(nose[0], nose[1]); x.lineWidth = 3; x.strokeStyle = "#e3b341"; x.stroke(); }
-  dot(nose, "#e3b341"); dot(hm, "#58a6ff"); dot(g(15), "#56d364"); dot(g(16), "#56d364");
+  const line = (a, b, col) => { if (a && b) { x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineWidth = 3; x.strokeStyle = col; x.stroke(); } };
+  const h1 = g(23), h2 = g(24), hm = h1 && h2 ? [(h1[0] + h2[0]) / 2, (h1[1] + h2[1]) / 2] : null, s1 = g(11), s2 = g(12), sm = s1 && s2 ? [(s1[0] + s2[0]) / 2, (s1[1] + s2[1]) / 2] : null;
+  line(hm, g(0), "#e3b341"); line(hm, sm, "#58a6ff"); line(g(27), g(25), "#d2a8ff"); line(g(25), h1, "#d2a8ff"); line(g(28), g(26), "#d2a8ff"); line(g(26), h2, "#d2a8ff");
+  dot(g(0), "#e3b341"); dot(hm, "#58a6ff"); dot(g(15), "#56d364"); dot(g(16), "#56d364"); dot(g(27), "#d2a8ff"); dot(g(28), "#d2a8ff");
+  for (const k of hl || []) { const p = g(k); if (p) { x.beginPath(); x.arc(p[0], p[1], 16, 0, 7); x.lineWidth = 4; x.strokeStyle = "#f0883e"; x.stroke(); } }
 }
-async function run(file) {
+const fmt = (k, v) => (typeof v === "number" ? (Math.round(v * 100) / 100) : v);
+const ITEM_CSS = ".item{border-left:4px solid #f0883e;padding:8px 0 8px 12px;margin:16px 0}.item.fine{border-color:#e3b341}.item .ttl{font-size:17px}.item img{width:100%;border-radius:8px;margin:8px 0}.zb{position:relative;height:10px;background:#2b3340;border-radius:5px;margin:10px 0 4px}.zb .zone{position:absolute;top:0;bottom:0;background:#238636;border-radius:5px}.zb .you{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#f0883e;border:2px solid #fff}.clipbtn{display:block;margin:6px 0;padding:10px 12px;background:#0f1318;border-radius:8px;text-decoration:none;color:#58a6ff}.clipbtn b{color:#e6e9ee}.when{display:inline-block;font-size:12px;background:#2b3340;border-radius:10px;padding:2px 8px;margin-left:6px;color:#c9d1d9}.sum{margin:6px 0 2px;padding-left:0;list-style:none}.sum li{margin:4px 0}.goodlist span{display:inline-block;margin:2px 8px 2px 0}";
+$("icss").textContent = ITEM_CSS;
+const HL = (it, side) => { const w = side === "right" ? 16 : 15; return ({ reach_amp: [w], x_step_spread: [27, 28], hip_travel: [23, 24], ankle_sep_v3: [27, 28], plant_fwd_v3: [27, 28], plant_knee_deg_v3: [25, 26], head_off: [0], head_drift: [0], ft_wrist_h: [w], ft_wrist_cross: [w], ft_ext_v3: [w] })[it.key] || []; };
+function momentOf(e, it) {
+  const t = e.t, pl = e.plant_before_release_s != null ? t - e.plant_before_release_s : t - 0.12, rc = e.lag_s != null ? pl - e.lag_s : t - 0.7;
+  const f = it.fam; let m, lab;
+  if (f === "reach_back") { m = rc; lab = "At full reach-back"; }
+  else if (f === "x_step") { m = Math.max(rc + 0.05, pl - 0.15); lab = "In the X-step"; }
+  else if (f === "weight_transfer") { m = pl; lab = "Driving into the plant"; }
+  else if (f === "plant_foot" || f === "posture_balance") { m = t; lab = "At release"; }
+  else { m = t + 0.3; lab = "After release"; }
+  return [Math.max(t - 1.6, Math.min(t + 0.8, m)), lab];
+}
+function groupsOf(th) {
+  const m = {};
+  for (const it of th.fb.items) { const [t, lab] = momentOf(th.e, it); it.when = lab; (m[lab] = m[lab] || { lab, t, items: [] }).items.push(it); }
+  return Object.values(m).sort((a, b) => a.t - b.t);
+}
+function bar(it) {
+  const [a, b] = it.target, v = it.value, sp = b - a, lo = Math.min(a, v) - 0.2 * sp, hi = Math.max(b, v) + 0.2 * sp, p = (z) => Math.round((100 * (z - lo)) / (hi - lo));
+  return '<div class="zb"><div class="zone" style="left:' + p(a) + "%;width:" + (p(b) - p(a)) + '%"></div><div class="you" style="left:' + p(v) + '%"></div></div><div class="small">' + esc(it.label) + ": green is the range coaches use, the orange dot is you (" + fmt(it.key, v) + ").</div>";
+}
+function itemHtml(it, img, live) {
+  let h = '<div class="item' + (it.fine_tune ? " fine" : "") + '"><div class="row"><span class="num">' + it.rank + '</span><b class="ttl">' + esc(it.title) + '</b><span class="when">' + esc(it.when) + "</span></div>";
+  if (img) h += '<img src="' + img + '">';
+  h += '<div class="row">' + esc(it.fix) + "</div>";
+  if (live) h += '<button class="btn alt sm jump" data-rank="' + it.rank + '">Show me on the video</button>';
+  h += bar(it);
+  h += '<div class="row"><span class="tag">Practice this</span><br>' + esc(it.drill) + "</div>";
+  h += '<div class="row"><span class="tag">Why it matters</span><br>' + esc(it.effect) + "</div>";
+  for (const c of it.clips) h += '<a class="clipbtn" href="' + esc(c.url) + '" target="_blank" rel="noopener">&#9654; <b>' + (c.role === "How to do it" ? "Watch a coach do it" : "See what the mistake looks like") + "</b><br><span class=\"small\">" + esc(c.ch) + " at " + Math.floor(c.t / 60) + ":" + String(c.t % 60).padStart(2, "0") + "</span></a>";
+  return h + "</div>";
+}
+const summaryHtml = (th) => '<ol class="sum">' + th.fb.items.map((it) => '<li><span class="num">' + it.rank + "</span>" + esc(it.title) + "</li>").join("") + "</ol>";
+const workingHtml = (th) => (th.fb.working.length ? '<h2>What is already good</h2><div class="goodlist ok">' + th.fb.working.map((w) => "<span>&#10003; " + esc(w.label) + "</span>").join("") + "</div>" : "");
+function throwHtml(th, idx) {
+  let h = '<div class="card throw" data-i="' + idx + '"><div class="tag">Throw ' + (idx + 1) + " at about " + th.t + " s, " + th.side + " arm</div>";
+  h += '<div class="pv"><video playsinline webkit-playsinline muted></video><canvas></canvas></div><div class="pop"></div>';
+  h += '<div class="tl"><div class="mk"></div><input type="range" class="sk" min="0" max="1000" value="0"></div>';
+  h += '<div class="ctl"><button class="btn sm play">Play</button> <button class="btn alt sm rt" data-r="0.25">0.25x</button><button class="btn sm rt on" data-r="0.5">0.5x</button><button class="btn alt sm rt" data-r="1">1x</button> <label class="small"><input type="checkbox" class="stop" checked> Stop at each tip</label></div>';
+  h += '<div class="small">Tap a numbered dot to jump to that tip. The orange ring shows where to look.</div>';
+  h += "<h2>" + (th.fb.items.length > 1 ? th.fb.items.length + " things to work on, most important first" : "What to work on") + "</h2>" + summaryHtml(th);
+  for (const it of th.fb.items) h += itemHtml(it, null, true);
+  return h + workingHtml(th) + "</div>";
+}
+function mount(box, th, src) {
+  const v = box.querySelector("video"), cv = box.querySelector("canvas"), pop = box.querySelector(".pop"), sk = box.querySelector(".sk"), mk = box.querySelector(".mk"), pb = box.querySelector(".play"), stopEach = box.querySelector(".stop");
+  const T0 = Math.max(0, th.t - 2.0), T1 = Math.min(th.dur, th.t + 1.2), gs = th.groups; let rate = 0.5, armed = [], cur = null, pending = null;
+  v.src = src; v.preload = "auto";
+  const fr = () => Math.max(0, Math.min(th.n - 1, Math.round(v.currentTime * FPS)));
+  const draw = () => { const w = v.clientWidth, h = v.clientHeight; if (!w) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } const x = cv.getContext("2d"); x.clearRect(0, 0, w, h); drawPts(x, cv, th.lm, fr(), cur ? cur.items.flatMap((it) => HL(it, th.side)) : []); sk.value = Math.max(0, Math.min(1000, Math.round((1000 * (v.currentTime - T0)) / (T1 - T0)))); };
+  const arm = () => { armed = gs.map((g) => v.currentTime < g.t - 0.05); };
+  const hide = () => { cur = null; pop.className = "pop"; pop.innerHTML = '<div class="hint">Press Play. Each tip appears here at the moment it happens in the throw.</div>'; }; hide();
+  const show = (g, btn) => { cur = g; pop.className = "pop on"; pop.innerHTML = '<div class="tag">' + esc(g.lab) + "</div>" + g.items.map((it) => '<div class="pi"><span class="num">' + it.rank + "</span><b>" + esc(it.title) + "</b><div>" + esc(it.fix) + "</div></div>").join("") + (btn ? '<button class="btn sm cont">Continue</button>' : ""); const b = pop.querySelector(".cont"); if (b) b.addEventListener("click", () => { hide(); go(); }); };
+  const go = () => { if (v.currentTime >= T1 - 0.05 || v.currentTime < T0 - 0.05) { v.currentTime = T0; } v.playbackRate = rate; v.play().catch(() => {}); pb.textContent = "Pause"; };
+  gs.forEach((g, i) => { const b = document.createElement("button"); b.className = "mkb"; b.style.left = Math.max(0, Math.min(100, (100 * (g.t - T0)) / (T1 - T0))) + "%"; b.textContent = g.items.map((it) => it.rank).join(""); b.addEventListener("click", () => { v.pause(); pb.textContent = "Play"; pending = g; v.currentTime = g.t; }); mk.appendChild(b); });
+  v.addEventListener("loadedmetadata", () => { v.currentTime = T0; });
+  v.addEventListener("seeked", () => { arm(); if (pending) { const g = pending; pending = null; show(g, false); } else if (!(v.paused && cur && Math.abs(v.currentTime - cur.t) < 0.06)) hide(); });
+  pb.addEventListener("click", () => { if (!v.paused) { v.pause(); pb.textContent = "Play"; } else { hide(); go(); } });
+  box.querySelectorAll(".rt").forEach((b) => b.addEventListener("click", () => { rate = +b.dataset.r; box.querySelectorAll(".rt").forEach((o) => { o.classList.toggle("on", o === b); o.classList.toggle("alt", o !== b); }); if (!v.paused) v.playbackRate = rate; }));
+  sk.addEventListener("input", () => { v.pause(); pb.textContent = "Play"; v.currentTime = T0 + (sk.value / 1000) * (T1 - T0); });
+  box.querySelectorAll(".jump").forEach((b) => b.addEventListener("click", () => { const g = gs.find((q) => q.items.some((it) => it.rank === +b.dataset.rank)); if (!g) return; v.pause(); pb.textContent = "Play"; pending = g; v.currentTime = g.t; box.querySelector(".pv").scrollIntoView({ behavior: "smooth", block: "center" }); }));
+  const tick = () => {
+    draw();
+    if (!v.paused) {
+      const t = v.currentTime;
+      if (t >= T1) { v.pause(); pb.textContent = "Replay"; }
+      else {
+        gs.forEach((g, i) => { if (armed[i] && t >= g.t) { armed[i] = false; if (stopEach.checked) { v.pause(); pb.textContent = "Play"; show(g, true); } else show(g, false); } });
+        if (cur && !stopEach.checked && t > cur.t + 2.5) hide();
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+function reportHtml(who, when, throws) {
+  let h = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Throw check report</title><style>body{margin:0;padding:14px;background:#0b0d10;color:#e6e9ee;font:16px/1.45 -apple-system,system-ui,sans-serif;max-width:720px;margin:auto}h1{font-size:20px}h2{font-size:17px;margin:18px 0 6px}.card{background:#151a21;border-radius:12px;padding:12px;margin:12px 0}.small{font-size:13px;color:#9aa4b2}.row{margin:6px 0}.tag{font-size:11px;color:#9aa4b2;text-transform:uppercase;letter-spacing:.04em}.num{display:inline-block;background:#f0883e;color:#000;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px}.ok{color:#56d364}a{color:#58a6ff}' + ITEM_CSS + '</style></head><body><h1>Throw check report</h1><div class="small">' + esc(who) + " | " + esc(when) + ' | The video is saved in this same folder (file starting with "video").</div>';
+  throws.forEach((th, i) => {
+    h += '<div class="card"><div class="tag">Throw ' + (i + 1) + " at about " + th.t + " s, " + th.side + " arm</div><h2>" + (th.fb.items.length > 1 ? th.fb.items.length + " things to work on, most important first" : "What to work on") + "</h2>" + summaryHtml(th);
+    for (const it of th.fb.items) h += itemHtml(it, it.img, false);
+    h += workingHtml(th) + "</div>";
+  });
+  return h + '<div class="small">Targets are the middle range of about 950 throws from 177 coach videos. Wording and priorities are a first version and are being refined.</div></body></html>';
+}
+let LAST = null;
+function drawPend() { qAll().then((a) => { $("pend").innerHTML = a && a.length ? '<div class="card"><div class="row">' + a.length + ' waiting to save to Drive.</div><button class="btn" id="sendq">Send now</button></div>' : ""; const b = $("sendq"); if (b) b.addEventListener("click", sendQ); }).catch(() => {}); }
+async function sendQ() { try { st("Signing in to Google..."); const r = await flush("", (i, n, nm) => st("Saving " + i + " of " + n + ": " + nm)); st("Saved " + r.sent + " to Drive."); } catch (e) { st("Not sent: " + e.message + ". Still saved on this phone."); } drawPend(); }
+async function savePkg() {
+  const who = $("thrower").value; if (!who) { st("Add and pick a thrower first."); return; }
+  if (!LAST) return;
+  const pkg = { id: "p" + Date.now(), thrower: who, folderName: LAST.folder, files: LAST.files };
+  await qAdd(pkg); window.__pkg = { id: pkg.id, files: pkg.files.map((f) => f.name), thrower: who, folder: pkg.folderName };
+  try { st("Signing in to Google..."); const token = await getToken(""); await uploadPackage(token, pkg, (i, n, nm) => st("Saving " + i + " of " + n + ": " + nm)); await qDel(pkg.id); st("Saved to Drive: Throw Check / " + who + " / " + pkg.folderName); }
+  catch (e) { st("Not sent: " + e.message + ". It is saved on this phone and will send when you tap Send now."); }
+  drawPend();
+}
+async function run(file) { try { await runInner(file); } finally { TS += 3600000; } }
+async function runInner(file) {
   if (!file) return;
-  $("out").innerHTML = ""; const t0 = performance.now(); window.__ev = null; window.__q = null;
+  $("out").innerHTML = ""; const t0 = performance.now(); window.__ev = null; window.__q = null; window.__fb = null; LAST = null;
   try {
-    st("Loading model...");
-    const m = await model();
+    st("Loading model..."); const m = await model();
     const v = $("v"), c = $("c"), x = c.getContext("2d");
     v.src = URL.createObjectURL(file);
     await new Promise((r, j) => { v.onloadedmetadata = r; v.onerror = () => j(new Error("Cannot read this video. Try recording again.")); });
     const dur = Math.min(v.duration, MAXS), n = Math.floor(dur * FPS);
     if (!(n > 10)) throw new Error("Video is too short");
     const sc = Math.min(1, 640 / v.videoWidth); c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
-    const lm = new Float32Array(n * 33 * 4).fill(NaN);
-    let found = 0, multi = 0, cut = 0;
+    seekMiss = 0; const lm = new Float32Array(n * 33 * 4).fill(NaN); let found = 0, multi = 0, cut = 0;
     for (let i = 0; i < n; i++) {
       await seek(v, i / FPS); x.drawImage(v, 0, 0, c.width, c.height);
-      const r = m.detectForVideo(c, Math.round((i * 1000) / FPS) + 1 + i);
-      const p = r.landmarks && r.landmarks[0];
-      if (p) {
-        found++; if (r.landmarks.length > 1) multi++;
+      const r = m.detectForVideo(c, TS + Math.round((i * 1000) / FPS) + 1 + i); const p = r.landmarks && r.landmarks[0];
+      if (p) { found++; if (r.landmarks.length > 1) multi++;
         for (let k = 0; k < 33; k++) { const o = (i * 33 + k) * 4; lm[o] = p[k].x; lm[o + 1] = p[k].y; lm[o + 2] = p[k].z; lm[o + 3] = p[k].visibility; }
-        const ank = [27, 28].map((k) => p[k]), head = p[0];
-        const low = ank.every((a) => a.y > 0.98 || a.visibility < 0.4), hi = head.y < 0.01 || head.visibility < 0.4;
-        if (low || hi) cut++;
-      }
+        const ank = [27, 28].map((k) => p[k]), head = p[0]; if (ank.every((a) => a.y > 0.98 || a.visibility < 0.4) || head.y < 0.01 || head.visibility < 0.4) cut++; }
+      if (seekMiss > 8) throw new Error("This phone could not read the video frames. Try recording again, or pick a shorter clip.");
       if (i % 10 === 0) st("Analyzing " + Math.round((100 * i) / n) + "%");
     }
-    const q = { frames: n, found: +(found / n).toFixed(2), multi: +(multi / n).toFixed(2), cut: +(cut / Math.max(1, found)).toFixed(2) };
-    window.__q = q;
-    if (found / n < 0.3) { $("out").innerHTML = cant("No person found. Film from the side with your whole body in frame."); st("Done."); return; }
-    if (multi / found > 0.25) { $("out").innerHTML = cant("More than one person is in view. Film with only the thrower in frame."); st("Done."); return; }
-    if (cut / found > 0.4) { $("out").innerHTML = cant("Your head or feet are cut off. Step back so your whole body stays in frame."); st("Done."); return; }
+    const q = { frames: n, found: +(found / n).toFixed(2), multi: +(multi / n).toFixed(2), cut: +(cut / Math.max(1, found)).toFixed(2) }; window.__q = q;
+    const stop = (msg) => { $("out").innerHTML = '<div class="card warn"><div class="row">' + msg + "</div></div>"; st("Done."); };
+    if (found / n < 0.3) return stop("No person found. Film from the side with your whole body in frame, then try again.");
+    if (multi / found > 0.25) return stop("More than one person is in view. Film with only the thrower in frame, then try again.");
+    if (cut / found > 0.4) return stop("Your head or feet are cut off. Step back so your whole body stays in frame, then try again.");
     const evsRaw = eventsFrom(lm, n, FPS);
-    const ev0 = evsRaw.filter((e) => e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45).sort((x, y) => x.t - y.t);
+    const ev0 = evsRaw.filter((e) => e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45).sort((a, b) => a.t - b.t);
     const evs = []; for (const e of ev0) { if (!evs.length || e.t - evs[evs.length - 1].t >= 0.8) evs.push(e); }
-    const res = checkRules(evs, RULES);
     window.__ev = evsRaw; window.__evf = evs;
-    if (!res.length) { $("out").innerHTML = cant("No clear throw found. Start the video a moment before the run-up and keep going a moment after release."); }
-    for (const r of res) {
-      await seek(v, r.t); x.drawImage(v, 0, 0, c.width, c.height);
-      drawPts(x, c, lm, Math.min(n - 1, Math.round(r.t * FPS)));
-      const img = c.toDataURL("image/jpeg", 0.85);
-      const e = evs.find((q2) => q2.t === r.t && q2.side === r.side) || {};
-      let h = '<div class="card"><img src="' + img + '"><div class="row">Throw at about ' + r.t + ' s (' + r.side + ' arm)</div>';
-      if (!r.flags.length) h += '<div class="row ok">Head position and reach-back are inside the range the coaches show.</div>';
-      for (const f of r.flags) {
-        if (f.cant_tell) { h += '<div class="row na">Can\'t tell: ' + f.cant_tell + '</div>'; continue; }
-        const mm = MEAN[f.feature];
-        h += '<div class="row bad">' + mm[0] + ': ' + f.value + ' (coach range ' + f.coach_range[0] + ' to ' + f.coach_range[1] + ')</div><div class="row small">This is ' + mm[1] + '.</div>';
-      }
-      h += '<div class="row na">Elbow position: can\'t tell yet.</div>';
-      h += '<div class="row small">Yellow: head and hips. Green: hands.</div>';
-      h += '<div class="row small">Measured: head ' + e.head_off + ', reach ' + e.reach_amp + ', view ' + e.view_ratio + '</div>';
-      $("out").insertAdjacentHTML("beforeend", h + "</div>");
+    const full = evs.filter((e) => e.reach_amp >= 0.6), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
+    if (!full.length) return stop("No full throw found. Start recording a moment before your run-up and keep going a moment after release.");
+    if (!side.length) return stop("The camera is too far in front of or behind you. Move so the camera sees your side (anywhere from front-side to back-side works), then film again.");
+    const throws = [];
+    for (const e of side) {
+      const th = { t: e.t, side: e.side, e, lm, n, dur, fb: buildFeedback(e, RULES, CUES) }; th.groups = groupsOf(th);
+      for (const g of th.groups) { const tt = Math.max(0, Math.min(v.duration - 0.05, g.t)); await seek(v, tt); x.drawImage(v, 0, 0, c.width, c.height); drawPts(x, c, lm, Math.min(n - 1, Math.round(tt * FPS)), g.items.flatMap((it) => HL(it, th.side))); g.img = c.toDataURL("image/jpeg", 0.82); for (const it of g.items) it.img = g.img; }
+      throws.push(th);
     }
+    window.__fb = throws.map((t) => ({ t: t.t, items: t.fb.items.map((i) => ({ rank: i.rank, key: i.key, title: i.title, clips: i.clips.length, fix: !!i.fix, drill: !!i.drill, effect: !!i.effect })), working: t.fb.working.length }));
+    $("out").innerHTML = throws.map((t, i) => throwHtml(t, i)).join("") + '<div class="card"><button class="btn" id="save">Save to Drive</button> <button class="btn alt" id="dl">Download report</button></div>';
+    const d = new Date(), pad = (z) => String(z).padStart(2, "0"), stamp = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + "-" + pad(d.getMinutes());
+    const vsrc = URL.createObjectURL(file); document.querySelectorAll("#out .throw").forEach((bx, i) => mount(bx, throws[i], vsrc));
+    const who = $("thrower").value || "Unassigned", html = reportHtml(who, stamp, throws);
+    const ext = (file.name.match(/\.[A-Za-z0-9]+$/) || [".mov"])[0];
+    const files = [{ name: "report.html", mime: "text/html", blob: new Blob([html], { type: "text/html" }) }, { name: "video" + ext, mime: file.type || "video/quicktime", blob: file }];
+    const jb = async (u) => (await fetch(u)).blob(); let k = 0;
+    for (const t of throws) for (const g of t.groups) files.push({ name: "frame_" + ++k + ".jpg", mime: "image/jpeg", blob: await jb(g.img) });
+    LAST = { folder: stamp + " throw", files, html }; window.__last = { folder: LAST.folder, files: files.map((f) => f.name), report_len: html.length };
+    $("save").addEventListener("click", savePkg);
+    $("dl").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(files[0].blob); a.download = "throw-report.html"; a.click(); });
     st("Done in " + Math.round((performance.now() - t0) / 1000) + " s.");
-  } catch (e) { st("Failed: " + e.message); }
+  } catch (e) { st("Failed: " + e.message); try { if (pl) pl.close(); } catch (e2) {} pl = null; }
 }
 $("cam").addEventListener("change", (e) => run(e.target.files[0]));
 $("lib").addEventListener("change", (e) => run(e.target.files[0]));
-window.__upload = run;
 </script></body></html>
