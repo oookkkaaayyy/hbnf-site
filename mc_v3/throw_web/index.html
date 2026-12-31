@@ -62,7 +62,8 @@ drawTh();
   drawPend();
 })();
 let pl = null;
-async function model() { if (pl) return pl; const fs = await FilesetResolver.forVisionTasks("./vendor/wasm"); pl = await PoseLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: "./vendor/pose_landmarker_full.task" }, runningMode: "VIDEO", numPoses: 2 }); return pl; }
+async function heavyBytes() { try { const parts = []; for (let k = 1; k < 9; k++) { const r = await fetch("./vendor/pose_landmarker_heavy.task.part" + k); if (!r.ok) break; parts.push(new Uint8Array(await r.arrayBuffer())); } if (!parts.length) return null; const n = parts.reduce((a, p) => a + p.length, 0); const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out; } catch (e) { return null; } }
+async function model() { if (pl) return pl; const fs = await FilesetResolver.forVisionTasks("./vendor/wasm"); const hb = await heavyBytes(); const base = hb ? { modelAssetBuffer: hb } : { modelAssetPath: "./vendor/pose_landmarker_full.task" }; window.__poseModel = hb ? "heavy" : "full"; pl = await PoseLandmarker.createFromOptions(fs, { baseOptions: base, runningMode: "VIDEO", numPoses: 2 }); return pl; }
 let seekMiss = 0, TS = 0;
 const seek = (v, t) => new Promise((r) => { let done = false; const fin = (miss) => { if (done) return; done = true; if (miss) seekMiss++; v.removeEventListener("seeked", h); clearTimeout(to); r(); }; const h = () => fin(false); const to = setTimeout(() => fin(true), 4000); v.addEventListener("seeked", h); v.currentTime = t; });
 function drawPts(x, c, lm, i, hl) {
@@ -237,3 +238,5 @@ async function runInner(file) {
 $("cam").addEventListener("change", (e) => run(e.target.files[0]));
 $("lib").addEventListener("change", (e) => run(e.target.files[0]));
 </script></body></html>
+
+successfully downloaded text file (SHA: 56e612bc973134a4f7725b928389a9b7031ee822)
