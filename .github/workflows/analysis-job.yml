@@ -10,7 +10,7 @@ on:
         description: Whitelisted job name
         required: true
         type: choice
-        options: [r12_stability, r12_hvf, r12_sweep, r12_fit]
+        options: [r12_stability, r12_hvf, r12_sweep, r12_fit, r12_coach]
 permissions:
   contents: write
 concurrency:
