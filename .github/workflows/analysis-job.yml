@@ -40,7 +40,9 @@ jobs:
       - name: Run job
         run: |
           set -eu
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgles2 libgl1 libglib2.0-0
           pip install --quiet mediapipe opencv-python-headless numpy
+          python -c "import mediapipe; print('mediapipe ok', mediapipe.__version__)"
           mkdir -p ~/.config/rclone
           echo "$RCLONE_CONF_B64" | base64 -d > ~/.config/rclone/rclone.conf
           chmod 600 ~/.config/rclone/rclone.conf
