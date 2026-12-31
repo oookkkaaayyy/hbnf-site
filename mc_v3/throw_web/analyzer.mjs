@@ -78,19 +78,34 @@ function v6measures(P, shx, shy, hpx, hpy, L, dr, K, bi, n, fps, wi, si, ei) {
     if (k0 >= 0 && k1 > k0) { const A = smp(HP, k1), B = smp(HP, k0); put("hip_speed_v3", Math.hypot(A[0] - B[0], A[1] - B[1]) / ((k1 - k0) / fps) / L, 3); }
     let cm = NaN; for (let j = bi; j <= K; j++) { const a = smp(w, j), c = smp(CC, j), d = Math.hypot(a[0] - c[0], a[1] - c[1]) / L; if (!Number.isNaN(d) && (Number.isNaN(cm) || d < cm)) cm = d; }
     put("chest_dist_min_v3", cm, 3);
-    // v8 measures (Claude proposals, Mac-free, gated by stable_pct >= 90 and n >= 20 on heavy before they feed advice).
-    { const thr = wi === 16 ? R12 : L11, off = wi === 16 ? L11 : R12;
-      // shoulder tilt, camera-side independent: positive = throwing shoulder lower than the other shoulder, measured at release.
-      put("shoulder_tilt_thrw_deg_v3", wmed((j) => { const dx = Math.abs(thr.x[j] - off.x[j]); if (dx / L < 0.15) return null; return (Math.atan2(thr.y[j] - off.y[j], dx) * 180) / Math.PI; }, a0, a1), 3);
-      // arm elevation at release: shoulder to wrist line above horizontal (positive = wrist above shoulder).
-      put("arm_elev_deg_v3", wmed((j) => { const s2 = smp(s_, j), w2 = smp(w, j); const dx = Math.abs(w2[0] - s2[0]); if (Number.isNaN(dx)) return null; return (Math.atan2(s2[1] - w2[1], Math.max(dx, 0.02 * L)) * 180) / Math.PI; }, a0, a1), 3);
-      // wrist height at finish (shoulder y minus wrist y over torso length, window around 0.3 s after release), plus shot type.
-      put("wrist_h_v3", wmed((j) => { const s2 = smp(s_, j), w2 = smp(w, j); return (s2[1] - w2[1]) / L; }, Kf3 - nf1(0.05), Kf3 + nf1(0.05)), 3);
-      const lowR = wmed((j) => { const w2 = smp(w, j), h2 = smp(HP, j); return (w2[1] - h2[1]) / L; }, a0, a1);
-      let st = null;
-      if (lowR !== null && lowR > 0.1) st = "roller";
-      else if (!Number.isNaN(cm)) st = cm < 0.45 ? "backhand" : "forehand";
-      if (st) m.shot_type = st;
+    // v8/R13 measures (Claude proposals): exact ports of measure_v4.py core4 (Drive code folder), tuned on 64 TechDisc clips with heavy pose.
+    // Gate (Claude proposal): stable_pct >= 90 with n >= 20 at 120 fps with a 1 frame release shift. Release-window measures need slow motion video.
+    { const smh = (a, j, h) => { const lo = Math.max(0, j - h), hi = Math.min(n, j + h + 1), xs = [], ys = [];
+        for (let i = lo; i < hi; i++) if (!Number.isNaN(a.x[i]) && !Number.isNaN(a.y[i])) { xs.push(a.x[i]); ys.push(a.y[i]); }
+        return xs.length ? [med(xs), med(ys)] : [NaN, NaN]; };
+      const ix = P(wi === 16 ? 20 : 19, 0.3), thr = wi === 16 ? R12 : L11, off = wi === 16 ? L11 : R12;
+      put("wrist_h_v4", wmed((j) => (smh(s_, j, 1)[1] - smh(w, j, 1)[1]) / L, a0, a1), 3);
+      put("arm_elev_deg_v4", wmed((j) => { const s2 = smh(s_, j, 1), w2 = smh(w, j, 1); return (Math.atan2(s2[1] - w2[1], Math.abs(w2[0] - s2[0])) * 180) / Math.PI; }, a0, a1), 3);
+      put("shoulder_tilt_thrw_deg_v4", wmed((j) => { const dx = Math.abs(thr.x[j] - off.x[j]); if (dx / L < 0.15) return null; return (Math.atan2(thr.y[j] - off.y[j], dx) * 180) / Math.PI; }, a0, a1), 3);
+      put("arm_ext_v4", wmed((j) => { const a = smh(w, j, 2), b = smh(s_, j, 2); return Math.hypot(a[0] - b[0], a[1] - b[1]) / L; }, K - nf1(0.2), K), 3);
+      put("wrist_win_deg_v4", wmed((j) => { const e2 = smh(el, j, 2), w2 = smh(w, j, 2), i2 = smh(ix, j, 2); return ang(e2[0], e2[1], w2[0], w2[1], i2[0], i2[1]); }, K - nf1(0.15), K), 3);
+      const wid2 = (A, B, j) => Math.abs(smh(A, j, 2)[0] - smh(B, j, 2)[0]) / L;
+      let rs2 = NaN, rh2 = NaN;
+      for (let j = bi; j <= K; j++) { const a = wid2(L11, R12, j), b = wid2(L23, R24, j); if (!Number.isNaN(a) && (Number.isNaN(rs2) || a > rs2)) rs2 = a; if (!Number.isNaN(b) && (Number.isNaN(rh2) || b > rh2)) rh2 = b; }
+      const op2 = (wd, ref) => (ref > 0.05 ? (Math.acos(Math.max(0, Math.min(1, wd / ref))) * 180) / Math.PI : NaN);
+      const Kr2 = K - nf1(0.15), half = nf1(0.06);
+      const sr = wmed((j) => op2(wid2(L11, R12, j), rs2), Kr2 - half, Kr2 + half), sb = wmed((j) => op2(wid2(L11, R12, j), rs2), bi, bi + nf1(0.1));
+      if (sr !== null && sb !== null) put("shoulder_open_deg_v4", sr - sb, 3);
+      { const ds = []; for (let j = Math.max(bi, K - nf1(0.4)); j <= K - nf1(0.02); j++) { const d = op2(wid2(L11, R12, j), rs2) - op2(wid2(L23, R24, j), rh2); if (Number.isFinite(d)) ds.push(d); }
+        if (ds.length > 4) put("hip_shoulder_sep_deg_v4", ds.reduce((p, q) => p + q, 0) / ds.length, 3); }
+      { const pts = []; for (let j = Math.max(0, K - nf1(0.5)); j <= K - nf1(0.1); j++) { const p = smh(w, j, 2); if (!Number.isNaN(p[0]) && !Number.isNaN(p[1])) pts.push(p); }
+        if (pts.length >= 8) { const kk = Math.max(3, nf1(0.08)) | 1, h2 = kk >> 1, N = pts.length;
+          const ps = pts.map((_, i) => { let sx = 0, sy = 0; for (let t = i - h2; t <= i + h2; t++) { const q = pts[Math.min(N - 1, Math.max(0, t))]; sx += q[0]; sy += q[1]; } return [sx / kk, sy / kk]; });
+          const cx = ps[N - 1][0] - ps[0][0], cy = ps[N - 1][1] - ps[0][1], cl = Math.hypot(cx, cy);
+          if (cl >= 0.1 * L) { let mx = 0; for (const p of ps) mx = Math.max(mx, Math.abs((cx * (p[1] - ps[0][1]) - cy * (p[0] - ps[0][0])) / cl)); put("round_dev_v4", mx / cl, 3); } } }
+      // shot type (Claude proposal, thresholds unvalidated): low release = roller, else chest path decides backhand or forehand.
+      const lowR = wmed((j) => { const w2 = smh(w, j, 1), h2 = smh({ x: hpx, y: hpy }, j, 1); return (w2[1] - h2[1]) / L; }, a0, a1);
+      if (lowR !== null && lowR > 0.1) m.shot_type = "roller"; else if (!Number.isNaN(cm)) m.shot_type = cm < 0.45 ? "backhand" : "forehand";
     }
   }
   return m;
