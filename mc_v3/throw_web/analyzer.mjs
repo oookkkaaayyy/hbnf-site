@@ -25,6 +25,40 @@ function argExt(arr, lo, hi, wantMax) { // first extreme over non-NaN, -1 if non
   for (let i = lo; i < hi; i++) { const v = arr[i]; if (Number.isNaN(v)) continue; if (bi < 0 || (wantMax ? v > bv : v < bv)) { bi = i; bv = v; } }
   return bi;
 }
+const pyRound = (x) => { const f = Math.floor(x), d = x - f; if (d === 0.5) return f % 2 === 0 ? f : f + 1; return Math.round(x); };
+// v6 measures: exact ports of Mac measure_v2b _core (raw, at release frame) and measure_v3 core3 (window medians). Definitions fixed; see Drive analysis/measurement_table_v4.md.
+function v6measures(P, shx, shy, hpx, hpy, L, dr, K, bi, n, fps, wi, si) {
+  const m = {};
+  const put = (k, v, dp) => { if (v === null || v === undefined || Number.isNaN(v)) return; const s = 10 ** dp; m[k] = Math.round(v * s) / s; };
+  const nf0 = (t) => pyRound(t * fps), nf1 = (t) => Math.max(1, pyRound(t * fps));
+  const w = P(wi), s_ = P(si), p0 = P(0), A27 = P(27), A28 = P(28), L23 = P(23), R24 = P(24), K25 = P(25), K26 = P(26);
+  const nn = (...v) => v.some((q) => Number.isNaN(q));
+  const med = (v) => { const s = v.slice().sort((p, q) => p - q), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  if (!nn(p0.x[K], p0.y[K], hpx[K], hpy[K], p0.x[bi], p0.y[bi], hpx[bi], hpy[bi]))
+    put("head_drift", ((p0.x[K] - hpx[K]) * dr) / L - ((p0.x[bi] - hpx[bi]) * dr) / L, 2);
+  if (!nn(hpx[K], hpy[K], hpx[bi], hpy[bi])) put("hip_travel", ((hpx[K] - hpx[bi]) * dr) / L, 2);
+  { const lo = Math.max(0, K - nf0(1.0)), d = [];
+    for (let j = lo; j <= K; j++) if (!nn(A27.x[j], A27.y[j], A28.x[j], A28.y[j])) d.push((A27.x[j] - A28.x[j]) * dr);
+    if (d.length > 3) put("x_step_spread", Math.max(...d.map(Math.abs)) / L, 2); }
+  const Kf = Math.min(n - 1, K + nf0(0.3));
+  if (Kf > K && !nn(w.x[Kf], w.y[Kf], s_.x[Kf], s_.y[Kf])) {
+    put("ft_wrist_h", (s_.y[Kf] - w.y[Kf]) / L, 2);
+    if (!nn(shx[Kf], shy[Kf])) put("ft_wrist_cross", ((w.x[Kf] - shx[Kf]) * dr) / L, 2);
+  }
+  const sm3 = (a, j) => { const lo = Math.max(0, j - 1), hi = Math.min(n, j + 2), xs = [], ys = [];
+    for (let i = lo; i < hi; i++) if (!Number.isNaN(a.x[i]) && !Number.isNaN(a.y[i])) { xs.push(a.x[i]); ys.push(a.y[i]); }
+    return xs.length ? [med(xs), med(ys)] : [NaN, NaN]; };
+  const wmed = (fn, lo, hi) => { const vals = []; for (let j = Math.max(0, lo); j <= Math.min(n - 1, hi); j++) { const v = fn(j); if (v !== null && v !== undefined && !Number.isNaN(v)) vals.push(v); } return vals.length >= 2 ? med(vals) : null; };
+  const a0 = K - nf1(0.1), a1 = K;
+  put("ankle_sep_v3", wmed((j) => Math.abs(A27.x[j] - A28.x[j]) / L, a0, a1), 3);
+  const lead = (j) => (((A27.x[j] - hpx[j]) * dr) / L >= ((A28.x[j] - hpx[j]) * dr) / L) ? [A27, L23, K25] : [A28, R24, K26];
+  put("plant_fwd_v3", wmed((j) => { const l = lead(j); return ((l[0].x[j] - hpx[j]) * dr) / L; }, a0, a1), 3);
+  put("plant_knee_deg_v3", wmed((j) => { const l = lead(j); return ang(l[1].x[j], l[1].y[j], l[2].x[j], l[2].y[j], l[0].x[j], l[0].y[j]); }, a0, a1), 3);
+  const Kf3 = K + nf1(0.3);
+  put("ft_ext_v3", wmed((j) => { const a = sm3(w, j), b = sm3(s_, j); return Math.hypot(a[0] - b[0], a[1] - b[1]) / L; }, Kf3 - nf1(0.05), Kf3 + nf1(0.05)), 3);
+  return m;
+}
+
 export function eventsFrom(lm, n, fps) {
   const out = [], dt = 1 / fps;
   if (n < Math.trunc(1.5 * fps)) return out;
@@ -84,6 +118,7 @@ export function eventsFrom(lm, n, fps) {
           if (![shx[K], shy[K], hpx[K], hpy[K]].some(Number.isNaN))
             e.trunk_lean_deg = R((Math.atan2((shx[K] - hpx[K]) * dr, hpy[K] - shy[K]) * 180) / Math.PI, 1);
           if (!Number.isNaN(p0.x[K]) && !Number.isNaN(p0.y[K])) e.head_off = R(((p0.x[K] - hpx[K]) * dr) / L, 2);
+          Object.assign(e, v6measures(P, shx, shy, hpx, hpy, L, dr, K, bi, n, fps, wi, si));
           const fw = [];
           for (const [ai, hi_i] of [[27, 29], [28, 30]]) {
             const ax = X(K, ai), ay = Y(K, ai);
