@@ -40,7 +40,8 @@ const RULES = {
   head_off: { p10: -0.43, p90: 0.30 }, head_drift: { p10: -0.14, p90: 0.52 }, reach_amp: { p10: 0.62, p90: 1.00 },
   x_step_spread: { p10: 0.33, p90: 1.16 }, hip_travel: { p10: -0.25, p90: 0.37 }, ankle_sep_v3: { p10: 0.131, p90: 0.986 },
   plant_fwd_v3: { p10: 0.018, p90: 0.529 }, plant_knee_deg_v3: { p10: 120.8, p90: 177.6 }, ft_wrist_h: { p10: -0.971, p90: 0.211 },
-  ft_wrist_cross: { p10: -0.581, p90: 0.66 }, ft_ext_v3: { p10: 0.363, p90: 1.021 }
+  ft_wrist_cross: { p10: -0.581, p90: 0.66 }, ft_ext_v3: { p10: 0.363, p90: 1.021 },
+  runup_speed: { p10: 0.05, p90: 1.361 }, trunk_lean_deg: { p10: -15.6, p90: 8.12 }
 };
 const FPS = 30, MAXS = 20;
 const $ = (id) => document.getElementById(id);
@@ -75,16 +76,18 @@ function drawPts(x, c, lm, i, hl) {
 const fmt = (k, v) => (typeof v === "number" ? (Math.round(v * 100) / 100) : v);
 const ITEM_CSS = ".item{border-left:4px solid #f0883e;padding:8px 0 8px 12px;margin:16px 0}.item.fine{border-color:#e3b341}.item .ttl{font-size:17px}.item img{width:100%;border-radius:8px;margin:8px 0}.zb{position:relative;height:10px;background:#2b3340;border-radius:5px;margin:10px 0 4px}.zb .zone{position:absolute;top:0;bottom:0;background:#238636;border-radius:5px}.zb .you{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#f0883e;border:2px solid #fff}.clipbtn{display:block;margin:6px 0;padding:10px 12px;background:#0f1318;border-radius:8px;text-decoration:none;color:#58a6ff}.clipbtn b{color:#e6e9ee}.when{display:inline-block;font-size:12px;background:#2b3340;border-radius:10px;padding:2px 8px;margin-left:6px;color:#c9d1d9}.sum{margin:6px 0 2px;padding-left:0;list-style:none}.sum li{margin:4px 0}.goodlist span{display:inline-block;margin:2px 8px 2px 0}";
 $("icss").textContent = ITEM_CSS;
-const HL = (it, side) => { const w = side === "right" ? 16 : 15; return ({ reach_amp: [w], x_step_spread: [27, 28], hip_travel: [23, 24], ankle_sep_v3: [27, 28], plant_fwd_v3: [27, 28], plant_knee_deg_v3: [25, 26], head_off: [0], head_drift: [0], ft_wrist_h: [w], ft_wrist_cross: [w], ft_ext_v3: [w] })[it.key] || []; };
+const HL = (it, side) => { const w = side === "right" ? 16 : 15; return ({ reach_amp: [w], x_step_spread: [27, 28], hip_travel: [23, 24], ankle_sep_v3: [27, 28], plant_fwd_v3: [27, 28], plant_knee_deg_v3: [25, 26], head_off: [0], head_drift: [0], ft_wrist_h: [w], ft_wrist_cross: [w], ft_ext_v3: [w], runup_speed: [23, 24], trunk_lean_deg: [11, 12] })[it.key] || []; };
 function momentOf(e, it) {
-  const t = e.t, pl = e.plant_before_release_s != null ? t - e.plant_before_release_s : t - 0.12, rc = e.lag_s != null ? pl - e.lag_s : t - 0.7;
-  const f = it.fam; let m, lab;
-  if (f === "reach_back") { m = rc; lab = "At full reach-back"; }
-  else if (f === "x_step") { m = Math.max(rc + 0.05, pl - 0.15); lab = "In the X-step"; }
-  else if (f === "weight_transfer") { m = pl; lab = "Driving into the plant"; }
-  else if (f === "plant_foot" || f === "posture_balance") { m = t; lab = "At release"; }
+  // Times come from the frames the measures are taken at: reach-back frame (t_reach), widest X-step frame (t_xstep), release (t).
+  const t = e.t, rc = e.t_reach != null ? e.t_reach : t - 0.7, f = it.fam; let m, lab;
+  if (f === "run_up") { m = rc - 0.5; lab = "In the run-up"; }
+  else if (f === "reach_back") { m = rc; lab = "At full reach-back"; }
+  else if (f === "x_step") { m = e.t_xstep != null ? e.t_xstep : (rc + t) / 2 - 0.15; lab = "Feet at their widest"; }
+  else if (f === "weight_transfer") { m = (rc + t) / 2; lab = "Driving into the plant"; }
+  else if (f === "plant_foot") { m = t - 0.05; lab = "At the plant"; }
+  else if (f === "posture_balance") { m = t; lab = "At release"; }
   else { m = t + 0.3; lab = "After release"; }
-  return [Math.max(t - 1.6, Math.min(t + 0.8, m)), lab];
+  return [Math.max(t - 1.9, Math.min(t + 0.8, m)), lab];
 }
 function groupsOf(th) {
   const m = {};

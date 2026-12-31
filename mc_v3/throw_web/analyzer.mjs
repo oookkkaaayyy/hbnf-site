@@ -37,9 +37,10 @@ function v6measures(P, shx, shy, hpx, hpy, L, dr, K, bi, n, fps, wi, si) {
   if (!nn(p0.x[K], p0.y[K], hpx[K], hpy[K], p0.x[bi], p0.y[bi], hpx[bi], hpy[bi]))
     put("head_drift", ((p0.x[K] - hpx[K]) * dr) / L - ((p0.x[bi] - hpx[bi]) * dr) / L, 2);
   if (!nn(hpx[K], hpy[K], hpx[bi], hpy[bi])) put("hip_travel", ((hpx[K] - hpx[bi]) * dr) / L, 2);
-  { const lo = Math.max(0, K - nf0(1.0)), d = [];
-    for (let j = lo; j <= K; j++) if (!nn(A27.x[j], A27.y[j], A28.x[j], A28.y[j])) d.push((A27.x[j] - A28.x[j]) * dr);
-    if (d.length > 3) put("x_step_spread", Math.max(...d.map(Math.abs)) / L, 2); }
+  { const r0 = Math.max(0, bi - nf0(1.0)); if (bi > r0 && !nn(hpx[bi], hpy[bi], hpx[r0], hpy[r0])) put("runup_speed", Math.hypot(hpx[bi] - hpx[r0], hpy[bi] - hpy[r0]) / ((bi - r0) / fps) / L, 2); }
+  { const lo = Math.max(0, K - nf0(1.0)), d = [], ix = [];
+    for (let j = lo; j <= K; j++) if (!nn(A27.x[j], A27.y[j], A28.x[j], A28.y[j])) { d.push((A27.x[j] - A28.x[j]) * dr); ix.push(j); }
+    if (d.length > 3) { put("x_step_spread", Math.max(...d.map(Math.abs)) / L, 2); let bj = 0; d.forEach((q, i) => { if (Math.abs(q) > Math.abs(d[bj])) bj = i; }); m.t_xstep = Math.round((ix[bj] / fps) * 100) / 100; } }
   const Kf = Math.min(n - 1, K + nf0(0.3));
   if (Kf > K && !nn(w.x[Kf], w.y[Kf], s_.x[Kf], s_.y[Kf])) {
     put("ft_wrist_h", (s_.y[Kf] - w.y[Kf]) / L, 2);
@@ -107,7 +108,7 @@ export function eventsFrom(lm, n, fps) {
           for (let f = lo; f < hi; f++) pr[f - lo] = (w.x[f] - hpx[f]) * dr;
           const bj = argExt(pr, 0, pr.length, false);
           if (bj < 0) { k += Wd; continue; }
-          const bi = bj + lo; e.reach_amp = R(-pr[bj] / L, 2);
+          const bi = bj + lo; e.reach_amp = R(-pr[bj] / L, 2); e.t_reach = R(bi * dt, 2);
           const swd = Math.abs(p11.x[K] - p12.x[K]) / L; e.view_ratio = Number.isNaN(swd) ? null : R(swd, 2);
           const dd = new Float64Array(K + 1 - bi);
           for (let f = bi; f <= K; f++) dd[f - bi] = Math.hypot(w.x[f] - hpx[f], w.y[f] - hpy[f]);

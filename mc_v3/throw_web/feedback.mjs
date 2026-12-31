@@ -1,6 +1,7 @@
 // Feedback engine. Pure logic, no DOM, no network. Targets are the middle 80 percent of about 950 throws from 177 coach videos (Drive expert_ranges_v6.json).
 // Wording and impact weights are PROPOSED by Claude and not yet approved by Andrew. Order of PHASE follows the throw: reach-back, X-step, weight, plant, balance, finish.
 export const EFFECT = {
+  run_up: "Distance and timing: a smooth approach builds momentum without breaking your balance or timing.",
   reach_back: "Distance and power: the pull path is where the disc gains speed.",
   x_step: "Distance and timing: the X-step builds the momentum the pull turns into disc speed.",
   weight_transfer: "Distance and consistency: moving your hips into the plant turns body speed into disc speed.",
@@ -8,8 +9,14 @@ export const EFFECT = {
   posture_balance: "Accuracy and consistency: a steady head and balanced posture keep your release point repeatable.",
   follow_through: "Accuracy and shoulder health: a full finish shows the arm kept accelerating through release."
 };
-const W = { reach_back: 1.0, x_step: 1.0, weight_transfer: 1.2, plant_foot: 1.2, posture_balance: 1.1, follow_through: 0.8 };
+const W = { run_up: 1.0, reach_back: 1.0, x_step: 1.0, weight_transfer: 1.2, plant_foot: 1.2, posture_balance: 1.1, follow_through: 0.8 };
 export const FB = {
+  runup_speed: { fam: "run_up", phase: 0, label: "Run-up speed",
+    low: { title: "Add a smooth run-up", fix: "You barely move before you reach back. A short, controlled approach builds momentum for the throw.", drill: "Take three or four relaxed steps into every throw and let the speed build without rushing." },
+    high: { title: "Slow the run-up for control", fix: "You approach very fast, so your form has to rush to keep up. A slower, controlled approach keeps your timing and balance.", drill: "Throw at half your run-up speed and match the timing. Add speed only while the form stays the same." } },
+  trunk_lean_deg: { fam: "posture_balance", phase: 5, label: "Upper body lean at release",
+    low: { title: "Stay tall at release, do not lean back", fix: "Your upper body tips away from the target at release. Keep your chest stacked over your hips and front leg.", drill: "Finish each rep balanced on the front foot with your chest over it, without falling backward." },
+    high: { title: "Stay stacked, do not fall forward", fix: "Your upper body falls toward the target at release. Stay tall so your hips can rotate and your weight stays over the plant leg.", drill: "Hold the finish for two seconds on the front foot. If you tip forward, shorten the last step." } },
   reach_amp: { fam: "reach_back", phase: 1, label: "Reach-back distance",
     low: { title: "Take the disc further back", fix: "Reach back until your arm is long and fully extended behind you before the pull starts.", drill: "Pause drill: stop for one second at full reach-back, then pull through." },
     high: { title: "Shorten the reach-back", fix: "You reach back farther than most coaches teach. Stop where your chest can stay closed and your hips can still lead the pull.", drill: "Slow-motion reps with a mirror or phone video, stopping the reach where your shoulders stay square to the target line." } },
@@ -44,7 +51,7 @@ export const FB = {
     low: { title: "Extend through the release", fix: "Your arm folds in right after release. Let it extend through the disc.", drill: "Slow throws, finishing with a long arm." },
     high: { title: "Keep the finish compact", fix: "Your arm over-extends after release. Finish with a controlled, shorter arm.", drill: "Practice finishing with a relaxed arm." } }
 };
-const FAM_LABEL = { reach_back: "reach-back", x_step: "X-step", weight_transfer: "weight transfer", plant_foot: "plant foot", posture_balance: "posture and balance", follow_through: "follow-through" };
+const FAM_LABEL = { run_up: "run-up", reach_back: "reach-back", x_step: "X-step", weight_transfer: "weight transfer", plant_foot: "plant foot", posture_balance: "posture and balance", follow_through: "follow-through" };
 const r2 = (x) => Math.round(x * 100) / 100;
 export function buildFeedback(e, rules, cues) {
   const items = [], good = [], near = [];
