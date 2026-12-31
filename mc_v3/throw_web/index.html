@@ -24,7 +24,7 @@ a{color:#58a6ff}.clip{margin:6px 0;padding:6px;background:#0f1318;border-radius:
 .tag{font-size:11px;color:#9aa4b2;text-transform:uppercase;letter-spacing:.04em}
 .pv{position:relative;background:#000;border-radius:10px;overflow:hidden;margin:8px 0}.pv video{width:100%;display:block;height:auto}.pv canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.pop{background:#0f1318;border:1px solid #2b3340;border-radius:10px;padding:10px;min-height:120px;margin:6px 0}.pop.on{border-color:#f0883e}.pop .hint{color:#9aa4b2}.pop .pi{margin:6px 0}.pop .btn{margin-top:6px}.tl{position:relative;padding-top:30px;margin:6px 0}.tl .mk{position:absolute;left:11px;right:11px;top:0;height:26px}.tl .mkb{position:absolute;transform:translateX(-50%);min-width:26px;height:26px;border-radius:13px;border:0;background:#f0883e;color:#000;font-weight:700;padding:0 6px}.sk{width:100%;margin:0}.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}button.btn.sm{padding:9px 12px;font-size:14px}button.btn.on{background:#1f6feb}</style><style id="icss"></style></head><body>
 <h1>Throw check</h1>
-<div class="row"><span class="small">Thrower</span><br><select id="thrower"></select> <input id="newname" type="text" placeholder="New name" size="12"> <button class="btn alt" id="addth" style="padding:9px 12px">Add</button></div>
+<div class="row"><span class="small">Thrower</span><br><select id="thrower"></select> <input id="newname" type="text" placeholder="New name" size="12"> <button class="btn alt" id="addth" style="padding:9px 12px">Add</button> <select id="hand" title="Throwing hand"><option value="auto">Hand: auto</option><option value="right">Right-handed</option><option value="left">Left-handed</option></select></div>
 <div class="btns"><label class="btn">Record a throw<input id="cam" type="file" accept="video/*" capture="environment"></label>
 <label class="btn alt">Pick a video<input id="lib" type="file" accept="video/*"></label></div>
 <div class="small">Film from the side, phone at hip height, about 15 feet away, whole body in frame. Any side-ish angle works.</div>
@@ -50,10 +50,14 @@ const st = (t) => ($("st").textContent = t);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let CUES = {}; try { CUES = await (await fetch("./cues.json")).json(); } catch (e) {}
 // thrower list
+const getHands = () => { try { return JSON.parse(localStorage.getItem("tc_hands") || "{}"); } catch (e) { return {}; } };
+const curHand = () => getHands()[$("thrower").value] || "auto";
+function drawHand() { $("hand").value = curHand(); }
 const getTh = () => { try { return JSON.parse(localStorage.getItem("tc_throwers") || "[]"); } catch (e) { return []; } };
-function drawTh() { const l = getTh(), cur = localStorage.getItem("tc_cur") || ""; $("thrower").innerHTML = (l.length ? "" : '<option value="">Add a thrower first</option>') + l.map((n) => '<option' + (n === cur ? " selected" : "") + ">" + esc(n) + "</option>").join(""); }
+function drawTh() { const l = getTh(), cur = localStorage.getItem("tc_cur") || ""; $("thrower").innerHTML = (l.length ? "" : '<option value="">Add a thrower first</option>') + l.map((n) => '<option' + (n === cur ? " selected" : "") + ">" + esc(n) + "</option>").join(""); drawHand(); }
 $("addth").addEventListener("click", () => { const n = $("newname").value.trim().replace(/[\\\/:*?"<>|]/g, "").slice(0, 40); if (!n) return; const l = getTh(); if (!l.includes(n)) l.push(n); localStorage.setItem("tc_throwers", JSON.stringify(l)); localStorage.setItem("tc_cur", n); $("newname").value = ""; drawTh(); });
-$("thrower").addEventListener("change", () => localStorage.setItem("tc_cur", $("thrower").value));
+$("thrower").addEventListener("change", () => { localStorage.setItem("tc_cur", $("thrower").value); drawHand(); });
+$("hand").addEventListener("change", () => { const m = getHands(), w = $("thrower").value; if (!w) return; m[w] = $("hand").value; try { localStorage.setItem("tc_hands", JSON.stringify(m)); } catch (e) {} });
 drawTh();
 (async () => {
   let ver = ""; try { ver = (await (await fetch("./manifest.json")).json()).version; } catch (e) {}
@@ -211,7 +215,8 @@ async function runInner(file) {
     const ev0 = evsRaw.filter((e) => e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45).sort((a, b) => a.t - b.t);
     const evs = []; for (const e of ev0) { if (!evs.length || e.t - evs[evs.length - 1].t >= 0.8) evs.push(e); }
     window.__ev = evsRaw; window.__evf = evs;
-    const full = evs.filter((e) => e.reach_amp >= 0.6), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
+    const hand = curHand(), full0 = evs.filter((e) => e.reach_amp >= 0.6), full = full0.filter((e) => hand === "auto" || e.side === hand), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
+    if (!full.length && full0.length) return stop("A throw was found, but not with your " + hand + " hand. Check the hand setting for this thrower, then try again.");
     if (!full.length) return stop("No full throw found. Start recording a moment before your run-up and keep going a moment after release.");
     if (!side.length) return stop("The camera is too far in front of or behind you. Move so the camera sees your side (anywhere from front-side to back-side works), then film again.");
     const throws = [];
