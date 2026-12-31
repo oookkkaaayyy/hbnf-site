@@ -1,4 +1,5 @@
 // Offline cache for the throw page. __VERSION__ is replaced at build time, so any change to any file updates the cache.
+// Only this site's own files are cached. Requests to Google (sign-in script, Drive) bypass the cache entirely.
 const VERSION = "__VERSION__";
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
@@ -16,5 +17,6 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || fetch(e.request)));
 });
