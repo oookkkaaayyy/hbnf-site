@@ -1,1 +1,1 @@
-{"ext_tail": "skip /home/runner/work/_temp/r12/clips/1774398719.mp4 libEGL.so.1: cannot open shared object file: No such file or directory\nskip /home/runner/work/_temp/r12/clips/1775003324.mp4 libEGL.so.1: cannot open shared object file: No such file or directory\nextracted 0\n"}
+{"ext_tail": "INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7fe7e8003640, name=CpuAccelerator\nINFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7fe7e8d15be0, name=CpuAccelerator\nextracted 64\n"}
