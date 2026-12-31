@@ -78,6 +78,20 @@ function v6measures(P, shx, shy, hpx, hpy, L, dr, K, bi, n, fps, wi, si, ei) {
     if (k0 >= 0 && k1 > k0) { const A = smp(HP, k1), B = smp(HP, k0); put("hip_speed_v3", Math.hypot(A[0] - B[0], A[1] - B[1]) / ((k1 - k0) / fps) / L, 3); }
     let cm = NaN; for (let j = bi; j <= K; j++) { const a = smp(w, j), c = smp(CC, j), d = Math.hypot(a[0] - c[0], a[1] - c[1]) / L; if (!Number.isNaN(d) && (Number.isNaN(cm) || d < cm)) cm = d; }
     put("chest_dist_min_v3", cm, 3);
+    // v8 measures (Claude proposals, Mac-free, gated by stable_pct >= 90 and n >= 20 on heavy before they feed advice).
+    { const thr = wi === 16 ? R12 : L11, off = wi === 16 ? L11 : R12;
+      // shoulder tilt, camera-side independent: positive = throwing shoulder lower than the other shoulder, measured at release.
+      put("shoulder_tilt_thrw_deg_v3", wmed((j) => { const dx = Math.abs(thr.x[j] - off.x[j]); if (dx / L < 0.15) return null; return (Math.atan2(thr.y[j] - off.y[j], dx) * 180) / Math.PI; }, a0, a1), 3);
+      // arm elevation at release: shoulder to wrist line above horizontal (positive = wrist above shoulder).
+      put("arm_elev_deg_v3", wmed((j) => { const s2 = smp(s_, j), w2 = smp(w, j); const dx = Math.abs(w2[0] - s2[0]); if (Number.isNaN(dx)) return null; return (Math.atan2(s2[1] - w2[1], Math.max(dx, 0.02 * L)) * 180) / Math.PI; }, a0, a1), 3);
+      // wrist height at finish (shoulder y minus wrist y over torso length, window around 0.3 s after release), plus shot type.
+      put("wrist_h_v3", wmed((j) => { const s2 = smp(s_, j), w2 = smp(w, j); return (s2[1] - w2[1]) / L; }, Kf3 - nf1(0.05), Kf3 + nf1(0.05)), 3);
+      const lowR = wmed((j) => { const w2 = smp(w, j), h2 = smp(HP, j); return (w2[1] - h2[1]) / L; }, a0, a1);
+      let st = null;
+      if (lowR !== null && lowR > 0.1) st = "roller";
+      else if (!Number.isNaN(cm)) st = cm < 0.45 ? "backhand" : "forehand";
+      if (st) m.shot_type = st;
+    }
   }
   return m;
 }
