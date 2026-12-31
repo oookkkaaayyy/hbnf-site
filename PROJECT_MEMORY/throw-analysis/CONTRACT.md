@@ -16,12 +16,14 @@ R8 Everything is backed up to Drive. Nothing lives only in chat.
 R9 One plan with an acceptance test per stage. No message-by-message pivots. No iPad.
 R10 (2026-12-30, owner, binding) The tool must be top-of-the-line, genuinely high quality, reliable and actually effective: definite, specific, useful form feedback on every throw. No hedging, no "close to what coaches show", no "can't tell", no softening of the target, no bargain-brand compromise. Anything that looks like a limit is work still to do. The owner must be able to show it to friends with no excuses.
 R11 Before any plan, task or build: read this contract, the plan, START_HERE and the continue file, and state which line each step serves. Do not cobble or drift.
+R12 (2026-12-30 20:28 ET, owner, binding) ACTIONABLE feedback is the most important output. Not just "shoulder too low". Thorough, covering the WHOLE throw (run-up, reach-back, X-step, plant, hips, shoulders, arm, release, follow-through), never one narrow aspect. Output is a list ordered by priority and impact: what to change, how to do it (cue or drill), and how it affects real-world performance (distance, accuracy, consistency, injury risk where coaches say so). Each item links, in context, to the relevant coach video or clip (timestamped, from the R1 corpus) showing the correct form and how to achieve it.
+R13 (2026-12-30 20:28 ET, owner, binding) SHAREABLE. Each analysis produces a self-contained package: the user's video(s), annotated stills, the prioritized feedback and the coach links, integrated so it can be reviewed later without confusion. It lands in a Drive folder assigned to that user so the owner can share the folder. R4 still holds: the phone builds the package offline; saving or sharing it is a user action through the phone's share sheet or a Drive sign-in, never a server the tool depends on. Direct auto-upload to Drive is a design item to research with proven precedent, within no-cost and no-outside-contact limits.
 
 ## Pre-flight check (required before any plan, task, script or file for this project)
-Write one line at the top: "Contract check R1-R11: pass" or name the line that fails and stop. A task that touches the phone runtime must name where it runs; if the answer is the Mac or a server, it fails R4.
+Write one line at the top: "Contract check R1-R13: pass" or name the line that fails and stop. A task that touches the phone runtime must name where it runs; if the answer is the Mac or a server, it fails R4.
 
 ## Drift already caught (do not repeat)
-Drive inbox plus Mac report service (broke R4). iPad checks (wrong device). Rules from the TechDisc p10 to p90 (broke R1/R2). Night footage as a goal or risk and "real course" wording (broke R5). Plans not backed up to Drive (broke R8). Weeks of Mac pipeline work with no phone deliverable (built the rules factory, never the product). "Can't tell" and "inside the coach range" feedback shipped as the product (broke R6 and R10).
+Drive inbox plus Mac report service (broke R4). iPad checks (wrong device). Rules from the TechDisc p10 to p90 (broke R1/R2). Night footage as a goal or risk and "real course" wording (broke R5). Plans not backed up to Drive (broke R8). Weeks of Mac pipeline work with no phone deliverable (built the rules factory, never the product). "Can't tell" and "inside the coach range" feedback shipped as the product (broke R6, R10, R12). Feedback limited to two or three measures (broke R12).
 
 ## Open default (not a question, changeable by Andrew)
 The tool is one page on the existing site that works offline once loaded, because that costs nothing and needs no signing. An installed iPhone app would need a cost or signing decision, so it is not assumed.
@@ -29,3 +31,4 @@ The tool is one page on the existing site that works offline once loaded, becaus
 ## Change log
 2026-12-30: contract created from memory and chat. Canonical plan is THROW_PLAN_v6_2_iphone_standalone.md.
 2026-12-30 20:21 ET: owner rejected "can't tell" and range-only feedback. R6 corrected, R10 and R11 added. Plan v6.2 and the v6 range page do not meet R10 and are superseded as end state.
+2026-12-30 20:28 ET: owner added R12 (prioritized, impact-explained, whole-throw feedback with coach clip links) and R13 (shareable per-user Drive package).
