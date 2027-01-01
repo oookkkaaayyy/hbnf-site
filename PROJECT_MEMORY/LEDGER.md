@@ -101,3 +101,4 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-31 throw: v9 hand setting and arm reach, hand speed, release timing checks (see throw-analysis/V9_HAND_RANGES_20261231.md).
 - 2026-12-31 throw: v10 coach clips for arm reach and hand speed (see throw-analysis/V10_COACH_CLIPS_20261231.md).
 - 2026-12-31 throw: v11 iPhone frame reading fix (see throw-analysis/V11_PHONE_FRAMES_20261231.md).
+- 2026-12-31 throw: v12 iPhone frame timing and details line (see throw-analysis/V12_FRAME_DIAG_20261231.md).
