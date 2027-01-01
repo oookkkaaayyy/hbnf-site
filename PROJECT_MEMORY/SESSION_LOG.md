@@ -1320,3 +1320,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 
 2026-12-31 00:36 PT | Claude | cart | Throw analysis jobs without the Mac: dispatch-only analysis-job.yml with cost guards (public repo only, 6 runs per 24 h, 60 min limit, no deploy); inactive until Andrew adds read-only Drive secret RCLONE_CONF_B64 | evidence: PR 1098 | rollback: delete the workflow file
 2026-12-31 | throw | v7 measures added to phone page (6 stable measures with fix, drill, effect; clips optional), expert-range checks only | PR from feature/throw-v8-heavy, Chromium stub test green, WebKit gate on Mac | rollback: wrangler rollback on hbnf-throw | next: iPhone Safari test by Andrew
+2026-12-31 | throw | v9 hand setting and 3 coach-range measures added to phone page | PR from feature/throw-v9-hand-ranges, Chromium stub test green, WebKit gate on Mac | rollback: wrangler rollback on hbnf-throw | next: iPhone Safari test by Andrew

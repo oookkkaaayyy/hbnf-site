@@ -12,9 +12,12 @@ export const EFFECT = {
   chest_path: "Accuracy and distance: a compact pull close to the chest keeps the disc on a flat line and stops the arm swinging wide.",
   hip_rotation: "Distance and consistency: the hips start the turn, so the shoulders and arm follow with speed you did not have to muscle.",
   shoulder_rotation: "Distance and shoulder health: the shoulders following the hips open the chest to the target and let the arm accelerate freely.",
-  release: "Accuracy and consistency: releasing from the same spot in front of your body keeps the disc angle and line repeatable."
+  release: "Accuracy and consistency: releasing from the same spot in front of your body keeps the disc angle and line repeatable.",
+  arm_extension: "Distance and accuracy: reaching out through the release adds speed and keeps the disc on line.",
+  arm_speed: "Distance: hand speed at release is what gives the disc its speed.",
+  release_timing: "Distance and consistency: letting go while the hand is still speeding up passes the most speed to the disc."
 };
-const W = { run_up: 1.0, reach_back: 1.0, x_step: 1.0, weight_transfer: 1.2, plant_foot: 1.2, posture_balance: 1.1, follow_through: 0.8, power_pocket: 1.2, chest_path: 1.0, hip_rotation: 1.2, shoulder_rotation: 1.0, release: 1.0 };
+const W = { run_up: 1.0, reach_back: 1.0, x_step: 1.0, weight_transfer: 1.2, plant_foot: 1.2, posture_balance: 1.1, follow_through: 0.8, power_pocket: 1.2, chest_path: 1.0, hip_rotation: 1.2, shoulder_rotation: 1.0, release: 1.0, arm_extension: 1.0, arm_speed: 1.0, release_timing: 0.9 };
 export const FB = {
   runup_speed: { fam: "run_up", phase: 0, label: "Run-up speed",
     low: { title: "Add a smooth run-up", fix: "You barely move before you reach back. A short, controlled approach builds momentum for the throw.", drill: "Take three or four relaxed steps into every throw and let the speed build without rushing." },
@@ -71,9 +74,15 @@ export const FB = {
     low: { title: "Let the shoulders follow the hips open", fix: "Your shoulders turn less than coaches show between the reach-back and release. After the hips fire, let the shoulders open to the target so the arm can accelerate.", drill: "Hips-then-shoulders drill: turn the hips first, keep the shoulders closed for a beat, then open them through the throw." } },
   wrist_fwd_v3: { fam: "release", phase: 5, label: "Hand position at release",
     low: { title: "Get the hand out in front at release", fix: "Your throwing hand is still behind your hips when the disc comes out, so the arm is late to the throw. Let the elbow lead and the hand arrive out in front of your body as the disc leaves.", drill: "Slow-motion pull-through: stop with the hand just ahead of your front hip, then throw from that point." },
-    high: { title: "Release closer to your body", fix: "Your hand is far out in front of your hips at release, so you are reaching for the throw. Keep the elbow in front of your body and release closer to it.", drill: "Throw with the elbow close to your side until the hips have turned, then let the arm extend." } }
+    high: { title: "Release closer to your body", fix: "Your hand is far out in front of your hips at release, so you are reaching for the throw. Keep the elbow in front of your body and release closer to it.", drill: "Throw with the elbow close to your side until the hips have turned, then let the arm extend." } },
+  arm_ext_torso_v4: { fam: "arm_extension", phase: 5, label: "Reach through the release",
+    low: { title: "Reach out through the release", fix: "Your throwing arm stays close to your body as the disc comes out, so it is not finishing the throw. Let the arm extend toward the target as your hips turn.", drill: "Slow-motion pull-through: finish with the arm reaching toward your target, then add speed." } },
+  peak_wrist_speed_v4: { fam: "arm_speed", phase: 5, label: "Hand speed into the release",
+    low: { title: "Build more hand speed", fix: "Your hand moves slower into the release than in the coach throws. Let the hips and shoulders turn first, then let the arm whip through instead of pushing it.", drill: "Throw at half effort with a relaxed arm and feel the hand speed up last." } },
+  release_after_peak_s_v4: { fam: "release_timing", phase: 5, label: "Release at peak hand speed",
+    high: { title: "Release at the fastest point of the arm", fix: "Your hand is already slowing down by the time the disc comes out. Hold the disc a moment longer so it leaves while the hand is still speeding up.", drill: "Short-step throws: let go at the moment the arm feels fastest, not after it." } }
 };
-const FAM_LABEL = { run_up: "run-up", reach_back: "reach-back", x_step: "X-step", weight_transfer: "weight transfer", plant_foot: "plant foot", posture_balance: "posture and balance", follow_through: "follow-through", power_pocket: "power pocket", chest_path: "chest path", hip_rotation: "hip rotation", shoulder_rotation: "shoulder rotation", release: "release" };
+const FAM_LABEL = { run_up: "run-up", reach_back: "reach-back", x_step: "X-step", weight_transfer: "weight transfer", plant_foot: "plant foot", posture_balance: "posture and balance", follow_through: "follow-through", power_pocket: "power pocket", chest_path: "chest path", hip_rotation: "hip rotation", shoulder_rotation: "shoulder rotation", release: "release", arm_extension: "arm extension", arm_speed: "hand speed", release_timing: "release timing" };
 const r2 = (x) => Math.round(x * 100) / 100;
 export function buildFeedback(e, rules, cues) {
   const items = [], good = [], near = [];

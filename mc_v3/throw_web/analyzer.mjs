@@ -108,6 +108,17 @@ function v6measures(P, shx, shy, hpx, hpy, L, dr, K, bi, n, fps, wi, si, ei) {
       if (lowR !== null && lowR > 0.1) m.shot_type = "roller"; else if (!Number.isNaN(cm)) m.shot_type = cm < 0.45 ? "backhand" : "forehand";
     }
   }
+  // v9 measures (R12 sweep 2026-12-31, stable on the full model, coach ranges from 870 coach events): torso-length arm extension at release, wrist peak speed and release timing relative to that peak. Exact ports of r12_coach.py candidates.
+  { const sm1 = (a, h) => { const x = new Float64Array(n).fill(NaN), y = new Float64Array(n).fill(NaN);
+      for (let i = 0; i < n; i++) { const xs = [], ys = []; for (let j = Math.max(0, i - h); j < Math.min(n, i + h + 1); j++) if (!Number.isNaN(a.x[j]) && !Number.isNaN(a.y[j])) { xs.push(a.x[j]); ys.push(a.y[j]); } if (xs.length) { x[i] = med(xs); y[i] = med(ys); } }
+      return { x, y }; };
+    const W1 = sm1(w, 1), S1 = sm1(s_, 1), W2 = sm1(w, 2);
+    put("arm_ext_torso_v4", wmed((j) => Math.hypot(W1.x[j] - S1.x[j], W1.y[j] - S1.y[j]) / L, K - nf1(0.2), K), 3);
+    { const sp = []; for (let j = 0; j + 1 < n; j++) sp.push((Math.hypot(W2.x[j + 1] - W2.x[j], W2.y[j + 1] - W2.y[j]) * fps) / L);
+      const lo = Math.max(0, K - nf1(0.6)), hi = Math.min(sp.length, K + nf1(0.1)); let cnt = 0, bj = -1, bv = -Infinity;
+      for (let j = lo; j < hi; j++) { if (Number.isNaN(sp[j])) continue; cnt++; if (sp[j] > bv) { bv = sp[j]; bj = j; } }
+      if (cnt > 3) { put("release_after_peak_s_v4", (K - bj) / fps, 3); put("peak_wrist_speed_v4", bv, 3); } }
+  }
   return m;
 }
 

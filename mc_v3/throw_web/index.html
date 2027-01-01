@@ -24,7 +24,7 @@ a{color:#58a6ff}.clip{margin:6px 0;padding:6px;background:#0f1318;border-radius:
 .tag{font-size:11px;color:#9aa4b2;text-transform:uppercase;letter-spacing:.04em}
 .pv{position:relative;background:#000;border-radius:10px;overflow:hidden;margin:8px 0}.pv video{width:100%;display:block;height:auto}.pv canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.pop{background:#0f1318;border:1px solid #2b3340;border-radius:10px;padding:10px;min-height:120px;margin:6px 0}.pop.on{border-color:#f0883e}.pop .hint{color:#9aa4b2}.pop .pi{margin:6px 0}.pop .btn{margin-top:6px}.tl{position:relative;padding-top:30px;margin:6px 0}.tl .mk{position:absolute;left:11px;right:11px;top:0;height:26px}.tl .mkb{position:absolute;transform:translateX(-50%);min-width:26px;height:26px;border-radius:13px;border:0;background:#f0883e;color:#000;font-weight:700;padding:0 6px}.sk{width:100%;margin:0}.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}button.btn.sm{padding:9px 12px;font-size:14px}button.btn.on{background:#1f6feb}</style><style id="icss"></style></head><body>
 <h1>Throw check</h1>
-<div class="row"><span class="small">Thrower</span><br><select id="thrower"></select> <input id="newname" type="text" placeholder="New name" size="12"> <button class="btn alt" id="addth" style="padding:9px 12px">Add</button></div>
+<div class="row"><span class="small">Thrower</span><br><select id="thrower"></select> <input id="newname" type="text" placeholder="New name" size="12"> <button class="btn alt" id="addth" style="padding:9px 12px">Add</button> <select id="hand" title="Throwing hand"><option value="auto">Hand: auto</option><option value="right">Right-handed</option><option value="left">Left-handed</option></select></div>
 <div class="btns"><label class="btn">Record a throw<input id="cam" type="file" accept="video/*" capture="environment"></label>
 <label class="btn alt">Pick a video<input id="lib" type="file" accept="video/*"></label></div>
 <div class="small">Film from the side, phone at hip height, about 15 feet away, whole body in frame. Any side-ish angle works.</div>
@@ -37,6 +37,7 @@ import { eventsFrom } from "./analyzer.mjs";
 import { buildFeedback } from "./feedback.mjs";
 import { getToken, uploadPackage, qAdd, qAll, qDel, flush } from "./drive.mjs";
 const RULES = {
+  arm_ext_torso_v4: { p10: 0.365, p90: 1.039 }, peak_wrist_speed_v4: { p10: 9.81, p90: 35.33 }, release_after_peak_s_v4: { p10: -0.033, p90: 0.3 },
   head_off: { p10: -0.43, p90: 0.30 }, head_drift: { p10: -0.14, p90: 0.52 }, reach_amp: { p10: 0.62, p90: 1.00 },
   x_step_spread: { p10: 0.33, p90: 1.16 }, hip_travel: { p10: -0.25, p90: 0.37 }, ankle_sep_v3: { p10: 0.131, p90: 0.986 },
   plant_fwd_v3: { p10: 0.018, p90: 0.529 }, plant_knee_deg_v3: { p10: 120.8, p90: 177.6 }, ft_wrist_h: { p10: -0.971, p90: 0.211 },
@@ -51,9 +52,13 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 let CUES = {}; try { CUES = await (await fetch("./cues.json")).json(); } catch (e) {}
 // thrower list
 const getTh = () => { try { return JSON.parse(localStorage.getItem("tc_throwers") || "[]"); } catch (e) { return []; } };
-function drawTh() { const l = getTh(), cur = localStorage.getItem("tc_cur") || ""; $("thrower").innerHTML = (l.length ? "" : '<option value="">Add a thrower first</option>') + l.map((n) => '<option' + (n === cur ? " selected" : "") + ">" + esc(n) + "</option>").join(""); }
+const getHands = () => { try { return JSON.parse(localStorage.getItem("tc_hands") || "{}"); } catch (e) { return {}; } };
+const curHand = () => getHands()[$("thrower").value] || "auto";
+function drawHand() { $("hand").value = curHand(); }
+function drawTh() { const l = getTh(), cur = localStorage.getItem("tc_cur") || ""; $("thrower").innerHTML = (l.length ? "" : '<option value="">Add a thrower first</option>') + l.map((n) => '<option' + (n === cur ? " selected" : "") + ">" + esc(n) + "</option>").join(""); drawHand(); }
 $("addth").addEventListener("click", () => { const n = $("newname").value.trim().replace(/[\\\/:*?"<>|]/g, "").slice(0, 40); if (!n) return; const l = getTh(); if (!l.includes(n)) l.push(n); localStorage.setItem("tc_throwers", JSON.stringify(l)); localStorage.setItem("tc_cur", n); $("newname").value = ""; drawTh(); });
-$("thrower").addEventListener("change", () => localStorage.setItem("tc_cur", $("thrower").value));
+$("thrower").addEventListener("change", () => { localStorage.setItem("tc_cur", $("thrower").value); drawHand(); });
+$("hand").addEventListener("change", () => { const m = getHands(), w = $("thrower").value; if (!w) return; m[w] = $("hand").value; try { localStorage.setItem("tc_hands", JSON.stringify(m)); } catch (e) {} });
 drawTh();
 (async () => {
   let ver = ""; try { ver = (await (await fetch("./manifest.json")).json()).version; } catch (e) {}
@@ -79,7 +84,7 @@ function drawPts(x, c, lm, i, hl) {
 const fmt = (k, v) => (typeof v === "number" ? (Math.round(v * 100) / 100) : v);
 const ITEM_CSS = ".item{border-left:4px solid #f0883e;padding:8px 0 8px 12px;margin:16px 0}.item.fine{border-color:#e3b341}.item .ttl{font-size:17px}.item img{width:100%;border-radius:8px;margin:8px 0}.zb{position:relative;height:10px;background:#2b3340;border-radius:5px;margin:10px 0 4px}.zb .zone{position:absolute;top:0;bottom:0;background:#238636;border-radius:5px}.zb .you{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#f0883e;border:2px solid #fff}.clipbtn{display:block;margin:6px 0;padding:10px 12px;background:#0f1318;border-radius:8px;text-decoration:none;color:#58a6ff}.clipbtn b{color:#e6e9ee}.when{display:inline-block;font-size:12px;background:#2b3340;border-radius:10px;padding:2px 8px;margin-left:6px;color:#c9d1d9}.sum{margin:6px 0 2px;padding-left:0;list-style:none}.sum li{margin:4px 0}.goodlist span{display:inline-block;margin:2px 8px 2px 0}";
 $("icss").textContent = ITEM_CSS;
-const HL = (it, side) => { const w = side === "right" ? 16 : 15; return ({ reach_amp: [w], x_step_spread: [27, 28], hip_travel: [23, 24], ankle_sep_v3: [27, 28], plant_fwd_v3: [27, 28], plant_knee_deg_v3: [25, 26], head_off: [0], head_drift: [0], ft_wrist_h: [w], ft_wrist_cross: [w], ft_ext_v3: [w], runup_speed: [23, 24], trunk_lean_deg: [11, 12], elbow_win_deg_v3: [side === "right" ? 14 : 13, w], chest_dist_min_v3: [w, 11, 12, 23, 24], hip_speed_v3: [23, 24], hip_open_deg_v3: [23, 24], shoulder_open_deg_v3: [11, 12], wrist_fwd_v3: [w, 23, 24] })[it.key] || []; };
+const HL = (it, side) => { const w = side === "right" ? 16 : 15; return ({ reach_amp: [w], x_step_spread: [27, 28], hip_travel: [23, 24], ankle_sep_v3: [27, 28], plant_fwd_v3: [27, 28], plant_knee_deg_v3: [25, 26], head_off: [0], head_drift: [0], ft_wrist_h: [w], ft_wrist_cross: [w], ft_ext_v3: [w], runup_speed: [23, 24], trunk_lean_deg: [11, 12], elbow_win_deg_v3: [side === "right" ? 14 : 13, w], chest_dist_min_v3: [w, 11, 12, 23, 24], hip_speed_v3: [23, 24], hip_open_deg_v3: [23, 24], shoulder_open_deg_v3: [11, 12], wrist_fwd_v3: [w, 23, 24], arm_ext_torso_v4: [w, 11, 12], peak_wrist_speed_v4: [w], release_after_peak_s_v4: [w] })[it.key] || []; };
 function momentOf(e, it) {
   // Times come from the frames the measures are taken at: reach-back frame (t_reach), widest X-step frame (t_xstep), release (t).
   const t = e.t, rc = e.t_reach != null ? e.t_reach : t - 0.7, f = it.fam; let m, lab;
@@ -212,7 +217,8 @@ async function runInner(file) {
     const ev0 = evsRaw.filter((e) => e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45).sort((a, b) => a.t - b.t);
     const evs = []; for (const e of ev0) { if (!evs.length || e.t - evs[evs.length - 1].t >= 0.8) evs.push(e); }
     window.__ev = evsRaw; window.__evf = evs;
-    const full = evs.filter((e) => e.reach_amp >= 0.6), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
+    const hand = curHand(), full0 = evs.filter((e) => e.reach_amp >= 0.6), full = full0.filter((e) => hand === "auto" || e.side === hand), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
+    if (!full.length && full0.length) return stop("A throw was found, but not with your " + hand + " hand. Check the hand setting for this thrower, then try again.");
     if (!full.length) return stop("No full throw found. Start recording a moment before your run-up and keep going a moment after release.");
     if (!side.length) return stop("The camera is too far in front of or behind you. Move so the camera sees your side (anywhere from front-side to back-side works), then film again.");
     const throws = [];

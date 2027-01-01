@@ -241,3 +241,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 - 2026-12-31: `analysis_jobs/` (job scripts run by `.github/workflows/analysis-job.yml`; dispatch only, public repo only, analysis never deploys; first job `r12_stability.sh`, results to branch `analysis-results`).
 - 2026-12-31: `PROJECT_MEMORY/throw-analysis/V7_MEASURES_20261231.md` (v7 measures record); `mc_v3/throw_web/test_chromium_stub.mjs` (Chromium stub-pose page test); branch `analysis-results` file `analysis/evidence_map_v1.json`; Drive code folder v30_ copies.
 - 2026-12-31: `mc_v3/throw_web/analysis/R13_RESULT_20261231.md` (R13 stability and parity result for the v4 measures); `mc_v3/throw_web/analysis/measure_v4.py` (Python reference for the v4 measures, used for the JS parity check).
+- 2026-12-31: `PROJECT_MEMORY/throw-analysis/V9_HAND_RANGES_20261231.md` (v9: hand setting, arm reach, hand speed, release timing).
