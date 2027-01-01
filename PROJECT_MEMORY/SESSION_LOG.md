@@ -1324,3 +1324,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-31 | throw | v10 coach clips for arm reach and hand speed | PR from feature/throw-v10-coach-clips, WebKit gate on Mac | rollback: wrangler rollback on hbnf-throw | next: iPhone Safari test by Andrew
 2026-12-31 | throw | v11 iPhone frame reading fix | PR from feature/throw-v11-phone-frames, WebKit gate on Mac | rollback: wrangler rollback on hbnf-throw | next: iPhone Safari test by Andrew
 2026-12-31 | throw | v12 iPhone frame timing and details line | PR from feature/throw-v12-frame-diag, WebKit gate on Mac | rollback: wrangler rollback on hbnf-throw | next: iPhone Safari test by Andrew
+2026-12-31 | throw | v13 auto reload on update | PR from feature/throw-v13-auto-update, WebKit gate on Mac | rollback: wrangler rollback on hbnf-throw | next: iPhone Safari test by Andrew
