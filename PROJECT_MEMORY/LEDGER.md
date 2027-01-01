@@ -98,5 +98,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 - Older 2026-12-15 to 2026-12-19 dated entries moved to LEDGER_ARCHIVE_2026-12-31_older-entries.md (2026-12-31, size cap).
 - 2026-12-31 throw: phone page v7 measures (see throw-analysis/V7_MEASURES_20261231.md); expert-range checks, not a coach classifier.
-- 2026-12-31 throw: page versions v7 to v19 (measures, hand setting, coach clips, phone frame reading, auto reload, slow-motion message) are recorded one by one in PROJECT_MEMORY/throw-analysis/ (V7_MEASURES ... V19 files and WHERE_THINGS_ARE.md).
-- 2026-12-31 throw: v19 tip player plays captured frames on a canvas (no video element) (see throw-analysis/V19_CANVAS_PLAYER_20261231.md).
+- 2026-12-31 throw: page versions v7 to v20 (measures, hand setting, coach clips, phone frame reading, auto reload, slow-motion message) are recorded one by one in PROJECT_MEMORY/throw-analysis/ (V7_MEASURES ... V20 files and WHERE_THINGS_ARE.md).
+- 2026-12-31 throw: v20 frame capture on its own canvas plus one automatic re-check when no throw is found (see throw-analysis/V20_CAPTURE_RETRY_20261231.md).
