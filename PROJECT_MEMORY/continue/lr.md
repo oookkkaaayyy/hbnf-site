@@ -13,7 +13,7 @@ Updated: 2026-12-28 PT. Authority: LEDGER.md section 2. Repos oookkkaaayyy/local
 1. Confirm Morley Field Classic and Cowtown Throwdown (Cow Town Classic, Mar 6 Prado?).
 2. About 21 coverage gaps need dated sources (El Dorado PDGA Tuesday, Yucaipa, Ventura, Altitude, Dog Haus Wed, LA Nomads, LA Beer League, Mojave Narrows, Big Bear).
 3. 27 integrity_staging_unhealthy review items uninvestigated.
-4. Supabase usage rows: API 403 "not available yet", actual use confirms (live call 2027-01-01 14:24 PT). No owner action; cause is in owner_dash_cache payload usage_errors.
+4. Supabase usage rows: code complete, waiting on Supabase. Usage API (alpha) answers 403 "not available yet", actual use confirms (2027-01-01); other public projects report the same. No date found. No automatic follow-up is scheduled; adding one to the Monday sweep awaits Andrew's approval. No bookmark or typed copy; he uses the Supabase usage page.
 
 ## Constraints
 - No scraping of PDGA/UDisc/DGS; course or venue required to publish; public text is consumer language; never hide by judgment, only by the 21-day rule or owner pin; no new recurring cost without approval.
