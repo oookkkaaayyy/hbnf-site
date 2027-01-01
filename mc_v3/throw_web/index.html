@@ -245,6 +245,7 @@ async function runInner(file) {
     window.__ev = evsRaw; window.__evf = evs;
     const hand = curHand(), full0 = evs.filter((e) => e.reach_amp >= 0.6), full = full0.filter((e) => hand === "auto" || e.side === hand), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
     if (!full.length && full0.length) return stop("A throw was found, but not with your " + hand + " hand. Check the hand setting for this thrower, then try again.");
+    if (!full.length && !full0.length) { for (const sc of [2, 3, 4, 6, 8]) { if (eventsFrom(lm, n, FPS * sc).some((e) => e.reach_amp >= 0.6)) return stop("No full throw found at normal speed. This may be a slow-motion video. When a slow-motion clip is picked from Photos, the phone stretches its timing, so the throw cannot be measured correctly. Record with the Record button here, or film in normal Video mode and pick that. To use a slow-motion clip, choose the original file from the Files app instead of Photos."); } }
     if (!full.length) return stop("No full throw found. Start recording a moment before your run-up and keep going a moment after release.");
     if (!side.length) return stop("The camera is too far in front of or behind you. Move so the camera sees your side (anywhere from front-side to back-side works), then film again.");
     const throws = [];
