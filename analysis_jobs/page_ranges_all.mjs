@@ -27,14 +27,14 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
     const near = (L) => L.find((x) => x.side === e.side && Math.abs(x.t - e.t) < 0.2);
     const sm = near(bm), sp = near(bp);
     for (const [k, v] of Object.entries(e)) { if (SKIP.has(k) || typeof v !== "number" || !Number.isFinite(v)) continue; (vals[k] = vals[k] || []).push(v);
-      for (const s of [sm, sp]) if (s && typeof s[k] === "number" && Number.isFinite(s[k])) { (diffs[k] = diffs[k] || []).push([Math.abs(s[k] - v), v]); ((dsrc[k] = dsrc[k] || {})[h.src] = (dsrc[k][h.src] || [])).push(Math.abs(s[k] - v)); } }
+      for (const s of [sm, sp]) if (s && typeof s[k] === "number" && Number.isFinite(s[k])) { (diffs[k] = diffs[k] || []).push([Math.abs(s[k] - v), v, s[k]]); ((dsrc[k] = dsrc[k] || {})[h.src] = (dsrc[k][h.src] || [])).push(Math.abs(s[k] - v)); } }
   }
 }
 const res = {};
 for (const [k, v] of Object.entries(vals)) {
   const o = { n: v.length, p10: +pct(v, 10).toFixed(4), p25: +pct(v, 25).toFixed(4), p50: +pct(v, 50).toFixed(4), p75: +pct(v, 75).toFixed(4), p90: +pct(v, 90).toFixed(4) };
   const iqr = o.p75 - o.p25, d = diffs[k] || [];
-  if (d.length && iqr > 0) { o.shift_pairs = d.length; o.stable_pct = +(100 * d.filter((x) => x[0] <= 0.25 * iqr).length / d.length).toFixed(1);  o.by_src = {}; for (const [sr, arr] of Object.entries(dsrc[k] || {})) o.by_src[sr] = { pairs: arr.length, stable_pct: +(100 * arr.filter((x) => x <= 0.25 * iqr).length / arr.length).toFixed(1) }; o.iqr = +iqr.toFixed(4); }
+  if (d.length && iqr > 0) { o.shift_pairs = d.length; o.stable_pct = +(100 * d.filter((x) => x[0] <= 0.25 * iqr).length / d.length).toFixed(1);  o.by_src = {}; for (const [sr, arr] of Object.entries(dsrc[k] || {})) o.by_src[sr] = { pairs: arr.length, stable_pct: +(100 * arr.filter((x) => x <= 0.25 * iqr).length / arr.length).toFixed(1) }; o.iqr = +iqr.toFixed(4); const sd = (x) => (x < o.p10 ? -1 : x > o.p90 ? 1 : 0); const fl = d.filter((x) => sd(x[1]) !== 0); o.flagged_pairs = fl.length; if (fl.length) o.flag_kept_pct = +(100 * fl.filter((x) => sd(x[2]) === sd(x[1])).length / fl.length).toFixed(1); o.same_verdict_pct = +(100 * d.filter((x) => sd(x[2]) === sd(x[1])).length / d.length).toFixed(1); }
   res[k] = o;
 }
 fs.writeFileSync(outFile, JSON.stringify({ clips, events: nev, shot_types: shots, sources: srcs, measures: res }, null, 1));
