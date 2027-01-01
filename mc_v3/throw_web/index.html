@@ -22,7 +22,7 @@ select,input[type=text]{font-size:16px;padding:9px;border-radius:8px;border:1px 
 .row{margin:5px 0}.num{display:inline-block;background:#f0883e;color:#000;border-radius:50%;width:22px;height:22px;text-align:center;font-weight:700;margin-right:6px}
 a{color:#58a6ff}.clip{margin:6px 0;padding:6px;background:#0f1318;border-radius:8px}
 .tag{font-size:11px;color:#9aa4b2;text-transform:uppercase;letter-spacing:.04em}
-.pv{position:relative;background:#000;border-radius:10px;overflow:hidden;margin:8px 0}.pv canvas{width:100%;height:auto;display:block}.pop{background:#0f1318;border:1px solid #2b3340;border-radius:10px;padding:10px;min-height:120px;margin:6px 0}.pop.on{border-color:#f0883e}.pop .hint{color:#9aa4b2}.pop .pi{margin:6px 0}.pop .btn{margin-top:6px}.tl{position:relative;padding-top:30px;margin:6px 0}.tl .mk{position:absolute;left:11px;right:11px;top:0;height:26px}.tl .mkb{position:absolute;transform:translateX(-50%);min-width:26px;height:26px;border-radius:13px;border:0;background:#f0883e;color:#000;font-weight:700;padding:0 6px}.sk{width:100%;margin:0}.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}button.btn.sm{padding:9px 12px;font-size:14px}button.btn.on{background:#1f6feb}</style><style id="icss"></style></head><body>
+.pv{position:relative;background:#000;border-radius:10px;overflow:hidden;margin:8px 0}.pv canvas{width:100%;height:auto;display:block}.pop .hint{color:#9aa4b2}.pop .pi{margin:6px 0}.pop .btn{margin-top:6px}.tl{position:relative;padding-top:22px;margin:4px 0 6px}.tl .mk{position:absolute;left:11px;right:11px;top:0;height:22px}.tl .mkb{position:absolute;transform:translateX(-50%);width:12px;height:22px;border:0;background:transparent;padding:0}.tl .mkb:after{content:"";display:block;margin:0 auto;width:4px;height:16px;border-radius:2px;background:#f0883e;opacity:.55}.tl .mkb.on:after{opacity:1;background:#ffb266;width:6px}.pop{background:#0f1318;border:1px solid #2b3340;border-radius:12px;padding:12px;margin:8px 0}.pop.on{border-color:#f0883e}.pop .hint{color:#9aa4b2}.pg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.pg .nv{display:flex;gap:6px}.pg button{background:#2b3340;color:#fff;border:0;border-radius:8px;width:38px;height:34px;font-size:18px}.hd{font-size:17px;font-weight:700;margin:2px 0 4px}.fx{font-size:15px;margin:2px 0 8px}details.more{margin:6px 0;border-top:1px solid #222a35;padding-top:6px}details.more summary{color:#58a6ff;font-size:14px;padding:6px 0;list-style:none}details.more summary::-webkit-details-marker{display:none}.tip{display:flex;gap:8px;align-items:center;padding:10px 4px;border-top:1px solid #222a35}.tip:first-child{border-top:0}.tip b{flex:1;font-weight:600}.tip .small{white-space:nowrap}.sk{width:100%;margin:0}.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}button.btn.sm{padding:9px 12px;font-size:14px}button.btn.on{background:#1f6feb}</style><style id="icss"></style></head><body>
 <h1>Throw check</h1>
 <div class="row"><span class="small">Thrower</span><br><select id="thrower"></select> <input id="newname" type="text" placeholder="New name" size="12"> <button class="btn alt" id="addth" style="padding:9px 12px">Add</button> <select id="hand" title="Throwing hand"><option value="auto">Hand: auto</option><option value="right">Right-handed</option><option value="left">Left-handed</option></select></div>
 <div class="btns"><label class="btn">Record a throw<input id="cam" type="file" accept="video/*" capture="environment"></label>
@@ -34,6 +34,7 @@ a{color:#58a6ff}.clip{margin:6px 0;padding:6px;background:#0f1318;border-radius:
 <script type="module">
 import { PoseLandmarker, FilesetResolver } from "./vendor/vision_bundle.mjs";
 import { eventsFrom } from "./analyzer.mjs";
+import { smoothLm } from "./smooth.mjs";
 import { buildFeedback } from "./feedback.mjs";
 import { getToken, uploadPackage, qAdd, qAll, qDel, flush } from "./drive.mjs";
 const RULES = {
@@ -75,12 +76,14 @@ async function model() { if (pl) return pl; const fs = await FilesetResolver.for
 let seekMiss = 0, TS = 0;
 const shown = (v) => new Promise((r) => { if (!v.requestVideoFrameCallback) return r(); const to = setTimeout(r, 120); v.requestVideoFrameCallback(() => { clearTimeout(to); r(); }); });
 const seek = (v, t) => new Promise((r) => { let done = false; const fin = (miss) => { if (done) return; done = true; if (miss) seekMiss++; v.removeEventListener("seeked", h); clearTimeout(to); r(); }; const h = () => fin(false); const to = setTimeout(() => fin(true), 4000); if (Math.abs(v.currentTime - t) < 0.001 && v.readyState >= 2) { fin(false); return; } v.addEventListener("seeked", h); v.currentTime = t; });
-function drawPts(x, c, lm, i, hl) {
-  const g = (k) => { const o = (i * 33 + k) * 4; return isNaN(lm[o]) ? null : [lm[o] * c.width, lm[o + 1] * c.height]; };
-  const dot = (p, col) => { if (!p) return; x.beginPath(); x.arc(p[0], p[1], 6, 0, 7); x.fillStyle = col; x.fill(); x.lineWidth = 2; x.strokeStyle = "#000"; x.stroke(); };
-  const line = (a, b, col) => { if (a && b) { x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineWidth = 3; x.strokeStyle = col; x.stroke(); } };
-  const h1 = g(23), h2 = g(24), hm = h1 && h2 ? [(h1[0] + h2[0]) / 2, (h1[1] + h2[1]) / 2] : null, s1 = g(11), s2 = g(12), sm = s1 && s2 ? [(s1[0] + s2[0]) / 2, (s1[1] + s2[1]) / 2] : null;
-  line(hm, g(0), "#e3b341"); line(hm, sm, "#58a6ff"); line(g(27), g(25), "#d2a8ff"); line(g(25), h1, "#d2a8ff"); line(g(28), g(26), "#d2a8ff"); line(g(26), h2, "#d2a8ff");
+function drawPts(x, c, sm, i, hl) {
+  // display points are smoothed, left/right fixed, and never drawn where the joint was not seen
+  const g = (k) => { const o = i * 33 + k, q = sm.q[o]; return q > 0 ? [sm.x[o] * c.width, sm.y[o] * c.height, q] : null; };
+  const dot = (p, col) => { if (!p) return; x.beginPath(); x.arc(p[0], p[1], 6, 0, 7); if (p[2] < 1) { x.lineWidth = 2; x.strokeStyle = col; x.stroke(); } else { x.fillStyle = col; x.fill(); x.lineWidth = 2; x.strokeStyle = "#000"; x.stroke(); } };
+  const line = (a, b, col) => { if (a && b) { x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineWidth = 3; x.globalAlpha = a[2] < 1 || b[2] < 1 ? 0.4 : 1; x.strokeStyle = col; x.stroke(); x.globalAlpha = 1; } };
+  const mid = (a, b) => (a && b ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.min(a[2], b[2])] : null);
+  const h1 = g(23), h2 = g(24), hm = mid(h1, h2), sm2 = mid(g(11), g(12));
+  line(hm, g(0), "#e3b341"); line(hm, sm2, "#58a6ff"); line(g(27), g(25), "#d2a8ff"); line(g(25), h1, "#d2a8ff"); line(g(28), g(26), "#d2a8ff"); line(g(26), h2, "#d2a8ff");
   dot(g(0), "#e3b341"); dot(hm, "#58a6ff"); dot(g(15), "#56d364"); dot(g(16), "#56d364"); dot(g(27), "#d2a8ff"); dot(g(28), "#d2a8ff");
   for (const k of hl || []) { const p = g(k); if (p) { x.beginPath(); x.arc(p[0], p[1], 16, 0, 7); x.lineWidth = 4; x.strokeStyle = "#f0883e"; x.stroke(); } }
 }
@@ -114,6 +117,13 @@ function bar(it) {
   const [a, b] = it.target, v = it.value, sp = b - a, lo = Math.min(a, v) - 0.2 * sp, hi = Math.max(b, v) + 0.2 * sp, p = (z) => Math.round((100 * (z - lo)) / (hi - lo));
   return '<div class="zb"><div class="zone" style="left:' + p(a) + "%;width:" + (p(b) - p(a)) + '%"></div><div class="you" style="left:' + p(v) + '%"></div></div><div class="small">' + esc(it.label) + ": green is the range coaches use, the orange dot is you (" + fmt(it.key, v) + ").</div>";
 }
+function itemBody(it, live) {
+  let h = bar(it);
+  h += '<div class="row"><span class="tag">Practice this</span><br>' + esc(it.drill) + "</div>";
+  h += '<div class="row"><span class="tag">Why it matters</span><br>' + esc(it.effect) + "</div>";
+  for (const c of it.clips) h += '<a class="clipbtn" href="' + esc(c.url) + '" target="_blank" rel="noopener">&#9654; <b>' + (c.role === "How to do it" ? "Watch a coach do it" : "See what the mistake looks like") + "</b><br><span class=\"small\">" + esc(c.ch) + " at " + Math.floor(c.t / 60) + ":" + String(c.t % 60).padStart(2, "0") + "</span></a>";
+  return h;
+}
 function itemHtml(it, img, live) {
   let h = '<div class="item' + (it.fine_tune ? " fine" : "") + '"><div class="row"><span class="num">' + it.rank + '</span><b class="ttl">' + esc(it.title) + '</b><span class="when">' + esc(it.when) + "</span></div>";
   if (img) h += '<img src="' + img + '">';
@@ -128,49 +138,55 @@ function itemHtml(it, img, live) {
 const summaryHtml = (th) => '<ol class="sum">' + th.fb.items.map((it) => '<li><span class="num">' + it.rank + "</span>" + esc(it.title) + "</li>").join("") + "</ol>";
 const workingHtml = (th) => (th.fb.working.length ? '<h2>What is already good</h2><div class="goodlist ok">' + th.fb.working.map((w) => "<span>&#10003; " + esc(w.label) + "</span>").join("") + "</div>" : "");
 function throwHtml(th, idx) {
-  let h = '<div class="card throw" data-i="' + idx + '"><div class="tag">Throw ' + (idx + 1) + " at about " + th.t + " s, " + th.side + " arm</div>";
-  h += '<div class="pv"><canvas></canvas></div><div class="pop"></div>';
+  const n = th.fb.items.length;
+  let h = '<div class="card throw" data-i="' + idx + '"><div class="tag">Throw ' + (idx + 1) + " at " + th.t.toFixed(1) + " s, " + th.side + " arm</div>";
+  h += '<div class="pv"><canvas></canvas></div>';
   h += '<div class="tl"><div class="mk"></div><input type="range" class="sk" min="0" max="1000" value="0"></div>';
-  h += '<div class="ctl"><button class="btn sm play">Play</button> <button class="btn alt sm rt" data-r="0.25">0.25x</button><button class="btn sm rt on" data-r="0.5">0.5x</button><button class="btn alt sm rt" data-r="1">1x</button> <label class="small"><input type="checkbox" class="stop" checked> Stop at each tip</label></div>';
-  h += '<div class="small">Tap a numbered dot to jump to that tip. The orange ring shows where to look.</div>';
-  h += "<h2>" + (th.fb.items.length > 1 ? th.fb.items.length + " things to work on, most important first" : "What to work on") + "</h2>" + summaryHtml(th);
-  for (const it of th.fb.items) h += itemHtml(it, null, true);
+  h += '<div class="ctl"><button class="btn sm play">Play</button> <button class="btn alt sm rt" data-r="0.25">0.25x</button><button class="btn sm rt on" data-r="0.5">0.5x</button><button class="btn alt sm rt" data-r="1">1x</button> <label class="small"><input type="checkbox" class="stop" checked> Pause at each tip</label></div>';
+  h += '<div class="pop"></div>';
+  h += "<h2>" + (n > 1 ? "Your " + n + " tips, most important first" : "Your tip") + "</h2>";
+  for (const it of th.fb.items) h += '<div class="tip" data-rank="' + it.rank + '"><span class="num">' + it.rank + "</span><b>" + esc(it.title) + '</b><button class="btn alt sm jump" data-rank="' + it.rank + '">Watch</button></div>';
   return h + workingHtml(th) + "</div>";
 }
 const drawFrame = (x, c, url) => new Promise((r) => { if (!url) return r(); const im = new Image(); im.onload = () => { x.drawImage(im, 0, 0, c.width, c.height); r(); }; im.onerror = () => r(); im.src = url; });
 function mount(box, th) {
   const cv = box.querySelector(".pv canvas"), pop = box.querySelector(".pop"), sk = box.querySelector(".sk"), mk = box.querySelector(".mk"), pb = box.querySelector(".play"), stopEach = box.querySelector(".stop");
-  const kk = th.e.sc || 1, T0 = Math.max(0, th.t - 2.0 * kk), T1 = Math.min(th.dur, th.t + 1.2 * kk), gs = th.groups;
-  let rate = 0.5, armed = [], cur = null, pos = T0 * FPS, playing = false, last = 0, shownAt = 0;
+  const kk = th.e.sc || 1, gs = th.groups, gt = gs.map((g) => g.t), T0 = Math.max(0, Math.min(th.t - 0.6 * kk, Math.min(...gt) - 0.9 * kk)), T1 = Math.min(th.dur, Math.max(th.t + 0.8 * kk, Math.max(...gt) + 0.9 * kk));
+  let rate = 0.5, armed = [], act = -1, pos = T0 * FPS, playing = false, last = 0, holdBtn = false;
   cv.width = th.cw; cv.height = th.ch;
   const imgs = {}, getImg = (i) => { if (!imgs[i]) { const im = new Image(); im.src = th.frames[i] || ""; imgs[i] = im; } return imgs[i]; };
   for (let i = Math.max(0, Math.floor(T0 * FPS)); i <= Math.min(th.n - 1, Math.ceil(T1 * FPS)); i++) getImg(i);
   const fr = () => Math.max(0, Math.min(th.n - 1, Math.round(pos)));
   const tnow = () => pos / FPS;
-  const draw = () => { const x = cv.getContext("2d"), i = fr(), im = getImg(i); x.fillStyle = "#000"; x.fillRect(0, 0, cv.width, cv.height); if (im.complete && im.naturalWidth) x.drawImage(im, 0, 0, cv.width, cv.height); drawPts(x, cv, th.lm, i, cur ? cur.items.flatMap((it) => HL(it, th.side)) : []); sk.value = Math.max(0, Math.min(1000, Math.round((1000 * (tnow() - T0)) / (T1 - T0)))); };
+  const ticks = [];
+  const lookAt = () => { const t = tnow(), g = gs[act]; return g && t >= g.t - 0.25 * kk && t <= g.t + 1.0 * kk ? g.items.flatMap((it) => HL(it, th.side)) : []; };
+  const draw = () => { const x = cv.getContext("2d"), i = fr(), im = getImg(i); x.fillStyle = "#000"; x.fillRect(0, 0, cv.width, cv.height); if (im.complete && im.naturalWidth) x.drawImage(im, 0, 0, cv.width, cv.height); drawPts(x, cv, th.sm, i, lookAt()); sk.value = Math.round(1000 * ((tnow() - T0) / (T1 - T0))); follow(); };
   const arm = () => { armed = gs.map((g) => tnow() < g.t - 0.05); };
-  const hide = () => { cur = null; pop.className = "pop"; pop.innerHTML = '<div class="hint">Press Play. Each tip appears here at the moment it happens in the throw.</div>'; }; hide();
+  // the chapter that matches the playhead: the last one already reached, else the first one coming up
+  const follow = () => { const t = tnow(); let k = 0; gs.forEach((g, i) => { if (t >= g.t - 0.05) k = i; }); if (k !== act) setAct(k); };
+  const setAct = (k, withCont) => {
+    act = k; const g = gs[k]; ticks.forEach((b, i) => b.classList.toggle("on", i === k)); pop.className = "pop on";
+    pop.innerHTML = '<div class="pg"><span class="tag">' + esc(g.lab) + " &middot; " + (k + 1) + " of " + gs.length + '</span><span class="nv"><button class="pv0" aria-label="Previous tip">&#8249;</button><button class="nx0" aria-label="Next tip">&#8250;</button></span></div>' +
+      g.items.map((it) => '<div class="hd">' + esc(it.title) + '</div><div class="fx">' + esc(it.fix) + '</div><details class="more"><summary>How to fix it and why</summary>' + itemBody(it, true) + "</details>").join("") + (withCont ? '<button class="btn sm cont">Continue</button>' : "");
+    pop.querySelector(".pv0").addEventListener("click", () => toTip(gs[(act + gs.length - 1) % gs.length]));
+    pop.querySelector(".nx0").addEventListener("click", () => toTip(gs[(act + 1) % gs.length]));
+    const c = pop.querySelector(".cont"); if (c) c.addEventListener("click", () => { go(); });
+  };
   const pause = () => { playing = false; pb.textContent = "Play"; };
   const seekTo = (t) => { pos = Math.max(T0, Math.min(T1, t)) * FPS; arm(); draw(); };
-  const show = (g, btn) => { cur = g; shownAt = performance.now(); pop.className = "pop on"; pop.innerHTML = '<div class="tag">' + esc(g.lab) + "</div>" + g.items.map((it) => '<div class="pi"><span class="num">' + it.rank + "</span><b>" + esc(it.title) + "</b><div>" + esc(it.fix) + "</div></div>").join("") + (btn ? '<button class="btn sm cont">Continue</button>' : ""); const b = pop.querySelector(".cont"); if (b) b.addEventListener("click", () => { hide(); go(); }); };
-  const go = () => { if (tnow() >= T1 - 0.05 || tnow() < T0 - 0.05) seekTo(T0); arm(); playing = true; last = performance.now(); pb.textContent = "Pause"; };
-  const toTip = (g) => { pause(); seekTo(g.t); show(g, false); };
-  const rowEnd = [-99, -99, -99, -99]; let nrows = 1;
-  gs.forEach((g) => { const b = document.createElement("button"); b.className = "mkb"; const lp = Math.max(0, Math.min(100, (100 * (g.t - T0)) / (T1 - T0))), w = 3 + 3 * g.items.length; let row = 0; while (row < 3 && lp - w < rowEnd[row] + 2) row++; rowEnd[row] = lp + w; nrows = Math.max(nrows, row + 1); b.style.top = row * 30 + "px"; b.style.left = lp + "%"; b.textContent = g.items.map((it) => it.rank).join(""); b.addEventListener("click", () => toTip(g)); mk.appendChild(b); });
-  mk.style.height = nrows * 30 + "px"; box.querySelector(".tl").style.paddingTop = nrows * 30 + 4 + "px";
-  pb.addEventListener("click", () => { if (playing) pause(); else { hide(); go(); } });
+  const go = () => { if (tnow() >= T1 - 0.05 || tnow() < T0 - 0.05) seekTo(T0); arm(); playing = true; last = performance.now(); pb.textContent = "Pause"; const c = pop.querySelector(".cont"); if (c) c.remove(); };
+  const toTip = (g) => { pause(); seekTo(g.t); setAct(gs.indexOf(g)); };
+  gs.forEach((g, i) => { const b = document.createElement("button"); b.className = "mkb"; b.setAttribute("aria-label", g.lab); b.style.left = Math.max(0, Math.min(100, (100 * (g.t - T0)) / (T1 - T0))) + "%"; b.addEventListener("click", () => toTip(g)); mk.appendChild(b); ticks.push(b); });
+  pb.addEventListener("click", () => { if (playing) pause(); else go(); });
   box.querySelectorAll(".rt").forEach((b) => b.addEventListener("click", () => { rate = +b.dataset.r; box.querySelectorAll(".rt").forEach((o) => { o.classList.toggle("on", o === b); o.classList.toggle("alt", o !== b); }); }));
-  sk.addEventListener("input", () => { pause(); hide(); seekTo(T0 + (sk.value / 1000) * (T1 - T0)); });
+  sk.addEventListener("input", () => { pause(); seekTo(T0 + (sk.value / 1000) * (T1 - T0)); });
   box.querySelectorAll(".jump").forEach((b) => b.addEventListener("click", () => { const g = gs.find((q) => q.items.some((it) => it.rank === +b.dataset.rank)); if (!g) return; toTip(g); box.querySelector(".pv").scrollIntoView({ behavior: "smooth", block: "center" }); }));
-  arm(); draw();
+  seekTo(T0); setAct(0);
   const tick = (now) => {
     if (playing) {
       pos += ((now - last) / 1000) * FPS * rate; last = now; const t = tnow();
       if (t >= T1) { pos = T1 * FPS; playing = false; pb.textContent = "Replay"; }
-      else {
-        gs.forEach((g, i) => { if (armed[i] && t >= g.t) { armed[i] = false; if (stopEach.checked) { pause(); pos = g.t * FPS; show(g, true); } else show(g, false); } });
-        if (cur && !stopEach.checked && performance.now() - shownAt > 2500 * Math.max(1, 1 / rate) ) hide();
-      }
+      else gs.forEach((g, i) => { if (armed[i] && t >= g.t) { armed[i] = false; if (stopEach.checked) { pause(); pos = g.t * FPS; setAct(i, true); } } });
     }
     draw(); requestAnimationFrame(tick);
   };
@@ -262,10 +278,10 @@ async function runInner(file) {
     if (!full.length && !full0.length) { const rs = [1, 2, 3, 4, 6, 8].map((sc) => { let mx = 0; try { for (const e of eventsFrom(lm, n, FPS * sc)) mx = Math.max(mx, e.reach_amp || 0); } catch (e) {} return mx; }); window.__rs = rs; const sl = rs.slice(1).some((r) => r >= 0.45) || q.dur >= 12; if (sl) return stop("No full throw found at normal speed. This clip may be slow motion. When a slow-motion clip is picked from Photos, the phone stretches its timing, so the throw cannot be measured correctly. Record with the Record button here, or film in normal Video mode and pick that. To use a slow-motion clip, choose the original file from the Files app instead of Photos. Check values " + rs.map((r) => r.toFixed(2)).join(" ")); }
     if (!full.length) return stop("No full throw found. Start recording a moment before your run-up and keep going a moment after release.");
     if (!side.length) return stop("The camera is too far in front of or behind you. Move so the camera sees your side (anywhere from front-side to back-side works), then film again.");
-    const throws = [];
+    const throws = []; const smd = smoothLm(lm, n, FPS);
     for (const e of side) {
-      const th = { t: e.t, side: e.side, e, lm, n, dur, frames, cw: c.width, ch: c.height, fb: buildFeedback(e, slowSc ? RULES_POS : RULES, CUES) }; th.groups = groupsOf(th);
-      for (const g of th.groups) { const tt = Math.max(0, Math.min(v.duration - 0.05, g.t)); const ix = Math.min(n - 1, Math.round(tt * FPS)); await drawFrame(x, c, frames[ix]); drawPts(x, c, lm, ix, g.items.flatMap((it) => HL(it, th.side))); g.img = c.toDataURL("image/jpeg", 0.82); for (const it of g.items) it.img = g.img; }
+      const th = { t: e.t, side: e.side, e, lm, sm: smd, n, dur, frames, cw: c.width, ch: c.height, fb: buildFeedback(e, slowSc ? RULES_POS : RULES, CUES) }; th.groups = groupsOf(th);
+      for (const g of th.groups) { const tt = Math.max(0, Math.min(v.duration - 0.05, g.t)); const ix = Math.min(n - 1, Math.round(tt * FPS)); await drawFrame(x, c, frames[ix]); drawPts(x, c, smd, ix, g.items.flatMap((it) => HL(it, th.side))); g.img = c.toDataURL("image/jpeg", 0.82); for (const it of g.items) it.img = g.img; }
       throws.push(th);
     }
     window.__fb = throws.map((t) => ({ t: t.t, items: t.fb.items.map((i) => ({ rank: i.rank, key: i.key, title: i.title, clips: i.clips.length, fix: !!i.fix, drill: !!i.drill, effect: !!i.effect })), working: t.fb.working.length }));
