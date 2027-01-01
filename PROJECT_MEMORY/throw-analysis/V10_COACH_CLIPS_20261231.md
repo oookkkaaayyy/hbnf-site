@@ -1,0 +1,4 @@
+# Throw page v10, 2026-12-31 (clip picks are Claude proposals, not approved by Andrew). Contract check R1-R13: pass.
+Added coach video links for two of the three v9 advice points, each picked because the coach narration (claim_evidence_v1, Drive expert-corpus) describes the same action: reach out through the release (two clips: extend and pull through; extending and launching the disc) and hand speed (three clips: whip effect, flick or snap, disc whips out).
+Left without a clip on purpose: release at the fastest point of the arm (no coach narration found that states this timing); x_step_spread low (coaches in the evidence prefer a small X-step, so no clip supports widening); other gaps in head_off, plant_fwd_v3 low, ft_ext_v3 high need a direction check first.
+Clips are optional, advice never depends on them.
