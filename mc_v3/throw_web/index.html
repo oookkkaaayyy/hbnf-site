@@ -46,6 +46,8 @@ const RULES = {
   elbow_win_deg_v3: { p10: 101.98, p90: 173.66 }, chest_dist_min_v3: { p10: 0.076, p90: 0.631 }, hip_speed_v3: { p10: 0.08, p90: 1.434 }, hip_open_deg_v3: { p10: -32.54, p90: 41.5 }, shoulder_open_deg_v3: { p10: -40.0, p90: 43.33 }, wrist_fwd_v3: { p10: -0.542, p90: 0.511 }
 };
 const FPS = 30, MAXS = 20;
+const TIMEKEYS = ["peak_wrist_speed_v4", "release_after_peak_s_v4", "hip_speed_v3", "runup_speed", "elbow_win_deg_v3", "hip_open_deg_v3", "shoulder_open_deg_v3", "wrist_fwd_v3", "ft_wrist_h", "ft_wrist_cross", "plant_fwd_v3"];
+const RULES_POS = Object.fromEntries(Object.entries(RULES).filter(([k]) => !TIMEKEYS.includes(k)));
 const $ = (id) => document.getElementById(id);
 const st = (t) => ($("st").textContent = t);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -88,20 +90,20 @@ $("icss").textContent = ITEM_CSS;
 const HL = (it, side) => { const w = side === "right" ? 16 : 15; return ({ reach_amp: [w], x_step_spread: [27, 28], hip_travel: [23, 24], ankle_sep_v3: [27, 28], plant_fwd_v3: [27, 28], plant_knee_deg_v3: [25, 26], head_off: [0], head_drift: [0], ft_wrist_h: [w], ft_wrist_cross: [w], ft_ext_v3: [w], runup_speed: [23, 24], trunk_lean_deg: [11, 12], elbow_win_deg_v3: [side === "right" ? 14 : 13, w], chest_dist_min_v3: [w, 11, 12, 23, 24], hip_speed_v3: [23, 24], hip_open_deg_v3: [23, 24], shoulder_open_deg_v3: [11, 12], wrist_fwd_v3: [w, 23, 24], arm_ext_torso_v4: [w, 11, 12], peak_wrist_speed_v4: [w], release_after_peak_s_v4: [w] })[it.key] || []; };
 function momentOf(e, it) {
   // Times come from the frames the measures are taken at: reach-back frame (t_reach), widest X-step frame (t_xstep), release (t).
-  const t = e.t, rc = e.t_reach != null ? e.t_reach : t - 0.7, f = it.fam; let m, lab;
-  if (f === "run_up") { m = rc - 0.5; lab = "In the run-up"; }
+  const k = e.sc || 1, t = e.t, rc = e.t_reach != null ? e.t_reach : t - 0.7 * k, f = it.fam; let m, lab;
+  if (f === "run_up") { m = rc - 0.5 * k; lab = "In the run-up"; }
   else if (f === "reach_back") { m = rc; lab = "At full reach-back"; }
-  else if (f === "x_step") { m = e.t_xstep != null ? e.t_xstep : (rc + t) / 2 - 0.15; lab = "Feet at their widest"; }
+  else if (f === "x_step") { m = e.t_xstep != null ? e.t_xstep : (rc + t) / 2 - 0.15 * k; lab = "Feet at their widest"; }
   else if (f === "weight_transfer") { m = (rc + t) / 2; lab = "Driving into the plant"; }
-  else if (f === "plant_foot") { m = t - 0.05; lab = "At the plant"; }
+  else if (f === "plant_foot") { m = t - 0.05 * k; lab = "At the plant"; }
   else if (f === "posture_balance") { m = t; lab = "At release"; }
-  else if (f === "power_pocket") { m = t - 0.15; lab = "In the power pocket"; }
+  else if (f === "power_pocket") { m = t - 0.15 * k; lab = "In the power pocket"; }
   else if (f === "chest_path") { m = (rc + t) / 2; lab = "Pulling through"; }
-  else if (f === "hip_rotation") { m = (rc + t) / 2 + 0.05; lab = "Hips turning"; }
-  else if (f === "shoulder_rotation") { m = t - 0.1; lab = "Shoulders turning"; }
+  else if (f === "hip_rotation") { m = (rc + t) / 2 + 0.05 * k; lab = "Hips turning"; }
+  else if (f === "shoulder_rotation") { m = t - 0.1 * k; lab = "Shoulders turning"; }
   else if (f === "release") { m = t; lab = "At release"; }
-  else { m = t + 0.3; lab = "After release"; }
-  return [Math.max(t - 1.9, Math.min(t + 0.8, m)), lab];
+  else { m = t + 0.3 * k; lab = "After release"; }
+  return [Math.max(t - 1.9 * k, Math.min(t + 0.8 * k, m)), lab];
 }
 function groupsOf(th) {
   const m = {};
@@ -137,7 +139,7 @@ function throwHtml(th, idx) {
 }
 function mount(box, th, src) {
   const v = box.querySelector("video"), cv = box.querySelector("canvas"), pop = box.querySelector(".pop"), sk = box.querySelector(".sk"), mk = box.querySelector(".mk"), pb = box.querySelector(".play"), stopEach = box.querySelector(".stop");
-  const T0 = Math.max(0, th.t - 2.0), T1 = Math.min(th.dur, th.t + 1.2), gs = th.groups; let rate = 0.5, armed = [], cur = null, pending = null;
+  const kk = th.e.sc || 1, T0 = Math.max(0, th.t - 2.0 * kk), T1 = Math.min(th.dur, th.t + 1.2 * kk), gs = th.groups; let rate = 0.5, armed = [], cur = null, pending = null;
   v.src = src; v.preload = "auto";
   const fr = () => Math.max(0, Math.min(th.n - 1, Math.round(v.currentTime * FPS)));
   const draw = () => { const w = v.clientWidth, h = v.clientHeight; if (!w) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } const x = cv.getContext("2d"); x.clearRect(0, 0, w, h); drawPts(x, cv, th.lm, fr(), cur ? cur.items.flatMap((it) => HL(it, th.side)) : []); sk.value = Math.max(0, Math.min(1000, Math.round((1000 * (v.currentTime - T0)) / (T1 - T0)))); };
@@ -243,19 +245,22 @@ async function runInner(file) {
     const ev0 = evsRaw.filter((e) => e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45).sort((a, b) => a.t - b.t);
     const evs = []; for (const e of ev0) { if (!evs.length || e.t - evs[evs.length - 1].t >= 0.8) evs.push(e); }
     window.__ev = evsRaw; window.__evf = evs;
-    const hand = curHand(), full0 = evs.filter((e) => e.reach_amp >= 0.6), full = full0.filter((e) => hand === "auto" || e.side === hand), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
+    let slowSc = 0, evsU = evs;
+    if (!evs.some((e) => e.reach_amp >= 0.6)) { for (const sc of [3, 2, 4, 6, 8]) { let r = []; try { r = eventsFrom(lm, n, FPS * sc); } catch (e) {} const a = r.filter((e) => (e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45) && e.reach_amp >= 0.6).sort((p, q) => p.t - q.t); if (a.length) { slowSc = sc; evsU = []; for (const e of a) { const m = Object.assign({}, e, { t: e.t * sc, t_reach: e.t_reach != null ? e.t_reach * sc : e.t_reach, t_xstep: e.t_xstep != null ? e.t_xstep * sc : e.t_xstep, sc: sc }); if (!evsU.length || m.t - evsU[evsU.length - 1].t >= 0.8 * sc) evsU.push(m); } break; } } }
+    window.__slow = slowSc;
+    const hand = curHand(), full0 = evsU.filter((e) => e.reach_amp >= 0.6), full = full0.filter((e) => hand === "auto" || e.side === hand), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
     if (!full.length && full0.length) return stop("A throw was found, but not with your " + hand + " hand. Check the hand setting for this thrower, then try again.");
     if (!full.length && !full0.length) { const rs = [1, 2, 3, 4, 6, 8].map((sc) => { let mx = 0; try { for (const e of eventsFrom(lm, n, FPS * sc)) mx = Math.max(mx, e.reach_amp || 0); } catch (e) {} return mx; }); window.__rs = rs; const sl = rs.slice(1).some((r) => r >= 0.45) || q.dur >= 12; if (sl) return stop("No full throw found at normal speed. This clip may be slow motion. When a slow-motion clip is picked from Photos, the phone stretches its timing, so the throw cannot be measured correctly. Record with the Record button here, or film in normal Video mode and pick that. To use a slow-motion clip, choose the original file from the Files app instead of Photos. Check values " + rs.map((r) => r.toFixed(2)).join(" ")); }
     if (!full.length) return stop("No full throw found. Start recording a moment before your run-up and keep going a moment after release.");
     if (!side.length) return stop("The camera is too far in front of or behind you. Move so the camera sees your side (anywhere from front-side to back-side works), then film again.");
     const throws = [];
     for (const e of side) {
-      const th = { t: e.t, side: e.side, e, lm, n, dur, fb: buildFeedback(e, RULES, CUES) }; th.groups = groupsOf(th);
+      const th = { t: e.t, side: e.side, e, lm, n, dur, fb: buildFeedback(e, slowSc ? RULES_POS : RULES, CUES) }; th.groups = groupsOf(th);
       for (const g of th.groups) { const tt = Math.max(0, Math.min(v.duration - 0.05, g.t)); await seek(v, tt); x.drawImage(v, 0, 0, c.width, c.height); drawPts(x, c, lm, Math.min(n - 1, Math.round(tt * FPS)), g.items.flatMap((it) => HL(it, th.side))); g.img = c.toDataURL("image/jpeg", 0.82); for (const it of g.items) it.img = g.img; }
       throws.push(th);
     }
     window.__fb = throws.map((t) => ({ t: t.t, items: t.fb.items.map((i) => ({ rank: i.rank, key: i.key, title: i.title, clips: i.clips.length, fix: !!i.fix, drill: !!i.drill, effect: !!i.effect })), working: t.fb.working.length }));
-    $("out").innerHTML = throws.map((t, i) => throwHtml(t, i)).join("") + '<div class="card"><button class="btn" id="save">Save to Drive</button> <button class="btn alt" id="dl">Download report</button></div>';
+    $("out").innerHTML = (slowSc ? '<div class="card warn"><div class="row">This clip looks like slow motion, so its timing is stretched. Speed and timing checks are skipped. Posture and position checks are shown. For full checks, record with the Record button or pick the original file from the Files app.</div></div>' : "") + throws.map((t, i) => throwHtml(t, i)).join("") + '<div class="card"><button class="btn" id="save">Save to Drive</button> <button class="btn alt" id="dl">Download report</button></div>';
     const d = new Date(), pad = (z) => String(z).padStart(2, "0"), stamp = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + "-" + pad(d.getMinutes());
     const vsrc = URL.createObjectURL(file); document.querySelectorAll("#out .throw").forEach((bx, i) => mount(bx, throws[i], vsrc));
     const who = $("thrower").value || "Unassigned", html = reportHtml(who, stamp, throws);
