@@ -1,0 +1,14 @@
+{
+  "version_id": "7f24afed-99c1-4107-9911-0ad04d20054d",
+  "percentage": 100,
+  "number": 4,
+  "created_on": "2026-12-22T21:36:54.282241Z",
+  "main_module": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "bindings": [
+    {
+      "name": "SUPABASE_SECRET_KEY",
+      "type": "secret_text"
+    }
+  ]
+}
