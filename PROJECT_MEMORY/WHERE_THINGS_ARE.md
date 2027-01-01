@@ -249,3 +249,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 - 2026-12-31: `PROJECT_MEMORY/throw-analysis/V16_SLOWMO_20261231.md` (v16: slow-motion message).
 - 2026-12-31: `PROJECT_MEMORY/throw-analysis/V17_SLOWMO2_20261231.md` (v16: slow-motion message).
 - 2026-12-31: `PROJECT_MEMORY/throw-analysis/V18_SLOWMO_ANALYZE_20261231.md` (v16: slow-motion message).
+- 2026-12-31: `PROJECT_MEMORY/throw-analysis/V19_CANVAS_PLAYER_20261231.md` (v16: slow-motion message).

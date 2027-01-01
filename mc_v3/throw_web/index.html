@@ -22,7 +22,7 @@ select,input[type=text]{font-size:16px;padding:9px;border-radius:8px;border:1px 
 .row{margin:5px 0}.num{display:inline-block;background:#f0883e;color:#000;border-radius:50%;width:22px;height:22px;text-align:center;font-weight:700;margin-right:6px}
 a{color:#58a6ff}.clip{margin:6px 0;padding:6px;background:#0f1318;border-radius:8px}
 .tag{font-size:11px;color:#9aa4b2;text-transform:uppercase;letter-spacing:.04em}
-.pv{position:relative;background:#000;border-radius:10px;overflow:hidden;margin:8px 0}.pv video{width:100%;display:block;height:auto}.pv canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.pop{background:#0f1318;border:1px solid #2b3340;border-radius:10px;padding:10px;min-height:120px;margin:6px 0}.pop.on{border-color:#f0883e}.pop .hint{color:#9aa4b2}.pop .pi{margin:6px 0}.pop .btn{margin-top:6px}.tl{position:relative;padding-top:30px;margin:6px 0}.tl .mk{position:absolute;left:11px;right:11px;top:0;height:26px}.tl .mkb{position:absolute;transform:translateX(-50%);min-width:26px;height:26px;border-radius:13px;border:0;background:#f0883e;color:#000;font-weight:700;padding:0 6px}.sk{width:100%;margin:0}.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}button.btn.sm{padding:9px 12px;font-size:14px}button.btn.on{background:#1f6feb}</style><style id="icss"></style></head><body>
+.pv{position:relative;background:#000;border-radius:10px;overflow:hidden;margin:8px 0}.pv canvas{width:100%;height:auto;display:block}.pop{background:#0f1318;border:1px solid #2b3340;border-radius:10px;padding:10px;min-height:120px;margin:6px 0}.pop.on{border-color:#f0883e}.pop .hint{color:#9aa4b2}.pop .pi{margin:6px 0}.pop .btn{margin-top:6px}.tl{position:relative;padding-top:30px;margin:6px 0}.tl .mk{position:absolute;left:11px;right:11px;top:0;height:26px}.tl .mkb{position:absolute;transform:translateX(-50%);min-width:26px;height:26px;border-radius:13px;border:0;background:#f0883e;color:#000;font-weight:700;padding:0 6px}.sk{width:100%;margin:0}.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}button.btn.sm{padding:9px 12px;font-size:14px}button.btn.on{background:#1f6feb}</style><style id="icss"></style></head><body>
 <h1>Throw check</h1>
 <div class="row"><span class="small">Thrower</span><br><select id="thrower"></select> <input id="newname" type="text" placeholder="New name" size="12"> <button class="btn alt" id="addth" style="padding:9px 12px">Add</button> <select id="hand" title="Throwing hand"><option value="auto">Hand: auto</option><option value="right">Right-handed</option><option value="left">Left-handed</option></select></div>
 <div class="btns"><label class="btn">Record a throw<input id="cam" type="file" accept="video/*" capture="environment"></label>
@@ -129,7 +129,7 @@ const summaryHtml = (th) => '<ol class="sum">' + th.fb.items.map((it) => '<li><s
 const workingHtml = (th) => (th.fb.working.length ? '<h2>What is already good</h2><div class="goodlist ok">' + th.fb.working.map((w) => "<span>&#10003; " + esc(w.label) + "</span>").join("") + "</div>" : "");
 function throwHtml(th, idx) {
   let h = '<div class="card throw" data-i="' + idx + '"><div class="tag">Throw ' + (idx + 1) + " at about " + th.t + " s, " + th.side + " arm</div>";
-  h += '<div class="pv"><video playsinline webkit-playsinline muted></video><canvas></canvas></div><div class="pop"></div>';
+  h += '<div class="pv"><canvas></canvas></div><div class="pop"></div>';
   h += '<div class="tl"><div class="mk"></div><input type="range" class="sk" min="0" max="1000" value="0"></div>';
   h += '<div class="ctl"><button class="btn sm play">Play</button> <button class="btn alt sm rt" data-r="0.25">0.25x</button><button class="btn sm rt on" data-r="0.5">0.5x</button><button class="btn alt sm rt" data-r="1">1x</button> <label class="small"><input type="checkbox" class="stop" checked> Stop at each tip</label></div>';
   h += '<div class="small">Tap a numbered dot to jump to that tip. The orange ring shows where to look.</div>';
@@ -137,36 +137,44 @@ function throwHtml(th, idx) {
   for (const it of th.fb.items) h += itemHtml(it, null, true);
   return h + workingHtml(th) + "</div>";
 }
-function mount(box, th, src) {
-  const v = box.querySelector("video"), cv = box.querySelector("canvas"), pop = box.querySelector(".pop"), sk = box.querySelector(".sk"), mk = box.querySelector(".mk"), pb = box.querySelector(".play"), stopEach = box.querySelector(".stop");
-  const kk = th.e.sc || 1, T0 = Math.max(0, th.t - 2.0 * kk), T1 = Math.min(th.dur, th.t + 1.2 * kk), gs = th.groups; let rate = 0.5, armed = [], cur = null, pending = null;
-  v.src = src; v.preload = "auto";
-  const fr = () => Math.max(0, Math.min(th.n - 1, Math.round(v.currentTime * FPS)));
-  const draw = () => { const w = v.clientWidth, h = v.clientHeight; if (!w) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } const x = cv.getContext("2d"); x.clearRect(0, 0, w, h); drawPts(x, cv, th.lm, fr(), cur ? cur.items.flatMap((it) => HL(it, th.side)) : []); sk.value = Math.max(0, Math.min(1000, Math.round((1000 * (v.currentTime - T0)) / (T1 - T0)))); };
-  const arm = () => { armed = gs.map((g) => v.currentTime < g.t - 0.05); };
+const drawFrame = (x, c, url) => new Promise((r) => { if (!url) return r(); const im = new Image(); im.onload = () => { x.drawImage(im, 0, 0, c.width, c.height); r(); }; im.onerror = () => r(); im.src = url; });
+function mount(box, th) {
+  const cv = box.querySelector(".pv canvas"), pop = box.querySelector(".pop"), sk = box.querySelector(".sk"), mk = box.querySelector(".mk"), pb = box.querySelector(".play"), stopEach = box.querySelector(".stop");
+  const kk = th.e.sc || 1, T0 = Math.max(0, th.t - 2.0 * kk), T1 = Math.min(th.dur, th.t + 1.2 * kk), gs = th.groups;
+  let rate = 0.5, armed = [], cur = null, pos = T0 * FPS, playing = false, last = 0, shownAt = 0;
+  cv.width = th.cw; cv.height = th.ch;
+  const imgs = {}, getImg = (i) => { if (!imgs[i]) { const im = new Image(); im.src = th.frames[i] || ""; imgs[i] = im; } return imgs[i]; };
+  for (let i = Math.max(0, Math.floor(T0 * FPS)); i <= Math.min(th.n - 1, Math.ceil(T1 * FPS)); i++) getImg(i);
+  const fr = () => Math.max(0, Math.min(th.n - 1, Math.round(pos)));
+  const tnow = () => pos / FPS;
+  const draw = () => { const x = cv.getContext("2d"), i = fr(), im = getImg(i); x.fillStyle = "#000"; x.fillRect(0, 0, cv.width, cv.height); if (im.complete && im.naturalWidth) x.drawImage(im, 0, 0, cv.width, cv.height); drawPts(x, cv, th.lm, i, cur ? cur.items.flatMap((it) => HL(it, th.side)) : []); sk.value = Math.max(0, Math.min(1000, Math.round((1000 * (tnow() - T0)) / (T1 - T0)))); };
+  const arm = () => { armed = gs.map((g) => tnow() < g.t - 0.05); };
   const hide = () => { cur = null; pop.className = "pop"; pop.innerHTML = '<div class="hint">Press Play. Each tip appears here at the moment it happens in the throw.</div>'; }; hide();
-  const show = (g, btn) => { cur = g; pop.className = "pop on"; pop.innerHTML = '<div class="tag">' + esc(g.lab) + "</div>" + g.items.map((it) => '<div class="pi"><span class="num">' + it.rank + "</span><b>" + esc(it.title) + "</b><div>" + esc(it.fix) + "</div></div>").join("") + (btn ? '<button class="btn sm cont">Continue</button>' : ""); const b = pop.querySelector(".cont"); if (b) b.addEventListener("click", () => { hide(); go(); }); };
-  const go = () => { if (v.currentTime >= T1 - 0.05 || v.currentTime < T0 - 0.05) { v.currentTime = T0; } v.playbackRate = rate; v.play().catch(() => {}); pb.textContent = "Pause"; };
-  gs.forEach((g, i) => { const b = document.createElement("button"); b.className = "mkb"; b.style.left = Math.max(0, Math.min(100, (100 * (g.t - T0)) / (T1 - T0))) + "%"; b.textContent = g.items.map((it) => it.rank).join(""); b.addEventListener("click", () => { v.pause(); pb.textContent = "Play"; pending = g; v.currentTime = g.t; }); mk.appendChild(b); });
-  v.addEventListener("loadedmetadata", () => { v.currentTime = T0; });
-  v.addEventListener("seeked", () => { arm(); if (pending) { const g = pending; pending = null; show(g, false); } else if (!(v.paused && cur && Math.abs(v.currentTime - cur.t) < 0.06)) hide(); });
-  pb.addEventListener("click", () => { if (!v.paused) { v.pause(); pb.textContent = "Play"; } else { hide(); go(); } });
-  box.querySelectorAll(".rt").forEach((b) => b.addEventListener("click", () => { rate = +b.dataset.r; box.querySelectorAll(".rt").forEach((o) => { o.classList.toggle("on", o === b); o.classList.toggle("alt", o !== b); }); if (!v.paused) v.playbackRate = rate; }));
-  sk.addEventListener("input", () => { v.pause(); pb.textContent = "Play"; v.currentTime = T0 + (sk.value / 1000) * (T1 - T0); });
-  box.querySelectorAll(".jump").forEach((b) => b.addEventListener("click", () => { const g = gs.find((q) => q.items.some((it) => it.rank === +b.dataset.rank)); if (!g) return; v.pause(); pb.textContent = "Play"; pending = g; v.currentTime = g.t; box.querySelector(".pv").scrollIntoView({ behavior: "smooth", block: "center" }); }));
-  const tick = () => {
-    draw();
-    if (!v.paused) {
-      const t = v.currentTime;
-      if (t >= T1) { v.pause(); pb.textContent = "Replay"; }
+  const pause = () => { playing = false; pb.textContent = "Play"; };
+  const seekTo = (t) => { pos = Math.max(T0, Math.min(T1, t)) * FPS; arm(); draw(); };
+  const show = (g, btn) => { cur = g; shownAt = performance.now(); pop.className = "pop on"; pop.innerHTML = '<div class="tag">' + esc(g.lab) + "</div>" + g.items.map((it) => '<div class="pi"><span class="num">' + it.rank + "</span><b>" + esc(it.title) + "</b><div>" + esc(it.fix) + "</div></div>").join("") + (btn ? '<button class="btn sm cont">Continue</button>' : ""); const b = pop.querySelector(".cont"); if (b) b.addEventListener("click", () => { hide(); go(); }); };
+  const go = () => { if (tnow() >= T1 - 0.05 || tnow() < T0 - 0.05) seekTo(T0); arm(); playing = true; last = performance.now(); pb.textContent = "Pause"; };
+  const toTip = (g) => { pause(); seekTo(g.t); show(g, false); };
+  const rowEnd = [-99, -99, -99, -99]; let nrows = 1;
+  gs.forEach((g) => { const b = document.createElement("button"); b.className = "mkb"; const lp = Math.max(0, Math.min(100, (100 * (g.t - T0)) / (T1 - T0))), w = 3 + 3 * g.items.length; let row = 0; while (row < 3 && lp - w < rowEnd[row] + 2) row++; rowEnd[row] = lp + w; nrows = Math.max(nrows, row + 1); b.style.top = row * 30 + "px"; b.style.left = lp + "%"; b.textContent = g.items.map((it) => it.rank).join(""); b.addEventListener("click", () => toTip(g)); mk.appendChild(b); });
+  mk.style.height = nrows * 30 + "px"; box.querySelector(".tl").style.paddingTop = nrows * 30 + 4 + "px";
+  pb.addEventListener("click", () => { if (playing) pause(); else { hide(); go(); } });
+  box.querySelectorAll(".rt").forEach((b) => b.addEventListener("click", () => { rate = +b.dataset.r; box.querySelectorAll(".rt").forEach((o) => { o.classList.toggle("on", o === b); o.classList.toggle("alt", o !== b); }); }));
+  sk.addEventListener("input", () => { pause(); hide(); seekTo(T0 + (sk.value / 1000) * (T1 - T0)); });
+  box.querySelectorAll(".jump").forEach((b) => b.addEventListener("click", () => { const g = gs.find((q) => q.items.some((it) => it.rank === +b.dataset.rank)); if (!g) return; toTip(g); box.querySelector(".pv").scrollIntoView({ behavior: "smooth", block: "center" }); }));
+  arm(); draw();
+  const tick = (now) => {
+    if (playing) {
+      pos += ((now - last) / 1000) * FPS * rate; last = now; const t = tnow();
+      if (t >= T1) { pos = T1 * FPS; playing = false; pb.textContent = "Replay"; }
       else {
-        gs.forEach((g, i) => { if (armed[i] && t >= g.t) { armed[i] = false; if (stopEach.checked) { v.pause(); pb.textContent = "Play"; show(g, true); } else show(g, false); } });
-        if (cur && !stopEach.checked && t > cur.t + 2.5) hide();
+        gs.forEach((g, i) => { if (armed[i] && t >= g.t) { armed[i] = false; if (stopEach.checked) { pause(); pos = g.t * FPS; show(g, true); } else show(g, false); } });
+        if (cur && !stopEach.checked && performance.now() - shownAt > 2500 * Math.max(1, 1 / rate) ) hide();
       }
     }
-    requestAnimationFrame(tick);
+    draw(); requestAnimationFrame(tick);
   };
-  tick();
+  requestAnimationFrame(tick);
 }
 function reportHtml(who, when, throws) {
   let h = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Throw check report</title><style>body{margin:0;padding:14px;background:#0b0d10;color:#e6e9ee;font:16px/1.45 -apple-system,system-ui,sans-serif;max-width:720px;margin:auto}h1{font-size:20px}h2{font-size:17px;margin:18px 0 6px}.card{background:#151a21;border-radius:12px;padding:12px;margin:12px 0}.small{font-size:13px;color:#9aa4b2}.row{margin:6px 0}.tag{font-size:11px;color:#9aa4b2;text-transform:uppercase;letter-spacing:.04em}.num{display:inline-block;background:#f0883e;color:#000;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px}.ok{color:#56d364}a{color:#58a6ff}' + ITEM_CSS + '</style></head><body><h1>Throw check report</h1><div class="small">' + esc(who) + " | " + esc(when) + ' | The video is saved in this same folder (file starting with "video").</div>';
@@ -201,7 +209,7 @@ async function runInner(file) {
     const dur = Math.min(v.duration, MAXS), n = Math.floor(dur * FPS);
     if (!(n > 10)) throw new Error("Video is too short");
     const sc = Math.min(1, 640 / v.videoWidth); c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
-    seekMiss = 0; const lm = new Float32Array(n * 33 * 4).fill(NaN); let found = 0, multi = 0, cut = 0;
+    seekMiss = 0; const frames = new Array(n); const cap = (i) => { try { frames[i] = c.toDataURL("image/jpeg", 0.7); } catch (e) {} }; const lm = new Float32Array(n * 33 * 4).fill(NaN); let found = 0, multi = 0, cut = 0;
     let tb = 0;
     const proc = (i) => {
       const r = m.detectForVideo(c, TS + tb + Math.round((i * 1000) / FPS) + 1 + i); const p = r.landmarks && r.landmarks[0];
@@ -212,19 +220,19 @@ async function runInner(file) {
     v.muted = true; try { await v.play(); v.pause(); } catch (e) {}
     let mode = "seek";
     for (let i = 0; i < n; i++) {
-      await seek(v, i / FPS); await shown(v); x.drawImage(v, 0, 0, c.width, c.height); proc(i);
+      await seek(v, i / FPS); await shown(v); x.drawImage(v, 0, 0, c.width, c.height); proc(i); cap(i);
       if (seekMiss > 3) { mode = "play"; break; }
       if (i % 10 === 0) st("Analyzing " + Math.round((100 * i) / n) + "%");
     }
     if (mode === "play") {
       // this phone does not complete exact seeks: read the frames while the video plays slowly
-      lm.fill(NaN); found = 0; multi = 0; cut = 0; tb += 100000; let nx = 0, got = 0, last = performance.now();
+      frames.fill(undefined); lm.fill(NaN); found = 0; multi = 0; cut = 0; tb += 100000; let nx = 0, got = 0, last = performance.now();
       await new Promise((res) => {
         const fin = () => { v.pause(); res(); };
         if (!v.requestVideoFrameCallback) { fin(); return; }
         const cb = (now, meta) => {
           last = performance.now(); const t = meta.mediaTime;
-          const k = Math.round(t * FPS); if (k >= nx && k < n) { x.drawImage(v, 0, 0, c.width, c.height); proc(k); nx = k + 1; got++; }
+          const k = Math.round(t * FPS); if (k >= nx && k < n) { x.drawImage(v, 0, 0, c.width, c.height); proc(k); cap(k); nx = k + 1; got++; }
           if (nx % 10 === 0) st("Analyzing " + Math.round((100 * nx) / n) + "%");
           if (nx >= n || v.ended) fin(); else v.requestVideoFrameCallback(cb);
         };
@@ -255,14 +263,15 @@ async function runInner(file) {
     if (!side.length) return stop("The camera is too far in front of or behind you. Move so the camera sees your side (anywhere from front-side to back-side works), then film again.");
     const throws = [];
     for (const e of side) {
-      const th = { t: e.t, side: e.side, e, lm, n, dur, fb: buildFeedback(e, slowSc ? RULES_POS : RULES, CUES) }; th.groups = groupsOf(th);
-      for (const g of th.groups) { const tt = Math.max(0, Math.min(v.duration - 0.05, g.t)); await seek(v, tt); x.drawImage(v, 0, 0, c.width, c.height); drawPts(x, c, lm, Math.min(n - 1, Math.round(tt * FPS)), g.items.flatMap((it) => HL(it, th.side))); g.img = c.toDataURL("image/jpeg", 0.82); for (const it of g.items) it.img = g.img; }
+      const th = { t: e.t, side: e.side, e, lm, n, dur, frames, cw: c.width, ch: c.height, fb: buildFeedback(e, slowSc ? RULES_POS : RULES, CUES) }; th.groups = groupsOf(th);
+      for (const g of th.groups) { const tt = Math.max(0, Math.min(v.duration - 0.05, g.t)); const ix = Math.min(n - 1, Math.round(tt * FPS)); await drawFrame(x, c, frames[ix]); drawPts(x, c, lm, ix, g.items.flatMap((it) => HL(it, th.side))); g.img = c.toDataURL("image/jpeg", 0.82); for (const it of g.items) it.img = g.img; }
       throws.push(th);
     }
     window.__fb = throws.map((t) => ({ t: t.t, items: t.fb.items.map((i) => ({ rank: i.rank, key: i.key, title: i.title, clips: i.clips.length, fix: !!i.fix, drill: !!i.drill, effect: !!i.effect })), working: t.fb.working.length }));
+    try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}
     $("out").innerHTML = (slowSc ? '<div class="card warn"><div class="row">This clip looks like slow motion, so its timing is stretched. Speed and timing checks are skipped. Posture and position checks are shown. For full checks, record with the Record button or pick the original file from the Files app.</div></div>' : "") + throws.map((t, i) => throwHtml(t, i)).join("") + '<div class="card"><button class="btn" id="save">Save to Drive</button> <button class="btn alt" id="dl">Download report</button></div>';
     const d = new Date(), pad = (z) => String(z).padStart(2, "0"), stamp = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + "-" + pad(d.getMinutes());
-    const vsrc = URL.createObjectURL(file); document.querySelectorAll("#out .throw").forEach((bx, i) => mount(bx, throws[i], vsrc));
+    const vsrc = null; document.querySelectorAll("#out .throw").forEach((bx, i) => mount(bx, throws[i], vsrc));
     const who = $("thrower").value || "Unassigned", html = reportHtml(who, stamp, throws);
     const ext = (file.name.match(/\.[A-Za-z0-9]+$/) || [".mov"])[0];
     const files = [{ name: "report.html", mime: "text/html", blob: new Blob([html], { type: "text/html" }) }, { name: "video" + ext, mime: file.type || "video/quicktime", blob: file }];
