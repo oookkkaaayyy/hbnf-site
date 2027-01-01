@@ -10,7 +10,7 @@ on:
         description: Whitelisted job name
         required: true
         type: choice
-        options: [r12_stability]
+        options: [r12_stability, page_ranges]
 permissions:
   contents: write
 concurrency:
@@ -40,7 +40,7 @@ jobs:
       - name: Run job
         run: |
           set -eu
-          pip install --quiet mediapipe opencv-python-headless numpy
+          if [ "${{ inputs.job }}" = "r12_stability" ]; then pip install --quiet mediapipe opencv-python-headless numpy; else pip install --quiet numpy; fi
           mkdir -p ~/.config/rclone
           echo "$RCLONE_CONF_B64" | base64 -d > ~/.config/rclone/rclone.conf
           chmod 600 ~/.config/rclone/rclone.conf
