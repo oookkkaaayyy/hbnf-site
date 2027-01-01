@@ -98,5 +98,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 - Older 2026-12-15 to 2026-12-19 dated entries moved to LEDGER_ARCHIVE_2026-12-31_older-entries.md (2026-12-31, size cap).
 - 2026-12-31 throw: phone page v7 measures (see throw-analysis/V7_MEASURES_20261231.md); expert-range checks, not a coach classifier.
-- 2026-12-31 throw: page versions v7 to v16 (measures, hand setting, coach clips, phone frame reading, auto reload, slow-motion message) are recorded one by one in PROJECT_MEMORY/throw-analysis/ (V7_MEASURES ... V16_SLOWMO files and WHERE_THINGS_ARE.md).
-- 2026-12-31 throw: v17 slow-motion message (wider detection) (see throw-analysis/V17_SLOWMO2_20261231.md).
+- 2026-12-31 throw: page versions v7 to v18 (measures, hand setting, coach clips, phone frame reading, auto reload, slow-motion message) are recorded one by one in PROJECT_MEMORY/throw-analysis/ (V7_MEASURES ... V18 files and WHERE_THINGS_ARE.md).
+- 2026-12-31 throw: v18 slow-motion clips are now analysed (position checks only) (see throw-analysis/V18_SLOWMO_ANALYZE_20261231.md).
