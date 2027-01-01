@@ -14,9 +14,9 @@ curl -fsSL -o "$OUT/vendor/pose_landmarker_full.task" "https://storage.googleapi
 # Heavy model (about 30 MB) is over the 25 MiB Workers asset limit, so it ships as two parts joined in the page at run time.
 curl -fsSL -o heavy.task "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/latest/pose_landmarker_heavy.task"
 split -b 16777216 -d -a 1 heavy.task "$OUT/vendor/pose_heavy.part"
-HP=$(ls "$OUT"/vendor/pose_heavy.part* | wc -l); HB=$(stat -c %s heavy.task)
+HP=$(ls "$OUT"/vendor/pose_heavy.part* | wc -l); HB=$(wc -c < heavy.task | tr -d " ")
 echo "{\"parts\":$HP,\"bytes\":$HB}" > "$OUT/vendor/pose_heavy.json"
-for f in "$OUT"/vendor/* "$OUT"/vendor/wasm/*; do [ -f "$f" ] && [ "$(stat -c %s "$f")" -gt 26214400 ] && { echo "asset over 25 MiB: $f"; exit 1; }; done
+for f in "$OUT"/vendor/* "$OUT"/vendor/wasm/*; do [ -f "$f" ] && [ "$(wc -c < "$f" | tr -d " ")" -gt 26214400 ] && { echo "asset over 25 MiB: $f"; exit 1; }; done
 cp "$SRC/index.html" "$SRC/analyzer.mjs" "$OUT/"
 node - "$OUT" "$SRC/sw.js" "$MPV" <<'EOF'
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
