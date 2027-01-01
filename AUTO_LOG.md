@@ -1,0 +1,196 @@
+# AUTO_LOG (generated 2027-01-01 20:03 UTC, do not edit)
+
+## hbnf-site commits (main, last 14 days)
+- 2027-01-01 ee272dad records: owner dashboard Form tab, share worker v3, Andrew decisions on sharing (#1115)
+- 2027-01-01 ebc2b866 Throw page v22 (brand restyle, share UI) and HBNF player profile Form tab (#1114)
+- 2027-01-01 286949fd Throw page v21: steady skeleton and chapter player (#1113)
+- 2027-01-01 511fc0fc Throw page v20: separate capture canvas and one automatic re-check (#1112)
+- 2027-01-01 fbd52619 Throw page v19: tip player plays captured frames (#1111)
+- 2027-01-01 b4d61ac2 Throw page v18: analyse slow-motion clips with position checks (#1110)
+- 2027-01-01 726de747 Throw page v17: slow-motion message wider detection (#1109)
+- 2026-12-31 ff62dadc Throw page v16: slow-motion message (#1108)
+- 2026-12-31 858f8cf1 Throw page v13: automatic reload on update (#1106)
+- 2026-12-31 6b26e59c Throw page v12: iPhone frame timing and details line (#1105)
+- 2026-12-31 9be83820 Throw page v11: read video frames on iPhone (#1104)
+- 2026-12-31 25fa295d throw v10: coach clips for arm reach and hand speed (#1103)
+- 2026-12-31 7b4320e5 Throw page v9: throwing-hand setting, arm reach, hand speed, release timing (#1102)
+- 2026-12-31 1ac7b360 throw v8: heavy model in two parts, new measures (draft until Mac gate) (#1101)
+- 2026-12-31 c859918e records: R12 stability and coach separation result (#1099)
+- 2026-12-31 8fbb78ce Throw analysis jobs without the Mac: dispatch-only workflow with cost guards (#1098)
+- 2026-12-30 a8c32ca8 Throw analysis: phone page sources, records, corrected plan (#1097)
+- 2026-12-30 790cc134 records: throw plan v7.1 (#1096)
+- 2026-12-30 694bb9f8 records: throw pass gate checklist (mandatory at start and end of every stage) (#1095)
+- 2026-12-30 4c2b5d9d records: throw contract R10 (no can't tell, top quality) (#1094)
+- 2026-12-30 ab284e3d Throw page v5 source and records (#1093)
+- 2026-12-29 63c1316a Throw analysis: iPhone standalone page source, plan v6.2, contract, records (#1092)
+- 2026-12-29 6a8bac10 Throw analysis: plan v5, scope decision, pipeline records (#1091)
+- 2026-12-28 f3c8b097 Add permanent backup rule to START_HERE (#1090)
+- 2026-12-28 69535350 LR event pipeline records 2026-12-28 (#1089)
+- 2026-12-28 b8fa92a8 Putting: wind meter, same on matrix and phone (#1088)
+- 2026-12-28 c1ee0699 Rebuild phone engine with complete putting wind arrow (#1087)
+- 2026-12-28 cc0007df Throw analysis: corpus expansion, tagger v1 and claims in cart-lane records (#1086)
+- 2026-12-28 a42dc610 Putting: complete wind arrow for headwind and tailwind (#1085)
+- 2026-12-24 f364db12 Throw analysis Phase 0 census and AthletePose3D decision in cart-lane records (#1084)
+- 2026-12-24 1f9aef42 Throw analysis: record direction and plan v2 in cart lane (#1083)
+- 2026-12-23 efe52442 Records: mando and OB vetted live (2026-12-23) (#1082)
+- 2026-12-23 e726bfca Records: per-hole mando and OB (2026-12-23) (#1081)
+- 2026-12-23 5620d89e Records: Dec 22 layout night fixes (2026-12-22) (#1080)
+- 2026-12-22 71516ed6 Records: arcade e7c74c11 live (#1079)
+- 2026-12-22 b63ad0f5 Records: layout history switch (2026-12-22) (#1078)
+- 2026-12-22 ca85fc70 Profile popup: label name, tag and UDisc fields (#1077)
+- 2026-12-22 9655cba6 Handoff: layout history automation status (2026-12-22) (#1075)
+- 2026-12-22 fd34a31a Quick Round test: expiry checked on read, as the server does (#1074)
+- 2026-12-22 b68a5c02 Quick Round test: wait for deleted row before asserting (#1073)
+- 2026-12-22 83915301 Header: name left of icon, tag prefill, remove LR tab bar (#1072)
+- 2026-12-22 065ce2b3 Records: arcade deploy and nightly backup (#1071)
+- 2026-12-22 f9dca67c Player popup fits short screens (#1070)
+- 2026-12-22 c0fed6d3 Shared player identity, profile-first menu, Tuesday Glow tag check (#1044)
+- 2026-12-21 88eb2e41 Record ChatGPT allowance finding (#1069)
+- 2026-12-21 0f15aad6 Hourly wake-up live (#1068)
+- 2026-12-21 2bd9b496 Wake-up is an hourly ChatGPT task (#1067)
+- 2026-12-21 0bb19483 Limit backend lane to shared tooling (#1066)
+- 2026-12-21 ba19f710 Record autonomous worker live (#1065)
+- 2026-12-21 1ea040bd Record cache cleanup and T7 access decision (#1064)
+- 2026-12-21 22a6e62d Storage order for all lanes; worker installed (#1063)
+- 2026-12-21 3e5a80c5 Record autonomous worker build (#1062)
+- 2026-12-21 785823d0 Script approver is the core of the autonomous worker (#1061)
+- 2026-12-21 5669b460 Record hourly ChatGPT fallback approval (#1060)
+- 2026-12-21 e25065e4 Record autonomous worker goal and build order (#1059)
+- 2026-12-21 dfbb01ea Record enforced startup limits (#1058)
+- 2026-12-21 813cea27 Chats start on their own: generated work list and tool catalog (#1057)
+- 2026-12-21 cf79c744 Archive superseded hbnf LEDGER detail, shrink hbnf context pack (#1055)
+- 2026-12-21 56f3c989 Short, whole owner rules; smaller lane packs (#1056)
+- 2026-12-21 2b3d2c34 Archive superseded owner-rules text, record usage-automation progress (#1054)
+- 2026-12-21 998a4f75 Usage automation live; record evidence and next step (#1053)
+- 2026-12-21 11f0b47a Record usage automation status and next step (#1052)
+- 2026-12-21 7c41d9eb Revert gate test line and correct lock status (#1051)
+- 2026-12-21 501c484c Test only: must be refused (#1049)
+- 2026-12-21 3672c7eb Record main ruleset (#1050)
+- 2026-12-21 11a0df9d One-command shipping, self-merging PRs, self-fitting context packs (#1048)
+- 2026-12-21 192c111c Record verified disc-golf reference-data search
+- 2026-12-21 b5ff11d7 Record overlay review and AP3D motion limits
+- 2026-12-21 79fbe13a Record corrected AP3D coverage and conditional errors
+- 2026-12-21 d97ae2d9 Record verified AthletePose3D missing-landmark audit and motion mapping boundary (#1042)
+- 2026-12-21 72b318e0 Record Throw Analysis Open-4 independent AP3D 2D benchmark and provenance
+- 2026-12-20 87b5fbb7 Make the premature-exclusion check merge-blocking, not just a warning (#1041)
+- 2026-12-20 04f29911 Add free, zero-usage CI check for premature resource exclusion (#1039)
+- 2026-12-20 50f29f6f Correct Throw Analysis record: AthletePose3D wrongly eliminated (#1038)
+- 2026-12-20 accfb0b1 Require a visible Logged: line after every status report (#1037)
+- 2026-12-20 d0a29da9 Clarify: read-only/no-build scope never exempts PROJECT_MEMORY logging (#1036)
+- 2026-12-20 9f3b6b89 Record 2026-12-20 Throw Analysis read-only findings in PROJECT_MEMORY (#1035)
+- 2026-12-20 4ec1cfff Harden reference provenance and confidence validation (#1034)
+- 2026-12-20 68d5947e Preserve reviewed timing bounds and gate pose-derived comparisons (#1033)
+- 2026-12-20 413901e1 Support reviewed event intervals and explicit joint confidence (#1032)
+- 2026-12-20 6719230f Integrate offline full-frame pose cache and private artifact reuse validation (#1031)
+- 2026-12-20 0d9444b5 Add reviewed garage pairing and event adapters (#1030)
+- 2026-12-20 ef2e31f2 Require reviewed handedness for personal baseline (#1029)
+- 2026-12-20 56c3a930 Record owner-verified throw exclusions and scaffold merge (#1028)
+- 2026-12-19 ebada861 Offline personal-baseline throw analysis scaffold (#1026)
+- 2026-12-19 6129d494 Record verified cross-lane ChatGPT retrieval
+- 2026-12-19 4e3fcd53 Log CI relay-publish root cause (Bot Fight Mode) and confirmation (#1024)
+- 2026-12-18 d7491ade Fix CI path-doubling bug blocking every mc-relay-publish run (#1023)
+- 2026-12-18 c4afb19a Fix Opal pull: real-hardware DNS self-loop and binary-HTTPS mangling (#1022)
+- 2026-12-18 7fb55178 Phase 2 of Mac/Opal dependency removal: Opal pull model (#1021)
+- 2026-12-18 a4abb1e9 Show hole-by-hole map on every round, not just GPS-tracked ones (#1020)
+
+## hbnf-site merged PRs
+- 2027-01-01T13:08 #1115 Records: Form admin and sharing decisions
+- 2027-01-01T12:51 #1114 Throw page v22 and HBNF Form tab
+- 2027-01-01T11:05 #1113 Throw page v21: steady skeleton and chapter player
+- 2027-01-01T09:02 #1112 Throw page v20: separate capture canvas and one automatic re-check
+- 2027-01-01T07:40 #1111 Throw page v19: tip player plays captured frames
+- 2027-01-01T06:35 #1110 Throw page v18: analyse slow-motion clips with position checks
+- 2027-01-01T05:23 #1109 Throw page v17: slow-motion message wider detection
+- 2027-01-01T03:56 #1108 Throw page v16: slow-motion message
+- 2027-01-01T03:07 #1106 Throw page v13: automatic reload on update
+- 2027-01-01T02:38 #1105 Throw page v12: iPhone frame timing and details line
+- 2027-01-01T01:54 #1104 Throw page v11: read video frames on iPhone
+- 2027-01-01T01:28 #1103 Throw page v10: coach clips for arm reach and hand speed
+- 2027-01-01T01:01 #1102 Throw page v9: throwing-hand setting, arm reach, hand speed, release timing
+- 2027-01-01T00:48 #1101 throw v8: heavy model in two parts, new measures (draft until Mac gate)
+- 2026-12-31T23:59 #1099 records: R12 stability and coach separation result
+- 2026-12-31T08:42 #1098 Throw analysis jobs without the Mac: dispatch-only workflow with cost guards
+- 2026-12-31T07:17 #1097 Throw analysis: phone page sources, records, corrected plan
+- 2026-12-31T02:41 #1096 records: throw plan v7.1
+- 2026-12-31T02:22 #1095 records: throw pass gate checklist
+- 2026-12-31T01:37 #1094 records: throw contract R10 (no can't tell, top quality)
+- 2026-12-30T08:04 #1093 Throw page v5: camera capture, safety gates, single-throw selection
+- 2026-12-30T06:56 #1092 Throw analysis: iPhone standalone page, plan v6.2, contract
+- 2026-12-30T05:12 #1091 Throw analysis: plan v5, scope decision and pipeline records
+- 2026-12-28T22:16 #1090 Permanent backup rule for all lanes
+- 2026-12-28T18:39 #1089 LR event pipeline records 2026-12-28
+- 2026-12-28T17:25 #1088 Putting: wind meter (left or right, strength by length)
+- 2026-12-28T16:09 #1087 Rebuild phone engine with complete putting wind arrow
+- 2026-12-28T15:44 #1086 Throw analysis: corpus expansion and claim batches 1 and 2 records
+- 2026-12-28T15:42 #1085 Putting: complete wind arrow for headwind and tailwind
+- 2026-12-24T10:32 #1084 Throw analysis: Phase 0 census and AthletePose3D decision
+- 2026-12-24T09:34 #1083 Throw analysis: record direction and plan v2 in cart lane
+- 2026-12-23T09:04 #1082 Records: mando and OB vetted live
+- 2026-12-23T08:48 #1081 Records: per-hole mando and OB
+- 2026-12-23T08:13 #1080 Records: Dec 22 layout night fixes
+- 2026-12-22T23:27 #1079 Records: arcade e7c74c11 live (profile labels)
+- 2026-12-22T23:26 #1078 Records: layout history switch (worker, tables, Past layouts)
+- 2026-12-22T23:09 #1077 Profile popup: label name, tag and UDisc fields
+- 2026-12-22T23:00 #1075 Handoff: layout history automation status (2026-12-22)
+- 2026-12-22T21:08 #1074 Quick Round test: expiry checked on read, as the server does
+- 2026-12-22T20:52 #1073 Quick Round test: wait for deleted row before asserting
+- 2026-12-22T12:21 #1072 Header: name left of icon, tag prefill, remove LR tab bar
+- 2026-12-22T11:46 #1071 Records: arcade deploy and nightly backup
+- 2026-12-22T11:33 #1070 Player popup fits short screens
+- 2026-12-22T10:54 #1044 Shared player accounts foundation and Tuesday Glow confirmation fix
+- 2026-12-22T03:45 #1069 Record ChatGPT allowance finding
+- 2026-12-22T03:34 #1068 Hourly wake-up live
+- 2026-12-22T03:20 #1067 Wake-up is an hourly ChatGPT task
+- 2026-12-22T03:15 #1066 Limit backend lane to shared tooling
+- 2026-12-22T03:03 #1065 Record autonomous worker live
+
+## local-roots merged PRs (public repo)
+- 2027-01-01T12:58 #520 Owner dashboard: Form tab for shared throw analyses
+- 2026-12-28T17:38 #519 Remove older-than-14-days notice from event pages
+- 2026-12-23T08:23 #518 Layout Builder and Quick Round: per-hole mando and OB
+- 2026-12-23T07:31 #517 Layout Builder: Past layouts scores from league record
+- 2026-12-23T06:55 #516 Layout Builder: sync layout name across devices
+- 2026-12-23T06:21 #515 Layout Builder: treat Basket 14 tall as Basket 14
+- 2026-12-23T00:38 #514 Layout Builder print: default title and Open page fallback for iPad
+- 2026-12-22T23:20 #513 Layout Builder: Past layouts reads live weekly table (adds Nov 10, Dec 8, Dec 15 and future weeks)
+- 2026-12-16T00:55 #511 Fix Layout Builder print views: dark theme bleeding into player sheet and light guide
+- 2026-12-15T22:47 #509 Remove native nav toggle; exactly one menu icon in the header
+- 2026-12-15T22:22 #508 Remove duplicate public nav toggle; let shared menu button own it
+- 2026-12-15T22:03 #507 Replace Layout Builder drag-grip dots with a 3-line handle
+- 2026-12-15T21:41 #506 Fix Layout Builder drag-grip stretching to full row height
+- 2026-12-15T06:06 #505 Task-scoped agent startup: lane context pack first, release process on demand
+- 2026-12-14T07:02 #504 Normalize Stencil Studio dialogs
+- 2026-12-14T06:55 #503 Enforce compact navigation cascade on tablet widths
+- 2026-12-14T06:52 #502 Fix iPad navigation and studio overlay layout
+- 2026-12-14T06:39 #501 Bust HBNF Stats script cache
+- 2026-12-14T06:36 #500 Clarify empty live score age
+- 2026-12-14T06:30 #499 Make Quick Round hole reorder touch friendly
+- 2026-12-14T06:23 #498 Unify Layout Builder quick round controls
+- 2026-12-14T06:03 #497 fix: declare remaining admin form actions
+- 2026-12-14T04:51 #496 Make admin action buttons explicit
+- 2026-12-14T04:45 #495 Standardize admin decision dialogs
+- 2026-12-14T04:23 #494 Close public navigation after link selection
+- 2026-12-14T04:01 #493 Use a single accessible Dye Studio download control
+- 2026-12-14T03:58 #492 Contain focus in public mobile navigation
+- 2026-12-14T03:55 #491 Restore focus from public mobile navigation
+- 2026-12-14T03:45 #490 Split studio routes from legacy bundle
+- 2026-12-14T03:43 #489 Name Stencil overlays by task
+- 2026-12-14T03:38 #488 Remove duplicate weather precipitation fields
+- 2026-12-14T03:36 #487 Keep Stencil overlays renderable
+- 2026-12-14T03:33 #486 Contain filter focus on Safari fallback
+- 2026-12-14T03:30 #485 Harden Stencil Studio overlays
+- 2026-12-14T03:27 #484 Contain Dye Studio sheet focus
+- 2026-12-14T03:24 #483 Restore focus after filter sheets close
+- 2026-12-14T03:22 #482 Harden event location prompt interaction
+- 2026-12-14T03:19 #481 Harden weather share dialog interaction
+- 2026-12-14T03:15 #480 Harden dye design dialog interaction
+- 2026-12-14T03:13 #479 Contain admin menu keyboard focus
+- 2026-12-14T03:01 #478 Collapse public navigation at tablet widths
+- 2026-12-14T02:57 #477 Add compact mobile navigation shell
+- 2026-12-14T02:49 #476 Clarify Layout Builder reorder workflow
+- 2026-12-14T02:46 #475 Harden Dye Studio dialog interactions
+- 2026-12-14T02:32 #474 Standardize responsive menu interactions
+- 2026-12-14T01:37 #473 Show basket course hole in Quick Round picker
+- 2026-12-13T21:33 #472 Make Quick Round location picking predictable
+- 2026-12-13T10:20 #471 Quick Round: zero-friction map-tap hole creation
+- 2026-12-12T08:12 #469 Quick Round map: remove pad numbers, use real course basket numbers
