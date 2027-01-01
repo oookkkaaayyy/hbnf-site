@@ -246,3 +246,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 - 2026-12-31: `PROJECT_MEMORY/throw-analysis/V11_PHONE_FRAMES_20261231.md` (v11: iPhone frame reading fix).
 - 2026-12-31: `PROJECT_MEMORY/throw-analysis/V12_FRAME_DIAG_20261231.md` (v12: iPhone frame timing and details line).
 - 2026-12-31: `PROJECT_MEMORY/throw-analysis/V13_AUTO_UPDATE_20261231.md` (v13: auto reload on update).
+- 2026-12-31: `PROJECT_MEMORY/throw-analysis/V16_SLOWMO_20261231.md` (v16: slow-motion message).

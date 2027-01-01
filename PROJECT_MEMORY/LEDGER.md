@@ -103,3 +103,4 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-31 throw: v11 iPhone frame reading fix (see throw-analysis/V11_PHONE_FRAMES_20261231.md).
 - 2026-12-31 throw: v12 iPhone frame timing and details line (see throw-analysis/V12_FRAME_DIAG_20261231.md).
 - 2026-12-31 throw: v13 auto reload on update (see throw-analysis/V13_AUTO_UPDATE_20261231.md).
+- 2026-12-31 throw: v16 slow-motion message (see throw-analysis/V16_SLOWMO_20261231.md).
