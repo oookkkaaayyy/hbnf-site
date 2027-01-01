@@ -71,7 +71,7 @@ let modelKind = "";
 async function heavyBuf() { const meta = await (await fetch("./vendor/pose_heavy.json")).json(); const parts = []; let tot = 0; for (let i = 0; i < meta.parts; i++) { const r = await fetch("./vendor/pose_heavy.part" + i); if (!r.ok) throw new Error("part " + i); const u = new Uint8Array(await r.arrayBuffer()); parts.push(u); tot += u.length; } if (tot !== meta.bytes) throw new Error("size"); const all = new Uint8Array(tot); let o = 0; for (const u of parts) { all.set(u, o); o += u.length; } return all; }
 async function model() { if (pl) return pl; const fs = await FilesetResolver.forVisionTasks("./vendor/wasm"); let base = null; try { base = { modelAssetBuffer: await heavyBuf() }; modelKind = "heavy"; } catch (e) { base = { modelAssetPath: "./vendor/pose_landmarker_full.task" }; modelKind = "full"; } try { pl = await PoseLandmarker.createFromOptions(fs, { baseOptions: base, runningMode: "VIDEO", numPoses: 2 }); } catch (e) { if (modelKind === "full") throw e; modelKind = "full"; pl = await PoseLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: "./vendor/pose_landmarker_full.task" }, runningMode: "VIDEO", numPoses: 2 }); } return pl; }
 let seekMiss = 0, TS = 0;
-const shown = (v) => new Promise((r) => { if (!v.requestVideoFrameCallback) return r(); const to = setTimeout(r, 120); v.requestVideoFrameCallback(() => { clearTimeout(to); r(); }); });
+const shown = (v) => new Promise((r) => { if (!v.requestVideoFrameCallback) return r(null); const to = setTimeout(() => r(null), 150); v.requestVideoFrameCallback((now, meta) => { clearTimeout(to); r(meta && typeof meta.mediaTime === "number" ? meta.mediaTime : null); }); });
 const seek = (v, t) => new Promise((r) => { let done = false; const fin = (miss) => { if (done) return; done = true; if (miss) seekMiss++; v.removeEventListener("seeked", h); clearTimeout(to); r(); }; const h = () => fin(false); const to = setTimeout(() => fin(true), 4000); if (Math.abs(v.currentTime - t) < 0.001 && v.readyState >= 2) { fin(false); return; } v.addEventListener("seeked", h); v.currentTime = t; });
 function drawPts(x, c, lm, i, hl) {
   const g = (k) => { const o = (i * 33 + k) * 4; return isNaN(lm[o]) ? null : [lm[o] * c.width, lm[o + 1] * c.height]; };
@@ -208,33 +208,34 @@ async function runInner(file) {
         const ank = [27, 28].map((k) => p[k]), head = p[0]; if (ank.every((a) => a.y > 0.98 || a.visibility < 0.4) || head.y < 0.01 || head.visibility < 0.4) cut++; }
     };
     v.muted = true; try { await v.play(); v.pause(); } catch (e) {}
-    let mode = "seek";
+    let mode = "seek", bad = 0;
     for (let i = 0; i < n; i++) {
-      await seek(v, i / FPS); await shown(v); x.drawImage(v, 0, 0, c.width, c.height); proc(i);
-      if (seekMiss > 3) { mode = "play"; break; }
+      await seek(v, i / FPS); const mt = await shown(v); x.drawImage(v, 0, 0, c.width, c.height); proc(i);
+      if (i > 0 && i < 30 && (mt === null || Math.abs(mt - i / FPS) > 0.05)) bad++;
+      if (seekMiss > 3 || (i === 29 && bad >= 4)) { mode = "play"; break; }
       if (i % 10 === 0) st("Analyzing " + Math.round((100 * i) / n) + "%");
     }
     if (mode === "play") {
       // this phone does not complete exact seeks: read the frames while the video plays slowly
-      lm.fill(NaN); found = 0; multi = 0; cut = 0; tb += 100000; let nx = 0, got = 0, last = performance.now();
+      lm.fill(NaN); found = 0; multi = 0; cut = 0; tb += 100000; let nx = 0, got = 0, last = performance.now(), ema = 200;
       await new Promise((res) => {
         const fin = () => { v.pause(); res(); };
         if (!v.requestVideoFrameCallback) { fin(); return; }
         const cb = (now, meta) => {
           last = performance.now(); const t = meta.mediaTime;
-          const k = Math.round(t * FPS); if (k >= nx && k < n) { x.drawImage(v, 0, 0, c.width, c.height); proc(k); nx = k + 1; got++; }
+          const k = Math.round(t * FPS); if (k >= nx && k < n) { const a0 = performance.now(); x.drawImage(v, 0, 0, c.width, c.height); proc(k); nx = k + 1; got++; ema = 0.8 * ema + 0.2 * (performance.now() - a0); const r = Math.max(0.1, Math.min(1, (0.85 * 1000) / FPS / ema)); if (Math.abs(r - v.playbackRate) > 0.03) v.playbackRate = r; }
           if (nx % 10 === 0) st("Analyzing " + Math.round((100 * nx) / n) + "%");
           if (nx >= n || v.ended) fin(); else v.requestVideoFrameCallback(cb);
         };
         const wd = setInterval(() => { if (performance.now() - last > 8000) { clearInterval(wd); fin(); } }, 1000);
         v.onended = () => { clearInterval(wd); fin(); };
         try { v.currentTime = 0; } catch (e) {}
-        v.playbackRate = 0.3; v.requestVideoFrameCallback(cb); v.play().catch(fin);
+        v.playbackRate = 0.25; v.requestVideoFrameCallback(cb); v.play().catch(fin);
       });
       if (got < n * 0.5) throw new Error("This phone could not read the video frames (" + got + " of " + n + "). Try a different video. Details: ready " + v.readyState + ", size " + v.videoWidth + "x" + v.videoHeight + ", error " + (v.error ? v.error.code : "none"));
     }
-    const q = { frames: n, found: +(found / n).toFixed(2), multi: +(multi / n).toFixed(2), cut: +(cut / Math.max(1, found)).toFixed(2) }; q.mode = mode; q.model = modelKind; q.size = v.videoWidth + "x" + v.videoHeight; q.dur = +v.duration.toFixed(1); window.__q = q;
-    const dg = () => ' <div class="small">Details: ' + n + " frames read by " + (mode === "seek" ? "seeking" : "playing") + ", body seen in " + Math.round((100 * found) / n) + "%, " + modelKind + " model, video " + q.size + ", " + q.dur + " s.</div>";
+    const q = { frames: n, found: +(found / n).toFixed(2), multi: +(multi / n).toFixed(2), cut: +(cut / Math.max(1, found)).toFixed(2) }; q.mode = mode; q.bad = bad; q.model = modelKind; q.size = v.videoWidth + "x" + v.videoHeight; q.dur = +v.duration.toFixed(1); window.__q = q;
+    const dg = () => ' <div class="small">Details: ' + n + " frames read by " + (mode === "seek" ? "seeking" : "playing") + " (frame check: " + bad + " of 29 off)" + ", body seen in " + Math.round((100 * found) / n) + "%, " + modelKind + " model, video " + q.size + ", " + q.dur + " s.</div>";
     const stop = (msg) => { $("out").innerHTML = '<div class="card warn"><div class="row">' + msg + dg() + "</div></div>"; st("Done."); };
     if (found / n < 0.3) return stop("No person found. Film from the side with your whole body in frame, then try again.");
     if (multi / found > 0.25) return stop("More than one person is in view. Film with only the thrower in frame, then try again.");
@@ -245,6 +246,7 @@ async function runInner(file) {
     window.__ev = evsRaw; window.__evf = evs;
     const hand = curHand(), full0 = evs.filter((e) => e.reach_amp >= 0.6), full = full0.filter((e) => hand === "auto" || e.side === hand), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
     if (!full.length && full0.length) return stop("A throw was found, but not with your " + hand + " hand. Check the hand setting for this thrower, then try again.");
+    if (!full.length && !full0.length) { for (const sc of [2, 3, 4, 6, 8]) { if (eventsFrom(lm, n, FPS * sc).some((e) => e.reach_amp >= 0.6)) return stop("This looks like a slow-motion video. When a slow-motion clip is picked from Photos, the phone stretches its timing, so the throw cannot be measured correctly. Record with the Record button here, or film in normal Video mode and pick that. To use a slow-motion clip, choose the original file from the Files app instead of Photos."); } }
     if (!full.length) return stop("No full throw found. Start recording a moment before your run-up and keep going a moment after release.");
     if (!side.length) return stop("The camera is too far in front of or behind you. Move so the camera sees your side (anywhere from front-side to back-side works), then film again.");
     const throws = [];
