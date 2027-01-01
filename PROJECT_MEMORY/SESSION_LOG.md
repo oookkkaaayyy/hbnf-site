@@ -1327,3 +1327,4 @@ Pinned the current D&U Supabase storage key in client options and blocked the si
 2026-12-31 | throw | v13 auto reload on update | PR from feature/throw-v13-auto-update, WebKit gate on Mac | rollback: wrangler rollback on hbnf-throw | next: iPhone Safari test by Andrew
 2026-12-31 | throw | v16 slow-motion message | PR from feature/throw-v16-slowmo, WebKit gate on Mac | rollback: wrangler rollback on hbnf-throw | next: iPhone Safari test by Andrew
 2026-12-31 | throw | v17 slow-motion message (wider detection) | PR from feature/throw-v17-slowmo2, WebKit gate on Mac | rollback: wrangler rollback on hbnf-throw | next: iPhone Safari test by Andrew
+2026-12-31 | throw | v18 slow-motion clips are now analysed (position checks only) | PR from feature/throw-v18-slowmo-analyze, WebKit gate on Mac | rollback: wrangler rollback on hbnf-throw | next: iPhone Safari test by Andrew
