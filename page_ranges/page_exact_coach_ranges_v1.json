@@ -30,7 +30,10 @@
      "stable_pct": 100
     }
    },
-   "iqr": 6.9
+   "iqr": 6.9,
+   "flagged_pairs": 611,
+   "flag_kept_pct": 100,
+   "same_verdict_pct": 100
   },
   "reach_amp": {
    "n": 1793,
@@ -51,7 +54,10 @@
      "stable_pct": 93.6
     }
    },
-   "iqr": 0.17
+   "iqr": 0.17,
+   "flagged_pairs": 571,
+   "flag_kept_pct": 94.7,
+   "same_verdict_pct": 98
   },
   "view_ratio": {
    "n": 1793,
@@ -72,7 +78,10 @@
      "stable_pct": 53.9
     }
    },
-   "iqr": 0.21
+   "iqr": 0.21,
+   "flagged_pairs": 549,
+   "flag_kept_pct": 53.2,
+   "same_verdict_pct": 84.9
   },
   "elbow_pocket_deg": {
    "n": 1775,
@@ -93,7 +102,10 @@
      "stable_pct": 86.4
     }
    },
-   "iqr": 38.1
+   "iqr": 38.1,
+   "flagged_pairs": 640,
+   "flag_kept_pct": 76.7,
+   "same_verdict_pct": 91.3
   },
   "trunk_lean_deg": {
    "n": 1793,
@@ -114,7 +126,10 @@
      "stable_pct": 70.9
     }
    },
-   "iqr": 8
+   "iqr": 8,
+   "flagged_pairs": 622,
+   "flag_kept_pct": 86.5,
+   "same_verdict_pct": 94.1
   },
   "head_off": {
    "n": 1793,
@@ -135,7 +150,10 @@
      "stable_pct": 77.7
     }
    },
-   "iqr": 0.34
+   "iqr": 0.34,
+   "flagged_pairs": 624,
+   "flag_kept_pct": 82.1,
+   "same_verdict_pct": 94.1
   },
   "head_drift": {
    "n": 1793,
@@ -156,7 +174,10 @@
      "stable_pct": 77.3
     }
    },
-   "iqr": 0.33
+   "iqr": 0.33,
+   "flagged_pairs": 598,
+   "flag_kept_pct": 76.4,
+   "same_verdict_pct": 91.5
   },
   "hip_travel": {
    "n": 1793,
@@ -177,7 +198,10 @@
      "stable_pct": 73.5
     }
    },
-   "iqr": 0.3
+   "iqr": 0.3,
+   "flagged_pairs": 605,
+   "flag_kept_pct": 86,
+   "same_verdict_pct": 94.5
   },
   "runup_speed": {
    "n": 1716,
@@ -198,7 +222,10 @@
      "stable_pct": 96.8
     }
    },
-   "iqr": 0.52
+   "iqr": 0.52,
+   "flagged_pairs": 583,
+   "flag_kept_pct": 96.6,
+   "same_verdict_pct": 98.9
   },
   "x_step_spread": {
    "n": 1779,
@@ -219,7 +246,10 @@
      "stable_pct": 97.8
     }
    },
-   "iqr": 0.37
+   "iqr": 0.37,
+   "flagged_pairs": 624,
+   "flag_kept_pct": 98.4,
+   "same_verdict_pct": 99.2
   },
   "ft_wrist_h": {
    "n": 1593,
@@ -240,7 +270,10 @@
      "stable_pct": 79.1
     }
    },
-   "iqr": 0.6
+   "iqr": 0.6,
+   "flagged_pairs": 545,
+   "flag_kept_pct": 84.2,
+   "same_verdict_pct": 94.1
   },
   "ft_wrist_cross": {
    "n": 1593,
@@ -261,7 +294,10 @@
      "stable_pct": 78.8
     }
    },
-   "iqr": 0.64
+   "iqr": 0.64,
+   "flagged_pairs": 581,
+   "flag_kept_pct": 83.3,
+   "same_verdict_pct": 93.8
   },
   "ankle_sep_v3": {
    "n": 1782,
@@ -282,7 +318,10 @@
      "stable_pct": 85.9
     }
    },
-   "iqr": 0.3757
+   "iqr": 0.3757,
+   "flagged_pairs": 636,
+   "flag_kept_pct": 88.1,
+   "same_verdict_pct": 94.8
   },
   "plant_fwd_v3": {
    "n": 1786,
@@ -303,7 +342,10 @@
      "stable_pct": 78.1
     }
    },
-   "iqr": 0.251
+   "iqr": 0.251,
+   "flagged_pairs": 623,
+   "flag_kept_pct": 84.4,
+   "same_verdict_pct": 94.5
   },
   "plant_knee_deg_v3": {
    "n": 1772,
@@ -324,7 +366,10 @@
      "stable_pct": 81.7
     }
    },
-   "iqr": 18.1363
+   "iqr": 18.1363,
+   "flagged_pairs": 631,
+   "flag_kept_pct": 82.7,
+   "same_verdict_pct": 92.6
   },
   "ft_ext_v3": {
    "n": 1646,
@@ -345,7 +390,10 @@
      "stable_pct": 86
     }
    },
-   "iqr": 0.367
+   "iqr": 0.367,
+   "flagged_pairs": 566,
+   "flag_kept_pct": 88.7,
+   "same_verdict_pct": 95.6
   },
   "wrist_fwd_v3": {
    "n": 1793,
@@ -366,7 +414,10 @@
      "stable_pct": 47.8
     }
    },
-   "iqr": 0.557
+   "iqr": 0.557,
+   "flagged_pairs": 635,
+   "flag_kept_pct": 60.5,
+   "same_verdict_pct": 82.2
   },
   "elbow_win_deg_v3": {
    "n": 1785,
@@ -387,7 +438,10 @@
      "stable_pct": 87.7
     }
    },
-   "iqr": 38.556
+   "iqr": 38.556,
+   "flagged_pairs": 609,
+   "flag_kept_pct": 85.2,
+   "same_verdict_pct": 95.5
   },
   "shoulder_tilt_deg_v3": {
    "n": 1540,
@@ -408,7 +462,10 @@
      "stable_pct": 68.9
     }
    },
-   "iqr": 26.9003
+   "iqr": 26.9003,
+   "flagged_pairs": 526,
+   "flag_kept_pct": 77.6,
+   "same_verdict_pct": 90.5
   },
   "shoulder_open_deg_v3": {
    "n": 1783,
@@ -429,7 +486,10 @@
      "stable_pct": 63.1
     }
    },
-   "iqr": 31.521
+   "iqr": 31.521,
+   "flagged_pairs": 619,
+   "flag_kept_pct": 72.7,
+   "same_verdict_pct": 89.6
   },
   "hip_open_deg_v3": {
    "n": 1779,
@@ -450,7 +510,10 @@
      "stable_pct": 63.9
     }
    },
-   "iqr": 27.3955
+   "iqr": 27.3955,
+   "flagged_pairs": 614,
+   "flag_kept_pct": 75.4,
+   "same_verdict_pct": 89.6
   },
   "hip_speed_v3": {
    "n": 1783,
@@ -471,7 +534,10 @@
      "stable_pct": 55.1
     }
    },
-   "iqr": 0.869
+   "iqr": 0.869,
+   "flagged_pairs": 613,
+   "flag_kept_pct": 73.1,
+   "same_verdict_pct": 89.4
   },
   "chest_dist_min_v3": {
    "n": 1793,
@@ -492,7 +558,10 @@
      "stable_pct": 89.4
     }
    },
-   "iqr": 0.237
+   "iqr": 0.237,
+   "flagged_pairs": 630,
+   "flag_kept_pct": 88.9,
+   "same_verdict_pct": 95.4
   },
   "wrist_h_v4": {
    "n": 1793,
@@ -513,7 +582,10 @@
      "stable_pct": 59.2
     }
    },
-   "iqr": 0.407
+   "iqr": 0.407,
+   "flagged_pairs": 640,
+   "flag_kept_pct": 69.2,
+   "same_verdict_pct": 87.2
   },
   "arm_elev_deg_v4": {
    "n": 1793,
@@ -534,7 +606,10 @@
      "stable_pct": 60
     }
    },
-   "iqr": 43.534
+   "iqr": 43.534,
+   "flagged_pairs": 645,
+   "flag_kept_pct": 65.9,
+   "same_verdict_pct": 86
   },
   "shoulder_tilt_thrw_deg_v4": {
    "n": 1540,
@@ -555,7 +630,10 @@
      "stable_pct": 68.9
     }
    },
-   "iqr": 26.6463
+   "iqr": 26.6463,
+   "flagged_pairs": 522,
+   "flag_kept_pct": 76.2,
+   "same_verdict_pct": 89.5
   },
   "arm_ext_v4": {
    "n": 1793,
@@ -576,7 +654,10 @@
      "stable_pct": 78.6
     }
    },
-   "iqr": 0.249
+   "iqr": 0.249,
+   "flagged_pairs": 612,
+   "flag_kept_pct": 84.2,
+   "same_verdict_pct": 93.2
   },
   "wrist_win_deg_v4": {
    "n": 1788,
@@ -597,7 +678,10 @@
      "stable_pct": 69.3
     }
    },
-   "iqr": 24.7042
+   "iqr": 24.7042,
+   "flagged_pairs": 618,
+   "flag_kept_pct": 69.6,
+   "same_verdict_pct": 87.8
   },
   "shoulder_open_deg_v4": {
    "n": 1790,
@@ -618,7 +702,10 @@
      "stable_pct": 69.5
     }
    },
-   "iqr": 31.797
+   "iqr": 31.797,
+   "flagged_pairs": 622,
+   "flag_kept_pct": 75.2,
+   "same_verdict_pct": 90.7
   },
   "hip_shoulder_sep_deg_v4": {
    "n": 1562,
@@ -639,7 +726,10 @@
      "stable_pct": 81.2
     }
    },
-   "iqr": 14.226
+   "iqr": 14.226,
+   "flagged_pairs": 549,
+   "flag_kept_pct": 84.3,
+   "same_verdict_pct": 93.6
   },
   "arm_ext_torso_v4": {
    "n": 1793,
@@ -660,7 +750,10 @@
      "stable_pct": 77.7
     }
    },
-   "iqr": 0.24
+   "iqr": 0.24,
+   "flagged_pairs": 597,
+   "flag_kept_pct": 84.4,
+   "same_verdict_pct": 93.2
   },
   "release_after_peak_s_v4": {
    "n": 1793,
@@ -681,7 +774,10 @@
      "stable_pct": 0.2
     }
    },
-   "iqr": 0.125
+   "iqr": 0.125,
+   "flagged_pairs": 330,
+   "flag_kept_pct": 65.8,
+   "same_verdict_pct": 86.4
   },
   "peak_wrist_speed_v4": {
    "n": 1793,
@@ -702,7 +798,10 @@
      "stable_pct": 97.5
     }
    },
-   "iqr": 10.542
+   "iqr": 10.542,
+   "flagged_pairs": 628,
+   "flag_kept_pct": 97.9,
+   "same_verdict_pct": 99
   },
   "round_dev_v4": {
    "n": 1638,
@@ -723,7 +822,10 @@
      "stable_pct": 49
     }
    },
-   "iqr": 0.3885
+   "iqr": 0.3885,
+   "flagged_pairs": 540,
+   "flag_kept_pct": 58.9,
+   "same_verdict_pct": 82.3
   },
   "lag_s": {
    "n": 515,
@@ -744,7 +846,10 @@
      "stable_pct": 95.9
     }
    },
-   "iqr": 0.57
+   "iqr": 0.57,
+   "flagged_pairs": 172,
+   "flag_kept_pct": 93.6,
+   "same_verdict_pct": 98.3
   },
   "plant_before_release_s": {
    "n": 515,
@@ -765,7 +870,10 @@
      "stable_pct": 98.2
     }
    },
-   "iqr": 0.76
+   "iqr": 0.76,
+   "flagged_pairs": 161,
+   "flag_kept_pct": 96.9,
+   "same_verdict_pct": 99.1
   },
   "stride_L": {
    "n": 515,
@@ -786,7 +894,10 @@
      "stable_pct": 98.2
     }
    },
-   "iqr": 0.5
+   "iqr": 0.5,
+   "flagged_pairs": 165,
+   "flag_kept_pct": 97,
+   "same_verdict_pct": 99.3
   }
  }
 }
