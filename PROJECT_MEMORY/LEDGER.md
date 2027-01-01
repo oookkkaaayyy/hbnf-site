@@ -98,9 +98,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 
 - Older 2026-12-15 to 2026-12-19 dated entries moved to LEDGER_ARCHIVE_2026-12-31_older-entries.md (2026-12-31, size cap).
 - 2026-12-31 throw: phone page v7 measures (see throw-analysis/V7_MEASURES_20261231.md); expert-range checks, not a coach classifier.
-- 2026-12-31 throw: v9 hand setting and arm reach, hand speed, release timing checks (see throw-analysis/V9_HAND_RANGES_20261231.md).
-- 2026-12-31 throw: v10 coach clips for arm reach and hand speed (see throw-analysis/V10_COACH_CLIPS_20261231.md).
-- 2026-12-31 throw: v11 iPhone frame reading fix (see throw-analysis/V11_PHONE_FRAMES_20261231.md).
-- 2026-12-31 throw: v12 iPhone frame timing and details line (see throw-analysis/V12_FRAME_DIAG_20261231.md).
-- 2026-12-31 throw: v13 auto reload on update (see throw-analysis/V13_AUTO_UPDATE_20261231.md).
-- 2026-12-31 throw: v16 slow-motion message (see throw-analysis/V16_SLOWMO_20261231.md).
+- 2026-12-31 throw: page versions v7 to v16 (measures, hand setting, coach clips, phone frame reading, auto reload, slow-motion message) are recorded one by one in PROJECT_MEMORY/throw-analysis/ (V7_MEASURES ... V16_SLOWMO files and WHERE_THINGS_ARE.md).
+- 2026-12-31 throw: v17 slow-motion message (wider detection) (see throw-analysis/V17_SLOWMO2_20261231.md).
