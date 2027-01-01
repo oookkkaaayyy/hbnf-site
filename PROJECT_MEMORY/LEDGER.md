@@ -98,5 +98,5 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - Throw analysis without Mac: .github/workflows/analysis-job.yml (dispatch only, public repo, 6 runs/24 h; secret RCLONE_CONF_B64).
 
 - Older 2026-12-15 to 2026-12-19 dated entries moved to LEDGER_ARCHIVE_2026-12-31_older-entries.md (2026-12-31, size cap).
-- 2026-12-31 to 2027-01-01 throw: phone page v7 to v24 (measures, coach clips, steady skeleton, share UI, Form tab, Save to Profile, headline and repeat ranking); one record per version in PROJECT_MEMORY/throw-analysis/. Proposals only.
+- 2026-12-31 to 2027-01-01 throw: phone page v7 to v25 (measures, coach clips, steady skeleton, share UI, Form tab, Save to Profile, headline and repeat ranking, plant timing, last step, reliability weights); one record per version in PROJECT_MEMORY/throw-analysis/. Proposals only.
 - 2027-01-01 throw+hbnf: v22 share UI and HBNF Form tab live when this line is merged; free share store worker hbnf-share (D1). Proposals only (see throw-analysis/V22_FORM_SHARE_20270101.md).

@@ -54,10 +54,11 @@ const RULES = {
   plant_fwd_v3: { p10: 0.018, p90: 0.529 }, plant_knee_deg_v3: { p10: 120.8, p90: 177.6 }, ft_wrist_h: { p10: -0.971, p90: 0.211 },
   ft_wrist_cross: { p10: -0.581, p90: 0.66 }, ft_ext_v3: { p10: 0.363, p90: 1.021 },
   runup_speed: { p10: 0.05, p90: 1.361 }, trunk_lean_deg: { p10: -15.6, p90: 8.12 },
-  elbow_win_deg_v3: { p10: 101.98, p90: 173.66 }, chest_dist_min_v3: { p10: 0.076, p90: 0.631 }, hip_speed_v3: { p10: 0.08, p90: 1.434 }, hip_open_deg_v3: { p10: -32.54, p90: 41.5 }, shoulder_open_deg_v3: { p10: -40.0, p90: 43.33 }, wrist_fwd_v3: { p10: -0.542, p90: 0.511 }
+  elbow_win_deg_v3: { p10: 101.98, p90: 173.66 }, chest_dist_min_v3: { p10: 0.076, p90: 0.631 }, hip_speed_v3: { p10: 0.08, p90: 1.434 }, hip_open_deg_v3: { p10: -32.54, p90: 41.5 }, shoulder_open_deg_v3: { p10: -40.0, p90: 43.33 }, wrist_fwd_v3: { p10: -0.542, p90: 0.511 },
+  plant_before_release_s: { p10: 0.07, p90: 1.2 }, stride_L: { p10: 0.15, p90: 1.02 }
 };
 const FPS = 30, MAXS = 20;
-const TIMEKEYS = ["peak_wrist_speed_v4", "release_after_peak_s_v4", "hip_speed_v3", "runup_speed", "elbow_win_deg_v3", "hip_open_deg_v3", "shoulder_open_deg_v3", "wrist_fwd_v3", "ft_wrist_h", "ft_wrist_cross", "plant_fwd_v3"];
+const TIMEKEYS = ["peak_wrist_speed_v4", "release_after_peak_s_v4", "hip_speed_v3", "runup_speed", "elbow_win_deg_v3", "hip_open_deg_v3", "shoulder_open_deg_v3", "wrist_fwd_v3", "ft_wrist_h", "ft_wrist_cross", "plant_fwd_v3", "plant_before_release_s"];
 const RULES_POS = Object.fromEntries(Object.entries(RULES).filter(([k]) => !TIMEKEYS.includes(k)));
 const $ = (id) => document.getElementById(id);
 let TT = 0; const toast = (t, bad) => { const e = $("toast"); if (!e) return; if (!t) { e.className = ""; return; } e.textContent = t; e.className = "on" + (bad ? " bad" : ""); clearTimeout(TT); if (!bad && /^(Done|Saved|Video|Link|Only|Public|Anyone)/.test(t)) TT = setTimeout(() => { e.className = ""; }, 5000); e.onclick = () => { e.className = ""; }; };
