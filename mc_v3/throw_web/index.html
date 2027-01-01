@@ -30,7 +30,7 @@ a{color:#58a6ff}.clip{margin:6px 0;padding:6px;background:#0f1318;border-radius:
 <div class="small">Film from the side, phone at hip height, about 15 feet away, whole body in frame. Any side-ish angle works.</div>
 <div id="st">Ready.</div><div id="ver">Checking offline copy...</div>
 <div id="pend"></div><div id="out"></div>
-<video id="v" playsinline muted preload="auto" style="display:none"></video><canvas id="c" style="display:none"></canvas>
+<video id="v" playsinline webkit-playsinline muted preload="auto" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none"></video><canvas id="c" style="display:none"></canvas>
 <script type="module">
 import { PoseLandmarker, FilesetResolver } from "./vendor/vision_bundle.mjs";
 import { eventsFrom } from "./analyzer.mjs";
@@ -71,7 +71,7 @@ let modelKind = "";
 async function heavyBuf() { const meta = await (await fetch("./vendor/pose_heavy.json")).json(); const parts = []; let tot = 0; for (let i = 0; i < meta.parts; i++) { const r = await fetch("./vendor/pose_heavy.part" + i); if (!r.ok) throw new Error("part " + i); const u = new Uint8Array(await r.arrayBuffer()); parts.push(u); tot += u.length; } if (tot !== meta.bytes) throw new Error("size"); const all = new Uint8Array(tot); let o = 0; for (const u of parts) { all.set(u, o); o += u.length; } return all; }
 async function model() { if (pl) return pl; const fs = await FilesetResolver.forVisionTasks("./vendor/wasm"); let base = null; try { base = { modelAssetBuffer: await heavyBuf() }; modelKind = "heavy"; } catch (e) { base = { modelAssetPath: "./vendor/pose_landmarker_full.task" }; modelKind = "full"; } try { pl = await PoseLandmarker.createFromOptions(fs, { baseOptions: base, runningMode: "VIDEO", numPoses: 2 }); } catch (e) { if (modelKind === "full") throw e; modelKind = "full"; pl = await PoseLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: "./vendor/pose_landmarker_full.task" }, runningMode: "VIDEO", numPoses: 2 }); } return pl; }
 let seekMiss = 0, TS = 0;
-const seek = (v, t) => new Promise((r) => { let done = false; const fin = (miss) => { if (done) return; done = true; if (miss) seekMiss++; v.removeEventListener("seeked", h); clearTimeout(to); r(); }; const h = () => fin(false); const to = setTimeout(() => fin(true), 4000); v.addEventListener("seeked", h); v.currentTime = t; });
+const seek = (v, t) => new Promise((r) => { let done = false; const fin = (miss) => { if (done) return; done = true; if (miss) seekMiss++; v.removeEventListener("seeked", h); clearTimeout(to); r(); }; const h = () => fin(false); const to = setTimeout(() => fin(true), 2500); if (Math.abs(v.currentTime - t) < 0.001 && v.readyState >= 2) { fin(false); return; } v.addEventListener("seeked", h); v.currentTime = t; });
 function drawPts(x, c, lm, i, hl) {
   const g = (k) => { const o = (i * 33 + k) * 4; return isNaN(lm[o]) ? null : [lm[o] * c.width, lm[o + 1] * c.height]; };
   const dot = (p, col) => { if (!p) return; x.beginPath(); x.arc(p[0], p[1], 6, 0, 7); x.fillStyle = col; x.fill(); x.lineWidth = 2; x.strokeStyle = "#000"; x.stroke(); };
@@ -199,14 +199,38 @@ async function runInner(file) {
     if (!(n > 10)) throw new Error("Video is too short");
     const sc = Math.min(1, 640 / v.videoWidth); c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
     seekMiss = 0; const lm = new Float32Array(n * 33 * 4).fill(NaN); let found = 0, multi = 0, cut = 0;
-    for (let i = 0; i < n; i++) {
-      await seek(v, i / FPS); x.drawImage(v, 0, 0, c.width, c.height);
-      const r = m.detectForVideo(c, TS + Math.round((i * 1000) / FPS) + 1 + i); const p = r.landmarks && r.landmarks[0];
+    let tb = 0;
+    const proc = (i) => {
+      const r = m.detectForVideo(c, TS + tb + Math.round((i * 1000) / FPS) + 1 + i); const p = r.landmarks && r.landmarks[0];
       if (p) { found++; if (r.landmarks.length > 1) multi++;
         for (let k = 0; k < 33; k++) { const o = (i * 33 + k) * 4; lm[o] = p[k].x; lm[o + 1] = p[k].y; lm[o + 2] = p[k].z; lm[o + 3] = p[k].visibility; }
         const ank = [27, 28].map((k) => p[k]), head = p[0]; if (ank.every((a) => a.y > 0.98 || a.visibility < 0.4) || head.y < 0.01 || head.visibility < 0.4) cut++; }
-      if (seekMiss > 8) throw new Error("This phone could not read the video frames. Try recording again, or pick a shorter clip.");
+    };
+    v.muted = true; try { await v.play(); v.pause(); } catch (e) {}
+    let mode = "seek";
+    for (let i = 0; i < n; i++) {
+      await seek(v, i / FPS); x.drawImage(v, 0, 0, c.width, c.height); proc(i);
+      if (seekMiss > 3) { mode = "play"; break; }
       if (i % 10 === 0) st("Analyzing " + Math.round((100 * i) / n) + "%");
+    }
+    if (mode === "play") {
+      // this phone does not complete exact seeks: read the frames while the video plays slowly
+      lm.fill(NaN); found = 0; multi = 0; cut = 0; tb += 100000; let nx = 0, last = performance.now();
+      await new Promise((res) => {
+        const fin = () => { v.pause(); res(); };
+        if (!v.requestVideoFrameCallback) { fin(); return; }
+        const cb = (now, meta) => {
+          last = performance.now(); const t = meta.mediaTime;
+          while (nx < n && nx / FPS <= t + 0.5 / FPS) { x.drawImage(v, 0, 0, c.width, c.height); proc(nx); nx++; }
+          if (nx % 10 === 0) st("Analyzing " + Math.round((100 * nx) / n) + "%");
+          if (nx >= n || v.ended) fin(); else v.requestVideoFrameCallback(cb);
+        };
+        const wd = setInterval(() => { if (performance.now() - last > 8000) { clearInterval(wd); fin(); } }, 1000);
+        v.onended = () => { clearInterval(wd); fin(); };
+        try { v.currentTime = 0; } catch (e) {}
+        v.playbackRate = 0.5; v.requestVideoFrameCallback(cb); v.play().catch(fin);
+      });
+      if (nx < n * 0.8) throw new Error("This phone could not read the video frames (" + nx + " of " + n + "). Try a different video. Details: ready " + v.readyState + ", size " + v.videoWidth + "x" + v.videoHeight + ", error " + (v.error ? v.error.code : "none"));
     }
     const q = { frames: n, found: +(found / n).toFixed(2), multi: +(multi / n).toFixed(2), cut: +(cut / Math.max(1, found)).toFixed(2) }; window.__q = q;
     const stop = (msg) => { $("out").innerHTML = '<div class="card warn"><div class="row">' + msg + "</div></div>"; st("Done."); };
