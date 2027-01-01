@@ -253,3 +253,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 - 2026-12-31: `PROJECT_MEMORY/throw-analysis/V20_CAPTURE_RETRY_20261231.md` (v16: slow-motion message).
 - 2027-01-01: `PROJECT_MEMORY/throw-analysis/V21_STEADY_PLAYER_20270101.md` (v21: steady skeleton and chapter player).
 - 2027-01-01: `PROJECT_MEMORY/throw-analysis/V22_FORM_SHARE_20270101.md` and `SHARING_DESIGN_20270101.md` (v22 share UI and HBNF Form section); new files `mc_v3/throw_web/share.mjs`, `mc_v3/throw_web/fonts/` (Cabin).
+- 2027-01-01: Form admin: local-roots `app/src/components/OwnerFormAdmin.tsx`, Supabase edge function `owner-form-admin` (LR project), share worker `hbnf-share` v3 (`tasks/assets/hbnf-share-worker-3.mjs` in hbnf-mac-bridge); see throw-analysis/V22_FORM_SHARE_20270101.md.
