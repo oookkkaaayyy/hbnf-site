@@ -63,7 +63,7 @@ drawTh();
 (async () => {
   let ver = ""; try { ver = (await (await fetch("./manifest.json")).json()).version; } catch (e) {}
   $("ver").textContent = "Version " + (ver || "unknown") + " | Checking offline copy...";
-  if ("serviceWorker" in navigator) { try { await navigator.serviceWorker.register("./sw.js"); await navigator.serviceWorker.ready; const k = await caches.keys(); $("ver").textContent = "Version " + (ver || "unknown") + " | " + (k.length ? "Offline copy ready" : "Offline copy not ready"); } catch (e) { $("ver").textContent = "Version " + (ver || "unknown") + " | Offline copy failed"; } } else $("ver").textContent = "Version " + (ver || "unknown") + " | Offline copy not supported here";
+  if ("serviceWorker" in navigator) { try { let hadCtl = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!hadCtl) { hadCtl = true; return; } const s0 = $("st").textContent; if (/^(Loading|Analyzing|Saving|Sending)/.test(s0)) return; let ok = true; try { const t = +sessionStorage.getItem("tc_rl") || 0; if (Date.now() - t < 60000) ok = false; else sessionStorage.setItem("tc_rl", String(Date.now())); } catch (e) {} if (ok) location.reload(); }); await navigator.serviceWorker.register("./sw.js"); await navigator.serviceWorker.ready; const k = await caches.keys(); $("ver").textContent = "Version " + (ver || "unknown") + " | " + (k.length ? "Offline copy ready" : "Offline copy not ready"); } catch (e) { $("ver").textContent = "Version " + (ver || "unknown") + " | Offline copy failed"; } } else $("ver").textContent = "Version " + (ver || "unknown") + " | Offline copy not supported here";
   drawPend();
 })();
 let pl = null;
