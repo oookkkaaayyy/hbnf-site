@@ -5,29 +5,30 @@
 <meta name="apple-mobile-web-app-title" content="Throw check">
 <title>Throw check</title>
 <style>
+@font-face{font-family:Cabin;font-weight:400;font-display:swap;src:url(fonts/cabin-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Cabin;font-weight:700;font-display:swap;src:url(fonts/cabin-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:dark}
-body{margin:0;padding:max(12px,env(safe-area-inset-top)) 12px 40px;background:#0b0d10;color:#e6e9ee;font:15px/1.4 -apple-system,system-ui,sans-serif}
+body{margin:0;padding:max(12px,env(safe-area-inset-top)) 12px 40px;background:#150d07;color:#f3e7d3;font:15px/1.4 Cabin,-apple-system,system-ui,sans-serif}
 h1{font-size:18px;margin:0 0 10px}h2{font-size:16px;margin:14px 0 6px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
-label.btn,button.btn{display:inline-block;padding:13px 16px;background:#1f6feb;border-radius:10px;font-weight:600;color:#fff;border:0;font-size:15px}
-label.btn.alt,button.btn.alt{background:#2b3340}
+label.btn,button.btn{display:inline-block;padding:13px 16px;background:#d9a35f;border-radius:10px;font-weight:700;color:#150d07;border:0;font-size:15px}
+label.btn.alt,button.btn.alt{background:#3a2619;color:#f3e7d3}
 input[type=file]{display:none}
-select,input[type=text]{font-size:16px;padding:9px;border-radius:8px;border:1px solid #2b3340;background:#151a21;color:#e6e9ee}
-#st{margin:10px 0;color:#9aa4b2;min-height:20px}#ver{font-size:11px;color:#6b7686}
-.card{background:#151a21;border-radius:12px;padding:10px;margin:10px 0}
+select,input[type=text]{font-size:16px;padding:9px;border-radius:8px;border:1px solid #3a2619;background:#231610;color:#f3e7d3}
+#st{margin:10px 0;color:#a89679;min-height:20px}#ver{font-size:11px;color:#7a6a52}
+.card{background:#231610;border-radius:12px;padding:10px;margin:10px 0}
 .card img{width:100%;border-radius:8px;display:block;margin:6px 0}
-.item{border-left:4px solid #f0883e;padding:6px 0 6px 10px;margin:12px 0}
-.item.fine{border-color:#e3b341}
-.ok{color:#56d364}.warn{color:#e3b341}.small{font-size:12px;color:#9aa4b2}
-.row{margin:5px 0}.num{display:inline-block;background:#f0883e;color:#000;border-radius:50%;width:22px;height:22px;text-align:center;font-weight:700;margin-right:6px}
-a{color:#58a6ff}.clip{margin:6px 0;padding:6px;background:#0f1318;border-radius:8px}
-.tag{font-size:11px;color:#9aa4b2;text-transform:uppercase;letter-spacing:.04em}
-.pv{position:relative;background:#000;border-radius:10px;overflow:hidden;margin:8px 0}.pv canvas{width:100%;height:auto;display:block}.pop .hint{color:#9aa4b2}.pop .pi{margin:6px 0}.pop .btn{margin-top:6px}.tl{position:relative;padding-top:22px;margin:4px 0 6px}.tl .mk{position:absolute;left:11px;right:11px;top:0;height:22px}.tl .mkb{position:absolute;transform:translateX(-50%);width:12px;height:22px;border:0;background:transparent;padding:0}.tl .mkb:after{content:"";display:block;margin:0 auto;width:4px;height:16px;border-radius:2px;background:#f0883e;opacity:.55}.tl .mkb.on:after{opacity:1;background:#ffb266;width:6px}.pop{background:#0f1318;border:1px solid #2b3340;border-radius:12px;padding:12px;margin:8px 0}.pop.on{border-color:#f0883e}.pop .hint{color:#9aa4b2}.pg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.pg .nv{display:flex;gap:6px}.pg button{background:#2b3340;color:#fff;border:0;border-radius:8px;width:38px;height:34px;font-size:18px}.hd{font-size:17px;font-weight:700;margin:2px 0 4px}.fx{font-size:15px;margin:2px 0 8px}details.more{margin:6px 0;border-top:1px solid #222a35;padding-top:6px}details.more summary{color:#58a6ff;font-size:14px;padding:6px 0;list-style:none}details.more summary::-webkit-details-marker{display:none}.tip{display:flex;gap:8px;align-items:center;padding:10px 4px;border-top:1px solid #222a35}.tip:first-child{border-top:0}.tip b{flex:1;font-weight:600}.tip .small{white-space:nowrap}.sk{width:100%;margin:0}.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}button.btn.sm{padding:9px 12px;font-size:14px}button.btn.on{background:#1f6feb}</style><style id="icss"></style></head><body>
+.item{border-left:4px solid #d9a35f;padding:6px 0 6px 10px;margin:12px 0}
+.item.fine{border-color:#e3c27a}
+.ok{color:#8a9a6b}.warn{color:#e3c27a}.small{font-size:12px;color:#a89679}
+.row{margin:5px 0}.num{display:inline-block;background:#d9a35f;color:#000;border-radius:50%;width:22px;height:22px;text-align:center;font-weight:700;margin-right:6px}
+a{color:#d9a35f}.clip{margin:6px 0;padding:6px;background:#1b110b;border-radius:8px}
+.tag{font-size:11px;color:#a89679;text-transform:uppercase;letter-spacing:.04em}
+.pv{position:relative;background:#000;border-radius:10px;overflow:hidden;margin:8px 0}.pv canvas{width:100%;height:auto;display:block}.pop .hint{color:#a89679}.pop .pi{margin:6px 0}.pop .btn{margin-top:6px}.tl{position:relative;padding-top:22px;margin:4px 0 6px}.tl .mk{position:absolute;left:11px;right:11px;top:0;height:22px}.tl .mkb{position:absolute;transform:translateX(-50%);width:12px;height:22px;border:0;background:transparent;padding:0}.tl .mkb:after{content:"";display:block;margin:0 auto;width:4px;height:16px;border-radius:2px;background:#d9a35f;opacity:.55}.tl .mkb.on:after{opacity:1;background:#e8b978;width:6px}.pop{background:#1b110b;border:1px solid #3a2619;border-radius:12px;padding:12px;margin:8px 0}.pop.on{border-color:#d9a35f}.pop .hint{color:#a89679}.pg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.pg .nv{display:flex;gap:6px}.pg button{background:#3a2619;color:#fff;border:0;border-radius:8px;width:38px;height:34px;font-size:18px}.hd{font-size:17px;font-weight:700;margin:2px 0 4px}.fx{font-size:15px;margin:2px 0 8px}details.more{margin:6px 0;border-top:1px solid #2e1e14;padding-top:6px}details.more summary{color:#d9a35f;font-size:14px;padding:6px 0;list-style:none}details.more summary::-webkit-details-marker{display:none}.tip{display:flex;gap:8px;align-items:center;padding:10px 4px;border-top:1px solid #2e1e14}.tip:first-child{border-top:0}.tip b{flex:1;font-weight:600}.tip .small{white-space:nowrap}.sk{width:100%;margin:0}.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}button.btn.sm{padding:9px 12px;font-size:14px}button.btn.on{background:#b5573a}.sharebar{margin:12px 0 0;padding:10px;background:#1b110b;border-radius:10px}.sharebar .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.sharebar select,.sharebar input{font-size:15px;padding:8px}.seg{display:flex;border:1px solid #3a2619;border-radius:10px;overflow:hidden}.seg button{border:0;background:#231610;color:#a89679;padding:10px 14px;font:700 14px Cabin,system-ui}.seg button.on{background:#d9a35f;color:#150d07}.ss{font-size:13px;color:#a89679}.ss.bad{color:#e3c27a}
+</style><style id="icss"></style></head><body>
 <h1>Throw check</h1>
 <div class="row"><span class="small">Thrower</span><br><select id="thrower"></select> <input id="newname" type="text" placeholder="New name" size="12"> <button class="btn alt" id="addth" style="padding:9px 12px">Add</button> <select id="hand" title="Throwing hand"><option value="auto">Hand: auto</option><option value="right">Right-handed</option><option value="left">Left-handed</option></select></div>
 <div class="btns"><label class="btn">Record a throw<input id="cam" type="file" accept="video/*" capture="environment"></label>
 <label class="btn alt">Pick a video<input id="lib" type="file" accept="video/*"></label></div>
-<div class="small">Film from the side, phone at hip height, about 15 feet away, whole body in frame. Any side-ish angle works.</div>
 <div id="st">Ready.</div><div id="ver">Checking offline copy...</div>
 <div id="pend"></div><div id="out"></div>
 <video id="v" playsinline webkit-playsinline muted preload="auto" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none"></video><canvas id="c" style="display:none"></canvas>
@@ -35,6 +36,7 @@ a{color:#58a6ff}.clip{margin:6px 0;padding:6px;background:#0f1318;border-radius:
 import { PoseLandmarker, FilesetResolver } from "./vendor/vision_bundle.mjs";
 import { eventsFrom } from "./analyzer.mjs";
 import { smoothLm } from "./smooth.mjs";
+import { getKey, setKey, mine, people, setVis, linkFor, buildSummary, encodeLm, recordClip, canRecord, drawCard, uploadThrow } from "./share.mjs";
 import { buildFeedback } from "./feedback.mjs";
 import { getToken, uploadPackage, qAdd, qAll, qDel, flush } from "./drive.mjs";
 const RULES = {
@@ -83,12 +85,12 @@ function drawPts(x, c, sm, i, hl) {
   const line = (a, b, col) => { if (a && b) { x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineWidth = 3; x.globalAlpha = a[2] < 1 || b[2] < 1 ? 0.4 : 1; x.strokeStyle = col; x.stroke(); x.globalAlpha = 1; } };
   const mid = (a, b) => (a && b ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.min(a[2], b[2])] : null);
   const h1 = g(23), h2 = g(24), hm = mid(h1, h2), sm2 = mid(g(11), g(12));
-  line(hm, g(0), "#e3b341"); line(hm, sm2, "#58a6ff"); line(g(27), g(25), "#d2a8ff"); line(g(25), h1, "#d2a8ff"); line(g(28), g(26), "#d2a8ff"); line(g(26), h2, "#d2a8ff");
-  dot(g(0), "#e3b341"); dot(hm, "#58a6ff"); dot(g(15), "#56d364"); dot(g(16), "#56d364"); dot(g(27), "#d2a8ff"); dot(g(28), "#d2a8ff");
-  for (const k of hl || []) { const p = g(k); if (p) { x.beginPath(); x.arc(p[0], p[1], 16, 0, 7); x.lineWidth = 4; x.strokeStyle = "#f0883e"; x.stroke(); } }
+  line(hm, g(0), "#e3c27a"); line(hm, sm2, "#d9a35f"); line(g(27), g(25), "#c79a8a"); line(g(25), h1, "#c79a8a"); line(g(28), g(26), "#c79a8a"); line(g(26), h2, "#c79a8a");
+  dot(g(0), "#e3c27a"); dot(hm, "#d9a35f"); dot(g(15), "#8a9a6b"); dot(g(16), "#8a9a6b"); dot(g(27), "#c79a8a"); dot(g(28), "#c79a8a");
+  for (const k of hl || []) { const p = g(k); if (p) { x.beginPath(); x.arc(p[0], p[1], 16, 0, 7); x.lineWidth = 4; x.strokeStyle = "#d9a35f"; x.stroke(); } }
 }
 const fmt = (k, v) => (typeof v === "number" ? (Math.round(v * 100) / 100) : v);
-const ITEM_CSS = ".item{border-left:4px solid #f0883e;padding:8px 0 8px 12px;margin:16px 0}.item.fine{border-color:#e3b341}.item .ttl{font-size:17px}.item img{width:100%;border-radius:8px;margin:8px 0}.zb{position:relative;height:10px;background:#2b3340;border-radius:5px;margin:10px 0 4px}.zb .zone{position:absolute;top:0;bottom:0;background:#238636;border-radius:5px}.zb .you{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#f0883e;border:2px solid #fff}.clipbtn{display:block;margin:6px 0;padding:10px 12px;background:#0f1318;border-radius:8px;text-decoration:none;color:#58a6ff}.clipbtn b{color:#e6e9ee}.when{display:inline-block;font-size:12px;background:#2b3340;border-radius:10px;padding:2px 8px;margin-left:6px;color:#c9d1d9}.sum{margin:6px 0 2px;padding-left:0;list-style:none}.sum li{margin:4px 0}.goodlist span{display:inline-block;margin:2px 8px 2px 0}";
+const ITEM_CSS = ".item{border-left:4px solid #d9a35f;padding:8px 0 8px 12px;margin:16px 0}.item.fine{border-color:#e3c27a}.item .ttl{font-size:17px}.item img{width:100%;border-radius:8px;margin:8px 0}.zb{position:relative;height:10px;background:#3a2619;border-radius:5px;margin:10px 0 4px}.zb .zone{position:absolute;top:0;bottom:0;background:#8a9a6b;border-radius:5px}.zb .you{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#d9a35f;border:2px solid #fff}.clipbtn{display:block;margin:6px 0;padding:10px 12px;background:#1b110b;border-radius:8px;text-decoration:none;color:#d9a35f}.clipbtn b{color:#f3e7d3}.when{display:inline-block;font-size:12px;background:#3a2619;border-radius:10px;padding:2px 8px;margin-left:6px;color:#e3d5bd}.sum{margin:6px 0 2px;padding-left:0;list-style:none}.sum li{margin:4px 0}.goodlist span{display:inline-block;margin:2px 8px 2px 0}";
 $("icss").textContent = ITEM_CSS;
 const HL = (it, side) => { const w = side === "right" ? 16 : 15; return ({ reach_amp: [w], x_step_spread: [27, 28], hip_travel: [23, 24], ankle_sep_v3: [27, 28], plant_fwd_v3: [27, 28], plant_knee_deg_v3: [25, 26], head_off: [0], head_drift: [0], ft_wrist_h: [w], ft_wrist_cross: [w], ft_ext_v3: [w], runup_speed: [23, 24], trunk_lean_deg: [11, 12], elbow_win_deg_v3: [side === "right" ? 14 : 13, w], chest_dist_min_v3: [w, 11, 12, 23, 24], hip_speed_v3: [23, 24], hip_open_deg_v3: [23, 24], shoulder_open_deg_v3: [11, 12], wrist_fwd_v3: [w, 23, 24], arm_ext_torso_v4: [w, 11, 12], peak_wrist_speed_v4: [w], release_after_peak_s_v4: [w] })[it.key] || []; };
 function momentOf(e, it) {
@@ -152,7 +154,7 @@ const drawFrame = (x, c, url) => new Promise((r) => { if (!url) return r(); cons
 function mount(box, th) {
   const cv = box.querySelector(".pv canvas"), pop = box.querySelector(".pop"), sk = box.querySelector(".sk"), mk = box.querySelector(".mk"), pb = box.querySelector(".play"), stopEach = box.querySelector(".stop");
   const kk = th.e.sc || 1, gs = th.groups, gt = gs.map((g) => g.t), T0 = Math.max(0, Math.min(th.t - 0.6 * kk, Math.min(...gt) - 0.9 * kk)), T1 = Math.min(th.dur, Math.max(th.t + 0.8 * kk, Math.max(...gt) + 0.9 * kk));
-  let rate = 0.5, armed = [], act = -1, pos = T0 * FPS, playing = false, last = 0, holdBtn = false;
+  th.win = [T0, T1]; let rate = 0.5, armed = [], act = -1, pos = T0 * FPS, playing = false, last = 0, holdBtn = false;
   cv.width = th.cw; cv.height = th.ch;
   const imgs = {}, getImg = (i) => { if (!imgs[i]) { const im = new Image(); im.src = th.frames[i] || ""; imgs[i] = im; } return imgs[i]; };
   for (let i = Math.max(0, Math.floor(T0 * FPS)); i <= Math.min(th.n - 1, Math.ceil(T1 * FPS)); i++) getImg(i);
@@ -193,13 +195,70 @@ function mount(box, th) {
   requestAnimationFrame(tick);
 }
 function reportHtml(who, when, throws) {
-  let h = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Throw check report</title><style>body{margin:0;padding:14px;background:#0b0d10;color:#e6e9ee;font:16px/1.45 -apple-system,system-ui,sans-serif;max-width:720px;margin:auto}h1{font-size:20px}h2{font-size:17px;margin:18px 0 6px}.card{background:#151a21;border-radius:12px;padding:12px;margin:12px 0}.small{font-size:13px;color:#9aa4b2}.row{margin:6px 0}.tag{font-size:11px;color:#9aa4b2;text-transform:uppercase;letter-spacing:.04em}.num{display:inline-block;background:#f0883e;color:#000;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px}.ok{color:#56d364}a{color:#58a6ff}' + ITEM_CSS + '</style></head><body><h1>Throw check report</h1><div class="small">' + esc(who) + " | " + esc(when) + ' | The video is saved in this same folder (file starting with "video").</div>';
+  let h = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Throw check report</title><style>body{margin:0;padding:14px;background:#150d07;color:#f3e7d3;font:16px/1.45 -apple-system,system-ui,sans-serif;max-width:720px;margin:auto}h1{font-size:20px}h2{font-size:17px;margin:18px 0 6px}.card{background:#231610;border-radius:12px;padding:12px;margin:12px 0}.small{font-size:13px;color:#a89679}.row{margin:6px 0}.tag{font-size:11px;color:#a89679;text-transform:uppercase;letter-spacing:.04em}.num{display:inline-block;background:#d9a35f;color:#000;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px}.ok{color:#8a9a6b}a{color:#d9a35f}' + ITEM_CSS + '</style></head><body><h1>Throw check report</h1><div class="small">' + esc(who) + " | " + esc(when) + ' | The video is saved in this same folder (file starting with "video").</div>';
   throws.forEach((th, i) => {
     h += '<div class="card"><div class="tag">Throw ' + (i + 1) + " at about " + th.t + " s, " + th.side + " arm</div><h2>" + (th.fb.items.length > 1 ? th.fb.items.length + " things to work on, most important first" : "What to work on") + "</h2>" + summaryHtml(th);
     for (const it of th.fb.items) h += itemHtml(it, it.img, false);
     h += workingHtml(th) + "</div>";
   });
   return h + '<div class="small">Targets are the middle range of about 950 throws from 177 coach videos. Wording and priorities are a first version and are being refined.</div></body></html>';
+}
+
+// ---- sharing (phone only): original stays on the phone and in the person's own Drive; a shared HD clip, card and skeleton go to the free store
+const isoDate = (t) => { const d = new Date(t || Date.now()), p = (z) => String(z).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); };
+let ME = null, PEOPLE = null;
+async function loadMe() { if (!getKey()) return null; try { ME = await mine(); PEOPLE = (await people()).people; } catch (e) { ME = null; if (e.status === 401) setKey(null); } return ME; }
+function shareBar(bx, th, file, stamp) {
+  const d = document.createElement("div"); d.className = "sharebar"; bx.appendChild(d);
+  let rec = null;
+  const say = (t, bad) => { const e = d.querySelector(".ss"); if (e) { e.textContent = t; e.className = "ss" + (bad ? " bad" : ""); } };
+  const paint = async () => {
+    if (!getKey()) { d.innerHTML = '<div class="r"><input class="kc" type="text" placeholder="Access code" autocapitalize="off" autocorrect="off" size="18"><button class="btn sm kb">Enter</button></div><div class="ss"></div>'; d.querySelector(".kb").onclick = async () => { const v = d.querySelector(".kc").value.trim(); if (!v) return; setKey(v); await loadMe(); if (!ME) { say("Code not recognized", 1); setKey(null); } else paint(); }; return; }
+    if (!ME) await loadMe(); if (!ME) { setKey(null); paint(); return; }
+    const opts = (PEOPLE || []).map((p) => '<option value="' + esc(p.name) + '"' + (p.id === ME.person.id ? " selected" : "") + ">" + esc(p.name) + "</option>").join("") + '<option value="">Unassigned</option>';
+    d.innerHTML = '<div class="r"><select class="pl" aria-label="Player">' + opts + '</select><input class="dt" type="date" value="' + isoDate(file.lastModified) + '" aria-label="Date"></div>'
+      + (rec ? '<div class="r"><div class="seg">' + ["private", "link", "public"].map((v) => '<button data-v="' + v + '" class="' + (rec.vis === v ? "on" : "") + '">' + (v === "private" ? "Private" : v === "link" ? "Link" : "Public") + "</button>").join("") + '</div><button class="btn alt sm cp">Send link</button></div>'
+        : '<div class="r"><button class="btn sm sv">Save to my Form</button></div>')
+      + '<div class="r"><button class="btn alt sm fbv">Save video with feedback</button></div><div class="ss"></div>';
+    const sv = d.querySelector(".sv"); if (sv) sv.onclick = save;
+    d.querySelectorAll(".seg button").forEach((b) => (b.onclick = async () => { try { await setVis(rec.id, b.dataset.v); rec.vis = b.dataset.v; paint(); setTimeout(() => say(b.dataset.v === "public" ? "Public on your profile" : b.dataset.v === "link" ? "Anyone with the link can watch" : "Only you"), 50); } catch (e) { say(e.message, 1); } }));
+    const cp = d.querySelector(".cp"); if (cp) cp.onclick = async () => { const u = linkFor(rec.id, rec.tok); try { if (navigator.share) await navigator.share({ title: th.fb.items[0] ? th.fb.items[0].title : "Throw", url: u }); else { await navigator.clipboard.writeText(u); say("Link copied"); } } catch (e) {} };
+    d.querySelector(".fbv").onclick = feedbackVideo;
+  };
+  const frameCanvas = async () => { const im = new Image(); im.src = th.groups[0].img; await new Promise((r) => { im.onload = r; im.onerror = r; }); const c = document.createElement("canvas"); c.width = im.width || 640; c.height = im.height || 360; c.getContext("2d").drawImage(im, 0, 0); return c; };
+  const playVideo = async () => { const v = $("v"); v.muted = true; v.src = URL.createObjectURL(file); await new Promise((r, j) => { v.onloadedmetadata = r; v.onerror = () => j(new Error("Cannot reopen the video")); }); return v; };
+  async function save() {
+    if (!canRecord()) { say("This phone cannot make the shared video", 1); return; }
+    const btn = d.querySelector(".sv"); btn.disabled = true;
+    try {
+      say("Preparing video..."); const v = await playVideo(); const [T0, T1a] = th.win, T1 = Math.min(T1a, T0 + 14);
+      const clip = await recordClip(v, T0, T1, { w: 1280, bps: 3500000 }); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}
+      const f0 = Math.floor(T0 * FPS), f1 = Math.min(th.n - 1, Math.ceil(T1 * FPS));
+      const name = d.querySelector(".pl").value || (ME && ME.person.name) || "Player";
+      const summary = buildSummary(th, name, { t0: T0, t1: T1, w: clip.w, h: clip.h, fps: clip.fps, frames: clip.frames, mime: clip.mime, f0, nf: f1 - f0 + 1, lmfps: FPS });
+      const date = d.querySelector(".dt").value || isoDate();
+      const card = await drawCard(summary, date, await frameCanvas());
+      const r = await uploadThrow({ summary, date, player: d.querySelector(".pl").value, clip: clip.blob, card, lm: encodeLm(th.sm, f0, f1) }, say);
+      rec = { id: r.id, tok: r.link_token, vis: "private" }; await paint(); say("Saved to your Form. Private until you change it.");
+    } catch (e) { say("Not saved: " + e.message, 1); if (btn) btn.disabled = false; }
+  }
+  async function feedbackVideo() {
+    if (!canRecord()) { say("This phone cannot make this video", 1); return; }
+    const b = d.querySelector(".fbv"); b.disabled = true;
+    try {
+      say("Making video with feedback..."); const v = await playVideo(); const [T0, T1a] = th.win, kk = th.e.sc || 1;
+      const ov = (cx, t, W, H) => {
+        const i = Math.max(0, Math.min(th.n - 1, Math.round(t * FPS))), g = th.groups.find((q) => t >= q.t - 0.25 * kk && t <= q.t + 1.0 * kk);
+        cx.save(); cx.scale(W / 640, W / 640); drawPts(cx, { width: 640, height: (640 * H) / W }, th.sm, i, g ? g.items.flatMap((it) => HL(it, th.side)) : []); cx.restore();
+        if (g) { cx.fillStyle = "rgba(21,13,7,.82)"; cx.fillRect(0, H - 110, W, 110); cx.fillStyle = "#f3e7d3"; cx.font = "700 40px Cabin, system-ui"; cx.fillText(g.items[0].title.slice(0, 48), 32, H - 55); cx.fillStyle = "#d9a35f"; cx.font = "400 28px Cabin, system-ui"; cx.fillText((g.items[0].fix || "").slice(0, 70), 32, H - 16); }
+      };
+      const clip = await recordClip(v, T0, Math.min(T1a, T0 + 14), { w: 1280, bps: 4000000, overlay: ov }); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}
+      const ext = clip.blob.type.includes("mp4") ? "mp4" : "webm", f = new File([clip.blob], "throw-with-feedback." + ext, { type: clip.blob.type });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); say("Video ready"); } catch (e) { say("Not shared"); } }
+      else { const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); say("Video saved"); }
+    } catch (e) { say("Not made: " + e.message, 1); } finally { b.disabled = false; }
+  }
+  paint();
 }
 let LAST = null;
 function drawPend() { qAll().then((a) => { $("pend").innerHTML = a && a.length ? '<div class="card"><div class="row">' + a.length + ' waiting to save to Drive.</div><button class="btn" id="sendq">Send now</button></div>' : ""; const b = $("sendq"); if (b) b.addEventListener("click", sendQ); }).catch(() => {}); }
@@ -286,9 +345,9 @@ async function runInner(file) {
     }
     window.__fb = throws.map((t) => ({ t: t.t, items: t.fb.items.map((i) => ({ rank: i.rank, key: i.key, title: i.title, clips: i.clips.length, fix: !!i.fix, drill: !!i.drill, effect: !!i.effect })), working: t.fb.working.length }));
     try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}
-    $("out").innerHTML = (slowSc ? '<div class="card warn"><div class="row">This clip looks like slow motion, so its timing is stretched. Speed and timing checks are skipped. Posture and position checks are shown. For full checks, record with the Record button or pick the original file from the Files app.</div></div>' : "") + throws.map((t, i) => throwHtml(t, i)).join("") + '<div class="card"><button class="btn" id="save">Save to Drive</button> <button class="btn alt" id="dl">Download report</button></div>';
+    $("out").innerHTML = (slowSc ? '<div class="card warn"><div class="row">Slow motion clip: speed and timing checks skipped.</div></div>' : "") + throws.map((t, i) => throwHtml(t, i)).join("") + '<div class="card"><button class="btn" id="save">Save to Drive</button> <button class="btn alt" id="dl">Download report</button></div>';
     const d = new Date(), pad = (z) => String(z).padStart(2, "0"), stamp = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + "-" + pad(d.getMinutes());
-    const vsrc = null; document.querySelectorAll("#out .throw").forEach((bx, i) => mount(bx, throws[i], vsrc));
+    const vsrc = null; document.querySelectorAll("#out .throw").forEach((bx, i) => { mount(bx, throws[i], vsrc); shareBar(bx, throws[i], file, stamp); });
     const who = $("thrower").value || "Unassigned", html = reportHtml(who, stamp, throws);
     const ext = (file.name.match(/\.[A-Za-z0-9]+$/) || [".mov"])[0];
     const files = [{ name: "report.html", mime: "text/html", blob: new Blob([html], { type: "text/html" }) }, { name: "video" + ext, mime: file.type || "video/quicktime", blob: file }];

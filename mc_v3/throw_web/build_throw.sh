@@ -17,7 +17,8 @@ split -b 16777216 -d -a 1 heavy.task "$OUT/vendor/pose_heavy.part"
 HP=$(ls "$OUT"/vendor/pose_heavy.part* | wc -l); HB=$(wc -c < heavy.task | tr -d " ")
 echo "{\"parts\":$HP,\"bytes\":$HB}" > "$OUT/vendor/pose_heavy.json"
 for f in "$OUT"/vendor/* "$OUT"/vendor/wasm/*; do [ -f "$f" ] && [ "$(wc -c < "$f" | tr -d " ")" -gt 26214400 ] && { echo "asset over 25 MiB: $f"; exit 1; }; done
-cp "$SRC/index.html" "$SRC/analyzer.mjs" "$OUT/"
+for f in index.html analyzer.mjs smooth.mjs feedback.mjs drive.mjs cues.json privacy.html share.mjs; do cp "$SRC/$f" "$OUT/"; done
+[ -d "$SRC/fonts" ] && { mkdir -p "$OUT/fonts"; cp "$SRC"/fonts/*.woff2 "$OUT/fonts/"; }
 node - "$OUT" "$SRC/sw.js" "$MPV" <<'EOF'
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const [out, swSrc, mpv] = process.argv.slice(2);

@@ -147,7 +147,7 @@ function charts(g){var hist=(g.history||[]).slice(0,20).reverse(),best=null;hist
 CSS+=".hbp-chart g.go{cursor:pointer}.hbp-chart g.go:hover rect+rect,.hbp-chart g.go:active rect+rect{filter:brightness(1.2)}.hbp-chart{border:1px solid var(--hbp-line,rgba(255,255,255,.12));border-radius:12px;padding:10px}.hbp-chart svg{display:block;width:100%;height:auto;max-height:220px}.hbp-chart text{font-size:11px;fill:#d9cdb8;text-anchor:middle;font-family:inherit}.hbp-chart text.v{font-weight:700;fill:#f4e9d6}.hbp-mix{display:flex;height:18px;border-radius:9px;overflow:hidden}.hbp-mix u{display:block;text-decoration:none}.hbp-key{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:4px;margin-top:8px;font-size:13px}.hbp-key span{display:inline-flex;align-items:center;gap:5px}.hbp-key u{width:10px;height:10px;border-radius:50%;text-decoration:none}";
 function viewCard(p){
  var g=p.glow,s=p.skins,a=p.arcade,tg=handle(p),t=stack[stack.length-1],tabs=[["ov","Overview"]];
- if(g.history&&g.history.length)tabs.push(["rd","Rounds"]);if(g.partnerList&&g.partnerList.length)tabs.push(["pt","Partners"]);if(s.events)tabs.push(["sk","Skins"]);
+ if(g.history&&g.history.length)tabs.push(["rd","Rounds"]);if(g.partnerList&&g.partnerList.length)tabs.push(["pt","Partners"]);if(s.events)tabs.push(["sk","Skins"]);if(window.HBForm&&HBForm.has(p.name))tabs.push(["fm","Form"]);
  var tab=t.tab||"ov";if(!tabs.some(function(x){return x[0]===tab}))tab="ov";
  var h='<div class="hbp-hero"><button class="hbp-av" data-act="photo" aria-label="Change photo for '+esc(p.name)+'">'+avImg(p.key,true)+'<span class="ed">'+ICON_ED+'</span></button><div class="hbp-hm"><h2>'+esc(p.name)+'</h2><div class="hbp-chips">'+(tg?'<span class="hbp-chip">'+esc(tg)+'</span>':'')+(p.tag!=null?'<span class="hbp-chip">Bag tag #'+p.tag+'</span>':'')+(g.totalRounds?'<span class="hbp-chip">'+g.totalRounds+(g.totalRounds==1?' Glow round':' Glow rounds')+'</span>':'')+(g.totalWins?'<span class="hbp-chip">'+g.totalWins+(g.totalWins==1?' win':' wins')+'</span>':'')+'</div><div class="hbp-avs" id="hbp-avs"></div><button class="hbp-lnk" data-act="unphoto"'+(AVC[avKey(p.key)]?'':' hidden')+'>Use default icon</button></div></div>';
  if(tabs.length>1)h+='<div class="hbp-tabs" role="tablist">'+tabs.map(function(x){return'<button role="tab" data-tab="'+x[0]+'" class="'+(x[0]===tab?"on":"")+'" aria-selected="'+(x[0]===tab)+'">'+x[1]+'</button>'}).join("")+'</div>';
@@ -157,7 +157,7 @@ function viewCard(p){
   if(a&&(a.plays||a.practice))h+='<h3>Arcade</h3>'+tiles(p,["arc_plays","arc_time","arc_wins","arc_practice"].filter(function(i){return M.statById[i]}));
   if(!g.totalRounds&&!s.events&&!(a&&a.plays))h+='<div class="hbp-note">No rounds recorded yet.</div>'}
  else if(tab==="rd")h+=roundList(p);
- else if(tab==="pt")h+='<h3>Avg vs par</h3>'+partnerCards(p);
+ else if(tab==="pt")h+='<h3>Avg vs par</h3>'+partnerCards(p);else if(tab==="fm")h+='<div id="hbp-form"></div>';
  else{var sk=M.stats.filter(function(x){return x.group==="Skins"&&val(x,p)!=null}).slice(0,10);h+=tiles(p,sk.map(function(x){return x.id}));h+=chartBars("Skins by week",(s.history||[]).slice(0,18).map(function(x,i){return{v:x.skins,d:x.date,hi:x.skins>0&&x.skins===s.bestWeek,r:"s|"+i}}).reverse(),String);if(s.history&&s.history.length)h+='<h3>Events</h3><div class="hbp-cg">'+s.history.map(function(x,i){return rowH(x.date,x.skins+" skin"+(x.skins===1?"":"s"),x.payout?H.fmt.money(x.payout):String(x.skins),'data-r="s|'+i+'"')}).join("")+'</div>'}
  MORE=null;
  return frame("Player",h,stack.length>1,'<button class="hbp-btn pri" data-act="share">Share</button>')}
@@ -233,10 +233,11 @@ function toggleDD(el,t){var sid=el.getAttribute("data-stat"),was=el.classList.co
  body.scrollTop=Math.max(0,body.scrollTop+dd.getBoundingClientRect().top-body.getBoundingClientRect().top-8)}
 
 /* ---------- controller ---------- */
+function formHook(p,t){if(t.field||t.stat||t.round||!window.HBForm)return;HBForm.probe(p.name,function(){if(ov&&stack[stack.length-1]===t)paint()});var h=document.getElementById("hbp-form");if(h&&t.tab==="fm")HBForm.section(h,p.name)}
 function paint(){if(!ov)return;var t=stack[stack.length-1];if(t.picker){picker(M);return}var p=M.profiles[t.key],box=ov.firstChild;
  if(!p){box.innerHTML=frame("Player",'<div class="hbp-note">No stats found for this name yet.</div>',stack.length>1);return}
  if(window.HBMapRelease)HBMapRelease();box.innerHTML=t.field?viewField(p,t.field):t.stat?viewStat(p,t.stat):t.round?viewRound(p,t.round[0],t.round[1]):viewCard(p);if(t.round&&t.round[0]==="g"){var rx=p.glow.history[t.round[1]],mb=document.getElementById("hbp-map");if(rx&&mb){(function(){var ev=rx.eventId||("hist:"+rx.date);function go(){if(!window.HoleMap||!HoleMap.attach)return setTimeout(go,150);HoleMap.attach(mb,null,{layers:false});HoleMap.sync({active:true,done:true,glow:true,event:ev,cur:0})}function loadMap(){if(!window.HoleMap){var c=document.createElement("link");c.rel="stylesheet";c.href="../holemap.css";document.head.appendChild(c);var sc=document.createElement("script");sc.src="../holemap.js";sc.onload=go;document.head.appendChild(sc)}else go()}if(window.HBD)loadMap();else{var hd=document.createElement("script");hd.src="../holedata.js";hd.onload=loadMap;hd.onerror=loadMap;document.head.appendChild(hd)}})()}}
- var b=document.getElementById("hbp-b");if(b)b.scrollTop=t.y||0;
+ formHook(p,t);var b=document.getElementById("hbp-b");if(b)b.scrollTop=t.y||0;
  if(!t.stat&&!t.round){avSync(ov,p.key).then(function(){var l=ov&&ov.querySelector('[data-act=unphoto]');if(l)l.hidden=!AVC[avKey(p.key)]});moreHint(t)}else{var o=ov&&ov.querySelector(".hbp-more");if(o)o.remove()}}
 function bind(){ov.addEventListener("click",function(e){e.stopPropagation();/* the host page also acts on [data-tab]: a tap in this window must not switch the page behind it */var el=e.target.closest("[data-act],[data-stat],[data-r],[data-p],[data-board],[data-rounds],[data-more],[data-jump],[data-tab],[data-field]");if(e.target===ov){close();return}if(!el)return;
  var t=stack[stack.length-1],b=document.getElementById("hbp-b");if(b)t.y=b.scrollTop;
@@ -270,4 +271,181 @@ function picker(model,opt){M=model;for(var k in (opt||{}))OPT[k]=opt[k];css();cl
 /* the same default icon for any tag number (null: no number), once the logo and digits have loaded */
 function tagIcon(tag,cb){var n=0;(function go(){if(!brandReady()){if(++n<80)setTimeout(go,150);return}var c=document.createElement("canvas");c.width=c.height=160;drawBrand(c.getContext("2d"),80,80,80,tag==null?"":String(tag));try{cb(c.toDataURL("image/png"))}catch(e){}})()}
 root.HBProfile={openAt:openAt,openRound:openRound,tagIcon:tagIcon,shareLink:shareLink,picker:picker,open:open,close:close,share:share,handle:handle,setModel:function(m){M=m},shareCard:shareCard,avatar:function(k){return avImg(k,false)},syncAvatars:function(scope){return avSync(scope||document)},discURL:discURL};
+})(window);
+/* HBForm: throw form analysis popups (Form tab of the player profile, ?form= links). Data from the free hbnf-share store. */
+/* HBForm: throw form analysis on HBNF. Popups over the current display: throw view (video, skeleton, tip pauses), profile Form section, top tips dashboard, tip slideshow. Data from the free hbnf-share store. */
+(function (root) {
+  var API = root.__SHARE || "https://hbnf-share.azworker.workers.dev";
+  var KEY = "hbnf_share_key", ov = null, stackV = [], live = [];
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function hdr(json) { var k = ls(KEY), h = {}; if (k) h.Authorization = "Bearer " + k; if (json) h["Content-Type"] = "application/json"; return h; }
+  function jf(path, opt) { opt = opt || {}; return fetch(API + path, opt).then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { if (!r.ok) { var e = new Error(b.error || "Request failed"); e.status = r.status; throw e; } return b; }); }); }
+  function fmtDate(d) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ""); if (!m) return d || ""; return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1] + " " + +m[3] + ", " + m[1]; }
+  var CSS = ".hbf{position:fixed;inset:0;z-index:100000;background:rgba(8,5,3,.78);display:flex;align-items:flex-end;justify-content:center;font-family:inherit;-webkit-font-smoothing:antialiased}.hbf *{box-sizing:border-box}" +
+    ".hbf-box{position:relative;width:100%;max-width:760px;height:94%;background:#150d07;color:#f3e7d3;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(243,231,211,.14)}@media(min-width:800px){.hbf{align-items:center}.hbf-box{height:92%;border-radius:22px}}" +
+    ".hbf-top{display:flex;align-items:center;gap:.5em;padding:.8em .9em;border-bottom:1px solid rgba(243,231,211,.12);flex:none}.hbf-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".hbf-b{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.8em .9em 2em;display:flex;flex-direction:column;gap:.8em}" +
+    ".hbf-btn{border:1px solid rgba(243,231,211,.2);background:rgba(243,231,211,.07);color:inherit;border-radius:999px;height:2.4em;padding:0 1em;font:inherit;font-weight:700;font-size:.9em;cursor:pointer;white-space:nowrap}.hbf-btn.on,.hbf-btn.pri{background:#d9a35f;color:#150d07;border-color:transparent}" +
+    ".hbf-pv{position:relative;background:#000;border-radius:12px;overflow:hidden}.hbf-pv canvas{width:100%;height:auto;display:block}.hbf-pv video{display:none}" +
+    ".hbf-tl{position:relative;height:30px}.hbf-tl input{width:100%;margin:0;position:absolute;left:0;top:5px;z-index:1;accent-color:#d9a35f}.hbf-mk{position:absolute;top:0;bottom:0;width:14px;margin-left:-7px;z-index:2;border:0;background:transparent;padding:0}.hbf-mk:after{content:'';position:absolute;left:6px;top:2px;width:2px;height:26px;background:#d9a35f;opacity:.85}" +
+    ".hbf-ctl{display:flex;gap:.4em;align-items:center;flex-wrap:wrap}.hbf-ctl label{font-size:.85em;color:#a89679;display:flex;gap:.3em;align-items:center}" +
+    ".hbf-card{background:#231610;border-radius:14px;padding:.8em .9em;border:1px solid rgba(243,231,211,.08)}.hbf-card h3{margin:0 0 .25em;font-size:1.05em}.hbf-muted{color:#a89679;font-size:.88em}" +
+    ".hbf-tip{display:flex;align-items:center;gap:.7em;padding:.7em .3em;border-bottom:1px solid rgba(243,231,211,.08);background:none;border-left:0;border-right:0;border-top:0;color:inherit;font:inherit;width:100%;text-align:left;cursor:pointer}.hbf-n{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:#b5573a;color:#150d07;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9em}.hbf-tip b{flex:1;min-width:0}.hbf-ct{color:#a89679;font-size:.85em;white-space:nowrap}" +
+    ".hbf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:.6em}.hbf-th{background:#231610;border-radius:12px;overflow:hidden;border:1px solid rgba(243,231,211,.08);cursor:pointer;padding:0;color:inherit;text-align:left;font:inherit}.hbf-th img{width:100%;display:block;aspect-ratio:1200/630;object-fit:cover;background:#000}.hbf-th div{padding:.45em .6em;font-size:.82em}.hbf-badge{color:#a89679;font-size:.78em;text-transform:uppercase;letter-spacing:.04em}" +
+    ".hbf-seg{display:inline-flex;border:1px solid rgba(243,231,211,.2);border-radius:999px;overflow:hidden}.hbf-seg button{border:0;background:transparent;color:#a89679;padding:.55em .9em;font:inherit;font-weight:700;font-size:.85em}.hbf-seg button.on{background:#d9a35f;color:#150d07}" +
+    ".hbf-ss{position:relative}.hbf-cap{position:absolute;left:0;right:0;bottom:0;padding:.6em .8em;background:linear-gradient(transparent,rgba(21,13,7,.92));font-size:.9em}.hbf-cap b{display:block}" +
+    ".hbf-sec{display:flex;align-items:center;justify-content:space-between;gap:.6em}.hbf details summary{cursor:pointer;color:#d9a35f;min-height:2.2em;display:flex;align-items:center}.hbf input.kc{font:inherit;padding:.6em;border-radius:10px;border:1px solid rgba(243,231,211,.2);background:#231610;color:inherit}";
+  function css() { if (document.getElementById("hbf-css")) return; var s = document.createElement("style"); s.id = "hbf-css"; s.textContent = CSS; document.head.appendChild(s); }
+
+  // ---- data
+  function loadBlob(id, tok, kind) {
+    var q = tok ? "?t=" + encodeURIComponent(tok) : "", out = [];
+    function next(i) { return fetch(API + "/api/throw/" + id + "/blob/" + kind + "/" + i + q, { headers: hdr() }).then(function (r) { if (!r.ok) { if (i === 0) throw new Error("Not available"); return null; } return r.text(); }).then(function (t) { if (t == null) return out; out.push(t); return next(i + 1); }); }
+    return next(0).then(function (parts) { var bytes = []; parts.forEach(function (p) { var bin = atob(p), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); bytes.push(u); }); return bytes; });
+  }
+  var LM = {}, CLIP = {};
+  function getLm(id, tok, n) { var k = id; if (!LM[k]) LM[k] = loadBlob(id, tok, "lm").then(function (b) { var u = b[0], dv = new DataView(u.buffer, u.byteOffset, u.byteLength), x = new Float32Array(n * 33), y = new Float32Array(n * 33), q = new Float32Array(n * 33); for (var i = 0; i < n * 33; i++) { var v = dv.getUint32(i * 4); q[i] = (v >>> 28) / 2; x[i] = ((v >>> 14) & 16383) / 16383; y[i] = (v & 16383) / 16383; } return { x: x, y: y, q: q }; }); return LM[k]; }
+  function getClip(id, tok, mime) { if (!CLIP[id]) CLIP[id] = loadBlob(id, tok, "hd").then(function (b) { return URL.createObjectURL(new Blob(b, { type: mime || "video/mp4" })); }); return CLIP[id]; }
+
+  // ---- skeleton
+  function drawSk(x, W, H, sm, i) {
+    function g(k) { var o = i * 33 + k, q = sm.q[o]; return q > 0 ? [sm.x[o] * W, sm.y[o] * H, q] : null; }
+    function ln(a, b, col, w) { if (a && b) { x.globalAlpha = a[2] < 1 || b[2] < 1 ? 0.4 : 1; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineWidth = w; x.strokeStyle = col; x.lineCap = "round"; x.stroke(); x.globalAlpha = 1; } }
+    function dot(p, col) { if (!p) return; x.beginPath(); x.arc(p[0], p[1], W / 110, 0, 7); if (p[2] < 1) { x.lineWidth = 2; x.strokeStyle = col; x.stroke(); } else { x.fillStyle = col; x.fill(); } }
+    var w = Math.max(2, W / 200);
+    [[11, 12], [23, 24], [11, 23], [12, 24], [11, 13], [13, 15], [12, 14], [14, 16], [23, 25], [25, 27], [24, 26], [26, 28]].forEach(function (p) { ln(g(p[0]), g(p[1]), "#d9a35f", w); });
+    [0, 15, 16, 27, 28].forEach(function (k) { dot(g(k), k === 0 ? "#e3c27a" : k > 20 ? "#c79a8a" : "#8a9a6b"); });
+  }
+
+  // ---- shell
+  function shell(title, body, back) { css(); return '<div class="hbf-top">' + (back ? '<button class="hbf-btn" data-a="back">\u2039 Back</button>' : "") + "<b>" + esc(title) + '</b><button class="hbf-btn" data-a="close" aria-label="Close">Close</button></div><div class="hbf-b" id="hbf-b">' + body + "</div>"; }
+  function mount(title, body, back, bind) {
+    css(); if (!ov) { ov = document.createElement("div"); ov.className = "hbf"; ov.innerHTML = '<div class="hbf-box" role="dialog" aria-modal="true"></div>'; document.body.appendChild(ov); document.documentElement.style.overflow = "hidden"; ov.addEventListener("click", function (e) { if (e.target === ov) close(); var b = e.target.closest && e.target.closest("[data-a]"); if (!b) return; var a = b.getAttribute("data-a"); if (a === "close") close(); else if (a === "back") back_(); }); }
+    stopLive(); ov.firstChild.innerHTML = shell(title, body, back); if (bind) bind(ov.firstChild);
+  }
+  function stopLive() { live.forEach(function (f) { try { f(); } catch (e) {} }); live = []; }
+  function close() { stopLive(); if (ov) { ov.remove(); ov = null; document.documentElement.style.overflow = ""; } stackV = []; }
+  function push(fn) { stackV.push(fn); fn(); }
+  function back_() { stackV.pop(); var f = stackV[stackV.length - 1]; if (f) f(); else close(); }
+
+  // ---- throw view
+  function openThrow(id, tok, jumpTip) {
+    css(); push(function () { mount("Loading", '<div class="hbf-muted">Loading\u2026</div>', stackV.length > 1); });
+    jf("/api/throw/" + id + (tok ? "?t=" + encodeURIComponent(tok) : ""), { headers: hdr() }).then(function (t) { stackV[stackV.length - 1] = function () { throwView(t, tok, jumpTip); }; stackV[stackV.length - 1](); }).catch(function () { mount("Throw", '<div class="hbf-card">This throw is not available.</div>', stackV.length > 1); });
+  }
+  function throwView(t, tok, jumpTip) {
+    var s = t.summary || {}, c = s.clip || {}, tips = s.tips || [], own = !!t.link_token, nfr = c.nf || 1, lmfps = c.lmfps || 30;
+    var body = '<div class="hbf-pv"><canvas id="hbf-cv"></canvas><video id="hbf-v" playsinline muted preload="auto"></video></div><div class="hbf-tl" id="hbf-tl"><input type="range" id="hbf-sk" min="0" max="1000" value="0" aria-label="Position"></div>' +
+      '<div class="hbf-ctl"><button class="hbf-btn pri" id="hbf-pl">Play</button><button class="hbf-btn" data-r="0.25">0.25x</button><button class="hbf-btn on" data-r="0.5">0.5x</button><button class="hbf-btn" data-r="1">1x</button><label><input type="checkbox" id="hbf-st" checked> Pause at each tip</label></div><div class="hbf-card" id="hbf-pop"></div>' +
+      '<div class="hbf-sec"><b>' + (tips.length > 1 ? tips.length + " tips, most important first" : tips.length ? "1 tip" : "No tips") + "</b></div><div>" + tips.map(function (x, i) { return '<button class="hbf-tip" data-i="' + i + '"><span class="hbf-n">' + x.rank + "</span><b>" + esc(x.title) + '</b><span class="hbf-ct">Watch</span></button>'; }).join("") + "</div>" +
+      (s.good && s.good.length ? '<div class="hbf-muted">In range: ' + esc(s.good.join(", ")) + "</div>" : "") + (own ? ownBar(t) : "");
+    mount((s.name || "Player") + " \u00b7 " + fmtDate(t.date), body, stackV.length > 1, function (box) {
+      var cv = box.querySelector("#hbf-cv"), v = box.querySelector("#hbf-v"), sk = box.querySelector("#hbf-sk"), tl = box.querySelector("#hbf-tl"), pop = box.querySelector("#hbf-pop"), pl = box.querySelector("#hbf-pl"), stop = box.querySelector("#hbf-st");
+      var sm = null, act = -1, rate = 0.5, dur = c.dur || 5, stopped = {}, ctx = cv.getContext("2d"), raf = 0, off = false;
+      cv.width = c.w || 1280; cv.height = c.h || 720; live.push(function () { off = true; cancelAnimationFrame(raf); try { v.pause(); } catch (e) {} });
+      tips.forEach(function (x, i) { var b = document.createElement("button"); b.className = "hbf-mk"; b.style.left = Math.max(0, Math.min(100, (x.t / dur) * 100)) + "%"; b.setAttribute("aria-label", x.title); b.onclick = function () { seek(x.t - 0.4); setAct(i); }; tl.appendChild(b); });
+      function setAct(i) { act = i; var x = tips[i]; if (!x) { pop.innerHTML = '<div class="hbf-muted">Press play</div>'; return; } pop.innerHTML = '<span class="hbf-badge">' + esc(x.when) + " \u00b7 tip " + (i + 1) + " of " + tips.length + "</span><h3>" + esc(x.title) + "</h3><div>" + esc(x.fix) + '</div><details><summary>How to fix it and why</summary><div class="hbf-muted" style="margin:.4em 0">Practice: ' + esc(x.drill) + "</div><div class=\"hbf-muted\">" + esc(x.effect) + '</div></details><button class="hbf-btn" data-tip="' + i + '" style="margin-top:.5em">All my clips with this tip</button>'; pop.querySelector("[data-tip]").onclick = function () { openTip(x.k, t); }; }
+      function seek(tm) { v.currentTime = Math.max(0, Math.min(dur, tm)); draw(); }
+      function frameIdx() { return Math.max(0, Math.min(nfr - 1, Math.round(v.currentTime * lmfps))); }
+      function draw() { if (v.readyState >= 2) ctx.drawImage(v, 0, 0, cv.width, cv.height); if (sm) drawSk(ctx, cv.width, cv.height, sm, frameIdx()); sk.value = Math.round((v.currentTime / dur) * 1000); }
+      function loop() { if (off) return; draw(); if (!v.paused) { var tm = v.currentTime; for (var i = 0; i < tips.length; i++) if (tm >= tips[i].t - 0.15 && tm <= tips[i].t + 0.6) { if (act !== i) setAct(i); if (stop.checked && !stopped[i] && tm >= tips[i].t) { stopped[i] = 1; v.pause(); pl.textContent = "Continue"; } break; } if (v.ended || tm >= dur - 0.02) { v.pause(); pl.textContent = "Play"; } } raf = requestAnimationFrame(loop); }
+      pl.onclick = function () { if (v.paused) { if (v.ended || v.currentTime >= dur - 0.05) { v.currentTime = 0; stopped = {}; } v.playbackRate = rate; v.play(); pl.textContent = "Pause"; } else { v.pause(); pl.textContent = "Play"; } };
+      box.querySelectorAll("[data-r]").forEach(function (b) { b.onclick = function () { rate = +b.getAttribute("data-r"); v.playbackRate = rate; box.querySelectorAll("[data-r]").forEach(function (x) { x.classList.toggle("on", x === b); }); }; });
+      sk.oninput = function () { v.pause(); pl.textContent = "Play"; v.currentTime = (sk.value / 1000) * dur; stopped = {}; draw(); var best = -1; tips.forEach(function (x, i) { if (Math.abs(x.t - v.currentTime) < 0.5) best = i; }); if (best >= 0) setAct(best); };
+      box.querySelectorAll(".hbf-tip").forEach(function (b) { b.onclick = function () { var i = +b.getAttribute("data-i"); seek(tips[i].t - 0.5); setAct(i); box.querySelector(".hbf-pv").scrollIntoView({ block: "nearest" }); }; });
+      setAct(-1); if (tips[0]) setAct(0);
+      bindOwn(box, t);
+      v.onseeked = draw;
+      Promise.all([getLm(t.id, tok, nfr), getClip(t.id, tok, c.mime)]).then(function (r) { if (off) return; sm = r[0]; v.src = r[1]; v.onloadeddata = function () { seek(jumpTip != null && tips[jumpTip] ? tips[jumpTip].t - 0.5 : 0); if (jumpTip != null) setAct(jumpTip); }; v.load(); loop(); }).catch(function () { pop.innerHTML = '<div class="hbf-muted">Video not available</div>'; });
+    });
+  }
+  function ownBar(t) {
+    return '<div class="hbf-card"><div class="hbf-sec"><span class="hbf-seg" id="hbf-vis">' + ["private", "link", "public"].map(function (x) { return '<button data-v="' + x + '" class="' + (t.vis === x ? "on" : "") + '">' + x[0].toUpperCase() + x.slice(1) + "</button>"; }).join("") + '</span><button class="hbf-btn" id="hbf-lk">Send link</button></div><div class="hbf-muted" id="hbf-os" style="margin-top:.4em"></div><button class="hbf-btn" id="hbf-del" style="margin-top:.5em">Delete this throw</button></div>';
+  }
+  function bindOwn(box, t) {
+    var vis = box.querySelector("#hbf-vis"); if (!vis) return; var st = box.querySelector("#hbf-os");
+    vis.querySelectorAll("button").forEach(function (b) { b.onclick = function () { jf("/api/throw/" + t.id + "/vis", { method: "POST", headers: hdr(1), body: JSON.stringify({ vis: b.getAttribute("data-v") }) }).then(function () { t.vis = b.getAttribute("data-v"); vis.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); st.textContent = t.vis === "public" ? "Public on the profile" : t.vis === "link" ? "Anyone with the link can watch" : "Only you"; }).catch(function (e) { st.textContent = e.message; }); }; });
+    box.querySelector("#hbf-lk").onclick = function () { var u = API + "/t/" + t.id + "?t=" + t.link_token; if (navigator.share) navigator.share({ url: u, title: (t.summary && t.summary.headline) || "Throw" }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { st.textContent = "Link copied"; }); };
+    box.querySelector("#hbf-del").onclick = function () { if (!confirm("Delete this throw from the shared store? The original stays on your phone.")) return; jf("/api/throw/" + t.id, { method: "DELETE", headers: hdr() }).then(back_).catch(function (e) { st.textContent = e.message; }); };
+  }
+
+  // ---- tips: aggregate, dashboard, slideshow
+  function aggregate(list) {
+    var m = {}; list.forEach(function (t) { var s = t.summary || {}; (s.tips || []).forEach(function (x) { var e = m[x.k] || (m[x.k] = { k: x.k, title: x.title, fix: x.fix, drill: x.drill, effect: x.effect, n: 0, score: 0, items: [], last: "" }); e.n++; e.score += 1 / x.rank; e.items.push({ t: t, tip: x }); if ((t.date || "") >= e.last) { e.last = t.date || ""; e.title = x.title; e.fix = x.fix; e.drill = x.drill; e.effect = x.effect; } }); });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.score - a.score || b.n - a.n; });
+  }
+  var CUR = null; // last list shown, for slideshow
+  function dashboardHtml(list, head) {
+    var ag = aggregate(list), n = list.length; CUR = list;
+    if (!ag.length) return '<div class="hbf-muted">No tips yet</div>';
+    return '<div class="hbf-sec"><b>' + esc(head || "Top tips") + '</b><span class="hbf-ct">' + n + (n === 1 ? " throw" : " throws") + "</span></div><div>" + ag.slice(0, 5).map(function (e, i) { return '<button class="hbf-tip" data-tk="' + esc(e.k) + '"><span class="hbf-n">' + (i + 1) + "</span><b>" + esc(e.title) + '</b><span class="hbf-ct">' + e.n + " of " + n + "</span></button>"; }).join("") + "</div>";
+  }
+  function openTip(k, one) {
+    var list = one && one.id ? (CUR && CUR.some(function (x) { return x.id === one.id; }) ? CUR : [one]) : CUR || [], e = aggregate(list).filter(function (x) { return x.k === k; })[0];
+    if (!e) return;
+    push(function () { tipView(e, list); });
+  }
+  function tipView(e, list) {
+    var items = e.items.slice().sort(function (a, b) { return (b.t.date || "").localeCompare(a.t.date || ""); }).slice(0, 8);
+    var body = '<div class="hbf-pv hbf-ss"><canvas id="hbf-cv"></canvas><video id="hbf-v" playsinline muted preload="auto"></video><div class="hbf-cap" id="hbf-cap"></div></div><div class="hbf-ctl"><button class="hbf-btn" id="hbf-pv0">\u2039</button><button class="hbf-btn pri" id="hbf-pp">Pause</button><button class="hbf-btn" id="hbf-nx">\u203a</button><span class="hbf-muted" id="hbf-no"></span></div>' +
+      '<div class="hbf-card"><h3>' + esc(e.title) + '</h3><div>' + esc(e.fix) + '</div><details><summary>How to fix it and why</summary><div class="hbf-muted" style="margin:.4em 0">Practice: ' + esc(e.drill) + '</div><div class="hbf-muted">' + esc(e.effect) + '</div></details></div><div class="hbf-muted">Seen in ' + e.n + (e.n === 1 ? " throw" : " throws") + ". Tap the video to open that throw.</div>";
+    mount("Tip", body, true, function (box) {
+      var cv = box.querySelector("#hbf-cv"), v = box.querySelector("#hbf-v"), cap = box.querySelector("#hbf-cap"), no = box.querySelector("#hbf-no"), pp = box.querySelector("#hbf-pp"), ctx = cv.getContext("2d"), i = 0, off = false, raf = 0, sm = null, cur = null, tok = function (t) { return t.vis === "link" ? t.link_token : null; };
+      live.push(function () { off = true; cancelAnimationFrame(raf); try { v.pause(); } catch (x) {} });
+      function go(n) {
+        i = (n + items.length) % items.length; cur = items[i]; var t = cur.t, s = t.summary || {}, c = s.clip || {}; cv.width = c.w || 1280; cv.height = c.h || 720; no.textContent = (i + 1) + " of " + items.length; cap.innerHTML = "<b>" + esc(s.name || "") + "</b>" + esc(fmtDate(t.date)); sm = null;
+        Promise.all([getLm(t.id, tok(t), c.nf || 1), getClip(t.id, tok(t), c.mime)]).then(function (r) { if (off || cur !== items[i]) return; sm = r[0]; v.src = r[1]; v.onloadeddata = function () { v.currentTime = Math.max(0, cur.tip.t - 1.0); v.playbackRate = 0.5; v.play(); }; v.load(); }).catch(function () { if (!off) go(i + 1); });
+      }
+      function loop() { if (off) return; if (cur) { var c = (cur.t.summary || {}).clip || {}, lf = c.lmfps || 30; if (v.readyState >= 2) ctx.drawImage(v, 0, 0, cv.width, cv.height); if (sm) drawSk(ctx, cv.width, cv.height, sm, Math.max(0, Math.min((c.nf || 1) - 1, Math.round(v.currentTime * lf)))); if (!v.paused && v.currentTime >= cur.tip.t + 1.2) go(i + 1); } raf = requestAnimationFrame(loop); }
+      box.querySelector("#hbf-nx").onclick = function () { go(i + 1); }; box.querySelector("#hbf-pv0").onclick = function () { go(i - 1); };
+      pp.onclick = function () { if (v.paused) { v.play(); pp.textContent = "Pause"; } else { v.pause(); pp.textContent = "Play"; } };
+      cv.onclick = function () { var t = cur.t, k = cur.tip.k; push(function () { throwView(t, tok(t), (t.summary.tips || []).findIndex(function (x) { return x.k === k; })); }); };
+      go(0); loop();
+    });
+  }
+
+  // ---- profile Form section (for the player profile popup) and key entry
+  function keyForm(done) { return '<div class="hbf-card"><div class="hbf-muted" style="margin-bottom:.4em">Access code</div><div class="hbf-ctl"><input class="kc" id="hbf-kc" autocapitalize="off" autocorrect="off" size="20"><button class="hbf-btn pri" id="hbf-kb">Enter</button></div><div class="hbf-muted" id="hbf-ke"></div></div>'; }
+  function thumbs(list, own) {
+    if (!list.length) return '<div class="hbf-muted">No throws yet</div>';
+    return '<div class="hbf-grid">' + list.map(function (t) { var s = t.summary || {}, tk = t.vis === "link" || own ? "&t=" + encodeURIComponent(t.link_token || "") : ""; return '<button class="hbf-th" data-id="' + t.id + '" data-tok="' + esc(t.link_token || "") + '"><img alt="" loading="lazy" src="' + API + "/api/throw/" + t.id + "/blob/card/0.png?x=1" + (t.vis === "link" && t.link_token ? "&t=" + t.link_token : "") + '"><div><b>' + esc(s.headline || "Throw") + '</b><br><span class="hbf-muted">' + esc(fmtDate(t.date)) + (own ? " \u00b7 " + t.vis : "") + "</span></div></button>"; }).join("") + "</div>";
+  }
+  function bindList(box, list) {
+    box.querySelectorAll(".hbf-th").forEach(function (b) { b.onclick = function () { openThrow(b.getAttribute("data-id"), b.getAttribute("data-tok") || null); }; });
+    box.querySelectorAll("[data-tk]").forEach(function (b) { b.onclick = function () { CUR = list; openTip(b.getAttribute("data-tk")); }; });
+  }
+  // Renders the Form section into host element for a player name. Own view (all throws) when an access code for this person is present.
+  function section(host, name) {
+    css(); host.innerHTML = '<div class="hbf-muted">Loading\u2026</div>';
+    var key = ls(KEY), own = Promise.resolve(null);
+    if (key) own = jf("/api/mine", { headers: hdr() }).then(function (m) { return m.person.name.toLowerCase().replace(/\s+/g, " ") === String(name).toLowerCase().replace(/\s+/g, " ") ? m : null; }).catch(function () { return null; });
+    own.then(function (m) {
+      if (m) return { list: m.throws, own: true };
+      return jf("/api/profile/" + encodeURIComponent(name)).then(function (p) { return { list: p.throws, own: false }; }).catch(function () { return { list: [], own: false }; });
+    }).then(function (r) {
+      if (!r.list.length && !r.own) { host.innerHTML = ""; host.style.display = "none"; return; }
+      host.style.display = ""; host.innerHTML = '<div class="hbf-sec"><b>Form</b></div>' + dashboardHtml(r.list, r.own ? "Top tips across all your throws" : "Top tips") + '<div style="height:.6em"></div>' + thumbs(r.list, r.own) + (!r.own && !key ? '<details><summary>My access code</summary>' + keyForm() + "</details>" : "");
+      bindList(host, r.list); bindKey(host, function () { section(host, name); });
+    });
+  }
+  function bindKey(host, done) { var b = host.querySelector("#hbf-kb"); if (!b) return; b.onclick = function () { var v = host.querySelector("#hbf-kc").value.trim(); if (!v) return; ls(KEY, v); jf("/api/mine", { headers: hdr() }).then(function () { done(); }).catch(function () { ls(KEY, null); host.querySelector("#hbf-ke").textContent = "Code not recognized"; }); }; }
+  // Open from a link: ?form=<id>&t=<token>
+  function fromUrl() { var m = /[?&]form=([a-f0-9]{32})/.exec(location.search); if (!m) return false; var t = /[?&]t=([a-f0-9]+)/.exec(location.search); openThrow(m[1], t ? t[1] : null); return true; }
+  function norm(n) { return String(n || "").trim().toLowerCase().replace(/\s+/g, " "); }
+  var PROBE = {};
+  function has(name) { return PROBE[norm(name)] === true; }
+  function probe(name, cb) {
+    var k = norm(name); if (k in PROBE) return; PROBE[k] = false;
+    (ls(KEY) ? jf("/api/mine", { headers: hdr() }).then(function (m) { return norm(m.person.name) === k ? true : null; }).catch(function () { return null; }) : Promise.resolve(null))
+      .then(function (own) { return own ? true : jf("/api/profile/" + encodeURIComponent(name)).then(function (p) { return p.throws.length > 0; }).catch(function () { return false; }); })
+      .then(function (v) { if (v) { PROBE[k] = true; if (cb) cb(); } });
+  }
+  function openMine() {
+    if (!ls(KEY)) return;
+    jf("/api/mine", { headers: hdr() }).then(function (m) { push(function () { mount(m.person.name, '<div id="hbf-host"></div>', false, function (box) { section(box.querySelector("#hbf-host"), m.person.name); }); }); }).catch(function () { ls(KEY, null); });
+  }
+  function keyFromHash() { var m = /[#&]fk=([a-f0-9]{16,64})/.exec(location.hash); if (!m) return false; ls(KEY, m[1]); try { history.replaceState(null, "", location.pathname + location.search + location.hash.replace(/[#&]fk=[a-f0-9]+/, "")); } catch (e) {} openMine(); return true; }
+  root.HBForm = { open: openThrow, section: section, fromUrl: function () { return keyFromHash() || fromUrl(); }, close: close, aggregate: aggregate, has: has, probe: probe, mine: openMine, setKey: function (k) { ls(KEY, k); } };
+  if (document.readyState !== "loading") setTimeout(root.HBForm.fromUrl, 0); else document.addEventListener("DOMContentLoaded", function () { root.HBForm.fromUrl(); });
 })(window);

@@ -100,3 +100,4 @@ Canonical current state. Historical detail remains in dated LEDGER_ARCHIVE files
 - 2026-12-31 throw: phone page v7 measures (see throw-analysis/V7_MEASURES_20261231.md); expert-range checks, not a coach classifier.
 - 2026-12-31 throw: page versions v7 to v21 (measures, hand setting, coach clips, phone frame reading, auto reload, slow-motion message) are recorded one by one in PROJECT_MEMORY/throw-analysis/ (V7_MEASURES ... V21 files and WHERE_THINGS_ARE.md).
 - 2027-01-01 throw: v21 steady skeleton (smoothed, left/right fixed, unseen joints hidden) and chapter-style tip player (see throw-analysis/V21_STEADY_PLAYER_20270101.md).
+- 2027-01-01 throw+hbnf: v22 share UI and HBNF Form tab live when this line is merged; free share store worker hbnf-share (D1). Proposals only (see throw-analysis/V22_FORM_SHARE_20270101.md).
