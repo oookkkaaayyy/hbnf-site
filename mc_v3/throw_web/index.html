@@ -24,13 +24,21 @@ select,input[type=text]{font-size:16px;padding:9px;border-radius:8px;border:1px 
 a{color:#d9a35f}.clip{margin:6px 0;padding:6px;background:#1b110b;border-radius:8px}
 .tag{font-size:11px;color:#a89679;text-transform:uppercase;letter-spacing:.04em}
 .pv{position:relative;background:#000;border-radius:10px;overflow:hidden;margin:8px 0}.pv canvas{width:100%;height:auto;display:block}.pop .hint{color:#a89679}.pop .pi{margin:6px 0}.pop .btn{margin-top:6px}.tl{position:relative;padding-top:22px;margin:4px 0 6px}.tl .mk{position:absolute;left:11px;right:11px;top:0;height:22px}.tl .mkb{position:absolute;transform:translateX(-50%);width:12px;height:22px;border:0;background:transparent;padding:0}.tl .mkb:after{content:"";display:block;margin:0 auto;width:4px;height:16px;border-radius:2px;background:#d9a35f;opacity:.55}.tl .mkb.on:after{opacity:1;background:#e8b978;width:6px}.pop{background:#1b110b;border:1px solid #3a2619;border-radius:12px;padding:12px;margin:8px 0}.pop.on{border-color:#d9a35f}.pop .hint{color:#a89679}.pg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.pg .nv{display:flex;gap:6px}.pg button{background:#3a2619;color:#fff;border:0;border-radius:8px;width:38px;height:34px;font-size:18px}.hd{font-size:17px;font-weight:700;margin:2px 0 4px}.fx{font-size:15px;margin:2px 0 8px}details.more{margin:6px 0;border-top:1px solid #2e1e14;padding-top:6px}details.more summary{color:#d9a35f;font-size:14px;padding:6px 0;list-style:none}details.more summary::-webkit-details-marker{display:none}.tip{display:flex;gap:8px;align-items:center;padding:10px 4px;border-top:1px solid #2e1e14}.tip:first-child{border-top:0}.tip b{flex:1;font-weight:600}.tip .small{white-space:nowrap}.sk{width:100%;margin:0}.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}button.btn.sm{padding:9px 12px;font-size:14px}button.btn.on{background:#b5573a}.sharebar{margin:12px 0 0;padding:10px;background:#1b110b;border-radius:10px}.sharebar .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.sharebar select,.sharebar input{font-size:15px;padding:8px}.seg{display:flex;border:1px solid #3a2619;border-radius:10px;overflow:hidden}.seg button{border:0;background:#231610;color:#a89679;padding:10px 14px;font:700 14px Cabin,system-ui}.seg button.on{background:#d9a35f;color:#150d07}.ss{font-size:13px;color:#a89679}.ss.bad{color:#e3c27a}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#231610;border:1px solid #3a2619;color:#f3e7d3;border-radius:12px;padding:12px 14px;z-index:50;display:none;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.5)}#toast.on{display:block}#toast.bad{border-color:#b5573a}
+input[type=checkbox]{accent-color:#d9a35f}
+.gd{margin:6px 0 8px}.gd .tag{margin-bottom:4px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.seg2{display:inline-flex;border:1px solid #3a2619;border-radius:999px;overflow:hidden}.seg2 button{border:0;background:transparent;color:#a89679;padding:10px 12px;font:inherit;font-weight:700;font-size:13px}.seg2 button.on{background:#3a2619;color:#d9a35f}
+button.tip{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #3a2619;border-radius:0;color:inherit;font:inherit;padding:11px 4px;margin:0}button.tip b{flex:1;font-weight:600}button.tip .go{color:#a89679;font-size:12px}button.tip.on{background:rgba(217,163,95,.1)}
+.more2 summary{color:#d9a35f;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.hl{font-weight:700;margin:.4em 0 .2em;line-height:1.35}.rep{font-size:.78em;opacity:.75;margin-left:.5em;white-space:nowrap}
 </style><style id="icss"></style></head><body>
 <h1>Throw check</h1>
 <div class="row"><span class="small">Thrower</span><br><select id="thrower"></select> <input id="newname" type="text" placeholder="New name" size="12"> <button class="btn alt" id="addth" style="padding:9px 12px">Add</button> <select id="hand" title="Throwing hand"><option value="auto">Hand: auto</option><option value="right">Right-handed</option><option value="left">Left-handed</option></select></div>
 <div class="btns"><label class="btn">Record a throw<input id="cam" type="file" accept="video/*" capture="environment"></label>
 <label class="btn alt">Pick a video<input id="lib" type="file" accept="video/*"></label></div>
 <div id="st">Ready.</div><div id="ver">Checking offline copy...</div>
-<div id="pend"></div><div id="out"></div>
+<div id="pend"></div><div id="out"></div><div id="toast" role="status"></div>
 <video id="v" playsinline webkit-playsinline muted preload="auto" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none"></video><canvas id="c" style="display:none"></canvas>
 <script type="module">
 import { PoseLandmarker, FilesetResolver } from "./vendor/vision_bundle.mjs";
@@ -38,7 +46,7 @@ import { eventsFrom } from "./analyzer.mjs";
 import { smoothLm } from "./smooth.mjs";
 import { getKey, setKey, mine, people, setVis, linkFor, buildSummary, encodeLm, recordClip, canRecord, drawCard, uploadThrow } from "./share.mjs";
 import { buildFeedback } from "./feedback.mjs";
-import { getToken, uploadPackage, qAdd, qAll, qDel, flush } from "./drive.mjs";
+import { getToken, warm, uploadPackage, qAdd, qAll, qDel, flush } from "./drive.mjs";
 const RULES = {
   arm_ext_torso_v4: { p10: 0.365, p90: 1.039 }, peak_wrist_speed_v4: { p10: 9.81, p90: 35.33 }, release_after_peak_s_v4: { p10: -0.033, p90: 0.3 },
   head_off: { p10: -0.43, p90: 0.30 }, head_drift: { p10: -0.14, p90: 0.52 }, reach_amp: { p10: 0.62, p90: 1.00 },
@@ -52,7 +60,8 @@ const FPS = 30, MAXS = 20;
 const TIMEKEYS = ["peak_wrist_speed_v4", "release_after_peak_s_v4", "hip_speed_v3", "runup_speed", "elbow_win_deg_v3", "hip_open_deg_v3", "shoulder_open_deg_v3", "wrist_fwd_v3", "ft_wrist_h", "ft_wrist_cross", "plant_fwd_v3"];
 const RULES_POS = Object.fromEntries(Object.entries(RULES).filter(([k]) => !TIMEKEYS.includes(k)));
 const $ = (id) => document.getElementById(id);
-const st = (t) => ($("st").textContent = t);
+let TT = 0; const toast = (t, bad) => { const e = $("toast"); if (!e) return; if (!t) { e.className = ""; return; } e.textContent = t; e.className = "on" + (bad ? " bad" : ""); clearTimeout(TT); if (!bad && /^(Done|Saved|Video|Link|Only|Public|Anyone)/.test(t)) TT = setTimeout(() => { e.className = ""; }, 5000); e.onclick = () => { e.className = ""; }; };
+const st = (t) => { $("st").textContent = t; toast(t, /^(Failed|Not )/.test(t)); };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let CUES = {}; try { CUES = await (await fetch("./cues.json")).json(); } catch (e) {}
 // thrower list
@@ -139,16 +148,19 @@ function itemHtml(it, img, live) {
 }
 const summaryHtml = (th) => '<ol class="sum">' + th.fb.items.map((it) => '<li><span class="num">' + it.rank + "</span>" + esc(it.title) + "</li>").join("") + "</ol>";
 const workingHtml = (th) => (th.fb.working.length ? '<h2>What is already good</h2><div class="goodlist ok">' + th.fb.working.map((w) => "<span>&#10003; " + esc(w.label) + "</span>").join("") + "</div>" : "");
+const goodTop = (th) => (th.fb.working.length ? '<div class="gd"><div class="tag">Already good</div><div class="goodlist ok">' + th.fb.working.map((w) => "<span>&#10003; " + esc(w.label) + "</span>").join("") + "</div></div>" : "");
+const headHtml = (th) => { const it = th.fb.items[0]; if (!it) return ""; const aff = String(it.effect || "").split(":")[0].toLowerCase();
+  return '<div class="hl">' + (it.fine_tune ? "Every check is inside the coach range. Best next gain: " : "Biggest gain: ") + esc(it.title.replace(/^Fine-tune: /i, "")) + (aff ? " (affects " + esc(aff) + ")" : "") + (it.rep > 1 ? ". Showed up in " + it.rep + " of " + it.repN + " throws" : "") + ".</div>"; };
 function throwHtml(th, idx) {
   const n = th.fb.items.length;
-  let h = '<div class="card throw" data-i="' + idx + '"><div class="tag">Throw ' + (idx + 1) + " at " + th.t.toFixed(1) + " s, " + th.side + " arm</div>";
+  let h = '<div class="card throw" data-i="' + idx + '"><div class="tag">Throw ' + (idx + 1) + " at " + th.t.toFixed(1) + " s, " + th.side + " arm</div>" + headHtml(th) + goodTop(th);
   h += '<div class="pv"><canvas></canvas></div>';
   h += '<div class="tl"><div class="mk"></div><input type="range" class="sk" min="0" max="1000" value="0"></div>';
-  h += '<div class="ctl"><button class="btn sm play">Play</button> <button class="btn alt sm rt" data-r="0.25">0.25x</button><button class="btn sm rt on" data-r="0.5">0.5x</button><button class="btn alt sm rt" data-r="1">1x</button> <label class="small"><input type="checkbox" class="stop" checked> Pause at each tip</label></div>';
+  h += '<div class="ctl"><button class="btn sm play">Play</button><span class="seg2"><button class="rt" data-r="0.25">0.25x</button><button class="rt on" data-r="0.5">0.5x</button><button class="rt" data-r="1">1x</button></span><label class="small"><input type="checkbox" class="stop" checked> Pause at each tip</label></div>';
   h += '<div class="pop"></div>';
   h += "<h2>" + (n > 1 ? "Your " + n + " tips, most important first" : "Your tip") + "</h2>";
-  for (const it of th.fb.items) h += '<div class="tip" data-rank="' + it.rank + '"><span class="num">' + it.rank + "</span><b>" + esc(it.title) + '</b><button class="btn alt sm jump" data-rank="' + it.rank + '">Watch</button></div>';
-  return h + workingHtml(th) + "</div>";
+  for (const it of th.fb.items) h += '<button class="tip jump" data-rank="' + it.rank + '"><span class="num">' + it.rank + "</span><b>" + esc(it.title) + '</b>' + (it.rep > 1 ? '<span class="rep">' + it.rep + " of " + it.repN + " throws</span>" : "") + '<span class="go">&#9654;</span></button>';
+  return h + "</div>";
 }
 const drawFrame = (x, c, url) => new Promise((r) => { if (!url) return r(); const im = new Image(); im.onload = () => { x.drawImage(im, 0, 0, c.width, c.height); r(); }; im.onerror = () => r(); im.src = url; });
 function mount(box, th) {
@@ -167,7 +179,7 @@ function mount(box, th) {
   // the chapter that matches the playhead: the last one already reached, else the first one coming up
   const follow = () => { const t = tnow(); let k = 0; gs.forEach((g, i) => { if (t >= g.t - 0.05) k = i; }); if (k !== act) setAct(k); };
   const setAct = (k, withCont) => {
-    act = k; const g = gs[k]; ticks.forEach((b, i) => b.classList.toggle("on", i === k)); pop.className = "pop on";
+    act = k; const g = gs[k]; ticks.forEach((b, i) => b.classList.toggle("on", i === k)); pop.className = "pop on"; box.querySelectorAll(".tip").forEach((q) => q.classList.toggle("on", g.items.some((it) => it.rank === +q.dataset.rank)));
     pop.innerHTML = '<div class="pg"><span class="tag">' + esc(g.lab) + " &middot; " + (k + 1) + " of " + gs.length + '</span><span class="nv"><button class="pv0" aria-label="Previous tip">&#8249;</button><button class="nx0" aria-label="Next tip">&#8250;</button></span></div>' +
       g.items.map((it) => '<div class="hd">' + esc(it.title) + '</div><div class="fx">' + esc(it.fix) + '</div><details class="more"><summary>How to fix it and why</summary>' + itemBody(it, true) + "</details>").join("") + (withCont ? '<button class="btn sm cont">Continue</button>' : "");
     pop.querySelector(".pv0").addEventListener("click", () => toTip(gs[(act + gs.length - 1) % gs.length]));
@@ -211,19 +223,21 @@ async function loadMe() { if (!getKey()) return null; try { ME = await mine(); P
 function shareBar(bx, th, file, stamp) {
   const d = document.createElement("div"); d.className = "sharebar"; bx.appendChild(d);
   let rec = null;
-  const say = (t, bad) => { const e = d.querySelector(".ss"); if (e) { e.textContent = t; e.className = "ss" + (bad ? " bad" : ""); } };
+  const say = (t, bad) => { const e = d.querySelector(".ss"); if (e) { e.textContent = t; e.className = "ss" + (bad ? " bad" : ""); } toast(t, bad); };
+  const MORE = '<details class="more2"><summary>More options</summary><div class="r"><button class="btn alt sm fbv">Save video with feedback</button></div><div class="r"><button class="btn alt sm gdv">Save to Google Drive</button></div><div class="r"><button class="btn alt sm dlr">Download report</button></div></details>';
+  const bindMore = () => { const f = d.querySelector(".fbv"); if (f) f.onclick = feedbackVideo; const g = d.querySelector(".gdv"); if (g) g.onclick = savePkg; const r = d.querySelector(".dlr"); if (r) r.onclick = dlReport; const m = d.querySelector(".more2"); if (m) m.addEventListener("toggle", () => { if (m.open) warm(); }); };
   const paint = async () => {
-    if (!getKey()) { d.innerHTML = '<div class="r"><input class="kc" type="text" placeholder="Access code" autocapitalize="off" autocorrect="off" size="18"><button class="btn sm kb">Enter</button></div><div class="ss"></div>'; d.querySelector(".kb").onclick = async () => { const v = d.querySelector(".kc").value.trim(); if (!v) return; setKey(v); await loadMe(); if (!ME) { say("Code not recognized", 1); setKey(null); } else paint(); }; return; }
+    if (!getKey()) { d.innerHTML = '<div class="r"><input class="kc" type="text" placeholder="Access code" autocapitalize="off" autocorrect="off" size="18"><button class="btn sm kb">Enter</button></div>' + MORE + '<div class="ss"></div>'; bindMore(); d.querySelector(".kb").onclick = async () => { const v = d.querySelector(".kc").value.trim(); if (!v) return; setKey(v); await loadMe(); if (!ME) { say("Code not recognized", 1); setKey(null); } else paint(); }; return; }
     if (!ME) await loadMe(); if (!ME) { setKey(null); paint(); return; }
     const opts = (PEOPLE || []).map((p) => '<option value="' + esc(p.name) + '"' + (p.id === ME.person.id ? " selected" : "") + ">" + esc(p.name) + "</option>").join("") + '<option value="">Unassigned</option>';
     d.innerHTML = '<div class="r"><select class="pl" aria-label="Player">' + opts + '</select><input class="dt" type="date" value="' + isoDate(file.lastModified) + '" aria-label="Date"></div>'
       + (rec ? '<div class="r"><div class="seg">' + ["private", "link", "public"].map((v) => '<button data-v="' + v + '" class="' + (rec.vis === v ? "on" : "") + '">' + (v === "private" ? "Private" : v === "link" ? "Link" : "Public") + "</button>").join("") + '</div><button class="btn alt sm cp">Send link</button></div>'
-        : '<div class="r"><button class="btn sm sv">Save to my Form</button></div>')
-      + '<div class="r"><button class="btn alt sm fbv">Save video with feedback</button></div><div class="ss"></div>';
+        : '<div class="r"><button class="btn sm sv">Save to Profile</button></div>')
+      + MORE + '<div class="ss"></div>';
     const sv = d.querySelector(".sv"); if (sv) sv.onclick = save;
     d.querySelectorAll(".seg button").forEach((b) => (b.onclick = async () => { try { await setVis(rec.id, b.dataset.v); rec.vis = b.dataset.v; paint(); setTimeout(() => say(b.dataset.v === "public" ? "Public on your profile" : b.dataset.v === "link" ? "Anyone with the link can watch" : "Only you"), 50); } catch (e) { say(e.message, 1); } }));
     const cp = d.querySelector(".cp"); if (cp) cp.onclick = async () => { const u = linkFor(rec.id, rec.tok); try { if (navigator.share) await navigator.share({ title: th.fb.items[0] ? th.fb.items[0].title : "Throw", url: u }); else { await navigator.clipboard.writeText(u); say("Link copied"); } } catch (e) {} };
-    d.querySelector(".fbv").onclick = feedbackVideo;
+    bindMore();
   };
   const frameCanvas = async () => { const im = new Image(); im.src = th.groups[0].img; await new Promise((r) => { im.onload = r; im.onerror = r; }); const c = document.createElement("canvas"); c.width = im.width || 640; c.height = im.height || 360; c.getContext("2d").drawImage(im, 0, 0); return c; };
   const playVideo = async () => { const v = $("v"); v.muted = true; v.src = URL.createObjectURL(file); await new Promise((r, j) => { v.onloadedmetadata = r; v.onerror = () => j(new Error("Cannot reopen the video")); }); return v; };
@@ -239,7 +253,7 @@ function shareBar(bx, th, file, stamp) {
       const date = d.querySelector(".dt").value || isoDate();
       const card = await drawCard(summary, date, await frameCanvas());
       const r = await uploadThrow({ summary, date, player: d.querySelector(".pl").value, clip: clip.blob, card, lm: encodeLm(th.sm, f0, f1) }, say);
-      rec = { id: r.id, tok: r.link_token, vis: "private" }; await paint(); say("Saved to your Form. Private until you change it.");
+      rec = { id: r.id, tok: r.link_token, vis: "private" }; await paint(); say("Saved to your Profile. Private until you change it.");
     } catch (e) { say("Not saved: " + e.message, 1); if (btn) btn.disabled = false; }
   }
   async function feedbackVideo() {
@@ -254,8 +268,10 @@ function shareBar(bx, th, file, stamp) {
       };
       const clip = await recordClip(v, T0, Math.min(T1a, T0 + 14), { w: 1280, bps: 4000000, overlay: ov }); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}
       const ext = clip.blob.type.includes("mp4") ? "mp4" : "webm", f = new File([clip.blob], "throw-with-feedback." + ext, { type: clip.blob.type });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); say("Video ready"); } catch (e) { say("Not shared"); } }
-      else { const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); say("Video saved"); }
+      const old = d.querySelector(".fbres"); if (old) old.remove();
+      d.querySelector(".ss").insertAdjacentHTML("afterend", '<div class="r fbres"><button class="btn sm shv">Save video</button></div>');
+      say("Video ready. Tap Save video.");
+      d.querySelector(".shv").onclick = async () => { try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else { const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); say("Video saved"); } } catch (e) { if (e && e.name !== "AbortError") say("Not saved: " + e.message, 1); } };
     } catch (e) { say("Not made: " + e.message, 1); } finally { b.disabled = false; }
   }
   paint();
@@ -263,12 +279,15 @@ function shareBar(bx, th, file, stamp) {
 let LAST = null;
 function drawPend() { qAll().then((a) => { $("pend").innerHTML = a && a.length ? '<div class="card"><div class="row">' + a.length + ' waiting to save to Drive.</div><button class="btn" id="sendq">Send now</button></div>' : ""; const b = $("sendq"); if (b) b.addEventListener("click", sendQ); }).catch(() => {}); }
 async function sendQ() { try { st("Signing in to Google..."); const r = await flush("", (i, n, nm) => st("Saving " + i + " of " + n + ": " + nm)); st("Saved " + r.sent + " to Drive."); } catch (e) { st("Not sent: " + e.message + ". Still saved on this phone."); } drawPend(); }
+function dlReport() { if (!LAST) { st("Nothing to save yet."); return; } const a = document.createElement("a"); a.href = URL.createObjectURL(LAST.files[0].blob); a.download = "throw-report.html"; a.click(); toast("Report saved to your Downloads"); }
 async function savePkg() {
-  const who = $("thrower").value; if (!who) { st("Add and pick a thrower first."); return; }
-  if (!LAST) return;
+  if (!LAST) { st("Nothing to save yet."); return; }
+  const who = $("thrower").value || (ME && ME.person && ME.person.name) || "Unassigned";
+  st("Signing in to Google...");
+  let token; try { token = await getToken(""); } catch (e) { st("Not sent: Google sign-in did not open (" + e.message + "). Allow pop-ups for this site, then tap again."); return; }
   const pkg = { id: "p" + Date.now(), thrower: who, folderName: LAST.folder, files: LAST.files };
   await qAdd(pkg); window.__pkg = { id: pkg.id, files: pkg.files.map((f) => f.name), thrower: who, folder: pkg.folderName };
-  try { st("Signing in to Google..."); const token = await getToken(""); await uploadPackage(token, pkg, (i, n, nm) => st("Saving " + i + " of " + n + ": " + nm)); await qDel(pkg.id); st("Saved to Drive: Throw Check / " + who + " / " + pkg.folderName); }
+  try { await uploadPackage(token, pkg, (i, n, nm) => st("Saving " + i + " of " + n + ": " + nm)); await qDel(pkg.id); st("Saved to Drive: Throw Check / " + who + " / " + pkg.folderName); }
   catch (e) { st("Not sent: " + e.message + ". It is saved on this phone and will send when you tap Send now."); }
   drawPend();
 }
@@ -326,10 +345,10 @@ async function runInner(file) {
     if (cut / found > 0.4) return stop("Your head or feet are cut off. Step back so your whole body stays in frame, then try again.");
     const evsRaw = eventsFrom(lm, n, FPS);
     const ev0 = evsRaw.filter((e) => e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45).sort((a, b) => a.t - b.t);
-    const evs = []; for (const e of ev0) { if (!evs.length || e.t - evs[evs.length - 1].t >= 0.8) evs.push(e); }
+    const evs = []; for (const e of ev0) { if (!evs.length || e.t - evs[evs.length - 1].t >= 0.8) evs.push(e); else if (e.spd > evs[evs.length - 1].spd) evs[evs.length - 1] = e; }
     window.__ev = evsRaw; window.__evf = evs;
     let slowSc = 0, evsU = evs;
-    if (!evs.some((e) => e.reach_amp >= 0.6)) { for (const sc of [3, 2, 4, 6, 8]) { let r = []; try { r = eventsFrom(lm, n, FPS * sc); } catch (e) {} const a = r.filter((e) => (e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45) && e.reach_amp >= 0.6).sort((p, q) => p.t - q.t); if (a.length) { slowSc = sc; evsU = []; for (const e of a) { const m = Object.assign({}, e, { t: e.t * sc, t_reach: e.t_reach != null ? e.t_reach * sc : e.t_reach, t_xstep: e.t_xstep != null ? e.t_xstep * sc : e.t_xstep, sc: sc }); if (!evsU.length || m.t - evsU[evsU.length - 1].t >= 0.8 * sc) evsU.push(m); } break; } } }
+    if (!evs.some((e) => e.reach_amp >= 0.6)) { for (const sc of [3, 2, 4, 6, 8]) { let r = []; try { r = eventsFrom(lm, n, FPS * sc); } catch (e) {} const a = r.filter((e) => (e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45) && e.reach_amp >= 0.6).sort((p, q) => p.t - q.t); if (a.length) { slowSc = sc; evsU = []; for (const e of a) { const m = Object.assign({}, e, { t: e.t * sc, t_reach: e.t_reach != null ? e.t_reach * sc : e.t_reach, t_xstep: e.t_xstep != null ? e.t_xstep * sc : e.t_xstep, sc: sc }); if (!evsU.length || m.t - evsU[evsU.length - 1].t >= 0.8 * sc) evsU.push(m); else if (m.spd > evsU[evsU.length - 1].spd) evsU[evsU.length - 1] = m; } break; } } }
     window.__slow = slowSc;
     const hand = curHand(), full0 = evsU.filter((e) => e.reach_amp >= 0.6), full = full0.filter((e) => hand === "auto" || e.side === hand), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
     if (!full.length && full0.length) return stop("A throw was found, but not with your " + hand + " hand. Check the hand setting for this thrower, then try again.");
@@ -338,14 +357,17 @@ async function runInner(file) {
     if (!full.length) return stop("No full throw found. Start recording a moment before your run-up and keep going a moment after release.");
     if (!side.length) return stop("The camera is too far in front of or behind you. Move so the camera sees your side (anywhere from front-side to back-side works), then film again.");
     const throws = []; const smd = smoothLm(lm, n, FPS);
+    const rl0 = slowSc ? RULES_POS : RULES, cnt = {}, N0 = side.length;
+    if (N0 > 1) for (const e of side) for (const it of buildFeedback(e, rl0, CUES).items) if (!it.fine_tune) { const kk2 = it.key + "|" + it.side; cnt[kk2] = (cnt[kk2] || 0) + 1; }
+    const boost = {}; for (const kk2 in cnt) boost[kk2] = 0.3 * (cnt[kk2] - 1) / (N0 - 1);
     for (const e of side) {
-      const th = { t: e.t, side: e.side, e, lm, sm: smd, n, dur, frames, cw: c.width, ch: c.height, fb: buildFeedback(e, slowSc ? RULES_POS : RULES, CUES) }; th.groups = groupsOf(th);
+      const th = { t: e.t, side: e.side, e, lm, sm: smd, n, dur, frames, cw: c.width, ch: c.height, fb: buildFeedback(e, rl0, CUES, boost) }; for (const it of th.fb.items) { it.rep = cnt[it.key + "|" + it.side] || 1; it.repN = N0; } th.groups = groupsOf(th);
       for (const g of th.groups) { const tt = Math.max(0, Math.min(v.duration - 0.05, g.t)); const ix = Math.min(n - 1, Math.round(tt * FPS)); await drawFrame(x, c, frames[ix]); drawPts(x, c, smd, ix, g.items.flatMap((it) => HL(it, th.side))); g.img = c.toDataURL("image/jpeg", 0.82); for (const it of g.items) it.img = g.img; }
       throws.push(th);
     }
     window.__fb = throws.map((t) => ({ t: t.t, items: t.fb.items.map((i) => ({ rank: i.rank, key: i.key, title: i.title, clips: i.clips.length, fix: !!i.fix, drill: !!i.drill, effect: !!i.effect })), working: t.fb.working.length }));
     try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}
-    $("out").innerHTML = (slowSc ? '<div class="card warn"><div class="row">Slow motion clip: speed and timing checks skipped.</div></div>' : "") + throws.map((t, i) => throwHtml(t, i)).join("") + '<div class="card"><button class="btn" id="save">Save to Drive</button> <button class="btn alt" id="dl">Download report</button></div>';
+    $("out").innerHTML = (slowSc ? '<div class="card warn"><div class="row">Slow motion clip: speed and timing checks skipped.</div></div>' : "") + throws.map((t, i) => throwHtml(t, i)).join("");
     const d = new Date(), pad = (z) => String(z).padStart(2, "0"), stamp = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + "-" + pad(d.getMinutes());
     const vsrc = null; document.querySelectorAll("#out .throw").forEach((bx, i) => { mount(bx, throws[i], vsrc); shareBar(bx, throws[i], file, stamp); });
     const who = $("thrower").value || "Unassigned", html = reportHtml(who, stamp, throws);
@@ -354,8 +376,6 @@ async function runInner(file) {
     const jb = async (u) => (await fetch(u)).blob(); let k = 0;
     for (const t of throws) for (const g of t.groups) files.push({ name: "frame_" + ++k + ".jpg", mime: "image/jpeg", blob: await jb(g.img) });
     LAST = { folder: stamp + " throw", files, html }; window.__last = { folder: LAST.folder, files: files.map((f) => f.name), report_len: html.length };
-    $("save").addEventListener("click", savePkg);
-    $("dl").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(files[0].blob); a.download = "throw-report.html"; a.click(); });
     st("Done in " + Math.round((performance.now() - t0) / 1000) + " s.");
   } catch (e) { st("Failed: " + e.message); try { if (pl) pl.close(); } catch (e2) {} pl = null; }
 }

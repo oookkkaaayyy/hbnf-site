@@ -84,7 +84,7 @@ export const FB = {
 };
 const FAM_LABEL = { run_up: "run-up", reach_back: "reach-back", x_step: "X-step", weight_transfer: "weight transfer", plant_foot: "plant foot", posture_balance: "posture and balance", follow_through: "follow-through", power_pocket: "power pocket", chest_path: "chest path", hip_rotation: "hip rotation", shoulder_rotation: "shoulder rotation", release: "release", arm_extension: "arm extension", arm_speed: "hand speed", release_timing: "release timing" };
 const r2 = (x) => Math.round(x * 100) / 100;
-export function buildFeedback(e, rules, cues) {
+export function buildFeedback(e, rules, cues, boost) {
   const items = [], good = [], near = [];
   for (const [k, def] of Object.entries(FB)) {
     if (k === "ft_wrist_h") continue; // finish height depends on shot type (hyzer up, flat across, anhyzer down); shot type is not detected, so no advice from it
@@ -95,7 +95,7 @@ export function buildFeedback(e, rules, cues) {
     if (v < rl.p10) { dev = (rl.p10 - v) / span; side = "low"; } else if (v > rl.p90) { dev = (v - rl.p90) / span; side = "high"; }
     if (side && !def[side]) side = null;
     if (side) {
-      const sc = dev * W[def.fam];
+      const sc = dev * W[def.fam] * (1 + ((boost && boost[k + "|" + side]) || 0));
       items.push({ key: k, side, dev: r2(dev), score: sc, phase: def.phase, fam: def.fam, label: def.label, value: v, target: [rl.p10, rl.p90], ...def[side] });
     } else {
       const dl = (v - rl.p10) / span, dh = (rl.p90 - v) / span, s2 = dl < dh ? "low" : "high";
