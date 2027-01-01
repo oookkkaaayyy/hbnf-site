@@ -243,3 +243,4 @@ Owner dashboard: https://localrootsdg.com/admin (Sites tab). Secrets page: https
 - 2026-12-31: `mc_v3/throw_web/analysis/R13_RESULT_20261231.md` (R13 stability and parity result for the v4 measures); `mc_v3/throw_web/analysis/measure_v4.py` (Python reference for the v4 measures, used for the JS parity check).
 - 2026-12-31: `PROJECT_MEMORY/throw-analysis/V9_HAND_RANGES_20261231.md` (v9: hand setting, arm reach, hand speed, release timing).
 - 2026-12-31: `PROJECT_MEMORY/throw-analysis/V10_COACH_CLIPS_20261231.md` (v10: coach clips for arm reach and hand speed).
+- 2026-12-31: `PROJECT_MEMORY/throw-analysis/V11_PHONE_FRAMES_20261231.md` (v11: iPhone frame reading fix).
