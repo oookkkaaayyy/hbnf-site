@@ -71,6 +71,7 @@ let modelKind = "";
 async function heavyBuf() { const meta = await (await fetch("./vendor/pose_heavy.json")).json(); const parts = []; let tot = 0; for (let i = 0; i < meta.parts; i++) { const r = await fetch("./vendor/pose_heavy.part" + i); if (!r.ok) throw new Error("part " + i); const u = new Uint8Array(await r.arrayBuffer()); parts.push(u); tot += u.length; } if (tot !== meta.bytes) throw new Error("size"); const all = new Uint8Array(tot); let o = 0; for (const u of parts) { all.set(u, o); o += u.length; } return all; }
 async function model() { if (pl) return pl; const fs = await FilesetResolver.forVisionTasks("./vendor/wasm"); let base = null; try { base = { modelAssetBuffer: await heavyBuf() }; modelKind = "heavy"; } catch (e) { base = { modelAssetPath: "./vendor/pose_landmarker_full.task" }; modelKind = "full"; } try { pl = await PoseLandmarker.createFromOptions(fs, { baseOptions: base, runningMode: "VIDEO", numPoses: 2 }); } catch (e) { if (modelKind === "full") throw e; modelKind = "full"; pl = await PoseLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: "./vendor/pose_landmarker_full.task" }, runningMode: "VIDEO", numPoses: 2 }); } return pl; }
 let seekMiss = 0, TS = 0;
+const shown = (v) => new Promise((r) => { if (!v.requestVideoFrameCallback) return r(); const to = setTimeout(r, 120); v.requestVideoFrameCallback(() => { clearTimeout(to); r(); }); });
 const seek = (v, t) => new Promise((r) => { let done = false; const fin = (miss) => { if (done) return; done = true; if (miss) seekMiss++; v.removeEventListener("seeked", h); clearTimeout(to); r(); }; const h = () => fin(false); const to = setTimeout(() => fin(true), 2500); if (Math.abs(v.currentTime - t) < 0.001 && v.readyState >= 2) { fin(false); return; } v.addEventListener("seeked", h); v.currentTime = t; });
 function drawPts(x, c, lm, i, hl) {
   const g = (k) => { const o = (i * 33 + k) * 4; return isNaN(lm[o]) ? null : [lm[o] * c.width, lm[o + 1] * c.height]; };
@@ -209,31 +210,32 @@ async function runInner(file) {
     v.muted = true; try { await v.play(); v.pause(); } catch (e) {}
     let mode = "seek";
     for (let i = 0; i < n; i++) {
-      await seek(v, i / FPS); x.drawImage(v, 0, 0, c.width, c.height); proc(i);
+      await seek(v, i / FPS); await shown(v); x.drawImage(v, 0, 0, c.width, c.height); proc(i);
       if (seekMiss > 3) { mode = "play"; break; }
       if (i % 10 === 0) st("Analyzing " + Math.round((100 * i) / n) + "%");
     }
     if (mode === "play") {
       // this phone does not complete exact seeks: read the frames while the video plays slowly
-      lm.fill(NaN); found = 0; multi = 0; cut = 0; tb += 100000; let nx = 0, last = performance.now();
+      lm.fill(NaN); found = 0; multi = 0; cut = 0; tb += 100000; let nx = 0, got = 0, last = performance.now();
       await new Promise((res) => {
         const fin = () => { v.pause(); res(); };
         if (!v.requestVideoFrameCallback) { fin(); return; }
         const cb = (now, meta) => {
           last = performance.now(); const t = meta.mediaTime;
-          while (nx < n && nx / FPS <= t + 0.5 / FPS) { x.drawImage(v, 0, 0, c.width, c.height); proc(nx); nx++; }
+          const k = Math.round(t * FPS); if (k >= nx && k < n) { x.drawImage(v, 0, 0, c.width, c.height); proc(k); nx = k + 1; got++; }
           if (nx % 10 === 0) st("Analyzing " + Math.round((100 * nx) / n) + "%");
           if (nx >= n || v.ended) fin(); else v.requestVideoFrameCallback(cb);
         };
         const wd = setInterval(() => { if (performance.now() - last > 8000) { clearInterval(wd); fin(); } }, 1000);
         v.onended = () => { clearInterval(wd); fin(); };
         try { v.currentTime = 0; } catch (e) {}
-        v.playbackRate = 0.5; v.requestVideoFrameCallback(cb); v.play().catch(fin);
+        v.playbackRate = 0.3; v.requestVideoFrameCallback(cb); v.play().catch(fin);
       });
-      if (nx < n * 0.8) throw new Error("This phone could not read the video frames (" + nx + " of " + n + "). Try a different video. Details: ready " + v.readyState + ", size " + v.videoWidth + "x" + v.videoHeight + ", error " + (v.error ? v.error.code : "none"));
+      if (got < n * 0.5) throw new Error("This phone could not read the video frames (" + got + " of " + n + "). Try a different video. Details: ready " + v.readyState + ", size " + v.videoWidth + "x" + v.videoHeight + ", error " + (v.error ? v.error.code : "none"));
     }
-    const q = { frames: n, found: +(found / n).toFixed(2), multi: +(multi / n).toFixed(2), cut: +(cut / Math.max(1, found)).toFixed(2) }; window.__q = q;
-    const stop = (msg) => { $("out").innerHTML = '<div class="card warn"><div class="row">' + msg + "</div></div>"; st("Done."); };
+    const q = { frames: n, found: +(found / n).toFixed(2), multi: +(multi / n).toFixed(2), cut: +(cut / Math.max(1, found)).toFixed(2) }; q.mode = mode; q.model = modelKind; q.size = v.videoWidth + "x" + v.videoHeight; q.dur = +v.duration.toFixed(1); window.__q = q;
+    const dg = () => ' <div class="small">Details: ' + n + " frames read by " + (mode === "seek" ? "seeking" : "playing") + ", body seen in " + Math.round((100 * found) / n) + "%, " + modelKind + " model, video " + q.size + ", " + q.dur + " s.</div>";
+    const stop = (msg) => { $("out").innerHTML = '<div class="card warn"><div class="row">' + msg + dg() + "</div></div>"; st("Done."); };
     if (found / n < 0.3) return stop("No person found. Film from the side with your whole body in frame, then try again.");
     if (multi / found > 0.25) return stop("More than one person is in view. Film with only the thrower in frame, then try again.");
     if (cut / found > 0.4) return stop("Your head or feet are cut off. Step back so your whole body stays in frame, then try again.");
