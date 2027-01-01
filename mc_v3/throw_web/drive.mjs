@@ -10,6 +10,7 @@ function loadGis() {
   gis = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.onload = res; s.onerror = () => { gis = null; rej(new Error("Cannot reach Google. Check your connection.")); }; document.head.appendChild(s); });
   return gis;
 }
+export const warm = () => loadGis().catch(() => {});
 export async function getToken(prompt) {
   if (tok && tok.exp > Date.now() + 60000) return tok.t;
   try { const s = JSON.parse(sessionStorage.getItem("tc_tok") || "null"); if (s && s.exp > Date.now() + 60000) { tok = s; return s.t; } } catch (e) {}
