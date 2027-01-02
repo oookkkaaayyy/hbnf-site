@@ -20,8 +20,8 @@ export const EFFECT = {
   stride: "Balance and power: a last step that matches your speed gives a stable base to rotate over."
 };
 const W = { run_up: 1.0, reach_back: 1.0, x_step: 1.0, weight_transfer: 1.2, plant_foot: 1.2, posture_balance: 1.1, follow_through: 0.8, power_pocket: 1.2, chest_path: 1.0, hip_rotation: 1.2, shoulder_rotation: 1.0, release: 1.0, arm_extension: 1.0, arm_speed: 1.0, release_timing: 0.9, plant_timing: 1.0, stride: 1.0 };
-// Reliability weights (PROPOSED by Claude): share of flagged coach events whose flag stayed on the same side when the release frame moved by one frame, at the page code (page_exact_coach_ranges_v1, 1793 coach events), divided by 90 percent, capped at 1. Unsteady checks rank lower so a one-frame shift cannot promote them over steadier checks.
-const RELI = { wrist_fwd_v3: 0.67, release_after_peak_s_v4: 0.73, shoulder_open_deg_v3: 0.81, hip_speed_v3: 0.81, hip_open_deg_v3: 0.84, head_drift: 0.85, plant_knee_deg_v3: 0.92, arm_ext_torso_v4: 0.94, head_off: 0.91, plant_fwd_v3: 0.94, ft_wrist_cross: 0.93, hip_travel: 0.96, trunk_lean_deg: 0.96, elbow_win_deg_v3: 0.95 };
+// Reliability weights (PROPOSED by Claude): share of flagged coach events whose flag stayed on the same side when the release frame moved by one frame, at the page code with the steadier windows (page_variants_v1 V2, 1819 clips), divided by 90 percent, capped at 1. Unsteady checks rank lower so a one-frame shift cannot promote them over steadier checks.
+const RELI = { wrist_fwd_v3: 0.91, release_after_peak_s_v4: 0.73, shoulder_open_deg_v3: 0.93, hip_speed_v3: 0.82, hip_open_deg_v3: 0.91, head_drift: 0.85, plant_knee_deg_v3: 1, arm_ext_torso_v4: 0.94, head_off: 0.91, plant_fwd_v3: 0.99, ft_wrist_cross: 0.93, hip_travel: 0.96, trunk_lean_deg: 0.96, elbow_win_deg_v3: 0.95 };
 export const FB = {
   runup_speed: { fam: "run_up", phase: 0, label: "Run-up speed",
     low: { title: "Add a smooth run-up", fix: "You barely move before you reach back. A short, controlled approach builds momentum for the throw.", drill: "Take three or four relaxed steps into every throw and let the speed build without rushing." },
