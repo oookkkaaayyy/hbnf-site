@@ -50,7 +50,7 @@ function v6measures(P, shx, shy, hpx, hpy, L, dr, K, bi, n, fps, wi, si, ei) {
     for (let i = lo; i < hi; i++) if (!Number.isNaN(a.x[i]) && !Number.isNaN(a.y[i])) { xs.push(a.x[i]); ys.push(a.y[i]); }
     return xs.length ? [med(xs), med(ys)] : [NaN, NaN]; };
   const wmed = (fn, lo, hi) => { const vals = []; for (let j = Math.max(0, lo); j <= Math.min(n - 1, hi); j++) { const v = fn(j); if (v !== null && v !== undefined && !Number.isNaN(v)) vals.push(v); } return vals.length >= 2 ? med(vals) : null; };
-  const a0 = K - nf1(0.1), a1 = K;
+  const a0 = K - nf1(0.3), a1 = K - nf1(0.1);
   put("ankle_sep_v3", wmed((j) => Math.abs(A27.x[j] - A28.x[j]) / L, a0, a1), 3);
   const lead = (j) => (((A27.x[j] - hpx[j]) * dr) / L >= ((A28.x[j] - hpx[j]) * dr) / L) ? [A27, L23, K25] : [A28, R24, K26];
   put("plant_fwd_v3", wmed((j) => { const l = lead(j); return ((l[0].x[j] - hpx[j]) * dr) / L; }, a0, a1), 3);
@@ -70,11 +70,11 @@ function v6measures(P, shx, shy, hpx, hpy, L, dr, K, bi, n, fps, wi, si, ei) {
     const rs = rmax(wS, L11, R12), rh = rmax(wH, L23, R24);
     const op = (wd, ref) => (ref && !Number.isNaN(ref) && ref > 0.05 ? (Math.acos(Math.max(0, Math.min(1, wd / ref))) * 180) / Math.PI : null);
     const Kr = K - nf1(0.15), bE = bi + nf1(0.1);
-    const so_r = wmed((j) => op(wS(j), rs), Kr - 1, Kr + 1), so_b = wmed((j) => op(wS(j), rs), bi, bE);
-    const ho_r = wmed((j) => op(wH(j), rh), Kr - 1, Kr + 1), ho_b = wmed((j) => op(wH(j), rh), bi, bE);
+    const so_r = wmed((j) => op(wS(j), rs), Kr - 3, Kr + 3), so_b = wmed((j) => op(wS(j), rs), bi, bE);
+    const ho_r = wmed((j) => op(wH(j), rh), Kr - 3, Kr + 3), ho_b = wmed((j) => op(wH(j), rh), bi, bE);
     if (so_r !== null && so_b !== null) put("shoulder_open_deg_v3", so_r - so_b, 3);
     if (ho_r !== null && ho_b !== null) put("hip_open_deg_v3", ho_r - ho_b, 3);
-    const k0 = K - nf1(0.3), k1 = K - nf1(0.1);
+    const k0 = K - nf1(0.4), k1 = K - nf1(0.1);
     if (k0 >= 0 && k1 > k0) { const A = smp(HP, k1), B = smp(HP, k0); put("hip_speed_v3", Math.hypot(A[0] - B[0], A[1] - B[1]) / ((k1 - k0) / fps) / L, 3); }
     let cm = NaN; for (let j = bi; j <= K; j++) { const a = smp(w, j), c = smp(CC, j), d = Math.hypot(a[0] - c[0], a[1] - c[1]) / L; if (!Number.isNaN(d) && (Number.isNaN(cm) || d < cm)) cm = d; }
     put("chest_dist_min_v3", cm, 3);
