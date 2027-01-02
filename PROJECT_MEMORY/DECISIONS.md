@@ -558,3 +558,4 @@ Following owner reports of Live/Offline and controller-icon flicker, read-only t
 
 2026-12-30 | throw analysis | Andrew: quality and accuracy of the analysis and feedback is the most important thing; he tests on the iPhone only after the build passes all checks. Page v5 deployed to hbnf-throw; flags ship only when validated, otherwise can't tell.
 2027-01-01 | Andrew (about 02:34 to 02:49 AM Pacific): max 5 public throws per person, the rest private but shareable; the owner sees and manages all users' videos and profiles; every analyzed throw must be reachable by its owner through the dashboard and tip slideshows; full-quality versions must always be available; applies to historical throws, tagged later by HBNF name; build it into the HBNF site player profile.
+2027-01-01 | lr | Approved adding the Supabase usage-rows check to the Monday event sweep ("Yes"). Bookmark and typed-copy options not built.
