@@ -10,7 +10,7 @@ on:
         description: Whitelisted job name
         required: true
         type: choice
-        options: [r12_stability, page_ranges, page_ranges_var, overlay_probe]
+        options: [r12_stability, page_ranges, page_ranges_var, overlay_probe, hw_link]
 permissions:
   contents: write
 concurrency:
@@ -52,6 +52,6 @@ jobs:
           git config user.name "analysis-job"; git config user.email "analysis-job@users.noreply.github.com"
           d=$(mktemp -d); cp "$RUNNER_TEMP"/out/*.json "$d"/ 2>/dev/null || { echo "no result files"; exit 1; }
           git fetch origin analysis-results 2>/dev/null && git checkout -B analysis-results origin/analysis-results || git checkout --orphan analysis-results
-          git rm -rf -q . 2>/dev/null || true
+          git rm -rf -q "${{ inputs.job }}" 2>/dev/null || true
           mkdir -p "${{ inputs.job }}"; cp "$d"/*.json "${{ inputs.job }}/"
           git add "${{ inputs.job }}" && git commit -q -m "result ${{ inputs.job }} ${GITHUB_RUN_ID}" && git push -q origin analysis-results
