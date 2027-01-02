@@ -67,6 +67,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 let CUES = {}; try { CUES = await (await fetch("./cues.json")).json(); } catch (e) {}
 // thrower list
 const getTh = () => { try { return JSON.parse(localStorage.getItem("tc_throwers") || "[]"); } catch (e) { return []; } };
+const getVotes = () => { try { return JSON.parse(localStorage.getItem("tc_hvotes") || "{}"); } catch (e) { return {}; } };
+const addVote = (w, side) => { if (!w) return; const m = getVotes(); const o = m[w] || { left: 0, right: 0 }; o[side] = (o[side] || 0) + 1; m[w] = o; try { localStorage.setItem("tc_hvotes", JSON.stringify(m)); } catch (e) {} };
 const getHands = () => { try { return JSON.parse(localStorage.getItem("tc_hands") || "{}"); } catch (e) { return {}; } };
 const curHand = () => getHands()[$("thrower").value] || "auto";
 function drawHand() { $("hand").value = curHand(); }
@@ -345,18 +347,24 @@ async function runInner(file) {
     if (multi / found > 0.25) return stop("More than one person is in view. Film with only the thrower in frame, then try again.");
     if (cut / found > 0.4) return stop("Your head or feet are cut off. Step back so your whole body stays in frame, then try again.");
     const evsRaw = eventsFrom(lm, n, FPS);
-    const ev0 = evsRaw.filter((e) => e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45).sort((a, b) => a.t - b.t);
-    const evs = []; for (const e of ev0) { if (!evs.length || e.t - evs[evs.length - 1].t >= 0.8) evs.push(e); else if (e.spd > evs[evs.length - 1].spd) evs[evs.length - 1] = e; }
+    const hv = getVotes()[$("thrower").value] || {}, hvt = (hv.left || 0) + (hv.right || 0), hvSide = hvt >= 3 ? ((hv.right || 0) / hvt >= 0.7 ? "right" : (hv.left || 0) / hvt >= 0.7 ? "left" : null) : null;
+    const hand = curHand() !== "auto" ? curHand() : hvSide || "auto";
+    const ev00 = evsRaw.filter((e) => e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45).sort((a, b) => a.t - b.t);
+    const ev0 = hand === "auto" ? ev00 : ev00.filter((e) => e.side === hand);
+    const sc = (e) => (e.spd || 0) * (e.reach_amp || 0);
+    const evs = []; for (const e of ev0) { if (!evs.length || e.t - evs[evs.length - 1].t >= 0.8) evs.push(e); else if (sc(e) > sc(evs[evs.length - 1])) evs[evs.length - 1] = e; }
+    if (hand !== "auto" && !evs.length && ev00.length) return stop("Your " + hand + " arm is hidden from this angle. Move the camera to your " + hand + " side, then film again.");
     window.__ev = evsRaw; window.__evf = evs;
     let slowSc = 0, evsU = evs;
     if (!evs.some((e) => e.reach_amp >= 0.6)) { for (const sc of [3, 2, 4, 6, 8]) { let r = []; try { r = eventsFrom(lm, n, FPS * sc); } catch (e) {} const a = r.filter((e) => (e.trunk_lean_deg == null || Math.abs(e.trunk_lean_deg) <= 45) && e.reach_amp >= 0.6).sort((p, q) => p.t - q.t); if (a.length) { slowSc = sc; evsU = []; for (const e of a) { const m = Object.assign({}, e, { t: e.t * sc, t_reach: e.t_reach != null ? e.t_reach * sc : e.t_reach, t_xstep: e.t_xstep != null ? e.t_xstep * sc : e.t_xstep, sc: sc }); if (!evsU.length || m.t - evsU[evsU.length - 1].t >= 0.8 * sc) evsU.push(m); else if (m.spd > evsU[evsU.length - 1].spd) evsU[evsU.length - 1] = m; } break; } } }
     window.__slow = slowSc;
-    const hand = curHand(), full0 = evsU.filter((e) => e.reach_amp >= 0.6), full = full0.filter((e) => hand === "auto" || e.side === hand), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
+    const full0 = evsU.filter((e) => e.reach_amp >= 0.6), full = full0.filter((e) => hand === "auto" || e.side === hand), side = full.filter((e) => e.view_ratio == null || e.view_ratio < 0.6);
     if (!full.length && full0.length) return stop("A throw was found, but not with your " + hand + " hand. Check the hand setting for this thrower, then try again.");
     if (!full.length && !full0.length && !slowSc && !window.__retry) { window.__retry = true; st("Checking again..."); try { if (pl) pl.close(); } catch (e) {} pl = null; TS += 3600000; return await runInner(file); }
     if (!full.length && !full0.length) { const rs = [1, 2, 3, 4, 6, 8].map((sc) => { let mx = 0; try { for (const e of eventsFrom(lm, n, FPS * sc)) mx = Math.max(mx, e.reach_amp || 0); } catch (e) {} return mx; }); window.__rs = rs; const sl = rs.slice(1).some((r) => r >= 0.45) || q.dur >= 12; if (sl) return stop("No full throw found at normal speed. This clip may be slow motion. When a slow-motion clip is picked from Photos, the phone stretches its timing, so the throw cannot be measured correctly. Record with the Record button here, or film in normal Video mode and pick that. To use a slow-motion clip, choose the original file from the Files app instead of Photos. Check values " + rs.map((r) => r.toFixed(2)).join(" ")); }
     if (!full.length) return stop("No full throw found. Start recording a moment before your run-up and keep going a moment after release.");
     if (!side.length) return stop("The camera is too far in front of or behind you. Move so the camera sees your side (anywhere from front-side to back-side works), then film again.");
+    if (hand === "auto" && !slowSc) for (const e of side) if (evsRaw.some((o) => o.side !== e.side && Math.abs(o.t - e.t) < 0.8 && (o.reach_amp || 0) >= 0.3)) addVote($("thrower").value, e.side);
     const throws = []; const smd = smoothLm(lm, n, FPS);
     const rl0 = slowSc ? RULES_POS : RULES, cnt = {}, N0 = side.length;
     if (N0 > 1) for (const e of side) for (const it of buildFeedback(e, rl0, CUES).items) if (!it.fine_tune) { const kk2 = it.key + "|" + it.side; cnt[kk2] = (cnt[kk2] || 0) + 1; }
