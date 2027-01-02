@@ -15,9 +15,13 @@ export const EFFECT = {
   release: "Accuracy and consistency: releasing from the same spot in front of your body keeps the disc angle and line repeatable.",
   arm_extension: "Distance and accuracy: reaching out through the release adds speed and keeps the disc on line.",
   arm_speed: "Distance: hand speed at release is what gives the disc its speed.",
-  release_timing: "Distance and consistency: letting go while the hand is still speeding up passes the most speed to the disc."
+  release_timing: "Distance and consistency: letting go while the hand is still speeding up passes the most speed to the disc.",
+  plant_timing: "Distance and timing: planting just before the arm fires lets the hips and shoulders turn around a firm front leg.",
+  stride: "Balance and power: a last step that matches your speed gives a stable base to rotate over."
 };
-const W = { run_up: 1.0, reach_back: 1.0, x_step: 1.0, weight_transfer: 1.2, plant_foot: 1.2, posture_balance: 1.1, follow_through: 0.8, power_pocket: 1.2, chest_path: 1.0, hip_rotation: 1.2, shoulder_rotation: 1.0, release: 1.0, arm_extension: 1.0, arm_speed: 1.0, release_timing: 0.9 };
+const W = { run_up: 1.0, reach_back: 1.0, x_step: 1.0, weight_transfer: 1.2, plant_foot: 1.2, posture_balance: 1.1, follow_through: 0.8, power_pocket: 1.2, chest_path: 1.0, hip_rotation: 1.2, shoulder_rotation: 1.0, release: 1.0, arm_extension: 1.0, arm_speed: 1.0, release_timing: 0.9, plant_timing: 1.0, stride: 1.0 };
+// Reliability weights (PROPOSED by Claude): share of flagged coach events whose flag stayed on the same side when the release frame moved by one frame, at the page code (page_exact_coach_ranges_v1, 1793 coach events), divided by 90 percent, capped at 1. Unsteady checks rank lower so a one-frame shift cannot promote them over steadier checks.
+const RELI = { wrist_fwd_v3: 0.67, release_after_peak_s_v4: 0.73, shoulder_open_deg_v3: 0.81, hip_speed_v3: 0.81, hip_open_deg_v3: 0.84, head_drift: 0.85, plant_knee_deg_v3: 0.92, arm_ext_torso_v4: 0.94, head_off: 0.91, plant_fwd_v3: 0.94, ft_wrist_cross: 0.93, hip_travel: 0.96, trunk_lean_deg: 0.96, elbow_win_deg_v3: 0.95 };
 export const FB = {
   runup_speed: { fam: "run_up", phase: 0, label: "Run-up speed",
     low: { title: "Add a smooth run-up", fix: "You barely move before you reach back. A short, controlled approach builds momentum for the throw.", drill: "Take three or four relaxed steps into every throw and let the speed build without rushing." },
@@ -80,9 +84,16 @@ export const FB = {
   peak_wrist_speed_v4: { fam: "arm_speed", phase: 5, label: "Hand speed into the release",
     low: { title: "Build more hand speed", fix: "Your hand moves slower into the release than in the coach throws. Let the hips and shoulders turn first, then let the arm whip through instead of pushing it.", drill: "Throw at half effort with a relaxed arm and feel the hand speed up last." } },
   release_after_peak_s_v4: { fam: "release_timing", phase: 5, label: "Release at peak hand speed",
-    high: { title: "Release at the fastest point of the arm", fix: "Your hand is already slowing down by the time the disc comes out. Hold the disc a moment longer so it leaves while the hand is still speeding up.", drill: "Short-step throws: let go at the moment the arm feels fastest, not after it." } }
+    high: { title: "Release at the fastest point of the arm", fix: "Your hand is already slowing down by the time the disc comes out. Hold the disc a moment longer so it leaves while the hand is still speeding up.", drill: "Short-step throws: let go at the moment the arm feels fastest, not after it." } },
+  // v25 measures: stable on coach clips at the page's own code (page_exact_coach_ranges_v1, about 98 percent within one frame). Ranges: middle 80 percent of coach events. Wording PROPOSED by Claude.
+  plant_before_release_s: { fam: "plant_timing", phase: 4, label: "Time from plant to release",
+    low: { title: "Plant your front foot before you throw", fix: "Your front foot lands at almost the same moment the disc comes out, so the hips have no firm leg to turn around. Get the front foot down a beat earlier and let the arm follow the plant.", drill: "Plant-then-throw drill: take the X-step, stick the front foot, count one, then throw." },
+    high: { title: "Keep moving from the plant into the throw", fix: "There is a long pause between planting your front foot and the release, so the speed from your run-up fades. Stay moving into the plant and let the throw follow right away.", drill: "Walk-through throws: take a smooth step into the plant and throw without stopping." } },
+  stride_L: { fam: "stride", phase: 4, label: "Length of the last step",
+    low: { title: "Step out to a wider base at the plant", fix: "Your feet land nearly on top of each other at the plant, so you have a narrow base to turn on. Step out so the front foot lands out toward the target.", drill: "Step-out drill: take the X-step and land the front foot out toward the target, then throw from that base." },
+    high: { title: "Shorten the last step", fix: "Your last step is very long, so the plant slides and the timing gets late. Shorten the step so you stay balanced over the front leg.", drill: "Short-step throws: take a shorter last step and hold the finish for two seconds." } }
 };
-const FAM_LABEL = { run_up: "run-up", reach_back: "reach-back", x_step: "X-step", weight_transfer: "weight transfer", plant_foot: "plant foot", posture_balance: "posture and balance", follow_through: "follow-through", power_pocket: "power pocket", chest_path: "chest path", hip_rotation: "hip rotation", shoulder_rotation: "shoulder rotation", release: "release", arm_extension: "arm extension", arm_speed: "hand speed", release_timing: "release timing" };
+const FAM_LABEL = { run_up: "run-up", reach_back: "reach-back", x_step: "X-step", weight_transfer: "weight transfer", plant_foot: "plant foot", posture_balance: "posture and balance", follow_through: "follow-through", power_pocket: "power pocket", chest_path: "chest path", hip_rotation: "hip rotation", shoulder_rotation: "shoulder rotation", release: "release", arm_extension: "arm extension", arm_speed: "hand speed", release_timing: "release timing", plant_timing: "plant timing", stride: "last step" };
 const r2 = (x) => Math.round(x * 100) / 100;
 export function buildFeedback(e, rules, cues, boost) {
   const items = [], good = [], near = [];
@@ -95,7 +106,7 @@ export function buildFeedback(e, rules, cues, boost) {
     if (v < rl.p10) { dev = (rl.p10 - v) / span; side = "low"; } else if (v > rl.p90) { dev = (v - rl.p90) / span; side = "high"; }
     if (side && !def[side]) side = null;
     if (side) {
-      const sc = dev * W[def.fam] * (1 + ((boost && boost[k + "|" + side]) || 0));
+      const sc = dev * W[def.fam] * (RELI[k] || 1) * (1 + ((boost && boost[k + "|" + side]) || 0));
       items.push({ key: k, side, dev: r2(dev), score: sc, phase: def.phase, fam: def.fam, label: def.label, value: v, target: [rl.p10, rl.p90], ...def[side] });
     } else {
       const dl = (v - rl.p10) / span, dh = (rl.p90 - v) / span, s2 = dl < dh ? "low" : "high";
